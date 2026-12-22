@@ -4574,7 +4574,7 @@ body.ms details.epingle{display:none!important}
       <div>
         <div class="assoc"><label for="bHum">💧 Humidité du sol : <b id="bHumVal" style="color:var(--hl)">30</b> %</label>
           <input type="range" id="bHum" min="0" max="100" value="30" step="1"></div>
-        <div class="assoc" style="margin-top:6px"><label for="bHumNum">Valeur exacte (%) — pour viser 39 et 40, ou écrire 250 comme un capteur débranché :</label>
+        <div class="assoc" style="margin-top:6px"><label for="bHumNum">Valeur exacte (%) — pour viser 39 et 40, ou injecter 250 pour l’essai hors plage :</label>
           <input type="number" id="bHumNum" min="-50" max="999" step="1" value="30"></div>
         <div class="assoc" style="margin-top:6px"><label for="bHeure">🕐 Heure de la journée : <b id="bHeureVal" style="color:var(--hl)">8</b> h</label>
           <input type="range" id="bHeure" min="0" max="23" value="8" step="1"></div>
@@ -4891,11 +4891,11 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> l'algorigramme lu bloc par bloc + ton pseudo-code avec la plage horaire.</div>
       <div><b>Ressources :</b> l'algorigramme ci-dessous — c'est le même programme que tu écriras, mais dessiné.</div>
     </div></details>
-    <img class="figure" src="Images/algorigramme_arrosage.svg" alt="Algorigramme de l'arrosage en cinq blocs numérotés : 1 le terminal DÉBUT ; 2 un rectangle « mesurer l'humidité H et lire l'heure » ; 3 un losange « H inférieur à 40 ET heure comprise entre 6 et 10 ? » accompagné d'une bulle de commentaire en pointillés expliquant que le ET vit à l'intérieur de la question ; 4 sur la sortie OUI, un rectangle « allumer la pompe » ; 5 sur la sortie NON, un rectangle « éteindre la pompe » ; les deux chemins se rejoignent et une flèche remonte vers le bloc 2, formant la boucle de surveillance, sans aucun bloc FIN" aria-describedby="desc-algo-j">
+    <img class="figure" src="Images/algorigramme_arrosage.svg" alt="Algorigramme de l'arrosage en cinq blocs numérotés : 1 le terminal DÉBUT ; 2 un parallélogramme « mesurer l'humidité H et lire l'heure » ; 3 un losange « H inférieur à 40 ET heure comprise entre 6 et 10 ? » accompagné d'une bulle de commentaire en pointillés expliquant que le ET vit à l'intérieur de la question ; 4 sur la sortie OUI, un rectangle « allumer la pompe » ; 5 sur la sortie NON, un rectangle « éteindre la pompe » ; les deux chemins se rejoignent et une flèche remonte vers le bloc 2, formant la boucle de surveillance, sans aucun bloc FIN" aria-describedby="desc-algo-j">
     <details class="description-image" id="desc-algo-j">
       <summary>📖 Description détaillée de l'algorigramme</summary>
       <p><b>Bloc 1 — DÉBUT</b>, un <i>terminal</i> (rectangle aux bouts arrondis) : le démarrage du système.</p>
-      <p><b>Bloc 2 — « Mesurer l'humidité H et lire l'heure »</b>, un <i>rectangle de traitement</i> : les deux entrées arrivent ici.</p>
+      <p><b>Bloc 2 — « Mesurer l'humidité H et lire l'heure »</b>, un <i>parallélogramme d’entrée</i> : le programme lit le capteur et l’horloge.</p>
       <p><b>Bloc 3 — « H &lt; 40 ET 6 ≤ heure ≤ 10 ? »</b>, un <i>losange</i> : la seule forme qui pose une question, et qui a exactement deux sorties, OUI et NON. Une bulle en pointillés violets précise que le <b>ET vit à l'intérieur du losange</b> : ce n'est pas un second losange, c'est une seule décision portant sur deux conditions — et les deux doivent être vraies.</p>
       <p><b>Blocs 4 et 5 :</b> sur OUI, « allumer la pompe » ; sur NON, « éteindre la pompe ». Deux rectangles, car ils <i>font</i> quelque chose.</p>
       <p><b>Et la boucle :</b> les deux chemins se rejoignent, et une flèche remonte jusqu'au-dessus du bloc 2. <br>Il n'y a <b>aucun bloc FIN</b>, et c'est voulu : un jardin ne se surveille pas une fois.</p>
@@ -4964,9 +4964,9 @@ body.ms details.epingle{display:none!important}
       <div class="assoc"><fieldset class="qcm-groupe" id="a2_q3" data-melange="1">
   <legend>Combien de <b>rectangles</b> (traitements) compte cet algorigramme ?</legend>
   <div class="qcm-option"><input type="radio" name="a2_q3" id="a2_q3__4" value="5 : tous les blocs de l&#x27;algorigramme" data-pourquoi="Le terminal et le losange ne sont pas des rectangles. Compte les blocs de chaque forme sur l'algorigramme, puis compare à la réponse."><label for="a2_q3__4">5 : tous les blocs de l'algorigramme</label></div>
-  <div class="qcm-option"><input type="radio" name="a2_q3" id="a2_q3__1" value="3 : mesurer, allumer et éteindre"><label for="a2_q3__1">3 : mesurer, allumer et éteindre</label></div>
-  <div class="qcm-option"><input type="radio" name="a2_q3" id="a2_q3__2" value="2 : allumer et éteindre seulement" data-pourquoi="Mesurer est aussi une action. Compte les blocs de chaque forme sur l'algorigramme, puis compare à la réponse."><label for="a2_q3__2">2 : allumer et éteindre seulement</label></div>
-  <div class="qcm-option"><input type="radio" name="a2_q3" id="a2_q3__3" value="4 : les trois rectangles et le losange" data-pourquoi="Le losange est une décision, pas un traitement. Compte les blocs de chaque forme sur l'algorigramme, puis compare à la réponse."><label for="a2_q3__3">4 : les trois rectangles et le losange</label></div>
+  <div class="qcm-option"><input type="radio" name="a2_q3" id="a2_q3__1" value="3 : mesurer, allumer et éteindre" data-pourquoi="La lecture est dans un parallélogramme : elle n’est pas à compter parmi les rectangles."><label for="a2_q3__1">3 : mesurer, allumer et éteindre</label></div>
+  <div class="qcm-option"><input type="radio" name="a2_q3" id="a2_q3__2" value="2 actions : allumer et éteindre"><label for="a2_q3__2">2 : allumer et éteindre seulement</label></div>
+  <div class="qcm-option"><input type="radio" name="a2_q3" id="a2_q3__3" value="4 : lecture, deux commandes et décision" data-pourquoi="Le losange est une décision, pas un traitement. Compte les blocs de chaque forme sur l'algorigramme, puis compare à la réponse."><label for="a2_q3__3">4 : lecture, deux commandes et décision</label></div>
 </fieldset></div>
       <div class="assoc"><fieldset class="qcm-groupe" id="a2_q4">
   <legend>À H = 25 % et heure = 23 h, quel chemin la mesure suit-elle ?</legend>
@@ -5016,7 +5016,7 @@ FIN SI</div>
       <p><b>a)</b><br>1 DÉBUT&nbsp;; <br>2 mesurer H et lire l'heure&nbsp;; <br>3 le losange&nbsp;; <br>4 allumer (sur OUI)&nbsp;; <br>5 éteindre (sur NON).<br>Ces numéros repèrent les blocs sur le dessin. Ils ne veulent pas dire « 4, puis 5 » : après le losange, le programme prend <b>un seul</b> des deux chemins.</p>
       <p><b>b) Q1 :</b> c'est <b>une</b> décision sur deux conditions. <br>Deux losanges à la suite donneraient le même comportement, mais ils raconteraient une autre histoire : « d'abord je regarde l'humidité, ensuite l'heure ». <br>Or ici les deux comptent <b>ensemble</b>, et aucune ne passe avant l'autre. <br><b>Q2 :</b> l'absence de FIN est voulue — la flèche qui remonte est la <b>boucle</b>. <br>Un programme de surveillance qui s'arrête est un programme en panne. </p>
       <p></p>
-      <p><b>Q3 :</b> <b>3 rectangles</b> — mesurer, allumer, éteindre. Le losange ne <i>fait</i> rien : il <i>demande</i>. <b>Q4 :</b> la sortie <b>NON</b> : 25 &lt; 40 est vrai, mais 23 h n'est pas entre 6 et 10, et le ET exige que <b>tout</b> soit vrai.</p>
+      <p><b>Q3 :</b> <b>2 rectangles</b> : allumer et éteindre. La lecture du capteur et de l’heure est une entrée : elle est dans un parallélogramme. Le losange ne <i>fait</i> rien : il <i>demande</i>. <b>Q4 :</b> la sortie <b>NON</b> : 25 &lt; 40 est vrai, mais 23 h n'est pas entre 6 et 10, et le ET exige que <b>tout</b> soit vrai.</p>
       <p><b>Q5 :</b> par <b>un seul</b> des deux. <br>Si le losange répond OUI, le programme allume (bloc 4). <br>S'il répond NON, il éteint (bloc 5). <br>Dans les deux cas, il remonte ensuite au bloc 2 : il relit l'humidité et l'heure, et repose la question.</p>
       <p><b>c) Pseudo-code attendu :</b></p>
       <div class="py" data-code-colore="algo">SEUIL = 40
@@ -5031,7 +5031,7 @@ FIN SI</div>
       <p><b>Limite :</b> ce programme décide au moment où il regarde. <br>Il ne sait rien de ce qui s'est passé avant — ni qu'il a plu cette nuit, ni qu'il a déjà arrosé il y a dix minutes. <br>Se souvenir demanderait une <b>mémoire</b>, et c'est exactement ce que l'activité 5 va introduire.</p>
     </details>
     <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs">écrire <code>6 &lt; heure &lt; 10</code> avec des <code>&lt;</code> stricts — à 6 h pile et à 10 h pile, le jardin n'est plus arrosé (Python accepte cette écriture d'un seul trait, beaucoup d'autres langages la refusent : deux comparaisons reliées par ET marchent partout) ; remplacer le ET par un OU, ce qui fait arroser dès que l'UNE des conditions est vraie (donc à 8 h même sur sol trempé) ; compter le losange parmi les traitements ; ajouter un bloc FIN et casser la boucle.</div></details>
-    <div class="retenir"><b>📌 À retenir :</b> un <b>algorigramme</b> se lit de haut en bas, avec trois formes seulement : le <b>terminal</b> commence, le <b>rectangle</b> fait, le <b>losange</b> demande — et le losange a toujours <b>deux</b> sorties. Un <b>ET</b> se place à l'intérieur d'une décision quand les conditions comptent ensemble. « Entre 6 et 10 » se traduit par <b>deux</b> comparaisons reliées par ET, bornes comprises : <code>heure &gt;= 6 ET heure &lt;= 10</code>.</div>
+    <div class="retenir"><b>📌 À retenir :</b> un <b>algorigramme</b> se lit de haut en bas, avec quatre formes ici : le <b>terminal</b> commence, le <b>parallélogramme</b> représente une entrée, le <b>rectangle</b> commande, le <b>losange</b> demande — et le losange a toujours <b>deux</b> sorties. Un <b>ET</b> se place à l'intérieur d'une décision quand les conditions comptent ensemble. « Entre 6 et 10 » se traduit par <b>deux</b> comparaisons reliées par ET, bornes comprises : <code>heure &gt;= 6 ET heure &lt;= 10</code>.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> au moins 5 réponses justes sur 6 — les numéros des blocs comptent pour une, chaque question de lecture pour une — <b>et</b> un pseudo-code qui contient le ET, les deux bornes horaires et les deux actions.</div>
   </div>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s2">Séance 2 — Écrire et tester ›</button></p>
@@ -5172,7 +5172,7 @@ heure = 8
     <div class="exo">
       <h4>a) Retrouver l'algorigramme dans le code</h4>
       <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux" style="max-width:420px;margin:.4rem auto .8rem">
-        <img src="Images/algorigramme_arrosage.svg" alt="Algorigramme de l'arrosage en cinq blocs numérotés : 1 le terminal DÉBUT ; 2 un rectangle « mesurer l'humidité H et lire l'heure » ; 3 un losange « H inférieur à 40 ET heure comprise entre 6 et 10 ? » accompagné d'une bulle de commentaire en pointillés expliquant que le ET vit à l'intérieur de la question ; 4 sur la sortie OUI, un rectangle « allumer la pompe » ; 5 sur la sortie NON, un rectangle « éteindre la pompe » ; les deux chemins se rejoignent et une flèche remonte vers le bloc 2, formant la boucle de surveillance, sans aucun bloc FIN" style="display:block;width:100%;height:auto;background:#fff;border-radius:8px">
+        <img src="Images/algorigramme_arrosage.svg" alt="Algorigramme de l'arrosage en cinq blocs numérotés : 1 le terminal DÉBUT ; 2 un parallélogramme « mesurer l'humidité H et lire l'heure » ; 3 un losange « H inférieur à 40 ET heure comprise entre 6 et 10 ? » accompagné d'une bulle de commentaire en pointillés expliquant que le ET vit à l'intérieur de la question ; 4 sur la sortie OUI, un rectangle « allumer la pompe » ; 5 sur la sortie NON, un rectangle « éteindre la pompe » ; les deux chemins se rejoignent et une flèche remonte vers le bloc 2, formant la boucle de surveillance, sans aucun bloc FIN" style="display:block;width:100%;height:auto;background:#fff;border-radius:8px">
         <figcaption>L'algorigramme de l'activité 2, sous les yeux : cherche dans le code la ligne qui fait chaque bloc. Clique dessus pour l'agrandir.</figcaption>
       </figure>
       <p>Voici le programme de référence, en Python. Chaque question porte sur <b>une</b> ligne.</p>
@@ -5202,7 +5202,7 @@ heure = <span class="num">8</span>
   <div class="qcm-option"><input type="radio" name="a3_q2" id="a3_q2__4" value="à la flèche de retour" data-pourquoi="La boucle, c'est le while. Relis le programme ligne par ligne et cherche laquelle répète sans fin."><label for="a3_q2__4">à la flèche de retour</label></div>
   <div class="qcm-option"><input type="radio" name="a3_q2" id="a3_q2__2" value="au terminal DÉBUT" data-pourquoi="Le début, c'est le haut du programme. Relis le programme ligne par ligne et cherche laquelle répète sans fin."><label for="a3_q2__2">au terminal DÉBUT</label></div>
   <div class="qcm-option"><input type="radio" name="a3_q2" id="a3_q2__1" value="au losange de décision"><label for="a3_q2__1">au losange de décision</label></div>
-  <div class="qcm-option"><input type="radio" name="a3_q2" id="a3_q2__3" value="au rectangle « mesurer »" data-pourquoi="Mesurer, c'est la lecture de H. Relis le programme ligne par ligne et cherche laquelle répète sans fin."><label for="a3_q2__3">au rectangle « mesurer »</label></div>
+  <div class="qcm-option"><input type="radio" name="a3_q2" id="a3_q2__3" value="au parallélogramme « mesurer »" data-pourquoi="Mesurer, c'est la lecture de H. Relis le programme ligne par ligne et cherche laquelle répète sans fin."><label for="a3_q2__3">au rectangle « mesurer »</label></div>
 </fieldset></div>
       <div class="assoc"><fieldset class="qcm-groupe" id="a3_q3" data-melange="1">
   <legend>Que se passe-t-il si on remplace <code>and</code> par <code>or</code> ?</legend>
@@ -5270,7 +5270,7 @@ heure = <span class="num">8</span>
       <summary>📖 Description détaillée de la planche</summary>
       <p><b>En haut, la droite de l'humidité</b> avec le seuil à 40 %. <br>Quatre essais y sont placés : <b>25 %</b> et <b>55 %</b>, francs de part et d'autre, les <b>cas nominaux</b> ; <br>puis <b>39 %</b> et <b>40 %</b>, serrés contre le seuil, les <b>cas frontières</b>. <br>Un point d'humidité les sépare — et c'est le seul essai qui distingue « &lt; <br>40 » de « ≤ 40 ». Les cas nominaux rassurent ; <br>les cas frontières démontrent.</p>
       <p><b>En bas, le tableau d'essais</b> à quatre colonnes : scénario, entrées, résultat ATTENDU, résultat OBSERVÉ. Sol sec le matin (25 / 8 h) → ON ; <br>sol humide (55 / 8 h) → OFF ; <br>sol sec mais la nuit (25 / 23 h) → OFF, parce que l'heure sort de la plage ; <br>et le cas frontière (39 / 7 h) → ON, dont la colonne « observé » reste vide, à remplir pendant l'essai.</p>
-      <p><b>Deux avertissements.</b> La colonne ATTENDU se remplit <b>avant</b> de lancer : remplie après, elle ne prouve plus rien. <br>Et la quatrième famille, celle qu'on oublie toujours, est le <b>cas absurde</b> : que fait le programme si le capteur renvoie 250 % ou −5 % ? Un capteur débranché ne renvoie pas « rien », il renvoie n'importe quoi.</p>
+      <p><b>Deux avertissements.</b> La colonne ATTENDU se remplit <b>avant</b> de lancer : remplie après, elle ne prouve plus rien. <br>Et la quatrième famille, celle qu'on oublie toujours, est le <b>cas absurde</b> : que fait le programme si le capteur renvoie 250 % ou −5 % ? Ce sont des valeurs d’essai hors plage. Une valeur invalide n’identifie pas la panne : il faut vérifier le capteur et les données.</p>
     </details>
 
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c17fff57f51" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Remplis la colonne <b>ATTENDU</b> — <u>avant</u> de toucher au banc.<br>b) Exécute chaque essai au banc d'essai de cette page et note dans <b>OBSERVÉ</b> ce que <b>son écran affiche</b> — même si ce n'est pas ce que tu attendais.<br>c) Réponds aux deux questions de méthode.</div>
@@ -5335,7 +5335,7 @@ heure = <span class="num">8</span>
   <div class="qcm-option"><input type="radio" name="a4_o5" id="a4_o5__1" value="pompe ON" data-pourquoi="Ce n'est pas ce que le banc affiche avec H = 40 et 7 h. Refais l'essai sur la règle « UN seuil », puis lis la première ligne de son écran."><label for="a4_o5__1">pompe ON</label></div>
   <div class="qcm-option"><input type="radio" name="a4_o5" id="a4_o5__2" value="pompe OFF"><label for="a4_o5__2">pompe OFF</label></div>
 </fieldset></td></tr>
-        <tr><td data-label="Essai n° ">6</td><td><b>absurde</b> — capteur débranché</td><td data-label="Entrées : ">H = 250 · 8 h</td>
+        <tr><td data-label="Essai n° ">6</td><td><b>hors plage</b> — valeur injectée</td><td data-label="Entrées : ">H = 250 · 8 h</td>
           <td><fieldset class="qcm-groupe" id="a4_a6" data-melange="1">
   <legend>Essai 6 : quel résultat ATTENDS-tu, avant de lancer ?</legend>
   <div class="qcm-option"><input type="radio" name="a4_a6" id="a4_a6__2" value="le programme s&#x27;arrête avec une erreur" data-pourquoi="250 est un nombre comme un autre : le programme ne plante pas. Compare 250 au seuil du programme, puis relis ce que fait la condition."><label for="a4_a6__2">le programme s'arrête avec une erreur</label></div>
@@ -5349,7 +5349,7 @@ heure = <span class="num">8</span>
   <div class="qcm-option"><input type="radio" name="a4_o6" id="a4_o6__3" value="pompe OFF, avec une alerte à l&#x27;écran" data-pourquoi="Relis les deux lignes de l'écran du banc : y vois-tu un message d'alerte ?"><label for="a4_o6__3">pompe OFF, avec une alerte à l'écran</label></div>
 </fieldset></td></tr>
       </table>
-      <p style="font-size:.9em;color:var(--sub)">Le banc d'essai de cette page accepte la <b>valeur exacte</b>.<br>Tu peux viser 39 puis 40 sans trembler.<br>Pour l'essai 6, écris <b>250</b> : c'est ce que renvoie un capteur débranché. <br>Le banc coche ✔ chaque essai du tableau que tu as réellement exécuté.</p>
+      <p style="font-size:.9em;color:var(--sub)">Le banc d'essai de cette page accepte la <b>valeur exacte</b>.<br>Tu peux viser 39 puis 40 sans trembler.<br>Pour l'essai 6, écris <b>250</b> : c’est la valeur invalide choisie pour cet essai de simulation. <br>Le banc coche ✔ chaque essai du tableau que tu as réellement exécuté.</p>
 
       <h4>c) Deux questions de méthode</h4>
       <div class="assoc"><fieldset class="qcm-groupe" id="a4_m1" data-melange="1">
@@ -5384,7 +5384,7 @@ heure = <span class="num">8</span>
       </table>
       <p>Ici, tes deux colonnes doivent dire la même chose : le programme du banc respecte la règle. <br>Si une ligne diffère, c'est un <b>écart</b>. <br>Un écart se traite toujours de la même façon : on refait l'essai, on relit la règle, puis on cherche qui a tort — la prévision, la manipulation, ou le programme.</p>
       <p><b>c) Q1 :</b> l'essai à 40 pile est le seul qui sépare <code>&lt;</code> de <code>&lt;=</code>. Partout ailleurs, les deux écritures donnent exactement le même résultat — c'est précisément pour cela qu'un jeu de tests sans frontière peut passer au vert sur un programme faux.</p>
-      <p><b>Q2 :</b> le programme <b>n'arrose pas</b>, ce qui est heureux, mais il n'arrose pas <b>pour la mauvaise raison</b> : il croit que la terre est très humide. <br>Il ne signale rien. <br>Or 250 % d'humidité n'existe pas : cette valeur ne dit pas « il pleut », elle dit « le capteur est débranché » — et personne ne le saura. <br>Un bon programme <b>vérifie ses entrées avant de leur faire confiance</b>. <br>C'est le défi technique du bonus.</p>
+      <p><b>Q2 :</b> le programme <b>n'arrose pas</b>, ce qui est heureux, mais il n'arrose pas <b>pour la mauvaise raison</b> : il croit que la terre est très humide. <br>Il ne signale rien. <br>Or 250 % d'humidité n'existe pas : cette valeur ne dit pas « il pleut », elle indique une donnée invalide, sans en établir la cause. <br>Un bon programme <b>vérifie ses entrées avant de leur faire confiance</b>. <br>C'est le défi technique du bonus.</p>
       <p><b>Méthode :</b> un jeu d'essais complet couvre <b>quatre familles</b> — les cas nominaux (ça marche), les cas frontières (le seuil est-il au bon endroit ?), les cas d'exclusion (l'autre condition bloque-t-elle bien ?), les cas absurdes (que fait-on quand l'entrée est impossible ?). <br>Les trois premières familles vérifient ce que le programme <i>doit</i> faire ; la quatrième vérifie ce qu'il fait quand <b>le monde ne se comporte pas comme prévu</b>.</p>
       <p><b>Limite :</b> six essais réussis prouvent que le programme respecte la règle. <br>Ils ne prouvent pas que la <b>règle</b> est bonne : arroser à 39 % d'humidité, est-ce vraiment nécessaire ? Cette question-là n'est pas informatique, elle est agronomique — et elle se pose au jardin, pas à l'écran.</p>
     </details>
@@ -5416,7 +5416,7 @@ heure = <span class="num">8</span>
   <legend>Dans quel sens se lit-il&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="de droite à gauche"><label for="rp3_2__1">de droite à gauche</label></div>
   <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="dans n'importe quel ordre"><label for="rp3_2__2">dans n'importe quel ordre</label></div>
-  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="de haut en bas, avec trois formes : terminal, rectangle, losange"><label for="rp3_2__3">de haut en bas, avec trois formes : terminal, rectangle, losange</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="en suivant les flèches : terminal, parallélogramme, rectangle et losange"><label for="rp3_2__3">en suivant les flèches : terminal, parallélogramme, rectangle et losange</label></div>
   <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="de bas en haut"><label for="rp3_2__4">de bas en haut</label></div>
   </fieldset>
   <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
@@ -6971,7 +6971,7 @@ function bancDecide(H, heure){
 function bancMaj(tracer){
   if(!$("bHum")) return;
   BANC.mode = bancMode();
-  /* une valeur écrite hors de 0–100 (BANC.brut) est donnée telle quelle à la règle : c'est l'essai du capteur débranché */
+  /* une valeur écrite hors de 0–100 (BANC.brut) est donnée telle quelle à la règle : c'est l'essai de la valeur injectée hors plage */
   const H = (BANC.brut !== null) ? BANC.brut : parseInt($("bHum").value, 10);
   const heure = parseInt($("bHeure").value, 10);
   if($("bHumVal"))   $("bHumVal").textContent = H;
@@ -7039,7 +7039,7 @@ if($("bHeure")) $("bHeure").addEventListener("input", ()=>bancMaj(true));
 if($("bHumNum")) $("bHumNum").addEventListener("input", ()=>{
   const v = parseInt($("bHumNum").value, 10);
   if(isNaN(v)) return;
-  /* une humidité hors de 0–100 n'existe pas dans un sol : c'est ce que renvoie un capteur débranché (essai 6 de
+  /* une humidité hors de 0–100 n'existe pas dans un sol : c'est une valeur injectée hors plage (essai 6 de
      l'activité 4). Le banc la donne telle quelle à la règle. Avant le 19/11/2026 il la ramenait à 100 en silence :
      le champ gardait 250, le banc calculait avec 100, et l'essai demandé ne pouvait pas être exécuté (audit). */
   BANC.brut = (v < 0 || v > 100) ? v : null;
@@ -7635,7 +7635,7 @@ const CHECKS = {
     if(ordreJuste) ok++;
     if($("a2_q1").value.startsWith("parce que c'est UNE seule")) ok++;
     if($("a2_q2").value.startsWith("non : le programme boucle")) ok++;
-    if($("a2_q3").value.startsWith("3 :")) ok++;
+    if($("a2_q3").value==="2 actions : allumer et éteindre") ok++;
     if($("a2_q4").value.startsWith("la sortie NON")) ok++;
     if($("a2_q5") && $("a2_q5").value.startsWith("par un seul")) ok++;
     const p = txt("prog1").toLowerCase();
@@ -8845,7 +8845,7 @@ function signale(msg){
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
-<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "distribuer", "pourquoi": "l'information décide, l'énergie obéit : l'ordre arrive toujours sur DISTRIBUER (le relais).", "ancre": "rp-act1", "lien": "l'activité 1, les deux chaînes du jardin"}, {"id": "rp2_2", "bon": "il pose une question, avec toujours deux sorties", "pourquoi": "trois formes : le terminal commence, le rectangle fait, le losange demande — avec toujours deux sorties.", "ancre": "rp-act1", "lien": "l'activité 2, de la règle à l'algorigramme"}], "S3": [{"id": "rp3_1", "bon": "la pompe arrose dès qu'une seule condition est vraie, même à midi", "pourquoi": "and exige que tout soit vrai ; or se contente d'une seule condition : la pompe arroserait à midi dès que le sol est sec.", "ancre": "rp-act2", "lien": "l'activité 3, écrire et exécuter"}, {"id": "rp3_2", "bon": "de haut en bas, avec trois formes : terminal, rectangle, losange", "pourquoi": "un algorigramme se lit de haut en bas ; le terminal commence, le rectangle fait, le losange demande.", "ancre": "rp-act1", "lien": "l'activité 2"}], "S4": [{"id": "rp4_1", "bon": "que le programme a donné l'ordre d'arroser", "pourquoi": "l'écran dit ce que le programme a décidé : un ordre n'est pas un effet. L'eau ne coule que si l'énergie suit, maillon par maillon.", "ancre": "act7", "lien": "l'enquête, POMPE ON et l'eau qui ne coule pas"}, {"id": "rp4_2", "bon": "pour savoir si la frontière 40 est comprise ou non", "pourquoi": "seul un essai sur la frontière distingue « H < 40 » de « H ≤ 40 » : à 39, les deux programmes répondent pareil.", "ancre": "act4", "lien": "l'activité 4, le jeu d'essais"}]}</script>
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "distribuer", "pourquoi": "l'information décide, l'énergie obéit : l'ordre arrive toujours sur DISTRIBUER (le relais).", "ancre": "rp-act1", "lien": "l'activité 1, les deux chaînes du jardin"}, {"id": "rp2_2", "bon": "il pose une question, avec toujours deux sorties", "pourquoi": "trois formes : le terminal commence, le rectangle fait, le losange demande — avec toujours deux sorties.", "ancre": "rp-act1", "lien": "l'activité 2, de la règle à l'algorigramme"}], "S3": [{"id": "rp3_1", "bon": "la pompe arrose dès qu'une seule condition est vraie, même à midi", "pourquoi": "and exige que tout soit vrai ; or se contente d'une seule condition : la pompe arroserait à midi dès que le sol est sec.", "ancre": "rp-act2", "lien": "l'activité 3, écrire et exécuter"}, {"id": "rp3_2", "bon": "en suivant les flèches : terminal, parallélogramme, rectangle et losange", "pourquoi": "un algorigramme se lit de haut en bas ; le terminal commence, le rectangle fait, le losange demande.", "ancre": "rp-act1", "lien": "l'activité 2"}], "S4": [{"id": "rp4_1", "bon": "que le programme a donné l'ordre d'arroser", "pourquoi": "l'écran dit ce que le programme a décidé : un ordre n'est pas un effet. L'eau ne coule que si l'énergie suit, maillon par maillon.", "ancre": "act7", "lien": "l'enquête, POMPE ON et l'eau qui ne coule pas"}, {"id": "rp4_2", "bon": "pour savoir si la frontière 40 est comprise ou non", "pourquoi": "seul un essai sur la frontière distingue « H < 40 » de « H ≤ 40 » : à 39, les deux programmes répondent pareil.", "ancre": "act4", "lien": "l'activité 4, le jeu d'essais"}]}</script>
 <script>
 /* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
 (function(){

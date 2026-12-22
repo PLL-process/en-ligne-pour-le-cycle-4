@@ -491,12 +491,12 @@ const QUESTIONS = [
  ret:"Losange = une question, deux sorties. Rectangle = une action, une suite."},
 
 {c:"C9.1",n:"Compter les traitements",q:"Cet algorigramme contient : DÉBUT, « mesurer H et lire l'heure », le losange, « allumer la pompe », « éteindre la pompe ». Combien compte-t-il de <b>rectangles de traitement</b> ?",
- img:{src:"Images/algorigramme_arrosage.svg",alt:"Algorigramme de l'arrosage : le terminal DÉBUT, un rectangle « mesurer l'humidité H et lire l'heure », un losange « H inférieur à 40 ET heure entre 6 et 10 ? », un rectangle « allumer la pompe » sur la sortie OUI, un rectangle « éteindre la pompe » sur la sortie NON, et une flèche qui remonte vers la mesure sans aucun bloc FIN"},
- o:["5 : tous les blocs","4 : les trois rectangles et le losange","3 : mesurer, allumer, éteindre","2 : allumer et éteindre seulement"],r:2,
- expl:"Le terminal n'est pas un traitement, et le losange non plus : il ne FAIT rien, il DEMANDE. Restent trois rectangles.",
- ex:"Mesurer H et lire l'heure est bien une action — on va chercher deux valeurs.",
+ img:{src:"Images/algorigramme_arrosage.svg",alt:"Algorigramme de l'arrosage : le terminal DÉBUT, un parallélogramme « mesurer l'humidité H et lire l'heure », un losange « H inférieur à 40 ET heure entre 6 et 10 ? », un rectangle « allumer la pompe » sur la sortie OUI, un rectangle « éteindre la pompe » sur la sortie NON, et une flèche qui remonte vers la mesure sans aucun bloc FIN"},
+ o:["5 : tous les blocs","4 : lecture, deux commandes et décision","3 : mesurer, allumer, éteindre","2 : allumer et éteindre seulement"],r:3,
+ expl:"Le terminal n'est pas un traitement, et le losange non plus : il ne FAIT rien, il DEMANDE. Le parallélogramme indique la lecture. Il reste deux rectangles : les deux commandes.",
+ ex:"Mesurer H et lire l’heure revient ici à acquérir deux valeurs : on les représente par une entrée.",
  err:"Compter le losange parmi les traitements : c'est l'erreur la plus fréquente, parce qu'on a l'impression qu'il « fait » le test.",
- d:["Le terminal et le losange ne sont pas des traitements.","Le losange demande, il ne traite pas.","","La mesure est bien un traitement : elle va chercher les entrées."],
+ d:["Le terminal et le losange ne sont pas des traitements.","Le losange décide et le parallélogramme lit les données.","La lecture n’est pas une commande : elle utilise un parallélogramme.",""],
  ret:"Traitement = rectangle. Le losange demande, le terminal borne."},
 
 {c:"C9.1",n:"L'absence de FIN",q:"L'algorigramme de l'arrosage n'a aucun bloc FIN. Est-ce un oubli ?",
@@ -635,9 +635,9 @@ const QUESTIONS = [
  d:["","Recopier l'observé dans l'attendu vide le test de son sens.","Écrit après, le résultat attendu se recopie sur ce qu'on a vu : l'écrire avant, c'est ce qui fait du tableau un test.","Un essai attendu seulement quand ça surprend ne détecte rien : on ne serait plus surpris de rien."],
  ret:"Attendu AVANT, observé PENDANT. L'ordre fait le test."},
 
-{c:"C9.3",n:"Le cas absurde",q:"Le capteur, débranché, renvoie 250 %. Le programme n'arrose pas. Se comporte-t-il bien ?",
+{c:"C9.3",n:"Le cas absurde",q:"Le banc simule une valeur hors plage : 250 %. Le programme n'arrose pas. Se comporte-t-il bien ?",
  o:["oui, parfaitement : il n'arrose pas, c'est ce qu'on veut","oui, car 250 est bien supérieur au seuil de 40","non : il ne signale pas que la mesure est impossible","non : il devrait arroser, 250 étant une valeur extrême"],r:2,
- expl:"Le programme fait la bonne chose pour la mauvaise raison : il croit la terre très humide. Or 250 % n'existe pas — cette valeur ne dit pas « il pleut », elle dit « le capteur est débranché ».",
+ expl:"Le programme fait la bonne chose pour la mauvaise raison : il croit la terre très humide. Or 250 % n'existe pas — cette valeur ne dit pas « il pleut », elle signale une donnée invalide, sans en établir la cause.",
  ex:"On ajoute une <b>garde</b> avant la décision : si H sort de 0-100, afficher « ALERTE CAPTEUR » et ne pas arroser.",
  err:"Croire qu'une valeur absurde fera planter le programme. Elle passe tranquillement dans le test et donne un résultat plausible.",
  d:["Le bon résultat obtenu par hasard n'est pas un bon comportement.","Exact sur le calcul, mais c'est justement le problème : le test réussit sur une mesure fausse.","","Arroser sur une mesure impossible serait pire encore."],
@@ -818,6 +818,13 @@ function restore(){
   const idt=etat.identite||{};
   $("id_nom").value=idt.nom||""; $("id_prenom").value=idt.prenom||""; $("id_classe").value=idt.classe||""; $("id_date").value=idt.date||"";
   $("tSans").checked=!!etat.sansMinuteur;
+  if(!o.figuresJardinV3){
+    const cible=QUESTIONS.findIndex(q=>q.n==="Compter les traitements");
+    const aEu=etat.validees[cible]||etat.reponses[cible]!=null||etat.premiers?.[cible]!=null;
+    if(aEu){etat.reponses[cible]=null;etat.validees[cible]=false;if(etat.premiers)etat.premiers[cible]=null;}
+    etat.figuresJardinV3=true;
+    if(aEu){save();$("savedNote").textContent="Schéma mis à jour : seule la question « Compter les traitements » est à refaire. Les autres réponses sont conservées.";return;}
+  }
   if(etat.tempsMs>0){ $("savedNote").textContent="✔ Progression restaurée : tu peux reprendre où tu t'étais arrêté·e."; }
 }
 
