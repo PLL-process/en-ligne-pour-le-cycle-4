@@ -1,0 +1,35 @@
+{
+ "page": "sequence_5e_C3.1-C3.4_shanghai.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py.",
+ "demonstrations": [
+  {
+   "id": "demo-tri-quatre-exigences",
+   "correction": "4",
+   "titre": "Trier les trois véhicules",
+   "cherche": "quel véhicule respecte les quatre exigences du centre.",
+   "sait": [
+    "Les exigences : 80 kg de charge au moins, 35 km d'autonomie au moins, ruelles à 4 sur 5 au moins, pluie à 3 sur 5 au moins."
+   ],
+   "etapes": [
+    {
+     "fait": "S1, le vélo-cargo : on teste les quatre.",
+     "pourquoi": "Une exigence se passe ou se rate. Il faut les quatre.",
+     "calcul": "120 ≥ 80 ✔ · 55 ≥ 35 ✔ · 5 ≥ 4 ✔ · 3 ≥ 3 ✔"
+    },
+    {
+     "fait": "S2, la fourgonnette.",
+     "pourquoi": "Elle porte beaucoup et va loin. Mais elle est trop large pour le vieux quartier : un seul échec suffit.",
+     "calcul": "650 ≥ 80 ✔ · 210 ≥ 35 ✔ · 2 ≥ 4 ✘"
+    },
+    {
+     "fait": "S3, le robot.",
+     "pourquoi": "Il se faufile très bien. Mais il craint la pluie, et il pleut souvent.",
+     "calcul": "80 ≥ 80 ✔ · 38 ≥ 35 ✔ · 5 ≥ 4 ✔ · 2 ≥ 3 ✘"
+    }
+   ],
+   "resultat": "seul S1, le vélo-cargo, passe les quatre exigences.",
+   "verifie": "les cas limites : S1 a exactement 3 pour la pluie, S3 porte exactement 80 kg. « Au moins » comprend le nombre lui-même : ces deux tests passent."
+  }
+ ],
+ "methodes": []
+}

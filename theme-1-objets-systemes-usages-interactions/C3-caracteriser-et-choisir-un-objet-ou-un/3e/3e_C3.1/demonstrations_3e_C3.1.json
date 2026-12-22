@@ -1,0 +1,41 @@
+{
+ "page": "sequence_3e_C3.1-C3.4_shenzhen.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py.",
+ "demonstrations": [
+  {
+   "id": "demo-combinaison",
+   "correction": "4",
+   "titre": "Comparer un climatiseur seul et trois petites solutions",
+   "cherche": "laquelle fait assez baisser la température, et ce que chacune coûte et consomme en dix ans.",
+   "sait": [
+    "Il faut gagner au moins 9 °C : 41 mesurés, 32 admis.",
+    "S3 : 9 °C, 2 400 € d'achat, 1 850 kWh par an.",
+    "S1, S2, S6 : 2,5, 4 et 5 °C ; 450, 780 et 0 € d'achat ; 0, 310 et −900 kWh par an."
+   ],
+   "etapes": [
+    {
+     "fait": "On vérifie d'abord l'exigence.",
+     "pourquoi": "Une solution qui n'atteint pas 9 °C est écartée, même gratuite.",
+     "calcul": "S3 : 9 ≥ 9, elle passe · S1 + S2 + S6 : 2,5 + 4 + 5 = 11,5 ≥ 9, elle passe aussi"
+    },
+    {
+     "fait": "On compare l'achat.",
+     "pourquoi": "On additionne le prix des trois solutions, car il faut les installer toutes.",
+     "calcul": "450 + 780 + 0 = 1 230 € contre 2 400 €"
+    },
+    {
+     "fait": "On compare l'énergie sur dix ans.",
+     "pourquoi": "On multiplie par 10 la consommation d'une année. Le signe moins veut dire : consommer moins qu'aujourd'hui.",
+     "calcul": "S3 : 10 × 1 850 = 18 500 kWh · les trois : 10 × (0 + 310 − 900) = −5 900 kWh"
+    },
+    {
+     "fait": "On cherche ce que les nombres ne disent pas.",
+     "pourquoi": "S6 retire des machines : des usagers perdent un service. Aucune colonne ne le compte."
+    }
+   ],
+   "resultat": "les trois petites solutions passent l'exigence, coûtent moins et consomment moins. En échange, elles demandent un effort aux usagers.",
+   "verifie": "les baisses de température ne s'additionnent pas parfaitement. Il reste 11,5 − 9 = 2,5 °C de marge : c'est une réserve, à confirmer par une mesure."
+  }
+ ],
+ "methodes": []
+}

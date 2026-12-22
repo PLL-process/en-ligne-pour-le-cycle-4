@@ -4384,6 +4384,21 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <p class="feedback" id="fb2" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète</summary>
+<!-- demonstration-394 « demo-moyenne-propre » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-moyenne-propre" aria-label="La réponse démontrée : Pourquoi deux fausses valeurs changent la moyenne">
+<p class="demo-titre">🧭 Pourquoi deux fausses valeurs changent la moyenne</p>
+<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> la moyenne des mesures, sans les deux valeurs fausses.</p>
+<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Le fichier contient 90 mesures. Leur somme est 2&nbsp;462,7.</li><li>Deux sont manifestement fausses&nbsp;: −4,2 et 251,0.</li></ul></div>
+<ol class="demo-etapes">
+<li><div><p>On calcule d'abord la moyenne avec tout.</p><p class="demo-calcul">2&nbsp;462,7 ÷ 90 ≈ 27,4 µg/m³</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une moyenne, c'est le total partagé en parts égales&nbsp;: la somme, divisée par le nombre de mesures.</p></div></li>
+<li><div><p>On retire les deux fausses valeurs de la somme.</p><p class="demo-calcul">2&nbsp;462,7 − 251,0 + 4,2 = 2&nbsp;215,9</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Elles ne disent rien de l'air. Attention&nbsp;: enlever −4,2, c'est ajouter 4,2.</p></div></li>
+<li><div><p>On retire aussi deux mesures du compte.</p><p class="demo-calcul">90 − 2 = 88</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est l'oubli classique. Il reste 88 mesures, pas 90&nbsp;: on partage entre 88.</p></div></li>
+<li><div><p>On refait le partage.</p><p class="demo-calcul">2&nbsp;215,9 ÷ 88 ≈ 25,2 µg/m³</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La somme et le nombre parlent maintenant des mêmes mesures.</p></div></li>
+</ol>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> 25,2 µg/m³ sans les valeurs fausses, au lieu de 27,4.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> la valeur 251 était très haute&nbsp;: sans elle, la moyenne doit baisser. Elle baisse bien. Dans le tableur, vide les deux cellules&nbsp;: la formule refait ce calcul toute seule.</p>
+</section>
+<!-- demonstration-394 « demo-moyenne-propre » : fin -->
     <p><b>Les quatre anomalies</b>&nbsp;:</p>
     <ol>
       <li><b>Mercredi 11 h&nbsp;: −4,2 µg/m³.</b> Impossible&nbsp;: une concentration est une

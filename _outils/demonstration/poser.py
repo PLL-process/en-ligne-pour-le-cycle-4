@@ -41,7 +41,8 @@ def typo(t):
     bouts = re.split(r"(<[^>]+>|&[a-z#0-9]+;)", t)
     for i, b in enumerate(bouts):
         if not b.startswith("<") and not b.startswith("&"):
-            b = re.sub(r" ([:;?!»])", "\u00a0\\1", b); b = re.sub(r"« ", "«\u00a0", b); bouts[i] = b
+            b = re.sub(r" ([:;?!»])", "\u00a0\\1", b); b = re.sub(r"« ", "«\u00a0", b)
+            b = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "\u00a0", b); bouts[i] = b          # « 1 980 000 » ne se coupe pas en fin de ligne
     return "".join(bouts).replace("\u00a0", "&nbsp;")
 
 
@@ -129,8 +130,8 @@ def placer(s, d, bloc, ou):
         c = re.compile(r'<details class="[^"]*\bcorrection\b[^"]*"[^>]*>\s*<summary[^>]*>.*?</summary>', re.S).search(s, m.end())
         if not c: raise SystemExit("✘ %s : aucune correction après data-check=%s" % (ou, d["correction"]))
         i = c.end()
-        while True:                      # les démonstrations suivantes se rangent après celles déjà posées ici
-            n = re.match(r'\s*<!-- demonstration-394 « ([^»]+) » : début.*?<!-- demonstration-394 « \1 » : fin -->', s[i:], re.S)
+        while True:                      # après « Les réponses, une par une » (questions.py) et les démonstrations déjà posées ici
+            n = re.match(r'\s*<!-- (demonstration|questions)-394 « ([^»]+) » : début.*?<!-- \1-394 « \2 » : fin -->', s[i:], re.S)
             if not n: break
             i += n.end()
         return s[:i] + "\n" + entier + s[i:]

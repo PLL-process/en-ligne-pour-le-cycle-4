@@ -3492,6 +3492,21 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <li><p>Dans un collège de plaine, au climat sec, où l'on répare soi-même, que deviendrait le classement&nbsp;?</p><p>✅ <b>le frein à patins deviendrait le meilleur choix</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Sans pluie ni sel, ses deux défauts disparaissent. Il lui reste ses trois qualités&nbsp;: léger, peu coûteux, facile à réparer.</p></li>
 </ul></section>
 <!-- questions-394 « a3_1 » : fin -->
+<!-- demonstration-394 « demo-lire-tableau » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-lire-tableau" aria-label="La réponse démontrée : Lire le tableau, colonne par colonne">
+<p class="demo-titre">🧭 Lire le tableau, colonne par colonne</p>
+<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> quel frein est premier, et lequel est dernier, dans chaque colonne.</p>
+<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Arrêt sous la pluie&nbsp;: patins 8,9 m · disque 6,4 m · tambour 6,9 m.</li><li>Réparabilité&nbsp;: patins 5/5 · disque 4/5 · tambour 3/5.</li></ul></div>
+<ol class="demo-etapes">
+<li><div><p>On lit le titre de la colonne, et on se demande&nbsp;: vaut-il mieux beaucoup ou peu&nbsp;?</p><p class="demo-calcul">distance, masse, prix&nbsp;: le plus petit gagne · notes sur 5&nbsp;: la plus grande gagne</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est le piège du tableau. Une distance d'arrêt doit être petite, une note doit être grande.</p></div></li>
+<li><div><p>Colonne «&nbsp;arrêt pluie&nbsp;»&nbsp;: on cherche le plus petit nombre.</p><p class="demo-calcul">6,4 < 6,9 < 8,9 → premier&nbsp;: disque, dernier&nbsp;: patins</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> S'arrêter en moins de mètres, c'est éviter l'accident.</p></div></li>
+<li><div><p>Colonne «&nbsp;réparabilité&nbsp;»&nbsp;: on cherche la plus grande note.</p><p class="demo-calcul">5 > 4 > 3 → premier&nbsp;: patins, dernier&nbsp;: tambour</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 5 sur 5 veut dire «&nbsp;très facile à réparer&nbsp;».</p></div></li>
+<li><div><p>On fait de même pour les autres colonnes.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La méthode ne change pas&nbsp;: le sens d'abord, les nombres ensuite.</p></div></li>
+</ol>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> aucun frein n'est premier partout. Chacun gagne quelque part et perd ailleurs.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> si tu as trouvé le même premier dans toutes les colonnes, tu as oublié de regarder le sens de l'une d'elles.</p>
+</section>
+<!-- demonstration-394 « demo-lire-tableau » : fin -->
     <p><b>Deux réponses sont justes</b>, à condition d'être défendues.</p>
     <p><b>Le frein à disque</b>&nbsp;: il s'arrête en 6,4 m sous la pluie, contre 8,9 m pour les
     patins — deux mètres et demi de moins, c'est plus long qu'un vélo. <br>Sa résistance à la

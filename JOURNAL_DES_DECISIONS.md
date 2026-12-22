@@ -47524,3 +47524,26 @@ nombre ne peut que baisser. Le contrôle compte des mots de raison : il ne dit p
 
 **Captures.** Celles des réseaux sont des recadrages de captures déjà faites sur le poste de Pascal. Restent à faire là-bas : l'onglet
 Desktop avec ses icônes, les filtres et le bouton d'avance du mode Simulation, et les écrans de Vittascience, mBlock et draw.io.
+
+## 2026-12-22 — N°394, suite : les réponses une par une, avec leur raison, dans les trois thèmes (Claude, branche `fable/corrections-theme-1`)
+
+**Ce que la mesure a montré.** Sur 1 790 questions à choix des séquences et des ateliers, 823 bonnes réponses n'étaient pas dites dans la
+correction : elle expliquait l'idée, sans que l'élève retrouve sa question. C'est le constat de Pascal, chiffré. Et 140 bonnes réponses de
+billets d'entrée étaient données sans leur raison, alors que chaque mauvaise avait la sienne.
+
+**Ce qui change.** En tête de chaque correction, « 🔎 Les réponses, une par une, et pourquoi » : la question, la bonne réponse, sa raison.
+684 questions, 55 pages. Les 140 réponses de billet portent leur « Pourquoi » (47 pages). Onze démonstrations de calcul dans les neuf
+séquences chiffrées du thème 1. Les raisons sont écrites une par une, avec les valeurs de la page.
+
+**Outils.** `_outils/demonstration/questions.py` (données : `raisons/`), `banc_questions.mjs` : la bonne réponse est celle que la page
+attend, jamais celle de la donnée ; `corriger_billet.py --raisons`. Trois registres qui ne peuvent que baisser.
+
+**Le contrôle rendu plus juste.** Il prenait pour muettes des corrections qui disent « Pas « 44 % » : c'est dix fois trop », et ne voyait pas
+que le tableur est déjà guidé par de vraies captures de LibreOffice Calc (n°32).
+
+**Ce qui reste.** 99 questions d'ateliers des représentations, dont la correction explique avec d'autres mots ; les logiciels non guidés :
+draw.io (Book Train), mBlock et Vittascience (TP mBot2), Vittascience (station, page 3), Filius (3e_C4.7), tableur (3e_C4.3, activité
+freinage de 5e). Les calculs des thèmes 2 et 3 sont à démontrer de la même façon.
+
+**Vu en passant.** `generer_les_quatre_pages.py` (3e_C9.2) ne redonne plus les quatre pages à l'identique, sur `main` aussi : les reprises
+changent de place. Les quatre pages n'ont donc pas été régénérées ici.

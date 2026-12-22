@@ -3451,7 +3451,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
 <ol class="demo-etapes">
 <li><div><p>Avec 2 réseaux, chaque routeur doit connaître 1 autre réseau.</p><p class="demo-calcul">2 × 1 = 2 lignes</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est notre pont&nbsp;: une ligne sur R-MQ, une ligne sur R-NY.</p></div></li>
 <li><div><p>Avec 10 réseaux, chaque routeur doit en connaître 9.</p><p class="demo-calcul">10 × 9 = 90 lignes</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On a 5 fois plus de réseaux, mais 45 fois plus de lignes. Le travail grandit bien plus vite que le réseau.</p></div></li>
-<li><div><p>Avec 100 réseaux&nbsp;: 99 lignes par routeur.</p><p class="demo-calcul">100 × 99 = 9 900 lignes</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Et Internet compte des centaines de milliers de réseaux, avec des pannes tous les jours. Chaque panne oblige à corriger des lignes.</p></div></li>
+<li><div><p>Avec 100 réseaux&nbsp;: 99 lignes par routeur.</p><p class="demo-calcul">100 × 99 = 9&nbsp;900 lignes</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Et Internet compte des centaines de milliers de réseaux, avec des pannes tous les jours. Chaque panne oblige à corriger des lignes.</p></div></li>
 <li><div><p>On conclut&nbsp;: il faut que les routeurs s'échangent leurs lignes tout seuls. Cet échange suit des règles communes&nbsp;: c'est le <b>protocole de routage</b>.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Nécessaire veut dire «&nbsp;impossible sans&nbsp;». Ce n'est pas une question de confort.</p></div></li>
 </ol>
 <p class="demo-res">✅ <b>Résultat&nbsp;:</b> à la main, c'est possible pour 2 réseaux, impossible pour Internet. Le protocole de routage est donc nécessaire.</p>
@@ -3666,7 +3666,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
 <li><div><p>On barre les rues où R-MQ a déjà une prise&nbsp;: 192.168.10 et 10.0.0.</p><p class="demo-calcul">3 − 2 = 1</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Quand on allume une prise avec une adresse, le routeur apprend cette rue tout seul.</p></div></li>
 <li class="avec-image"><div><p>Il reste 192.168.30. On écrit&nbsp;: pour cette rue, passer par 10.0.0.2.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 10.0.0.2 est le seul voisin de R-MQ de l'autre côté du pont.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_route_statique_rmq_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="Images/pt_route_statique_rmq_packet_tracer.png" width="1100" height="617" loading="lazy" alt="La table de R-MQ. Un cadre jaune entoure la ligne 192.168.30.0/24 via 10.0.0.2."><span class="dm-vise" aria-hidden="true" style="left:36%;top:67.3%;width:39%;height:7.5%"></span></a><figcaption>La seule ligne à écrire.</figcaption></figure></li>
 </ol>
-<p class="demo-res">✅ <b>Résultat&nbsp;:</b> une seule ligne&nbsp;: <code>ip route 192.168.30.0 255.255.255.0 10.0.0.2</code>.</p>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> une seule ligne&nbsp;: <code>ip route 192.168.30.0&nbsp;255.255.255.0 10.0.0.2</code>.</p>
 <p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> on lit la commande mot à mot&nbsp;: route IP · vers la rue 192.168.30.0 · avec ce masque · en passant par 10.0.0.2.</p>
 <p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux&nbsp;: illustration générée avec Canva. Le cadre jaune est ajouté par la page.</p>
 </section>

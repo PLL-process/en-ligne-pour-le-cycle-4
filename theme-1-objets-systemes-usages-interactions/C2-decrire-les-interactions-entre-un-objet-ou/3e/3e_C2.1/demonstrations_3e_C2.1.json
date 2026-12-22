@@ -1,0 +1,41 @@
+{
+ "page": "sequence_3e_C2_pekin_borne.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py.",
+ "demonstrations": [
+  {
+   "id": "demo-taux",
+   "correction": "1",
+   "titre": "Calculer un taux d'abandon",
+   "cherche": "quelle part des touristes abandonne, et pourquoi le total de 20 % cache cette part.",
+   "sait": [
+    "Touristes observés : 7, dont 3 abandonnent.",
+    "Toutes les personnes observées : 40, dont 8 abandonnent."
+   ],
+   "etapes": [
+    {
+     "fait": "On écrit la part sous forme de division.",
+     "pourquoi": "Un taux compare une partie à son groupe : ceux qui abandonnent, sur tous les touristes, et non sur les 40 personnes.",
+     "calcul": "3 ÷ 7 ≈ 0,43"
+    },
+    {
+     "fait": "On l'écrit en pourcentage.",
+     "pourquoi": "« Pour cent » veut dire « sur 100 » : on multiplie par 100.",
+     "calcul": "0,43 × 100 = 43 %"
+    },
+    {
+     "fait": "On calcule le taux de tout le monde.",
+     "pourquoi": "C'est le même geste, avec le grand groupe.",
+     "calcul": "8 ÷ 40 = 0,20, soit 20 %"
+    },
+    {
+     "fait": "On compare les groupes entre eux.",
+     "pourquoi": "Le total mélange 14 habitués qui réussissent toujours et 7 touristes qui échouent souvent. Il tombe entre les deux.",
+     "calcul": "habitués 0 % · touristes 43 % · ensemble 20 %"
+    }
+   ],
+   "resultat": "43 % des touristes abandonnent, deux fois plus que la moyenne de 20 %.",
+   "verifie": "on additionne les abandons de chaque groupe : 0 + 1 + 1 + 3 + 3 = 8. On retrouve bien les 8 abandons du total."
+  }
+ ],
+ "methodes": []
+}

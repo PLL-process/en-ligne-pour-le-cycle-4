@@ -6,7 +6,7 @@ Relevé du 22/12/2026 : sur 1 790 questions à choix, 823 bonnes réponses n'ét
 lisait des explications, sans retrouver sa question.
 
 DONNÉE — `_outils/demonstration/raisons/<nom de la page>.json` : {"page": chemin, "questions": [{"id", "question", "reponse",
-"pourquoi"}]}. `id` est celui du champ (fieldset, select) ; `question` et `reponse` sont relevées dans la page par
+"pourquoi", "affiche" (facultatif : la question, plus courte)}]}. `id` est celui du champ (fieldset, select) ; `question` et `reponse` sont relevées dans la page par
 `banc_questions.mjs`, qui vérifie aussi que la réponse écrite est bien celle que la page attend.
 
 POSE — un bloc « Les réponses, une par une, et pourquoi », en tête de la correction qui suit la question :
@@ -42,7 +42,7 @@ def poser(s, j):
         groupes.setdefault(c.end(), []).append(q)
     for i in sorted(groupes, reverse=True):
         L = groupes[i]; n = L[0]["id"]
-        corps = "\n".join('<li><p>%s</p><p>✅ <b>%s</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> %s</p></li>' % (ligne(q["question"]), ligne(q["reponse"]), ligne(q["pourquoi"])) for q in L)
+        corps = "\n".join('<li><p>%s</p><p>✅ <b>%s</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> %s</p></li>' % (ligne(q.get("affiche") or q["question"]), ligne(q["reponse"]), ligne(q["pourquoi"])) for q in L)
         titre = "🔎 Les réponses, une par une, et pourquoi" if len(L) > 1 else "🔎 La réponse, et pourquoi"
         s = s[:i] + '\n<!-- questions-394 « %s » : début (questions.py, donnée raisons/) -->\n<section class="demo dm-questions" id="reponses-%s" aria-label="%s"><p class="demo-titre">%s</p>\n<ul class="dm-q">\n%s\n</ul></section>\n<!-- questions-394 « %s » : fin -->' % (n, n, att(titre[2:]), titre, corps, n) + s[i:]
     st = STYLE % CSS; m = re.search(r'<style id="demonstration-394">.*?</style>', s, re.S)

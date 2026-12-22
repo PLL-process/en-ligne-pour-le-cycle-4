@@ -1,0 +1,41 @@
+{
+ "page": "sequence_5e_C1.1-C1.6_chengdu_air.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py.",
+ "demonstrations": [
+  {
+   "id": "demo-moyenne-propre",
+   "correction": "2",
+   "titre": "Pourquoi deux fausses valeurs changent la moyenne",
+   "cherche": "la moyenne des mesures, sans les deux valeurs fausses.",
+   "sait": [
+    "Le fichier contient 90 mesures. Leur somme est 2 462,7.",
+    "Deux sont manifestement fausses : −4,2 et 251,0."
+   ],
+   "etapes": [
+    {
+     "fait": "On calcule d'abord la moyenne avec tout.",
+     "pourquoi": "Une moyenne, c'est le total partagé en parts égales : la somme, divisée par le nombre de mesures.",
+     "calcul": "2 462,7 ÷ 90 ≈ 27,4 µg/m³"
+    },
+    {
+     "fait": "On retire les deux fausses valeurs de la somme.",
+     "pourquoi": "Elles ne disent rien de l'air. Attention : enlever −4,2, c'est ajouter 4,2.",
+     "calcul": "2 462,7 − 251,0 + 4,2 = 2 215,9"
+    },
+    {
+     "fait": "On retire aussi deux mesures du compte.",
+     "pourquoi": "C'est l'oubli classique. Il reste 88 mesures, pas 90 : on partage entre 88.",
+     "calcul": "90 − 2 = 88"
+    },
+    {
+     "fait": "On refait le partage.",
+     "pourquoi": "La somme et le nombre parlent maintenant des mêmes mesures.",
+     "calcul": "2 215,9 ÷ 88 ≈ 25,2 µg/m³"
+    }
+   ],
+   "resultat": "25,2 µg/m³ sans les valeurs fausses, au lieu de 27,4.",
+   "verifie": "la valeur 251 était très haute : sans elle, la moyenne doit baisser. Elle baisse bien. Dans le tableur, vide les deux cellules : la formule refait ce calcul toute seule."
+  }
+ ],
+ "methodes": []
+}

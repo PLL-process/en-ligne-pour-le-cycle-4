@@ -1,0 +1,40 @@
+{
+ "page": "sequence_5e_C1.2_sainte_luce_freinage.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py.",
+ "demonstrations": [
+  {
+   "id": "demo-lire-tableau",
+   "correction": "3",
+   "titre": "Lire le tableau, colonne par colonne",
+   "cherche": "quel frein est premier, et lequel est dernier, dans chaque colonne.",
+   "sait": [
+    "Arrêt sous la pluie : patins 8,9 m · disque 6,4 m · tambour 6,9 m.",
+    "Réparabilité : patins 5/5 · disque 4/5 · tambour 3/5."
+   ],
+   "etapes": [
+    {
+     "fait": "On lit le titre de la colonne, et on se demande : vaut-il mieux beaucoup ou peu ?",
+     "pourquoi": "C'est le piège du tableau. Une distance d'arrêt doit être petite, une note doit être grande.",
+     "calcul": "distance, masse, prix : le plus petit gagne · notes sur 5 : la plus grande gagne"
+    },
+    {
+     "fait": "Colonne « arrêt pluie » : on cherche le plus petit nombre.",
+     "pourquoi": "S'arrêter en moins de mètres, c'est éviter l'accident.",
+     "calcul": "6,4 < 6,9 < 8,9 → premier : disque, dernier : patins"
+    },
+    {
+     "fait": "Colonne « réparabilité » : on cherche la plus grande note.",
+     "pourquoi": "5 sur 5 veut dire « très facile à réparer ».",
+     "calcul": "5 > 4 > 3 → premier : patins, dernier : tambour"
+    },
+    {
+     "fait": "On fait de même pour les autres colonnes.",
+     "pourquoi": "La méthode ne change pas : le sens d'abord, les nombres ensuite."
+    }
+   ],
+   "resultat": "aucun frein n'est premier partout. Chacun gagne quelque part et perd ailleurs.",
+   "verifie": "si tu as trouvé le même premier dans toutes les colonnes, tu as oublié de regarder le sens de l'une d'elles."
+  }
+ ],
+ "methodes": []
+}
