@@ -509,7 +509,7 @@ const QUESTIONS = [
  ret:"Un système qui surveille boucle. La flèche de retour EST une instruction."},
 
 {c:"C9.1",n:"Suivre un chemin",q:"Avec cette règle, l'essai 3 donne H = 25 % et 23 h. Quelle branche suit-il ?",
- img:{src:"Images/doc_regle_essais_arrosage.svg",alt:"La règle d'arrosage, ligne par ligne : SEUIL = 40 ; lire humidité → H ; lire heure → heure ; SI H < SEUIL ET heure >= 6 ET heure <= 10 ALORS ; allumer pompe ; SINON ; éteindre pompe ; FIN SI. Le tableau de six essais : Essai 1, sol sec, le matin : H = 25, 8 h. Essai 2, sol humide, le matin : H = 55, 8 h. Essai 3, sol sec, mais la nuit : H = 25, 23 h. Essai 4, frontière — juste sous le seuil : H = 39, 7 h. Essai 5, frontière — sur le seuil pile : H = 40, 7 h. Essai 6, absurde — capteur débranché : H = 250, 8 h. Le document ne dit pas ce que fait la pompe."},
+ img:{src:"Images/doc_regle_essais_arrosage.svg",alt:"La règle d'arrosage, ligne par ligne : SEUIL = 40 ; lire humidité → H ; lire heure → heure ; SI H < SEUIL ET heure >= 6 ET heure <= 10 ALORS ; allumer pompe ; SINON ; éteindre pompe ; FIN SI. Le tableau de six essais : Essai 1, sol sec, le matin : H = 25, 8 h. Essai 2, sol humide, le matin : H = 55, 8 h. Essai 3, sol sec, mais la nuit : H = 25, 23 h. Essai 4, frontière — juste sous le seuil : H = 39, 7 h. Essai 5, frontière — sur le seuil pile : H = 40, 7 h. Essai 6, hors plage — valeur injectée : H = 250, 8 h. Le document ne dit pas ce que fait la pompe."},
  o:["la branche ALORS : la terre est sèche, cela suffit","aucune : le programme s'arrête faute de réponse","la branche SINON : le ET exige toutes les conditions","les deux branches, l'une après l'autre"],r:2,
  expl:"25 &lt; 40 est vrai, mais 23 &lt;= 10 est faux. Avec un ET, il suffit d'une condition fausse pour que tout soit faux : la pompe reste éteinte.",
  ex:"C'est le scénario « sol sec, mais la nuit » du tableau d'essais — celui que les élèves prédisent le plus souvent à l'envers.",
@@ -560,11 +560,11 @@ const QUESTIONS = [
  ret:"En Python, l'indentation n'est pas de la mise en page : c'est la structure du programme."},
 
 {c:"C9.2",n:"= et ==",q:"Quelle différence entre <code>=</code> et <code>==</code> dans un programme ?",
- o:["= sert pour les nombres, == pour les textes","== range une valeur, = compare deux valeurs","aucune : c'est une simple question de style","= range une valeur, == compare et répond vrai ou faux"],r:3,
+ o:["= sert pour les nombres, == pour les textes","== range une valeur, = compare deux valeurs","= range une valeur, == compare et répond vrai ou faux","aucune : c'est une simple question de style"],r:2,
  expl:"L'un <b>affecte</b>, l'autre <b>interroge</b>. Le premier change l'état du programme ; le second ne change rien, il produit une réponse.",
  ex:"<code>seuil = 40</code> range 40 dans seuil. <code>if H == 40:</code> demande si H vaut 40.",
  err:"Écrire <code>if H = 40:</code>. Selon le langage, cela déclenche une erreur ou — bien pire — écrase la valeur de H sans prévenir.",
- d:["Les deux opérateurs fonctionnent avec tous les types.","C'est l'inverse : = range une valeur dans une variable, == compare deux valeurs.","Les deux font des choses opposées.",""],
+ d:["Les deux opérateurs fonctionnent avec tous les types.","C'est l'inverse : = range une valeur dans une variable, == compare deux valeurs.","","Les deux font des choses opposées."],
  ret:"= affecte (je range), == compare (je demande)."},
 
 {c:"C9.2",n:"Blocs et texte",q:"En mode mixte, on construit le programme en blocs et le Python s'écrit à côté. Quel est l'intérêt de faire les deux ?",
@@ -610,7 +610,7 @@ const QUESTIONS = [
 
 /* ═══════════════ 4e_C9.3 — Réaliser et mettre au point ═══════════════ */
 {c:"C9.3",n:"Ce que prouve un essai",q:"Avec cette règle, les essais 1 et 2 donnent le bon résultat. Qu'a-t-on prouvé ?",
- img:{src:"Images/doc_regle_essais_arrosage.svg",alt:"La règle d'arrosage, ligne par ligne : SEUIL = 40 ; lire humidité → H ; lire heure → heure ; SI H < SEUIL ET heure >= 6 ET heure <= 10 ALORS ; allumer pompe ; SINON ; éteindre pompe ; FIN SI. Le tableau de six essais : Essai 1, sol sec, le matin : H = 25, 8 h. Essai 2, sol humide, le matin : H = 55, 8 h. Essai 3, sol sec, mais la nuit : H = 25, 23 h. Essai 4, frontière — juste sous le seuil : H = 39, 7 h. Essai 5, frontière — sur le seuil pile : H = 40, 7 h. Essai 6, absurde — capteur débranché : H = 250, 8 h. Le document ne dit pas ce que fait la pompe."},
+ img:{src:"Images/doc_regle_essais_arrosage.svg",alt:"La règle d'arrosage, ligne par ligne : SEUIL = 40 ; lire humidité → H ; lire heure → heure ; SI H < SEUIL ET heure >= 6 ET heure <= 10 ALORS ; allumer pompe ; SINON ; éteindre pompe ; FIN SI. Le tableau de six essais : Essai 1, sol sec, le matin : H = 25, 8 h. Essai 2, sol humide, le matin : H = 55, 8 h. Essai 3, sol sec, mais la nuit : H = 25, 23 h. Essai 4, frontière — juste sous le seuil : H = 39, 7 h. Essai 5, frontière — sur le seuil pile : H = 40, 7 h. Essai 6, hors plage — valeur injectée : H = 250, 8 h. Le document ne dit pas ce que fait la pompe."},
  o:["que le programme est correct : deux essais réussis suffisent","qu'il se comporte bien LOIN du seuil, et rien de plus","qu'il n'y a plus besoin de tester d'autres valeurs","que le capteur d'humidité fonctionne correctement"],r:1,
  expl:"25 et 55 sont des <b>cas nominaux</b> : ils rassurent, mais ils ne testent pas l'endroit où les programmes se trompent. Le seuil reste entièrement non vérifié.",
  ex:"Un programme qui teste <code>H &lt; 30</code> au lieu de <code>H &lt; 40</code> passerait ces deux essais sans broncher.",

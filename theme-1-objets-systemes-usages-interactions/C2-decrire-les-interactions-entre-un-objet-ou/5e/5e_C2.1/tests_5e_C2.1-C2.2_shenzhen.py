@@ -6,6 +6,7 @@
 À lancer depuis le dossier du lot. Les chemins sont relatifs à ce dossier.
 """
 from playwright.sync_api import sync_playwright
+import re
 import pathlib
 import sys
 
@@ -76,6 +77,25 @@ TRANSF_OK = ("L'air salin change : il attaque les métaux, il faut revoir les ma
              "La pluie change : elle est bien plus intense, l'inclinaison ne suffit plus.\n"
              "Le cyclone apparaît : il faut pouvoir démonter ou arrimer la station.")
 
+def choisir(pg, champ, valeur):
+    """Un menu posé dans un schéma est maintenant servi par la réserve d'étiquettes : toucher la case, puis l'étiquette.
+    Si le champ n'a pas de réserve (téléphone, papier, menu simple), on choisit dans le menu, comme avant."""
+    cible = '[data-reserve-cible="%s"]' % champ.lstrip("#")
+    if pg.locator(cible).count() and pg.locator(cible).is_visible():
+        texte = pg.evaluate("([c, v]) => [...document.querySelector(c).options].find(o => o.value === v).text.trim()", [champ, valeur])
+        if pg.input_value(champ) == valeur: return
+        pg.click(cible)
+        racine = pg.locator(cible).locator("xpath=ancestor::*[.//button[contains(@class,'re-etiquette')]][1]")
+        if not valeur:
+            racine.locator("button.re-effacer").click()   # « choisir » = vider la case
+            assert pg.input_value(champ) == ""
+            return
+        racine.locator("button.re-etiquette").filter(has_text=re.compile("^\\s*" + re.escape(texte) + "\\s*$")).first.click()
+        assert pg.input_value(champ) == valeur, (champ, valeur, texte)
+    else:
+        pg.select_option(champ, valeur)
+
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={"width": 1280, "height": 900})
@@ -104,8 +124,13 @@ with sync_playwright() as p:
     t("bandeau de tâches affiché (n°30)",
       "Séance 1" in pg.inner_text("#tachesBandeau"))
 
-    n_ta = pg.eval_on_selector_all("textarea", "a=>a.length")
+    n_ta = pg.evaluate("document.querySelectorAll(\'textarea\').length")
     n_et = pg.eval_on_selector_all("details.etayage", "a=>a.length")
+    # L'exercice « Mon premier raisonnement, puis ma révision » (#preuve-t1) vit dans un composant isolé (shadow DOM) que
+    # Playwright traverse : ses deux zones ont leur aide propre — indice, puis démarche avec un début de phrase.
+    aide = pg.evaluate("""() => { const v = (document.getElementById('preuve-t1') || {}).shadowRoot; if (!v) return null;
+      return [v.querySelectorAll('textarea').length, !!v.querySelector('#aide #indice').textContent.trim(), !!v.querySelector('#aide #methode').textContent.trim()]; }""")
+    t("exercice avant / après : ses deux zones ont un indice et une démarche (n°31)", aide in (None, [2, True, True]), str(aide))
     t("chaque zone de rédaction a sa version étayée (n°31)",
       # Le nombre de zones a changé avec les exercices incrustés du vélo-cargo (24/10/2026) :
       # on vérifie la règle (une version étayée par zone), plus un compte figé.
@@ -162,11 +187,16 @@ with sync_playwright() as p:
     t("c) exercice 1 : cinq interacteurs extérieurs acceptés",
       "Tout est juste" in pg.inner_text("#pv_5e_e1 .retour"))
     # c) exercice 3 — compléter le diagramme pieuvre ; le choix s'écrit dans le schéma
-    pg.check('#pv_5e_e3 input[name="pv_5e_e3__b1"][value="les enfants"]')
+    # depuis la règle n°386, on complète DANS le schéma : toucher la case, puis l'étiquette (les boutons radio sont masqués)
+    def poser(case, etiquette):
+        pg.click('#pv_5e_e3 .sac-case[data-case="%s"]' % case)
+        pg.click('#pv_5e_e3 .sac-lab[data-v="%s"]' % etiquette)
+    poser("pv-b1", "les enfants")
     t("c) exercice 3 : le mot choisi s'écrit dans la bulle du schéma",
-      "les enfants" in pg.text_content("#pv-b1"))
-    pg.check('#pv_5e_e3 input[name="pv_5e_e3__b2"][value="les courses"]')
-    pg.check('#pv_5e_e3 input[name="pv_5e_e3__b3"][value="la route en pente"]')
+      "les enfants" in pg.text_content("#pv-b1")
+      and pg.is_checked('#pv_5e_e3 input[name="pv_5e_e3__b1"][value="les enfants"]'))
+    poser("pv-b2", "les courses")
+    poser("pv-b3", "la route en pente")
     pg.check('#pv_5e_e3 input[name="pv_5e_e3__intrus"][value="pieces"]')
     pg.check('#pv_5e_e3 input[name="pv_5e_e3__fp"][value="service"]')
     pg.check('#pv_5e_e3 input[name="pv_5e_e3__fc_0"][value="pente"]')
@@ -317,7 +347,7 @@ with sync_playwright() as p:
     ok_retours = True
     for cid, c in BAC["a"].items():
         for v in pg.eval_on_selector_all("#%s option" % cid, "l=>l.map(o=>o.value).filter(Boolean)"):
-            pg.select_option("#" + cid, v)
+            choisir(pg, "#" + cid, v)
             pg.click('[data-bac="a"]')
             vd = pg.inner_text("#%s_verdict" % cid)
             attendu = c["ok"] if v == c["bonne"] else (c["retours"].get(v) or LEURRES[v])
@@ -325,7 +355,7 @@ with sync_playwright() as p:
                 ok_retours = False
                 print("   a)", cid, v, "→", vd[:80])
     t("a) chaque question fausse a son propre retour, écrit sous le dessin avec son repère ; la bonne est marquée ✔ juste", ok_retours)
-    pg.select_option("#bac_a_hg", "a_qui"); pg.select_option("#bac_a_hd", "prix"); pg.select_option("#bac_a_bas", "but")
+    choisir(pg, "#bac_a_hg", "a_qui"); choisir(pg, "#bac_a_hd", "prix"); choisir(pg, "#bac_a_bas", "but")
     t("a) le choix s'écrit en entier dans le menu, et, en miroir, à la place de la question dans le dessin",
       pg.inner_text("#bac_a .hg .menu-vu") == "À qui le produit rend-il service ?"
       and pg.evaluate(JS_MIROIR, "bac_a_hg") == "À qui le produit rend-il service ?")
@@ -340,7 +370,7 @@ with sync_playwright() as p:
       and pg.inner_text("#bac_a .hd .bac-marque-case") == "✘"
       and pg.evaluate("getComputedStyle(document.querySelector('#bac_a .hg .menu-case')).borderTopColor") == "rgb(22, 101, 52)"
       and pg.inner_text("#bac_a .hg .bac-marque-case") == "✔")
-    pg.select_option("#bac_a_hd", "sur_quoi")
+    choisir(pg, "#bac_a_hd", "sur_quoi")
     t("a) changer de réponse efface le retour périmé de la case",
       pg.inner_text("#bac_a_hd_verdict") == "")
     pg.click('[data-bac="a"]')
@@ -355,7 +385,7 @@ with sync_playwright() as p:
     ok_m, n_m = True, 0
     for cid, c in BAC["m"].items():
         for v in pg.eval_on_selector_all("#%s option" % cid, "l=>l.map(o=>o.value).filter(Boolean)"):
-            pg.select_option("#" + cid, v)
+            choisir(pg, "#" + cid, v)
             pg.click('[data-bac="m"]')
             vd = pg.inner_text("#%s_verdict" % cid)
             attendu = c["ok"] if v == c["bonne"] else c["retours"][v]
@@ -364,13 +394,13 @@ with sync_playwright() as p:
                 ok_m = False
                 print("   m)", cid, v, "→", vd[:80])
     t("a) second temps : chaque mot faux a son retour propre à sa case (%d retours), chaque bon mot le sien" % n_m, ok_m and n_m == 24)
-    pg.select_option("#bac_m_qui", "ach"); pg.select_option("#bac_m_quoi", "mat"); pg.select_option("#bac_m_objet", "prod"); pg.select_option("#bac_m_but", "ft")
+    choisir(pg, "#bac_m_qui", "ach"); choisir(pg, "#bac_m_quoi", "mat"); choisir(pg, "#bac_m_objet", "prod"); choisir(pg, "#bac_m_but", "ft")
     pg.click('[data-bac="m"]')
     t("a) second temps : les pièges sont réfutés — l'acheteur n'est pas l'utilisateur, le matériau n'est pas la matière d'œuvre, "
       "la fonction technique n'est pas la fonction d'usage",
       "acheteur" in pg.inner_text("#bac_m_qui_verdict").lower() and "matière d'œuvre" in pg.inner_text("#bac_m_quoi_verdict")
       and "fonction d'usage" in pg.inner_text("#bac_m_but_verdict") and pg.inner_text("#bac_m_retour").startswith("1 / 4"))
-    pg.select_option("#bac_m_qui", "util"); pg.select_option("#bac_m_quoi", "mo"); pg.select_option("#bac_m_but", "fonc")
+    choisir(pg, "#bac_m_qui", "util"); choisir(pg, "#bac_m_quoi", "mo"); choisir(pg, "#bac_m_but", "fonc")
     t("a) second temps : le mot choisi s'écrit aussi dans sa case (miroir), le produit en italique",
       pg.evaluate(JS_MIROIR, "bac_m_quoi") == "Matière d'œuvre" and pg.evaluate(JS_MIROIR, "bac_m_objet") == "Produit")
     pg.click('[data-bac="m"]')
@@ -400,7 +430,7 @@ with sync_playwright() as p:
     ok_retours = True
     for cid, c in BAC["c"].items():
         for v in pg.eval_on_selector_all("#%s option" % cid, "l=>l.map(o=>o.value).filter(Boolean)"):
-            pg.select_option("#" + cid, v)
+            choisir(pg, "#" + cid, v)
             pg.click('[data-bac="c"]')
             vd = pg.inner_text("#%s_verdict" % cid)
             attendu = c["ok"] if v == c["bonne"] else c["retours"][v]
@@ -416,14 +446,14 @@ with sync_playwright() as p:
       and pg.inner_text("#bac_c_quoi_verdict").startswith("② Sur quoi agit-il ?")
       and pg.inner_text("#bac_c_but_verdict").startswith("③ Dans quel but ?")
       and [tuple(x) for x in pg.evaluate(JS_GABARIT, "bac_c")["e"]] == GABARIT["ellipse"])
-    pg.select_option("#bac_c_but", "verrouiller")
+    choisir(pg, "#bac_c_but", "verrouiller")
     pg.click('[data-bac="c"]')
     t("c) le piège central : « verrouiller le vélo » est refusé comme fonction technique, renvoyé à la fonction d'usage",
       "fonction technique" in pg.inner_text("#bac_c_but_verdict") and "fonction d'usage" in pg.inner_text("#bac_c_but_verdict"))
     t("c) l'encadré À retenir dit la fonction d'usage, mot pour mot",
       "écrite avec un verbe à l'infinitif et sans solution, est la fonction d'usage de l'objet : le service qu'il rend à l'usager"
       in pg.inner_text("#activite-bac-suite").replace(" ", " "))
-    pg.select_option("#bac_c_qui", "usager"); pg.select_option("#bac_c_quoi", "velo"); pg.select_option("#bac_c_but", "service")
+    choisir(pg, "#bac_c_qui", "usager"); choisir(pg, "#bac_c_quoi", "velo"); choisir(pg, "#bac_c_but", "service")
     pg.click('[data-bac="c"]')
     t("c) la bête à cornes de la station juste : 3 / 3", pg.inner_text("#bac_c_retour").startswith("✔ 3 / 3"))
 
@@ -565,11 +595,11 @@ with sync_playwright() as p:
                    "return [...document.querySelectorAll('#'+id+' .bac-ctrl')].every(c=>{const r=c.getBoundingClientRect(), e=c.querySelector('.bac-etiquette'),"
                    "m=c.querySelector('.menu-case,input,textarea').getBoundingClientRect();"
                    "return r.top>=s.bottom-1 && e.getBoundingClientRect().width>40 && m.height>=44 && m.right<=innerWidth;});})"))
-    ptl.select_option("#bac_c_qui", "usager")
+    choisir(ptl, "#bac_c_qui", "usager")
     t("390 px : le choix s'écrit dans sa forme, en miroir",
       ptl.evaluate(JS_MIROIR, "bac_c_qui") == "l'usager, cycliste abonné ou touriste"
       and ptl.evaluate("getComputedStyle(document.querySelector('.bac-miroir[data-pour=\"bac_c_qui\"]')).display") != "none")
-    ptl.select_option("#bac_c_qui", "")
+    choisir(ptl, "#bac_c_qui", "")
     ptl.click("#tab-s3"); ptl.wait_for_timeout(150)
     t("390 px, séance 2 : aucun défilement de côté", ptl.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0)
     rang = ptl.evaluate("(()=>{const r=document.querySelector('#entourer img').getBoundingClientRect();"

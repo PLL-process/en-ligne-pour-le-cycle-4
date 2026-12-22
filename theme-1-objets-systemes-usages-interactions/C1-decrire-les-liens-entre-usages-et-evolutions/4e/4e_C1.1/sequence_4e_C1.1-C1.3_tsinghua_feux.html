@@ -4994,7 +4994,7 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
     const n=btn.dataset.check, r=CHECKS[n](), fb=$("fb"+n), ratio=r.score/r.total;
     let msg = r.score + " / " + r.total + (n==="0" ? " réponses justes." : (n==="5"||n==="6") ? (r.total>1 ? " exercices réussis." : " exercice réussi.") : " points validés.");
     // Le billet d'entrée n'est ni noté ni commenté comme une activité : il oriente (règle n°26).
-    if(r.relecture){ fb.className="feedback show" + (r.score>=4 ? " ok" : " mixte"); msg=r.score+" / "+r.total+" réponses à choix justes."; }
+    if(r.relecture){ fb.className="feedback show" + (r.valide ? " ok" : " mixte"); msg=r.score+" / "+r.total+" réponses à choix justes."; }
     else if(n==="0"){ fb.className="feedback show" + (r.valide ? " ok" : ""); }
     // Les activités 5 et 6 n'ont pas d'aide ni de correction à elles : chacun de leurs exercices porte les siennes.
     else if(r.valide){ fb.className="feedback show ok"; msg += " " + ENC_OK[r.score%3] + ((n==="5"||n==="6") ? " Si ce n'est pas déjà fait, ouvre la correction de chaque exercice : elle dit pourquoi, et c'est ce qui se retient." : " Ouvre la correction : elle contient le corrigé complet, à comparer au tien."); }

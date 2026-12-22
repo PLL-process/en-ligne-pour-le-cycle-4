@@ -3632,87 +3632,6 @@ body.ms .sac-reserve{--sac-bas:84px}
     <style>body:not(.ms) .lamp-blocs-R.mission-ref{display:none}body.ms .lamp-blocs-R.page-ref{display:none}.lamp-local-ref{margin:.5rem 0;border:1px solid var(--border,#46607d);border-radius:.7rem;padding:.25rem .6rem}.lamp-local-ref summary{min-height:44px;display:flex;align-items:center;font-size:.95rem;cursor:pointer;color:inherit}.lamp-local-ref summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}.lamp-local-ref.zoomed figure img{min-width:700px}.lamp-local-ref:not(.zoomed) .lamp-zoom-note{display:none}.lamp-local-ref figure:focus-visible{outline:2px solid currentColor}.lamp-zoom{min-height:44px}@media print{.lamp-local-ref{display:none!important}}</style><script>document.addEventListener("click",function(e){const b=e.target.closest("[data-lamp-zoom]");if(!b)return;const d=b.closest(".lamp-local-ref");const z=d.classList.toggle("zoomed");b.setAttribute("aria-pressed",String(z));b.textContent=z?"↔ Réduire le programme":"🔍 Agrandir le programme";});</script>
     <figure class="figure lamp-blocs-R mission-ref" style="max-width:680px;margin:12px auto;text-align:center"><img src="Images/programme_blocs_lampadaire.svg" alt="Programme par blocs du lampadaire, avec ses paramètres et ses conditions." style="width:100%;height:auto;display:block"><figcaption>Document de travail : le programme par blocs, à lire de haut en bas.</figcaption></figure>
     <div class="exo">
-      <h4>d) Chaque étape a sa forme — l'algorigramme du lampadaire</h4>
-      <p>Un algorithme se DESSINE aussi. Dans un algorigramme, chaque famille d'étapes a sa forme&nbsp;: associe.</p>
-      <div class="sac" data-sac='{"cases": {"c-ag1": "ag1", "c-ag2": "ag2", "c-ag3": "ag3", "c-ag4": "ag4"}, "propres": true}'>
-        <figure class="algo-c61">
-          <svg class="algo-a-trouver" viewBox="0 0 840 712" role="img" aria-labelledby="ag-svg-t ag-svg-d">
-            <title id="ag-svg-t">L'algorigramme du lampadaire, formes à trouver</title>
-            <desc id="ag-svg-d">Les étapes du programme, de haut en bas, toutes dans des cadres en pointillés : Début ; Mesurer la luminosité ambiante (case 1, sa forme) ; Luminosité inférieure à 30 lux, il fait nuit ? (case 2) ; si non, à droite, Éteindre la lampe ; si oui, Passage détecté ? ; si non, à droite, Veille à 30 % (case 3) ; si oui, Pleine puissance pendant 5 secondes. Les trois actions mènent à la case 4 : que faire ensuite, pour recommencer ?</desc>
-            <defs><marker id="ag-fl" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9bbefc"/></marker></defs>
-            <rect class="etape" x="270" y="34" width="160" height="46" rx="14"/><text x="350" y="57">Début</text>
-            <path class="trait" d="M350 80V118"/>
-            <rect class="etape" x="230" y="120" width="240" height="64" rx="14"/><text x="350" y="141">Mesurer la luminosité</text><text x="350" y="164">ambiante</text>
-            <path class="lien" d="M200 152H230"/>
-            <text class="num" x="12" y="102">① sa forme ?</text>
-            <rect id="c-ag1" class="case" x="10" y="114" width="190" height="76" rx="8"/>
-            <path class="trait" d="M350 184V222"/>
-            <rect class="etape" x="220" y="224" width="260" height="84" rx="14"/><text x="350" y="256">Luminosité &lt; 30 lux ?</text><text class="petit" x="350" y="282">(il fait nuit ?)</text>
-            <path class="lien" d="M200 266H220"/>
-            <text class="num" x="12" y="226">② sa forme ?</text>
-            <rect id="c-ag2" class="case" x="10" y="238" width="190" height="56" rx="8"/>
-            <path class="trait" d="M480 266H558"/><text class="sortie non" x="519" y="254">NON</text>
-            <rect class="etape" x="560" y="236" width="240" height="60" rx="14"/><text x="680" y="266">Éteindre la lampe</text>
-            <path class="trait" d="M350 308V354"/><text class="sortie oui" x="372" y="332">OUI</text>
-            <rect class="etape" x="220" y="356" width="260" height="70" rx="14"/><text x="350" y="391">Passage détecté ?</text>
-            <path class="trait" d="M480 391H558"/><text class="sortie non" x="519" y="379">NON</text>
-            <rect class="etape" x="560" y="361" width="240" height="60" rx="14"/><text x="680" y="391">Veille à 30 %</text>
-            <path class="lien" d="M680 421V446"/>
-            <text class="num" x="590" y="462">③ sa forme ?</text>
-            <rect id="c-ag3" class="case" x="590" y="474" width="190" height="76" rx="8"/>
-            <path class="trait" d="M350 426V468"/><text class="sortie oui" x="372" y="450">OUI</text>
-            <rect class="etape" x="230" y="470" width="240" height="64" rx="14"/><text x="350" y="492">Pleine puissance</text><text x="350" y="515">pendant 5 s</text>
-            <path class="trait sans" d="M800 266H820V590H350"/>
-            <path class="trait sans" d="M800 391H820"/>
-            <path class="trait" d="M350 534V624"/>
-            <circle class="jonction" cx="350" cy="590" r="5"/>
-            <text class="num" x="12" y="660">④ Et ensuite,</text><text class="num" x="12" y="684">pour recommencer ?</text>
-            <rect id="c-ag4" class="case" x="230" y="626" width="240" height="76" rx="8"/>
-          </svg>
-          <figcaption>Le programme du lampadaire, toutes formes effacées : touche une case en pointillés, puis la forme qui lui va.</figcaption>
-        </figure>
-        <div class="sac-questions">
-      <fieldset class="qcm-groupe" id="ag1" data-melange="1">
-  <legend>Avec quoi dessine-t-on « Mesurer la luminosité ambiante » ?</legend>
-  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__2" value="◇ un losange (décision)" data-pourquoi="Un losange pose une question à deux sorties, OUI ou NON : mesurer n'est pas une question."><label for="ag1__2">◇ un losange (décision)</label></div>
-  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__1" value="▱ un parallélogramme (entrée)"><label for="ag1__1">▱ un parallélogramme (entrée)</label></div>
-  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__3" value="⬭ une ellipse (début/fin)" data-pourquoi="L'ellipse marque seulement le début ou la fin : mesurer est une étape du milieu."><label for="ag1__3">⬭ une ellipse (début/fin)</label></div>
-  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__4" value="▭ un rectangle (calcul, attente)" data-pourquoi="Un rectangle, c'est ce que la carte fait en elle-même : ici, une valeur arrive du capteur."><label for="ag1__4">▭ un rectangle (calcul, attente)</label></div>
-</fieldset>
-      <fieldset class="qcm-groupe" id="ag2" data-melange="1">
-  <legend>Avec quoi dessine-t-on « SI la luminosité est inférieure au seuil… » ?</legend>
-  <div class="qcm-option"><input type="radio" name="ag2" id="ag2__3" value="⬭ une ellipse (début/fin)" data-pourquoi="L'ellipse marque seulement le début ou la fin : ici, le programme pose une question."><label for="ag2__3">⬭ une ellipse (début/fin)</label></div>
-  <div class="qcm-option"><input type="radio" name="ag2" id="ag2__2" value="▭ un rectangle (calcul, attente)" data-pourquoi="Un rectangle n'a qu'une sortie : ici, la suite dépend de la réponse, OUI ou NON."><label for="ag2__2">▭ un rectangle (calcul, attente)</label></div>
-  <div class="qcm-option"><input type="radio" name="ag2" id="ag2__1" value="◇ un losange (décision)"><label for="ag2__1">◇ un losange (décision)</label></div>
-</fieldset>
-      <fieldset class="qcm-groupe" id="ag3" data-melange="1">
-  <legend>Avec quoi dessine-t-on « Allumer la lampe en veille » ?</legend>
-  <div class="qcm-option"><input type="radio" name="ag3" id="ag3__2" value="◇ un losange (décision)" data-pourquoi="Un losange pose une question : allumer est une action, sans OUI ni NON."><label for="ag3__2">◇ un losange (décision)</label></div>
-  <div class="qcm-option"><input type="radio" name="ag3" id="ag3__1" value="▱ un parallélogramme (sortie)"><label for="ag3__1">▱ un parallélogramme (sortie)</label></div>
-  <div class="qcm-option"><input type="radio" name="ag3" id="ag3__3" value="⬭ une ellipse (début/fin)" data-pourquoi="L'ellipse marque seulement le début ou la fin : allumer est une étape du milieu."><label for="ag3__3">⬭ une ellipse (début/fin)</label></div>
-  <div class="qcm-option"><input type="radio" name="ag3" id="ag3__4" value="▭ un rectangle (calcul, attente)" data-pourquoi="Un rectangle, c'est ce que la carte fait en elle-même : ici, un ordre part vers la lampe."><label for="ag3__4">▭ un rectangle (calcul, attente)</label></div>
-</fieldset>
-      <fieldset class="qcm-groupe" id="ag4" data-melange="1">
-  <legend>Avec quoi dessine-t-on « Recommencer depuis la mesure » ?</legend>
-  <div class="qcm-option"><input type="radio" name="ag4" id="ag4__3" value="◇ un losange « Recommencer ? »" data-pourquoi="Aucune question n'est posée ici : il s'agit seulement de repartir."><label for="ag4__3">◇ un losange « Recommencer ? »</label></div>
-  <div class="qcm-option"><input type="radio" name="ag4" id="ag4__1" value="↺ une flèche qui remonte vers la mesure"><label for="ag4__1">↺ une flèche qui remonte vers la mesure</label></div>
-  <div class="qcm-option"><input type="radio" name="ag4" id="ag4__2" value="⬭ une ellipse FIN, puis on relance la carte" data-pourquoi="Le lampadaire ne s'arrête jamais : on ne relance rien, le programme repart tout seul vers la mesure."><label for="ag4__2">⬭ une ellipse FIN, puis on relance la carte</label></div>
-</fieldset>
-        </div>
-      </div>
-      <button class="btn small" data-check="5" type="button">✅ Vérifier les formes</button>
-      <p class="feedback" id="fb5" role="status"></p>
-      <details class="correction"><summary>📖 Correction bloc par bloc</summary>
-        <p><b>L'algorigramme complet</b>&nbsp;: celui que tu recopies sur une feuille de brouillon.</p>
-        <figure class="schema-corrige" style="margin:.4rem auto .8rem;max-width:620px;text-align:center">
-          <img class="figure" src="Images/algorigramme_lampadaire_corrige.svg" alt="Algorigramme du lampadaire : Début ; parallélogramme mesurer la luminosité ; losange luminosité inférieure à 30 lux ; si non, parallélogramme éteindre ; si oui, losange passage détecté ; si oui, parallélogramme pleine puissance 5 s ; si non, parallélogramme veille à 30 % ; puis la boucle remonte à la mesure, sans ovale Fin." loading="lazy" style="max-width:100%;height:auto">
-          <figcaption style="font-size:.9em">Le lampadaire en algorigramme&nbsp;: une entrée (la mesure), deux décisions, trois sorties (les ordres à la lampe), et la boucle qui remonte.</figcaption>
-          <p class="agrandir" style="margin:.2rem 0 0;font-size:.9em"><a href="Images/algorigramme_lampadaire_corrige.svg" target="_blank" rel="noopener">🔍 Ouvrir le schéma en grand</a></p>
-        </figure>
-        <p><b>Mesurer</b> → ▱ parallélogramme&nbsp;: ce qui ENTRE dans le programme, la valeur du capteur. <br><b>SI luminosité &lt; 30 lux</b> → ◇ losange&nbsp;: une décision a toujours DEUX sorties (OUI/NON) — jamais une seule. <br><b>Allumer la veille</b> → ▱ parallélogramme&nbsp;: ce qui SORT du programme, l'ordre donné à la lampe. Éteindre et la pleine puissance aussi. <br><b>Et le rectangle ▭&nbsp;?</b> C'est ce que la carte fait en elle-même&nbsp;: calculer, compter, attendre. Ici, il n'y en a pas. <br><b>Le lien avec la chaîne d'information&nbsp;:</b> acquérir = une entrée&nbsp;; communiquer = une sortie. <br><b>Recommencer</b> → ↺ la flèche qui remonte&nbsp;: un lampadaire ne s'arrête jamais, son algorigramme n'a pas d'ellipse FIN — c'est la boucle qui surveille en continu. <br>Le programme par blocs de l'activité 1 et cet algorigramme disent LA MÊME CHOSE en deux langages.</p>
-      </details>
-    </div>
-    <div class="exo">
       <h4>a) Je remets l'algorithme dans l'ordre</h4>
       <figure class="figure lamp-blocs-R page-ref" style="max-width:680px;margin:12px auto;text-align:center"><img src="Images/programme_blocs_lampadaire.svg" alt="Programme par blocs du lampadaire, avec ses paramètres et ses conditions." style="width:100%;height:auto;display:block"><figcaption>Document de travail : le programme par blocs, à lire de haut en bas.</figcaption></figure>
       <fieldset class="qcm-groupe qcm-rangee" id="o2_a" data-indice="Sans mesure, le programme n'a rien à comparer : où cette étape doit-elle se placer ?">
@@ -3820,9 +3739,90 @@ body.ms .sac-reserve{--sac-bas:84px}
       <br>«&nbsp;… : éteindre&nbsp;» → <b>SINON</b>&nbsp;: tous les autres cas.</p>
       <p>Cet algorithme en français dit EXACTEMENT la même chose que les blocs. <br>C'est ça, traduire un programme (5e_C6.2). <br>La mairie n'a pas besoin de connaître Scratch pour comprendre son lampadaire.</p>
     </details>
+    <div class="exo">
+      <h4>d) Chaque étape a sa forme — l'algorigramme du lampadaire</h4>
+      <p>Un algorithme se DESSINE aussi. Dans un algorigramme, chaque famille d'étapes a sa forme&nbsp;: associe.</p>
+      <div class="sac" data-sac='{"cases": {"c-ag1": "ag1", "c-ag2": "ag2", "c-ag3": "ag3", "c-ag4": "ag4"}, "propres": true}'>
+        <figure class="algo-c61">
+          <svg class="algo-a-trouver" viewBox="0 0 840 712" role="img" aria-labelledby="ag-svg-t ag-svg-d">
+            <title id="ag-svg-t">L'algorigramme du lampadaire, formes à trouver</title>
+            <desc id="ag-svg-d">Les étapes du programme, de haut en bas, toutes dans des cadres en pointillés : Début ; Mesurer la luminosité ambiante (case 1, sa forme) ; Luminosité inférieure à 30 lux, il fait nuit ? (case 2) ; si non, à droite, Éteindre la lampe ; si oui, Passage détecté ? ; si non, à droite, Veille à 30 % (case 3) ; si oui, Pleine puissance pendant 5 secondes. Les trois actions mènent à la case 4 : que faire ensuite, pour recommencer ?</desc>
+            <defs><marker id="ag-fl" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9bbefc"/></marker></defs>
+            <rect class="etape" x="270" y="34" width="160" height="46" rx="14"/><text x="350" y="57">Début</text>
+            <path class="trait" d="M350 80V118"/>
+            <rect class="etape" x="230" y="120" width="240" height="64" rx="14"/><text x="350" y="141">Mesurer la luminosité</text><text x="350" y="164">ambiante</text>
+            <path class="lien" d="M200 152H230"/>
+            <text class="num" x="12" y="102">① sa forme ?</text>
+            <rect id="c-ag1" class="case" x="10" y="114" width="190" height="76" rx="8"/>
+            <path class="trait" d="M350 184V222"/>
+            <rect class="etape" x="220" y="224" width="260" height="84" rx="14"/><text x="350" y="256">Luminosité &lt; 30 lux ?</text><text class="petit" x="350" y="282">(il fait nuit ?)</text>
+            <path class="lien" d="M200 266H220"/>
+            <text class="num" x="12" y="226">② sa forme ?</text>
+            <rect id="c-ag2" class="case" x="10" y="238" width="190" height="56" rx="8"/>
+            <path class="trait" d="M480 266H558"/><text class="sortie non" x="519" y="254">NON</text>
+            <rect class="etape" x="560" y="236" width="240" height="60" rx="14"/><text x="680" y="266">Éteindre la lampe</text>
+            <path class="trait" d="M350 308V354"/><text class="sortie oui" x="372" y="332">OUI</text>
+            <rect class="etape" x="220" y="356" width="260" height="70" rx="14"/><text x="350" y="391">Passage détecté ?</text>
+            <path class="trait" d="M480 391H558"/><text class="sortie non" x="519" y="379">NON</text>
+            <rect class="etape" x="560" y="361" width="240" height="60" rx="14"/><text x="680" y="391">Veille à 30 %</text>
+            <path class="lien" d="M680 421V446"/>
+            <text class="num" x="590" y="462">③ sa forme ?</text>
+            <rect id="c-ag3" class="case" x="590" y="474" width="190" height="76" rx="8"/>
+            <path class="trait" d="M350 426V468"/><text class="sortie oui" x="372" y="450">OUI</text>
+            <rect class="etape" x="230" y="470" width="240" height="64" rx="14"/><text x="350" y="492">Pleine puissance</text><text x="350" y="515">pendant 5 s</text>
+            <path class="trait sans" d="M800 266H820V590H350"/>
+            <path class="trait sans" d="M800 391H820"/>
+            <path class="trait" d="M350 534V624"/>
+            <circle class="jonction" cx="350" cy="590" r="5"/>
+            <text class="num" x="12" y="660">④ Et ensuite,</text><text class="num" x="12" y="684">pour recommencer ?</text>
+            <rect id="c-ag4" class="case" x="230" y="626" width="240" height="76" rx="8"/>
+          </svg>
+          <figcaption>Le programme du lampadaire, toutes formes effacées : touche une case en pointillés, puis la forme qui lui va.</figcaption>
+        </figure>
+        <div class="sac-questions">
+      <fieldset class="qcm-groupe" id="ag1" data-melange="1">
+  <legend>Avec quoi dessine-t-on « Mesurer la luminosité ambiante » ?</legend>
+  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__2" value="◇ un losange (décision)" data-pourquoi="Un losange pose une question à deux sorties, OUI ou NON : mesurer n'est pas une question."><label for="ag1__2">◇ un losange (décision)</label></div>
+  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__1" value="▱ un parallélogramme (entrée)"><label for="ag1__1">▱ un parallélogramme (entrée)</label></div>
+  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__3" value="⬭ une ellipse (début/fin)" data-pourquoi="L'ellipse marque seulement le début ou la fin : mesurer est une étape du milieu."><label for="ag1__3">⬭ une ellipse (début/fin)</label></div>
+  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__4" value="▭ un rectangle (calcul, attente)" data-pourquoi="Un rectangle, c'est ce que la carte fait en elle-même : ici, une valeur arrive du capteur."><label for="ag1__4">▭ un rectangle (calcul, attente)</label></div>
+</fieldset>
+      <fieldset class="qcm-groupe" id="ag2" data-melange="1">
+  <legend>Avec quoi dessine-t-on « SI la luminosité est inférieure au seuil… » ?</legend>
+  <div class="qcm-option"><input type="radio" name="ag2" id="ag2__3" value="⬭ une ellipse (début/fin)" data-pourquoi="L'ellipse marque seulement le début ou la fin : ici, le programme pose une question."><label for="ag2__3">⬭ une ellipse (début/fin)</label></div>
+  <div class="qcm-option"><input type="radio" name="ag2" id="ag2__2" value="▭ un rectangle (calcul, attente)" data-pourquoi="Un rectangle n'a qu'une sortie : ici, la suite dépend de la réponse, OUI ou NON."><label for="ag2__2">▭ un rectangle (calcul, attente)</label></div>
+  <div class="qcm-option"><input type="radio" name="ag2" id="ag2__1" value="◇ un losange (décision)"><label for="ag2__1">◇ un losange (décision)</label></div>
+</fieldset>
+      <fieldset class="qcm-groupe" id="ag3" data-melange="1">
+  <legend>Avec quoi dessine-t-on « Allumer la lampe en veille » ?</legend>
+  <div class="qcm-option"><input type="radio" name="ag3" id="ag3__2" value="◇ un losange (décision)" data-pourquoi="Un losange pose une question : allumer est une action, sans OUI ni NON."><label for="ag3__2">◇ un losange (décision)</label></div>
+  <div class="qcm-option"><input type="radio" name="ag3" id="ag3__1" value="▱ un parallélogramme (sortie)"><label for="ag3__1">▱ un parallélogramme (sortie)</label></div>
+  <div class="qcm-option"><input type="radio" name="ag3" id="ag3__3" value="⬭ une ellipse (début/fin)" data-pourquoi="L'ellipse marque seulement le début ou la fin : allumer est une étape du milieu."><label for="ag3__3">⬭ une ellipse (début/fin)</label></div>
+  <div class="qcm-option"><input type="radio" name="ag3" id="ag3__4" value="▭ un rectangle (calcul, attente)" data-pourquoi="Un rectangle, c'est ce que la carte fait en elle-même : ici, un ordre part vers la lampe."><label for="ag3__4">▭ un rectangle (calcul, attente)</label></div>
+</fieldset>
+      <fieldset class="qcm-groupe" id="ag4" data-melange="1">
+  <legend>Avec quoi dessine-t-on « Recommencer depuis la mesure » ?</legend>
+  <div class="qcm-option"><input type="radio" name="ag4" id="ag4__3" value="◇ un losange « Recommencer ? »" data-pourquoi="Aucune question n'est posée ici : il s'agit seulement de repartir."><label for="ag4__3">◇ un losange « Recommencer ? »</label></div>
+  <div class="qcm-option"><input type="radio" name="ag4" id="ag4__1" value="↺ une flèche qui remonte vers la mesure"><label for="ag4__1">↺ une flèche qui remonte vers la mesure</label></div>
+  <div class="qcm-option"><input type="radio" name="ag4" id="ag4__2" value="⬭ une ellipse FIN, puis on relance la carte" data-pourquoi="Le lampadaire ne s'arrête jamais : on ne relance rien, le programme repart tout seul vers la mesure."><label for="ag4__2">⬭ une ellipse FIN, puis on relance la carte</label></div>
+</fieldset>
+        </div>
+      </div>
+      <button class="btn small" data-check="5" type="button">✅ Vérifier les formes</button>
+      <p class="feedback" id="fb5" role="status"></p>
+      <details class="correction"><summary>📖 Correction bloc par bloc</summary>
+        <p><b>L'algorigramme complet</b>&nbsp;: celui que tu recopies sur une feuille de brouillon.</p>
+        <figure class="schema-corrige" style="margin:.4rem auto .8rem;max-width:620px;text-align:center">
+          <img class="figure" src="Images/algorigramme_lampadaire_corrige.svg" alt="Algorigramme du lampadaire : Début ; parallélogramme mesurer la luminosité ; losange luminosité inférieure à 30 lux ; si non, parallélogramme éteindre ; si oui, losange passage détecté ; si oui, parallélogramme pleine puissance 5 s ; si non, parallélogramme veille à 30 % ; puis la boucle remonte à la mesure, sans ovale Fin." loading="lazy" style="max-width:100%;height:auto">
+          <figcaption style="font-size:.9em">Le lampadaire en algorigramme&nbsp;: une entrée (la mesure), deux décisions, trois sorties (les ordres à la lampe), et la boucle qui remonte.</figcaption>
+          <p class="agrandir" style="margin:.2rem 0 0;font-size:.9em"><a href="Images/algorigramme_lampadaire_corrige.svg" target="_blank" rel="noopener">🔍 Ouvrir le schéma en grand</a></p>
+        </figure>
+        <p><b>Mesurer</b> → ▱ parallélogramme&nbsp;: ce qui ENTRE dans le programme, la valeur du capteur. <br><b>SI luminosité &lt; 30 lux</b> → ◇ losange&nbsp;: une décision a toujours DEUX sorties (OUI/NON) — jamais une seule. <br><b>Allumer la veille</b> → ▱ parallélogramme&nbsp;: ce qui SORT du programme, l'ordre donné à la lampe. Éteindre et la pleine puissance aussi. <br><b>Et le rectangle ▭&nbsp;?</b> C'est ce que la carte fait en elle-même&nbsp;: calculer, compter, attendre. Ici, il n'y en a pas. <br><b>Le lien avec la chaîne d'information&nbsp;:</b> acquérir = une entrée&nbsp;; communiquer = une sortie. <br><b>Recommencer</b> → ↺ la flèche qui remonte&nbsp;: un lampadaire ne s'arrête jamais, son algorigramme n'a pas d'ellipse FIN — c'est la boucle qui surveille en continu. <br>Le programme par blocs de l'activité 1 et cet algorigramme disent LA MÊME CHOSE en deux langages.</p>
+      </details>
+    </div>
     <div class="retenir"><b>🧠 À retenir :</b> un algorithme en langage naturel = les étapes du programme écrites en français, dans l'ordre, avec les mots-clés SI / ET / SINON / RÉPÉTER. Même logique, autre langage.</div>
     <details class="erreurs-repliees"><summary>⚠ Pièges classiques de cette activité</summary><div class="erreurs"><b>⚠ Pièges classiques :</b> confondre ET (les deux à la fois) et OU (au moins une) ; oublier la boucle « recommencer » ; écrire les cas dans le désordre (le cas « nuit + passage » se teste AVANT le cas « nuit seule »).</div></details>
-    <div class="critere"><b>🎯 Critère de réussite :</b> 9 / 9 et l'algorithme recopié sur une feuille de brouillon.</div>
+    <div class="critere"><b>🎯 Critère de réussite :</b> 9 / 9, l'algorithme recopié sur une feuille de brouillon, et les 4 formes justes.</div>
   </div>
 </section>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s3" type="button">Séance 3 — Régler et vérifier ›</button></p>

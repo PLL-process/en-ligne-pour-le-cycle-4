@@ -6,6 +6,12 @@
 import { chromium } from 'playwright';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+/* 22/12/2026 — sans argument, ce banc prend les fichiers de son dossier : un test qu'on ne sait pas
+   lancer n'est pas lancé, et ses défauts passent inaperçus. */
+if (process.argv.length < 3) {
+  process.chdir(import.meta.dirname);
+  process.argv.push('qcm_3e_C7.6_le-boitier.html', '3e_C7.6', '3e_C7.2', '../../atelier-cao/tp_3e_boitier_etanche.html');
+}
 // un chemin relatif doit marcher : `file://qcm_x.html` ne mène nulle part.
 const f = path.resolve(process.argv[2]);
 const c1 = process.argv[3], c2 = process.argv[4], seq = process.argv[5];

@@ -50,6 +50,12 @@ function _groupesRadio(page){
   return page;
 }
 import { readFileSync } from 'fs';
+/* 22/12/2026 — sans argument, ce banc prend les fichiers de son dossier : un test qu'on ne sait pas
+   lancer n'est pas lancé, et ses défauts passent inaperçus. */
+if (process.argv.length < 3) {
+  process.chdir(import.meta.dirname);
+  process.argv.push('sequence_3e_C8.1_mat-de-la-station.html', 'attendus_3e.json', '3e');
+}
 
 const f = process.argv[2];
 const REP = JSON.parse(readFileSync(process.argv[3], 'utf8'));

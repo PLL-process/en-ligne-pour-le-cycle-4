@@ -434,7 +434,22 @@ async function parAdresse(ancre) {
   const pg = await c.newPage(); const e = [];
   pg.on('pageerror', x => e.push(x.message));
   await pg.goto(pathToFileURL(PAGE).href + (ancre ? '#' + ancre : ''), { waitUntil: 'load' });
-  await pg.waitForTimeout(500);
+  // Le défilement natif est fluide (scroll-behavior:smooth) et commence après le délai
+  // de l'ancre ; 500 ms ne garantissent pas sa fin. Attendre la visibilité finale,
+  // sans faire défiler la page soi-même, ni transformer un échec en succès.
+  if (ancre === 's3') {
+    try {
+      await pg.waitForFunction(() => {
+        const panneau = document.querySelector('.panneau.actif');
+        const gare = document.querySelector('[role="tab"][aria-selected="true"]');
+        if (!panneau || panneau.id !== 's3' || !gare || gare.id !== 'tab-s3') return false;
+        const r = gare.getBoundingClientRect();
+        return r.top >= 0 && r.bottom <= innerHeight;
+      }, null, { timeout: 2500 });
+    } catch { /* l'assertion 39 ci-dessous garde la mesure réelle en échec */ }
+  } else {
+    await pg.waitForTimeout(500);
+  }
   const etat = await pg.evaluate(id => {
     const actif = document.querySelector('.panneau.actif'), cible = id ? document.getElementById(id) : null;
     const gare = document.querySelector('[role="tab"][aria-selected="true"]'), r = gare.getBoundingClientRect();

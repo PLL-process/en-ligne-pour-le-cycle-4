@@ -1,6 +1,12 @@
 import { chromium } from 'playwright';
 import { readFileSync } from 'fs';
 import { pathToFileURL } from 'node:url';
+/* 22/12/2026 — sans argument, ce banc prend les fichiers de son dossier : un test qu'on ne sait pas
+   lancer n'est pas lancé, et ses défauts passent inaperçus. */
+if (process.argv.length < 3) {
+  process.chdir(import.meta.dirname);
+  process.argv.push('sequence_4e_C7.4_energie-du-jardin.html', '4e', 'reponses_4e_C7.4.json');
+}
 
 /* Règle d'or n°300 (V2 de l'audit, 07/11/2026) : les questions de la page sont des groupes de boutons
    radio (fieldset.qcm-groupe) qui portent leur valeur. selectOption et fill visant un groupe cochent la
@@ -140,7 +146,7 @@ for (const id of (REP.prealable || [])) {
 }
 if (REP.verrous) for (const v of REP.verrous)
   ok('verrou ' + v + ' ouvert après les gestes exigés',
-     await p.evaluate(v => !!window.__exp[v], v));
+     await p.evaluate(v => !!v.split('.').reduce((o, c) => (o || {})[c], window.__exp), v));
 for (const [n, champs] of Object.entries(REP.activites)) {
   for (const [id, val] of Object.entries(champs)) {
     const el = await p.$('#' + id);

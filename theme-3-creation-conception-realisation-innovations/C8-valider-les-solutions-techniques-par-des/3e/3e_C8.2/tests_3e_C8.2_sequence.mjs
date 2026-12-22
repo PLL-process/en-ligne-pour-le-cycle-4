@@ -1,5 +1,11 @@
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
+/* 22/12/2026 — sans argument, ce banc prend les fichiers de son dossier : un test qu'on ne sait pas
+   lancer n'est pas lancé, et ses défauts passent inaperçus. */
+if (process.argv.length < 3) {
+  process.chdir(import.meta.dirname);
+  process.argv.push('sequence_3e_C8.2_mat-de-la-station.html');
+}
 
 /* Règle d'or n°300 (V2 de l'audit, 07/11/2026) : les questions de la page sont des groupes de boutons
    radio (fieldset.qcm-groupe) qui portent leur valeur. selectOption et fill visant un groupe cochent la
@@ -62,7 +68,8 @@ await p.click('#pas2'); await p.click('#pas2');
 ok('à 100 N, la flèche du tube alu vaut 31,0 mm', (await p.textContent('#dep')) === '31,0',
    await p.textContent('#dep'));
 ok('le banc signale la charge d’essai atteinte',
-   (await p.textContent('#msg')).includes("Charge d'essai atteinte"));
+   /Charge d['’]essai atteinte/.test(await p.textContent('#msg')));
+await p.click('#noterFleche100');   // V3 : la lecture à 100 N se note, une rupture ne la remplace pas
 
 // ── rupture en flexion, au pied ────────────────────────────────────────────
 for (let i = 0; i < 8; i++) await p.click('#pas2');
@@ -78,7 +85,8 @@ ok('verrou actif tant que 3 profilés ne sont pas cassés en flexion',
 
 for (let i = 1; i < 5; i++) {
   await p.selectOption('#prof', NOMS[i]);
-  for (let k = 0; k < 10; k++) await p.click('#pas2');
+  await p.click('#pas2'); await p.click('#pas2'); await p.click('#noterFleche100');
+  for (let k = 0; k < 8; k++) await p.click('#pas2');
 }
 let exp = await p.evaluate(() => ({ f3: !!window.__exp.flex3, f5: !!window.__exp.flex5 }));
 ok('verrou 3 profilés flexion ouvert', exp.f3);

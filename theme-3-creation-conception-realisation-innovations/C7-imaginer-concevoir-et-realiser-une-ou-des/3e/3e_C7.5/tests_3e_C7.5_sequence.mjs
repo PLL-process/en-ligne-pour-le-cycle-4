@@ -32,6 +32,12 @@ function _groupesRadio(page){
   return page;
 }
 import { readFileSync } from 'fs';
+/* 22/12/2026 — sans argument, ce banc prend les fichiers de son dossier : un test qu'on ne sait pas
+   lancer n'est pas lancé, et ses défauts passent inaperçus. */
+if (process.argv.length < 3) {
+  process.chdir(import.meta.dirname);
+  process.argv.push('sequence_3e_C7.5_station-a-equiper.html', '3e', 'reponses_3e_C7.5.json');
+}
 const f = process.argv[2], niveau = process.argv[3];
 const b = await chromium.launch();
 const p = _groupesRadio(await b.newPage());
@@ -108,6 +114,14 @@ await pose(Object.assign({}, E.vide || {}, E.montageJuste));
 await p.click('#tester'); await p.waitForTimeout(120);
 ok('le montage juste est de nouveau accepté', (await dernier()).startsWith('✔'),
    (await dernier()).slice(0, 50));
+// ── les retraits un par un (V3) : un seul constituant manque à chaque essai, et le montage complet revient entre deux ──
+const vus = () => p.evaluate(() => Object.keys((window.__exp.retraitsUnParUn || { verifies: {} }).verifies));
+for (const k of (E.retraits || [])) {
+  await p.selectOption('#pt_' + k, ''); await p.click('#tester'); await p.waitForTimeout(80);
+  ok('retrait isolé de « ' + k + ' » compté', (await vus()).includes(k));
+  await pose(E.montageJuste); await p.click('#tester'); await p.waitForTimeout(80);
+}
+if (E.retraits) ok('tous les retraits isolés sont observés', (await vus()).length === E.retraits.length);
 for (const v of E.verrous)
   ok('verrou « ' + v + ' » ouvert', await p.evaluate(v => !!window.__exp[v], v));
 

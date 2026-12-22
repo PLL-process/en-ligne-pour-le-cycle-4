@@ -32,6 +32,12 @@ function _groupesRadio(page){
   return page;
 }
 import { readFileSync } from 'fs';
+/* 22/12/2026 — sans argument, ce banc prend les fichiers de son dossier : un test qu'on ne sait pas
+   lancer n'est pas lancé, et ses défauts passent inaperçus. */
+if (process.argv.length < 3) {
+  process.chdir(import.meta.dirname);
+  process.argv.push('sequence_3e_C7.8_deux-stations.html', '3e', 'reponses_3e_C7.8.json');
+}
 const f = process.argv[2], niveau = process.argv[3];
 const b = await chromium.launch();
 const p = _groupesRadio(await b.newPage());

@@ -3681,7 +3681,7 @@ SINON
   <div class="qcm-option"><input type="radio" name="a2s3" id="a2s3__4" value="la station alerte correctement, et ne peut rien prouver après l'événement" aria-label="D — la station alerte correctement, et ne peut rien prouver après l'événement"><label for="a2s3__4" title="la station alerte correctement, et ne peut rien prouver après l'événement">D</label></div>
   <div class="qcm-option"><input type="radio" name="a2s3" id="a2s3__5" value="la station ne peut plus mesurer la grandeur sur laquelle porte le seuil" aria-label="E — la station ne peut plus mesurer la grandeur sur laquelle porte le seuil"><label for="a2s3__5" title="la station ne peut plus mesurer la grandeur sur laquelle porte le seuil">E</label></div>
 </fieldset>
-    <p style="font-size:.9em;color:var(--warn)">🔒 Fais d'abord fonctionner la station, puis retire un constituant et re-teste : c'est le retrait qui montre ce que le choix apportait.</p>
+    <p style="font-size:.9em;color:var(--warn)">🔒 Fais d'abord fonctionner la station, puis retire les constituants un par un : un retrait, un test, et tu le remets. C'est le retrait qui montre ce que le choix apportait.</p>
     <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
     <div class="feedback" id="fb3"></div>
     <details class="correction"><summary>📖 Correction</summary><div>
@@ -4168,7 +4168,7 @@ const CHECKS = {
   3(){ let s = 0;
        s += sv("a2s0", "la station ne peut plus mesurer la grandeur sur laquelle porte le seuil"); s += sv("a2s1", "l'alerte existe dans la carte, et personne dans la cour ne la voit"); s += sv("a2s2", "la station alerte correctement, et ne peut rien prouver après l'événement"); s += sv("a2s3", "il ne reste que l'USB : 580 mA (milliampères) demandés, 500 disponibles, la carte redémarre");
        return {score: s, total: 4, exp: resteRetraits().length===0,
-               expMsg: "Fais d'abord fonctionner la station, puis retire un constituant et re-teste : c'est le retrait qui montre ce que le choix apportait."}; },
+               expMsg: !etatRetraitsV3().temoin ? "Fais d'abord fonctionner la station complète, puis teste." : "Retire un seul constituant, teste, puis remets-le. Il reste à essayer : "+resteRetraits().map(k=>CONST.find(c=>c.id===k).nom).join(", ")+"."}; },
   4(){ let s = 0;
        s += nb("rel0", Number($("rel0").dataset.nombreAttendu), Number($("rel0").dataset.nombreMarge)); s += nb("rel1", Number($("rel1").dataset.nombreAttendu), Number($("rel1").dataset.nombreMarge)); s += nb("rel2", Number($("rel2").dataset.nombreAttendu), Number($("rel2").dataset.nombreMarge)); s += sv("a4q1","une exigence d'usage a fini par décider de la source d'énergie");
        return {score: s, total: 4, exp: !!window.__exp.diag_budget,

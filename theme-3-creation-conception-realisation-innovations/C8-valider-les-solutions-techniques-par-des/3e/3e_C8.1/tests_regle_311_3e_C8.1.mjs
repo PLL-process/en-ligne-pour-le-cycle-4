@@ -18,6 +18,8 @@ async function outilSuitLaSeance({ page, outil, geste, etat }) {
   const place = (p) => p.evaluate((s) => {
     const o = document.querySelectorAll(s), e = o[0], pan = e && e.closest('.seance-panel'), av = e && e.previousElementSibling;
     return { n: o.length, panneau: pan ? pan.id : null, apresTete: !!av && av.matches('.seance-tete, .seance-entete'),
+      // V3 : à la séance 1, le simulateur est dans l'activité 1, sous sa fiche : là où l'élève s'en sert
+      dansActivite1: !!av && av.matches('.fiche-activite') && /Activité 1/.test((e.parentElement.querySelector('h2') || {}).textContent || ''),
       apresOnglets: !!e && !!(document.getElementById('seances').compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) };
   }, outil);
   const b = await chromium.launch();
@@ -26,7 +28,7 @@ async function outilSuitLaSeance({ page, outil, geste, etat }) {
     p.on('pageerror', (e) => err.push(String(e).slice(0, 80)));
     await p.goto(URL0); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(150);
     let l = await place(p);
-    t(l.n === 1 && l.panneau === 's1' && l.apresTete, `${w} px : au chargement, l'outil (un seul nœud) est dans la séance 1, juste après son en-tête`);
+    t(l.n === 1 && l.panneau === 's1' && l.dansActivite1, `${w} px : au chargement, l'outil (un seul nœud) est dans l'activité 1 de la séance 1, sous sa fiche`);
     await geste(p); const avant = await etat(p);
     await p.click('.seance-tab[data-panel="s2"]'); await p.waitForTimeout(150);
     l = await place(p); const apres = await etat(p);
@@ -45,7 +47,7 @@ async function outilSuitLaSeance({ page, outil, geste, etat }) {
   }
   { const ctx = await b.newContext({ javaScriptEnabled: false }); const p = await ctx.newPage(); await p.goto(URL0);
     const l = await place(p);
-    t(l.n === 1 && l.panneau === null && !l.apresOnglets, 'sans JavaScript : l\'outil reste à sa place, au-dessus des séances');
+    t(l.n === 1 && l.panneau === 's1' && l.dansActivite1, 'sans JavaScript : l\'outil reste à sa place, dans l\'activité 1');
     await ctx.close(); }
   await b.close();
   if (ko) { console.log(`\n══ l'outil ne suit pas la séance (${ko} défaut(s)) — relais non lancé ══`); process.exit(1); }

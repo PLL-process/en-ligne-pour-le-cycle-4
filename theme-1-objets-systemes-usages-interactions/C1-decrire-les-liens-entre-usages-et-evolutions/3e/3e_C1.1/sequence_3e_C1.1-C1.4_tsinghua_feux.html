@@ -4520,7 +4520,7 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
     const n=btn.dataset.check, r=CHECKS[n](), fb=$("fb"+n), ratio=r.score/r.total;
     let msg = r.score + " / " + r.total + (n==="0" ? " réponses justes." : " points validés.");
     // Le billet d'entrée n'est ni noté ni commenté comme une activité : il oriente (règle n°26).
-    if(r.relecture){ fb.className="feedback show" + (r.score>=4 ? " ok" : " mixte"); msg=r.score+" / "+r.total+" réponses à choix justes."; }
+    if(r.relecture){ fb.className="feedback show" + (r.valide ? " ok" : " mixte"); msg=r.score+" / "+r.total+" réponses à choix justes."; }
     else if(n==="0"){ fb.className="feedback show" + (r.valide ? " ok" : ""); }
     else if(r.valide){ fb.className="feedback show ok"; msg += " " + ENC_OK[r.score%3] + " Ouvre la correction : elle contient le corrigé complet, à comparer au tien."; }
     else if(ratio>=0.5){ fb.className="feedback show mixte"; msg += " " + ENC_MI[r.score%3]; }

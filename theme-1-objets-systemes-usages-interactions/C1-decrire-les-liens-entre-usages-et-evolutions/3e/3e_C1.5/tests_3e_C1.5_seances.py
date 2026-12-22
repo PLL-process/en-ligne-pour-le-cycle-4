@@ -17,10 +17,9 @@ PÉRIMÈTRE (règle n°47) — ce que ce banc vérifie, à 390 px de large :
     la reprise après rechargement ;
   · Bonus, Bilan, synthèse, autoévaluation et QCM sont dans la séance 4, après l'activité 5,
     dans cet ordre ; le volet « Rappel » y est replié ;
-  · le vérificateur de l'activité 5 : à vide (🔴, 11 encoches « sans réponse ») ; des choix
-    faux (réfutation sous la question) ; une dernière ligne « complet » refusée ; le modèle
-    de la correction et une réponse écrite avec la version étayée acceptés (🎉) ; l'angle
-    mort écrit au milieu ; un texte de moins de six lignes ;
+  · le vérificateur de l'activité 5 : à vide (0 / 4, 5 encoches « sans réponse ») ; des choix
+    faux (réfutation sous la question) ; l'argumentaire jamais noté par mots-clés, la grille
+    de relecture ouverte ; un texte de moins de six lignes ;
   · la sauvegarde à la saisie, puis la reprise après rechargement (argumentaire, choix,
     exercice jumeau, séance ouverte) ;
   · le volet « Tes réponses des séances précédentes » ;
@@ -202,32 +201,37 @@ def banc_page(b, url):
     t(vol == [False, True], f"séance 4 : volet « Rappel » replié {vol}")
 
     # Activité 5 — le vérificateur
+    # depuis le 21/12/2026 (80d77e910), la page ne note plus l'argumentaire par mots-clés : elle vérifie les quatre choix,
+    # compte les lignes, et dit que le texte est à relire. Le banc suit : aucun texte, même creux, n'est déclaré juste ou faux.
     r = verifier(pg)
-    t(r.startswith("🔴 0 point"), "vérification à vide : 🔴 0 point sur 11")
+    t(r.startswith("0 / 4 réponses à choix justes"), "vérification à vide : 0 / 4 réponses à choix justes")
     enc = pg.evaluate("[...document.querySelectorAll('#argumentaire-court .enc')].map(e => e.className)")
-    t(len(enc) == 11 and all("vide" in c for c in enc), f"11 encoches « sans réponse » à vide ({len(enc)})")
+    vides = sum("vide" in c.split() for c in enc)   # les six autres sont la grille de relecture : la page ne les juge pas
+    t(vides == 5 and not any(x in c.split() for c in enc for x in ("juste", "faux")), f"5 encoches « sans réponse » à vide, aucune jugée ({vides})")
 
     for case in ["#a5_q1__1", "#a5_q2__1", "#a5_q3__2", "#a5_q4__1"]:
         pg.check(case)
     pg.fill("#a5_arg", MODELE.replace(MODELE.split("\n")[-1], DERNIERE_FAUSSE))
     r = verifier(pg)
     fb1, fb3 = pg.inner_text("#a5_q1_fb"), pg.inner_text("#a5_q3_fb")
+    fb4 = pg.inner_text("#a5_q4_fb")
     t(fb1.startswith("✘") and "fonctionnement" in fb1, "Q1 fausse : réfutation affichée (fonctionnement)")
     t(fb3.startswith("✘") and "2022" in fb3, "Q3 fausse : réfutation affichée (année des données)")
-    t("ce n'est pas un angle mort" in r, "dernière ligne « complet » refusée avec son explication")
-    t("🟡" in r and "7 points sur 11" in r, f"score partiel annoncé : {r.splitlines()[0][:70]}")
+    t(fb4.startswith("✘") and "n'est complet" in fb4, "Q4 fausse : « Aucun argumentaire n'est complet »")
+    t(r.startswith("1 / 4 réponses à choix justes"), f"score des choix annoncé : {r.splitlines()[0][:70]}")
+    t("n’est pas noté automatiquement" in r and pg.is_visible("#a5_regard"), "texte : pas noté, la grille de relecture s'ouvre")
 
     for case in ["#a5_q1__2", "#a5_q3__3", "#a5_q4__2"]:
         pg.check(case)
-    pg.fill("#a5_arg", MODELE)
-    t(verifier(pg).startswith("🎉 Tout est juste"), "modèle de la correction : « Tout est juste » (11/11)")
-    pg.fill("#a5_arg", ETAYE)
-    t(verifier(pg).startswith("🎉 Tout est juste"), "réponse écrite avec la version étayée : « Tout est juste »")
     lignes = ETAYE.split("\n")
-    pg.fill("#a5_arg", "\n".join(lignes[:2] + [lignes[5]] + lignes[2:5]))
-    t("pas à la fin" in verifier(pg), "angle mort écrit au milieu : « pas à la fin »")
+    for nom, texte in [("modèle de la correction", MODELE), ("réponse écrite avec la version étayée", ETAYE)]:
+        pg.fill("#a5_arg", texte)
+        r = verifier(pg)
+        longueur = pg.evaluate("document.querySelector('#argumentaire-court .enc[data-pour=\"longueur\"]').className")
+        t(r.startswith("4 / 4 réponses à choix justes") and "juste" in longueur.split(), f"{nom} : 4 / 4, longueur juste")
+        t("Tout est juste" not in r, f"{nom} : la page ne prétend pas avoir jugé le texte")
     pg.fill("#a5_arg", " ".join(lignes[:4]) + " Encore une phrase pour la longueur du texte écrit ici.")
-    t("six au moins" in verifier(pg), "moins de six lignes : message « six au moins »")
+    t("six à huit lignes" in verifier(pg), "moins de six lignes : « six à huit lignes »")
 
     # sauvegarde à la saisie, puis reprise
     pg.fill("#a5_arg", MODELE)

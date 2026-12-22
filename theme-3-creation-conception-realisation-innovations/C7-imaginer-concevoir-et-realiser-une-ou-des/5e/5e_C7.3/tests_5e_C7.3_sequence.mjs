@@ -15,6 +15,12 @@
 import { chromium } from 'playwright';
 import { readFileSync } from 'fs';
 import { pathToFileURL } from 'node:url';
+/* 22/12/2026 — sans argument, ce banc prend les fichiers de son dossier : un test qu'on ne sait pas
+   lancer n'est pas lancé, et ses défauts passent inaperçus. */
+if (process.argv.length < 3) {
+  process.chdir(import.meta.dirname);
+  process.argv.push('sequence_5e_C7.3_banc-de-la-cour.html', '5e', 'reponses_5e_C7.3.json');
+}
 
 const f = process.argv[2], niveau = process.argv[3];
 const REP = JSON.parse(readFileSync(process.argv[4], 'utf8'));
@@ -161,11 +167,12 @@ for (const [n, champs] of Object.entries(REP.activites)) {
 
 // ── un verrou fermé refuse, et il le dit ─────────────────────────────────
 if (REP.verrou) {
-  await p.evaluate(v => { delete window.__exp[v]; }, REP.verrou.exp);
+  // la preuve est mise de côté puis rendue telle quelle : depuis la V3 elle peut être un objet, pas seulement « vrai »
+  const preuve = await p.evaluate(v => { const x = window.__exp[v]; delete window.__exp[v]; return x; }, REP.verrou.exp);
   await p.evaluate(n => document.querySelector('[data-check="' + n + '"]').click(), REP.verrou.act);
   const fb = await p.textContent('#fb' + REP.verrou.act);
   ok('le verrou fermé refuse la validation', fb.startsWith('🔒'), fb.slice(0, 60));
-  await p.evaluate(v => { window.__exp[v] = true; }, REP.verrou.exp);
+  await p.evaluate(([v, x]) => { window.__exp[v] = x; }, [REP.verrou.exp, preuve]);
 }
 
 // ── une réponse fausse est refusée ───────────────────────────────────────

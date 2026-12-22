@@ -47463,3 +47463,36 @@ Le moteur de réserve masque `.menu-vu` sur écran, mais le masquait aussi en im
 ## 22/12/2026 — Book Train 4e : repli de la vidéo et gare visible lors d'un lien direct (Sentinelle du Continuum)
 
 Le test 9 attendait encore que l'activité exige Internet, alors que #1487 fournit les deux observations directement sous les questions et fait de la vidéo un complément. Le banc vérifie leur présence et leur contenu, le repli et la mention de complément ; contrôle DOM sur source post-ISO #1488 et syntaxe JS réussis. Le test 39 a été réellement reproduit sur GitHub Pages dans Chrome à 1363 × 936 : `#s3` sélectionne bien la gare, mais son rectangle est hors écran (haut −171 px, bas −96 px) et le titre de la séance est en partie masqué. Correction locale de la fonction d'ancre : déplacement instantané vers la gare, puis stabilisation du lien vers une séance entière après chargement seulement en l'absence de geste élève ; pas de deuxième déplacement sur un lien vers un bloc. Un changement d'adresse ou de séance invalide un ancien défilement en attente. Six scénarios de la fonction exacte dans Node (fragment natif tardif simulé, gestes, changements d'ancre, repli profond, inconnue) passent. Le test 39, ses assertions et son délai initial restent inchangés ; mesure navigateur après publication à effectuer. Le banc Playwright complet reste à rejouer. Questions, barèmes, liens, formes ISO, médias, moteur Mission et voix inchangés.
+
+## 22/12/2026 — Compte du club 5e : le banc reproduit les observations (Sentinelle du Continuum)
+
+Le banc générique ne renseignait que les contrôles de réponse et ignorait les trois observations expérimentales requises par la séquence #1461. Adaptateur local au banc (signature explicite `preuves-compte-club` et 13 IDs), qui clique réellement Charger, Regarder, retire le visage puis les autres indices, conserve la photo et reporte les trois mesures lues. Il n'écrit pas dans `__exp` et n'ajoute aucun geste sur les autres séquences. Exécuté avec le gestionnaire JavaScript réel dans une VM Node : garde 0/3 avant puis 3/3 après ; 7→6→0, photo conservée, vérificateur de l'activité 1 à 5/5, exactement trois clics Regarder ; absence de signature = aucun clic. Le même scénario a été confirmé manuellement sur GitHub Pages dans Chrome (page complète). `node --check` réussi. Banc Playwright complet non exécuté (Chromium local indisponible). Aucun changement de séquence ni de moteur Mission. Lot transversal limité à un banc et au journal, fusion manuelle après examen de ces deux fichiers.
+
+## 2026-12-22 — Fiabilité : les 177 suites de tests relues une par une, onze défauts de page trouvés derrière (Claude, branche `fable/fiabilite-bancs`)
+
+Suite de `PASSATION_FIABILITE_2026-12-22.md` (Sentinelle). Pascal : « Continue tes tâches précédentes. » Les correctifs qu'elle a livrés
+entre-temps (#1489 à #1491) sont gardés tels quels, dont sa version de l'ouverture du Book Train par lien direct.
+
+**Le compte.** 177 suites jouées ; 61 rouges au départ, 0 à la fin. Sur ces 61 : 39 ne se lançaient pas sans connaître leurs arguments, une
+vingtaine jouaient un geste que la page ne demande plus, le reste montrait un vrai défaut.
+
+**Un test se lance seul.** Les 39 bancs de 5e_C1.5, C7 et C8 prennent maintenant les fichiers de leur dossier quand on ne leur dit rien.
+
+**Défauts de page corrigés** :
+- 5e, 4e et 3e C1.1 : l'encadré passait au vert alors que les deux résultats numériques manquaient ; vert seulement si l'activité est validée ;
+- 5e_C6.1, séance 2 : l'exercice des formes venait après « Vérifier » et la correction ; il passe avant (le chantier « Lampadaire Pascal »
+  du 08/12, livré en #1333, ne réserve plus cette séance) ;
+- 5e_C7.3 et 5e_C7.5 : au téléphone, « Suivant » amenait au milieu de l'écran ; et la fiche imprimée depuis la mission perdait le banc ;
+- 5e_C7.5 et 3e_C7.5 : le message disait « retire un constituant », la page en attend quatre, un par un ; il nomme ceux qui restent ;
+- 5e_C2.1 : une étiquette de deux lignes dépassait de l'ellipse ; 4e_C2.1 : le Bonus n'avait aucune aide à l'écriture, et son corrigé
+  passait avant la réponse ;
+- 4e_C9.1 : le document du QCM et son texte de remplacement disaient encore « capteur débranché » au lieu de « valeur injectée » ;
+- TP mBot2 : sans moteur Python, la page disait à l'élève que la ligne du corrigé « ne s'écrit pas comme le corrigé » ;
+- QCM 3e_C8.1 (question 7), 5e_C7 (question 24) : la bonne réponse se voyait à sa longueur ; 4e_C9.1 : une réponse déplacée (8/7/7/8).
+
+**Ce que les bancs vérifient maintenant.** Les gestes de la V3, joués vraiment : retraits un par un, lecture à 100 N notée avant la rupture,
+trois matériaux sous la même pluie, les 13 essais de la recette, les étiquettes touchées dans les schémas. Un argumentaire libre n'est plus
+attendu « juste » : le banc vérifie que la page ne prétend pas l'avoir jugé.
+
+**Données.** Six lexiques régénérés ; « seuil » quitte le vocabulaire de 5e_C7.4 (le mot n'est plus dans sa séance) ; la donnée de mission
+de 5e_C3.1 suit la page, qui était la plus juste ; l'inventaire des absolus de C7-C8 passe de 20 à 17.

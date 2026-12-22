@@ -3,6 +3,12 @@ import { pathToFileURL } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+/* 22/12/2026 — sans argument, ce banc prend les fichiers de son dossier : un test qu'on ne sait pas
+   lancer n'est pas lancé, et ses défauts passent inaperçus. */
+if (process.argv.length < 3) {
+  process.chdir(import.meta.dirname);
+  process.argv.push('qcm_5e_C8.1_patere-du-hall.html', '5e_C8.1', '5e_C3.1', 'sequence_5e_C8.1_patere-du-hall.html');
+}
 const f = process.argv[2], c1 = process.argv[3], c2 = process.argv[4], seq = process.argv[5];
 const b = await chromium.launch();
 const p = await b.newPage();
