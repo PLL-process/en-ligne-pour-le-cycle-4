@@ -3433,6 +3433,12 @@ parce que des classes l'utilisent déjà.</p>
     el.className = "enc " + etat;
     el.textContent = sym + " " + (texte || {juste: "juste", faux: "à revoir", vide: "sans réponse"}[etat]);
   }
+  function lignesDe(brut){
+    var l = brut.split(/\n+/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length > 0; });
+    if (l.length >= 3) return l;
+    var p = brut.replace(/\s+/g, " ").match(/[^.!?…]+[.!?…]*/g) || [];
+    return p.map(function(x){ return x.trim(); }).filter(function(x){ return x.length > 1; });
+  }
   function verifierChoix(msgs){
     var justes = 0, vides = 0;
     Object.keys(QUESTIONS).forEach(function(nom){
@@ -4483,12 +4489,6 @@ parce que des classes l'utilisent déjà.</p>
     var sym = {juste: "✔", faux: "✘", vide: "○"}[etat] || "";
     el.className = "enc " + etat;
     el.textContent = sym + " " + (texte || {juste: "juste", faux: "à revoir", vide: "sans réponse"}[etat]);
-  }
-  function lignesDe(brut){
-    var l = brut.split(/\n+/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length > 0; });
-    if (l.length >= 3) return l;
-    var p = brut.replace(/\s+/g, " ").match(/[^.!?…]+[.!?…]*/g) || [];
-    return p.map(function(x){ return x.trim(); }).filter(function(x){ return x.length > 1; });
   }
   function verifierChoix(msgs){
     var justes = 0, vides = 0;
