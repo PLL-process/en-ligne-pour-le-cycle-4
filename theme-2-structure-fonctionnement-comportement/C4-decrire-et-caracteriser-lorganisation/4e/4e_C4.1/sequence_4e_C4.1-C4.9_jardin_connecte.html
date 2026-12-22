@@ -3463,7 +3463,13 @@ body.ms details.epingle{display:none!important}
      Sur le papier, le kit des ateliers imprime le choix en texte, ou une ligne quand la case est vide ; mais la fiche
      papier ajoute sous chaque menu la liste de ses options (22 listes, qui débordent des cases). On la retire ici,
      en attendant que le kit des ateliers la retire lui-même. */
-  @media print{.atelier-incruste .tableau-menus .pp-choix{display:none!important}}
+  @media print{
+    .atelier-incruste .tableau-menus .pp-choix{display:none!important}
+    /* Les boutons de la reserve remplacent les menus a l'ecran seulement :
+       retrouver le texte du choix (ou le trait vide) dans le CdC imprime. */
+    #pv_4e_e6 .menu-case.re-active > .menu-vu{display:block!important}
+    #pv_4e_e6 .tableau-menus .re-papier{display:none!important}
+  }
   /* À 390 px, l'exercice incrusté est au fond de quatre cadres (séance, activité, section, exercice) : il ne lui restait
      que 170 px pour les cartes du tableau. On resserre les marges intérieures des deux derniers cadres. */
   @media (max-width:480px){
