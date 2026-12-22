@@ -54,6 +54,26 @@ for (const PAGE of pages) {
     onglets.forEach(t => { t.click(); const P = document.querySelector(ACTIF); o[P.id] = compte(P); });
     premier.click(); return o; }, [GAB, ACTIF, CHECK]);
   const avant = await caches();
+  // Le Compte du club exige de vrais relevés avant d'accepter les activités 0 et 1 (#1461).
+  // Le banc joue ses commandes publiques comme l'élève ; il n'écrit jamais dans __exp.
+  // Pas d'effet sur les autres séquences : signature du banc et du tableau de relevés.
+  const club = await p.evaluate(() => {
+    const $ = id => document.getElementById(id);
+    const ids = ['charger','regarder','el_jardin','el_visage','el_nom','el_plaque','el_heure','el_college','el_classe','el_geoloc','rel0','rel1','rel2','nInd'];
+    if (!$('preuves-compte-club') || !ids.every(id => $(id))) return null;
+    const relever = () => { $('regarder').click(); return Number($('nInd').textContent); };
+    $('charger').click();
+    const valeurs = [relever()];
+    $('el_visage').click(); valeurs.push(relever());
+    ['nom','plaque','heure','college','classe','geoloc'].forEach(id => $('el_'+id).click());
+    valeurs.push(relever());
+    // Reporter les mesures lues, non des valeurs injectées depuis le corrigé.
+    valeurs.forEach((v,i) => { const champ = $('rel'+i); champ.value = String(v);
+      champ.dispatchEvent(new Event('input',{bubbles:true})); champ.dispatchEvent(new Event('change',{bubbles:true})); });
+    return {valeurs, photo:$('el_jardin').checked, etat:$('preuves-compte-club').textContent};
+  });
+  if (club && (club.valeurs.join(',') !== '7,6,0' || !club.photo || !/3\/3/.test(club.etat)))
+    refus.push('Le Compte du club : trois relevés non démontrés — '+JSON.stringify(club));
   await p.click('#btnMission'); await p.waitForTimeout(250);
   const onglets = await p.evaluate(GAB => GAB.T ? [...document.querySelectorAll(GAB.T)].map(t => t.getAttribute(GAB.de)) : [...document.querySelectorAll(GAB.P)].map(P => P.id), GAB);
   let nEcrans = 0, nVerifies = 0, nEtq = 0, nEcrits = 0, nPage = 0, nCorOuvertes = 0, verifieDernier = false;
