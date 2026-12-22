@@ -1,6 +1,6 @@
 # Export Moodle XML des QCM — inventaire
 
-Produit par `_outils/export_moodle_xml.mjs`. 76 QCM, **2301 questions**, 502 images embarquées.
+Produit par `_outils/export_moodle_xml.mjs`. 76 QCM, **2301 questions**, 496 images embarquées.
 
 ## Fichiers à importer dans Éléa (Banque de questions → Importer → Format XML Moodle)
 
@@ -13,7 +13,7 @@ Produit par `_outils/export_moodle_xml.mjs`. 76 QCM, **2301 questions**, 502 ima
 
 | Niveau | Code | QCM | Questions | Images |
 |---|---|---|---:|---:|
-| 3e | 3e_C1.1 | Tsinghua, robots, drones et IA face aux feux | 34 | 11 |
+| 3e | 3e_C1.1 | Tsinghua, robots, drones et IA face aux feux | 34 | 8 |
 | 3e | 3e_C1.5 | Numérique, société et métiers | 30 | 6 |
 | 4e | 4e_C1.1 | Tsinghua, concevoir avant de connecter | 33 | 6 |
 | 4e | 4e_C1.4 | Cybersécurité et usage raisonné | 30 | 7 |
@@ -21,10 +21,10 @@ Produit par `_outils/export_moodle_xml.mjs`. 76 QCM, **2301 questions**, 502 ima
 | 5e | 5e_C1.2 | Sainte-Luce, quel frein pour les vélos du collège ? | 30 | 9 |
 | 5e | 5e_C1.3 | Hangzhou : du fichier brut à la décision | 30 | 6 |
 | 5e | 5e_C1.5 | Le compte du club : ce qu'une publication révèle et ce qu'elle engage | 30 | 6 |
-| 3e | 3e_C2.1 | Pékin, trois destinataires, trois représentations | 30 | 8 |
+| 3e | 3e_C2.1 | Pékin, trois destinataires, trois représentations | 30 | 6 |
 | 4e | 4e_C2.1 | Hangzhou, ce que vit l'usager devant la borne | 30 | 7 |
 | 4e | 4e_C2.1 | Comment expliquer le fonctionnement d’un objet ? | 30 | 6 |
-| 5e | 5e_C2.1 | Shenzhen, la station de vélos et tout ce qui l'entoure | 34 | 8 |
+| 5e | 5e_C2.1 | Shenzhen, la station de vélos et tout ce qui l'entoure | 34 | 7 |
 | 3e | 3e_C3.1 | Shenzhen, comment refroidir un local qui surchauffe ? | 30 | 6 |
 | 4e | 4e_C3.1 | Hangzhou, quelle flotte de vélos pour la ville ? | 30 | 6 |
 | 5e | 5e_C3.1 | Shanghai, quel véhicule pour le dernier kilomètre ? | 30 | 7 |

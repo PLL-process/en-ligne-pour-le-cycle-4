@@ -26,7 +26,7 @@ lot ; intégration, fusion et tests par l'orchestrateur. Skill `relecture-ligne-
 porte de l'outil (n°297), et ce sont les durées qui changent.
 
 **L'image qui souffle** : la famille la plus répandue, qu'aucun contrôle ne voyait. `controle_image_qui_souffle.py`, avant et
-après : images de corrigé 43 → 7, réponse lue dans l'image 33 → 23, capitales dans la seule bonne réponse 3 → 0. 29 documents
+après : images de corrigé 41 → 7, réponse lue dans l'image 33 → 23, capitales dans la seule bonne réponse 3 → 0. 29 documents
 neutres dessinés ; chaque QCM de séquence garde six questions sur document ou plus (n°345).
 
 ## Fusion : ce qui relie maintenant séance et atelier
@@ -58,4 +58,4 @@ Les pages restent ; l'atelier est une étape de la séance. Skill `fusion-seance
   vrai téléphone ; l'impression à l'œil.
 - **Rouges déjà sur `main`** : versions étayées comptées (n°31) dans cinq tests, infobulles (n°44) dans deux, le test de Shenzhen
   qui s'arrête sur des boutons masqués, `banc_ateliers.py`.
-- **Autres thèmes** : `controle_image_qui_souffle.py` sort 32 à 37 questions dans le thème 2 et 17 à 24 dans le thème 3, à relire.
+- **Autres thèmes** : `controle_image_qui_souffle.py` signale 37 points dans le thème 2 et 24 dans le thème 3, à relire.

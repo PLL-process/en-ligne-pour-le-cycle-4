@@ -50,7 +50,7 @@ réponse permise. Finir par « lu en entier : oui ou non ».
 | une moyenne prise pour une personne | « l'habitué met 41 s » : aucun ne met 41 s | relire la colonne, pas le résumé |
 | un fait du pays oublié | le cyclone « n'existait pas » à Shenzhen, qui a des typhons | vérifier chaque comparaison de lieux |
 | du droit simplifié | domaine public « sans citer l'auteur » : en France, le droit moral ne finit pas | source, ou formule prudente |
-| **l'image est le corrigé** | 43 images de corrigé affichées « à lire pour répondre » | un document neutre (n°345) |
+| **l'image est le corrigé** | 41 images de corrigé affichées « à lire pour répondre » | un document neutre (n°345) |
 | un reste d'une autre page | « il y en a six, et chacune peut tout gâcher », sans rien à compter | lire la phrase hors contexte |
 | une production annoncée, jamais demandée | « une liste d'au moins six interacteurs », aucun champ | partir du critère, chercher la consigne |
 | une page à moitié vide | trois boutons d'aide sans script, une note sur 20 toujours à 0 | cliquer sur tout |
