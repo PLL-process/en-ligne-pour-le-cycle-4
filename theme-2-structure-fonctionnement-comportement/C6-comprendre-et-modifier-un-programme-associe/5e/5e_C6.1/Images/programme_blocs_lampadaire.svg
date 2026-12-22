@@ -1,67 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" font-family="Verdana, Arial, sans-serif" role="img" aria-labelledby="t d">
-  <title id="t">Le programme par blocs du lampadaire intelligent, avec ses paramètres encadrés</title>
-  <desc id="d">Programme par blocs de style Scratch. Bloc d'événement : quand le lampadaire démarre, répéter indéfiniment. Puis : mesurer la luminosité ambiante, en lux ; si la luminosité est inférieure au paramètre SEUIL NUIT égal à 30 lux, alors il fait nuit. Si nuit et passage détecté : allumer la lampe à pleine puissance pendant le paramètre DURÉE égal à 5 secondes. Sinon, si nuit : mettre la lampe en veille à 30 pour cent. Sinon : éteindre la lampe. À droite, deux étiquettes distinguent les DONNÉES UTILISÉES (luminosité mesurée en lux, passage détecté, seuil nuit, durée) et les DONNÉES PRODUITES (état de la lampe : éteinte, veille ou pleine puissance).</desc>
-  <rect width="940" height="560" fill="#050f24"/>
-  <text x="470" y="30" fill="#81aaff" font-size="19" font-weight="bold" text-anchor="middle">Le programme du lampadaire — lis-le comme un vrai concepteur</text>
-
-  <!-- programme par blocs : 10 unités entre deux blocs, ils ne se touchent pas (n°315) -->
-  <g font-size="12">
-    <rect x="40" y="52" width="380" height="34" rx="14" fill="#8a5a00" stroke="#ffd66b" stroke-width="2"/>
-    <text x="58" y="74" fill="#ffe9b0">🚩 quand le lampadaire démarre</text>
-    <rect x="60" y="96" width="360" height="30" rx="8" fill="#7a3fa0" stroke="#c68ef2" stroke-width="2"/>
-    <text x="76" y="116" fill="#efe0fb">🔁 répéter indéfiniment :</text>
-
-    <rect x="80" y="136" width="400" height="30" rx="8" fill="#1d4e89" stroke="#61dafb" stroke-width="2"/>
-    <text x="96" y="156" fill="#d9f3ff">📥 mesurer <tspan font-weight="bold">luminosité</tspan> (capteur)</text>
-
-    <rect x="80" y="176" width="470" height="30" rx="8" fill="#a05a10" stroke="#ffb454" stroke-width="2"/>
-    <text x="96" y="196" fill="#ffe9cf">❓ si luminosité &lt; <tspan font-weight="bold">SEUIL_NUIT</tspan> alors nuit = vrai</text>
-    <rect x="392" y="180" width="52" height="22" rx="11" fill="#08132c" stroke="#ffd66b" stroke-width="2"/>
-    <text x="418" y="196" fill="#ffd66b" font-weight="bold" text-anchor="middle">30</text>
-
-    <rect x="80" y="216" width="470" height="30" rx="8" fill="#a05a10" stroke="#ffb454" stroke-width="2"/>
-    <text x="96" y="236" fill="#ffe9cf">❓ si <tspan font-weight="bold">nuit</tspan> ET <tspan font-weight="bold">passage détecté</tspan> :</text>
-    <rect x="100" y="256" width="480" height="30" rx="8" fill="#2e7d32" stroke="#81fba1" stroke-width="2"/>
-    <text x="116" y="276" fill="#d9ffe3">💡 allumer lampe à 100 % pendant <tspan font-weight="bold">DURÉE</tspan> secondes</text>
-    <rect x="472" y="260" width="44" height="22" rx="11" fill="#08132c" stroke="#ffd66b" stroke-width="2"/>
-    <text x="494" y="276" fill="#ffd66b" font-weight="bold" text-anchor="middle">5</text>
-
-    <rect x="80" y="296" width="360" height="30" rx="8" fill="#a05a10" stroke="#ffb454" stroke-width="2"/>
-    <text x="96" y="316" fill="#ffe9cf">↩ sinon, si <tspan font-weight="bold">nuit</tspan> :</text>
-    <rect x="100" y="336" width="380" height="30" rx="8" fill="#2e7d32" stroke="#81fba1" stroke-width="2"/>
-    <text x="116" y="356" fill="#d9ffe3">🌗 mettre lampe en <tspan font-weight="bold">veille (30 %)</tspan></text>
-
-    <rect x="80" y="376" width="240" height="30" rx="8" fill="#a05a10" stroke="#ffb454" stroke-width="2"/>
-    <text x="96" y="396" fill="#ffe9cf">↩ sinon :</text>
-    <rect x="100" y="416" width="300" height="30" rx="8" fill="#2e7d32" stroke="#81fba1" stroke-width="2"/>
-    <text x="116" y="436" fill="#d9ffe3">⚫ <tspan font-weight="bold">éteindre</tspan> la lampe</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 646" font-family="Segoe UI, Verdana, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Le programme par blocs du lampadaire</title>
+  <desc id="d">Programme par blocs de style Scratch, à lire de haut en bas. Bloc d'événement : quand le lampadaire démarre, répéter indéfiniment. Puis : mesurer la luminosité, avec le capteur ; si la luminosité est inférieure à SEUIL_NUIT, case jaune où est écrit 30, alors nuit = vrai. Si nuit ET passage détecté : allumer la lampe à 100 pour cent pendant DURÉE, case jaune où est écrit 5, secondes. Sinon, si nuit : mettre la lampe en veille à 30 pour cent. Sinon : éteindre la lampe. En fin de boucle : mettre à jour le voyant du coffret. Le document ne range pas les données : c'est la question.</desc>
+  <rect width="420" height="646" fill="#050f24"/>
+  <text x="210" y="32" fill="#81aaff" font-size="19" font-weight="bold" text-anchor="middle">Le programme du lampadaire</text>
+  <!-- 10 unités entre deux blocs, ils ne se touchent pas (n°315) ; 17 unités de texte : 14 px au téléphone. Sans les listes
+       « données utilisées / produites » depuis le 22/12/2026 : elles donnaient les réponses de l'activité 1 (n°345). -->
+  <g font-size="17">
+<rect x="8" y="54" width="404" height="36" rx="8" fill="#8a5a00" stroke="#ffd66b" stroke-width="2"/>
+<text x="20" y="78" fill="#ffe9b0">🚩 quand le lampadaire démarre</text>
+<rect x="20" y="100" width="392" height="36" rx="8" fill="#7a3fa0" stroke="#c68ef2" stroke-width="2"/>
+<text x="32" y="124" fill="#efe0fb">🔁 répéter indéfiniment :</text>
+<rect x="34" y="146" width="378" height="36" rx="8" fill="#1d4e89" stroke="#61dafb" stroke-width="2"/>
+<text x="46" y="170" fill="#d9f3ff">📥 mesurer <tspan font-weight="bold">luminosité</tspan> (capteur)</text>
+<rect x="34" y="192" width="378" height="62" rx="8" fill="#a05a10" stroke="#ffb454" stroke-width="2"/>
+<text x="46" y="216" fill="#ffe9cf">❓ si luminosité &lt; <tspan font-weight="bold">SEUIL_NUIT</tspan></text>
+<rect x="356" y="198" width="44" height="24" rx="11" fill="#08132c" stroke="#ffd66b" stroke-width="2"/><text x="378" y="216" fill="#ffd66b" font-weight="bold" text-anchor="middle">30</text>
+<text x="72" y="241" fill="#ffe9cf">alors nuit = vrai</text>
+<rect x="34" y="264" width="378" height="36" rx="8" fill="#a05a10" stroke="#ffb454" stroke-width="2"/>
+<text x="46" y="288" fill="#ffe9cf">❓ si <tspan font-weight="bold">nuit</tspan> ET <tspan font-weight="bold">passage détecté</tspan> :</text>
+<rect x="52" y="310" width="360" height="62" rx="8" fill="#2e7d32" stroke="#81fba1" stroke-width="2"/>
+<text x="64" y="334" fill="#d9ffe3">💡 allumer lampe à 100 %</text>
+<text x="90" y="359" fill="#d9ffe3">pendant <tspan font-weight="bold">DURÉE</tspan></text>
+<rect x="238" y="341" width="44" height="24" rx="11" fill="#08132c" stroke="#ffd66b" stroke-width="2"/><text x="260" y="359" fill="#ffd66b" font-weight="bold" text-anchor="middle">5</text>
+<text x="290" y="359" fill="#d9ffe3">secondes</text>
+<rect x="34" y="382" width="378" height="36" rx="8" fill="#a05a10" stroke="#ffb454" stroke-width="2"/>
+<text x="46" y="406" fill="#ffe9cf">↩ sinon, si <tspan font-weight="bold">nuit</tspan> :</text>
+<rect x="52" y="428" width="360" height="36" rx="8" fill="#2e7d32" stroke="#81fba1" stroke-width="2"/>
+<text x="64" y="452" fill="#d9ffe3">🌗 mettre lampe en <tspan font-weight="bold">veille (30 %)</tspan></text>
+<rect x="34" y="474" width="378" height="36" rx="8" fill="#a05a10" stroke="#ffb454" stroke-width="2"/>
+<text x="46" y="498" fill="#ffe9cf">↩ sinon :</text>
+<rect x="52" y="520" width="360" height="36" rx="8" fill="#2e7d32" stroke="#81fba1" stroke-width="2"/>
+<text x="64" y="544" fill="#d9ffe3">⚫ <tspan font-weight="bold">éteindre</tspan> la lampe</text>
+<rect x="34" y="566" width="378" height="36" rx="8" fill="#2e7d32" stroke="#81fba1" stroke-width="2"/>
+<text x="46" y="590" fill="#d9ffe3">🚥 mettre à jour le voyant du coffret</text>
   </g>
-
-  <!-- données -->
-  <g font-size="11">
-    <rect x="610" y="90" width="300" height="150" rx="12" fill="#0d2347" stroke="#61dafb" stroke-width="2"/>
-    <text x="626" y="114" fill="#61dafb" font-weight="bold" font-size="13">📥 DONNÉES UTILISÉES (entrées)</text>
-    <text x="626" y="138" fill="#e4eaf5">• luminosité mesurée en lux (capteur)</text>
-    <text x="626" y="158" fill="#e4eaf5">• passage détecté (détecteur PIR)</text>
-    <text x="626" y="178" fill="#ffd66b">• SEUIL_NUIT = 30 lux (paramètre)</text>
-    <text x="626" y="198" fill="#ffd66b">• DURÉE = 5 s (paramètre)</text>
-    <text x="626" y="224" fill="#9bbefc" font-size="9.5">Les paramètres encadrés en jaune se modifient</text>
-
-    <rect x="610" y="260" width="300" height="120" rx="12" fill="#0d2347" stroke="#81fba1" stroke-width="2"/>
-    <text x="626" y="284" fill="#81fba1" font-weight="bold" font-size="13">📤 DONNÉES PRODUITES (sorties)</text>
-    <text x="626" y="308" fill="#e4eaf5">• état de la lampe :</text>
-    <text x="646" y="328" fill="#e4eaf5">⚫ éteinte · 🌗 veille 30 % · 🌟 100 %</text>
-    <text x="626" y="352" fill="#e4eaf5">• (et le voyant d'état du coffret)</text>
-
-    <rect x="610" y="400" width="300" height="106" rx="12" fill="#173666" stroke="#274a8a"/>
-    <text x="626" y="424" fill="#c68ef2" font-weight="bold" font-size="12">🧠 Lire un programme, c'est :</text>
-    <text x="626" y="446" fill="#e4eaf5" font-size="10.5">1. repérer ce qu'il UTILISE (entrées)</text>
-    <text x="626" y="464" fill="#e4eaf5" font-size="10.5">2. repérer ce qu'il PRODUIT (sorties)</text>
-    <text x="626" y="482" fill="#e4eaf5" font-size="10.5">3. suivre les décisions SI / SINON</text>
-    <text x="626" y="500" fill="#ffd66b" font-size="10.5">4. repérer les PARAMÈTRES réglables</text>
-  </g>
-
-  <text x="470" y="540" fill="#5b7bb8" font-size="11.5" text-anchor="middle" font-style="italic">C'est le vrai comportement de ton lampadaire de la séquence précédente — le programme le rend « intelligent ».</text>
+  <text x="210" y="628" fill="#e4eaf5" font-size="17" text-anchor="middle">30 : en lux · 5 : en secondes</text>
 <style><![CDATA[
 /* — impression : fond blanc, couleurs conservées (décision de Pascal, 02/09/2026) —
    Un objet embarqué applique le media print de la page qui l'appelle : ce

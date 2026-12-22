@@ -2862,7 +2862,7 @@ body.ms details.epingle{display:none!important}
     <tr><td><b>CodeLab Techno</b> (l'éditeur de cette page) et son <b>banc d'essai</b></td><td>Tu modifies le vrai texte Python du programme.
     <br>Le banc l'exécute sur des vents inventés et compare ses sorties au cahier des charges.
     <br>Tout reste sur cet appareil, même sans Internet.</td><td>—</td></tr>
-    <tr><td>mBlock 5 / Vittascience (versions 🅰 et 🅱)</td><td>Le programme exécuté sur la maquette Arduino de la station, ou en simulation.</td><td>Python sur ordinateur (Bonus)</td></tr>
+    <tr><td>mBlock 5 / Vittascience (versions 🅰 et 🅱)</td><td>Le même algorithme, refait en blocs : sur la maquette Arduino de la station, ou en simulation.</td><td>Python sur ordinateur (Bonus)</td></tr>
   </table>
   <p style="font-size:.85em;color:var(--sub)">Le langage est Python, en vrai.
   <br>Le banc d'essai de la page exécute <b>un passage</b> du programme, comme une mesure de la station&nbsp;: il ne remplace pas l'essai sur la maquette (version 🅰).</p>
@@ -2873,7 +2873,7 @@ body.ms details.epingle{display:none!important}
   <p class="activite-en-ligne">🌐 <b>Vittascience demande une connexion Internet.</b> <br>Sans elle, choisis une autre version&nbsp;: le reste de la séquence se fait hors ligne.</p>
   <div class="versions">
     <div class="version va"><h3>🅰 Matériel réel</h3>
-      <p>Maquette de la station, avec une carte Arduino UNO et des modules Grove&nbsp;: une LED (diode électroluminescente, en anglais Light-Emitting Diode) joue le gyrophare, un buzzer joue la sirène.<br>Téléverser le programme modifié avec mBlock, ou avec Arduino IDE (l'environnement de développement d'Arduino), puis dérouler le plan de tests en soufflant… sur le capteur simulé (potentiomètre = vent).</p></div>
+      <p>Maquette de la station, avec une carte Arduino UNO et des modules Grove&nbsp;: une LED (diode électroluminescente, en anglais Light-Emitting Diode) joue le gyrophare, un buzzer joue la sirène.<br>Refaire le programme modifié en blocs dans mBlock (la carte UNO ne lit pas le Python de cette page), le téléverser, puis dérouler le plan de tests en tournant le potentiomètre, qui joue le vent.</p></div>
     <div class="version vb"><h3>🅱 Simulation</h3>
       <p><b><a href="https://fr.vittascience.com/arduino/" target="_blank" rel="noopener">VittaScience</a></b> ou <b>mBlock</b>&nbsp;: recréer l'algorithme en blocs, exécuter les 10 essais du banc virtuellement.</p></div>
     <div class="version vc"><h3>🅲 Sans matériel</h3>
@@ -3053,7 +3053,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 8 réponses + 2 numéros de lignes relevés dans la version 1 d'origine.</div>
       <div><b>Ressources :</b> la version 1 d'origine du programme, juste ici (ses numéros de ligne ne bougent pas) + le schéma à compléter (le schéma complet est dans la correction).</div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c07616f3c00" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Lis la version 1 d'origine du programme, juste en dessous.<br>② Pour chaque donnée, dis d'où vient sa valeur.<br>③ Relève les deux lignes demandées.<br><button class="btn small ghost" type="button" data-hl="6-7">✨ Surligner les lignes 6-7</button> <button class="btn small ghost" type="button" data-hl="20-23">✨ Surligner les lignes 20-23</button></div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c07616f3c00" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Lis la version 1 d'origine du programme, juste en dessous.<br>② Pour chaque donnée, dis d'où vient sa valeur.<br>③ Relève les deux lignes demandées.<br><button class="btn small ghost" type="button" data-hl="6-7">✨ Surligner les lignes 6-7</button> <button class="btn small ghost" type="button" data-hl="21-24">✨ Surligner les lignes 21-24</button></div>
 <div class="programme-fige" data-version="v1" aria-label="La version 1 d'origine du programme, sous tes yeux"></div>
     <div class="rappel-besoin" id="rappel-quatre-mots"><b>📌 Rappel — lire un programme avec quatre mots</b>
     <br>Une donnée <b>utilisée</b> est soit une <b>mesure</b> (le capteur fournit 95&nbsp;km/h), soit un <b>paramètre</b> (le concepteur a choisi 90).
@@ -3265,7 +3265,7 @@ elif vent_kmh &gt; 50:
 <section class="card">
   <h2>✏ Séance 2 — Modifier le programme</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : comment ajouter l'alerte graduée sans casser l'existant ?</p>
-  <p>Avant de commencer&nbsp;: si lire un algorigramme n'est pas encore automatique pour toi, va t'entraîner — <a href="../3e_C6.2/entrainement_dnb_algorigrammes.html">l'entraînement DNB</a>, 30 exercices corrigés.</p>
+  <p>Avant de commencer&nbsp;: si lire un algorigramme n'est pas encore automatique pour toi, va t'entraîner à la maison — <a href="../3e_C6.2/entrainement_dnb_algorigrammes.html">l'entraînement DNB</a>, 30 exercices corrigés.</p>
   <p><b>Trois versions du même programme</b>, pour savoir toujours laquelle tu étudies&nbsp;:
   <br>la <b>version 1 d'origine</b> (seuil orange 50, pas de gyrophare)&nbsp;;
   <br>la <b>version 1 recalibrée</b>, après l'activité 3 (seuil orange 60)&nbsp;;
@@ -3452,7 +3452,7 @@ message = "Vigilance " + vigilance</pre>
       <div><b>Production attendue :</b> 6 prévisions écrites avant d'exécuter, le journal d'essai de ta version (10 vents), le diagnostic d'un bug.</div>
       <div><b>Ressources :</b> le cahier des charges de la version 2 (rappelé ici), TON programme dans CodeLab et son banc d'essai, le plan de tests de la version 1 (le schéma complet est dans la correction).</div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c396e9eee29" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) D'après le cahier des charges, écris tes six prévisions. On prévoit AVANT d'exécuter.<br>b) Exécute ta version sur le banc.<br>Compare ce qu'elle fait à tes prévisions.<br>c) Analyse le plan de tests de la version 1 et le bug de la copie B.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c396e9eee29" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) D'après le cahier des charges, écris tes six prévisions sans rouvrir tes essais de la séance 2. On prévoit AVANT de relancer le banc.<br>b) Exécute ta version sur le banc.<br>Compare ce qu'elle fait à tes prévisions.<br>c) Analyse le plan de tests de la version 1 et le bug de la copie B.</div>
 <div class="codelab-ici" aria-label="Le programme de la station, sous tes yeux"></div>
   <table class="refs exigences">
     <caption>📋 Cahier des charges de la version 2 — un seul message par mesure de vent (km/h entiers)</caption>
@@ -3548,7 +3548,7 @@ message = "Vigilance " + vigilance</pre>
     <br>La copie B obtient violette à 118&nbsp;: seul un <code>&gt;=</code> l'explique.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
       <p><b>Le schéma complet</b>&nbsp;: compare-le avec tes réponses.</p>
-      <object class="figure" data="Images/plan_de_tests_jeux_essai.svg" type="image/svg+xml" aria-label="Plan de tests de la version 1 d'origine essayé sur la copie B : les essais encadrent les seuils, 49, 50, 51 et 117, 118, 119 ; seul l'essai à 118 sépare un test écrit avec plus grand que d'un test écrit avec plus grand ou égal : la copie B a écrit plus grand ou égal à 118.">Le plan de tests de la version 1 et la copie B (SVG)</object>
+      <object class="figure" data="Images/plan_de_tests_jeux_essai.svg" type="image/svg+xml" aria-label="Plan de tests de la version 1 d'origine essayé sur la copie B : les essais encadrent deux seuils, 49, 50, 51 et 117, 118, 119 ; seul l'essai à 118 sépare un test écrit avec plus grand que d'un test écrit avec plus grand ou égal : la copie B a écrit plus grand ou égal à 118.">Le plan de tests de la version 1 et la copie B (SVG)</object>
       <p><b>a) Les prévisions (cahier des charges de la version 2)&nbsp;:</b>
       <br>55&nbsp;km/h&nbsp;: verte · sirène arrêtée · gyrophare arrêté.
       <br>60&nbsp;km/h&nbsp;: verte · sirène arrêtée · gyrophare arrêté — 60 n'est pas «&nbsp;plus de 60&nbsp;».
@@ -3562,7 +3562,8 @@ message = "Vigilance " + vigilance</pre>
       <p><b>c) Le bug&nbsp;:</b> <code>&gt;=</code> au lieu de <code>&gt;</code>.
       <br>Avec <code>vent_kmh &gt;= 118</code>, la valeur 118 bascule en violette — exactement l'écart du test n°5.
       <br>Les frontières sont les SEULS points où <code>&gt;</code> et <code>&gt;=</code> diffèrent&nbsp;: à 119, les deux écritures donnent violette, l'essai ne voit rien.
-      <br>Tester 30, 75 ou 200 ne distinguerait jamais les deux opérateurs.</p>
+      <br>Tester 30, 75 ou 200 ne distinguerait jamais les deux opérateurs.
+      <br>Ce plan oublie un seuil : 90. Il faudrait aussi 89, 90 et 91 ; le banc de la version 2 les essaie.</p>
       <p><b>La règle professionnelle&nbsp;:</b> la sortie ATTENDUE s'écrit AVANT l'exécution, d'après le cahier des charges&nbsp;; sinon, on ne teste pas, on constate.
       <br>Verdict ✔/✘ pour chaque essai&nbsp;; un seul ✘ suffit à refuser la version.</p>
     </details>
@@ -3741,7 +3742,7 @@ message = "Vigilance " + vigilance</pre>
   <textarea id="bs_3e_C6_1_1" data-save rows="4"></textarea>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
     <ul>
-      <li>Donnée utilisée&nbsp;: ____ (ligne ____). Donnée produite&nbsp;: ____ (ligne ____).</li>
+      <li>Donnée utilisée&nbsp;: ____ (ligne ____). Donnée produite&nbsp;: ____ (lignes ____).</li>
       <li>Paramètre&nbsp;: ____ (ligne ____).</li>
       <li>Trace pour 70 dB&nbsp;: «&nbsp;70 &gt; 70&nbsp;» est ____ , donc le voyant montre ____ .</li>
     </ul>
@@ -3758,7 +3759,7 @@ message = "Vigilance " + vigilance</pre>
     <summary>📖 Correction complète — ouvre-la après avoir écrit tes deux réponses</summary>
     <div>
     <p><b>1. Une réponse possible.</b>
-    <br>«&nbsp;Donnée utilisée&nbsp;: niveau_db, le bruit mesuré par le micro (ligne 2). Donnée produite&nbsp;: voyant, ce que montre la lampe (ligne 6).
+    <br>«&nbsp;Donnée utilisée&nbsp;: niveau_db, le bruit mesuré par le micro (ligne 2). Donnée produite&nbsp;: voyant (il reçoit sa valeur lignes 3 et 5&nbsp;; la ligne 6 l'affiche).
     <br>Paramètre&nbsp;: SEUIL_BRUIT (ligne 1).
     <br>Trace pour 70 dB&nbsp;: «&nbsp;70 &gt; 70&nbsp;» est faux, donc le voyant reste vert.&nbsp;»
     <br><b>Critère</b>&nbsp;: l'entrée, la sortie et le paramètre sont rangés avec leur ligne, et la trace respecte la frontière.</p>
@@ -3949,6 +3950,7 @@ else:
   <h2 style="justify-content:center">🧠 Prêt·e à t'entraîner ?</h2>
   <p>Un QCM (questionnaire à choix multiples) de 30 questions — dont des programmes et schémas à lire — pour vérifier toute la démarche.</p>
   <a class="btn qcm" href="qcm_3e_C6.1-C6.3_programmer_alerte.html" style="display:inline-block;text-decoration:none">🚀 Ouvrir le QCM d'entraînement</a>
+  <p>Et après ? Ton programme alerte. Mais la station marche-t-elle encore ce matin ? C'est l'auto-test, dans la séquence suivante&nbsp;: <a href="../3e_C6.2/sequence_3e_C6.2_auto_test_station.html">L'auto-test de la station</a>.</p>
 </section>
 
 </div>
@@ -5224,7 +5226,9 @@ const CHECKS = {
     else if(seuil!==60) lp="Le banc lit SEUIL_ORANGE = " + String(seuil) + " dans ton programme : le club a fixé 60. Modifie la ligne 2.";
     else if(!r.ok) lp="SEUIL_ORANGE vaut bien 60, mais " + (r.erreur.type==="NonPrisEnCharge" ? "le banc n'a pas pu essayer ton programme — " : "ton programme s'arrête — ") + BancPython.phraseErreur(r.erreur);
     else {
-      const premier=essayerStation(code,"v1r",[55,61]).find(x=>!x.conforme);
+      /* la version 2 (gyrophare actif à 61) garde l'activité 3 validée : l'activité 4 la fait écrire dans le même programme */
+      const deja2=essayerStation(code,"v2",[55,61]).every(x=>x.conforme);
+      const premier=deja2 ? undefined : essayerStation(code,"v1r",[55,61]).find(x=>!x.conforme);
       if(!premier){ ok++; lp="Le banc lit SEUIL_ORANGE = 60 ✔ ; à 55 km/h, ton programme envoie « Vigilance verte » ✔ ; à 61 km/h, « Vigilance orange » ✔."; }
       else lp="SEUIL_ORANGE vaut bien 60. Premier écart : " + ecart(premier.v, premier.att, premier.obs) + ".";
     }

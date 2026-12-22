@@ -102,7 +102,7 @@ ok('2 · quatre onglets de séance (depuis le 05/12/2026), la bascule vers S3 pu
 /* ── le verrou réparé : rien d'observé avant le premier geste ────────────── */
 const expInitial = await p.evaluate(() => window.__exp || {});
 ok('3 · aucune expérience enregistrée au chargement — le verrou est bien fermé (n°226)',
-   Object.keys(expInitial).filter(k => k !== 'mode_essentiel').length === 0,
+   Object.keys(expInitial).filter(k => k !== 'mode_essentiel' && k !== 'preuve45v2').length === 0,   // preuve45v2 : la version du verrou, pas une expérience
    JSON.stringify(expInitial));
 
 /* ── les réponses attendues, LUES dans la page ───────────────────────────── */
@@ -119,6 +119,9 @@ const ATT = await p.evaluate(() => {
        rendait 7 / 8 alors que la page et la suite disaient vrai toutes les deux. */
     for (const m of src.matchAll(/num\(\s*"([\w.]+)"\s*\)\s*===?\s*(-?\d+(?:[.,]\d+)?)/g))
       plan[m[1]] = m[2];
+    /* … ou à l'attribut data-nombre-attendu du champ : num("e1_7") === Number($("e1_7").dataset.nombreAttendu) */
+    for (const m of src.matchAll(/num\(\s*"([\w.]+)"\s*\)\s*===?\s*Number\(/g))
+      plan[m[1]] = document.getElementById(m[1]).dataset.nombreAttendu;
     out[n] = plan;
   }
   return out;
@@ -177,7 +180,7 @@ ok('7 · activité 2 validée 9 / 9 (six étapes remises dans l\'ordre + SI / ET
    /9 \/ 9/.test(await retour(2)), (await retour(2)).slice(0, 60));
 
 await remplir(5); await valider(5);
-ok('8 · les formes de l\'algorigramme reconnues 4 / 4 (rectangle, losange, boucle)',
+ok('8 · les formes de l\'algorigramme reconnues 4 / 4 (parallélogramme, losange, rectangle, boucle)',
    /4 \/ 4/.test(await retour(5)), (await retour(5)).slice(0, 60));
 
 { // n°385 et n°386 : l'algorigramme de travail est au pied de la consigne d), formes vierges, hors de la correction
@@ -235,6 +238,8 @@ const jourOrigine = await p.textContent('#simLedTxt');
 ok('11 · au réglage d\'origine, la lampe passe de « éteint » (jour) à « veille » (nuit) selon le seuil',
    /veille/i.test(veilleOrigine) && /éteint/i.test(jourOrigine),
    veilleOrigine + ' | ' + jourOrigine);
+/* depuis le 22/12/2026, le réglage d'origine s'essaie à la luminosité de la mission : on compare à lumière égale */
+await regler('simLum', REGLE.lumMission);
 ok('12 · le premier essai est enregistré comme expérience — et lui seul',
    await p.evaluate(() => !!window.__exp.defaut && !window.__exp.mission),
    JSON.stringify(await p.evaluate(() => window.__exp)));
@@ -268,7 +273,7 @@ await regler('simLum', REGLE.lumMission);
 const mission = await p.textContent('#simMission');
 ok(`14 · mission mairie : seuil relevé à ${seuilMission} puis luminosité à ${REGLE.lumMission} `
    + '→ vérifiée, et la lampe est bien en veille',
-   /✅/.test(mission) && mission.includes(String(seuilMission))
+   /2\/2/.test(mission) && mission.includes(String(seuilMission))
    && /veille/i.test(await p.textContent('#simLedTxt'))
    && await p.evaluate(() => !!window.__exp.mission), mission);
 

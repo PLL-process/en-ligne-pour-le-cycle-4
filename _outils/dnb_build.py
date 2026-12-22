@@ -106,7 +106,7 @@ def doc_html(x, i):
                 f'<details class="desc-schema"><summary>📝 Le schéma, en texte</summary><ol>{etapes}</ol></details></div>')
     if d.get("trace"):
         lignes = [("—", "avant la boucle", "—", "0")]
-        orgs = [("anémomètre", "en panne"), ("gyrophare", "fonctionne"), ("sirène", "en panne"),
+        orgs = [("anémomètre", "fonctionne"), ("gyrophare", "en panne"), ("sirène", "en panne"),
                 ("liaison radio", "fonctionne")]
         corps = "<tr><td>—</td><td>avant la boucle</td><td>—</td><td>0</td></tr>"
         for k, (o, r) in enumerate(orgs, 1):
@@ -140,10 +140,10 @@ AUTO_TEST_STYLE = r'''#dnb17{--teal:#08645d;--ink:#143842;--accent:#97390c;--lin
 @media print{.dnb17-demo,.dnb26-demo{display:none!important}}
 '''
 
-AUTO_TEST_ATELIER = r'''<details class="dnb17-demo"><summary>🧪 Essayer mon algorigramme sur la station</summary><div id="dnb17"><div class="dnb-layout"><section class="dnb-card" aria-labelledby="dnb17-titre"><h2 id="dnb17-titre">Complète l’algorigramme</h2><p class="dnb-screen">Choisis un emplacement ①, ② ou ③. Puis prédis le bilan et lance un essai.</p><p class="dnb-paper">Inscris « défauts ← 0 » dans une seule case. Si les organes 1 et 3 sont en panne, note le bilan attendu et justifie ta réponse.</p>
+AUTO_TEST_ATELIER = r'''<details class="dnb17-demo"><summary>🧪 Essayer mon algorigramme sur la station</summary><div id="dnb17"><div class="dnb-layout"><section class="dnb-card" aria-labelledby="dnb17-titre"><h2 id="dnb17-titre">Complète l’algorigramme</h2><p class="dnb-screen">Touche, sur le dessin, l’un des trois emplacements numérotés.<br>Puis prédis le bilan et lance un essai.</p><p class="dnb-paper">Inscris « défauts ← 0 » dans une seule case. Si les organes 1 et 3 sont en panne, note le bilan attendu et justifie ta réponse.</p>
 <svg class="dnb-graph" data-loupe="non" viewBox="0 0 480 760" role="group" aria-labelledby="dnb17-svgt dnb17-svgd">
 <title id="dnb17-svgt">Chaîne de décisions de l’auto-test</title><desc id="dnb17-svgd">Trois emplacements possibles : avant la boucle, au début de chaque tour, après la boucle. Si un organe ne répond pas, le compteur augmente. Une fois les quatre essais terminés, le bilan est envoyé.</desc>
-<defs><marker id="dnb17-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#375965"/></marker><marker id="dnb17-arrow-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#97390c"/></marker></defs>
+<defs><marker id="dnb17-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#375965"/></marker><marker id="dnb17-arrow-active" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#97390c"/></marker></defs>
 <path class="edge" d="M240 48V67"/><path class="edge plain" d="M240 107V128"/><path class="edge" d="M240 128V149"/><path class="edge" d="M240 189V210"/><path class="edge" d="M240 256V272"/><path class="edge" data-dnb-edge="pass" d="M369 321H451V426H240"/><path class="edge" data-dnb-edge="fault" d="M240 370V385"/><path class="edge plain" d="M240 413V426"/><path class="edge" d="M240 426V444"/><path class="edge" data-dnb-edge="loop" d="M111 490H25V128H240"/><path class="edge" data-dnb-edge="exit" d="M240 536V556"/><path class="edge" data-dnb-edge="send" d="M240 596V618"/><path class="edge" d="M240 674V696"/>
 <circle class="join" cx="240" cy="128" r="4"/><circle class="join" cx="240" cy="426" r="4"/>
 <g><rect class="shape" x="170" y="12" width="140" height="36" rx="18"/><text x="240" y="35">DÉBUT · 7 h</text></g>
@@ -181,14 +181,14 @@ function dnb17Trace(slot, faults){
  }
  add('exit','Il ne reste aucun organe à tester : la boucle se termine.','exit');
  if(slot===3){count=0;add('end','Après les quatre contrôles, le compteur est remis à zéro.');}
- add('send','La station a terminé les quatre contrôles et n’envoie qu’un bilan.','send',count?'Défaut sur '+count+' organe(s)':'Station opérationnelle');
+ add('send',faults[3]?'La station prépare un seul bilan. La liaison radio est en panne : le gardien ne le reçoit pas.':'La station a terminé les quatre contrôles et n’envoie qu’un bilan.','send',count?'Défaut sur '+count+' organe(s)':'Station opérationnelle');
  return trace;
 }
 </script><script>
 (()=>{const root=document.querySelector('#dnb17');
 const el=k=>root.querySelector('[data-dnb-'+k+']'), all=k=>[...root.querySelectorAll('[data-dnb-'+k+']')];
 let selected=0,trace=[],at=0,timer=null;
-const phases={pre:'Avant la boucle',start:'Début du tour',inspect:'Contrôle de l’organe',loop:'Tour suivant',exit:'Sortie de la boucle',end:'Après la boucle',send:'Bilan envoyé'};
+const phases={pre:'Avant la boucle',start:'Début du tour',inspect:'Contrôle de l’organe',loop:'Tour suivant',exit:'Sortie de la boucle',end:'Après la boucle',send:'Bilan préparé'};
 function stop(){if(timer!==null)clearInterval(timer);timer=null;el('run').textContent='Jouer l’auto-test';}
 function reset(){stop();trace=[];at=0;root.querySelectorAll('.active').forEach(n=>n.classList.remove('active'));el('count').textContent='—';el('checked').textContent='0 / 4';el('message').textContent='Aucun message envoyé';el('feedback').textContent='';el('phase').textContent='En attente';el('trace').textContent=selected?'Prédis le bilan, puis lance l’auto-test.':'Place l’instruction de remise à zéro dans le schéma.';el('run').disabled=el('step').disabled=!selected;}
 function advance(){if(!selected)return;if(at>=trace.length){at=0;trace=dnb17Trace(selected,all('organ').map(n=>n.checked));}const step=trace[at++];root.querySelectorAll('.active').forEach(n=>n.classList.remove('active'));root.querySelector('[data-dnb-highlight="'+step.phase+'"]')?.classList.add('active');if(step.edge)root.querySelector('[data-dnb-edge="'+step.edge+'"]')?.classList.add('active');if(step.phase==='inspect')all('organ')[step.checked-1].closest('label').classList.add('active');el('count').textContent=step.count;el('checked').textContent=step.checked+' / 4';el('phase').textContent=phases[step.phase];el('trace').textContent=step.detail;el('message').textContent=step.message||'Aucun message envoyé';el('feedback').textContent='';if(step.message){const field=el('predict');if(field.value && field.validity.valid)el('feedback').textContent=Number(field.value)===step.count?'Ton résultat observé correspond à ta prévision.':'Ta prévision diffère du résultat observé. Rejoue l’essai et repère la remise à zéro.';}if(at===trace.length)stop();}
@@ -352,7 +352,7 @@ BANC = """
 <section class="card banc" id="versBanc">
   <h3>🩺 Et maintenant&nbsp;: éprouve l'algorithme au banc d'essai</h3>
   <p>Le banc d'essai de l'atelier 3e_C6.2 fait tourner l'auto-test pour de vrai&nbsp;: tu choisis les organes en panne, tu lances, tu lis le journal.</p>
-  <p>Rejoue le matin des exercices 18 et 19 (anémomètre et sirène en panne)&nbsp;: le journal donne-t-il le même compteur que ta trace&nbsp;?
+  <p>Rejoue le matin des exercices 18 et 19 (gyrophare et sirène en panne)&nbsp;: le journal donne-t-il le même compteur que ta trace&nbsp;?
   <br>Puis fais les deux essais que demande l'atelier&nbsp;: un matin sans aucune panne, et un matin avec au moins deux pannes.</p>
   <p>➡ <a href="sequence_3e_C6.2_auto_test_station.html#banc-essai">Atelier C6.2 – Auto-test&nbsp;: le banc d'essai (activité 4)</a></p>
 </section>"""
@@ -414,7 +414,7 @@ def epreuve():
 <section class="card">
   <h2>✍️ Épreuve écrite — l'éclairage de l'abri à vélos</h2>
   <p>Ici, <b>aucune proposition</b>&nbsp;: tu rédiges, comme au brevet. Compte une dizaine de minutes.</p>
-  <p class="complement">Au brevet, à partir de la session 2027, la technologie compte pour <b>10 points</b>, en 30 minutes environ, dont <b>1 point</b> pour la maîtrise de la langue&nbsp;: écris des phrases complètes, avec les valeurs.
+  <p class="complement">Au brevet, l'épreuve de sciences porte sur deux disciplines sur trois, annoncées deux mois avant. À partir de la session 2027, si la technologie est choisie, elle compte pour <b>10 points</b>, en 30 minutes environ, dont <b>1 point</b> pour la maîtrise de la langue&nbsp;: écris des phrases complètes, avec les valeurs.
   <br>Ce mini-sujet n'est pas une épreuve entière&nbsp;: il entraîne trois gestes — suivre une branche, justifier avec les données, modifier et vérifier.</p>
   <h3>La situation</h3>
   <p><i>Situation fictive.</i> Au Lamentin, un contrôleur commande la lampe d'un abri à vélos. Toutes les secondes, il lit la luminosité L, en lux, et la présence d'un usager.

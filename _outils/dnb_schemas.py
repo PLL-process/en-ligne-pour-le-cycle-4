@@ -14,7 +14,8 @@ que des attributs de présentation — une feuille <style> dans un SVG en ligne 
 Largeur 400 à 440 unités, texte de 16 unités : environ 13 px sur un téléphone de 390 px (le schéma y prend toute
 la largeur de la carte), sans loupe ; la loupe l'agrandit.
 
-  python3 _outils/dnb_schemas.py --fichiers   # réécrit Images/algorigramme_auto_test.svg (utilisé par le QCM du lot)
+  python3 _outils/dnb_schemas.py --fichiers   # réécrit les deux fichiers d'Images/ : algorigramme_auto_test.svg
+                                              # (annoté, correction de l'activité 2) et doc_algorigramme_auto_test.svg (QCM)
 """
 from html import escape
 import pathlib
@@ -217,10 +218,11 @@ def autotest(variante="complet", ident=None, objet="organe", nb=4, final="bilan"
     """L'auto-test de la station (exercices 17 et 19, correction) et sa version du rappel (deux voyants).
 
     variante : « trous » (emplacements ①②③ à choisir, sans la mise à zéro), « complet » (sans annotation),
-    « annote » (exemple guidé de la correction, avec deux repères écrits).
+    « annote » (exemple guidé de la correction, avec deux repères écrits),
+    « document » (pour le QCM, n°345 : ni repère, ni mot « boucle », ni cadre — la question porte sur la flèche).
     final : « bilan » (décision après la boucle, deux envois au gardien) ou « afficher » (un seul affichage)."""
     W, cx = 440, 220
-    trous, annote = variante == "trous", variante == "annote"
+    trous, annote, muet = variante == "trous", variante == "annote", variante == "document"
     pluriel = "organes" if objet == "organe" else "voyants"
     if final == "bilan":
         titre = ("Algorigramme de l'auto-test du matin, à compléter" if trous
@@ -239,7 +241,7 @@ def autotest(variante="complet", ident=None, objet="organe", nb=4, final="bilan"
         desc.append("Emplacement ① : un cadre vide en pointillés, entre DÉBUT et le début de la boucle.")
     else:
         z1 = s.rect(cx, y, 190, 44, "defauts ← 0")
-        desc.append("Rectangle : defauts ← 0, avant la boucle.")
+        desc.append("Rectangle : defauts ← 0." if muet else "Rectangle : defauts ← 0, avant la boucle.")
         if annote:
             s.lbl(cx + 104, y + 22, "une seule fois,\navant la boucle", "note", "start")
     y = z1["bot"]
@@ -257,7 +259,7 @@ def autotest(variante="complet", ident=None, objet="organe", nb=4, final="bilan"
         s.fl((cx, z2["bot"]), (cx, y))
     nxt = s.rect(cx, y, 220, 52, f"{objet} suivant\nde la liste")
     if not trous:
-        desc.append(f"La boucle commence. Rectangle : {objet} suivant de la liste.")
+        desc.append(("" if muet else "La boucle commence. ") + f"Rectangle : {objet} suivant de la liste.")
     y = nxt["bot"] + 28
     s.fl((cx, nxt["bot"]), (cx, y))
     question = f"l'{objet} répond-il\ncorrectement ?" if objet == "organe" else f"le {objet}\nfonctionne-t-il ?"
@@ -280,9 +282,12 @@ def autotest(variante="complet", ident=None, objet="organe", nb=4, final="bilan"
     s.fl((q2["l"], q2["cy"]), (24, q2["cy"]), (24, j1), (cx - 6, j1))
     s.lbl(70, q2["cy"] - 15, "oui", "oui")
     zone_bas = q2["bot"] + 18
-    s.zone(12, zone_haut, W - 24, zone_bas - zone_haut)
-    s.lbl(20, zone_haut - 9, "↻ la boucle", "sous", "start")
-    desc.append(f"Losange : reste-t-il un {objet} ? Branche « oui », à gauche : elle remonte et rejoint le point "
+    if not muet:
+        s.zone(12, zone_haut, W - 24, zone_bas - zone_haut)
+        s.lbl(20, zone_haut - 9, "↻ la boucle", "sous", "start")
+    desc.append(f"Losange : reste-t-il un {objet} ? Branche « oui », à gauche : elle remonte et rejoint le trait entre "
+                f"les deux premiers rectangles. Branche « non », vers le bas." if muet else
+                f"Losange : reste-t-il un {objet} ? Branche « oui », à gauche : elle remonte et rejoint le point "
                 f"placé en haut de la boucle. Branche « non », vers le bas : on sort de la boucle, cadre en "
                 f"pointillés qui entoure toute la partie répétée, une fois pour chacun des {nb} {pluriel}.")
     y = zone_bas + 30
@@ -310,7 +315,7 @@ def autotest(variante="complet", ident=None, objet="organe", nb=4, final="bilan"
         s.point(cx, j3)
         y = j3 + 26
         s.fl((cx, j3), (cx, y))
-        desc.append("Après la boucle, losange : defauts = 0 ? Branche « oui », à droite : parallélogramme « envoyer au "
+        desc.append(("Losange" if muet else "Après la boucle, losange") + " : defauts = 0 ? Branche « oui », à droite : parallélogramme « envoyer au "
                     "gardien : station opérationnelle ». Branche « non », à gauche : parallélogramme « envoyer au "
                     "gardien : défaut sur N organe(s) ». Les deux chemins se rejoignent, puis FIN.")
     else:
@@ -537,13 +542,15 @@ SCHEMAS = {
 
 
 def ecrire_fichiers():
-    """L'algorigramme de l'auto-test sert aussi au QCM du lot (question « La flèche de retour ») : son fichier est le
-    même dessin que l'exemple guidé de la page."""
+    """Deux fichiers du même dessin : annoté (l'exemple guidé de la page, montré dans la correction de l'activité 2 de
+    la séquence) et sans repère (document du QCM, question « La flèche de retour » : la figure ne donne pas la réponse)."""
     lot = (pathlib.Path(__file__).resolve().parents[1] / "theme-2-structure-fonctionnement-comportement"
            / "C6-comprendre-et-modifier-un-programme-associe/3e/3e_C6.2/Images")
     s = autotest("annote", ident="auto")
     (lot / "algorigramme_auto_test.svg").write_text(s.svg(fichier=True) + "\n", encoding="utf-8")
-    print("Images/algorigramme_auto_test.svg réécrit")
+    s = autotest("document", ident="autodoc")
+    (lot / "doc_algorigramme_auto_test.svg").write_text(s.svg(fichier=True) + "\n", encoding="utf-8")
+    print("Images/algorigramme_auto_test.svg et Images/doc_algorigramme_auto_test.svg réécrits")
 
 
 if __name__ == "__main__":

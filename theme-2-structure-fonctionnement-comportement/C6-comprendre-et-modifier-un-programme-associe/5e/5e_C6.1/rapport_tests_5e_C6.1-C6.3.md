@@ -1,5 +1,7 @@
 # Rapport de tests — Lot 5e_C6.1 → C6.3 « Programmer le lampadaire »
 
+> **Mise à jour du 22/12/2026 — relecture ligne à ligne.** Programme par blocs redessiné sans les listes de données. La suite suit le nouveau verrou (seuil 30, puis plus de 45, à la même luminosité de 45 lux) : 39 / 39 ; `tests_regle_311` : 34 / 34 ; `tests_cle378` : 11 / 11 ; `tests_lampadaire_3d_programme` : 18 / 18. En mode mission, deux refus restent à la séance 2 (algorigramme), déjà là avant cette relecture.
+
 **Suite** : `tests_5e_C6.1-C6.3.mjs`, livrée dans ce dossier · **Outil** : Playwright
 (Chromium headless), viewport mobile 390 × 844 · **Rejouée le 31/08/2026** ·
 **Verdict : 32 / 32 ✅**

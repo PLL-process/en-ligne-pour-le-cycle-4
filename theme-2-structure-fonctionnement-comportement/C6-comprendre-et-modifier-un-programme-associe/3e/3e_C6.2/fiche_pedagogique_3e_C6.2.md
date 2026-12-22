@@ -2,7 +2,7 @@
 
 **Niveau** 3e · **Thème 2** Structure, fonctionnement et comportement des objets et systèmes
 **Code visé** 3e_C6.2 — *Programmer un algorithme lié à une nouvelle fonctionnalité*
-**Durée** 3 séances de 55 min (144 min d'activités annoncées pour 165 disponibles)
+**Durée** 3 séances de 55 min (135 min d'activités annoncées, plus deux reprises de 3 min, pour 165 disponibles ; durées estimées, à mesurer en classe)
 **Objet-fil du niveau** la station d'alerte cyclonique de Sainte-Luce
 
 ## Pourquoi cet atelier existe
@@ -16,13 +16,12 @@ ni modifier. C'est ce qui le sépare de ses deux voisins :
 
 Le dossier contenait jusqu'ici une excellente banque d'entraînement DNB (30 exercices,
 13 schémas) qui fait *lire* des algorigrammes. Elle est conservée telle quelle et devient la
-ressource d'appui de la séance 1 ; elle ne couvre pas, à elle seule, le verbe du libellé.
+ressource d'appui facultative (un lien à la fin des activités 2, 3 et 5, jamais avant la réponse de l'élève) ; elle ne couvre pas, à elle seule, le verbe du libellé.
 
 ## La situation déclenchante
 
-Après le passage d'un cyclone, la mairie constate que la station a bien alerté — mais que
-personne ne savait, la veille, si elle fonctionnait encore. Le gardien demande une
-fonctionnalité nouvelle : **un auto-test quotidien**. Chaque matin à 7 h, la station teste ses
+Début juin, avant la saison cyclonique. La station n'a plus servi depuis huit mois, et M. Firmin demande
+si elle marche encore. Le club écrit une fonctionnalité nouvelle : **un auto-test quotidien**. Chaque matin à 7 h, la station teste ses
 quatre organes (anémomètre, gyrophare, sirène, liaison radio), compte les défauts et envoie
 **un seul** message.
 
@@ -40,22 +39,25 @@ compteur, une boucle et une décision — exactement les notions du code.
 | Temps | Activité | Production |
 |---|---|---|
 | 4 min | **Billet d'entrée sans note** — variable, test, boucle (acquis de 4e) | 3 réponses + aiguillage automatique vers les rappels |
-| ~20 min | **Activité 1** — de quoi l'auto-test a-t-il besoin ? | Classement entrées / sorties, et désignation de la *sortie utile* |
-| ~30 min | **Activité 2** — CONCEVOIR l'algorigramme, **avant toute référence** (règle n°22) | Algorigramme au brouillon, relu et annoté par le binôme |
+| ~15 min | **Activité 1** — de quoi l'auto-test a-t-il besoin ? | Classement de quatre informations (entrée ou sortie) et nombre d'organes |
+| ~28 min | **Activité 2** — CONCEVOIR l'algorigramme, **avant toute référence** (règle n°22) | Algorigramme dessiné sur feuille, recopié dans la page, relu et annoté par le binôme |
 
 ### Séance 2 — Écrire l'algorithme (55 min)
 
 | Temps | Activité | Production |
 |---|---|---|
-| ~30 min | **Activité 3** — remettre 8 instructions dans l'ordre, et écrire celle qui manque | Algorithme complet et indenté |
-| ~25 min | **Activité 4** — le banc d'essai, face à la panne (**verrou expérientiel : 2 essais exigés**) | Deux exécutions tracées, dont une sans panne et une à deux pannes |
+| 3 min | Reprise : deux questions de mémoire | ne valide rien |
+| ~26 min | **Activité 3** — remettre 8 instructions dans l'ordre, et écrire celle qui manque | Algorithme complet et indenté |
+| ~22 min | **Activité 4** — le banc d'essai, face à la panne (**verrou expérientiel : 2 essais exigés**) | Deux exécutions tracées, dont une sans panne et une à deux pannes |
 
 ### Séance 3 — Éprouver et valider (55 min)
 
 | Temps | Activité | Production |
 |---|---|---|
-| ~35 min | **Activité 5** — cas limites et message utile à un humain | Tableau de suivi déroulé, analyse du cas radio, message rédigé |
-| reste | Synthèse, bilan avec auto-positionnement, QCM d'entraînement | 30 questions, 7 illustrées, dont quatre sur « Le programme de l'auto-test » (n°345) |
+| 3 min | Reprise : deux questions de mémoire | ne valide rien |
+| ~28 min | **Activité 5** — cas limites et message utile à un humain | Tableau de suivi déroulé, analyse du cas radio, message rédigé |
+| ~12 min | **Billet de sortie** — les cinq fenêtres, seul et sans aide | Algorithme écrit, déroulé à la main, second essai |
+| reste | Synthèse, bilan avec auto-positionnement, QCM d'entraînement | 30 questions, 6 illustrées, dont cinq sur « Le programme de l'auto-test » (n°345) |
 
 ## Les trois obstacles, dans l'ordre où ils tombent
 
@@ -91,10 +93,10 @@ Indicateurs de réussite :
 besoin neuf. Question 1 : écrire l'algorithme (boucle, compteur, liste) — on regarde que le compteur et la liste
 naissent avant la boucle, que le test est dedans et que la décision du message vient après. Question 2 : dérouler à
 la main pour deux fenêtres ouvertes, puis un second essai sans panne — on regarde que le compteur ne redescend pas.
-La séance 3 tient en 55 minutes : l'activité 5 dure 35 minutes.
+La séance 3 tient en 55 minutes : reprise 3, activité 5 environ 28, billet environ 12, puis le bilan.
 
-**Questions sur document** (28/11/2026, n°345) : quatre questions de plus se lisent sur « Le programme de
-l'auto-test » (q7, q17, q18, q19) ; le QCM en a sept illustrées.
+**Questions sur document** (n°345, revu le 22/12/2026) : cinq questions se lisent sur « Le programme de l'auto-test »
+(q7, q17, q18, q19, q22) et une sur l'algorigramme sans repère écrit (q11) ; le QCM en a six illustrées.
 
 ## Socle et CRCN
 
@@ -132,14 +134,14 @@ Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la pr
 
 | Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
 |---|---|---|---|---|
-| 3e_C6.2 | Act. 1 ; Act. 2 ; Act. 3 ; Act. 4 ; Act. 5 | 3 réponses + orientation automatique ; Classement des 8 éléments ; Justification écrite | critères de l'atelier, sous le tableau | q1, q2, q3, q4, q5, q9, q11, q12 |
+| 3e_C6.2 | Act. 1 ; Act. 2 ; Act. 3 ; Act. 4 ; Act. 5 | 3 réponses + orientation automatique ; Classement de 4 informations et nombre d'organes ; Message classé en sortie | critères de l'atelier, sous le tableau | q1, q2, q3, q4, q5, q9, q11, q12 |
 
 Cette séquence est un atelier : ses activités ne portent pas de numéro dans la page. Ses critères de réussite, dans l'ordre de la page (la maîtrise attendue pour les repères ci-dessus) :
 
-- **🔎 Activité 1 — De quoi l'auto-test a-t-il besoin ? (~20 min)** — je sais dire, pour chaque information, si mon algorithme la reçoit ou la produit.
-- **✏️ Activité 2 — CONCEVOIR l'algorigramme, avant toute référence (~30 min)** — mon algorigramme contient un compteur bien placé, une boucle sur les organes, un test par organe et une décision finale. Aucune flèche ne mène nulle part.
-- **⌨️ Activité 3 — Écrire l'algorithme, instruction par instruction (~30 min)** — mes huit instructions sont dans l'ordre, et j'ai écrit celle qui manquait.
+- **🔎 Activité 1 — De quoi l'auto-test a-t-il besoin ? (~15 min)** — je sais dire, pour chaque information, si mon algorithme la reçoit ou la produit.
+- **✏️ Activité 2 — CONCEVOIR l'algorigramme, avant toute référence (~28 min)** — mon algorigramme contient un compteur bien placé, une boucle sur les organes, un test par organe et une décision finale. Aucune flèche ne mène nulle part.
+- **⌨️ Activité 3 — Écrire l'algorithme, instruction par instruction (~26 min)** — mes huit instructions sont dans l'ordre, et j'ai écrit celle qui manquait.
 - **🧪 Activité 4 — Le banc d'essai : l’auto-test face à la panne (~22 min)** — j'ai lancé le banc au moins deux fois : une fois sans panne, une fois avec au moins deux pannes. Je sais lire le journal produit.
-- **🔬 Activité 5 — Les cas limites, et le message qu'un humain doit comprendre (~35 min)** — je sais dérouler mon algorithme à la main, nommer la défaillance silencieuse, et rédiger un message qu'un non-technicien peut utiliser.
+- **🔬 Activité 5 — Les cas limites, et le message qu'un humain doit comprendre (~28 min)** — je sais dérouler mon algorithme à la main, nommer la défaillance silencieuse, et rédiger un message qu'un non-technicien peut utiliser.
 
 <!-- report-lsu : fin -->

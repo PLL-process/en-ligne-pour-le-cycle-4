@@ -136,15 +136,15 @@ for (const m of blocCHECKS.matchAll(/\n  (\d+)\(\)\s*\{([\s\S]*?)\n  \}/g)) {
   const champs = {};
   for (const s of m[2].matchAll(/\bsv\("([\w.]+)"\s*,\s*"((?:\\.|[^"])*)"\)/g))
     champs[s[1]] = { mode: 'exact', v: s[2] };
-  const prose = m[2].match(/\$\("([\w.]+)"\)[\s\S]{0,140}?length\s*>=\s*(\d+)/);
-  if (prose) champs[prose[1]] = { mode: 'prose', longueur: Number(prose[2]) };
+  for (const prose of m[2].matchAll(/\$\("([\w.]+)"\)[^$]{0,140}?length\s*>=\s*(\d+)/g))
+    champs[prose[1]] = { mode: 'prose', longueur: Number(prose[2]) };
   PLAN[m[1]] = champs;
 }
 const compte = m => Object.values(PLAN)
   .reduce((s, o) => s + Object.values(o).filter(c => c.mode === m).length, 0);
 ok(`4 · attendus extraits des CHECKS : ${compte('exact')} valeurs et ${compte('prose')} rédaction, `
    + `sur ${Object.keys(PLAN).length} activités — rien n'est recopié ici`,
-   Object.keys(PLAN).length === 8 && compte('exact') >= 22 && compte('prose') === 1,
+   Object.keys(PLAN).length === 8 && compte('exact') >= 22 && compte('prose') === 2,
    Object.keys(PLAN).join(','));
 
 const ONGLETS = onglets;
@@ -162,7 +162,7 @@ async function remplir(n) {
     if (!(await ouvrirPour(id))) continue;
     const el = await p.$('#' + id); if (!el) continue;
     if (c.mode === 'prose') {
-      await p.fill('#' + id, 'Un arrosage déclenché seulement sous le seuil mesuré.'
+      await p.fill('#' + id, 'Je choisis un seuil de 30 %, parce que ma plante a besoin d\'eau.'
         .padEnd(c.longueur + 5, ' .'));
       continue;
     }
@@ -258,11 +258,21 @@ ok('14 · activité 6 REFUSÉE : le banc de tests n\'a pas été exécuté',
    && !(await estValidee(6)), (await retour(6)).slice(0, 70));
 
 const tests = Object.keys(BENCH);
+/* 22/12/2026 : le banc demande d'abord une prédiction ; l'attendu ne se montre qu'après ▶ */
+await p.click('.bench-run[data-t="1"]'); await p.waitForTimeout(70);
+ok('14 bis · sans prédiction, ▶ ne montre rien et le dit ; la colonne « Attendu » est vide',
+   /prédiction/.test(await p.textContent('#benchMsg')) && (await p.textContent('#bt1')).trim() === '—'
+   && (await Promise.all(tests.map(t => p.textContent('#ba' + t)))).every(x => x.trim() === '—'));
+await p.selectOption('#p6_1', 'arrêt'); await p.click('.bench-run[data-t="1"]'); await p.waitForTimeout(70);
+ok('14 ter · une prédiction fausse n\'est pas une faute : la page dit l\'écart, et le test est joué',
+   /écart/.test(await p.textContent('#benchMsg')) && (await p.textContent('#bt1')).includes('✔'), await p.textContent('#benchMsg'));
+for (const t of tests) await p.selectOption('#p6_' + t, BENCH[t][2]);
+const LIB = { MARCHE: 'en marche', 'arrêt': "à l'arrêt" };
 for (const t of tests) { await p.click(`.bench-run[data-t="${t}"]`); await p.waitForTimeout(70); }
 const obtenus = await Promise.all(tests.map(t => p.textContent('#bt' + t)));
 ok(`15 · les ${tests.length} tests du banc exécutés : chacun rend l'attendu que la page déclare `
    + `(${tests.map((t, i) => 'T' + t + ' ' + BENCH[t][2]).join(' · ')})`,
-   obtenus.every((o, i) => o.includes(BENCH[tests[i]][2]) && o.includes('✔')),
+   obtenus.every((o, i) => o.includes(LIB[BENCH[tests[i]][2]]) && o.includes('✔')),
    obtenus.join(' | '));
 ok('16 · le badge du banc s\'affiche et le verrou __exp.tests s\'ouvre — cas frontière compris',
    /badge de validation obtenu/.test(await p.textContent('#benchBadge'))
@@ -341,8 +351,8 @@ ok('18 f · tout juste : plus aucun retour sous les cases, et chaque case porte 
    && (await p.$$eval('.cdcf-verdict td.case-menu', l => l.filter(td => td.classList.contains('juste')
         && (td.querySelector('.qmark') || {}).textContent === '✔').length)) === 4);
 await remplir(8); await valider(8);
-ok('19 · activité 8 validée 2 / 2 (le bénéfice, et la phrase de l\'élève)',
-   /2\/2/.test(await retour(8)) && await estValidee(8),
+ok('19 · activité 8 validée 3 / 3 (le bénéfice, la phrase de l\'élève et le seuil justifié)',
+   /3\/3/.test(await retour(8)) && await estValidee(8),
    (await retour(8)).slice(0, 55));
 
 ok('20 · progression 8 / 8 activités, RÉSEAU COUPÉ D\'UN BOUT À L\'AUTRE',
@@ -392,6 +402,7 @@ ok('billet de sortie · la réponse écrite survit au rechargement', (await p.in
 ok('23 · rechargement : réponses, progression 8 / 8 et les trois verrous sont restaurés',
    (await p.inputValue('#a1q1')) === PLAN[1].a1q1.v
    && (await p.textContent('#progTxt')).includes('8 / 8')
+   && (await p.inputValue('#p6_1')) === BENCH['1'][2] && (await p.textContent('#bt3')).includes('✔')
    && await p.evaluate(() => !!(window.__exp.vs1 && window.__exp.vs2 && window.__exp.tests)),
    await p.textContent('#progTxt'));
 

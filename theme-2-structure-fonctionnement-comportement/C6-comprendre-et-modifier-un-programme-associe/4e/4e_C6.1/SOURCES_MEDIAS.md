@@ -6,13 +6,14 @@ de Google Images ou de site tiers ; aucun hotlinking.
 
 | Fichier | Type | Usage pédagogique (règle v2) | Licence | Poids |
 |---|---|---|---|---|
-| `Images/releves_jardin.svg` | SVG original (Fable) | image-objet : la courbe et l'état pompe à analyser — 2 anomalies + 1 cas normal (act. 1, QCM q1) | CC0 | ~5 Ko |
-| `Images/hysteresis_deux_seuils.svg` | SVG original (Fable) | image-explication : seuil unique vs deux seuils, la règle de l'écart (act. 2, QCM ; la synthèse élève dit la même chose en cases, sans le schéma) | CC0 | ~5 Ko |
-| `Images/banc_test_scenarios.svg` | SVG original (Fable) | image-objet : la méthode en 5 étapes et le tableau des 4 scénarios (act. 3, QCM q16) | CC0 | ~6 Ko |
+| `Images/releves_jardin.svg` | SVG original (Fable) | image-objet : trois extraits de relevés simulés (mardi, mercredi, jeudi), courbe et état de la pompe, sans verdict (act. 1, QCM q1) ; redessiné le 22/12/2026 | CC0 | ~9 Ko |
+| `Images/doc_deux_seuils_jardin.svg` | SVG original (Fable) | document neutre : les deux seuils 35 et 45 %, l'humidité à 40 % (QCM q5), 22/12/2026 | CC0 | ~3 Ko |
+| `Images/hysteresis_deux_seuils.svg` | SVG original (Fable) | image-explication : seuil unique vs deux seuils, la règle de l'écart (act. 2 ; la synthèse élève dit la même chose en cases, sans le schéma) | CC0 | ~5 Ko |
+| `Images/banc_test_scenarios.svg` | SVG original (Fable) | image-objet : la méthode en 5 étapes et le tableau des 4 scénarios, verdicts à prévoir (act. 3) | CC0 | ~6 Ko |
 
 Alt/desc intégrés à chaque SVG et aux balises d'appel ; lisibilité en niveaux de gris
 vérifiée (étiquettes textuelles systématiques, verdicts en toutes lettres — jamais la
-couleur seule) ; valeurs électriques cohérentes (12 V TBT — le secteur 230 V n'apparaît
+couleur seule) ; valeurs électriques cohérentes (maquette de classe en TBT, 5 V au plus — le secteur 230 V n'apparaît
 que comme interdit).
 
 ## Image générée par IA (Canva) pour la synthèse élève

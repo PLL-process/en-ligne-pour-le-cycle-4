@@ -44,6 +44,12 @@ non cochée, et « Vérifier : au moins 6 justes sur 8 », cochée.
 4. **On écrit.** Chaque correction propose « ✍️ Sur ta copie, on peut écrire » ; chaque manche invite à expliquer son
    cheminement en une ou deux phrases ; l'épreuve écrite n'a aucune proposition.
 
+## Le défi de maîtrise, à la fin de la manche 4
+
+Sur feuille, sans propositions ni simulateur : construire l'algorigramme d'une machine qui contrôle quatre pièces, le
+prouver sur quatre lots (A à D), puis trouver ce que changent deux erreurs (remise à zéro dans la boucle, « plus de deux »
+au lieu de « au moins deux »). Il ne compte pas dans le score de la manche.
+
 ## Comment l'utiliser en classe
 
 **En autonomie**, une manche à la fois. Consigne utile : « choisis, vérifie, puis explique un exercice en deux phrases
@@ -54,14 +60,15 @@ revoir ; les manches sont indépendantes.
 
 **Pour la préparation écrite**, l'épreuve de l'abri à vélos, sans propositions, en une dizaine de minutes. Grille à
 trois critères : **suivre la branche** (questions 1 et 2), **justifier avec les données** (valeurs et signe du
-comparateur), **modifier et vérifier** (questions 3 et 4). Pour un devoir blanc sur 10 (session 2027 : 10 points,
+comparateur), **modifier et vérifier** (questions 3 et 4). Pour un devoir blanc sur 10 (session 2027, si la technologie est l'une des deux disciplines retenues sur trois : 10 points,
 30 minutes environ, dont 1 point de maîtrise de la langue pour la copie entière), cette activité n'est qu'un exercice
 parmi d'autres, indépendants.
 
 **À comparer sur quelques copies** : le score d'une manche et la justification autonome de l'épreuve. Un élève qui
 réussit la manche 4 mais n'écrit pas « 80 < 80 est faux, car < exclut l'égalité » a encore besoin d'un guidage.
 
-**Durées** : non indiquées dans la page tant qu'elles n'ont pas été mesurées lors d'un premier essai en classe.
+**Durées** : la page n'en donne pas par manche (rien n'a été mesuré en classe). Elle conseille 20 minutes pour le défi de
+maîtrise et une dizaine de minutes pour l'épreuve écrite : ce sont des estimations.
 
 ## Accessibilité et différenciation
 
@@ -89,5 +96,5 @@ et un score d'entraînement, aides ouvertes, ne suffit pas à apprécier une com
 - En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
   précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
   renvoie à l'activité à relire. La reprise ne valide rien.
-- Séance 2 : l'activité 4 (le banc d'essai) passe de 25 à 22 minutes ; la séance 3 (40 minutes) garde la place des 3 minutes.
+- Séance 2 : l'activité 4 (le banc d'essai) dure 22 minutes ; la séance 3 garde la place des 3 minutes.
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».

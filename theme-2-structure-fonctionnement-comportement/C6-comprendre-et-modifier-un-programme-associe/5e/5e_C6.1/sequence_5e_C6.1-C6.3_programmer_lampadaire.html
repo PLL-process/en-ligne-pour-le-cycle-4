@@ -3407,8 +3407,8 @@ body.ms .sac-reserve{--sac-bas:84px}
       <div><b>Production attendue :</b> 6 données classées + 2 lectures précises.</div>
       <div><b>Ressources :</b> le programme par blocs ci-dessous.</div>
     </div></details>
-    <figure class="figure">
-      <object data="Images/programme_blocs_lampadaire.svg" type="image/svg+xml" aria-label="Le programme par blocs du lampadaire avec ses paramètres" style="width:100%"></object>
+    <figure class="figure" style="margin-left:0;margin-right:0">
+      <object data="Images/programme_blocs_lampadaire.svg" type="image/svg+xml" aria-label="Le programme par blocs du lampadaire, à lire de haut en bas, avec ses deux cases jaunes : 30 et 5" style="width:100%;max-width:480px;display:block;margin:0 auto"></object>
       <figcaption>Le vrai programme de ton lampadaire de la séquence précédente — les paramètres sont encadrés en jaune.</figcaption>
     </figure>
     <div style="background:rgba(129,170,255,.08);border:1.5px solid #3a5ea8;border-radius:12px;padding:12px 16px;font-size:.92em;margin:10px 0">
@@ -3426,7 +3426,7 @@ body.ms .sac-reserve{--sac-bas:84px}
   <div class="qcm-option"><input type="radio" name="e1_1" id="e1_1__3" value="paramètre réglable" data-pourquoi="Personne ne règle la luminosité : elle change avec le soleil, et le capteur la mesure."><label for="e1_1__3">paramètre réglable</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="e1_2" data-melange="1">
-  <legend>Le passage détecté (PIR) : quelle sorte de donnée est-ce ?</legend>
+  <legend>Le passage détecté (<abbr class="sigle" title="détecteur de mouvement, à infrarouge" tabindex="0">PIR</abbr>) : quelle sorte de donnée est-ce ?</legend>
   <div class="qcm-option"><input type="radio" name="e1_2" id="e1_2__2" value="donnée PRODUITE (sortie)" data-pourquoi="Le programme ne fabrique pas le passage : c'est le détecteur qui le lui signale."><label for="e1_2__2">donnée PRODUITE (sortie)</label></div>
   <div class="qcm-option"><input type="radio" name="e1_2" id="e1_2__1" value="donnée UTILISÉE (entrée)"><label for="e1_2__1">donnée UTILISÉE (entrée)</label></div>
   <div class="qcm-option"><input type="radio" name="e1_2" id="e1_2__3" value="paramètre réglable" data-pourquoi="On ne règle pas le passage des gens : il arrive, et le détecteur le signale."><label for="e1_2__3">paramètre réglable</label></div>
@@ -3899,7 +3899,7 @@ body.ms .sac-reserve{--sac-bas:84px}
       <object data="Images/parametres_et_effets.svg" type="image/svg+xml" aria-label="Effets de la modification des paramètres seuil et durée" style="width:100%"></object>
       <figcaption>Chaque paramètre est un compromis : service rendu contre énergie consommée.</figcaption>
     </figure>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf443ae7b26" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Au simulateur, observe D'ABORD le comportement avec les réglages d'origine (seuil 30 lux).<br>b) MISSION MAIRIE : le soir nuageux, la luminosité vaut 45 lux et le parking doit déjà être éclairé — règle SEUIL_NUIT pour y parvenir et vérifie avec la luminosité à 45 lux.<br>c) Réponds aux prédictions.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf443ae7b26" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Au simulateur, observe D'ABORD le comportement avec les réglages d'origine (seuil 30 lux), à 45 lux de luminosité.<br>b) MISSION MAIRIE : le soir nuageux, la luminosité vaut 45 lux et le parking doit déjà être éclairé — règle SEUIL_NUIT pour y parvenir et vérifie avec la luminosité à 45 lux. Pour le gardien, règle aussi DURÉE à 10 s, puis simule un passage.<br>c) Réponds aux prédictions.</div>
     <div class="exo">
       <h4>a) et b) Le simulateur paramétrable</h4>
       <p style="font-size:.85em;color:var(--sub)">⚠️ <b>Modèle simplifié</b>&nbsp;: la lumière change d'un coup quand tu bouges le curseur. <br>Dehors, elle varie lentement, et un vrai capteur hésite quand elle est tout près du seuil.</p>
@@ -3931,7 +3931,7 @@ body.ms .sac-reserve{--sac-bas:84px}
   <div class="qcm-option"><input type="radio" name="q3_1" id="q3_1__1" value="s&#x27;allume plus tôt le soir"><label for="q3_1__1">s'allume plus tôt le soir</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="q3_2" data-melange="1">
-  <legend>Si on AUGMENTE la DURÉE (5 s → 10 s), que change chaque passage ?</legend>
+  <legend>Si on AUGMENTE la DURÉE (5 s → 10 s), chaque passage…</legend>
   <div class="qcm-option"><input type="radio" name="q3_2" id="q3_2__1" value="éclaire plus longtemps et consomme plus"><label for="q3_2__1">éclaire plus longtemps et consomme plus</label></div>
   <div class="qcm-option"><input type="radio" name="q3_2" id="q3_2__4" value="use le détecteur de présence plus vite" data-pourquoi="DURÉE est un nombre dans le programme : il ne touche pas au détecteur."><label for="q3_2__4">use le détecteur de présence plus vite</label></div>
   <div class="qcm-option"><input type="radio" name="q3_2" id="q3_2__3" value="rend le lampadaire plus lumineux" data-pourquoi="DURÉE règle un temps, pas une puissance : la lampe éclaire aussi fort."><label for="q3_2__3">rend le lampadaire plus lumineux</label></div>
@@ -3975,7 +3975,7 @@ body.ms .sac-reserve{--sac-bas:84px}
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Au simulateur, on AUGMENTE la DURÉE du lampadaire (5 s → 10 s).</p>
   <fieldset class="qcm-groupe" id="rp4_1">
-  <legend>Que change chaque passage&nbsp;?</legend>
+  <legend>Avec ce réglage, chaque passage…</legend>
   <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="rend le lampadaire plus lumineux"><label for="rp4_1__1">rend le lampadaire plus lumineux</label></div>
   <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="éclaire plus longtemps et consomme plus"><label for="rp4_1__2">éclaire plus longtemps et consomme plus</label></div>
   <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="use le détecteur de présence plus vite"><label for="rp4_1__3">use le détecteur de présence plus vite</label></div>
@@ -4058,6 +4058,7 @@ body.ms .sac-reserve{--sac-bas:84px}
   si heure = HEURE_RECRE
      et jour = « école » :
     sonner pendant DURÉE
+    attendre la minute suivante
   sinon :
     rester silencieux</pre>
   <p>Les paramètres valent HEURE_RECRE = 10 h 05 et DURÉE = 3 secondes.</p>
@@ -4070,7 +4071,7 @@ body.ms .sac-reserve{--sac-bas:84px}
       <li>En français&nbsp;: «&nbsp;S'il est ____ ET que ____ , alors ____ .&nbsp;»</li>
     </ul>
   </details>
-  <p><label for="bs_5e_C6_1_2"><b>2.</b> Les élèves du fond de la cour n'entendent pas la sonnerie à temps. Quel paramètre modifies-tu, et quelle valeur lui donnes-tu&nbsp;? Prédis l'effet, puis donne un inconvénient de ton réglage.</label></p>
+  <p><label for="bs_5e_C6_1_2"><b>2.</b> Au fond de la cour, la sonnerie est déjà finie quand les élèves lèvent la tête. Quel paramètre modifies-tu, et quelle valeur lui donnes-tu&nbsp;? Prédis l'effet, puis donne un inconvénient de ton réglage.</label></p>
   <textarea id="bs_5e_C6_1_2" data-save rows="4"></textarea>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
     <ul>
@@ -4179,7 +4180,7 @@ body.ms .sac-reserve{--sac-bas:84px}
 
 <section class="card" style="text-align:center">
   <h2 style="justify-content:center">🧠 Prêt·e à t'entraîner ?</h2>
-  <p>30 questions — dont 2 avec schémas à lire — pour vérifier tout ce que tu sais sur le programme du lampadaire.</p>
+  <p>30 questions — dont 7 avec un document à lire — pour vérifier tout ce que tu sais sur le programme du lampadaire.</p>
   <a class="btn qcm" href="qcm_5e_C6.1-C6.3_programmer_lampadaire.html" style="display:inline-block;text-decoration:none">🚀 Ouvrir le <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr> d'entraînement</a>
 </section>
 

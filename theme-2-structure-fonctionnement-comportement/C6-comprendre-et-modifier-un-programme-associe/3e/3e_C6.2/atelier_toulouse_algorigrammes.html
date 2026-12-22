@@ -1526,7 +1526,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
  </div>
  <div class="row checks"><button id="check" type="button">Vérifier ma construction</button><button id="clear" type="button">Repartir d’une fiche vierge</button><button id="print" type="button">Imprimer une fiche vierge</button></div>
  <p class="feedback" id="feedback" role="status" hidden></p>
- <details class="hints"><summary>Un indice, puis la démarche</summary><p id="hint"></p><p>Lis le repère du premier bloc. Pour chaque question, annonce à voix basse « Oui » ou « Non », puis suis une seule flèche. Compare ta prédiction à l’état affiché. Change une seule réponse et refais le même essai.</p></details>
+ <details class="hints"><summary>Un indice, puis la démarche</summary><p id="hint"></p><p>Cherche la première étape, puis suis « Puis → » dans le tableau, ou la flèche sur le schéma. Pour chaque question, annonce à voix basse « Oui » ou « Non », puis suis une seule flèche. Compare ta prédiction à l’état affiché. Change une seule réponse et refais le même essai.</p></details>
  <p class="print-only">Prédis deux résultats, dont un cas limite. Justifie-les en écrivant les réponses Oui/Non suivies et la commande finale.</p>
  <section class="card" id="bonus">
  <style>#bonus fieldset.choix{border:1px solid currentColor;border-radius:10px;padding:10px 12px;margin:12px 0}#bonus fieldset.choix legend{float:left;width:100%;padding:0 0 6px;font-weight:600}#bonus fieldset.choix legend+*{clear:left}#bonus .option{display:block;margin:6px 0;line-height:1.4}#bonus .label{display:block;margin:12px 0 6px;font-weight:600}#bonus textarea{font-size:16px}</style>
@@ -1546,7 +1546,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
    <label class="option"><input type="radio" name="bonusChange" value="inf"> «&nbsp;Température &lt; 30&nbsp;°C&nbsp;?&nbsp;», sans rien changer d'autre</label>
    <label class="option"><input type="radio" name="bonusChange" value="31"> «&nbsp;Température &gt; 31&nbsp;°C&nbsp;?&nbsp;»</label>
   </fieldset>
-  <label class="label" for="bonusLimite">③ Reprends la situation que tu viens de construire&nbsp;: écris son cas limite (la valeur exactement égale au seuil) et ce que fait ton algorigramme.</label>
+  <label class="label" for="bonusLimite">③ Choisis une situation qui a un seuil&nbsp;: le radar, la distance ou le téléviseur. Écris son cas limite (la valeur exactement égale au seuil) et ce que fait ton algorigramme.</label>
   <textarea id="bonusLimite" rows="3" style="width:100%" placeholder="Cas limite : … Mon algorigramme suit la flèche … donc …"></textarea>
   <details class="correction"><summary>✅ Corrigé (à ouvrir après avoir cherché)</summary>
    <p>① <strong>La flèche NON</strong>&nbsp;: 30 &gt; 30 est FAUX — 30 n'est pas plus grand que 30. Le ventilateur reste arrêté.</p>
@@ -1573,12 +1573,14 @@ const B=(key,label,value=false)=>({key,label,type:'bool',value});
 const N=(key,label,value,min,max,step=1)=>({key,label,type:'number',value,min,max,step});
 const I=(id,label,next,run)=>({id,kind:'input',label,next,run});
 const A=(id,label,next,run)=>({id,kind:'action',label,next,run});
+/* une action qui commande, affiche, envoie ou rend quelque chose : une SORTIE, dessinée en parallélogramme comme dans la séquence et l'entraînement */
+const O=(id,label,next,run)=>({...A(id,label,next,run),sortie:true});
 const T=(id,label,yes,no,run)=>({id,kind:'test',label,yes,no,run});
 const P=(name,values,expected)=>({name,values,expected});
-C.push({id:'radar-vitesse',title:'Radar : le seuil de 90',theme:'radar',pages:1,pauseAt:'read',pauseFrom:['over','send'],distractors:{over:[{id:'seuil-inclusif',kind:'test',label:'Véhicule à 90 km/h ou plus ?',run:s=>s.vehicle&&s.speed>=90}]},brief:'Construis un cycle qui n’envoie un relevé qu’en cas de dépassement strict de 90 km/h.',fields:[B('vehicle','Véhicule présent',true),N('speed','Vitesse du véhicule (km/h)',90,0,180)],scenes:{vehicle:false,speed:0,plate:false,flash:false,sent:false},nodes:[I('read','Relever la présence et la vitesse','over',(s,e)=>{s.vehicle=e.vehicle;s.speed=+e.speed;s.plate=s.flash=s.sent=false;}),T('over','Véhicule détecté au-delà de 90 km/h ?','prepare','read',s=>s.vehicle&&s.speed>90),A('prepare','Préparer l’acquisition de la plaque','flash',s=>{s.plate=true;}),A('flash','Déclencher le flash','send',s=>{s.flash=true;}),A('send','Transmettre le relevé au poste central','read',s=>{s.sent=s.plate&&s.flash;})],presets:[P('89 km/h',{vehicle:true,speed:89},{plate:false,flash:false,sent:false}),P('90 km/h',{vehicle:true,speed:90},{plate:false,flash:false,sent:false}),P('91 km/h',{vehicle:true,speed:91},{plate:true,flash:true,sent:true}),P('Voie vide',{vehicle:false,speed:91},{plate:false,flash:false,sent:false})],trials:'Compare 89, 90 et 91 km/h. Un essai isole un seul passage ; le radar réel continue de surveiller.'});
-C.push({id:'escalator-minute',title:'Escalator : une minute de marche',theme:'stairs',pages:2,pauseAt:'read',pauseFrom:['person','stop'],brief:'À l’arrivée d’une personne en bas, l’escalator démarre pour la montée. Après 60 secondes de temps modèle, il s’arrête.',fields:[B('bottom','Personne détectée en bas',true)],scenes:{motor:false,bottom:false,top:false,progress:0},onWait:(s,e,op)=>{if(s.motor)s.progress=Math.min(100,s.progress+op.seconds/60*100);},nodes:[A('init','Initialiser le moteur à l’arrêt','read',s=>{s.motor=false;s.progress=0;}),I('read','Lire le détecteur du bas','person',(s,e)=>{s.bottom=e.bottom;}),T('person','Une personne attend-elle en bas ?','start','read',s=>s.bottom),A('start','Mettre le moteur en marche','ride',s=>{s.motor=true;}),{id:'ride',kind:'wait',label:'Laisser passer 60 secondes',seconds:60,next:'stop'},A('stop','Arrêter le moteur après le trajet','read',s=>{s.motor=false;})],presets:[P('Escalator vide',{bottom:false},{motor:false,progress:0}),P('Trajet complet',{bottom:true},{motor:false,progress:100})],trials:'Compare le trajet atteint avec 30 et 60 secondes. Les essais isolent une montée ; en service, le capteur du bas est relu.'});
-C.push({id:'escalator-capteur',title:'Escalator : arrêt au capteur haut',theme:'stairs',pages:3,pauseAt:'readBottom',pauseFrom:['atBottom','stop'],brief:'Le détecteur du bas commande le démarrage. Après le démarrage, seule la détection en haut peut commander l’arrêt, sans attendre une minute.',fields:[B('bottom','Personne détectée en bas',true),B('top','Personne détectée en haut')],scenes:{motor:false,bottom:false,top:false,progress:0},nodes:[I('readBottom','Lire le détecteur du bas','atBottom',(s,e)=>{s.bottom=e.bottom;}),T('atBottom','Une personne est-elle détectée en bas ?','start','readBottom',s=>s.bottom),A('start','Démarrer la montée','readTop',s=>{s.motor=true;s.progress=0;}),I('readTop','Lire le détecteur du haut','atTop',(s,e)=>{s.top=e.top;if(s.motor)s.progress=e.top?100:Math.min(89,s.progress+16);}),T('atTop','La personne a-t-elle atteint le haut ?','stop','readTop',s=>s.top),A('stop','Arrêter la montée','readBottom',s=>{s.motor=false;})],presets:[P('Escalator vide',{bottom:false,top:false},{motor:false,progress:0}),P('Arrivée détectée en haut',{bottom:true,top:true},{motor:false,progress:100}),P('En cours de montée',{bottom:true,top:false},{motor:true,progress:89})],trials:'Commence avec le haut libre : le moteur reste en marche. Active ensuite la détection du haut avant la lecture suivante. Chaque essai porte sur une montée.'});
-C.push({id:'distance-securite',title:'Distance : vert ou rouge ?',theme:'distance',pages:4,pauseAt:'sample',pauseFrom:['red','green'],distractors:{near:[{id:'distance-inclusive',kind:'test',label:'Écart inférieur ou égal à deux bandes ?',run:s=>s.storedGap<=2}]},brief:'Dans cet exercice, un écart inférieur à deux bandes déclenche le rouge. À deux bandes ou davantage, le voyant est vert. Un autotest au départ est facultatif.',fields:[N('gap','Écart entre les véhicules (bandes)',2,0,5,.5),B('selfCheck','Tester le rouge au démarrage')],scenes:{gap:2,sampleGap:0,storedGap:0,lamp:''},nodes:[T('startup','Autotest du voyant demandé ?','selfCheck','sample',(s,e)=>e.selfCheck),A('selfCheck','Allumer le rouge pour vérifier le voyant','sample',s=>{s.lamp='rouge';}),I('sample','Lire la distance mesurée','store',(s,e)=>{s.sampleGap=+e.gap;s.gap=s.sampleGap;}),A('store','Mémoriser la distance dans une variable','near',s=>{s.storedGap=s.sampleGap;}),T('near','La distance est-elle inférieure à deux bandes ?','red','green',s=>s.storedGap<2),A('red','Commander le voyant rouge','sample',s=>{s.lamp='rouge';}),A('green','Commander le voyant vert','sample',s=>{s.lamp='vert';})],presets:[P('1,5 bande',{gap:1.5,selfCheck:false},{gap:1.5,lamp:'rouge'}),P('2 bandes',{gap:2,selfCheck:false},{gap:2,lamp:'vert'}),P('2,5 bandes',{gap:2.5,selfCheck:false},{gap:2.5,lamp:'vert'}),P('Voyant testé au départ',{gap:2,selfCheck:true},{gap:2,lamp:'vert'})],trials:'À deux bandes, compare les essais avec et sans l’autotest. L’essai évalue un seul relevé. Les bandes sont une unité du modèle, pas des mètres.'});
+C.push({id:'radar-vitesse',title:'Radar : le seuil de 90',theme:'radar',pages:1,pauseAt:'read',pauseFrom:['over','send'],distractors:{over:[{id:'seuil-inclusif',kind:'test',label:'Véhicule à 90 km/h ou plus ?',run:s=>s.vehicle&&s.speed>=90}]},brief:'Construis un cycle qui n’envoie un relevé qu’en cas de dépassement strict de 90 km/h.',fields:[B('vehicle','Véhicule présent',true),N('speed','Vitesse du véhicule (km/h)',90,0,180)],scenes:{vehicle:false,speed:0,plate:false,flash:false,sent:false},nodes:[I('read','Relever la présence et la vitesse','over',(s,e)=>{s.vehicle=e.vehicle;s.speed=+e.speed;s.plate=s.flash=s.sent=false;}),T('over','Véhicule détecté au-delà de 90 km/h ?','prepare','read',s=>s.vehicle&&s.speed>90),A('prepare','Préparer l’acquisition de la plaque','flash',s=>{s.plate=true;}),O('flash','Déclencher le flash','send',s=>{s.flash=true;}),O('send','Transmettre le relevé au poste central','read',s=>{s.sent=s.plate&&s.flash;})],presets:[P('89 km/h',{vehicle:true,speed:89},{plate:false,flash:false,sent:false}),P('90 km/h',{vehicle:true,speed:90},{plate:false,flash:false,sent:false}),P('91 km/h',{vehicle:true,speed:91},{plate:true,flash:true,sent:true}),P('Voie vide',{vehicle:false,speed:91},{plate:false,flash:false,sent:false})],trials:'Compare 89, 90 et 91 km/h. Un essai isole un seul passage ; le radar réel continue de surveiller.'});
+C.push({id:'escalator-minute',title:'Escalator : une minute de marche',theme:'stairs',pages:2,pauseAt:'read',pauseFrom:['person','stop'],brief:'À l’arrivée d’une personne en bas, l’escalator démarre pour la montée. Après 60 secondes de temps modèle, il s’arrête.',fields:[B('bottom','Personne détectée en bas',true)],scenes:{motor:false,bottom:false,top:false,progress:0},onWait:(s,e,op)=>{if(s.motor)s.progress=Math.min(100,s.progress+op.seconds/60*100);},nodes:[O('init','Initialiser le moteur à l’arrêt','read',s=>{s.motor=false;s.progress=0;}),I('read','Lire le détecteur du bas','person',(s,e)=>{s.bottom=e.bottom;}),T('person','Une personne attend-elle en bas ?','start','read',s=>s.bottom),O('start','Mettre le moteur en marche','ride',s=>{s.motor=true;}),{id:'ride',kind:'wait',label:'Laisser passer 60 secondes',seconds:60,next:'stop'},O('stop','Arrêter le moteur après le trajet','read',s=>{s.motor=false;})],presets:[P('Escalator vide',{bottom:false},{motor:false,progress:0}),P('Trajet complet',{bottom:true},{motor:false,progress:100})],trials:'Compare le trajet atteint avec 30 et 60 secondes. Les essais isolent une montée ; en service, le capteur du bas est relu.'});
+C.push({id:'escalator-capteur',title:'Escalator : arrêt au capteur haut',theme:'stairs',pages:3,pauseAt:'readBottom',pauseFrom:['atBottom','stop'],brief:'Le détecteur du bas commande le démarrage. Après le démarrage, seule la détection en haut peut commander l’arrêt, sans attendre une minute.',fields:[B('bottom','Personne détectée en bas',true),B('top','Personne détectée en haut')],scenes:{motor:false,bottom:false,top:false,progress:0},nodes:[I('readBottom','Lire le détecteur du bas','atBottom',(s,e)=>{s.bottom=e.bottom;}),T('atBottom','Une personne est-elle détectée en bas ?','start','readBottom',s=>s.bottom),O('start','Démarrer la montée','readTop',s=>{s.motor=true;s.progress=0;}),I('readTop','Lire le détecteur du haut','atTop',(s,e)=>{s.top=e.top;if(s.motor)s.progress=e.top?100:Math.min(89,s.progress+16);}),T('atTop','La personne a-t-elle atteint le haut ?','stop','readTop',s=>s.top),O('stop','Arrêter la montée','readBottom',s=>{s.motor=false;})],presets:[P('Escalator vide',{bottom:false,top:false},{motor:false,progress:0}),P('Arrivée détectée en haut',{bottom:true,top:true},{motor:false,progress:100}),P('En cours de montée',{bottom:true,top:false},{motor:true,progress:89})],trials:'Commence avec le haut libre : le moteur reste en marche. Active ensuite la détection du haut avant la lecture suivante. Chaque essai porte sur une montée.'});
+C.push({id:'distance-securite',title:'Distance : vert ou rouge ?',theme:'distance',pages:4,pauseAt:'sample',pauseFrom:['red','green'],distractors:{near:[{id:'distance-inclusive',kind:'test',label:'Écart inférieur ou égal à deux bandes ?',run:s=>s.storedGap<=2}]},brief:'Dans cet exercice, un écart inférieur à deux bandes déclenche le rouge. À deux bandes ou davantage, le voyant est vert. Un autotest au départ est facultatif.',fields:[N('gap','Écart entre les véhicules (bandes)',2,0,5,.5),B('selfCheck','Tester le rouge au démarrage')],scenes:{gap:2,sampleGap:0,storedGap:0,lamp:''},nodes:[T('startup','Autotest du voyant demandé ?','selfCheck','sample',(s,e)=>e.selfCheck),O('selfCheck','Allumer le rouge pour vérifier le voyant','sample',s=>{s.lamp='rouge';}),I('sample','Lire la distance mesurée','store',(s,e)=>{s.sampleGap=+e.gap;s.gap=s.sampleGap;}),A('store','Mémoriser la distance dans une variable','near',s=>{s.storedGap=s.sampleGap;}),T('near','La distance est-elle inférieure à deux bandes ?','red','green',s=>s.storedGap<2),O('red','Commander le voyant rouge','sample',s=>{s.lamp='rouge';}),O('green','Commander le voyant vert','sample',s=>{s.lamp='vert';})],presets:[P('1,5 bande',{gap:1.5,selfCheck:false},{gap:1.5,lamp:'rouge'}),P('2 bandes',{gap:2,selfCheck:false},{gap:2,lamp:'vert'}),P('2,5 bandes',{gap:2.5,selfCheck:false},{gap:2.5,lamp:'vert'}),P('Voyant testé au départ',{gap:2,selfCheck:true},{gap:2,lamp:'vert'})],trials:'À deux bandes, compare les essais avec et sans l’autotest. L’essai évalue un seul relevé. Les bandes sont une unité du modèle, pas des mètres.'});
 })();
 
 (() => {
@@ -1598,7 +1600,7 @@ C.push({id:'distance-securite',title:'Distance : vert ou rouge ?',theme:'distanc
       {id:'read',kind:'input',label:'Lire la touche Veille et l’inactivité',next:'pressed',run:(s,e)=>{s.seconds=seconds(e.seed);s._standby=!!e.standby;}},
       {id:'pressed',kind:'test',label:'La touche Veille est-elle pressée ?',yes:'sleep',no:'limit',run:(s)=>s._standby},
       {id:'limit',kind:'test',label:'Inactivité ≥ 10 800 s ?',yes:'sleep',no:'END',run:(s)=>s.seconds>=LIMIT},
-      {id:'sleep',kind:'action',label:'Mettre le téléviseur en veille',next:'END',run:(s)=>{s.standby=true;}},
+      {id:'sleep',kind:'action',sortie:true,label:'Mettre le téléviseur en veille',next:'END',run:(s)=>{s.standby=true;}},
     ],
     presets:[
       {name:'Veille demandée, sans attendre',values:{standby:true,seed:0},expected:{standby:true,seconds:0}},
@@ -1630,7 +1632,7 @@ C.push({id:'distance-securite',title:'Distance : vert ou rouge ?',theme:'distanc
       {id:'wait',kind:'wait',label:'Attendre 1 seconde',seconds:1,next:'tick'},
       {id:'tick',kind:'action',label:'Augmenter le compteur de 1',next:'limit',run:(s)=>{s.seconds+=1;}},
       {id:'limit',kind:'test',label:'Compteur ≥ 10 800 s ?',yes:'sleep',no:'read',run:(s)=>s.seconds>=LIMIT},
-      {id:'sleep',kind:'action',label:'Mettre en veille et remettre le compteur à 0',next:'END',run:(s)=>{s.standby=true;s.seconds=0;}},
+      {id:'sleep',kind:'action',sortie:true,label:'Mettre en veille et remettre le compteur à 0',next:'END',run:(s)=>{s.standby=true;s.seconds=0;}},
     ],
     presets:[
       {name:'Un cycle avant le seuil',values:{remote:'aucun',seed:10798},expected:{standby:false,seconds:10799}},
@@ -1655,19 +1657,19 @@ C.push({id:'distance-securite',title:'Distance : vert ou rouge ?',theme:'distanc
     ],
     scenes:{open:false,ticket:'absent',returned:false,passed:false},
     nodes:[
-      {id:'initial',kind:'action',label:'Fermer le portique au départ',next:'read',run:(s)=>{s.open=false;}},
+      {id:'initial',kind:'action',sortie:true,label:'Fermer le portique au départ',next:'read',run:(s)=>{s.open=false;}},
       {id:'read',kind:'input',label:'Relever le ticket présenté',next:'present',run:(s,e)=>{
         s._pending = !s._consumed && e.ticket !== 'absent';
         if(s._pending){s.ticket=e.ticket;s._consumed=true;}
       }},
       {id:'present',kind:'test',label:'Un nouveau ticket est-il présent ?',yes:'valid',no:'END',run:(s)=>s._pending},
       {id:'valid',kind:'test',label:'Le ticket est-il valide ?',yes:'open',no:'reject',run:(s)=>s.ticket==='valide'},
-      {id:'reject',kind:'action',label:'Restituer le ticket sans ouvrir',next:'read',run:(s)=>{s.returned=true;}},
-      {id:'open',kind:'action',label:'Ouvrir le portique',next:'return',run:(s)=>{s.open=true;}},
-      {id:'return',kind:'action',label:'Restituer le ticket accepté',next:'passage',run:(s)=>{s.returned=true;}},
+      {id:'reject',kind:'action',sortie:true,label:'Restituer le ticket sans ouvrir',next:'read',run:(s)=>{s.returned=true;}},
+      {id:'open',kind:'action',sortie:true,label:'Ouvrir le portique',next:'return',run:(s)=>{s.open=true;}},
+      {id:'return',kind:'action',sortie:true,label:'Restituer le ticket accepté',next:'passage',run:(s)=>{s.returned=true;}},
       {id:'passage',kind:'input',label:'Lire le capteur après le portique',next:'passed',run:(s,e)=>{s.passed=!!e.passed;}},
       {id:'passed',kind:'test',label:'Le passage est-il confirmé ?',yes:'close',no:'END',run:(s)=>s.passed},
-      {id:'close',kind:'action',label:'Fermer après le passage',next:'read',run:(s)=>{s.open=false;}},
+      {id:'close',kind:'action',sortie:true,label:'Fermer après le passage',next:'read',run:(s)=>{s.open=false;}},
     ],
     presets:[
       {name:'Aucun ticket',values:{ticket:'absent',passed:false},expected:{open:false,returned:false,passed:false}},
@@ -1707,10 +1709,10 @@ C.push({id:'distance-securite',title:'Distance : vert ou rouge ?',theme:'distanc
         s.coin=0; s.refund=0; s.drink=''; s.rejected=false;
       }},
       {id:'choixFait',kind:'test',label:'Une boisson choisie ?',yes:'afficherPrix',no:'demanderChoix',run:s=>Boolean(s.selection)},
-      {id:'demanderChoix',kind:'action',label:'Demander une sélection',next:'END',run:s=>{
+      {id:'demanderChoix',kind:'action',sortie:true,label:'Demander une sélection',next:'END',run:s=>{
         s.display=s.transactionRefusee ? s.display+' Choisis à nouveau une boisson.' : 'Sélection d’abord. La pièce n’a pas été lue.';
       }},
-      {id:'afficherPrix',kind:'action',label:'Afficher le prix : 1 €',next:'lirePiece',run:s=>{
+      {id:'afficherPrix',kind:'action',sortie:true,label:'Afficher le prix : 1 €',next:'lirePiece',run:s=>{
         s.prix=100; s.display='Prix : 1 €. Présente une pièce.';
       }},
       {id:'lirePiece',kind:'input',label:'Lire la valeur de la pièce',next:'pieceInseree',run:(s,e)=>{
@@ -1725,14 +1727,14 @@ C.push({id:'distance-securite',title:'Distance : vert ou rouge ?',theme:'distanc
   }
   const cent = no => ({id:'vautCent',kind:'test',label:'La pièce vaut-elle exactement 1 € ?',yes:'servir',no,run:s=>s.coin===100});
   function rendre() {
-    return {id:'rendre',kind:'action',label:'Refuser et restituer la pièce',next:'lireChoix',run:s=>{
+    return {id:'rendre',kind:'action',sortie:true,label:'Refuser et restituer la pièce',next:'lireChoix',run:s=>{
       s.refund=s.coin; s.rejected=true; s.drink='';
       s.transactionRefusee=true;
       s.display=s.coin===0 ? 'Jeton non reconnu, restitué.' : 'Pièce refusée : '+montant(s.coin)+' rendu.';
     }};
   }
   function servir() {
-    return {id:'servir',kind:'action',label:'Distribuer la boisson choisie',next:'END',run:s=>{
+    return {id:'servir',kind:'action',sortie:true,label:'Distribuer la boisson choisie',next:'END',run:s=>{
       s.drink=s.selection;
       s.display=(s.drink==='eau'?'Eau':'Jus')+' distribué'+(s.drink==='eau'?'e':'')+
         (s.refund ? ' ; monnaie rendue : '+montant(s.refund)+'.' : ' ; pas de monnaie à rendre.');
@@ -1763,7 +1765,7 @@ C.push({id:'distance-securite',title:'Distance : vert ou rouge ?',theme:'distanc
     nodes:[
       ...tronc(),cent('vautDeuxCents'),
       {id:'vautDeuxCents',kind:'test',label:'La pièce vaut-elle exactement 2 € ?',yes:'monnaie',no:'rendre',run:s=>s.coin===200},
-      {id:'monnaie',kind:'action',label:'Rendre 1 € de monnaie',next:'servir',run:s=>{s.refund=s.coin-s.prix;}},
+      {id:'monnaie',kind:'action',sortie:true,label:'Rendre 1 € de monnaie',next:'servir',run:s=>{s.refund=s.coin-s.prix;}},
       rendre(),servir()
     ],
     presets:[
@@ -1957,7 +1959,13 @@ const cases=[...window.toulouseCases].sort((a,b)=>a.pages-b.pages), names={input
  esc=t=>String(t??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
 let current=cases[0], mode='graph',env={},all={},sim=null,active=null,last=null,playing=false,timer=null,waitUntil=0,waited=0,waitingStart=0,waitingSpeed=1,edit='',printing=false,log=[];
 const storage='tls-logique-v1';try{all=JSON.parse(localStorage.getItem(storage))||{};}catch{}
-const chosen=()=>all[current.id]?.[mode]||{}, code=id=>id==='END'?'Fin':letters[current.nodes.findIndex(n=>n.id===id)]||'—';
+const chosen=()=>all[current.id]?.[mode]||{}, rangs=()=>mode==='graph'?[...current.nodes].sort((a,b)=>a.label.localeCompare(b.label,'fr')):current.nodes,
+ code=id=>id==='END'?'Fin':letters[rangs().findIndex(n=>n.id===id)]||'—',
+ /* la lettre portée par un bloc du schéma : en « Tableau → Schéma », celle de la ligne CHOISIE par l'élève, rien tant que le bloc est vide */
+ lettreBloc=id=>mode==='graph'?(!printing&&chosen()[id]?code(chosen()[id]):''):code(id),
+ numero=id=>current.nodes.findIndex(n=>n.id===id)+1,
+ nomBloc=id=>mode==='graph'?'bloc '+numero(id)+(lettreBloc(id)&&lettreBloc(id)!=='—'?' ('+lettreBloc(id)+')':''):code(id),
+ estIO=n=>n.kind==='input'||!!n.sortie;
 const findOp=n=>E.options(current,n).find(o=>o.id===chosen()[n.id]);
 const defaults=()=>Object.fromEntries(current.fields.map(f=>[f.key,f.value]));
 function save(n,value){
@@ -1969,7 +1977,7 @@ function display(n,where){
  if(where!==mode)return n.label;
  const op=matchMediaPrint()?null:findOp(n);return op?.label||'À compléter';
 }
-function confirmCell(n){if(mode!=='graph'||printing)return '';return ' tabindex="0" role="button" aria-expanded="false" aria-label="'+esc(code(n.id)+' · '+names[n.kind]+' : '+display(n,'graph'))+'" data-node="'+esc(n.id)+'"';}
+function confirmCell(n){if(mode!=='graph'||printing)return '';return ' tabindex="0" role="button" aria-expanded="false" aria-label="'+esc(nomBloc(n.id)+' · '+names[n.kind]+' : '+display(n,'graph'))+'" data-node="'+esc(n.id)+'"';}
 function split(t,lim=23){let out=[''];for(let w of t.split(/\s+/)){const i=out.length-1;if(out[i]&&out[i].length+w.length>lim)out.push(w);else out[i]+=(out[i]?' ':'')+w;}return out.length>4?[...out.slice(0,3),out.slice(3).join(' ').slice(0,21)+'…']:out;}
 function graph(){
  const ns=current.nodes, lookup=Object.fromEntries(ns.map((n,i)=>[n.id,102+110*i])), endY=102+ns.length*110,
@@ -1985,7 +1993,7 @@ function graph(){
   else {
    const backward=dest<=from, atLeft=branch==='Non'||(branch==null&&backward);
    const lane=atLeft?60-(li++%4)*11:466+(ri++%4)*12, gate=top(dest)-15;
-   const inset=n.kind==='input'?8:0,startX=atLeft?left+inset:right-inset;
+   const inset=estIO(n)?8:0,startX=atLeft?left+inset:right-inset;
    d='M'+startX+' '+from+'H'+lane+'V'+gate+'H'+cx;
    labelX=atLeft?startX-40:startX+22;labelY=from-7;
    terms.add(to);helps[to]=gate;
@@ -1996,28 +2004,28 @@ function graph(){
  for(const n of ns){if(n.kind==='test'){draw(n,n.yes,'Oui');draw(n,n.no,'Non');}else draw(n,n.next,null);}
  const terminator=(y,t)=>'<g class="node-group"><rect class="shape" x="211" y="'+(y-19)+'" width="108" height="38" rx="19"/><text x="265" y="'+(y+5)+'" font-size="16">'+t+'</text></g>';
  const body=ns.map(n=>{const y=lookup[n.id], K=n.kind, slot=mode==='graph'&&!findOp(n), t=split(display(n,'graph'),K==='test'?19:25);
-  const css='shape '+(K==='test'?'test-shape':K==='input'?'io-shape':'')+(slot||printing&&mode==='graph'?' slot-outline':'');
+  const css='shape '+(K==='test'?'test-shape':estIO(n)?'io-shape':'')+(slot||printing&&mode==='graph'?' slot-outline':'');
   let shape= K==='test'?'<polygon points="'+cx+','+top(y)+' '+right+','+y+' '+cx+','+bot(y)+' '+left+','+y+'" class="'+css+'"/>':
-   K==='input'?'<polygon points="166,'+top(y)+' '+right+','+top(y)+' 364,'+bot(y)+' '+left+','+bot(y)+'" class="'+css+'"/>':
+   estIO(n)?'<polygon points="166,'+top(y)+' '+right+','+top(y)+' 364,'+bot(y)+' '+left+','+bot(y)+'" class="'+css+'"/>':
    '<rect class="'+css+'" x="'+left+'" y="'+top(y)+'" width="230" height="74" rx="4"/>';
   const labels=t.map((line,i)=>'<text x="'+cx+'" y="'+(y-((t.length-1)*15)/2+15*i+5)+'" font-size="14">'+esc(line)+'</text>').join('');
-  return '<g class="node-group'+(active===n.id?' active':'')+'"'+confirmCell(n)+'>'+shape+labels+'<text class="node-code" x="124" y="'+(y+28)+'">'+code(n.id)+'</text></g>';
+  return '<g class="node-group'+(active===n.id?' active':'')+'"'+confirmCell(n)+'>'+shape+labels+'<text class="node-code" x="124" y="'+(y+28)+'">'+lettreBloc(n.id)+'</text></g>';
  }).join('');
  edges.unshift('<path d="M265 44V'+(terms.has(ns[0].id)?helps[ns[0].id]:65)+'" class="edge'+(terms.has(ns[0].id)?' merge':'')+'"/>');
  const joins=[...terms].map(id=>'<circle class="junction" cx="'+cx+'" cy="'+helps[id]+'" r="3.7"/><path class="edge" d="M'+cx+' '+helps[id]+'V'+top(getY(id))+'"/>').join('');
  const useEnd=ns.some(n=>[n.next,n.yes,n.no].includes('END'));
  // Endpoints are drawn after routes so shapes remain readable even at a junction.
- by('graph').innerHTML='<svg viewBox="0 0 530 '+(useEnd?endY+29:bot(lookup[ns.at(-1).id])+24)+'" role="group" aria-label="Algorigramme. Les repères des blocs correspondent aux lignes du tableau."><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14"><path d="M0 0L10 5L0 10Z" fill="#526d7d"/></marker><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse" markerWidth="28" markerHeight="28"><path d="M0 0L10 5L0 10Z" fill="#9b400e"/></marker></defs>'+edges.join('')+joins+terminator(25,'Début')+body+(useEnd?terminator(endY-18,'Fin'):'')+'</svg>';
+ by('graph').innerHTML='<svg viewBox="0 0 530 '+(useEnd?endY+29:bot(lookup[ns.at(-1).id])+24)+'" role="group" aria-label="'+(mode==='graph'?'Algorigramme à compléter. Les lignes du tableau disent où mène chaque étape.':'Algorigramme. Les repères des blocs correspondent aux lignes du tableau.')+'"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14"><path d="M0 0L10 5L0 10Z" fill="#526d7d"/></marker><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse" markerWidth="28" markerHeight="28"><path d="M0 0L10 5L0 10Z" fill="#9b400e"/></marker></defs>'+edges.join('')+joins+terminator(25,'Début')+body+(useEnd?terminator(endY-18,'Fin'):'')+'</svg>';
  by('graph').querySelectorAll('[data-node]').forEach(n=>{
    n.onclick=()=>open(n.dataset.node);n.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();open(n.dataset.node);}};
  });
 }
 function table(){
- by('table').innerHTML='<table class="sheet"><thead><tr><th scope="col">Repère</th><th scope="col">Événement ou action</th></tr></thead><tbody>'+current.nodes.map(n=>{
+ by('table').innerHTML=(mode==='graph'?'<p class="small">Départ : ligne <b>'+code(current.nodes[0].id)+'</b>. Les lignes ne sont pas dans l’ordre du programme.</p>':'')+'<table class="sheet"><thead><tr><th scope="col">Repère</th><th scope="col">Événement ou action</th></tr></thead><tbody>'+rangs().map(n=>{
   const label=esc(display(n,'table'));let content=label;
   if(mode==='table')content=printing?'<span>................................</span>':'<button type="button" class="cell'+(findOp(n)?'':' is-empty')+'" data-cell="'+esc(n.id)+'" aria-label="'+esc(code(n.id)+' · '+names[n.kind]+' : '+display(n,'table'))+'">'+label+'</button>';
   const routes=n.kind==='test'?'Oui → '+code(n.yes)+' · Non → '+code(n.no):'Puis → '+code(n.next);
-  return '<tr class="'+(active===n.id?'active-row':'')+'"><td>'+code(n.id)+'<br><span class="small">'+names[n.kind]+'</span></td><td>'+content+'<span class="routes">'+routes+'</span></td></tr>';
+  return '<tr class="'+((mode==='graph'?active&&chosen()[active]===n.id:active===n.id)?'active-row':'')+'"><td>'+code(n.id)+'<br><span class="small">'+names[n.kind]+'</span></td><td>'+content+'<span class="routes">'+routes+'</span></td></tr>';
  }).join('')+'</tbody></table>';
  by('table').querySelectorAll('[data-cell]').forEach(n=>n.onclick=()=>open(n.dataset.cell));
 }
@@ -2044,14 +2052,14 @@ function updateLabels(){
  by('graph-label').textContent=mode==='graph'?'À compléter':'Document de départ';
  by('table-label').textContent=mode==='table'?'À compléter':'Document de départ';
  by('mode-graph').setAttribute('aria-pressed',mode==='graph');by('mode-table').setAttribute('aria-pressed',mode==='table');
- by('graph-help').textContent=mode==='graph'?'Sélectionne un bloc en pointillés pour le compléter. Sur petit écran, défile dans le cadre.':'Lis les blocs dans l’ordre des flèches. Sur petit écran, défile dans le cadre.';
+ by('graph-help').textContent=(mode==='graph'?'Sélectionne un bloc en pointillés pour le compléter. Sur petit écran, défile dans le cadre.':'Lis les blocs dans l’ordre des flèches. Sur petit écran, défile dans le cadre.')+' Parallélogramme : ce qui entre (lire) ou ce qui sort (commander, afficher, envoyer). Rectangle : ce qui reste dans le système.';
 }
 function caseDe(id){return by('graph').querySelector('[data-node="'+CSS.escape(id)+'"]')||by('table').querySelector('[data-cell="'+CSS.escape(id)+'"]');}
 function fermerPalette(rendre){by('picker').hidden=true;document.querySelectorAll('.ouverte').forEach(x=>{x.classList.remove('ouverte');x.setAttribute('aria-expanded','false')});if(rendre&&edit)caseDe(edit)?.focus();}
 function open(id){
  if(printing)return;if(!by('picker').hidden&&edit===id){fermerPalette(true);return;}halt();edit=id;
  const n=current.nodes.find(n=>n.id===id);
- by('pick-title').textContent=code(id)+' · '+names[n.kind];
+ by('pick-title').textContent=nomBloc(id)+' · '+names[n.kind];
  by('choices').innerHTML=E.options(current,n).map(op=>'<button type="button" data-option="'+esc(op.id)+'" aria-pressed="'+(op.id===chosen()[id])+'">'+esc(op.label)+'</button>').join('')+'<button type="button" data-option="">Laisser la case vide</button>';
  by('choices').querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>{save(id,b.dataset.option);fermerPalette(false);reset();caseDe(id)?.focus();});
  /* la palette s'ouvre SOUS le dessin (ou sous le tableau), sans fenêtre modale (n°188, n°386) : la case et ses blocs restent à l'écran ensemble */
@@ -2093,9 +2101,9 @@ function entreesValides(){
 function stepNow(manual=false){
  if(!entreesValides())return false;
  if(!sim||sim.done)sim=E.create(current,chosen(),env);
- if(!chosen()[sim.here]){halt();active=sim.here;redraw();setStatus('Pause au bloc '+code(sim.here)+' : complète cette case pour poursuivre ton essai.');return false;}
+ if(!chosen()[sim.here]){halt();active=sim.here;redraw();setStatus('Pause au '+(mode==='graph'?'':'bloc ')+nomBloc(sim.here)+' : complète cette case pour poursuivre ton essai.');return false;}
  last=sim.step(env);if(!last)return false;
- active=last.id;const msg=code(last.id)+' · '+last.label+(last.branch!==null?' → '+(last.branch?'Oui':'Non'):'')+(manual&&last.kind==='wait'?' · délai simulé en un pas':'');
+ active=last.id;const msg=nomBloc(last.id)+' · '+last.label+(last.branch!==null?' → '+(last.branch?'Oui':'Non'):'')+(manual&&last.kind==='wait'?' · délai simulé en un pas':'');
  log.push(msg);if(log.length>32)log.shift();by('log').innerHTML=log.map(t=>'<li>'+esc(t)+'</li>').join('');
  redraw();scene();setStatus(msg+(sim.done?' · '+sim.reason:''));if(sim.done){halt();return false;}return true;
 }
@@ -2124,7 +2132,7 @@ by('play').onclick=()=>{if(playing){halt(true);return;}playing=true;by('play').t
 by('step').onclick=()=>{halt();stepNow(true);};by('reset').onclick=()=>reset();
 by('clear').onclick=()=>{for(const n of current.nodes)save(n.id,'');reset();};
 by('check').onclick=()=>{const bad=current.nodes.filter(n=>!chosen()[n.id]||chosen()[n.id]!==n.id);
- setFeedback(bad.length?'À reprendre : '+bad.map(n=>code(n.id)).join(', ')+'. Rejoue un cas qui traverse ces blocs.':'Les '+current.nodes.length+' entrées sont cohérentes. Prouve-le avec un cas où une branche Oui est prise et un cas où elle ne l’est pas.');
+ setFeedback(bad.length?'À reprendre : '+bad.map(n=>nomBloc(n.id)).join(', ')+(mode==='graph'?' (compte depuis le haut)':'')+'. Rejoue un cas qui traverse ces blocs.':'Les '+current.nodes.length+' entrées sont cohérentes. Prouve-le avec un cas où une branche Oui est prise et un cas où elle ne l’est pas.');
 };
 by('print').onclick=()=>{halt();window.print();};
 window.addEventListener('beforeprint',()=>{printing=true;redraw();});

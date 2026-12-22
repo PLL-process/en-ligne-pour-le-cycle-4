@@ -5,7 +5,7 @@
 | Champ | Valeur |
 |---|---|
 | Niveau | 3e (programme 2024, applicable rentrée 2026-2027) |
-| Codes | 3e_C6.1 · 3e_C6.3 (3e_C6.2 déjà couvert par la séquence « Algorigrammes DNB » existante, liée en révision) |
+| Codes | 3e_C6.1 · 3e_C6.3 (3e_C6.2 est couvert par « L'auto-test de la station » ; l'entraînement DNB sert à réviser les algorigrammes) |
 | Thème | Thème 2 — Structure, fonctionnement, comportement |
 | Compétence parente | C6 — Comprendre et modifier un programme associé à une fonctionnalité d'un OST |
 | Référentiel | BO n°9 du 29/02/2024 · cahier Nathan 3e (éd. 2024) |
