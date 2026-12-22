@@ -18,7 +18,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
-| Sentinelle du Continuum (21/12 21 h 28) | Audit V3 thème 1, lot 5 : énergie, émissions et comparaison Shanghai | `dot/theme-1/v3-lot5-shanghai-energies` | 5e C3.1 Shanghai : séquence, QCM et données d’aide QCM, journal. Aucune ressource commune. | en cours (carte blanche de Pascal) |
+| Sentinelle du Continuum (21/12 21 h 28) | Audit V3 thème 1, lot 5 : énergie, émissions et comparaison Shanghai | `dot/theme-1/v3-lot5-shanghai-energies` | 5e C3.1 Shanghai : séquence, QCM et données d’aide QCM, journal. Aucune ressource commune. | fini (#1463 fusionnée ; textes et quatre items, clés inchangées) |
 | Sentinelle du Continuum (21/12 21 h 25) | Audit V3 thème 1, lot 4 : droit à l’image, CC0 et deux facteurs | `dot/theme-1/v3-lot4-droits-et-facteurs` | 4e C1.4 séquence et bonus ; 5e C1.5 séquence et QCM ; journal. Aucune ressource commune. | fini (#1462 fusionnée ; textes clarifiés et barèmes inchangés) |
 | Sentinelle du Continuum (21/12 21 h 23) | Audit V3 thème 1, lot 3 : observer avant de vérifier, Compte du club | `dot/theme-1/v3-lot3-compte-du-club` | 5e C1.5–C1.6 : séquence, banc de tests local, journal. Moteur Mission commun inchangé. | fini (#1461 fusionnée ; Page et Mission locales, barèmes inchangés) |
 | Sentinelle du Continuum (21/12 21 h 19) | Audit V3 thème 1, lot 2 : jets d’eau et immersion (IP) | `dot/theme-1/v3-lot2-exigences-ip` | Atelier exigences 3e, cahier 3e, QCM exigences, leurs deux sources et journal. Ni index, ni moteur commun. | fini (#1460 fusionnée ; textes IP alignés, barèmes inchangés) |
