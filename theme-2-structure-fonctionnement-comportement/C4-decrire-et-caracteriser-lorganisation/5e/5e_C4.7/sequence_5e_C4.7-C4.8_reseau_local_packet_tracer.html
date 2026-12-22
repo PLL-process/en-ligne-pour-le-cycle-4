@@ -2915,8 +2915,11 @@ body.ms details.epingle{display:none!important}
 .demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
 .demo-pq,.methode-pq{color:var(--dm-d)}
 .demo-pq b,.methode-pq b{color:inherit}
-.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
-.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.demo p.demo-temps{margin:14px 0 6px;padding:0 0 3px;border-bottom:1px solid var(--dm-b);font-weight:700;color:var(--dm-h)}
+.demo-temps span{font-weight:400;font-size:.9em;color:var(--dm-d);margin-left:.4em}
+.demo p.demo-res{width:fit-content;max-width:78%;margin:10px 0 8px auto;padding:10px 16px;border-radius:8px;border:3px double var(--dm-o);font-weight:700;text-align:left}   /* le résultat : encadré, à droite, comme sur une copie de maths */
+.demo-res code{overflow-wrap:break-word;word-break:normal}
+.demo-verif{margin:6px 0 0}
 .methode-vois{color:var(--dm-o)}
 .methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
 .methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
@@ -2936,12 +2939,12 @@ body.ms details.epingle{display:none!important}
 .methode>details{margin:8px 0}
 @media(max-width:600px){.demo,.methode{padding:12px 12px}}
 @container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
-@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (max-width:330px){.demo p.demo-res{max-width:92%}.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
 @container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
   .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
   .avec-image>.dm-fig{margin-top:0}
 }
-@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+@media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
 </head>
 <body>
@@ -3433,14 +3436,16 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 <!-- demonstration-394 « demo-compter-terminaux » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-compter-terminaux" aria-label="La réponse démontrée : Combien de terminaux ? On compte, et on justifie">
 <p class="demo-titre">🧭 Combien de terminaux&nbsp;? On compte, et on justifie</p>
-<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> le nombre de terminaux sur le schéma.</p>
-<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Un <b>terminal</b> envoie ou reçoit des messages pour quelqu'un.</li><li>Le schéma montre 7 appareils&nbsp;: PC0, PC1, Laptop0, Tablet PC0, Smartphone0, Switch0 et Access Point0.</li></ul></div>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> le nombre de terminaux sur le schéma.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Un <b>terminal</b> envoie ou reçoit des messages pour quelqu'un.</li><li>Le schéma montre 7 appareils&nbsp;: PC0, PC1, Laptop0, Tablet PC0, Smartphone0, Switch0 et Access Point0.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
 <ol class="demo-etapes">
 <li><div><p>On prend chaque appareil et on pose la même question&nbsp;: «&nbsp;Est-ce que quelqu'un s'en sert pour envoyer ou recevoir&nbsp;?&nbsp;»</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est la définition du terminal. Si on ne compte pas avec une règle, on compte au hasard.</p></div></li>
 <li><div><p><b>Oui</b> pour PC0, PC1, le portable, la tablette et le smartphone.</p><p class="demo-calcul">5 appareils gardés</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une personne écrit, lit ou imprime avec eux.</p></div></li>
 <li class="avec-image"><div><p><b>Non</b> pour Switch0 et Access Point0.</p><p class="demo-calcul">7 − 2 = 5</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Ils font passer les messages des autres, comme un facteur. Personne n'écrit à un facteur&nbsp;: on lui confie la lettre.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/reseau_salle_techno_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand" style="max-width:332px"><img src="Images/reseau_salle_techno_packet_tracer.png" width="1082" height="1077" loading="lazy" alt="Le plan du réseau. Deux cadres jaunes entourent les deux appareils qui ne sont pas des terminaux : le commutateur Switch0 et le point d&#x27;accès Access Point0."><span class="dm-vise" aria-hidden="true" style="left:39.5%;top:15%;width:14%;height:9.5%"></span><span class="dm-vise" aria-hidden="true" style="left:48%;top:30%;width:23%;height:8.5%"></span></a><figcaption>Les deux appareils à ne pas compter.</figcaption></figure></li>
 </ol>
-<p class="demo-res">✅ <b>Résultat&nbsp;:</b> 5 terminaux.</p>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">5 terminaux.</p>
 <p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> 5 terminaux + 1 commutateur + 1 point d'accès = 7. On retrouve bien les 7 appareils du schéma&nbsp;: aucun n'est oublié.</p>
 <p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan de la salle&nbsp;: illustration générée avec Canva. Le cadre jaune est ajouté par la page.</p>
 </section>
@@ -3682,13 +3687,15 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 <!-- demonstration-394 « demo-prises » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-prises" aria-label="La réponse démontrée : Relevé n°1 : pourquoi 24 prises, alors que le menu n&#x27;en montre que 21 ?">
 <p class="demo-titre">🧭 Relevé n°1&nbsp;: pourquoi 24 prises, alors que le menu n'en montre que 21&nbsp;?</p>
-<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> le nombre total de prises FastEthernet de Switch0.</p>
-<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Le menu ne montre que les prises <b>libres</b>.</li><li>Trois câbles sont déjà branchés, sur 0/1, 0/2 et 0/3.</li><li>La dernière prise de la liste s'appelle FastEthernet0/24.</li></ul></div>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> le nombre total de prises FastEthernet de Switch0.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Le menu ne montre que les prises <b>libres</b>.</li><li>Trois câbles sont déjà branchés, sur 0/1, 0/2 et 0/3.</li><li>La dernière prise de la liste s'appelle FastEthernet0/24.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
 <ol class="demo-etapes">
 <li><div><p>On regarde comment les prises sont numérotées&nbsp;: 0/1, 0/2, 0/3… jusqu'à 0/24.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Elles se suivent et commencent à 1, sans trou. Le dernier numéro donne donc le nombre de prises.</p></div></li>
 <li class="avec-image"><div><p>On compte les prises libres, de 0/4 à 0/24.</p><p class="demo-calcul">24 − 3 = 21 prises libres</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les trois premières ont disparu du menu, car elles ont déjà un câble. Elles existent toujours.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_cablage_menu_commutateur_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand" style="max-width:279px"><img src="Images/pt_cablage_menu_commutateur_packet_tracer.png" width="542" height="640" loading="lazy" alt="Le menu des prises de Switch0. Un cadre jaune entoure FastEthernet0/4, la première prise de la liste : 0/1, 0/2 et 0/3 n&#x27;y sont plus."><span class="dm-vise" aria-hidden="true" style="left:1%;top:11.8%;width:75%;height:9%"></span></a><figcaption>La liste commence à 0/4&nbsp;: les trois premières sont prises.</figcaption></figure></li>
 </ol>
-<p class="demo-res">✅ <b>Résultat&nbsp;:</b> 24 prises en tout&nbsp;: 3 occupées et 21 libres.</p>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">24 prises en tout&nbsp;: 3 occupées et 21 libres.</p>
 <p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> 21 libres + 3 occupées = 24. Le nom complet du modèle le dit aussi&nbsp;: 2960-<b>24</b>TT.</p>
 <p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan de la salle&nbsp;: illustration générée avec Canva. Le cadre jaune est ajouté par la page.</p>
 </section>
@@ -3826,28 +3833,32 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 <!-- demonstration-394 « demo-lire-adresse » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-lire-adresse" aria-label="La réponse démontrée : Lire l&#x27;adresse 192.168.10.40, morceau par morceau">
 <p class="demo-titre">🧭 Lire l'adresse 192.168.10.40, morceau par morceau</p>
-<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> ce que veut dire chaque partie de l'adresse de la tablette.</p>
-<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Les cinq adresses de la salle&nbsp;: 192.168.10.10, .20, .30, .40 et .50.</li></ul></div>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> ce que veut dire chaque partie de l'adresse de la tablette.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Les cinq adresses de la salle&nbsp;: 192.168.10.10, .20, .30, .40 et .50.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
 <ol class="demo-etapes">
 <li><div><p>On écrit les adresses les unes sous les autres et on cherche ce qui <b>ne change pas</b>.</p><p class="demo-calcul">192.168.10 | 10<br>192.168.10 | 20<br>192.168.10 | 40</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Ce qui est pareil pour tous parle du groupe. Ce qui change parle de chacun.</p></div></li>
 <li><div><p>À gauche, <b>192.168.10</b> est partout le même&nbsp;: c'est la <b>rue</b>.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Dans une vraie rue, toutes les maisons ont le même nom de rue sur leur adresse. Ici, la rue, c'est le réseau de la salle.</p></div></li>
 <li><div><p>À droite, le dernier nombre change à chaque fois&nbsp;: c'est le <b>numéro de la maison</b>.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le commutateur doit choisir un seul appareil. Il lui faut donc un numéro que personne d'autre n'a.</p></div></li>
 </ol>
-<p class="demo-res">✅ <b>Résultat&nbsp;:</b> 192.168.10 = la rue de la salle. 40 = le numéro de la tablette, et d'elle seule.</p>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">192.168.10 = la rue de la salle. 40 = le numéro de la tablette, et d'elle seule.</p>
 <p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> on cherche sur le plan&nbsp;: une seule étiquette finit par .40, et elle est sous Tablet PC0.</p>
 </section>
 <!-- demonstration-394 « demo-lire-adresse » : fin -->
 <!-- demonstration-394 « demo-choisir-adresse » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-choisir-adresse" aria-label="La réponse démontrée : Trouver une adresse pour le smartphone">
 <p class="demo-titre">🧭 Trouver une adresse pour le smartphone</p>
-<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> une adresse que le smartphone peut prendre.</p>
-<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Règle 1&nbsp;: la même rue que les autres, donc 192.168.10.</li><li>Règle 2&nbsp;: un numéro que personne n'a déjà.</li></ul></div>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> une adresse que le smartphone peut prendre.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Règle 1&nbsp;: la même rue que les autres, donc 192.168.10.</li><li>Règle 2&nbsp;: un numéro que personne n'a déjà.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
 <ol class="demo-etapes">
 <li><div><p><b>192.168.10.20</b>&nbsp;: même rue, oui. Numéro libre&nbsp;? <b>Non</b>, PC1 l'a déjà.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Même éteint, PC1 garde son adresse. Quand il se rallume, ils sont deux à répondre au numéro 20.</p></div></li>
 <li><div><p><b>10.0.0.50</b>&nbsp;: même rue&nbsp;? <b>Non</b>. La rue s'appelle ici 10.0.0.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Pour aller dans une autre rue, il faut un routeur&nbsp;: un appareil qui relie deux réseaux. La salle n'en a pas.</p></div></li>
 <li><div><p><b>192.168.10.50</b>&nbsp;: même rue, <b>oui</b>. Numéro libre, <b>oui</b>.</p><p class="demo-calcul">règle 1 ✔ et règle 2 ✔</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il faut les deux en même temps. Une seule ne suffit pas.</p></div></li>
 </ol>
-<p class="demo-res">✅ <b>Résultat&nbsp;:</b> 192.168.10.50.</p>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">192.168.10.50.</p>
 <p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> depuis PC0, on tape <code>ping 192.168.10.50</code>. Quatre réponses reviennent&nbsp;: l'adresse marche.</p>
 <p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan de la salle&nbsp;: illustration générée avec Canva. Le cadre jaune est ajouté par la page.</p>
 </section>
@@ -3855,14 +3866,16 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 <!-- demonstration-394 « demo-justifier-unique » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-justifier-unique" aria-label="La réponse démontrée : Écrire la phrase pour M. Firmin">
 <p class="demo-titre">🧭 Écrire la phrase pour M. Firmin</p>
-<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> une phrase qui explique pourquoi deux appareils n'ont pas le même numéro.</p>
-<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Dans le jeu du facteur, deux «&nbsp;Maël&nbsp;»&nbsp;: le facteur ne savait plus où aller.</li></ul></div>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> une phrase qui explique pourquoi deux appareils n'ont pas le même numéro.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Dans le jeu du facteur, deux «&nbsp;Maël&nbsp;»&nbsp;: le facteur ne savait plus où aller.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
 <ol class="demo-etapes">
 <li><div><p>On dit ce qui se passe&nbsp;: «&nbsp;Si deux appareils ont la même adresse…&nbsp;»</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une justification part toujours d'un cas précis.</p></div></li>
 <li><div><p>On dit la conséquence&nbsp;: «&nbsp;… le réseau ne sait plus lequel des deux doit recevoir le message.&nbsp;»</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est la <b>raison</b>. Sans elle, la phrase donne un ordre mais n'explique rien.</p></div></li>
 <li><div><p>On conclut avec la règle&nbsp;: «&nbsp;Chaque appareil doit donc avoir une adresse unique.&nbsp;»</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le mot «&nbsp;donc&nbsp;» relie la raison à la règle.</p></div></li>
 </ol>
-<p class="demo-res">✅ <b>Résultat&nbsp;:</b> «&nbsp;Si deux appareils ont la même adresse, le réseau ne sait plus lequel doit recevoir le message. Chaque appareil doit donc avoir une adresse unique.&nbsp;»</p>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">«&nbsp;Si deux appareils ont la même adresse, le réseau ne sait plus lequel doit recevoir le message. Chaque appareil doit donc avoir une adresse unique.&nbsp;»</p>
 <p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> relis ta phrase. Contient-elle une cause («&nbsp;si&nbsp;», «&nbsp;parce que&nbsp;») et une conséquence&nbsp;? Sinon, il manque la raison.</p>
 </section>
 <!-- demonstration-394 « demo-justifier-unique » : fin -->
@@ -4187,14 +4200,16 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 <!-- demonstration-394 « demo-trajet » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-trajet" aria-label="La réponse démontrée : Par où passe l&#x27;enveloppe ? On le prouve avec la simulation">
 <p class="demo-titre">🧭 Par où passe l'enveloppe&nbsp;? On le prouve avec la simulation</p>
-<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> le chemin d'un message de PC0 à PC1.</p>
-<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>En mode Simulation, un clic = un saut d'un appareil au suivant.</li></ul></div>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> le chemin d'un message de PC0 à PC1.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>En mode Simulation, un clic = un saut d'un appareil au suivant.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
 <ol class="demo-etapes">
 <li class="avec-image"><div><p>Un clic&nbsp;: l'enveloppe quitte PC0 et arrive sur <b>Switch0</b>.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> PC0 n'a qu'un seul câble, et ce câble va au commutateur. Il n'y a pas d'autre sortie.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_simulation_salle_techno_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand" style="max-width:332px"><img src="Images/pt_simulation_salle_techno_packet_tracer.png" width="1082" height="1077" loading="lazy" alt="Le réseau en mode Simulation. Un cadre jaune entoure l&#x27;enveloppe, posée sur le commutateur Switch0."><span class="dm-vise" aria-hidden="true" style="left:41%;top:14.5%;width:13%;height:11.5%"></span></a><figcaption>L'enveloppe est au centre de l'étoile.</figcaption></figure></li>
 <li><div><p>Le commutateur lit l'adresse d'arrivée et choisit <b>une seule</b> branche&nbsp;: celle de PC1.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est son travail de facteur&nbsp;: lire l'enveloppe, puis la porter à la bonne maison.</p></div></li>
 <li><div><p>Au clic suivant, l'enveloppe est chez PC1. Puis la réponse refait le chemin à l'envers.</p><p class="demo-calcul">PC0 → Switch0 → PC1, puis PC1 → Switch0 → PC0</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le ping demande une réponse. Une ligne «&nbsp;Reply&nbsp;» prouve donc l'aller <b>et</b> le retour.</p></div></li>
 </ol>
-<p class="demo-res">✅ <b>Résultat&nbsp;:</b> le message passe toujours par le commutateur, à l'aller comme au retour.</p>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Le message passe toujours par le commutateur, à l'aller comme au retour.</p>
 <p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> on regarde le plan&nbsp;: aucun trait ne relie directement PC0 et PC1.</p>
 <p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan de la salle&nbsp;: illustration générée avec Canva. Le cadre jaune est ajouté par la page.</p>
 </section>
@@ -4202,15 +4217,17 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 <!-- demonstration-394 « demo-temps » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-temps" aria-label="La réponse démontrée : Câble ou WiFi : lequel répond le plus vite ? On calcule">
 <p class="demo-titre">🧭 Câble ou WiFi&nbsp;: lequel répond le plus vite&nbsp;? On calcule</p>
-<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> la liaison la plus rapide, d'après nos mesures.</p>
-<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Câble (PC1)&nbsp;: 96 ms, puis trois fois moins de 1 ms.</li><li>WiFi (smartphone)&nbsp;: 133, 23, 23 et 5 ms.</li><li>1 ms = un millième de seconde.</li></ul></div>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> la liaison la plus rapide, d'après nos mesures.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Câble (PC1)&nbsp;: 96 ms, puis trois fois moins de 1 ms.</li><li>WiFi (smartphone)&nbsp;: 133, 23, 23 et 5 ms.</li><li>1 ms = un millième de seconde.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
 <ol class="demo-etapes">
 <li class="avec-image"><div><p>On calcule la moyenne du <b>câble</b>. «&nbsp;&lt;1ms&nbsp;» compte ici pour 0.</p><p class="demo-calcul">(96 + 0 + 0 + 0) ÷ 4 = 24 ms</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La moyenne remplace quatre nombres par un seul&nbsp;: on peut alors comparer. Packet Tracer fait le même calcul, sur la ligne «&nbsp;Average&nbsp;».</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_ping_pc1_cable_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand" style="aspect-ratio:7543/3780"><img src="Images/pt_ping_pc1_cable_packet_tracer.png" width="898" height="378" style="position:absolute;max-width:none;width:119.05%;left:0.00%;top:0.00%" loading="lazy" alt="Le terminal de PC0, ping vers PC1. Un cadre jaune entoure Average = 24ms."><span class="dm-vise" aria-hidden="true" style="left:61.31%;top:86.5%;width:26.79%;height:9.0%"></span></a><figcaption>Average = la moyenne&nbsp;: 24 ms.</figcaption></figure></li>
 <li class="avec-image"><div><p>On calcule la moyenne du <b>WiFi</b>.</p><p class="demo-calcul">(133 + 23 + 23 + 5) ÷ 4 = 184 ÷ 4 = 46 ms</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Même méthode, sinon la comparaison ne serait pas juste.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_ping_smartphone_wifi_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand" style="aspect-ratio:7543/3990"><img src="Images/pt_ping_smartphone_wifi_packet_tracer.png" width="898" height="399" style="position:absolute;max-width:none;width:119.05%;left:0.00%;top:0.00%" loading="lazy" alt="Le terminal de PC0, ping vers le smartphone. Un cadre jaune entoure Average = 46ms."><span class="dm-vise" aria-hidden="true" style="left:63.1%;top:79.5%;width:26.79%;height:8.5%"></span></a><figcaption>Average = 46 ms.</figcaption></figure></li>
 <li><div><p>On compare&nbsp;: 24 est plus petit que 46.</p><p class="demo-calcul">24 ms < 46 ms</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un temps plus petit veut dire une réponse plus rapide.</p></div></li>
 <li><div><p>On met à part la toute première réponse de chaque série (96 ms et 133 ms).</p><p class="demo-calcul">il reste&nbsp;: moins de 1 ms contre 5 à 23 ms</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Au premier message, PC0 cherche encore qui porte l'adresse. Ce retard n'arrive qu'une fois.</p></div></li>
 </ol>
-<p class="demo-res">✅ <b>Résultat&nbsp;:</b> dans ces mesures, le câble répond plus vite que le WiFi.</p>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Dans ces mesures, le câble répond plus vite que le WiFi.</p>
 <p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> refais les deux pings. Tes nombres seront différents, mais le câble doit rester devant. Une seule série ne prouve pas que ce sera toujours vrai.</p>
 <p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan de la salle&nbsp;: illustration générée avec Canva. Le cadre jaune est ajouté par la page.</p>
 </section>
@@ -4218,14 +4235,16 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 <!-- demonstration-394 « demo-doublon » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-doublon" aria-label="La réponse démontrée : Deux appareils en .20 : pourquoi le ping ne prouve plus rien">
 <p class="demo-titre">🧭 Deux appareils en .20&nbsp;: pourquoi le ping ne prouve plus rien</p>
-<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> ce que veut dire «&nbsp;Reply from 192.168.10.20&nbsp;» quand deux appareils ont cette adresse.</p>
-<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>PC1 a l'adresse 192.168.10.20.</li><li>On a donné la même à la tablette.</li></ul></div>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> ce que veut dire «&nbsp;Reply from 192.168.10.20&nbsp;» quand deux appareils ont cette adresse.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>PC1 a l'adresse 192.168.10.20.</li><li>On a donné la même à la tablette.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
 <ol class="demo-etapes">
 <li><div><p>On lance le ping vers .20. Une réponse arrive.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Au moins un des deux appareils a reçu la question.</p></div></li>
 <li><div><p>On cherche <b>qui</b> a répondu. La ligne dit seulement «&nbsp;192.168.10.20&nbsp;».</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est l'adresse des deux. Comme si une lettre revenait signée «&nbsp;Maël&nbsp;» dans une classe qui en a deux.</p></div></li>
 <li><div><p>On remet 192.168.10.40 à la tablette et on recommence.</p><p class="demo-calcul">une adresse = un seul appareil</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On n'a changé qu'une chose. Si tout redevient clair, c'est bien le doublon qui posait problème.</p></div></li>
 </ol>
-<p class="demo-res">✅ <b>Résultat&nbsp;:</b> avec un doublon, un message peut arriver au mauvais appareil, même si le ping répond.</p>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Avec un doublon, un message peut arriver au mauvais appareil, même si le ping répond.</p>
 <p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> le mini-simulateur de la page montre les deux cas côte à côte&nbsp;: avec, puis sans doublon.</p>
 </section>
 <!-- demonstration-394 « demo-doublon » : fin -->

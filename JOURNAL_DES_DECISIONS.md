@@ -47582,3 +47582,16 @@ Test local JSDOM avec dialog natif simulé et gestionnaires réels de la page : 
 Complément de #1500 et de la règle n°394, sur le même support déjà libéré par Claude (réservation explicite hors de son chantier). 24 groupes des activités 0 à 4, 82 attributs `data-pourquoi` sur les distracteurs uniquement. Identifiabilité (indices visibles/invisibles, lieu et moment), droit à l'image, licences et CC0, compte partagé et rôles, réaction sûre au cyberharcèlement et preuve d'une usurpation. Les retours distinguent notamment les droits d'auteur des droits des personnes, l'autorisation de diffuser de l'anonymat, la conservation de preuve pour un adulte de la diffusion d'une capture, et les responsabilités pédagogiques des imputations automatiques. Dans les appariements, expliquer la conséquence spécifique du scénario, même si d'autres risques existent aussi. Sources officielles consultées : [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.fr), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr), [CNIL : photos des élèves](https://www.cnil.fr/fr/cnil-direct/question/utilisation-des-photos-des-eleves-faut-il-laccord-des-parents), [Ministère : aide à une victime de harcèlement](https://www.education.gouv.fr/non-au-harcelement/je-suis-victime-de-harcelement-468671).
 
 Contrôle des 24 clés contre le vrai vérificateur de page `sv()` : inchangées. Retirer les 82 attributs restitue exactement la version précédente. Fonction réelle `raison()` exécutée sur DOM simulé : 82 distracteurs en mode radio et étiquette (164 cas), 24 bonnes réponses n'ont pas de retour d'erreur. Aucun énoncé, barème, correction n°394, voix, moteur partagé, banc, transfert ni exercice de rappel/évaluation n'a été changé. Les formulations existantes absolutistes sur partage du mot de passe, attribution d'un acte, et lieu/heure devront être relues ensemble séquence, synthèses et QCM dans une intervention séparée. Test Chrome avant/après à réaliser, aucune promesse de test physique.
+
+## 2026-12-22 — N°394 précisée : une démonstration en trois temps, le résultat encadré à droite (Claude, branche `fable/demonstration-hypotheses-conclusion`)
+
+Pascal : « Je reviens aux démonstrations, généralement elles seront articulées ainsi : hypothèses, démonstrations, conclusion avec résultat
+encadré et déporté vers la droite. »
+
+**La règle.** Hypothèses (ce qu'on sait déjà) → Démonstration (étapes, calcul écrit, « Pourquoi ? ») → Conclusion : le résultat seul, dans
+un cadre double, à droite, comme sur une copie de mathématiques. « On cherche » ouvre, « On vérifie » ferme. Le modèle est commun
+(`_outils/demonstration/`) : les 37 démonstrations déjà posées ont changé ensemble, à l'écran et à l'impression.
+
+**Un mot, deux sens.** En C5, une hypothèse est une cause supposée, à tester. Ici, ce sont les données de départ. Chaque titre porte donc son
+sous-titre « ce qu'on sait déjà ».
+

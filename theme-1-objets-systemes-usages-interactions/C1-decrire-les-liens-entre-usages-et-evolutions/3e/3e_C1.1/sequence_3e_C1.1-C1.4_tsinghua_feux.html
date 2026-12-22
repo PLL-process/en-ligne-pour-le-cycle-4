@@ -2643,8 +2643,11 @@ body.ms details.epingle{display:none!important}
 .demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
 .demo-pq,.methode-pq{color:var(--dm-d)}
 .demo-pq b,.methode-pq b{color:inherit}
-.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
-.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.demo p.demo-temps{margin:14px 0 6px;padding:0 0 3px;border-bottom:1px solid var(--dm-b);font-weight:700;color:var(--dm-h)}
+.demo-temps span{font-weight:400;font-size:.9em;color:var(--dm-d);margin-left:.4em}
+.demo p.demo-res{width:fit-content;max-width:78%;margin:10px 0 8px auto;padding:10px 16px;border-radius:8px;border:3px double var(--dm-o);font-weight:700;text-align:left}   /* le résultat : encadré, à droite, comme sur une copie de maths */
+.demo-res code{overflow-wrap:break-word;word-break:normal}
+.demo-verif{margin:6px 0 0}
 .methode-vois{color:var(--dm-o)}
 .methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
 .methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
@@ -2664,12 +2667,12 @@ body.ms details.epingle{display:none!important}
 .methode>details{margin:8px 0}
 @media(max-width:600px){.demo,.methode{padding:12px 12px}}
 @container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
-@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (max-width:330px){.demo p.demo-res{max-width:92%}.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
 @container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
   .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
   .avec-image>.dm-fig{margin-top:0}
 }
-@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+@media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
 </head>
 <body>
@@ -3624,8 +3627,9 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <!-- demonstration-394 « demo-proxy » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-proxy" aria-label="La réponse démontrée : Du nombre d&#x27;hectares aux kilomètres en voiture">
 <p class="demo-titre">🧭 Du nombre d'hectares aux kilomètres en voiture</p>
-<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> combien de CO₂ les 50&nbsp;000 ha brûlés ont pu émettre, et à combien de kilomètres en voiture cela correspond.</p>
-<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>En Europe, en 2023&nbsp;: 504&nbsp;002 ha brûlés et environ 20 Mt de CO₂.</li><li>1 Mt (mégatonne) = 1&nbsp;000&nbsp;000 t, et 1 t = 1&nbsp;000 kg.</li><li>Les facteurs de l'ADEME&nbsp;: voiture 0,142 kg par km&nbsp;; TGV 0,00293 kg par passager-km&nbsp;; avion 0,167 kg par passager-km&nbsp;; repas avec du bœuf 4,97 kg.</li></ul></div>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> combien de CO₂ les 50&nbsp;000 ha brûlés ont pu émettre, et à combien de kilomètres en voiture cela correspond.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>En Europe, en 2023&nbsp;: 504&nbsp;002 ha brûlés et environ 20 Mt de CO₂.</li><li>1 Mt (mégatonne) = 1&nbsp;000&nbsp;000 t, et 1 t = 1&nbsp;000 kg.</li><li>Les facteurs de l'ADEME&nbsp;: voiture 0,142 kg par km&nbsp;; TGV 0,00293 kg par passager-km&nbsp;; avion 0,167 kg par passager-km&nbsp;; repas avec du bœuf 4,97 kg.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
 <ol class="demo-etapes">
 <li><div><p>On cherche le CO₂ d'un seul hectare.</p><p class="demo-calcul">20&nbsp;000&nbsp;000 ÷ 504&nbsp;002 ≈ 39,68 t par hectare</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On partage le total entre tous les hectares. C'est comme trouver le prix d'un croissant quand on connaît celui du sac.</p></div></li>
 <li><div><p>On passe à 50&nbsp;000 hectares.</p><p class="demo-calcul">50&nbsp;000 × 39,68 = 1&nbsp;984&nbsp;000 t ≈ 1,984 Mt</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque hectare compte pour 39,68 t&nbsp;: on multiplie par leur nombre.</p></div></li>
@@ -3633,7 +3637,8 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <li><div><p>On traduit en kilomètres de voiture.</p><p class="demo-calcul">1&nbsp;984&nbsp;000&nbsp;000 ÷ 0,142 ≈ 14&nbsp;000&nbsp;000&nbsp;000 km, soit 14,0 milliards</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un kilomètre compte pour 0,142 kg. On cherche combien de fois 0,142 tient dans le total.</p></div></li>
 <li><div><p>On fait le même geste avec les trois autres facteurs.</p><p class="demo-calcul">÷ 0,00293 ≈ 677 milliards de passager-km · ÷ 0,167 ≈ 11,9 milliards · ÷ 4,97 ≈ 399 millions de repas</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La méthode ne change pas, seulement le nombre par lequel on divise. Et le résultat prend l'unité du facteur.</p></div></li>
 </ol>
-<p class="demo-res">✅ <b>Résultat&nbsp;:</b> environ 1,984 Mt de CO₂, soit à peu près 14,0 milliards de km en voiture. C'est une estimation, à annoncer comme telle.</p>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Environ 1,984 Mt de CO₂, soit à peu près 14,0 milliards de km en voiture. C'est une estimation, à annoncer comme telle.</p>
 <p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> 50&nbsp;000 ha, c'est environ dix fois moins que 504&nbsp;002 ha. Le CO₂ doit donc être environ dix fois plus petit que 20 Mt&nbsp;: 2 Mt. Le résultat est cohérent.</p>
 </section>
 <!-- demonstration-394 « demo-proxy » : fin -->

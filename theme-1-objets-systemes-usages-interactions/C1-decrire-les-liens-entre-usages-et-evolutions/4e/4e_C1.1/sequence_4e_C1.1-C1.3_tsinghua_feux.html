@@ -3293,8 +3293,11 @@ body.ms .sac-reserve{--sac-bas:84px}
 .demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
 .demo-pq,.methode-pq{color:var(--dm-d)}
 .demo-pq b,.methode-pq b{color:inherit}
-.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
-.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.demo p.demo-temps{margin:14px 0 6px;padding:0 0 3px;border-bottom:1px solid var(--dm-b);font-weight:700;color:var(--dm-h)}
+.demo-temps span{font-weight:400;font-size:.9em;color:var(--dm-d);margin-left:.4em}
+.demo p.demo-res{width:fit-content;max-width:78%;margin:10px 0 8px auto;padding:10px 16px;border-radius:8px;border:3px double var(--dm-o);font-weight:700;text-align:left}   /* le résultat : encadré, à droite, comme sur une copie de maths */
+.demo-res code{overflow-wrap:break-word;word-break:normal}
+.demo-verif{margin:6px 0 0}
 .methode-vois{color:var(--dm-o)}
 .methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
 .methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
@@ -3314,12 +3317,12 @@ body.ms .sac-reserve{--sac-bas:84px}
 .methode>details{margin:8px 0}
 @media(max-width:600px){.demo,.methode{padding:12px 12px}}
 @container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
-@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (max-width:330px){.demo p.demo-res{max-width:92%}.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
 @container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
   .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
   .avec-image>.dm-fig{margin-top:0}
 }
-@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+@media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
 </head>
 <body>
@@ -3966,15 +3969,17 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <!-- demonstration-394 « demo-estimation » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-estimation" aria-label="La réponse démontrée : L&#x27;estimation, étape par étape">
 <p class="demo-titre">🧭 L'estimation, étape par étape</p>
-<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> combien de CO₂ les 50&nbsp;000 ha brûlés en France ont pu émettre.</p>
-<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>En Europe, en 2023&nbsp;: 504&nbsp;002 ha brûlés et environ 20 Mt de CO₂.</li><li>1 Mt (mégatonne) = 1&nbsp;000&nbsp;000 t.</li></ul></div>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> combien de CO₂ les 50&nbsp;000 ha brûlés en France ont pu émettre.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>En Europe, en 2023&nbsp;: 504&nbsp;002 ha brûlés et environ 20 Mt de CO₂.</li><li>1 Mt (mégatonne) = 1&nbsp;000&nbsp;000 t.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
 <ol class="demo-etapes">
 <li><div><p>On écrit 20 Mt en tonnes.</p><p class="demo-calcul">20 × 1&nbsp;000&nbsp;000 = 20&nbsp;000&nbsp;000 t</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On veut un résultat en tonnes par hectare&nbsp;: il faut donc partir de tonnes.</p></div></li>
 <li><div><p>On cherche le CO₂ d'un seul hectare.</p><p class="demo-calcul">20&nbsp;000&nbsp;000 ÷ 504&nbsp;002 ≈ 39,68 t par hectare</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On partage le total entre tous les hectares, comme on partage un gâteau en parts égales.</p></div></li>
 <li><div><p>On passe à 50&nbsp;000 hectares.</p><p class="demo-calcul">50&nbsp;000 × 39,68 = 1&nbsp;984&nbsp;000 t</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque hectare compte pour 39,68 t&nbsp;: on multiplie par leur nombre.</p></div></li>
 <li><div><p>On arrondit.</p><p class="demo-calcul">1&nbsp;984&nbsp;000 ≈ 1&nbsp;980&nbsp;000 t, soit 1,98 Mt</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les données sont approchées («&nbsp;environ 20 Mt&nbsp;», «&nbsp;plus de 50&nbsp;000 ha&nbsp;»). Garder tous les chiffres ferait croire à une précision qu'on n'a pas.</p></div></li>
 </ol>
-<p class="demo-res">✅ <b>Résultat&nbsp;:</b> environ 1,98 million de tonnes de CO₂.</p>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Environ 1,98 million de tonnes de CO₂.</p>
 <p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> 50&nbsp;000 ha, c'est environ dix fois moins que 504&nbsp;002 ha. Dix fois moins que 20 Mt, cela fait 2 Mt&nbsp;: on est tout près.</p>
 </section>
 <!-- demonstration-394 « demo-estimation » : fin -->
@@ -4120,15 +4125,17 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <!-- demonstration-394 « demo-equivalences » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-equivalences" aria-label="La réponse démontrée : Traduire des tonnes en choses connues">
 <p class="demo-titre">🧭 Traduire des tonnes en choses connues</p>
-<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> à combien de kilomètres, ou de repas, correspondent 1,98 Mt de CO₂.</p>
-<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>1 t = 1&nbsp;000 kg.</li><li>Les facteurs de l'ADEME&nbsp;: voiture 0,142 kg par km&nbsp;; TGV 0,00293 kg par passager-km&nbsp;; avion 0,167 kg par passager-km&nbsp;; repas avec du bœuf 4,97 kg.</li></ul></div>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> à combien de kilomètres, ou de repas, correspondent 1,98 Mt de CO₂.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>1 t = 1&nbsp;000 kg.</li><li>Les facteurs de l'ADEME&nbsp;: voiture 0,142 kg par km&nbsp;; TGV 0,00293 kg par passager-km&nbsp;; avion 0,167 kg par passager-km&nbsp;; repas avec du bœuf 4,97 kg.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
 <ol class="demo-etapes">
 <li><div><p>On écrit 1,98 Mt en kilogrammes.</p><p class="demo-calcul">1&nbsp;980&nbsp;000 t × 1&nbsp;000 = 1&nbsp;980&nbsp;000&nbsp;000 kg</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les facteurs sont en kilogrammes&nbsp;: on se met dans la même unité.</p></div></li>
 <li><div><p>Voiture&nbsp;: on divise par 0,142.</p><p class="demo-calcul">1&nbsp;980&nbsp;000&nbsp;000 ÷ 0,142 ≈ 13,9 milliards de km</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un kilomètre compte pour 0,142 kg. On cherche combien de kilomètres il faut pour faire le total.</p></div></li>
 <li><div><p>TGV&nbsp;: on divise par 0,00293.</p><p class="demo-calcul">1&nbsp;980&nbsp;000&nbsp;000 ÷ 0,00293 ≈ 676 milliards de passager-km</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le facteur est très petit, donc le nombre de kilomètres est très grand. L'unité est le passager-km&nbsp;: une personne sur un kilomètre.</p></div></li>
 <li><div><p>Avion et repas&nbsp;: le même geste.</p><p class="demo-calcul">÷ 0,167 ≈ 11,9 milliards de passager-km · ÷ 4,97 ≈ 398 millions de repas</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Seul le facteur change. On recopie son unité dans la réponse.</p></div></li>
 </ol>
-<p class="demo-res">✅ <b>Résultat&nbsp;:</b> 13,9 milliards de km en voiture, 676 milliards de passager-km en TGV, 11,9 milliards en avion, ou 398 millions de repas.</p>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">13,9 milliards de km en voiture, 676 milliards de passager-km en TGV, 11,9 milliards en avion, ou 398 millions de repas.</p>
 <p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> on refait le chemin à l'envers&nbsp;: 13,9 milliards × 0,142 ≈ 1,97 milliard de kg. On retrouve presque 1,98&nbsp;: l'écart vient de l'arrondi.</p>
 </section>
 <!-- demonstration-394 « demo-equivalences » : fin -->

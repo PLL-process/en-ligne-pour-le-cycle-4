@@ -77,9 +77,10 @@ def demo(d, dossier):
     ou = "démonstration « %s »" % d.get("id"); exiger(d, ["id", "titre", "cherche", "sait", "etapes", "resultat", "verifie"], ou)
     L = ['<section class="demo" id="%s" aria-label="%s">' % (d["id"], att("La réponse démontrée : " + d["titre"])),
          '<p class="demo-titre">🧭 %s</p>' % typo(d["titre"]),
-         '<p class="demo-cherche"><b>Ce qu\'on cherche&nbsp;:</b> %s</p>' % typo(d["cherche"]),
-         '<div class="demo-sait"><b>Ce qu\'on sait&nbsp;:</b><ul>%s</ul></div>' % "".join("<li>%s</li>" % typo(x) for x in d["sait"]),
-         '<ol class="demo-etapes">']
+         '<p class="demo-cherche"><b>On cherche&nbsp;:</b> %s</p>' % typo(d["cherche"]),
+         # trois temps, comme en mathématiques (Pascal, 22/12/2026) : hypothèses, démonstration, conclusion encadrée à droite
+         '<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu\'on sait déjà</span></p><ul>%s</ul></div>' % "".join("<li>%s</li>" % typo(x) for x in d["sait"]),
+         '<p class="demo-temps">Démonstration <span>étape par étape</span></p>', '<ol class="demo-etapes">']
     for i, e in enumerate(d["etapes"], 1):
         exiger(e, ["fait", "pourquoi"], ou + ", étape %d" % i)
         t = "<p>%s</p>" % typo(e["fait"])
@@ -87,7 +88,7 @@ def demo(d, dossier):
         t += '<p class="demo-pq"><b>Pourquoi&nbsp;?</b> %s</p>' % typo(e["pourquoi"])
         f = figure(e["image"], dossier, ou) if e.get("image") else ""
         L.append('<li%s><div>%s</div>%s</li>' % (' class="avec-image"' if f else "", t, f))
-    L += ["</ol>", '<p class="demo-res">✅ <b>Résultat&nbsp;:</b> %s</p>' % typo(d["resultat"]),
+    L += ["</ol>", '<p class="demo-temps">Conclusion <span>le résultat</span></p>', '<p class="demo-res">%s</p>' % typo(re.sub(r"^[a-zà-ÿ](?![A-Z])", lambda m: m[0].upper(), d["resultat"])),
           '<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> %s</p>' % typo(d["verifie"])]
     if d.get("credit"): L.append('<p class="dm-credit">%s</p>' % typo(d["credit"]))
     L.append("</section>")
