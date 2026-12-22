@@ -4286,6 +4286,11 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <div class="assoc">
     <label for="a2_anomalies">Écris les <b>quatre anomalies</b> — une par ligne, avec le jour, l'heure et ce qui ne va pas. Puis donne <b>la moyenne avec</b> les valeurs fausses et <b>la moyenne sans</b>.</label>
     <textarea id="a2_anomalies" style="min-height:150px" aria-label="Les quatre anomalies, puis la moyenne avec et sans les valeurs fausses"></textarea>
+    <div role="group" aria-label="Résultats numériques à vérifier" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem;margin:.75rem 0">
+      <label for="a2_moyenne_avec">Moyenne avec les 90 valeurs (µg/m³)<input id="a2_moyenne_avec" type="text" inputmode="decimal" data-releve-v3 style="display:block;width:100%;min-height:44px;box-sizing:border-box"></label>
+      <label for="a2_moyenne_sans">Moyenne sans les deux valeurs écartées (µg/m³)<input id="a2_moyenne_sans" type="text" inputmode="decimal" data-releve-v3 style="display:block;width:100%;min-height:44px;box-sizing:border-box"></label>
+    </div>
+    <p class="note-relue"><b>À relire avec le professeur&nbsp;:</b> Indique la date, l’heure et le motif pour quatre anomalies. Distingue une valeur impossible, une valeur à vérifier et l’absence de mesure. Explique quelles données ont été gardées.</p>
   </div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
     <ul>
@@ -4306,7 +4311,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     cessé de mesurer&nbsp;: il est figé. <br>Une vraie mesure varie presque toujours un peu. Ce n'est
     pas une preuve, c'est un fort soupçon&nbsp;: on le signale, et on va vérifier l'appareil.</p></details>
 
-  <p class="critere" style="font-size:.9em;color:var(--sub)">🎯 <b>Critère de réussite&nbsp;:</b> au moins 4 réponses justes sur 5, et ce que le message de «&nbsp;Vérifier&nbsp;» te demande encore.</p>
+  <p class="critere" style="font-size:.9em;color:var(--sub)">🎯 <b>Critère de réussite&nbsp;:</b> au moins 4 réponses justes sur 5, et les deux résultats numériques corrects. Pour le texte, utilise les critères de relecture.</p>
   <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
   <p class="feedback" id="fb2" role="status"></p>
 
@@ -5217,7 +5222,7 @@ window.__exp = window.__exp || {};
 /* ══════ Sauvegarde locale ══════ */
 function collect(){
   const o={inputs:{}, valid:window.__valid, exp:window.__exp};
-  document.querySelectorAll("textarea,fieldset.qcm-groupe").forEach(e=>{ if(e.id) o.inputs[e.id]=val(e.id); });
+  document.querySelectorAll("textarea,fieldset.qcm-groupe,[data-releve-v3]").forEach(e=>{ if(e.id) o.inputs[e.id]=val(e.id); });
   return o;
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(collect())); }catch(err){} }
@@ -5350,25 +5355,19 @@ const CHECKS = {
                a2_4:"le signaler et calculer sans lui",
                a2_5:"les écarter du calcul et les garder avec une note"};
     let ok=0; Object.entries(att).forEach(([id,v])=>{ if(val(id)===v) ok++; });
-    const t = val("a2_anomalies"), b = bas(t);
-    /* les quatre anomalies plantées dans le fichier, chacune reconnaissable */
-    const negative = /-\s?4[.,]2|negativ|impossible/.test(b);
-    const bloque   = /23[.,]7|bloqu|identique|fige|six fois|6 fois/.test(b);
-    const manquant = /manqu|absent|trou|vide/.test(b);
-    const virgule  = /251|virgule/.test(b);
-    const trouvees = [negative, bloque, manquant, virgule].filter(Boolean).length;
-    /* les deux moyennes : avec les valeurs fausses, puis sans */
-    const avec = nombre(b, "27", "4");
-    const sans = nombre(b, "25", "2");
-    const complet = lignes(t) >= 4 && trouvees === 4 && avec && sans;
-    let manque = "";
-    if(trouvees < 4)
-      manque = " Tu as repéré "+trouvees+" anomalie(s) sur 4. Trie la colonne des mesures du plus petit au plus grand : les valeurs à vérifier se repèrent aux deux bouts, sans être toutes impossibles, et le capteur bloqué se voit à ses valeurs toutes identiques.";
-    else if(!avec || !sans)
-      manque = " Il manque LES DEUX moyennes : celle qui inclut les valeurs fausses, et celle qui les écarte. C'est l'écart entre les deux qui dit combien une donnée sale coûte.";
-    else if(lignes(t) < 4)
-      manque = " Écris une anomalie par ligne, avec son jour et son heure.";
-    return {score:ok,total:5,valide: ok>=4 && complet, extra: manque};
+    const compris = (id, min, max) => {
+      const t = val(id).trim();
+      if(!/^\d+(?:[,.]\d+)?$/.test(t)) return false;
+      const n = Number(t.replace(",","."));
+      return n >= min && n <= max;
+    };
+    const premier = compris("a2_moyenne_avec",27.35,27.405), second = compris("a2_moyenne_sans",25.175,25.205);
+    const saisie = !!val("a2_anomalies").trim();
+    let extra = premier && second ? " Les deux résultats numériques sont corrects." : " Revois chaque champ numérique signalé.";
+    if(!premier) extra += " À revoir : Moyenne avec les 90 valeurs (µg/m³).";
+    if(!second) extra += " À revoir : Moyenne sans les deux valeurs écartées (µg/m³).";
+    extra += saisie ? " Texte saisi : son contenu n’est pas évalué automatiquement. Relis-le avec les critères et la correction." : " Il reste à rédiger la réponse.";
+    return {score:ok,total:5,valide:ok>=4 && premier && second && saisie,extra,relecture:true};
   },
 
   /* Activité 3 — ranger, et retrouver */
@@ -5475,7 +5474,8 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
     const n=btn.dataset.check, r=CHECKS[n](), fb=$("fb"+n), ratio=r.score/r.total;
     let msg = r.score + " / " + r.total + (n==="0" ? " réponses justes." : " points validés.");
     // Le billet d'entrée n'est ni noté ni commenté comme une activité : il oriente (règle n°26).
-    if(n==="0"){ fb.className="feedback show" + (r.valide ? " ok" : ""); }
+    if(r.relecture){ fb.className="feedback show" + (r.score>=4 ? " ok" : " mixte"); msg=r.score+" / "+r.total+" réponses à choix justes."; }
+    else if(n==="0"){ fb.className="feedback show" + (r.valide ? " ok" : ""); }
     else if(r.valide){ fb.className="feedback show ok"; msg += " " + ENC_OK[r.score%3] + " Ouvre la correction : elle contient le corrigé complet, à comparer au tien."; }
     else if(ratio>=0.5){ fb.className="feedback show mixte"; msg += " " + ENC_MI[r.score%3]; }
     else { fb.className="feedback show err"; msg += " " + ENC_KO[r.score%3] + " Ouvre l'aide de niveau 2, puis reprends."; }
