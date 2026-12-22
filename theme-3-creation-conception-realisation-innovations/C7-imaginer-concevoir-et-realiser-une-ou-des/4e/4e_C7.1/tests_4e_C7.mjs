@@ -71,6 +71,8 @@ const CFG = {
     { "#simMat": "Plastique récupéré", "#simMeteo": "Pluie d'automne" },
     { "#simMat": "Bois de palette", "#simMeteo": "Gel de janvier" }
   ],
+  // V3 (décembre 2026) : on compare les trois matériaux sous la MÊME météo ; l'essai au gel ne remplace pas l'essai sous la pluie
+  essaiManquant: { "#simMat": "Bois de palette", "#simMeteo": "Pluie d'automne" },
   reponsesAct0: { "#a0q1": "Plastique récupéré", "#a0q2": "La pluie" }
 };
 
@@ -290,7 +292,13 @@ ok("séquence : chargement file:// sans erreur JS", erreurs.length === 0, erreur
   for (const [sel, val] of Object.entries(CFG.reponsesAct0)) await page.selectOption(sel, val);
   await page.click('.btn.check[data-check="0"]');
   await page.waitForTimeout(150);
-  ok("act. 0 : validée 2/2 une fois les 3 essais faits",
+  const incomplet = await page.locator("#fb0").textContent();
+  ok("act. 0 : toujours refusée si un matériau a été essayé sous une autre météo", /🔒/.test(incomplet) && /Bois de palette/.test(incomplet), incomplet.slice(0, 110));
+  for (const [sel, val] of Object.entries(CFG.essaiManquant)) await page.selectOption(sel, val);
+  await page.click("#simGo");
+  await page.click('.btn.check[data-check="0"]');
+  await page.waitForTimeout(150);
+  ok("act. 0 : validée 2/2 une fois les trois matériaux essayés sous la même pluie",
      /activité validée/.test(await page.locator("#fb0").textContent()));
 }
 

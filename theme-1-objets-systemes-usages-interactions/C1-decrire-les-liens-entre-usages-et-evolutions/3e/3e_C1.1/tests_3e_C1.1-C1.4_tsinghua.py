@@ -70,6 +70,8 @@ BON = {
  "a5_4":"poserait un problème de responsabilité : engager des moyens et des vies reste une décision humaine",
 }
 TXT = {
+ # les deux résultats numériques demandés depuis le 21/12/2026 (80d77e910)
+ "a3_ratio_ha":"39,68", "a3_total_mt":"1,98",
  "a1_cas":"Camion : en cours — décide : les entreprises\nAvion : freiné — décide : l'EASA\nCanne : déjà fait — décide : les planteurs",
  "a1_rupture":"1. La vigie humaine permet de voir une fumée à l'horizon, environ 20 km par temps clair. Le métier est celui de guetteur : on sait regarder longtemps.\n2. Le satellite permet d'observer un continent entier et de voir la nuit, ce qui était impossible avant. Le métier devient celui d'analyste d'images.\n3. La détection multi-indices permet une surveillance continue et locale, avec des capteurs qui se confirment. Le métier devient celui de concepteur et exploitant de système.\n4. La rupture est le passage à l'observation satellitaire : ce n'est pas une simple amélioration du regard humain, car observer la nuit sur un continent ne pouvait pas se faire du tout avant, et le savoir-faire du guetteur ne suffit plus.",
  "a2_matrice":"surface_brulee (ha) : non, l'unité est l'hectare et non des kgCO₂e.\nemissions_estimees (MtCO2) : oui, l'unité est convertible en kgCO₂e, mais la période est 2023 et non 2026.\nvoiture_thermique (kgCO2e/km) : à vérifier, c'est un facteur et non une quantité ; le périmètre est le véhicule, pas le passager.\ndebris_generes (tonnes) : non, ni la même unité ni la même nature, et le périmètre n'a rien de commun.",
@@ -122,6 +124,12 @@ async def tester_sequence(p):
     await pg.evaluate("(()=>{const e=document.getElementById('a1_cas');e.value=e.dataset.garde;})()")
     await pg.click("[data-check='1']")
     r.append(("verrou 1 rouvert avec les trois métiers", "ok" in (await pg.evaluate("document.getElementById('fb1').className")).split()))
+    # un résultat numérique faux : jamais de vert, l'activité n'est plus comptée
+    for val_, bon in (("12", False), ("39,68", True)):
+        await pg.evaluate("""(v)=>{const e=document.getElementById('a3_ratio_ha');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));}""", val_)
+        await pg.click("#tab-s3"); await pg.click("[data-check='3']")
+        cls = await pg.evaluate("document.getElementById('fb3').className")
+        r.append(("activité 3 : résultat numérique %s, vert %s" % (("juste" if bon else "faux"), ("oui" if bon else "non")), ("ok" in cls.split()) == bon))
     r.append(("progression 5/5", (await pg.evaluate("document.getElementById('progTxt').textContent")).strip().startswith("5 / 5")))
     h=await pg.evaluate("document.getElementById('lienQcm').getAttribute('href')")
     r.append(("QCM complet en fin", "#" not in h))

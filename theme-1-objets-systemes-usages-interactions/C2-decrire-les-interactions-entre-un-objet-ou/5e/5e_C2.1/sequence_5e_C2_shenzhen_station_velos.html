@@ -622,6 +622,9 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
     white-space:nowrap;border:0}
   .bac-ctrl textarea{height:calc(2 * 1.3em + 18px)}
   .bac .bac-ctrl .menu-case{gap:4px;padding:3px 6px;font-size:14px;line-height:1.2}
+  /* la case vérifiée garde sa taille : le contour épaissit, la marge intérieure diminue d'autant (sinon ses coins sortent de l'ellipse) */
+  .bac .bac-ctrl:is(.juste,.faux,.vide) .menu-case{padding:1px 4px}
+  .bac .bac-ctrl .re-cible{padding:2px 8px;font-size:14px;line-height:1.2}   /* deux lignes tiennent dans l'ellipse */
   .bac-ctrl input[type=text],.bac-ctrl textarea{text-align:center}
   .bac-svg .sous-ctrl,.bac-svg .bac-miroir{display:none}
 }

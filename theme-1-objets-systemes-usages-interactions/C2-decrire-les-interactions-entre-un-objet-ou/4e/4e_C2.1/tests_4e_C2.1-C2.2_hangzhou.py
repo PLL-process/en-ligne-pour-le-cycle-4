@@ -133,9 +133,10 @@ with sync_playwright() as p:
     t("le compteur annonce 4 activités (n°39)", "/ 4 activités" in pg.inner_text("#progTxt"))
 
     # ── règle n°44 : aucun sigle, aucun bouton nu ──
+    # une étiquette de compétence ouvre au toucher une bulle avec le texte officiel : elle remplace le `title`, que le doigt n'atteint pas
     t("n°44 : aucun badge ni bouton sans infobulle",
       pg.evaluate("[...document.querySelectorAll('.badges .badge, .toolbar .btn')]"
-                  ".filter(e=>!e.title).length") == 0)
+                  ".filter(e=>!e.title && !(e.dataset.compTexte && e.getAttribute('aria-label'))).length") == 0)
     # n°298 (15/09/2026) remplace, sur la page élève, la légende des étiquettes (n°44, 3e élément)
     sp = pathlib.Path("Synthèses/synthese_professeur_4e_C2.1-C2.2.html").read_text(encoding="utf-8")
     t("n°298 : la légende des badges a quitté la page élève pour la synthèse professeur",

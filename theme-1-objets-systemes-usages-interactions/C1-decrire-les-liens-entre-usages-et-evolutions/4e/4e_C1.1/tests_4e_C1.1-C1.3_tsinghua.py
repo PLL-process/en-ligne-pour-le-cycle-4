@@ -66,7 +66,9 @@ BON={"be_1":"seulement si elles ont la même unité",
  "a4_3":"une solution, pas une exigence",
  "a4_4":"parce qu'un opérateur doit vérifier l'alerte",
  "a4_5":"faux : un capteur en panne ne transmet rien non plus"}
-TXT={"a1_mesure":"À l'ombre du préau j'ai relevé 29,4 °C et en plein soleil 41,8 °C, au même moment. L'écart est de 12,4 °C. Avec un seuil d'alerte à 40 °C, le système se déclencherait presque tous les jours d'été dans notre cour, alors qu'il n'y a aucun feu : ce serait une fausse alerte permanente.",
+TXT={
+ # les deux résultats numériques demandés depuis le 21/12/2026 (#80d77e910)
+ "a2_ratio_ha":"39,68", "a2_total_mt":"1,98","a1_mesure":"À l'ombre du préau j'ai relevé 29,4 °C et en plein soleil 41,8 °C, au même moment. L'écart est de 12,4 °C. Avec un seuil d'alerte à 40 °C, le système se déclencherait presque tous les jours d'été dans notre cour, alors qu'il n'y a aucun feu : ce serait une fausse alerte permanente.",
  "a1_just":"50 000 ha est un cumul depuis le 1er janvier, annoncé comme un minimum ; son unité est l'hectare.\n32 feux est un état instantané, le nombre de feux en cours à ce moment ; c'est un effectif.\n50 % est une proportion, la part des départs de feu liés à une imprudence.\nOn ne peut pas les additionner parce que ce ne sont pas la même unité ni la même nature de grandeur.",
  "a2_estim":"Ratio : 20 000 000 ÷ 504 002 ≈ 39,68 tonnes de CO2 par hectare.\nEstimation : 50 000 × 39,68 ≈ 1,98 million de tonnes.\nAttention : ce ratio est un proxy calculé pour l'Union européenne en 2023, donc un autre territoire et une autre année. Il ne tient pas compte du type de végétation, de l'humidité, de la sévérité du feu ni du devenir du carbone.\nCe résultat ne doit pas être présenté comme une mesure officielle des émissions françaises de 2026.",
  "a3_equiv":"Voiture : environ 13,9 milliards de km. Question : le facteur inclut-il la fabrication du véhicule ?\nTGV : environ 676 milliards de passager-km. Question : compare-t-on un véhicule-km ou un passager-km ?\nAvion : environ 11,9 milliards de passager-km. Question : les traînées de condensation sont-elles incluses ?\nRepas : environ 398 millions de repas. Question : un repas type représente-t-il tous les régimes ?",
@@ -211,6 +213,12 @@ async def tester_sequence(p):
                   ("ok" in (await pg.evaluate("document.getElementById('fb3').className")).split()) == attendu))
     await pg.evaluate("""(v)=>{const e=document.getElementById('a3_equiv');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));}""", TXT["a3_equiv"])
     await pg.click("[data-check='3']")
+    # un résultat numérique faux : jamais de vert, l'activité n'est plus comptée
+    for val_, bon in (("12", False), ("39,68", True)):
+        await pg.evaluate("""([i,v])=>{const e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));}""", ["a2_ratio_ha", val_])
+        await pg.click("#tab-s2"); await pg.click("[data-check='2']")
+        cls = await pg.evaluate("document.getElementById('fb2').className")
+        r.append(("activité 2 : résultat numérique %s, vert %s" % (("juste" if bon else "faux"), ("oui" if bon else "non")), ("ok" in cls.split()) == bon))
     prog=await pg.evaluate("document.getElementById('progTxt').textContent")
     r.append(("progression 6/6, onglets des séances 5 et 6 cochés", prog.strip().startswith("6 / 6")
               and "✔" in await pg.inner_text("#done-s5") and "✔" in await pg.inner_text("#done-s6")))

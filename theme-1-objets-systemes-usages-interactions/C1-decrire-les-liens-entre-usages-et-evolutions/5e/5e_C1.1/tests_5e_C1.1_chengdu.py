@@ -70,6 +70,8 @@ BON = {
  "a5_9":"elle parle d'un horaire, pas d'une personne",
 }
 TXT = {
+ # les deux résultats numériques demandés depuis le 21/12/2026 (#80d77e910)
+ "a2_moyenne_avec":"27,4", "a2_moyenne_sans":"25,2",
  "a1_choix":"Je retiens le principe P1, la diffusion optique. Première raison : il répond en 5 s, donc on peut alerter le matin même avant l'entrée des élèves. Deuxième raison : il coûte 25 € et consomme 1,2 W, ce qui reste dans le budget du collège. J'accepte de perdre en précision : mon incertitude sera de ± 10 % au lieu de ± 2 %, et je perds la possibilité d'entretenir l'optique moi-même quand elle s'encrasse.",
  "a2_anomalies":"Anomalie 1 : mercredi à 11 h — la valeur est -4,2, or une concentration négative est impossible.\nAnomalie 2 : vendredi de 9 h à 14 h — six fois la même valeur 23,7 : le capteur est bloqué.\nAnomalie 3 : lundi à 14 h — la mesure est manquante, la ligne n'existe pas.\nAnomalie 4 : dimanche à 16 h — 251,0 : une virgule décalée, il fallait lire 25,1.\nMoyenne avec les valeurs fausses : 27,4 µg/m³. Moyenne sans : 25,2 µg/m³.",
  "a3_arbo":"station-air-chengdu/\n  1-releves/\n    releves-air-2026-s10.csv\n    releves-air-2026-s11.csv\n  2-analyses/\n    extrait-mardis-2026-03-31.csv\n    graphique-pm25-s10.png\n  3-documents/\n    notice-capteur-en.pdf\n    compte-rendu-classe-2026-04-02.odt\n  4-photos/\n    photo-capteur-installe-2026-03-05.jpg\nRègle 1 : le nom dit ce que c'est, pas ce qu'on en pense.\nRègle 2 : la date s'écrit 2026-04-02, ainsi le tri alphabétique donne l'ordre chronologique.\nRègle 3 : ni espaces, ni accents, ni majuscules.",
@@ -111,6 +113,12 @@ async def tester_sequence(p):
         txt = await pg.evaluate(f"document.getElementById('fb{n}').textContent")
         res.append(("verrou ouvert check %d"%n, "ok" in cls.split()))
         if "ok" not in cls.split(): print("  ↳", n, txt[:300])
+    # un résultat numérique faux : jamais de vert, l'activité n'est plus comptée
+    for val_, bon in (("12", False), ("27,4", True)):
+        await pg.evaluate("""([i,v])=>{const e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));}""", ["a2_moyenne_avec", val_])
+        await pg.click("#tab-s2"); await pg.click("[data-check='2']")
+        cls = await pg.evaluate("document.getElementById('fb2').className")
+        res.append(("activité 2 : résultat numérique %s, vert %s" % (("juste" if bon else "faux"), ("oui" if bon else "non")), ("ok" in cls.split()) == bon))
     prog = await pg.evaluate("document.getElementById('progTxt').textContent")
     res.append(("progression 5/5", prog.strip().startswith("5 / 5")))
     h = await pg.evaluate("document.getElementById('lienQcm').getAttribute('href')")

@@ -50,7 +50,7 @@ async function ouJenSuis() {
     for (const [sel, val] of [['#simMat', 'Carton renforcé'], ['#simMeteo', "Pluie d'automne"]]) await p.selectOption(sel, val);
     await p.click('#simGo');
     await p.selectOption('#simMat', 'Plastique récupéré'); await p.click('#simGo');
-    await p.selectOption('#simMat', 'Bois de palette'); await p.selectOption('#simMeteo', 'Gel de janvier'); await p.click('#simGo');
+    await p.selectOption('#simMat', 'Bois de palette'); await p.selectOption('#simMeteo', "Pluie d'automne"); await p.click('#simGo');
     await p.selectOption('#a0q1', 'Plastique récupéré'); await p.selectOption('#a0q2', 'La pluie');
     await p.click('.btn.check[data-check="0"]'); await p.waitForTimeout(100);
     await p.click('#tab-s2'); await p.waitForTimeout(150); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(80);

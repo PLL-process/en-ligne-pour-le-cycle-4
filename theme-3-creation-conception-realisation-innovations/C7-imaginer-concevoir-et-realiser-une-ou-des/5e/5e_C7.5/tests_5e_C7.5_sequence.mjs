@@ -97,14 +97,13 @@ await p.click('#tester'); await p.waitForTimeout(120);
 ok('le montage juste est de nouveau accepté', (await dernier()).startsWith('✔'),
    (await dernier()).slice(0, 50));
 // ── les retraits un par un (V3) : un seul constituant manque à chaque essai, et le montage complet revient entre deux ──
-const vus = () => p.evaluate(() => Object.keys((window.__exp.retraitsUnParUn || { verifies: {} }).verifies).length);
+const vus = () => p.evaluate(() => Object.keys((window.__exp.retraitsUnParUn || { verifies: {} }).verifies));
 for (const k of (E.retraits || [])) {
-  const avant = await vus();
   await p.selectOption('#pt_' + k, ''); await p.click('#tester'); await p.waitForTimeout(80);
-  ok('retrait isolé de « ' + k + ' » compté', (await vus()) === avant + 1);
+  ok('retrait isolé de « ' + k + ' » compté', (await vus()).includes(k));
   await pose(E.montageJuste); await p.click('#tester'); await p.waitForTimeout(80);
 }
-if (E.retraits) ok('tous les retraits isolés sont observés', (await vus()) === E.retraits.length);
+if (E.retraits) ok('tous les retraits isolés sont observés', (await vus()).length === E.retraits.length);
 for (const v of E.verrous)
   ok('verrou « ' + v + ' » ouvert', await p.evaluate(v => !!window.__exp[v], v));
 

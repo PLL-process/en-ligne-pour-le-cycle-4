@@ -63,8 +63,13 @@ with sync_playwright() as p:
       "fonts.googleapis" not in pg.content() and not distantes, str(distantes))
     t("bandeau de tâches affiché (n°30)", "Séance 1" in pg.inner_text("#tachesBandeau"))
     # Les exercices insérés (atelier des représentations) apportent leurs propres zones : comptées à part.
-    n_ta = pg.eval_on_selector_all("textarea:not(.atelier-incruste textarea)", "a=>a.length")
+    n_ta = pg.evaluate("document.querySelectorAll(\'textarea:not(.atelier-incruste textarea)\').length")
     n_et = pg.eval_on_selector_all("details.etayage:not(.atelier-incruste details)", "a=>a.length")
+    # L'exercice « Mon premier raisonnement, puis ma révision » (#preuve-t1) vit dans un composant isolé (shadow DOM) que
+    # Playwright traverse : ses deux zones ont leur aide propre — indice, puis démarche avec un début de phrase.
+    aide = pg.evaluate("""() => { const v = (document.getElementById('preuve-t1') || {}).shadowRoot; if (!v) return null;
+      return [v.querySelectorAll('textarea').length, !!v.querySelector('#aide #indice').textContent.trim(), !!v.querySelector('#aide #methode').textContent.trim()]; }""")
+    t("exercice avant / après : ses deux zones ont un indice et une démarche (n°31)", aide in (None, [2, True, True]), str(aide))
     t("chaque zone de rédaction a sa version étayée (n°31)",
       n_ta >= 8 and n_et >= n_ta, f"{n_ta} zones / {n_et} étayages")
     i_ta = pg.eval_on_selector_all(".atelier-incruste textarea", "a=>a.length")
