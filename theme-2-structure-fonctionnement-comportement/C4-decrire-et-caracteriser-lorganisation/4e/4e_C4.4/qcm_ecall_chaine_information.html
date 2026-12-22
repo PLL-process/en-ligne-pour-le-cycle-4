@@ -711,7 +711,7 @@ const PIEGES={
 };
 const PIEGE_DE_NOTION={
   "La première fonction":"fonctions",
-  "Le bouton est un capteur":"fonctions",
+  "Le rôle du bouton SOS":"fonctions",
   "Qui traite":"fonctions",
   "Qui communique":"fonctions",
   "L'interface avec les passagers":"fonctions",
@@ -722,24 +722,24 @@ const PIEGE_DE_NOTION={
   "Le capteur de position":"capteurs",
   "L'appel à la main":"capteurs",
   "Le signal du capteur":"capteurs",
-  "Décider avec un seuil":"decider",
-  "Le losange de l'algorigramme":"decider",
+  "La décision d'appeler":"decider",
+  "La forme d'une question":"decider",
   "La branche NON":"decider",
   "Ce qui déclenche l'appel":"decider",
   "Le paquet de données":"donnees",
   "Le MSD":"donnees",
   "Hors accident":"donnees",
-  "Un service gratuit":"donnees",
+  "Le prix du service":"donnees",
   "Galileo":"reseau",
   "Le réseau de l'appel":"reseau",
-  "Le 112":"reseau",
+  "Le numéro appelé":"reseau",
   "Parler aux secours":"reseau",
   "Sans réseau mobile":"reseau",
-  "La batterie de secours":"systeme",
+  "Quand les câbles sont arrachés":"systeme",
   "Le sens de l'information":"systeme",
   "Ce que portent les flèches":"systeme",
   "À quoi sert l'eCall":"systeme",
-  "Un système communicant":"systeme"
+  "Classer l'eCall":"systeme"
 };
 function piege(i){ return PIEGE_DE_NOTION[QUESTIONS[i].n]||null; }
 function questionsDuPiege(f){ return [...Array(N).keys()].filter(i=>piege(i)===f); }

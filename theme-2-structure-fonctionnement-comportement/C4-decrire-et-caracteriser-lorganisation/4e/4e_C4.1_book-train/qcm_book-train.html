@@ -306,7 +306,7 @@
   <ul class="trois-lignes-liste">
     <li><b>📚 Ce que tu vas revoir</b>
     <br>Comment s'organise un objet qui se déplace&nbsp;: d'où vient son énergie, comment il sait où il est.
-    <br>Le Book Train est <b>automatisé</b>, pas autonome&nbsp;: une personne cherche encore le livre.</li>
+    <br>Repère ce que fait la machine, et ce que fait une personne.</li>
     <li><b>🛠 Ce que tu dois savoir faire</b>
     <br>Lire un diagramme fonctionnel&nbsp;: une fonction par bloc, le composant dessous.
     <br>Suivre l'énergie, puis l'information, de bout en bout.</li>
@@ -710,7 +710,7 @@ const N=QUESTIONS.length;
 /* Les pièges : les confusions fréquentes de la séquence, et les questions qui les travaillent (règle d'or n°339).
    Une question appartient à un piège par sa notion. Données : qcm_aides_<lot>.json — on modifie le JSON, pas ce bloc. */
 const PIEGES={
-  systeme:"Automatisé n'est pas autonome : qui déclenche, qui agit, ce qui entre et sort",
+  systeme:"Automatisé ou autonome : qui déclenche, qui agit, ce qui entre et sort",
   diagramme:"Le diagramme fonctionnel : la fonction dans le bloc, le composant dessous, l'information en haut",
   energie:"La chaîne d'énergie : où l'énergie change de forme",
   mouvement:"Rotation en translation, réducteur, rail : transmettre le mouvement",
@@ -720,7 +720,7 @@ const PIEGES={
 const PIEGE_DE_NOTION={
   "Le déclencheur":"systeme",
   "Le système boucle":"systeme",
-  "Automatisé n'est pas autonome":"systeme",
+  "La présence du magasinier":"systeme",
   "Deux métiers, deux moments":"systeme",
   "Pourquoi étudier New York":"systeme",
   "Ce qui entre, ce qui sort":"systeme",
@@ -733,7 +733,7 @@ const PIEGE_DE_NOTION={
   "Quel constituant dans CONVERTIR":"energie",
   "Les quatre fonctions de la chaîne d'énergie":"energie",
   "Suivre l'énergie de bout en bout":"energie",
-  "Quatre visages, deux formes d'énergie":"energie",
+  "Compter les formes d'énergie":"energie",
   "Rotation puis translation":"mouvement",
   "À quoi sert un réducteur":"mouvement",
   "Le rail a deux métiers":"mouvement",
@@ -742,9 +742,9 @@ const PIEGE_DE_NOTION={
   "Ce que fait un capteur":"information",
   "La destination programmée":"information",
   "Qui commande qui":"information",
-  "Le losange de l'algorigramme":"algorigramme",
-  "La saisie n'est pas un traitement":"algorigramme",
-  "La boucle d'attente":"algorigramme",
+  "Le symbole de l'étape 4":"algorigramme",
+  "Le symbole de l'étape 2":"algorigramme",
+  "La réponse NON de l'étape 7":"algorigramme",
   "Les bornes du programme":"algorigramme",
   "Norme et lisibilité":"algorigramme",
   "Deux schémas, deux usages":"algorigramme"

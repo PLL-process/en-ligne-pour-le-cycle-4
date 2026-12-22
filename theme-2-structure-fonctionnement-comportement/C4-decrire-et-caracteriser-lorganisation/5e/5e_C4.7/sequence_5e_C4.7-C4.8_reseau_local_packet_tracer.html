@@ -3153,9 +3153,9 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   <p class="roles-intro">Deux rôles seulement, et <strong>on échange à la moitié du
   temps</strong>. Un rôle est un tour, pas une étiquette.</p>
   <ul>
-    <li><b>Le pilote</b> tient l'outil — le clavier, le capteur, le tableur. Il exécute&nbsp;;
+    <li><b>Le pilote</b> tient l'outil&nbsp;: le clavier et la souris, ou le matériel. Il exécute&nbsp;;
       il ne décide pas seul.</li>
-    <li><b>Le vérificateur</b> relit chaque nombre et chaque unité avant qu'on les écrive.
+    <li><b>Le vérificateur</b> relit tout avant qu'on le garde&nbsp;: les nombres, les unités, les symboles, les étiquettes.
       <em>Il a le droit d'arrêter le groupe.</em></li>
   </ul>
   <details>
@@ -3680,9 +3680,9 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <div><b>Ressources&nbsp;:</b> la capture «&nbsp;IP Configuration&nbsp;» et l'analogie de la rue, ci-dessous.</div>
     <details class="socle-replie" style="grid-column:1/-1"><summary>Le socle commun travaillé</summary><p>D4 — paramétrer un composant d'un système technique (adresse d'un terminal) · D2 «&nbsp;outils numériques&nbsp;» — utiliser méthodiquement une fenêtre de configuration.</p></details>
   </div></details>
-  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cd9bde78038" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne&nbsp;:</b> ouvre ton fichier .pkt de la séance 2. <br>Puis observer d'abord l'image de la rue (sous la capture), puis, dans
-  Packet Tracer, ouvrir chaque terminal&nbsp;: onglet <b>Desktop</b> → <b>IP Configuration</b> → cocher <b>Static</b> →
-  taper l'adresse de la table. Faire les cinq, puis répondre.</div>
+  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2f288be4a6" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne&nbsp;:</b> ouvre ton fichier .pkt de la séance 2. <br>Observe d'abord l'image de la rue (sous la capture). <br>Puis, dans
+  Packet Tracer, ouvre chaque terminal&nbsp;: onglet <b>Desktop</b> → <b>IP Configuration</b> → coche <b>Static</b> →
+  tape l'adresse de la table. Fais les cinq, puis réponds.</div>
   <figure class="capture-pt-figure">
     <img class="capture-pt" src="Images/pt_ip_configuration_pc0_packet_tracer.png" width="980" height="290" alt="La fenêtre IP Configuration de PC0 dans Packet Tracer : interface FastEthernet0 ; DHCP non coché, Static coché ; IPv4 Address 192.168.10.10 ; Subnet Mask 255.255.255.0 ; Default Gateway et DNS Server à 0.0.0.0.">
     <figcaption>La fenêtre exacte du logiciel, pour PC0&nbsp;: <b>Static</b> coché, <b>IPv4 Address</b> = 192.168.10.10. Le masque 255.255.255.0 se remplit tout seul&nbsp;: laisse-le tel quel (tu l'étudieras en 4e).</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_ip_configuration_pc0_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p>
@@ -3904,15 +3904,15 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <b>Réussite&nbsp;:</b> vérificateur de l'activité 5 au vert.
   </div>
   </details>
-  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1ce6ae2b96" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne — trois preuves à rapporter&nbsp;:</b>
-  <br>① <b>Le ping.</b> Dans Packet Tracer, ouvrir PC0 → Desktop → <b>Command Prompt</b>, taper
-  <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.10.20</span> et lire la réponse. Recommencer vers le smartphone&nbsp;:
-  <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.10.50</span>. Comparer les temps.
-  <br>② <b>L'enveloppe.</b> Passer en mode <b>Simulation</b> (en bas à droite). Cliquer sur <b>Show All/None</b>, puis <b>Edit Filters</b>, et cocher seulement <b>ICMP</b> (les messages du ping). Prendre l'outil enveloppe
-  «&nbsp;Add Simple PDU&nbsp;», cliquer PC0 puis PC1, et avancer pas à pas avec ⏭ <b>Capture/Forward</b>. Observer OÙ l'enveloppe s'arrête.
-  <br>③ <b>La panne interdite.</b> Revenir en mode <b>Realtime</b>. Donner à la tablette l'adresse de PC1 (192.168.10.20), puis refaire le ping vers .20.
+  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c6aa2480d29" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne — trois preuves à rapporter&nbsp;:</b>
+  <br>① <b>Le ping.</b> Dans Packet Tracer, ouvre PC0 → Desktop → <b>Command Prompt</b>. Tape
+  <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.10.20</span> et lis la réponse. Recommence vers le smartphone&nbsp;:
+  <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.10.50</span>. Compare les temps.
+  <br>② <b>L'enveloppe.</b> Passe en mode <b>Simulation</b> (en bas à droite). Clique sur <b>Show All/None</b>, puis <b>Edit Filters</b>, et coche seulement <b>ICMP</b> (les messages du ping). Prends l'outil enveloppe
+  «&nbsp;Add Simple PDU&nbsp;», clique sur PC0 puis sur PC1, et avance pas à pas avec ⏭ <b>Capture/Forward</b>. Observe où l'enveloppe s'arrête.
+  <br>③ <b>La panne interdite.</b> Reviens en mode <b>Realtime</b>. Donne à la tablette l'adresse de PC1 (192.168.10.20), puis refais le ping vers .20.
   <br>Attention&nbsp;: tu peux encore lire «&nbsp;Reply from 192.168.10.20&nbsp;». Mais qui a répondu, PC1 ou la tablette&nbsp;? L'adresse ne permet plus de le savoir.
-  <br>REMETTRE ensuite 192.168.10.40 à la tablette. Utiliser aussi le mini-simulateur ci-dessous pour rejouer la panne sans risque.</div>
+  <br>Remets ensuite 192.168.10.40 à la tablette. Utilise aussi le mini-simulateur ci-dessous pour rejouer la panne sans risque.</div>
   <div class="captures-pt-duo">
     <figure><img class="capture-pt" src="Images/pt_ping_pc0_packet_tracer.png" width="920" height="775" loading="lazy" alt="Le terminal de PC0 (Command Prompt) dans Packet Tracer. La commande ping 192.168.10.20 reçoit quatre réponses Reply from 192.168.10.20 : 96 ms, puis moins d'une milliseconde trois fois ; 4 envoyés, 4 reçus, 0 % de perte. Puis ping 192.168.10.50, le smartphone en WiFi : quatre réponses en 133, 23, 23 et 5 ms ; 0 % de perte."><figcaption>① Le ping depuis PC0&nbsp;: vers PC1 (câble), puis vers le smartphone (WiFi).</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_ping_pc0_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p></figure>
     <figure><img class="capture-pt" src="Images/pt_simulation_salle_techno_packet_tracer.png" width="1082" height="1077" loading="lazy" alt="Packet Tracer en mode Simulation, sur le plan de la salle : PC0 envoie un message à PC1. L'enveloppe verte est posée sur le commutateur Switch0, dans la baie réseau ; aucun autre appareil n'a d'enveloppe."><figcaption>② Le mode Simulation&nbsp;: l'enveloppe de PC0 vers PC1, au deuxième pas.</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_simulation_salle_techno_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p></figure>
@@ -4177,9 +4177,9 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence scientifique. <br>Recopie-les et complète chaque «&nbsp;____&nbsp;».</p>
   <ul>
-    <li>J&#x27;ai appris que un commutateur sert à ____.</li>
-    <li>J&#x27;ai appris que une adresse IP identifie ____.</li>
-    <li>J&#x27;ai appris que un doublon d&#x27;adresse provoque ____.</li>
+    <li>J&#x27;ai appris qu&#x27;un commutateur sert à ____.</li>
+    <li>J&#x27;ai appris qu&#x27;une adresse IP identifie ____.</li>
+    <li>J&#x27;ai appris qu&#x27;un doublon d&#x27;adresse provoque ____.</li>
   </ul>
 </details></div>
     <div><label for="bilan2"><b>Ce que je sais maintenant faire&nbsp;:</b></label><textarea id="bilan2"></textarea>
@@ -4216,6 +4216,11 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 
 <section class="card" style="text-align:center">
   <h2 style="justify-content:center">🧠 Prêt·e à t'entraîner&nbsp;?</h2>
+  <p id="synthese-eleve-bilan" style="margin:.85rem 0;padding:.65rem .85rem;border:1px solid currentColor;border-radius:.65rem;text-align:left">
+    <strong>📘 Réviser avec la synthèse élève</strong><br>
+    Rappelle-toi les notions sans regarder, puis relis la fiche et vérifie tes souvenirs avant le QCM.<br>
+    <a href="Synthèses/synthese_eleve_5e_C4.7-C4.8.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem;text-decoration:underline;font-weight:700">Ouvrir la synthèse élève →</a>
+  </p>
   <p>30 questions — dont 6 illustrées, par des captures du vrai logiciel — pour vérifier tout ce que tu sais sur le réseau de la salle.</p>
   <a class="btn qcm" href="qcm_5e_C4.7-C4.8_reseau_local.html" style="display:inline-block;text-decoration:none">🚀 Ouvrir le <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr> d'entraînement</a>
 </section>
