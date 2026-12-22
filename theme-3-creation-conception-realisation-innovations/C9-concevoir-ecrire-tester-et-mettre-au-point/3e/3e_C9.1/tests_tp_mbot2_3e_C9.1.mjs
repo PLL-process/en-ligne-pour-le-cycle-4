@@ -116,7 +116,8 @@ try {
   await p.fill('#b7', 'for i in [1, 2, 3, 4, 5]:'); await verifier(p, 'b7');
   point('sans moteur Python, une autre écriture n’est ni validée ni comptée comme une erreur', /n’a pas pu exécuter/.test(await retour(p, 'b7')) && /pas compté/.test(await retour(p, 'b7')) && await p.evaluate(() => (E.items.b7 || { essais: 0 }).essais) === essaisAvant, await retour(p, 'b7'));
   await p.fill('#b7', 'for i in range(1, 6):'); await verifier(p, 'b7');
-  point('… et la ligne du corrigé reste reconnue', /Juste/.test(await retour(p, 'b7')), await retour(p, 'b7'));
+  // V3 : sans exécution, rien n'est validé, même la ligne du corrigé ; mais la page ne doit pas dire qu'elle s'écrit autrement
+  point('… et la ligne du corrigé reste reconnue, sans être validée faute d’exécution', /est bien celle du corrigé/.test(await retour(p, 'b7')) && !/ne s’écrit pas/.test(await retour(p, 'b7')) && /pas compté/.test(await retour(p, 'b7')), await retour(p, 'b7'));
   await p.evaluate(() => { window.EditeurPython = window.__moteur; });
   await p.fill('#b1', 'while true:'); await verifier(p, 'b1');
   point('« true » sans majuscule : le retour dit de regarder les majuscules', /majuscules/.test(await retour(p, 'b1')), await retour(p, 'b1'));

@@ -355,12 +355,20 @@ const run = async () => {
 
   /* activité 7 (séance 8) : exécution — frontières exactes + chrono */
   await page.click('.seance-tab[data-panel="s8"]');
-  for (const v of [62, 63, 117, 118, 177, 178]) { await page.fill("#simVentNum", String(v)); await page.waitForTimeout(320); }
+  // V3 : la page compte les 13 essais RÉELLEMENT joués, chacun avec son observation ; le banc les joue tous
+  const restent = async () => (await page.textContent("#preuveRecetteV3")).trim();
+  for (const v of [40, 90, 150, 200, 62, 63, 117, 118, 177, 178]) { await page.fill("#simVentNum", String(v)); await page.waitForTimeout(320); }
+  ok("banc : les dix essais de vent sont observés (12 et 13 l'ont été à la séance 5), il reste le chrono", /12\/13/.test(await restent()) && /À jouer : 11\./.test(await restent()), await restent());
   await shot(page, "banc_frontieres_executees", "#bancCard");
   await page.click("#btnChrono");
   await page.waitForTimeout(1800);
   const chrono = await page.textContent("#chronoNote");
-  ok("banc : temps de réponse mesuré et conforme (< 1 s)", chrono.includes("CONFORME ✔"), chrono.slice(0, 90));
+  ok("banc : temps de réponse mesuré et conforme (< 1 s)", /moins de 1 s\. Ce n’est pas une mesure de la station réelle/.test(chrono), chrono.slice(0, 200));
+  await page.waitForTimeout(400);
+  await page.click("#btnAcquit"); await page.waitForTimeout(400);                      // essai 12 : le son se coupe
+  await page.fill("#simVentNum", "150"); await page.waitForTimeout(400);
+  await page.fill("#simVentNum", "200"); await page.waitForTimeout(400);                // essai 13 : l'alarme repart seule
+  ok("banc : appui puis nouvelle alerte, les 13 essais sont observés", /13\/13/.test(await restent()), await restent());
   await shot(page, "banc_chrono", "#bancCard");
   for (const [id, v] of [["a7_a5","veille"],["a7_a6","tempête tropicale"],["a7_a7","tempête tropicale"],
                          ["a7_a8","ouragan"],["a7_a9","ouragan"],["a7_a10","ouragan majeur"]])
@@ -368,8 +376,8 @@ const run = async () => {
   for (let i = 1; i <= 13; i++) await page.selectOption("#a7_r" + i, "conforme");
   await page.fill("#a7_pv", "Procès-verbal de recette — le 19/08, nous avons exécuté les 13 essais du protocole sur le banc de simulation. 13 conformes sur 13, les six frontières vérifiées, temps de réponse 0,3 s (exigence < 1 s). Recette prononcée, sans réserve.");
   await page.click('[data-check="7"]');
-  ok("activité 7 validée (6 frontières + chrono exécutés, 13 verdicts, PV)",
-     (await page.textContent("#fb7")).includes("6 / 6") && !(await page.textContent("#fb7")).includes("banc"));
+  ok("activité 7 validée (13 essais observés, 13 verdicts, PV)",
+     (await page.textContent("#fb7")).includes("6 / 6") && (await page.getAttribute("#fb7", "class")).split(" ").includes("ok") && !/Il manque|à comparer/.test(await page.textContent("#fb7")), (await page.textContent("#fb7")).slice(0, 160));
   await shot(page, "act7_recette_validee");
 
   /* progression + persistance */

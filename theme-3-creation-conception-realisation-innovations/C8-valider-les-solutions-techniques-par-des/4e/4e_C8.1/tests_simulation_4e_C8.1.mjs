@@ -67,11 +67,12 @@ const lancer = async (e, L, c) => {
   return (await page.textContent("#simSortie")).trim();
 };
 const sortieClub = await lancer(6, 150, 11);
-ok("la console du club : la simulation dit qu'elle casse, k = 0,50", /CASSE/.test(sortieClub) && /k = 45 ÷ 89,9 = 0,50/.test(sortieClub), sortieClub.slice(0, 90));
+ok("la console du club : la simulation dit qu'elle casse, k = 0,50", /CASSE/.test(sortieClub) && /σ = 89,9 MPa/.test(sortieClub) && /contrainte\) : 0,50/.test(sortieClub), sortieClub.slice(0, 90));
 await lancer(8, 150, 11);
 await page.click('.btn.check[data-check="6"]');
 fb = (await page.textContent("#fb6")).trim();
-ok("② deux épaisseurs essayées : toujours verrouillée", fb.startsWith("🔒") && /2\/3/.test(fb), fb.slice(0, 60));
+// la page compte maintenant les AUTRES épaisseurs que celle du club : la console de 6 mm ne compte pas dans les trois
+ok("② la console du club et une autre épaisseur : toujours verrouillée, 1/3", fb.startsWith("🔒") && /essayées : 1\/3/.test(fb), fb.slice(-60));
 await lancer(12, 150, 11);
 const s15 = await lancer(15, 150, 11);
 ok("15 mm de PLA : validée", /Validée/.test(s15), s15.slice(-60));

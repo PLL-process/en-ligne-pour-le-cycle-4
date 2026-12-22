@@ -4470,7 +4470,7 @@ function verifierLigne(cle) {
   const correspond = att.some(function (r) { return memesJetons(r, lu); });
   const presque = presqueDe(att, lu);
   if (!window.EditeurPython) {
-    fb.innerHTML = "<span class=\"warn\">⚠ La page n’a pas pu exécuter le programme.</span> " + (presque || "Ta ligne ne s’écrit pas comme celle du corrigé&nbsp;: elle peut être juste quand même.") + " <br>Recharge la page pour la faire vérifier. Cet essai n’est pas compté.";
+    fb.innerHTML = "<span class=\"warn\">⚠ La page n’a pas pu exécuter le programme.</span> " + (correspond ? "Ta ligne est bien celle du corrigé." : presque || "Ta ligne ne s’écrit pas comme celle du corrigé&nbsp;: elle peut être juste quand même.") + " <br>Recharge la page pour la faire vérifier. Cet essai n’est pas compté.";
     return;
   }
   if (q._enCours) return;

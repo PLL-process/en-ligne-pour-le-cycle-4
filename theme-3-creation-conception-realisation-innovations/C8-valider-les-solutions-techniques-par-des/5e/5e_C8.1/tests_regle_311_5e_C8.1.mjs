@@ -18,6 +18,8 @@ async function outilSuitLaSeance({ page, outil, geste, etat }) {
   const place = (p) => p.evaluate((s) => {
     const o = document.querySelectorAll(s), e = o[0], pan = e && e.closest('.seance-panel'), av = e && e.previousElementSibling;
     return { n: o.length, panneau: pan ? pan.id : null, apresTete: !!av && av.matches('.seance-tete, .seance-entete'),
+      // V3 : à la séance 1, un bouton « Afficher le simulateur ici » marque sa place, là où l'élève s'en sert
+      aSaPlace: !!av && av.matches('button') && /simulateur ici/.test(av.textContent),
       apresOnglets: !!e && !!(document.getElementById('seances').compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) };
   }, outil);
   const b = await chromium.launch();
@@ -26,7 +28,7 @@ async function outilSuitLaSeance({ page, outil, geste, etat }) {
     p.on('pageerror', (e) => err.push(String(e).slice(0, 80)));
     await p.goto(URL0); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(150);
     let l = await place(p);
-    t(l.n === 1 && l.panneau === 's1' && l.apresTete, `${w} px : au chargement, l'outil (un seul nœud) est dans la séance 1, juste après son en-tête`);
+    t(l.n === 1 && l.panneau === 's1' && l.aSaPlace, `${w} px : au chargement, l'outil (un seul nœud) est dans la séance 1, à la place que son bouton marque`);
     await geste(p); const avant = await etat(p);
     await p.click('.seance-tab[data-panel="s2"]'); await p.waitForTimeout(150);
     l = await place(p); const apres = await etat(p);

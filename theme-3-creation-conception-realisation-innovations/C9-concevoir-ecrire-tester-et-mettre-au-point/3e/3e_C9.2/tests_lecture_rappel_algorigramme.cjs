@@ -47,12 +47,25 @@ const {chromium} = require('playwright');
         assert.equal(await rappel.locator('.station-rappel-plan [data-repere="1"]').textContent(),'1');checks++;
         await rappel.getByRole('button',{name:'Vérifier mon schéma'}).click();
         assert.match(await rappel.locator('.station-rappel-form [role=status]').textContent(),/17 emplacements/);checks++;
+        // la réserve d'étiquettes remplace les menus : toucher la case, puis l'étiquette ; un menu resté visible se choisit comme avant
+        const placer=async(i,cle)=>{
+          const sel=slots.nth(i);
+          if (await sel.isVisible()) return sel.selectOption(cle);
+          if (await sel.inputValue()===cle) return;
+          const texte=await sel.evaluate((s,v)=>[...s.options].find(o=>o.value===v).textContent.replace(/\s+/g,' ').trim(),cle);
+          const groupe=await sel.evaluate(s=>s.closest('fieldset').querySelector('legend').textContent.trim());
+          await rappel.locator('button.re-onglet').filter({hasText:groupe}).click();   // un groupe de cases à la fois
+          await rappel.locator('[data-reserve-cible="'+(await sel.evaluate(s=>s.id||s.dataset.reserveCle))+'"]').click();
+          const libelles=(await rappel.locator('button.re-etiquette').allTextContents()).map(t=>t.replace(/\s+/g,' ').trim());
+          for (let k=0;k<libelles.length;k++) if (libelles[k]===texte && await rappel.locator('button.re-etiquette').nth(k).isVisible()) { await rappel.locator('button.re-etiquette').nth(k).click(); break; }
+          assert.equal(await sel.inputValue(),cle,'étiquette « '+texte+' » posée dans la case '+(i+1));
+        };
         const keys=['debut','a1','conversion','s178','s118','s63','majeur','ouragan','tempete','veille','oui','non','oui','non','oui','non','a1'];
-        for (let i=0;i<keys.length;i++) await slots.nth(i).selectOption(keys[i]);
-        await slots.nth(16).selectOption('debut');
+        for (let i=0;i<keys.length;i++) await placer(i,keys[i]);
+        await placer(16,'debut');
         await rappel.getByRole('button',{name:'Vérifier mon schéma'}).click();
         assert.match(await rappel.locator('.station-rappel-form [role=status]').textContent(),/16 sur 17.*repère 17/is);checks++;
-        await slots.nth(16).selectOption('a1');
+        await placer(16,'a1');
         await rappel.getByRole('button',{name:'Vérifier mon schéma'}).click();
         assert.match(await rappel.locator('.station-rappel-form [role=status]').textContent(),/17 sur 17/);checks++;
         await rappel.getByRole('button',{name:'Repartir de zéro'}).focus();await p.keyboard.press('Enter');
