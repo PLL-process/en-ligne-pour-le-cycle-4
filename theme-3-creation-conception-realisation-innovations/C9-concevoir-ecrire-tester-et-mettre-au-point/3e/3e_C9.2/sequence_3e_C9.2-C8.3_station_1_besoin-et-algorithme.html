@@ -3271,9 +3271,9 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
     nos travaux sur le risque cyclonique depuis l'ouragan Sandy.</p>
     <p style="text-align:right">Le maire-adjoint aux risques majeurs</p>
   </div>
-  <p style="font-size:.9em;color:var(--sub)"><b>D'où viennent 63, 118 et 178 ?</b> Ce ne sont pas des nombres inventés pour l'exercice : ce sont les <b>seuils de l'échelle de Saffir-Simpson</b>, celle qui sert à classer les cyclones. <br><b>63 km/h</b> marque l'entrée en <b>tempête tropicale</b>, <b>118 km/h</b> l'entrée en <b>ouragan</b> (catégorie 1), <b>178 km/h</b> l'<b>ouragan majeur</b> (catégorie 3).</p>
+  <p style="font-size:.9em;color:var(--sub)"><b>D'où viennent 63, 118 et 178 ?</b> Ce sont les <b>seuils du cahier des charges fictif</b> : 63 pour « tempête tropicale », 118 pour « ouragan » et 178 pour « ouragan majeur ». Ils s’inspirent d’ordres de grandeur météorologiques : la <a href="https://www.nhc.noaa.gov/aboutsshws.php">classification du NHC</a> classe les ouragans selon le vent soutenu et place le début de la catégorie 1 à 64 nœuds, environ 119 km/h. Les seuils de l’exercice ne sont pas un code de vigilance.</p>
   <p style="font-size:.9em;color:var(--sub)">Attention toutefois : une vraie <b>vigilance</b> de Météo-France ne se décide pas sur le seul vent — elle croise la pluie, la houle et la trajectoire. <br>Notre prototype, lui, ne mesure que le vent. <br>Et il le mesure avec un <b>potentiomètre qui SIMULE l'anémomètre</b> : tourner le bouton, c'est faire souffler le vent. <i>(Matériel réel de la version 🅰 : très basse tension 5 V (volts) uniquement.)</i></p>
-  <p style="font-size:.85em;color:var(--sub)"><i>Le courrier de la mairie est un <b>scénario pédagogique fictif inspiré de situations réelles</b> : la commande, elle, est inventée pour la séquence — les seuils, non.</i></p>
+  <p style="font-size:.85em;color:var(--sub)"><i>Le courrier de la mairie est un <b>scénario pédagogique fictif inspiré de situations réelles</b> : la commande et ses seuils numériques sont ceux de la maquette.</i></p>
   <div class="retenir" style="margin-top:1rem"><b>🌀 Aux Antilles, la vigilance cyclonique compte CINQ niveaux</b> — et elle ne s'arrête pas au rouge :
     <b>jaune</b> (soyez attentif) → <b>orange</b> (préparez-vous) → <b>rouge</b> (confinement : plus personne dehors)
     → <b>violet</b> (confinement absolu, danger extrême — même les secours ne circulent plus) → <b>gris</b>
@@ -4604,7 +4604,7 @@ if($("btnBillet")) $("btnBillet").addEventListener("click", ()=>{
 
 /* ══════ Le banc d'essai de la station ══════
    Fidèle au programme de référence : boucle exécutée toutes les 200 ms,
-   seuils 63 / 118 / 178 (Saffir-Simpson), quatre niveaux, un seul voyant à la
+   seuils 63 / 118 / 178 de la maquette, quatre niveaux, un seul voyant à la
    fois, pulsation à partir du jaune, acquittement mémorisé, ré-armement au
    changement de niveau. */
 const SIM = {
@@ -4742,7 +4742,7 @@ const CHECKS = {
   },
   3: function(){
     let ok=0;
-    // Refonte v3 : échelle UNIQUE 0-250 km/h, seuils 63 / 118 / 178 (Saffir-Simpson).
+    // Refonte v3 : échelle UNIQUE 0-250 km/h, seuils 63 / 118 / 178 de la maquette.
     if(Math.abs(num("a3_p1")-125)<=2) ok++;         // 512 x 250 / 1023
     if($("a3_p1b").value.startsWith("ouragan : ta vitesse")) ok++;
     if($("a3_p2").value.startsWith("tempête tropicale")) ok++;
