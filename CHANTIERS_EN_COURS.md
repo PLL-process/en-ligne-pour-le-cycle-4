@@ -18,8 +18,9 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
+| Sentinelle du Continuum (21/12 22 h 21) | V3 T3 : témoins contrôlés en météo et en énergie | `dot/theme-3/v3-jardin-temoins` | Jardin conception 4e C7.1, Énergie jardin 4e C7.4 et journal ; aucun commun | en cours |
 | Sentinelle du Continuum (21/12 22 h 18) | V3 T3 : bornes du simulateur de jardinière et matrice de ventilation | `dot/theme-3/v3-bancs-limites` | Jardin validation 4e C8.1, générateur de console, Ventilation 3e C9.1, journal | en cours |
-| Sentinelle du Continuum (21/12 22 h 15) | V3 T3 : comparaison 5e C8.1 patère à masse identique | `dot/theme-3/v3-patere-simulation-charge` | Séquence et QCM 5e C8.1, journal ; ni traction C8.2 ni commun | en cours |
+| Sentinelle du Continuum (21/12 22 h 15) | V3 T3 : comparaison 5e C8.1 patère à masse identique | `dot/theme-3/v3-patere-simulation-charge` | Séquence et QCM 5e C8.1, journal ; ni traction C8.2 ni commun | fini (#1470 fusionnée et Pages vérifiées) |
 | Sentinelle du Continuum (21/12 22 h 06) | Non-régression de la vérification du bonus Numérique et société | `dot/theme-1/v3-conserver-verification-bonus` | Numérique et société 3e C1.5 et note locale de recette ; aucun autre support | fini (#1469 fusionnée, Pages vérifiées) |
 | Sentinelle du Continuum (21/12 22 h 04) | Audit V3 T1 : tableaux-source au pied des questions | `dot/theme-1/v3-preuves-au-pied` | Séquences 4e C3.1 Flotte Hangzhou et 3e C3.1 Rafraîchissement Shenzhen ; journal | fini (#1468 fusionnée, Pages vérifiées) |
 | Sentinelle du Continuum (21/12 22 h 01) | Audit V3 T1 : vérifier les nombres sans noter le sens d’un argumentaire | `dot/theme-1/v3-relecture-argumentaires` | Séquences 5e C1.1 Chengdu, 4e et 3e C1.1 Tsinghua, 3e C1.5 Numérique et société ; journal | fini (#1467 fusionnée ; Pages vérifiées avec #1469) |
