@@ -1,0 +1,145 @@
+{
+ "page": "activite_crcn_donnees_freinage_5e_C1.2.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py.",
+ "demonstrations": [],
+ "methodes": [
+  {
+   "id": "methode-ouvrir-csv",
+   "logiciel": "Tableur",
+   "titre": "Ouvrir le fichier sans tout mettre dans une colonne",
+   "place": {
+    "apres": "cette solution est-elle un bon choix&nbsp;?</p>"
+   },
+   "etapes": [
+    {
+     "fais": "Dans LibreOffice Calc, choisis <b>Fichier → Ouvrir</b>, puis le fichier que tu viens de télécharger.",
+     "vois": "une fenêtre s'ouvre avant le tableau : « Import de texte ».",
+     "pourquoi": "Un fichier .csv est du texte. Calc te demande où couper les colonnes."
+    },
+    {
+     "fais": "Coche <b>Point-virgule</b>, et décoche les autres. Regarde l'aperçu en bas.",
+     "vois": "les colonnes se séparent dans l'aperçu.",
+     "pourquoi": "Dans ce fichier, c'est le point-virgule qui sépare deux cases. La virgule sert déjà aux nombres : 5,8.",
+     "image": {
+      "src": "../5e_C1.1/Images/geste_tableur_1_ouvrir_import_csv.png",
+      "alt": "La fenêtre Import de texte de Calc. Un cadre jaune entoure la case Point-virgule, cochée.",
+      "legende": "La case Point-virgule, cochée.",
+      "vise": [
+       22.6,
+       30.8,
+       13,
+       4.4
+      ],
+      "zoom": [
+       0,
+       0,
+       75,
+       75
+      ]
+     }
+    },
+    {
+     "fais": "Clique sur <b>OK</b>.",
+     "vois": "huit colonnes, de A à H, et trois lignes de freins sous les titres."
+    },
+    {
+     "fais": "<b>Fichier → Enregistrer sous…</b> Choisis le type <b>Classeur ODF (.ods)</b> et écris le nom demandé.",
+     "vois": "le nouveau nom, en haut de la fenêtre.",
+     "pourquoi": "Un .csv ne garde ni les couleurs, ni les filtres. Un .ods garde tout."
+    }
+   ],
+   "bloque": [
+    "<b>Tout est dans la colonne A</b> : ferme sans enregistrer, puis rouvre en cochant Point-virgule."
+   ],
+   "credit": "Captures : LibreOffice Calc (logiciel libre), prises avec un autre fichier de la classe : les menus sont les mêmes, les noms changent. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "methode-trier-filtrer",
+   "logiciel": "Tableur",
+   "titre": "Trier, puis filtrer, geste par geste",
+   "place": {
+    "apres": "/code>, la condition <b>&gt;=</b> et la valeur <b>4</b>.</p>"
+   },
+   "etapes": [
+    {
+     "fais": "Clique dans une case du tableau, puis sur <b>Données → Trier…</b>",
+     "vois": "tout le tableau devient bleu, et une fenêtre s'ouvre.",
+     "pourquoi": "Calc sélectionne les lignes entières : chaque frein garde ses nombres.",
+     "image": {
+      "src": "../5e_C1.1/Images/geste_activite2_trier_1_menu.png",
+      "alt": "Le menu Données de Calc est ouvert. Un cadre jaune entoure Trier.",
+      "legende": "Données, puis Trier…",
+      "vise": [
+       53,
+       8.9,
+       32.6,
+       4.2
+      ],
+      "zoom": [
+       0,
+       0,
+       100,
+       60
+      ]
+     }
+    },
+    {
+     "fais": "À côté de <b>Colonne</b>, choisis <b>distance_arret_pluie_m</b>. Coche <b>Croissant</b>, puis <b>OK</b>.",
+     "vois": "le disque arrive en premier, avec 6,4.",
+     "pourquoi": "Croissant veut dire du plus petit au plus grand. Ici, le plus petit est le meilleur.",
+     "image": {
+      "src": "../5e_C1.1/Images/geste_activite2_trier_1b_boite.png",
+      "alt": "La fenêtre Trier de Calc. Deux cadres jaunes entourent la colonne choisie et le bouton Croissant.",
+      "legende": "Ici, la colonne s'appelle pm25_ug_m3. Toi, choisis distance_arret_pluie_m.",
+      "vise": [
+       [
+        28.2,
+        15.6,
+        53,
+        6.8
+       ],
+       [
+        81.4,
+        13.6,
+        15.4,
+        5.4
+       ]
+      ],
+      "zoom": [
+       0,
+       0,
+       100,
+       58
+      ]
+     }
+    },
+    {
+     "fais": "<b>Données → Plus de filtres → Filtre standard…</b> Choisis <b>resistance_corrosion_sur_5</b>, puis <b>&gt;=</b>, puis tape <b>4</b>. Clique sur <b>OK</b>.",
+     "vois": "il reste deux lignes : le disque et le tambour.",
+     "pourquoi": "&gt;= se lit « plus grand ou égal ». Le disque a exactement 4 : il reste.",
+     "image": {
+      "src": "../../../C3-caracteriser-et-choisir-un-objet-ou-un/5e/5e_C3.1/Images/geste_activite4_filtrer_1_boite.png",
+      "alt": "La fenêtre Filtre standard de Calc. Un cadre jaune entoure la ligne : nom de champ, condition, valeur.",
+      "legende": "Un autre filtre de la classe : charge au moins égale à 80. Toi : corrosion, >=, 4.",
+      "vise": [
+       16,
+       30.6,
+       76,
+       11.6
+      ]
+     }
+    },
+    {
+     "fais": "Compare avec le tableau de départ.",
+     "vois": "le numéro des lignes saute : il en manque une.",
+     "pourquoi": "Filtrer cache une ligne, sans l'effacer. <b>Données → Plus de filtres → Réinitialiser le filtre</b> la fait revenir."
+    }
+   ],
+   "bloque": [
+    "<b>Calc propose d'étendre la sélection</b> : réponds oui, sinon une seule colonne bouge et le tableau devient faux.",
+    "<b>Le disque a disparu</b> : tu as choisi &gt; au lieu de &gt;=."
+   ],
+   "credit": "Captures : LibreOffice Calc (logiciel libre), prises avec un autre fichier de la classe : les menus sont les mêmes, les noms changent. Le cadre jaune est ajouté par la page."
+  }
+ ]
+}
