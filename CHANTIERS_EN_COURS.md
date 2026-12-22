@@ -18,6 +18,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
+| Sentinelle du Continuum (21/12 21 h 39) | Audit V3 thème 1, lot 7 : tester le cas limite de Pékin | `dot/theme-1/v3-lot7-pekin-seuil` | 3e C2.1 : séquence, SVG du corrigé, fichier I1 et journal. Aucun fichier commun. | en cours (carte blanche de Pascal) |
 | Sentinelle du Continuum (21/12 21 h 36) | Audit V3 thème 1, lot 6 : autonomie du FAST 3e | `dot/theme-1/v3-lot6-fast-autonomie` | Atelier FAST 3e, source locale et journal uniquement. | fini (#1464 fusionnée) |
 | Sentinelle du Continuum (21/12 21 h 28) | Audit V3 thème 1, lot 5 : énergie, émissions et comparaison Shanghai | `dot/theme-1/v3-lot5-shanghai-energies` | 5e C3.1 Shanghai : séquence, QCM et données d’aide QCM, journal. Aucune ressource commune. | fini (#1463 fusionnée ; textes et quatre items, clés inchangées) |
 | Sentinelle du Continuum (21/12 21 h 25) | Audit V3 thème 1, lot 4 : droit à l’image, CC0 et deux facteurs | `dot/theme-1/v3-lot4-droits-et-facteurs` | 4e C1.4 séquence et bonus ; 5e C1.5 séquence et QCM ; journal. Aucune ressource commune. | fini (#1462 fusionnée ; textes clarifiés et barèmes inchangés) |
