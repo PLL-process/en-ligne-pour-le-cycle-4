@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 /* 22/12/2026 — sans argument, ce banc prend les fichiers de son dossier : un test qu'on ne sait pas
    lancer n'est pas lancé, et ses défauts passent inaperçus. */
 if (process.argv.length < 3) {
-  process.chdir(new URL('.', import.meta.url).pathname);
+  process.chdir(import.meta.dirname);
   process.argv.push('qcm_3e_C7.5_station-a-equiper.html', '3e_C7.5', '3e_C4.3', 'sequence_3e_C7.5_station-a-equiper.html');
 }
 const f = process.argv[2], c1 = process.argv[3], c2 = process.argv[4], seq = process.argv[5];

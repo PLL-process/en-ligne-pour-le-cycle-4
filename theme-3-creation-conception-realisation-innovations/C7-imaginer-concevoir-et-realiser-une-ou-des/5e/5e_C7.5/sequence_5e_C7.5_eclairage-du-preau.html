@@ -197,7 +197,7 @@ a.lien-outil,a.lien-outil:visited{color:var(--hl)}   /* règle d'or n°303 : un 
 .outil-pied summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--hl)}
 .outil-pied .outil-commun{margin-bottom:0}
 .outil-pied-releve{margin:0;color:var(--sub);font-size:.92em;overflow-wrap:anywhere}
-@media print{.outil-pied-releve,.outil-pied>summary{display:none!important}}
+@media print{.outil-pied-releve,.outil-pied>summary{display:none!important}.outil-pied-seance[hidden]{display:block!important}} /* rangé pendant la mission, le banc reste sur la fiche imprimée */
 
 /* iPhone, iPad : un champ écrit en moins de 16 px fait zoomer la page dès qu'on le touche, et elle ne dézoome pas
    (06/11/2026). Sur un écran tactile, chaque champ passe donc à 16 px ; à la souris, rien ne change. */
@@ -3849,7 +3849,13 @@ function suivreOutilMission(){
     return;
   }
   const zone = [...panneau.querySelectorAll(ZONES_OUTIL)].find(z => z.getClientRects().length);
-  if(zone) monterOutil(zone, true);
+  if(zone){
+    /* l'outil entre dans l'écran après que la mission a remonté la page : sans ce rappel, le navigateur « suit » le contenu
+       poussé vers le bas, et l'élève arrive au milieu de l'écran (vu au téléphone le 22/12/2026) */
+    const y = window.scrollY, avant = PIED_OUTIL.parentElement;
+    monterOutil(zone, true);
+    if(PIED_OUTIL.parentElement !== avant || window.scrollY !== y){ void document.body.offsetHeight; window.scrollTo({top:y, behavior:"instant"}); }
+  }
   else PIED_OUTIL.hidden = true;
 }
 function brancherSuiviOutil(){

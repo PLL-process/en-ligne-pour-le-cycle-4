@@ -49,7 +49,7 @@ import { readFileSync } from 'fs';
 /* 22/12/2026 — sans argument, ce banc prend les fichiers de son dossier : un test qu'on ne sait pas
    lancer n'est pas lancé, et ses défauts passent inaperçus. */
 if (process.argv.length < 3) {
-  process.chdir(new URL('.', import.meta.url).pathname);
+  process.chdir(import.meta.dirname);
   process.argv.push('sequence_3e_C7.3_boitier-de-la-station.html', '3e', 'reponses_3e_C7.3.json');
 }
 
