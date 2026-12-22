@@ -18,6 +18,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
+| Sentinelle du Continuum (22/12 6 h 35) | V3 T2 : lecture du capteur et preuve de réglage | `dot/theme-2/v3-lampadaire-lecture-et-preuves` | C6.1 lampadaire 5e séquence, SVG, synthèse élève, journal | en cours |
 | Sentinelle du Continuum (21/12 22 h 46) | V3 T3 : couloir de retour lisible et limite de flèche simulée | `dot/theme-3/v3-boucle-et-limite-calcul` | SVG arrosage C9.1, séquence C8.2 du mât, journal | fini (#1479 fusionnée, Pages vérifiées) |
 | Sentinelle du Continuum (21/12 22 h 43) | V3 T3 : préciser conventions et preuves | `dot/theme-3/v3-preciser-modeles-fiches` | Station 3e (complet, feuillets 1/2/4, QCM), QCM boîte, production boîtier, patère traction, fiche CAO et journal | fini (#1478 fusionnée, Pages vérifiées) |
 | Sentinelle du Continuum (21/12 22 h 40) | V3 T3 : gestes vérifiables, quatre TP CAO et algorigramme du jardin | `dot/theme-3/v3-gestes-et-algorigramme` | 2 séquences C7.5, 4 TP CAO canoniques, Jardin 4e C9.1 et QCM/SVG, journal | fini (#1477 fusionnée, Pages vérifiées) |
