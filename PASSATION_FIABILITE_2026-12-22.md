@@ -196,3 +196,79 @@ Journal, entrée 21/12 nuit « Design D1 » : 4 refus préexistants sur 5e_C6.1,
 - C7.3 banc générique : Chrome réel S1 sans preuve : 3 étoiles choix mais activité verrouillée/correction repliée ; clic Évaluer puis 4 appariements → 5/5 et correction ouverte ; S2 essais 2,3,47,3,26 → 2/2 preuves, 7/7. Adapter le banc, pas le verrou. C7.3 print : sur live, outil parent hidden en Mission, 13 lignes 1837 caractères identiques en page complète mais masqués ; correctif local print `.outil-pied-seance[hidden]{display:block!important}` dans @media print existante ; fixture WeasyPrint 10/908→908/908, CSS seulement. SHA candidat 83a92d4d28935536e68da39f5f10d86ffd207606. Rejouer côté Chromium si possible. C7.5 même motif en cours.
 - C8.2 patère : après 5 ruptures réelles (41,51,53,194,408 kg), 5/5 en Mission, refus prématuré correct ; correction accessible. S2 15 écrans sans haut négatif en Chrome desktop, ne pas inventer patch. Refus à 390 non reproduit. 
 - B2 ateliers T1 : cause jsdom, `textes(e)` compte le textarea facultatif __jumeau des aides dans l'état du chenillard, écran de choix correctement rempli reste éteint ; quatre ateliers candidats (cas utilisation 3e, croquis 3e, FAST 3e, carte mentale 5e), 3 rouges Chrome pas identifiés exactement. Ne pas toucher moteur commun sans recette généralisée réelle. 
+
+## 12 h 09 — Preuves complémentaires et correctifs candidats
+C7.5 préau : Chrome réel Mission S1 écran 1 parent .outil-pied-seance.hidden=true; texte outil 1719 caractères, 6 lignes, 7 contrôles. Page complète mêmes informations et hidden=false. Source 77d062379e136aa30f69b016a0dc6222197137db, correction candidate fe0d77d6afa91743714ab31aa7a5c20721262571. Même CSS print local `.outil-pied-seance[hidden]{display:block!important}` ; rendu WeasyPrint fragment avec styles exacts 10/968→968/968, pas Chromium print. C7.3 candidat déjà indiqué. Publier séparément après résolution #1492. 
+B2 preuve Chrome Sentinelle réelle : atelier 3e FAST, Exercice 1 écran 2, cocher une case puis Suivant = rail écran précédent toujours classe ms-pas sans fait, champ __jumeau caché vide dans Aide 2. Ouvrir cette aide facultative, remplir le jumeau sans changer la case principale, Suivant = rail devient ms-pas fait. Cause confirmée. 98/98 jumeaux dans 21 pages sous details.aide sans required, absents du barème JSON. Ne pas supprimer le jumeau, filtrer seulement dans le moteur le textarea __jumeau situé dans details.aide ; générer le bloc par poser.py puis vrai banc_barre/banc_generique/banc_defaut sur toutes pages, pas de publication de commun sans vraie suite. Claude peut prendre ce lot après #1492.
+```diff
+--- quality-barre/mission.original.js	2026-12-22 13:06:09.759027262 -0300
++++ quality-barre/mission.proposed.js	2026-12-22 13:06:09.801685017 -0300
+@@ -725,7 +725,12 @@
+    Audit externe du 01/12/2026 (décision de Pascal du 03/12, « 1a ») : un saut de l'écran 1 à l'écran 6, par la barre,
+    annonçait « vu » les écrans 2 à 5, jamais ouverts. « Dépassé » ne suffit donc plus : un écran sans question s'allume
+    s'il a été OUVERT (M.vus, par séance) et dépassé. En avançant écran par écran, rien ne change. */
+-function textes(e){ var q = "textarea,input[type=text],input[type=number],input:not([type])", o = []; e.n.forEach(function(n){ if (!n.matches) return; if (n.matches(q)) o.push(n); $$(q, n).forEach(function(x){ if (o.indexOf(x) < 0) o.push(x); }); }); return o; }
++function textes(e){ var q = "textarea,input[type=text],input[type=number],input:not([type])", o = []; e.n.forEach(function(n){ if (!n.matches) return; if (n.matches(q)) o.push(n); $$(q, n).forEach(function(x){ if (o.indexOf(x) < 0) o.push(x); }); }); return o.filter(function(x){
++  /* Le transfert « exercice jumeau » est dans une aide facultative ; il ne conditionne pas
++     l'achèvement de la question principale. Ne pas écarter un écrit principal ou un jumeau
++     placé en activité propre. Le jumeau reste sauvegardé et corrigé par l'atelier. */
++  return !(x.matches("textarea[name$=__jumeau]") && x.closest("details.aide,details.aide1,details.aide2"));
++}); }
+ function etatPas(e, j){
+   var passe = j < (M.loin[panneau.id] || 0) && !!(M.vus[panneau.id] || {})[j];
+   if (e.t !== "partie") return passe ? "fait" : "";
+// Adaptateur candidat dans le BANC DE TEST seulement, avant p.click('#btnMission').
+// Ne pas écrire les drapeaux __exp ; les gestes réels constituent les preuves.
+const bancCour = await p.evaluate(() => {
+  const $ = id => document.getElementById(id);
+  const ids = ['outilBanc','banc-preuves-cdc','evaluer','reinit','nRet','nMoins','on_chaud','on_sel','on_uv','rel0','rel1','rel2','rel3','rel4'];
+  if (!ids.every(id => $(id))) return null;
+  const mesurer = () => {
+    $('evaluer').click();
+    return [Number($('nRet').textContent.trim()), Number($('nMoins').textContent.trim().replace(/\s*€\s*$/, '').replace(',', '.'))];
+  };
+  $('reinit').click();
+  const base = mesurer();
+  $('on_chaud').click();
+  const chaud = mesurer();
+  $('reinit').click();
+  $('on_sel').click(); $('on_uv').click();
+  const soleilSel = mesurer();
+  const valeurs = [base[0],chaud[0],chaud[1],soleilSel[0],soleilSel[1]];
+  valeurs.forEach((v,i) => {
+    const f = $('rel'+i); f.value = String(v);
+    f.dispatchEvent(new Event('input',{bubbles:true}));
+    f.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  const etat = $('banc-preuves-cdc').textContent;
+  $('reinit').click();
+  return {valeurs,etat};
+});
+if (bancCour && (bancCour.valeurs.join(',') !== '2,3,47,3,26' || !/2\/2/.test(bancCour.etat)))
+  refus.push('Le banc de la cour : essais non démontrés — '+JSON.stringify(bancCour));
+# Recette B2 — chenillard des ateliers du thème 1
+Base des ressources : main post-ISO #1488, f5eed5e9412e1bc0f25fa161ef4250a2be2ad6cd. Aucun changement GitHub effectué.
+
+## Cause vérifiée
+`_outils/mode_mission/mission.js` : `etatPas(e,j)` exige que tous les `textes(e)` soient remplis. Les aides sont rattachées à chaque écran de la zone. Le textarea du transfert « exercice jumeau, à faire seul ensuite » est donc compté alors qu'il est replié dans Aide 2. La réponse de la question principale, pourtant faite, est à tort signalée inachevée.
+
+Source rédaction : `theme-1-objets-systemes-usages-interactions/ateliers-representations/_generation/moteur.py` lignes 617–625 : le jumeau est ajouté dans le bloc `details.aide` après le bouton "Vérifier mes réponses" et hors de `r.defs` renvoyé pour les widgets évalués.
+Source générée : build.py et cahiers.py du même dossier, 18 ateliers et 3 cahiers canoniques. Sur 21 pages récupérées, 98/98 textarea suffixés __jumeau sont descendants d'une aide fermée, sans required et absents de la liste des widgets notés (vérification lxml et JSON embarqué).
+
+## Proposition
+Diff local uniquement : mission-b2-candidat.patch. Ne pas modifier le bloc engendré page par page, ni retirer le transfert. Exclure seulement le textarea __jumeau situé dans details.aide/aide1/aide2 de l'état écrit principal, que l'aide soit ouverte ou fermée. Une vraie question écrite et un transfert placé hors aide restent obligatoires. Le jumeau reste sauvegardé et corrigé. Les bonnes réponses ne sont pas dévoilées par le chenillard.
+
+Tests locaux :
+- `node test-principal.cjs` : fonctions textes(e)/etatPas(e,j) réelles extraites des deux sources. Cas obligatoire vide, texte principal rempli seul, vrai transfert hors aide vide, transfert hors aide rempli, aide ouverte et non remplie, aide remplie, choix décoché. Ancien défaut reproduit et nouveau corrigé.
+- `node test6.cjs` (après), `node test7.cjs` (avant) : exécution des scripts HTML réels de 21 pages avec jsdom et visibilité/offsetParent simulés ; aucun JavaScript de site changé sur disque. Rapports rapport6.jsonl et rapport7.jsonl, 8 écrans refusés avant → 2 après. Les six résolus touchent quatre ateliers et deux écrans de cahier :
+  - atelier_3e_cas-utilisation-sysml.html : cu_3e_e6#0.6
+  - atelier_3e_croquis.html : cq_3e_e4#0.0
+  - atelier_3e_fast.html : fa_3e_e6#0.0
+  - atelier_5e_carte-mentale.html : cm_5e_e1#0.0
+  - cahier_4e_representations.html : bc_4e_e4#0.4 et bc_4e_e5#0.0
+  - Les 2 restants ne remplissent que hyp dans l'en-tête (hors écran interrogé) : possibles faux positifs jsdom / banc à investiguer. Ne pas les corriger en modifiant le moteur sans preuve.
+- `node --check mission.proposed.js` OK.
+
+Limites : le banc Playwright Chromium initial D1 du 21/12 annonce 3 pages ateliers B2. Le chiffre de la simulation est différent ; ne pas prétendre avoir identifié avec certitude ces 3 historiques. Chromium local indisponible, navigateur cloud non exposé dans ce sous-agent. Le candidat doit être intégré seulement après un vrai test Chrome multi-pages et la régénération du bloc par _outils/mode_mission/poser.py, puis contrôle de périmètre et tests communs (banc_barre, banc_generique, banc_defaut, controle_mode_mission). Le dernier inventaire connu donne 264 pages mode mission ; réinventorier sur main fraîche.
+
+```
