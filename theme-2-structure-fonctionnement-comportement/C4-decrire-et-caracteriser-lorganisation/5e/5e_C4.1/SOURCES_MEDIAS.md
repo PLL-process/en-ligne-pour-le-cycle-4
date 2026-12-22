@@ -169,3 +169,8 @@ Inc. ». Le SVG d'avant est archivé dans `_archive-anciennes-versions/C4-decrir
 ## Captures partagées (22/12/2026, règle n°394)
 
 La méthode Packet Tracer de la page reprend, par lien, des captures de 5e_C4.7 (dossiers `Images/` de ces séquences, © Cisco Systems, Inc.). La légende dit que les adresses sont celles d'un autre réseau. Le cadre jaune est posé par la page, pas dans le fichier.
+
+| Fichier | Type | Usage | Licence |
+|---|---|---|---|
+| `../../5e/5e_C4.7/Images/pt_onglets_appareil_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2 : les onglets d'un appareil ; sans retouche ; sans arrière-plan : fenêtre de réglage du logiciel, pas le réseau dessiné (n°389, point 2) | méthode guidée de la page | interface © Cisco Systems, Inc. |
+| `../../5e/5e_C4.7/Images/pt_ping_pc1_cable_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2 : un ping réussi depuis PC0 ; sans retouche ; sans arrière-plan : fenêtre de réglage du logiciel, pas le réseau dessiné (n°389, point 2) | méthode guidée de la page | interface © Cisco Systems, Inc. |
