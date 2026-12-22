@@ -277,3 +277,27 @@ Limites : le banc Playwright Chromium initial D1 du 21/12 annonce 3 pages atelie
 Main 2aea0c4697082f8546c273bee334fc0d911398f4 : 72 HTML nommés sequence_/tp_/qcm_ (y compris feuillets et alias) récupérés et SHA Git vérifiés. Analyse statique exploratoire : 41 pages séquence/TP, 678 groupes à radios après exclusion simple des reprises, auto-évaluations et positionnements identifiables ; 78 groupes à examiner sans explication par distracteur (ce chiffre n'est PAS 78 erreurs : inclut prédictions, recettes, corrections collectives, bilans et alias). Les reprises ont bien un bouton et un renvoi, le billet de sortie 3e Variables a son bouton et son corrigé expliqué, donc ne pas les transformer en entraînement guidé. 
 Preuve Chrome T3 4e_C9.1 #ag3, écran 12/21 : algorigramme ISO visible dans la ressource de l'activité (agrandissement et texte), deux niveaux d'aide présents ; erreur « 2 » à « Quel numéro porte le seul bloc qui pose une question ? » ne donne que « Pas encore. Relis la consigne, puis réessaie. » Le schéma disparaît du viewport après défilement vers feedback, mais est toujours disponible dans le même écran. Axe qualité : feedback court, contextualisé par distracteur, sans donner le numéro attendu, puis retenter. Candidat local uniquement e7cbf9ea44469383bfb0f0b4c23ffb2a530da240 pour 20 attributs data-pourquoi sur ag1…ag5 et aucune modification du reste ; 5 bonnes sans attribut, suppression des 20 rétablit l'original exact. Ne pas publier avant libération/fin de fiabilité. L'élève ne doit pas recevoir un corrigé intégral avant le dernier essai ni d'indice distribué aux activités de mémoire/évaluation. 
 Autre constat : Claude branche fable/fiabilite-bancs a désormais repris l'adaptateur Club (preuves-compte-club) dans son travail. À confirmer après sa fusion ; PR #1492 peut alors devenir redondante ; ne pas la fusionner deux fois. 5 commits en avance, 90 fichiers au dernier état. 
+
+### Retours candidats ag1–ag5 (à intégrer en data-pourquoi, pas sur le choix juste), uniquement après fiabilité
+```
+ag1__2: Cette case lit des informations : le programme a déjà commencé. Cherche le bloc où le trajet démarre, avant toute lecture.
+ag1__3: Cette case choisit une direction selon une condition : elle n'est pas le point de départ. Repère d'où vient la première flèche.
+ag1__4: Cette case agit sur la pompe après une décision. Remonte au début du trajet, avant les mesures.
+ag1__5: Cette case agit sur la pompe à la fin d'une branche. Cherche la première forme du trajet.
+ag2__1: Ce bloc indique le début du programme ; il ne lit aucune information. Cherche une case où le texte contient les deux mesures.
+ag2__3: Le losange utilise déjà les valeurs lues pour prendre une décision. Cherche la case qui reçoit les valeurs avant ce test.
+ag2__4: Cette case envoie une commande à la pompe, elle ne reçoit pas les mesures. Remonte avant le test.
+ag2__5: Cette case est aussi une sortie vers la pompe. Cherche une entrée où humidité et heure sont lues ensemble.
+ag3__1: Ce bloc ouvre le programme, sans condition ni alternative. Cherche le seul bloc qui dirige le trajet selon deux réponses.
+ag3__2: Cette case lit les mesures ; elle ne décide pas. Cherche où ces valeurs sont comparées et où deux flèches sortent.
+ag3__4: Cette case exécute une commande après le test. Repère la forme d'où partent les branches OUI et NON.
+ag3__5: Cette sortie réalise l'autre commande de la pompe. Remonte à la bifurcation qui détermine le trajet.
+ag4__1: Ce bloc marque l'entrée du programme. Suis plutôt le trajet à partir du test, le long de la flèche OUI.
+ag4__2: Ce bloc acquiert les mesures avant le test. Repère d'abord la condition puis la flèche qui porte OUI.
+ag4__3: Cette case pose la question, elle ne commande pas directement la pompe. Suis la sortie OUI jusqu'à la commande suivante.
+ag4__5: Tu as suivi l'autre branche. Repars du test et vérifie l'étiquette OUI sur la flèche avant de choisir.
+ag5__1: Le début précède toutes les branches. Repars du test puis suis la flèche NON, sans remonter au début.
+ag5__2: Cette case lit les entrées avant toute décision. Suis la branche NON qui part de la condition.
+ag5__3: Ce bloc décide, mais la question demande la commande effectuée après la décision. Suis la flèche NON.
+ag5__4: Tu as suivi l'autre branche. Lis l'étiquette NON de la flèche depuis le losange avant de choisir.
+```
