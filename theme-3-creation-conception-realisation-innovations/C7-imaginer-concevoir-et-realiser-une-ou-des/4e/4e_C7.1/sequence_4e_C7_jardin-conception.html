@@ -3700,8 +3700,8 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <section class="card" id="act0">
 <h2>🖐️ Activité 0 — FAIRE d'abord&nbsp;: le banc météo new-yorkais <span class="chrono">⏱ ~10 min</span></h2>
 <div class="exo">
-<p><strong>Consigne&nbsp;:</strong><br>① AVANT tout tableau, choisis un matériau et une météo, et OBSERVE ce qui se passe.<br>② Essaie au moins <b>trois</b> combinaisons différentes.</p>
-<div class="simu">
+<p><strong>Consigne&nbsp;:</strong><br>① AVANT tout tableau, choisis un matériau et une météo, et OBSERVE ce qui se passe.<br>② Pour répondre, compare d’abord <b>les trois matériaux sous la même pluie d’automne</b>. Les autres météos sont à explorer en plus.</p>
+<div class="simu" id="bancMeteo">
 <p>
 <label>Matériau&nbsp;: <select data-interface="commande" id="simMat" style="width:auto" aria-label="Matériau à soumettre au banc"><option>Bois de palette</option><option>Plastique récupéré</option><option>Carton renforcé</option></select></label>
 &nbsp;
@@ -3709,10 +3709,13 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 &nbsp;<button class="btn" id="simGo" type="button">🌦️ Soumettre au banc</button>
 </p>
 <div class="meteo-resultat" id="simRes" role="status">Le banc attend ton premier essai…</div>
+<p id="preuvePluie" class="meta" role="status" aria-live="polite"></p>
+<a class="btn ghost" href="#a0q1">Revenir aux questions sur la pluie</a>
 </div>
 <p style="margin-top:10px">Q1 — Quel matériau survit le MIEUX à la pluie&nbsp;?
 <fieldset class="qcm-groupe" id="a0q1" data-melange="1">
   <legend>Q1 — Quel matériau survit le MIEUX à la pluie ?</legend>
+  <a class="btn ghost" href="#simMeteo">🌦️ Faire ou reprendre les essais météo</a>
   <div class="qcm-option"><input type="radio" name="a0q1" id="a0q1__3" value="Carton renforcé" data-pourquoi="Relis ce que le banc a montré sous la pluie d'automne : même renforcé, le carton se délite."><label for="a0q1__3">Carton renforcé</label></div>
   <div class="qcm-option"><input type="radio" name="a0q1" id="a0q1__1" value="Bois de palette" data-pourquoi="Le bois tient, mais il gonfle et doit être traité : un autre matériau fait mieux sous la pluie. Compare la tenue sous la pluie du bois à celle des autres matériaux."><label for="a0q1__1">Bois de palette</label></div>
   <div class="qcm-option"><input type="radio" name="a0q1" id="a0q1__2" value="Plastique récupéré"><label for="a0q1__2">Plastique récupéré</label></div>
@@ -3720,6 +3723,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <p>Q2 — Quelle météo détruit le carton même renforcé&nbsp;?
 <fieldset class="qcm-groupe" id="a0q2" data-melange="1">
   <legend>Q2 — Quelle météo détruit le carton même renforcé ?</legend>
+  <a class="btn ghost" href="#simMeteo">🌦️ Faire ou reprendre les essais météo</a>
   <div class="qcm-option"><input type="radio" name="a0q2" id="a0q2__2" value="La pluie"><label for="a0q2__2">La pluie</label></div>
   <div class="qcm-option"><input type="radio" name="a0q2" id="a0q2__1" value="La canicule" data-pourquoi="Au sec, le carton tient : relis ce qu'il devient sous l'eau."><label for="a0q2__1">La canicule</label></div>
   <div class="qcm-option"><input type="radio" name="a0q2" id="a0q2__3" value="Le vent" data-pourquoi="Le vent le fait plier, mais une autre météo le détruit pour de bon : relis le banc."><label for="a0q2__3">Le vent</label></div>
@@ -4166,17 +4170,26 @@ let ongletActif = null;   // la séance affichée (vague n°311, 04/11/2026)
 const $ = id => document.getElementById(id);
 window.__exp = window.__exp || {};
 
-/* banc météo (FAIRE — règle n°18) : verrou = 3 essais différents */
+/* banc météo (FAIRE — règle n°18) : un même scénario de pluie pour les trois matériaux */
 const BANC = {
   "Bois de palette":{"Pluie d'automne":"💧 Le bois gonfle un peu, fonce… mais tient. À traiter (lasure) pour durer.","Gel de janvier":"❄️ Les fibres tiennent le gel — quelques fissures en surface après plusieurs hivers.","Vent de canyon":"🌬️ Lourd et rigide : il ne bouge pas. Bon point structure.","Canicule de juillet":"☀️ Le bois sèche et se fend légèrement — rien de fatal."},
   "Plastique récupéré":{"Pluie d'automne":"💧 Aucune absorption : la pluie glisse. Champion de l'étanchéité.","Gel de janvier":"❄️ Certains plastiques deviennent cassants sous -10 °C — à vérifier selon le type.","Vent de canyon":"🌬️ Léger : il vibre et peut s'envoler s'il n'est pas lesté ou vissé.","Canicule de juillet":"☀️ Il se déforme au soleil direct (ramollissement) — prévoir de l'ombre."},
   "Carton renforcé":{"Pluie d'automne":"💧 Même renforcé, il se délite en quelques averses. Contrainte FATALE en extérieur.","Gel de janvier":"❄️ Humide puis gelé : il part en lambeaux.","Vent de canyon":"🌬️ Trop léger : il plie et s'envole.","Canicule de juillet":"☀️ Au sec, il tient — mais qui garantit le sec dehors ?"}
 };
+function preuvesSousPluie(){
+  const essais=window.__exp.banc || {};
+  const noms = Object.keys(BANC), faits = noms.filter(m=>essais[m + "|Pluie d’automne"] || essais[m + "|Pluie d'automne"]);
+  return {n:faits.length, reste:noms.filter(m=>!faits.includes(m))};
+}
+function majPreuvesPluie(){
+ const t=preuvesSousPluie(), e=$("preuvePluie");
+ if(e) e.textContent="Essais comparables sous la pluie : "+t.n+"/3."+(t.reste.length ? " Il reste : "+t.reste.join(", ")+".": "");
+}
 $("simGo").addEventListener("click", () => {
   const m = $("simMat").value, w = $("simMeteo").value;
   $("simRes").textContent = m + " + " + w + " → " + BANC[m][w];
   window.__exp.banc = window.__exp.banc || {};
-  window.__exp.banc[m + "|" + w] = true;
+  window.__exp.banc[m + "|" + w] = true; majPreuvesPluie();
   save();
 });
 
@@ -4186,9 +4199,9 @@ function sv(id, ok){ const e = $(id); if(!e) return 0; const good = Array.isArra
 function pres(id, min){ const e = $(id); const ok = e.value.trim().length >= (min || 15); e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim()); qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
 const par = {s: []};
 const CHECKS = {
-  0(){ let s = 0; s += sv("a0q1","Plastique récupéré"); s += sv("a0q2","La pluie");
-    const essais = Object.keys((window.__exp.banc)||{}).length;
-    return {score: s, total: 2, exp: essais >= 3, expMsg: "Soumets d'abord au moins 3 combinaisons matériau + météo au banc — c'est l'expérience qui fait foi (essais : " + essais + "/3)."}; },
+  0(){ const t=preuvesSousPluie();
+    if(t.n===3) return {score:sv("a0q1","Plastique récupéré")+sv("a0q2","La pluie"),total:2,exp:true};
+    return {score:0,total:2,exp:false,expMsg:"Compare les trois matériaux sous la même Pluie d’automne. Il reste : "+t.reste.join(", ")+". Les autres météos sont à explorer en plus."}; },
   1(){ let s = 0; s += sv("a1o1","1"); s += sv("a1o2","2"); s += sv("a1o3","3"); s += sv("a1o4","4"); s += sv("a1o5","5");
     return {score: s, total: 5, exp: true}; },
   2(){ let s = 0; s += pres("a1t1", 5); s += pres("a1t2", 5); s += pres("a1t3", 5); s += pres("a1t4", 5);
@@ -4383,7 +4396,7 @@ document.querySelectorAll(".parcours-btn").forEach(b => b.addEventListener("clic
   majParcours(); save();
 }));
 
-restore();
+restore(); majPreuvesPluie();
 if(window.__exp && window.__exp.essentiel) document.body.classList.add("essentiel");
 majEssentiel(); majParcours(); updateProg();
 placerOutil((document.querySelector(".seance-panel.active") || {}).id);   // « Où j'en suis » suit la séance affichée

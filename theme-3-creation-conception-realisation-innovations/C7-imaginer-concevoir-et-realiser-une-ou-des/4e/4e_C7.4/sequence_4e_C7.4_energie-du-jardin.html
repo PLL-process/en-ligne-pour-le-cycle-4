@@ -2907,6 +2907,7 @@ body.ms details.epingle{display:none!important}
   <p>Avant toute explication. <br>Le banc compte l'énergie que le jardin consomme en une
   journée. Chaque ligne peut être <b>éteinte</b> : décoche-la, et regarde ce que devient le
   total. <br><b>Éteins la pompe. Puis rallume-la et éteins la carte.</b></p>
+  <p id="preuveEnergie" class="meta" role="status" aria-live="polite"></p>
   <div class="banc" id="banc">
     <table class="conso">
       <tr><td></td><th>Ce qui consomme</th><th>Courant (en milliampères)</th><th>Par jour</th><th>Énergie</th></tr>
@@ -3587,24 +3588,26 @@ function majBanc(tracer){
   if(Object.keys(window.__exp.src).length >= 5) window.__exp.srcAll = true;
   if(on.some(x => !x)) window.__exp.eteint = true;
   
-  if(!document.getElementById("ck4").checked) window.__exp.sansPompe = true;
-  if(!document.getElementById("ck0").checked) window.__exp.sansCarte = true;
-  if(window.__exp.sansPompe && window.__exp.sansCarte) window.__exp.compare = true;
+  const preuves = window.__exp.comparaisonIsolee || (window.__exp.comparaisonIsolee = {});
+  if(on.every((actif,i)=>i===4 ? !actif : actif)) preuves.pompe = true;
+  if(on.every((actif,i)=>i===0 ? !actif : actif)) preuves.carte = true;
 
   }
-
+  const p = window.__exp.comparaisonIsolee || {};
+  $("preuveEnergie").textContent = "Essais isolés : "+(p.pompe?"pompe observée":"pompe à tester")+" · "+(p.carte?"carte observée":"carte à tester")+".";
   save();
 }
 CONSOS.forEach((c, i) => document.getElementById("ck" + i).addEventListener("change", ()=>majBanc(true)));
 document.getElementById("src").addEventListener("change", ()=>majBanc(true));
 
 const CHECKS = {
-  0(){ let s = 0;
-       s += sv("a0q1", "5,85 Wh — presque rien ne change")
-              + sv("a0q2", "0,47 Wh — presque tout disparaît")
-              + sv("a0q3", "parce qu'elle ne tourne que 60 secondes par jour");
-       return {score: s, total: 3, exp: !!window.__exp.compare,
-               expMsg: "Éteins d'abord la pompe, puis la carte, et regarde le total à chaque fois — c'est l'essai qui répond, pas l'intuition."}; },
+  0(){ const p=window.__exp.comparaisonIsolee || {};
+       if(!p.pompe || !p.carte) return {score:0,total:3,exp:false,
+         expMsg:"Essaie d’abord la pompe seule éteinte, puis rallume-la et éteins la carte seule. Tous les autres éléments doivent rester cochés."};
+       const s = sv("a0q1","5,85 Wh — presque rien ne change")
+         + sv("a0q2","0,47 Wh — presque tout disparaît")
+         + sv("a0q3","parce qu'elle ne tourne que 60 secondes par jour");
+       return {score:s,total:3,exp:true}; },
   1(){ let s = 0;
        s += sv("a1c0", "c'est un critère utile ici"); s += sv("a1c1", "ce n'est pas un critère : il ne distingue pas ou il ne compte pas ici"); s += sv("a1c2", "c'est un critère utile ici"); s += sv("a1c3", "c'est un critère utile ici"); s += sv("a1c4", "ce n'est pas un critère : il ne distingue pas ou il ne compte pas ici"); s += sv("a1c5", "c'est un critère utile ici"); s += sv("a1c6", "ce n'est pas un critère : il ne distingue pas ou il ne compte pas ici"); s += sv("a1c7", "c'est un critère utile ici"); s += pres("a1ph", 40);
        return {score: s, total: 9, exp: true}; },
