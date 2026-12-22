@@ -143,6 +143,16 @@
   .ms-vider:focus-visible{outline:3px solid var(--warn,#ffd66b);outline-offset:2px}
   .ms-lab,.ms-cible{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
   .ms-reserve-l{max-height:min(35vh,250px);overflow-y:auto;overscroll-behavior:contain}
+  .ms-reserve-l[hidden]{display:none!important}
+  .ms-reserve-en-tete{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem}
+  .ms-voir-propositions{min-height:44px;padding:.3rem .6rem;border:1px solid var(--border,#274a8a);border-radius:8px;background:var(--panel2,#0a1b3d);color:var(--text,#e4eaf5);font:inherit;cursor:pointer}
+  .ms-voir-propositions:focus-visible{outline:3px solid var(--warn,#ffd66b);outline-offset:2px}
+  .ms-cible.pleine:not(.juste):not(.faux):not(.choisie){background:transparent;border-color:transparent;box-shadow:none;font-weight:600}
+  .ms-cible.pleine:not(.juste):not(.faux):not(.choisie):hover{border-color:var(--border,#274a8a)}
+  @keyframes ms-fondu-proposition{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+  .ms-reserve-l.fondu-reserve,.ms-cible.fondu-pose>span{animation:ms-fondu-proposition .2s ease-out both}
+  @media (prefers-reduced-motion:reduce){.ms-reserve-l.fondu-reserve,.ms-cible.fondu-pose>span{animation:none!important}}
+
 
   .ms-lab.part{opacity:.35}
   .ms-cible:focus-visible,.ms-lab:focus-visible{outline:3px solid var(--warn,#ffd66b);outline-offset:2px}

@@ -34,6 +34,13 @@ for (const [nom, vp] of [['390 px', { width: 390, height: 844 }], ['1 180 px', {
   const jusqua = async debut => { for (let i = 0; i < 40; i++) { const e = await etat(); if (e.ou.startsWith(debut)) return e; await p.click('#msSuiv'); await p.waitForTimeout(160); } throw new Error('écran introuvable : ' + debut); };
 
   await jusqua('a) Fonctions');
+  const reserve = p.locator('.ms-etq:visible .ms-reserve-l');
+  ok(T('2c · propositions repliées avant de choisir une case'), !(await reserve.isVisible()), 'réserve au pied');
+  await p.locator('.ms-etq:visible .ms-cible[data-i="0"]').click();
+  ok(T('2d · ouvrir les propositions au toucher de la case'), await reserve.isVisible(), 'propositions visibles');
+  await p.locator('.ms-etq:visible .ms-cible[data-i="0"]').click(); // désélection, rien n'est posé
+  await p.locator('.ms-etq:visible [data-ms-voir-propositions]').click(); // replier
+  await p.locator('.ms-etq:visible [data-ms-voir-propositions]').click(); // ouverture manuelle : garder disponible
   const vu = await p.evaluate(() => ({ etq: [...document.querySelectorAll('.ms-etq')].filter(e => e.offsetParent).length, grilles: [...document.querySelectorAll('#e1_1,#e1_2,.qcm-cles')].filter(e => e.offsetParent).length,
     labs: [...document.querySelectorAll('.ms-lab')].filter(e => e.offsetParent).map(e => e.textContent), large: document.documentElement.scrollWidth > innerWidth,
     cases: [...document.querySelectorAll('.ms-cible')].filter(e => e.offsetParent).length, titre: document.querySelector('.ms-reserve-t').textContent }));
