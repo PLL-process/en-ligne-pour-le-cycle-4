@@ -124,6 +124,28 @@ table.releve th,table.releve td{border:1px solid var(--border);padding:6px 8px;t
 table.releve th{background:#173666;color:var(--hl)}
 table.releve td.num{width:32%}
 table.releve td input{padding:4px 8px}
+/* Compte du club uniquement : le même instrument et les mêmes champs, dans un espace de travail temporaire. */
+.club-banc-ouvre{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+#club-dock{width:min(1200px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100% - 24px);margin:auto;padding:0;box-sizing:border-box;overflow:auto;background:var(--panel,#102344);color:var(--text,#e4eaf5);border:1px solid var(--border,#365b8e);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+#club-dock::backdrop{background:rgba(4,12,30,.76)}
+#club-dock .club-dock-head{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--panel,#102344);border-bottom:1px solid var(--border,#365b8e)}
+#club-dock h2{margin:0;font-size:1.15rem;color:var(--hl,#61dafb)}
+#club-dock .club-dock-head .btn{min-height:44px;margin:0}
+#club-dock .club-dock-compte{font-weight:700;color:var(--hl,#61dafb);font-variant-numeric:tabular-nums}
+#club-dock .club-dock-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;padding:12px 16px;align-items:start}
+#club-dock .club-dock-grid.sans-releves{grid-template-columns:minmax(0,1fr)}
+#club-dock .club-dock-obs{position:sticky;top:75px;min-width:0;background:var(--panel2,#0d2347);padding:10px;border:1px solid var(--border,#365b8e);border-radius:12px}
+#club-dock .club-dock-obs[hidden]{display:none!important}
+#club-dock .club-dock-obs h3{margin:.25rem 0;color:var(--hl,#61dafb)}
+#club-dock .publi{margin:0}
+#club-dock table{overflow-wrap:anywhere}
+#club-dock input[type=checkbox]{width:24px;height:24px;min-width:24px;margin:5px}
+#club-dock input[type=text],#club-dock select{font-size:16px;min-height:44px;max-width:100%}
+#club-dock input[type=text]{min-width:0;width:100%;box-sizing:border-box}
+#club-dock .publi-cmd select{min-width:0}
+@media(max-width:850px){#club-dock .club-dock-grid{grid-template-columns:minmax(0,1fr);padding:10px}#club-dock .club-dock-obs{position:static}#club-dock .club-dock-head{padding:10px}#club-dock .publi{padding:8px}#club-dock table.elems td,#club-dock table.elems th{padding:5px}#club-dock .jauge{min-width:0;flex-basis:130px}}
+@media print{#club-dock{display:none!important}}
+
 .grille{list-style:none;padding:0;margin:8px 0}
 .grille li{border-left:3px solid var(--head);background:rgba(198,142,242,.08);padding:7px 12px;border-radius:0 8px 8px 0;margin:6px 0;font-size:.94em}
 
@@ -2953,7 +2975,7 @@ la classe. <b>Tout le monde a trouvé ça très bien.</b> Personne n'a encore ap
   <p>La publication chargée compte <b>sept indices</b>. Décoche des éléments, un par
   un, et regarde le compteur. <br>Pour chacun des trois états du tableau, clique sur <b>Regarder ce que ça révèle</b> pour enregistrer l’observation. <br>Ton but : atteindre <b>zéro indice repéré par le banc</b>, en gardant la photo du jardin.</p>
   <p style="color:var(--sub);font-size:.92em">Commence par retirer le visage. Puis regarde le
-  compteur : tu verras qu'il en reste beaucoup.</p>    <p style="font-size:.92em;color:var(--sub);margin:8px 0"><a href="#etabli">↑ Remonte au banc</a> — c'est le même, et il a gardé ta publication. Une page ne porte qu'un seul banc : deux exemplaires, ce seraient deux instruments qui répondent au même nom.</p>
+  compteur : tu verras qu'il en reste beaucoup.</p>    <p style="font-size:.92em;color:var(--sub);margin:8px 0"><a class="btn club-banc-ouvre" href="#etabli" data-club-dock="releves" aria-haspopup="dialog">🔍 Ouvrir le banc et le tableau ici</a> <span>Ta publication reste la même. Observe le compteur et reporte tes trois relevés sans quitter cette activité.</span></p>
 
   <div class="exo">
 
@@ -3889,6 +3911,74 @@ function affichePreuvesClub(){
   const p = $("preuves-compte-club");
   if(p) p.textContent = "Relevés du tableau : " + ETAPES_CLUB.filter(k => preuvesClub()[k]).length + "/3.";
 }
+
+/* Ressource vivante au point d'usage : on déplace les NŒUDS, on ne copie ni champs, ni mesures.
+   Le moteur Mission conserve leurs références. À la fermeture on rend chaque nœud à sa place
+   et à son état de visibilité exact, sans toucher ni à __exp, ni aux réponses enregistrées. */
+let clubDock = null;
+function ouvrirClubDock(declencheur, avecReleves){
+  const banc = $("etabli"), releve = document.querySelector("#act1 table.releve");
+  if(!banc || (avecReleves && !releve)) return false;
+  const d = document.createElement("dialog");
+  if(typeof d.showModal !== "function" || clubDock) return false;
+  d.id = "club-dock";
+  d.setAttribute("aria-labelledby","club-dock-titre");
+  d.innerHTML = '<header class="club-dock-head"><h2 id="club-dock-titre">Banc du club — observer et relever</h2><span class="club-dock-compte" aria-live="polite"></span><button type="button" class="btn club-dock-fermer">↩ Revenir à la question</button></header><div class="club-dock-grid"><div class="club-dock-instrument"></div><aside class="club-dock-obs"><h3>Mes trois relevés</h3><p>Observe chaque état, clique sur « Regarder ce que ça révèle », puis reporte le compteur. Aucun résultat n’est saisi à ta place.</p></aside></div>';
+  const grid = d.querySelector(".club-dock-grid"), obs = d.querySelector(".club-dock-obs");
+  if(!avecReleves){ obs.hidden = true; grid.classList.add("sans-releves"); }
+  const deplaces = [];
+  function deplacer(noeud, vers){
+    const repere = document.createComment("place du banc du club");
+    noeud.parentNode.insertBefore(repere,noeud);
+    deplaces.push({noeud, repere, cache:noeud.classList.contains("ms-cache"), cacheAttribut:noeud.hidden});
+    noeud.classList.remove("ms-cache");
+    noeud.hidden = false;
+    vers.appendChild(noeud);
+  }
+  let observateur = null;
+  let rendu = false;
+  function restituer(){
+    if(rendu) return;
+    rendu = true;
+    if(observateur) observateur.disconnect();
+    deplaces.forEach(({noeud,repere,cache,cacheAttribut})=>{
+      if(repere.parentNode) repere.parentNode.replaceChild(noeud,repere);
+      noeud.classList.toggle("ms-cache",cache);
+      noeud.hidden = cacheAttribut;
+    });
+    d.remove(); clubDock = null;
+    const retour = declencheur?.isConnected ? declencheur : $("msVerif");
+    if(retour){ try{ retour.focus({preventScroll:true}); }catch(e){} }
+  }
+  function fermer(){ if(d.open) d.close(); restituer(); }
+  document.body.appendChild(d);
+  deplacer(banc,d.querySelector(".club-dock-instrument"));
+  if(avecReleves) deplacer(releve,obs);
+  const compte = d.querySelector(".club-dock-compte");
+  const actualiser = ()=>{ compte.textContent = "Compteur : " + ($("nInd")?.textContent || "0") + " indice(s)"; };
+  actualiser();
+  if(window.MutationObserver && $("nInd")){
+    observateur = new MutationObserver(actualiser);
+    observateur.observe($("nInd"),{childList:true,subtree:true,characterData:true});
+  }
+  d.addEventListener("close",restituer,{once:true});
+  d.addEventListener("cancel",ev=>{ev.preventDefault();fermer();});
+  d.querySelector(".club-dock-fermer").addEventListener("click",fermer);
+  clubDock = {fermer};
+  try{ d.showModal(); d.querySelector(".club-dock-fermer").focus({preventScroll:true}); }
+  catch(e){ restituer(); return false; }
+  return true;
+}
+document.addEventListener("click",ev=>{
+  const lien = ev.target.closest?.("[data-club-dock]");
+  if(!lien || ev.defaultPrevented) return;
+  if(ouvrirClubDock(lien,lien.dataset.clubDock === "releves")){
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    lien.closest("#preuve-club-mission")?.remove();
+  }
+},true);
+["beforeprint","hashchange","popstate"].forEach(nom=>window.addEventListener(nom,()=>clubDock?.fermer(),true));
+
 /* Vérifier en mode Mission ne doit pas noter le questionnaire avant les relevés.
    Ce garde reste local : aucun changement dans le moteur des autres activités. */
 document.addEventListener("click", ev => {
@@ -3907,7 +3997,9 @@ document.addEventListener("click", ev => {
   alerte.textContent = "🔒 " + manque + " ";
   const raccourci = document.createElement("a");
   raccourci.href = "#etabli";
-  raccourci.textContent = "Ouvrir le banc";
+  raccourci.dataset.clubDock = n === "1" ? "releves" : "banc";
+  raccourci.setAttribute("aria-haspopup","dialog");
+  raccourci.textContent = "Ouvrir le banc ici";
   raccourci.addEventListener("click", () => alerte.remove(), {once:true});
   alerte.append(raccourci);
   const pied = bouton.closest(".ms-pied");
