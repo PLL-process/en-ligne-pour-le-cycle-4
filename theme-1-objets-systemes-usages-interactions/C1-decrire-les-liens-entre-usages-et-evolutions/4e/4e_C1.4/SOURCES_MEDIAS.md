@@ -5,7 +5,7 @@ Aucune image de manuel, aucun hotlinking.
 
 | Fichier | Type | Usage pédagogique (règle v2) | Licence | Poids |
 |---|---|---|---|---|
-| `Images/touche_tab.svg` | SVG original (Fable) | image-objet : la touche Tabulation, montrée là où la consigne demande de l'employer (séquence + activité bonus 2FA) | CC0 | ~1 Ko |
+| `Images/touche_tab.svg` | SVG original (Fable) | image-objet : la touche Tabulation, montrée là où la consigne demande de l'employer (séquence) | CC0 | ~1 Ko |
 | `Images/doc_trois_mots_de_passe.svg` | SVG original, dessiné par `_outils/document_qcm.py` (`documents_qcm_4e_C1.4.json`), 21/11/2026 | document de QCM, à lire pour répondre : Trois mots de passe proposés pour le compte d'une console de jeu. A : Kenzo2012, le prénom et l'année de naissance de son propriétaire, 9 caractères. B : Soleil!, 7 caractères. C : cocotier-Pluie-47-banane, 24 caractères. Données simulées, dites sur le document. | CC0 | ~3 Ko |
 | `Images/doc_message_colis.svg` | SVG original, dessiné par `_outils/document_qcm.py` (`documents_qcm_4e_C1.4.json`), 21/11/2026 | document de QCM, à lire pour répondre : Un SMS reçu un dimanche à 7 h 12, données simulées. Expéditeur : un numéro de portable inconnu. Texte : « Votre colis est bloqué. Réglez 1,99 € de frais de livraison avant ce soir : colis-suivi-livraison.top/payer ». Données simulées, dites sur le document. | CC0 | ~3 Ko |
 | `Images/doc_autorisations_lampe.svg` | SVG original, dessiné par `_outils/document_qcm.py` (`documents_qcm_4e_C1.4.json`), 21/11/2026 | document de QCM, à lire pour répondre : Les autorisations demandées par une application de lampe de poche, données simulées : appareil photo et flash ; contacts ; position précise ; micro. Données simulées, dites sur le document. | CC0 | ~3 Ko |
@@ -53,6 +53,8 @@ prise, la prononciation de chaque étape a été relue en phonèmes (`voix.py --
 et les mots anglais sont écrits pour la voix comme ils se disent.
 
 ## La voix des consignes de l'activité bonus 2FA (règle d'or n°379) — 21/12/2026
+
+**Allégement du 21/12/2026** : les blocs 1.a et 3.a de cette page ont été retirés, et leurs 2 boutons avec eux.
 
 Les 2 boutons « 🔊 Écouter » de `activite-bonus-cyber-immersive-2fa.html` (la consigne du 1.a et l'objectif du 3.a — les
 autres consignes de la page sont dessinées par le mode mission, et les 37 exercices « À toi de décider » ont déjà leur

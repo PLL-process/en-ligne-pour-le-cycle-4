@@ -25,26 +25,13 @@ Le 04/11/2026 au soir, les mots de référence de la bête à cornes (« ce sont
 « Les mots de référence », après « Fonction d'usage ou fonction technique » : 33 → 34 questions, 18 → 19 pour 5e_C2.1.
 """
 
-# Le texte de remplacement décrit la figure telle qu'elle est (28/10/2026) : l'ancien citait « les règles de la
-# ville » parmi les interacteurs — ce que la figure elle-même réfute — et « la borne », qui est la station.
-IMG_INT = {
-    "src": "Images/interacteurs_de_la_station.svg",
-    "alt": "Ce qui entre en relation avec la station de vélos : quatre familles d'interacteurs, reliées à la"
-           " station par des flèches à double sens. Les usagers (le cycliste abonné, le touriste de passage,"
-           " l'agent de maintenance) ; les données (l'identifiant de l'abonné, l'état « disponible » du "
-           "vélo, le paiement, le numéro de borne) ; les autres objets (le vélo, le smartphone, le serveur "
-           "de la ville) ; l'environnement (la pluie, le soleil, le sel marin, la température, le trottoir, "
-           "la circulation). Ce n'est pas encore un diagramme pieuvre : c'est la liste, rangée par familles."
-           " Deux rappels : un interacteur est toujours extérieur à l'objet, et une règle de la ville n'en "
-           "est pas un — elle impose une condition.",
-}
-IMG_CHX = {
-    "src": "Images/lire_un_choix_de_conception.svg",
-    "alt": "Tableau à quatre colonnes : ce que j'observe, pourquoi pas autrement, "
-           "l'interacteur concerné, le domaine de conception, avec cinq exemples pris "
-           "sur la station de vélos — dont les pièces remplaçables une par une, qui "
-           "relèvent du développement durable.",
-}
+# 21/12/2026 : la carte des interacteurs et le tableau « lire un choix » donnaient la réponse avant qu'on la cherche
+# (les titres des familles, « la pluie »). Deux documents neutres les remplacent, dessinés par `_outils/document_qcm.py`
+# à partir de `documents_qcm_5e_C2.1.json` : ils donnent les faits, jamais le verdict (n°345).
+IMG_EMPRUNT = {"src": "Images/doc_emprunt_messages.svg",
+               "alt": "Quatre fiches : deux essais pour emprunter le vélo n° 12. Essai 1. Le téléphone envoie l'identifiant de l'abonnement : 4F7-208. Le serveur de la ville répond : autorisé. La borne déverrouille le vélo. Essai 2, même téléphone, même vélo. Le téléphone envoie la demande sans identifiant. Le serveur de la ville répond : refusé. Le vélo reste verrouillé."}
+IMG_RELEVE = {"src": "Images/doc_releve_devant_la_station.svg",
+              "alt": "Quatre fiches, un relevé fait devant la station. L'agent de maintenance ouvre le boîtier et sort un vélo bloqué. La pluie mouille l'écran-lecteur de la borne. Le trottoir porte la station, qui y est vissée. Les vélos ont un cadre bleu ; la borne les verrouille et les libère."}
 
 Q = []
 
@@ -152,8 +139,7 @@ q("C2.1", "Définition", "Un interacteur d'un objet technique, c'est…",
    "Une pièce est à l'intérieur de l'objet : elle en fait partie. Un interacteur est extérieur, et c'est ce qui le définit.",
    "Le concepteur est en relation avec le projet, pas avec l'objet en service. Ce sont les utilisateurs, la pluie ou le réseau qui agissent sur lui une fois installé.",
    "Le lieu est un seul interacteur parmi d'autres, et il n'en épuise pas la liste : le réseau ou l'usager ne sont pas des lieux."],
-  "Un interacteur est toujours EXTÉRIEUR à l'objet.",
-  img=IMG_INT)
+  "Un interacteur est toujours EXTÉRIEUR à l'objet.")
 
 q("C2.1", "Les quatre familles", "Une liste complète d'interacteurs comporte…",
   ["usagers, données, autres objets, environnement",
@@ -170,8 +156,7 @@ q("C2.1", "Les quatre familles", "Une liste complète d'interacteurs comporte…
    "C'est justement le réflexe qui fait manquer les trois quarts de la liste : la pluie, le réseau ou l'identifiant de l'abonné agissent sur la station sans être des personnes.",
    "L'état d'un objet (neuf, usagé, cassé) ne dit rien de sa relation avec l'objet étudié : un trottoir neuf et un trottoir usé sont tous deux le même interacteur.",
    "La distance n'est pas une famille : le serveur de la ville est lointain et pourtant décisif, la couleur du cadre est toute proche et n'est pas un interacteur."],
-  "Usagers, données, autres objets, environnement : les quatre comptent.",
-  img=IMG_INT)
+  "Usagers, données, autres objets, environnement : les quatre comptent.")
 
 q("C2.1", "La famille invisible", "L'identifiant de ton abonnement, que la borne lit pour te "
   "reconnaître, est…",
@@ -180,8 +165,7 @@ q("C2.1", "La famille invisible", "L'identifiant de ton abonnement, que la borne
    "un interacteur de la famille « autres objets »",
    "un détail sans influence sur le fonctionnement"],
   "Un interacteur n'a pas besoin d'être visible ni matériel. Une information venue de l'extérieur "
-  "— identifiant, état « disponible » d'un vélo, confirmation de paiement — entre dans la station, "
-  "y déclenche quelque chose, et en ressort modifiée. C'est la définition même d'un interacteur.",
+  "— identifiant, état « disponible » d'un vélo, confirmation de paiement — entre dans la station et y déclenche quelque chose. Elle est extérieure, et en relation avec la station : c'est bien un interacteur.",
   "Sans l'identifiant, la borne affiche « abonnement non reconnu » et le vélo reste verrouillé : "
   "tout le reste peut fonctionner, le service n'est pas rendu.",
   "Ne compter que ce qui se voit et se touche — et manquer la famille des données.",
@@ -190,22 +174,22 @@ q("C2.1", "La famille invisible", "L'identifiant de ton abonnement, que la borne
    "Une donnée n'est pas un objet : le téléphone est l'objet, l'identifiant qu'il transmet est la donnée. Les deux sont des interacteurs, de familles différentes.",
    "Son influence est décisive et immédiate : c'est elle qui décide si le vélo se déverrouille ou non."],
   "Les données sont des interacteurs. C'est la famille qu'on oublie le plus.",
-  img=IMG_INT)
+  img=IMG_EMPRUNT)
 
 q("C2.1", "Ce qui n'en est pas un", "Parmi ces propositions, laquelle n'est PAS un interacteur de la station ?",
   ["la couleur du cadre des vélos",
    "l'agent de maintenance",
    "la pluie",
    "le trottoir sur lequel la station est fixée"],
-  "La couleur du cadre est une caractéristique de l'objet lui-même. Elle est dedans, pas dehors : "
-  "elle ne peut donc pas être en relation avec lui.",
-  "Comparer : la pluie mouille la borne (relation), la couleur du cadre EST le vélo (pas de relation).",
-  "Confondre une caractéristique de l'objet avec un interacteur.",
+  "La couleur du cadre est une caractéristique du vélo. L'interacteur, c'est le vélo lui-même : sa couleur ne change rien à sa relation avec la station.",
+  "Comparer : la pluie mouille la borne (relation), la couleur du cadre décrit le vélo (pas de relation avec la station).",
+  "Confondre une caractéristique avec un interacteur.",
   ["",
    "L'agent de maintenance ouvre le boîtier et sort les vélos bloqués : il agit sur la station, il est donc bien un interacteur.",
    "La pluie mouille les bornes et peut les bloquer — c'est précisément la panne relevée par le service technique. Elle agit sur l'objet.",
    "La station est fixée au trottoir, et la largeur de ce trottoir limite l'espace disponible : le trottoir la porte et la contraint."],
-  "Une caractéristique de l'objet n'est pas un interacteur.")
+  "Une caractéristique n'est pas un interacteur.",
+  img=IMG_RELEVE)
 
 q("C2.1", "Un interacteur non vivant", "La pluie est un interacteur de la station parce que…",
   ["elle agit sur elle : elle mouille et peut bloquer",
@@ -245,17 +229,17 @@ q("C2.1", "Le réflexe coûteux", "Le réflexe qui fait manquer la moitié de la
   "Presque tous les élèves commencent par les humains, puis ajoutent ce qui se touche. Le remède "
   "est mécanique : passer les quatre familles en revue une par une, et se forcer à trouver deux "
   "entrées dans chacune — surtout dans celle des données, qui ne se voit pas.",
-  "Une première liste typique : « l'usager, le technicien, le vélo, le trottoir ». Deux usagers, "
+  "Une première liste typique : « l'usager, le technicien, le vélo, le smartphone ». Deux usagers, "
   "deux objets, zéro donnée, zéro élément de l'environnement.",
   "Rendre une liste où toutes les entrées sont visibles et matérielles.",
   ["",
    "Il n'y a pas d'excès à craindre de ce côté : les autres objets sont l'une des quatre familles attendues, et ils sont plutôt sous-représentés dans les listes d'élèves.",
    "L'ordre est sans importance : commencer par la pluie est même un bon moyen d'échapper au réflexe des personnes.",
    "Une liste longue n'est pas un défaut si elle est variée ; le défaut serait une liste longue qui répète dix fois la même famille."],
-  "Une liste qui ne contient que du visible est une liste au quart faite.")
+  "Une liste qui ne contient que du visible est une liste à moitié faite.")
 
-q("C2.1", "Ce qui alimente", "Parmi ces interacteurs, lequel ALIMENTE la station ?",
-  ["l'alimentation électrique du mobilier",
+q("C2.1", "Ce qui alimente", "Parmi ces interacteurs, lequel apporte de l'énergie à la station ?",
+  ["le réseau électrique de la ville",
    "le vandalisme et les dégradations",
    "la largeur du trottoir disponible",
    "le riverain qui passe devant la station"],
@@ -307,15 +291,15 @@ q("C2.1", "Changer de lieu", "Installer la même station en Martinique plutôt q
   ["change la liste : certains vont, d'autres viennent",
    "ne change rien du tout : c'est le même objet",
    "ne change que le nombre d'usagers concernés",
-   "supprime les interacteurs de type condition"],
+   "supprime les interacteurs de l'environnement"],
   "L'objet est le même, mais l'environnement ne l'est pas — et c'est l'environnement qui fait la "
   "liste. C'est pourquoi un objet bien conçu ici peut échouer ailleurs.",
-  "En Martinique apparaissent l'air salin, les pluies intenses et le cyclone.",
+  "À Sainte-Luce, il faut compter avec l'air salin, les très fortes pluies et le cyclone.",
   "Recopier une liste d'interacteurs d'un lieu à l'autre.",
   ["",
    "L'objet est identique, mais un interacteur n'appartient pas à l'objet : il appartient à la relation, et la relation change avec le lieu.",
-   "Ce serait ne voir que la nature « personnes ». Le climat, l'air marin et les règles locales changent tout autant, souvent davantage.",
-   "C'est l'inverse : le changement de lieu ajoute des conditions nouvelles, comme le sel marin et le cyclone, qui n'existaient pas là-bas."],
+   "Ce serait ne voir que la famille des usagers. L'environnement change tout autant : le climat, l'air marin.",
+   "C'est l'inverse : au bord de la mer, il faut compter avec l'air salin et le cyclone, que la station n'avait pas prévus."],
   "Changer de lieu, c'est changer d'interacteurs.")
 
 q("C2.1", "Un interacteur martiniquais", "Le cyclone, pour une station installée à Sainte-Luce, est…",
@@ -339,7 +323,7 @@ q("C2.1", "Le sel marin", "En bord de mer, l'air salin est un interacteur parce 
    "modifie la couleur des vélos avec le temps",
    "n'agit que sur les bateaux"],
   "Le sel agit chimiquement sur les matériaux : il transforme l'objet sans que personne n'y touche. "
-  "C'est un interacteur de la nature « condition ».",
+  "C'est un interacteur de la famille « environnement ».",
   "Une vis en acier ordinaire rouille en quelques mois à 200 m du rivage.",
   "Choisir des matériaux sans regarder où l'objet sera installé.",
   ["",
@@ -395,8 +379,7 @@ q("C2.2", "Lire un objet", "Repérer un choix de conception, c'est…",
    "Le jugement esthétique est une opinion personnelle ; le choix de conception est une décision qu'on peut retrouver et justifier, même si l'objet nous déplaît.",
    "Le démontage renseigne sur la structure interne, mais la plupart des choix se lisent sur la forme extérieure, sans rien ouvrir.",
    "Une mesure donne un nombre ; encore faut-il dire pourquoi ce nombre-là plutôt qu'un autre — et c'est cette explication qui est le choix."],
-  "Chaque forme est une décision.",
-  img=IMG_CHX)
+  "Chaque forme est une décision.")
 
 q("C2.2", "La question qui ouvre", "La question qui permet de repérer un choix de conception est…",
   ["pourquoi pas autrement ?",
@@ -463,8 +446,7 @@ q("C2.2", "Retrouver l'interacteur", "La borne est inclinée vers le bas plutôt
    "l'usager, qui voit nettement mieux l'écran",
    "l'agent de maintenance, qui ouvre plus facilement",
    "l'esthétique : la borne est plus jolie ainsi"],
-  "Derrière chaque choix, on peut nommer l'interacteur visé. Ici, une condition — et c'est "
-  "précisément l'interacteur qui a été mal anticipé dans le relevé de panne.",
+  "Derrière chaque choix, on peut nommer l'interacteur visé. Ici, la pluie, un élément de l'environnement — et c'est précisément l'interacteur qui a été mal anticipé dans le relevé de panne.",
   "Bornes bloquées par la pluie : l'inclinaison existait, elle était insuffisante.",
   "Chercher un humain derrière chaque choix.",
   ["",
@@ -472,7 +454,7 @@ q("C2.2", "Retrouver l'interacteur", "La borne est inclinée vers le bas plutôt
    "L'ouverture du boîtier dépend de la visserie et de l'accès, pas de la pente de la face avant.",
    "L'apparence n'explique pas une pente orientée vers le sol : c'est le sens de l'écoulement de l'eau qui la commande."],
   "Derrière un choix, on peut toujours nommer l'interacteur visé.",
-  img=IMG_CHX)
+  img=IMG_CINQ)
 
 q("C2.2", "Un choix pour la maintenance", "Le boîtier qui s'ouvre avec une vis unique répond à…",
   ["l'agent de maintenance, qui intervient vite",
@@ -481,7 +463,7 @@ q("C2.2", "Un choix pour la maintenance", "Le boîtier qui s'ouvre avec une vis 
    "l'esthétique générale du boîtier"],
   "L'ergonomie ne concerne pas que l'utilisateur final : celui qui répare a lui aussi un corps, "
   "des gestes et un temps compté.",
-  "Vingt minutes pour sortir un vélo : c'était le deuxième symptôme du relevé.",
+  "Vingt minutes pour sortir un vélo : c'était le troisième symptôme du relevé.",
   "Oublier que la maintenance est un usage à part entière.",
   ["",
    "Le boîtier reste verrouillé pour le public : rendre la réparation accessible à tous ouvrirait la porte au vandalisme et aux erreurs de manipulation.",
@@ -546,7 +528,8 @@ q("C2.2", "Un gain payé ailleurs", "Ancrer les vélos au sol plutôt qu'à 90 c
    "Aucun choix n'est meilleur partout : celui-ci gagne en encombrement et perd en confort d'usage, ce qui pèse lourd pour les personnes âgées ou chargées.",
    "La sécurité n'est pas ce qui change ici : un ancrage au sol peut être parfaitement sûr, c'est le geste de l'usager qui devient pénible.",
    "Se baisser à chaque prise et à chaque retour est un changement très concret, répété plusieurs fois par jour."],
-  "Nomme le gain ET le prix.")
+  "Nomme le gain ET le prix.",
+  img=IMG_AB)
 
 q("C2.2", "Justifier, pas décrire", "Laquelle de ces phrases explique vraiment un choix de conception ?",
   ["« La borne est inclinée pour que l'eau s'écoule. »",
@@ -590,7 +573,7 @@ q("C2.2", "Transposer", "Pour installer cette station à Sainte-Luce, il faudrai
   ["",
    "La couleur est un ajustement d'intégration, réel mais secondaire : une borne bien assortie qui rouille en six mois reste une borne hors service.",
    "Le dimensionnement de l'offre est une question de service, pas de conception de la borne : il ne change ni les matériaux ni les formes.",
-   "Avoir fait ses preuves à Shenzhen ne prouve rien pour Sainte-Luce, précisément parce que les interacteurs — sel, pluies intenses, cyclone — n'y sont pas les mêmes."],
+   "Avoir fait ses preuves à Shenzhen ne prouve rien pour Sainte-Luce, parce que la station n'avait prévu ni l'air salin, ni les très fortes pluies, ni le cyclone."],
   "On transpose en repartant des interacteurs qui changent.")
 
 # 21/11/2026 (décision de Pascal) : « L'an prochain, on apprendra en plus à… » interrogeait le programme ;
@@ -612,4 +595,4 @@ q("C2.2", "Expliquer sur un autre objet",
 
 assert len(Q) == 34, len(Q)
 assert sum(1 for x in Q if x["c"] == "C2.1") == 19
-assert sum(1 for x in Q if "img" in x) == 8   # 5 → 8 le 17/11/2026 (audit « double regard »)
+assert sum(1 for x in Q if "img" in x) == 7   # 5 → 8 le 17/11/2026 ; 8 → 7 le 21/12/2026 (images qui donnaient la réponse)

@@ -30,7 +30,7 @@ tromper.
 | Séance | Titre | Codes | Durée |
 |---|---|---|---|
 | 1 | Une fonction, trois principes | C1.2 | 40 min |
-| 2 | Collecter, trier, analyser | C1.1 | 45 min |
+| 2 | Collecter, trier, analyser | C1.1 | 40 min + 10 min d’échauffement |
 | 3 | Ranger, et retrouver | C1.4 | 35 min |
 | 4 | Le chemin de la donnée | C1.3 | 35 min |
 | 5 | Protéger, puis répondre | C1.5 · C1.6 | 45 min |

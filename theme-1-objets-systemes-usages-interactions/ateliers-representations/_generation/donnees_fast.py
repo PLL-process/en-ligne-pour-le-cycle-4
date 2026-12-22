@@ -571,7 +571,7 @@ E5 = dict(
            "combien il en reste."),
           ("réutiliser", "confier une nouvelle fonction à une solution déjà présente, au lieu d'ajouter une pièce."),
           ("programme", "la suite d'instructions que suit la carte programmable&nbsp;: c'est lui qui compare et décide.")],
-    intro="<p>Pendant les vacances, la cuve s'est vidée sans que personne le sache, et les plantes ont souffert. La gardienne, "
+    intro="<p>Voici une première version du système&nbsp;: il ne mesure pas encore l'eau de la cuve. <br>Pendant les vacances, la cuve s'est vidée sans que personne le sache, et les plantes ont souffert. La gardienne, "
           "Mme Joseph, demande une <b>nouvelle fonction</b>&nbsp;: <b>«&nbsp;prévenir la gardienne quand la cuve est presque "
           "vide&nbsp;»</b>.</p>"
           "<p>Pour la prévenir, le système doit d'abord <b>savoir</b> combien d'eau reste dans la cuve&nbsp;: aucune branche du FAST ne "

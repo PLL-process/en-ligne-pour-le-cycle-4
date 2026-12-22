@@ -368,7 +368,7 @@ q(C, "La fonction qui manque",
    "un capteur de niveau dans la cuve",
    "arroser les plantes plus souvent",
    "le module Wi-Fi déjà présent au jardin"],
-  "Pour prévenir, le système doit d'abord <b>savoir</b> combien d'eau reste : aucune branche ne le mesure. La fonction s'écrit "
+  "Pour prévenir, le système doit d'abord <b>savoir</b> combien d'eau reste : dans cette première version, aucune branche ne le mesure. La fonction s'écrit "
   "avec un verbe : « mesurer le niveau d'eau de la cuve ».",
   "Pour prévenir quand la batterie du lampadaire est faible, il faut d'abord « mesurer la charge de la batterie ».",
   "Écrire le nom d'un objet dans une case de fonction.",

@@ -21,8 +21,8 @@ cahier des charges. Il s'arrête volontairement là : le « comment » appartien
 
 | Code | Formulation du référentiel (recopiée) | Séance |
 |---|---|---|
-| **4e_C1.1** | Mettre en relation les OST avec leurs usages. | 1 et 4 |
-| **4e_C1.2** | Identifier les avantages et les inconvénients associés aux évolutions technologiques et informatiques. | 3 et 5 |
+| **4e_C1.1** | Mettre en relation les OST avec leurs usages. | 1, 2 et 4 |
+| **4e_C1.2** | Identifier les avantages et les inconvénients associés aux évolutions technologiques et informatiques. | 2, 3, 5 et 6 |
 | **4e_C1.3** | Justifier l'évolution d'un OST pour répondre à l'évolution des besoins. | 4 et 5 |
 
 **Socle** : D1.3 · D2 · D3 · D4. **CRCN 1.3 — traiter des données, niveau 2** ; la trace est le
@@ -37,7 +37,8 @@ elle procède.
 | Séance | Titre | Durée | Production évaluée |
 |---|---|---|---|
 | Billet | Trois réflexes de lecture — **sans note** | 5 min | aiguillage seul |
-| 1 | **Lire avant de calculer** | 45 min | la mesure de la cour + trois lignes sur la nature des chiffres |
+| Échauffement | Les quatre gestes du tableur | 10 min | le classeur enregistré à son nom |
+| 1 | **Lire avant de calculer** | 35 min | la mesure de la cour + trois lignes sur la nature des chiffres |
 | 2 | **Estimer, et dire ce que l'estimation vaut** | 50 min | le ratio, l'estimation, **et l'avertissement en trois points** |
 | 3 | **Comparer sans confondre les périmètres** | 45 min | quatre équivalences avec **leur unité exacte** |
 | 4 | **Du nombre au besoin technique** | 45 min | **cinq exigences vérifiables**, sans aucun composant |
@@ -48,8 +49,9 @@ elle procède.
 ## 🔧 La mesure dans la cour — dix minutes, et elle n'est pas facultative
 
 Relever la température **à l'ombre** puis **en plein soleil**, au même moment. L'écart dépasse
-couramment 10 °C. Un seuil d'alerte à 40 °C se déclencherait donc **tous les jours d'été**, sans le
-moindre feu.
+couramment 10 °C. Un seuil d'alerte à 40 °C se déclencherait donc **presque tous les jours d'été**, sans le
+moindre feu. Au soleil, le thermomètre est chauffé par les rayons : il n'affiche plus la température de l'air. C'est voulu — un capteur
+de feu serait trompé de la même façon.
 
 Sans cette mesure, « croiser deux indices » est une consigne qu'on applique. Avec elle, c'est une
 **conclusion que l'élève a tirée**. Version 🅱 : un relevé est fourni si le thermomètre manque.
@@ -64,9 +66,9 @@ Sans cette mesure, « croiser deux indices » est une consigne qu'on applique. A
 | 504 002 ha · 20 MtCO₂ | UE 2023, **estimation modélisée** | JRC/EFFIS |
 | facteurs d'émission | par km, **par passager-km**, par repas | ADEME Impact CO₂ |
 
-Ratio calculé : **39,68 tCO₂/ha**. Estimation : **≈ 1,98 MtCO₂**. Équivalences : ≈ 14,0 milliards
-de km en voiture, 677 milliards de **passager**-km en TGV, 11,9 milliards de **passager**-km en
-avion, 399 millions de repas avec du bœuf.
+Ratio calculé : **39,68 tCO₂/ha**. Estimation : **≈ 1,98 MtCO₂**. Équivalences : ≈ 13,9 milliards
+de km en voiture, 676 milliards de **passager**-km en TGV, 11,9 milliards de **passager**-km en
+avion, 398 millions de repas avec du bœuf.
 
 ## Où ça résiste
 

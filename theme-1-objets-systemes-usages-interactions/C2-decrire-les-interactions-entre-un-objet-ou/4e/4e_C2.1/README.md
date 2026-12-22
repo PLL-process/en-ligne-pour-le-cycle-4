@@ -28,7 +28,7 @@ dans le gabarit maison (`build_qcm.py`). Une seule source de vérité, un seul g
 
 ## Le résultat que les données produisent toutes seules
 
-L'étape la plus longue en **moyenne** est « choisir » — **40 s** — et **personne ne s'en plaint**.
+L'étape la plus longue en **moyenne** est « choisir » — **40 s** — et **les avis sont partagés** (Wang, Ma).
 L'étape dont parlent trois verbatims sur douze est « déverrouiller » : **29 s** de moyenne, mais
 **83 s** pour les **9 retraits sur 30** qui ont demandé une reprise.
 

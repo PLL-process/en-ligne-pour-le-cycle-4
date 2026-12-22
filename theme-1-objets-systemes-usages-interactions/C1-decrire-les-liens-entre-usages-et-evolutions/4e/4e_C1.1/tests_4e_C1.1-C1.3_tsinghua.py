@@ -2,7 +2,7 @@
 """Suite de tests du lot 4e_C1.1 à C1.3 — Tsinghua, concevoir avant de connecter.
 
 Ne sont déclarés dans le rapport que les tests présents ici et réellement
-exécutés. Deux fichiers sont couverts : la séquence (48 contrôles) et le QCM
+exécutés. Deux fichiers sont couverts : la séquence (60 contrôles) et le QCM
 (17 contrôles).
 
 PÉRIMÈTRE (règle d'or n°47) — ce que cette suite vérifie :
@@ -66,10 +66,10 @@ BON={"be_1":"seulement si elles ont la même unité",
  "a4_3":"une solution, pas une exigence",
  "a4_4":"parce qu'un opérateur doit vérifier l'alerte",
  "a4_5":"faux : un capteur en panne ne transmet rien non plus"}
-TXT={"a1_mesure":"À l'ombre du préau j'ai relevé 29,4 °C et en plein soleil 41,8 °C, au même moment. L'écart est de 12,4 °C. Avec un seuil d'alerte à 40 °C, le système se déclencherait tous les jours d'été dans notre cour, alors qu'il n'y a aucun feu : ce serait une fausse alerte permanente.",
+TXT={"a1_mesure":"À l'ombre du préau j'ai relevé 29,4 °C et en plein soleil 41,8 °C, au même moment. L'écart est de 12,4 °C. Avec un seuil d'alerte à 40 °C, le système se déclencherait presque tous les jours d'été dans notre cour, alors qu'il n'y a aucun feu : ce serait une fausse alerte permanente.",
  "a1_just":"50 000 ha est un cumul depuis le 1er janvier, annoncé comme un minimum ; son unité est l'hectare.\n32 feux est un état instantané, le nombre de feux en cours à ce moment ; c'est un effectif.\n50 % est une proportion, la part des départs de feu liés à une imprudence.\nOn ne peut pas les additionner parce que ce ne sont pas la même unité ni la même nature de grandeur.",
  "a2_estim":"Ratio : 20 000 000 ÷ 504 002 ≈ 39,68 tonnes de CO2 par hectare.\nEstimation : 50 000 × 39,68 ≈ 1,98 million de tonnes.\nAttention : ce ratio est un proxy calculé pour l'Union européenne en 2023, donc un autre territoire et une autre année. Il ne tient pas compte du type de végétation, de l'humidité, de la sévérité du feu ni du devenir du carbone.\nCe résultat ne doit pas être présenté comme une mesure officielle des émissions françaises de 2026.",
- "a3_equiv":"Voiture : environ 14,0 milliards de km. Question : le facteur inclut-il la fabrication du véhicule ?\nTGV : environ 677 milliards de passager-km. Question : compare-t-on un véhicule-km ou un passager-km ?\nAvion : environ 11,9 milliards de passager-km. Question : les traînées de condensation sont-elles incluses ?\nRepas : environ 399 millions de repas. Question : un repas type représente-t-il tous les régimes ?",
+ "a3_equiv":"Voiture : environ 13,9 milliards de km. Question : le facteur inclut-il la fabrication du véhicule ?\nTGV : environ 676 milliards de passager-km. Question : compare-t-on un véhicule-km ou un passager-km ?\nAvion : environ 11,9 milliards de passager-km. Question : les traînées de condensation sont-elles incluses ?\nRepas : environ 398 millions de repas. Question : un repas type représente-t-il tous les régimes ?",
  "a4_exig":"Le système doit signaler un départ de feu en moins de 10 minutes après son début.\nLe système doit confirmer par au moins 2 indices indépendants avant d'émettre une alerte.\nLe système doit transmettre une alerte horodatée et localisée à au moins 5 km depuis une zone sans réseau.\nLe système doit fonctionner 6 mois sans intervention.\nLe système doit permettre à un opérateur de vérifier et d'annuler une alerte avant l'engagement des secours."}
 # Les exercices insérés en séance 5 (ateliers des représentations) : les bonnes réponses sont
 # lues dans leur définition, embarquée dans la page — le banc suit l'exercice si son rédacteur le
@@ -189,7 +189,7 @@ async def tester_sequence(p):
     r.append(("une exigence nommant un composant est refusée, et la raison est dite", "c'est une solution" in t4))
     # l'oubli de « passager-km » est refusé et nommé
     await pg.evaluate("""()=>{const e=document.getElementById('a3_equiv');
-      e.value="Voiture : 14,0 milliards de km. Question : fabrication incluse ?\\nTGV : 677 milliards de km. Question : et alors ?\\nAvion : 11,9 milliards de km. Question : trainees ?\\nRepas : 399 millions de repas. Question : regimes ?";
+      e.value="Voiture : 13,9 milliards de km. Question : fabrication incluse ?\\nTGV : 676 milliards de km. Question : et alors ?\\nAvion : 11,9 milliards de km. Question : trainees ?\\nRepas : 398 millions de repas. Question : regimes ?";
       e.dispatchEvent(new Event('input',{bubbles:true}));}""")
     await pg.click("#tab-s3"); await pg.click("[data-check='3']")
     t3=await pg.evaluate("document.getElementById('fb3').textContent")
@@ -198,6 +198,19 @@ async def tester_sequence(p):
         e.dispatchEvent(new Event('input',{bubbles:true}));});}""", {"a3_equiv":TXT["a3_equiv"],"a4_exig":TXT["a4_exig"]})
     for n in (3,4):
         await pg.click("#tab-s%d"%n); await pg.click(f"[data-check='{n}']")
+    # un calcul exact, écrit autrement que dans le corrigé, est accepté ; un calcul faux ne l'est pas (21/12/2026)
+    for nom, v, attendu in (("en entier", ("13 943 661 972","675 767 918 089","11 856 287 425","398 390 342"), True),
+                            ("arrondis au plus juste", ("13,94 milliards de","675,8 milliards de","11,86 milliards de","398,4 millions de"), True),
+                            ("sans le mot « milliards »", ("13,9","676","11,9","398"), True),
+                            ("en puissances de dix", ("1,39 × 10^10","6,76×10¹¹","1,19e10","3,98 × 10^8"), True),
+                            ("faux d'un facteur mille", ("13,94 millions de","675,8 millions de","11,86 millions de","398,4 milliers de"), False)):
+        await pg.evaluate("""(v)=>{const e=document.getElementById('a3_equiv');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));}""",
+            "Voiture : %s km. Fabrication ?\nTGV : %s passager-km. Véhicule ou passager ?\nAvion : %s passager-km. Traînées ?\nRepas : %s repas. Quel régime ?" % v)
+        await pg.click("#tab-s3"); await pg.click("[data-check='3']")
+        r.append(("équivalences %s : %s" % (nom, "acceptées" if attendu else "refusées"),
+                  ("ok" in (await pg.evaluate("document.getElementById('fb3').className")).split()) == attendu))
+    await pg.evaluate("""(v)=>{const e=document.getElementById('a3_equiv');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));}""", TXT["a3_equiv"])
+    await pg.click("[data-check='3']")
     prog=await pg.evaluate("document.getElementById('progTxt').textContent")
     r.append(("progression 6/6, onglets des séances 5 et 6 cochés", prog.strip().startswith("6 / 6")
               and "✔" in await pg.inner_text("#done-s5") and "✔" in await pg.inner_text("#done-s6")))

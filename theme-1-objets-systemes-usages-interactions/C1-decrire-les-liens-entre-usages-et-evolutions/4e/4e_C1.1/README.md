@@ -17,7 +17,7 @@ sont hétérogènes, les périmètres sont incompatibles. C'est précisément ce
 
 | Séance | Titre | Durée |
 |---|---|---|
-| 1 | **Lire avant de calculer** — et une mesure dans la cour | 45 min |
+| 1 | **Lire avant de calculer** — billet, échauffement au tableur, et une mesure dans la cour | 5 + 10 + 35 min |
 | 2 | **Estimer, et dire ce que l'estimation vaut** | 50 min |
 | 3 | **Comparer sans confondre les périmètres** | 45 min |
 | 4 | **Du nombre au besoin technique** | 45 min |
@@ -37,7 +37,7 @@ d'étapes dont **chacune ajoute une incertitude qu'aucune ne retire**.
 ## 🔧 Une mesure dans la cour, en dix minutes
 
 Relever la température à l'ombre puis au soleil. L'écart dépasse 10 °C : un seuil d'alerte à 40 °C
-se déclencherait donc **tous les jours d'été**, sans le moindre feu. Sans cette mesure, « croiser
+se déclencherait donc **presque tous les jours d'été**, sans le moindre feu. Sans cette mesure, « croiser
 deux indices » est une consigne ; avec elle, c'est une conclusion de l'élève.
 
 ## Deux refus argumentés

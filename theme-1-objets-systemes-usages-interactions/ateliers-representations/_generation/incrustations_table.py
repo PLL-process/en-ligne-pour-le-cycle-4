@@ -14,11 +14,11 @@ INCRUSTATIONS = [
          sequence=C2 + "5e/5e_C2.1/sequence_5e_C2_shenzhen_station_velos.html",
          remplacer=('<h4>c) Ta liste</h4>', '<li>«&nbsp;8. ____ (environnement).&nbsp;»</li>\n    </ul></details>\n'),
          balise="h4", balise_exo="h5",
-         titre="c) Le diagramme pieuvre d'un autre objet&nbsp;: le vélo-cargo",
+         titre="Le diagramme pieuvre d'un autre objet&nbsp;: le vélo-cargo",
          intro="La liste de la station est faite, famille par famille. À toi maintenant, sur un autre objet&nbsp;: "
                "un <b>vélo-cargo</b>. Tu vas lister ce qui l'entoure, puis compléter son schéma — le <b>diagramme des "
                "interacteurs extérieurs</b>, qu'on appelle aussi le <b>diagramme pieuvre</b>. Deux exercices, environ "
-               "un quart d'heure&nbsp;; chacun se vérifie tout seul et a sa correction complète.",
+               "vingt minutes&nbsp;; chacun se vérifie tout seul et a sa correction complète.",
          suite="un exercice pour classer ses interacteurs, un autre sur ses choix de conception, et le QCM (questionnaire à choix multiples) de l'atelier"),
     dict(id="pv-4e-hangzhou",
          # 22/11/2026 (chantier 2 du thème 1, la charge de lecture) : rangé sous son résumé, à sa place

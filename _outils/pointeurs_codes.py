@@ -145,7 +145,7 @@ POINTEURS = {
  "4e_C3.2": (C3 + "/4e/4e_C3.2", "../4e_C3.1/sequence_4e_C3.1-C3.3_hangzhou.html",
              "Séquence 4e — Hangzhou, quelle flotte de vélos pour la ville ?",
              "L'activité 2 rapporte l'incidence au service rendu — des grammes par kilomètre, "
-             "calculés au tableur — et montre que le classement se déplace selon la base "
+             "calculés au tableur — et montre que l'écart se déplace selon la base "
              "retenue.", True),
  "4e_C3.3": (C3 + "/4e/4e_C3.3", "../4e_C3.1/sequence_4e_C3.1-C3.3_hangzhou.html",
              "Séquence 4e — Hangzhou, quelle flotte de vélos pour la ville ?",

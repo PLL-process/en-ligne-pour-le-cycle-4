@@ -53,9 +53,9 @@ phrase par la classe vaut mieux que dix exercices de plus.
 
 ## CRCN — observable, tracé, justifié
 
-**1.3 Traiter des données, niveau 2.** L'élève saisit les résultats dans un tableur, insère une
-colonne d'indicateur calculée **par formule**, trie les solutions, puis filtre celles qui
-respectent les quatre exigences. La trace est le classeur, formules visibles.
+**1.3 Traiter des données, niveau 2.** L'élève ouvre les données dans un tableur, filtre les solutions
+qui respectent les quatre exigences, insère une colonne d'indicateur calculée **par formule**, puis trie
+les solutions. La trace est le classeur, formules visibles.
 
 Utiliser un ordinateur n'est pas une compétence : la compétence est prouvée par les calculs, les
 tris et les traces conservées (règle d'or n°7).

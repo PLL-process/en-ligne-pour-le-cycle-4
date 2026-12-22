@@ -39,7 +39,7 @@ le relevé écrit, l'arborescence proposée, la publication rédigée.
 |---|---|---|---|
 | Billet | Vérifier ses trois outils — **sans note** | 5 min | aiguillage seul |
 | 1 | Une fonction, trois principes | 40 min | principe retenu, deux raisons chiffrées, **et ce qu'on accepte de perdre** |
-| 2 | Collecter, trier, analyser | 45 min | les quatre anomalies **et** les deux moyennes |
+| 2 | Collecter, trier, analyser | 40 min + 10 min d’échauffement | les quatre anomalies **et** les deux moyennes |
 | 3 | Ranger, et retrouver | 35 min | arborescence renommée **et** trois règles de nommage |
 | 4 | Le chemin de la donnée | 35 min | les quatre étages **et** qui écrit à chacun |
 | 5 | Protéger, puis répondre | 45 min | trois mesures, puis la publication et **ce qu'elle écarte** |
@@ -74,7 +74,7 @@ Elles ne sont pas là pour piéger : chacune enseigne une famille d'erreur diff�
 Moyenne avec : **27,4**. Sans : **25,2**. Moins de 5 % des lignes déplacent le résultat de 9 %.
 
 Et un fait pédagogique qui n'est pas une anomalie : mardi et jeudi à 7 h, **66,8 et 68,8** contre
-26-28 les autres jours. C'est le pic qui sert la séance 5.
+26 à 32 les autres jours (28 en moyenne). C'est le pic qui sert la séance 5.
 
 ## Où ça résiste
 

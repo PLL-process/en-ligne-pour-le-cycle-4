@@ -50,7 +50,7 @@ d'aléa, avec une graine.
 
 L'intention est dans les chiffres : 8 abandons sur 40 — « un sur cinq », exact — mais **0 % chez les
 habitués**, 43 % chez les touristes, 50 % chez les personnes âgées. Et 77 s de durée moyenne, quand
-l'habitué met 41 s et la personne âgée 123 s.
+les habitués mettent 41 s en moyenne et les personnes âgées 123 s.
 
 `verbatims_usagers_pekin_simules.csv` — 8 verbatims, dont un en **anglais approximatif** (le
 touriste). Le langage naturel de la 4e revient, mais il n'est plus le point de départ : il est une
@@ -58,7 +58,7 @@ source parmi d'autres.
 
 `incidents_maintenance_pekin_simules.csv` — 3 incidents, dont celui qui porte l'activité 3 : la
 borne **encaisse puis échoue à imprimer**. Ce n'est pas l'organe qui est fautif, c'est **l'ordre des
-opérations** — et cela, seul un algorigramme le montre.
+opérations** — et cela, c'est un algorigramme qui le montre, avec ses tests.
 
 ## Polices
 
@@ -83,4 +83,6 @@ Pour les redessiner : `python3 _outils/document_qcm.py documents_qcm_3e_C2.1.jso
 |---|---|---|---|---|
 | `Images/doc_abandons_par_profil.svg` | Tableau de cinq profils d'usagers, avec le nombre d'usagers observés et le nombre d'abandons. Habitués : 14 usagers, 0 abandon. Occasionnels : 9 usagers, 1 abandon. Avec poussette : 4 usagers, 1 abandon. Touristes : 7 usagers, 3 abandons. Personnes âgées : 6 usagers, 3 abandons. | SVG original, dessiné par `_outils/document_qcm.py` à partir de `documents_qcm_3e_C2.1.json` — Claude (Fable 5.2), pour ce dépôt, 21/11/2026. Les nombres sont ceux du fichier de données simulées du lot. | CC0 1.0 | QCM, question 2 |
 | `Images/doc_abandons_par_etape.svg` | Cinq barres, une par étape de l'achat, avec le nombre d'abandons. Approcher la borne : 0. Choisir la langue : 1. Choisir le titre : 4. Payer : 2. Récupérer le titre : 1. | SVG original, dessiné par `_outils/document_qcm.py` à partir de `documents_qcm_3e_C2.1.json` — Claude (Fable 5.2), pour ce dépôt, 21/11/2026. Les nombres sont ceux du fichier de données simulées du lot. | CC0 1.0 | QCM, question 5 |
+| `Images/doc_quatre_idees.svg` | Un tableau : quatre idées pour la borne, en lignes ; le coût, l'effet et le délai, en colonnes. Boutons fixes : coût faible, effet fort, délai court. Plan en images : coût moyen, effet fort, délai moyen. Test du papier : coût faible, effet nul, délai court. Bornes neuves : coût élevé, effet inconnu, délai long. | SVG original, dessiné par `_outils/document_qcm.py` à partir de `documents_qcm_3e_C2.1.json` — Claude (Opus 5.6), pour ce dépôt, 21/12/2026. Données simulées, reprises du corrigé des trois autres modes. | CC0 1.0 | QCM, question 12 |
+| `Images/doc_trois_personnes.svg` | Trois fiches. Le technicien de maintenance peut réparer et régler la borne ; il a du temps, à l'atelier. L'élue qui vote le budget peut financer ou refuser ; elle a quelques minutes. L'usager debout dans la station peut changer sa façon de faire ; il a trois secondes. | SVG original, dessiné par `_outils/document_qcm.py` à partir de `documents_qcm_3e_C2.1.json` — Claude (Opus 5.6), pour ce dépôt, 21/12/2026. Informations reprises de `Images/trois_destinataires.svg`. | CC0 1.0 | QCM, question 19 |
 | `Films/pekin_pieces.mp4` · `.webm` · `.fr.vtt` ; `Images/pekin_pieces.jpg` (affiche = dernière image, n°176) | Le film « pièce par pièce » de l'objet 3D : l'image fixe de la vue 3D (`Images/pekin_3d_affiche.png`), recadrée ; un anneau entoure chaque pièce à son tour, le bandeau et la voix disent son numéro et son nom ; numéros touchables (n°392) | Montage original de ce dépôt avec Manim Community (licence MIT), `_outils/film_2d/piece_par_piece.py` et `objets.py` ; voix Piper « fr_FR-siwis-medium », `_generation/voix_objet3d_pekin/` | Image CC0 de ce dépôt ; voix entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0 ; prises du 20/12/2026, validées par Pascal (consigne du 20/12/2026, 10 h 16). |

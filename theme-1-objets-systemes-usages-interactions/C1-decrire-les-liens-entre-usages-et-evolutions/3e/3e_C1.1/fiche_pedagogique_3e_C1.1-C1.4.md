@@ -1,7 +1,7 @@
 # Fiche pédagogique — 3e_C1.1 à C1.4 · « Tsinghua : robots, drones et IA face aux feux »
 
 **Niveau** 3e · **Thème 1** Objets, systèmes techniques, usages et interactions
-**Durée** 5 séances de 55 min — **265 min** d'activités pour 275 disponibles depuis le 17/09/2026 (250 auparavant), marge de service de 10 min comprise. Séance par séance : **S1** billet 5 + activité 1 50 = 55 · **S2** 50 · **S3** 50 · **S4** activité 4 45 + transfert 10 = 55 · **S5** activité 5 40 + billet de sortie 5 + bilan 10 = 55. Historique : l'activité 5 était annoncée à 50 min, soit 60 avec le bilan dans un créneau de 55 (audit du 08/09) ; ramenée à 45, puis à **40 le 22/11/2026**, quand le billet de sortie (5 min) est entré dans la séance 5 sans qu'on reprenne sa durée (audit hebdomadaire #867, règle n°23) : deux argumentaires de 6 à 8 lignes tiennent en 40 min, le Bonus reste aux rapides.
+**Durée** 5 séances de 55 min — **273 min** pour 275 disponibles depuis le 21/12/2026, les quatre reprises de 3 min comprises. Séance par séance : **S1** billet 5 + activité 1 50 = 55 · **S2** reprise 3 + gestes du tableur 12 + activité 2 40 = 55 · **S3** reprise 3 + 50 = 53 · **S4** reprise 3 + activité 4 42 + transfert 10 = 55 · **S5** reprise 3 + activité 5 37 + billet de sortie 5 + bilan 10 = 55. Historique : l'activité 5 était annoncée à 50 min, soit 60 avec le bilan dans un créneau de 55 (audit du 08/09) ; ramenée à 45, puis à **40 le 22/11/2026**, quand le billet de sortie (5 min) est entré dans la séance 5 sans qu'on reprenne sa durée (audit hebdomadaire #867, règle n°23) : deux argumentaires de 6 à 8 lignes tiennent en 40 min, le Bonus reste aux rapides.
 **Objet-fil** un système robotique d'aide à la lutte contre les feux de végétation
 
 ## Compétences visées (formulations du référentiel, BO n°9 du 29 février 2024)
@@ -35,7 +35,7 @@ quoi instruire la question sans se laisser abuser par un chiffre.
 | Séance | Titre | Production attendue |
 |---|---|---|
 | Billet | Trois réflexes de lecture — sans note | 3 réponses, et un aiguillage |
-| 1 | Ce qui a changé, et ce qui a rompu | les trois régimes, leur métier, et où est la rupture — puis trois métiers (camion, avion, canne en Martinique) lus et discutés, avec une réponse de quelques mots par ligne : déjà fait, en cours ou freiné, et qui décide (+5 min) |
+| 1 | Ce qui a changé, et ce qui a rompu | les trois régimes, leur métier, et où il y a rupture — puis trois métiers (camion, avion, canne en Martinique) lus et discutés, avec une réponse de quelques mots par ligne : déjà fait, en cours ou freiné, et qui décide (+5 min) |
 | 2 | Ce que les données permettent d'affirmer | 4 lignes de matrice, chacune justifiée par l'accord manquant |
 | 3 | Un proxy, et sa critique | ratio, estimation, équivalence, **avertissement méthodologique** |
 | 4 | Ce qui ne se convertit pas | 3 raisons de fragilité + la phrase d'incommensurabilité |
@@ -90,13 +90,13 @@ techniques sur la société). Chaque domaine est adossé à une production nomm�
 
 **1.3 Traiter des données**, niveau 2 consolidé. Action observable : importer un CSV, insérer des
 colonnes, saisir des statuts, filtrer, convertir des unités, écrire des formules, calculer des
-taux. Trace : fichier transformé, matrice de comparabilité, conclusion méthodologique.
+taux. Trace : fichier avec la colonne `accord_manquant`, matrice de comparabilité, conclusion méthodologique.
 *Utiliser un ordinateur n'est pas une compétence : la preuve est dans les transformations et les
 traces.*
 
 ## Ressources du lot
 
-Séquence · QCM de 34 questions (11 illustrées) · deux synthèses · trois corrigés graphiques CC0 · le schéma de l'expérience de Herschel (CC0) ·
+Séquence · QCM de 34 questions (8 avec un document à lire, `documents_qcm_3e_C1.1.json`) · deux synthèses · trois corrigés graphiques CC0 · le schéma de l'expérience de Herschel (CC0) ·
 le jeu de données public et sourcé · la suite de tests.
 
 ## Billet de sortie (ajouté le 21/11/2026, règle d'or n°330)
@@ -115,5 +115,5 @@ La correction est dans la page, repliée, avec ses contre-exemples. Aucun bouton
 - En tête des séances 2, 3, 4 et 5 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
   précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
   renvoie à l'activité à relire. La reprise ne valide rien.
-- Séance 4 : l'activité 4 passe de 45 à 42 minutes ; séance 5 : l'activité 5 passe de 40 à 37 minutes. Les séances 2 et 3 (50 minutes) gardent la place des 3 minutes.
+- Séance 4 : l'activité 4 passe de 45 à 42 minutes ; séance 5 : l'activité 5 passe de 40 à 37 minutes. La séance 3 (50 minutes) garde la place des 3 minutes. Depuis le 21/12/2026, la séance 2 compte l'échauffement au tableur : reprise 3 + gestes 12 + activité 2 40 = 55 ; l'activité 2 passe de 50 à 40 minutes.
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».

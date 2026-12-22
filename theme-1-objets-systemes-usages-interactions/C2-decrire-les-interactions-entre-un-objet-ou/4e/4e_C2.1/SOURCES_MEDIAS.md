@@ -44,7 +44,7 @@ concernée et ressenti dominant. Deux particularités assumées, toutes deux pé
 une colonne `reprise_necessaire`. Les valeurs sont construites pour qu'un **résultat
 contre-intuitif** apparaisse tout seul :
 
-- l'étape la plus longue en **moyenne** est « choisir » (40 s), et **aucun verbatim ne s'en plaint** ;
+- l'étape la plus longue en **moyenne** est « choisir » (40 s), et **les avis y sont partagés** ;
 - l'étape dont parlent **trois verbatims sur douze** est « déverrouiller » (29 s de moyenne
   seulement), mais elle monte à **83 s** pour les **9 retraits sur 30** qui ont demandé une reprise.
 
@@ -79,8 +79,9 @@ Pour les redessiner : `python3 _outils/document_qcm.py documents_qcm_4e_C2.1.jso
 
 | Fichier | Ce qu'il montre | Provenance | Droits | Où |
 |---|---|---|---|---|
-| `Images/doc_six_familles_questions.svg` | Six fiches, une par famille d'exigences, avec la question que chacune pose. Sécurité : quelqu'un peut-il se blesser ou être mis en danger ? Incidences environnementales : que coûte l'objet en matière et en énergie, sur sa durée de vie ? Formes et fonctions : la forme sert-elle ce que l'objet doit faire ? Ergonomie : le corps et les gestes sont-ils respectés ? Qualité : l'objet fait-il toujours ce qu'il annonce ? Fiabilité : combien de fois sur cent l'objet échoue-t-il ? | SVG original, dessiné par `_outils/document_qcm.py` à partir de `documents_qcm_4e_C2.1.json` — Claude (Fable 5.2), pour ce dépôt, 21/11/2026. Les nombres sont ceux du fichier de données simulées du lot. | CC0 1.0 | QCM, questions 19, 20, 22 et 23 |
-| `Images/doc_parcours_cinq_etapes.svg` | Cinq fiches, dans l'ordre du parcours. 1. Arriver : s'approcher de la borne et lire l'écran. 2. Identifier : présenter sa carte ou son téléphone. 3. Choisir : parcourir la liste des vélos disponibles. 4. Déverrouiller : attendre le déverrouillage du point d'ancrage. 5. Partir : sortir le vélo de son ancrage. | SVG original, dessiné par `_outils/document_qcm.py` à partir de `documents_qcm_4e_C2.1.json` — Claude (Fable 5.2), pour ce dépôt, 21/11/2026. Les libellés des étapes sont ceux de `donnees_parcours_borne_hangzhou_simulees.csv`. | CC0 1.0 | QCM, question 1 |
+| `Images/doc_six_familles_questions.svg` | Six fiches, une par famille d'exigences, avec la question que chacune pose. Sécurité : quelqu'un peut-il se blesser ou être mis en danger ? Incidences environnementales : que coûte l'objet en matière et en énergie, sur sa durée de vie ? Formes et fonctions : la forme sert-elle ce que l'objet doit faire ? Ergonomie : le corps et les gestes sont-ils respectés ? Qualité : l'objet fait-il toujours ce qu'il annonce ? Fiabilité : combien de fois sur cent l'objet échoue-t-il ? | SVG original, dessiné par `_outils/document_qcm.py` à partir de `documents_qcm_4e_C2.1.json` — Claude (Fable 5.2), pour ce dépôt, 21/11/2026. Les nombres sont ceux du fichier de données simulées du lot. | CC0 1.0 | QCM, questions 19, 20, 22 et 23 ; séquence, activité 4 |
+| `Images/doc_parcours_cinq_etapes.svg` | Cinq fiches, dans l'ordre du parcours. 1. Arriver : s'approcher de la borne et lire l'écran. 2. Identifier : présenter sa carte ou son téléphone. 3. Choisir : parcourir la liste des vélos disponibles. 4. Déverrouiller : attendre le déverrouillage du point d'ancrage. 5. Partir : sortir le vélo de son ancrage. | SVG original, dessiné par `_outils/document_qcm.py` à partir de `documents_qcm_4e_C2.1.json` — Claude (Fable 5.2), pour ce dépôt, 21/11/2026. Les libellés des étapes sont ceux de `donnees_parcours_borne_hangzhou_simulees.csv`. | CC0 1.0 | QCM, questions 1 et 7 |
+| `Images/doc_durees_par_etape.svg` | Les durées des cinq étapes du retrait, sur 30 retraits simulés. Durée moyenne : arriver 8 s, identifier 14 s, choisir 40 s, déverrouiller 29 s, partir 13 s. Durée la plus longue : arriver 14 s, identifier 27 s, choisir 62 s, déverrouiller 83 s, partir 23 s. | SVG original, dessiné par `_outils/document_qcm.py` à partir de `documents_qcm_4e_C2.1.json` — Claude (Opus 5.6), pour ce dépôt, 21/12/2026. Les nombres sont ceux du fichier de données simulées du lot. | CC0 1.0 | QCM, question « Lire le graphique » |
 
 ## Essais prédits (05/12/2026)
 

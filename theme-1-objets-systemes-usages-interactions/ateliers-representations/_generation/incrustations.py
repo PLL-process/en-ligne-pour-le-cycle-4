@@ -144,7 +144,8 @@ def section(inc, niveau=None):
     i_cours = None
     if inc.get("cours", True):
         i_cours = len(h)
-        h.append(moteur.bloc_cours(at, niv, moteur.rel(d, build.synthese_eleve(at)), niveau=sous))
+        h.append(moteur.bloc_cours(at, niv, moteur.rel(d, build.synthese_eleve(at)), niveau=sous,
+                                   cle=inc["cours"] if isinstance(inc.get("cours"), str) else None))
     # numérotés dans l'ordre du bloc inséré (1, 2…), pas dans celui de l'atelier : la séquence lit « Exercice 1 », « Exercice 2 »
     # `premier_numero` (facultatif, 1 par défaut) : quand deux blocs se suivent dans la même activité, le second
     # continue la numérotation du premier (« Exercice 2 », « Exercice 3 ») au lieu de repartir à 1.

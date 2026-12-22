@@ -50,7 +50,7 @@ PAGE = ICI / "sequence-numerique-societe-economie-environnement-sante.html"
 
 MODELE = "\n".join([
     "Le smartphone est une bonne chose pour la société, à condition de savoir ce qu'il coûte.",
-    "Il a fait naître des métiers, comme gérer une boutique en ligne, et il garde le contact avec ses proches.",
+    "Il a fait naître des métiers, comme gérer une boutique en ligne, et il aide à garder le contact avec ses proches.",
     "Cependant, tout ce qu'on y fait laisse des traces : une photo publiée sans accord peut exposer la vie privée d'un ami.",
     "Il coûte aussi à l'environnement, surtout par sa fabrication : selon l'étude de l'ADEME et de l'Arcep, "
     "le numérique pesait 4,4 % de l'empreinte carbone de la France en 2022.",

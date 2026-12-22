@@ -50,7 +50,7 @@ Trois séances de 55 min. **145 min annoncés pour 165 disponibles.**
 
 En 5e, comparer n'est pas classer. La séquence installe **le critère qui tranche** : à Sainte-Luce,
 la résistance à la corrosion (embruns) et la distance d'arrêt sous la pluie (descentes) pèsent plus
-que la masse ou le prix. Le même tableau, lu pour un collège de montagne sèche, donnerait un autre
+que la masse ou le prix. Le même tableau, lu pour un collège de plaine sèche, donnerait un autre
 gagnant — et c'est **la leçon**, pas un détail.
 
 ### Règle n°58 — le réel n'est pas un bonus

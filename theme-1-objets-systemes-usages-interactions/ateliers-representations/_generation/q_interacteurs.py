@@ -80,14 +80,14 @@ q(C, "Un objet ou une donnée",
   "Ce qu'on touche : un objet. Ce qu'on lit : une donnée.")
 
 q(C, "La bête à cornes dans la pieuvre",
-  "La bête à cornes du vélo-cargo dit : utilisatrice, Léa ; matière d'œuvre, ses enfants ; fonction, les transporter. Dans le diagramme pieuvre, que devient-elle ?",
+  "La bête à cornes du vélo-cargo dit : utilisatrice, Léa ; matière d'œuvre, ses enfants et ses courses ; fonction, les transporter. Dans le diagramme pieuvre, que devient-elle pour les enfants ?",
   ["la fonction principale FP1, de l'utilisatrice à la matière d'œuvre",
    "une fonction contrainte FC1, du vélo-cargo vers Léa et elle seule",
    "une bulle de plus, posée au centre à côté du vélo-cargo lui-même",
    "rien : la bête à cornes et la pieuvre parlent de choses sans lien"],
   "La FP1 part de l'<b>utilisateur</b> (« à qui ? », Léa), passe par l'objet, arrive à la <b>matière d'œuvre</b> (« sur "
   "quoi ? », les enfants), et sa phrase dit la <b>fonction</b> : « permettre à Léa de transporter ses enfants ». Elle décrit la "
-  "<b>fonction d'usage</b>.",
+  "<b>fonction d'usage</b>. La FP2 fait de même pour les courses.",
   "Lampadaire : à qui ? les piétons ; sur quoi ? la rue ; but : l'éclairer la nuit → FP1 : permettre aux piétons de voir la rue la nuit.",
   "Croire que la bête à cornes et la pieuvre sont deux exercices sans rapport.",
   ["",

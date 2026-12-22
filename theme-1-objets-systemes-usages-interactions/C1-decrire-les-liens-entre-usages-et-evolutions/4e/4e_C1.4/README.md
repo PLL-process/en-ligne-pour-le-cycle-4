@@ -4,7 +4,7 @@
 
 **QCM :** `qcm_cybersecurite_usage_raisonne.html` (30 questions au gabarit maison : 10 par code, aides progressives, un pourquoi par mauvaise réponse)
 
-**Activité bonus :** `activite-bonus-cyber-immersive-2fa.html` (mini-exercice 2FA « Cyber Immersive »)
+**Activité bonus :** `activite-bonus-cyber-immersive-2fa.html` (comprendre la double authentification, un test, « À toi de décider »)
 
 **Synthèse élève :** `synthese_eleve_4e_C1.4.html`
 
@@ -20,7 +20,7 @@
   intellectuelle, puis la clôture) ;
 - depuis le 25/11/2026, les quatre questions du QCM qui portaient sur des rappels de 5e non enseignés (9, 10, 24, 29) ont
   chacune leur ligne de cours « 📘 À savoir » dans la séance qui en parle ;
-- ce qui reste : les durées par activité ne sont pas affichées (règle n°23 non mesurable).
+- les durées par activité sont affichées depuis le 21/12/2026 ; elles sont estimées, à confirmer en classe.
 
 ## Note sur les codes
 

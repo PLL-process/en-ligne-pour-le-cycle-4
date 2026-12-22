@@ -38,7 +38,8 @@ with T.Calc() as calc:
     plage = "A1:G%d" % n
     T.format_fr(doc, f, "F2:F%d" % n, "AAAA-MM-JJ")
 
-    # ③ ④ la colonne statut_maintenance (déjà titrée dans le fichier) : « prioritaire » selon le critère
+    # ③ ④ la colonne statut_maintenance, ajoutée comme le fait l'élève : le titre, puis « prioritaire » selon le critère
+    T.ecrire(f, "G1", "statut_maintenance")
     prioritaires = []
     for r in range(2, n + 1):
         incidents = f.getCellRangeByName("D%d" % r).getValue()

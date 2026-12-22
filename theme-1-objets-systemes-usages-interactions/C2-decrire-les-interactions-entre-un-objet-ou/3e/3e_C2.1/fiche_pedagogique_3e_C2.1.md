@@ -69,8 +69,8 @@ connaissait déjà.
 ## Le résultat que les données produisent seules
 
 « Un usager sur cinq abandonne » — exact. En détaillant : **habitués 0 %**, occasionnels 11 %,
-poussette 25 %, **touristes 43 %**, **personnes âgées 50 %**. Et la durée moyenne, 77 s, ne décrit
-personne : l'habitué met 41 s, la personne âgée 123 s.
+poussette 25 %, **touristes 43 %**, **personnes âgées 50 %**. Et la durée moyenne, 77 s, cache
+des écarts : 41 s chez les habitués, 123 s chez les personnes âgées.
 
 La phrase à faire écrire : **ceux qui décident sont presque toujours des habitués, et les habitués
 réussissent.** C'est pour cela qu'un problème d'usage reste invisible.

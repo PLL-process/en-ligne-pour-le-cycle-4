@@ -35,8 +35,8 @@ dans le cycle de vie et mesuré. C3.3 est l'aboutissement de la séquence.
 
 ## Ce que l'élève doit savoir dire à la fin
 
-Que la source d'énergie n'est pas la forme. Que sur un objet qui dure des années, c'est
-l'utilisation qui pèse le plus. Qu'un protocole sert à fixer les conditions avant de mesurer. Et
+Que la source d'énergie n'est pas la forme. Que sur un véhicule lourd qui roule des années, c'est
+l'utilisation qui pèse le plus (et souvent la fabrication pour un objet léger). Qu'un protocole sert à fixer les conditions avant de mesurer. Et
 surtout : **qu'une solution technique n'est jamais bonne dans l'absolu — elle est bonne pour un
 besoin donné.**
 

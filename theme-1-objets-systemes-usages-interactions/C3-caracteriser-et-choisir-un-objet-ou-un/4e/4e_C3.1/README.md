@@ -34,6 +34,6 @@ l'élève dès la situation déclenchante.
 
 Qu'une caractéristique se dit avec une grandeur, une unité et un seuil. Qu'une incidence se rapporte
 toujours au service rendu. Que la grandeur commande l'appareil, jamais l'inverse. Et qu'un besoin
-sans grandeur, sans unité et sans seuil **ne se vérifie pas : il se discute**.
+sans grandeur, unité et seuil, ou sans oui/non à contrôler, **ne se vérifie pas : il se discute**.
 
 *Lot Thème 1 · 4e — écrire les critères avant de comparer.*

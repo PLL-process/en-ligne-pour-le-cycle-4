@@ -48,7 +48,7 @@ BON = {
  "a1_3":"le métier change : le savoir-faire d'avant ne suffit plus",
  "a1_4":"pas toujours : les deux coexistent",
  "a1_5":"quelle couleur du spectre chauffe le plus",
- "a1_6":"une découverte devient une technique quand une capacité de fabrication ET un besoin la rencontrent",
+ "a1_6":"une découverte devient une technique quand une capacité de fabrication et un besoin la rencontrent",
  "a2_1":"ne sont pas comparables directement : ni la même unité, ni la même grandeur",
  "a2_2":"seulement après avoir converti une quantité totale en kgCO₂e",
  "a2_3":"décider ligne par ligne ce qu'on a le droit de calculer, avant de calculer",
@@ -64,9 +64,9 @@ BON = {
  "a4_3":"calculable et fragile : les bâtiments n'ont ni la même taille ni le même niveau de dommage",
  "a4_4":"la toxicité, l'amiante, les munitions non explosées, la contamination de l'eau",
  "a4_5":"injustifié : ces grandeurs n'ont ni la même unité ni la même nature, aucune formule ne les ramène l'une à l'autre",
- "a5_1":"chaque affirmation s'appuie sur un fait vérifiable, et qu'il dit ce qu'il laisse de côté",
- "a5_2":"de l'objet technique SUR la société : c'est l'objet qui change quelque chose pour des gens",
- "a5_3":"de la société SUR l'objet technique : une règle collective contraint sa conception et son usage",
+ "a5_1":"chaque affirmation s'appuie sur un fait vérifiable, et il dit ce qu'il laisse de côté",
+ "a5_2":"de l'objet technique sur la société : c'est l'objet qui change quelque chose pour des gens",
+ "a5_3":"de la société sur l'objet technique : une règle collective contraint sa conception et son usage",
  "a5_4":"poserait un problème de responsabilité : engager des moyens et des vies reste une décision humaine",
 }
 TXT = {
@@ -190,7 +190,9 @@ async def tester_qcm(p):
     r.append(("34 questions", await pg.evaluate("QUESTIONS.length")==34))
     rep=await pg.evaluate("QUESTIONS.map(q=>q.r)")
     r.append(("bonnes réponses réparties A/B/C/D", len(set(rep))==4 and min(rep.count(i) for i in range(4))>=6))
-    r.append(("11 illustrées", await pg.evaluate("QUESTIONS.filter(q=>q.img).length")==11))
+    r.append(("aucune question ne montre un corrigé (n°345 : le document donne les données, jamais le verdict)",
+              await pg.evaluate("QUESTIONS.every(q=>!q.img || !q.img.src.includes('corrige_'))")))
+    r.append(("8 illustrées", await pg.evaluate("QUESTIONS.filter(q=>q.img).length")==8))
     r.append(("chaque distracteur réfuté", await pg.evaluate("QUESTIONS.every(q=>q.d.filter((x,i)=>i!==q.r).every(x=>x.length>20))")))
     r.append(("réfutation de la bonne réponse vide", await pg.evaluate("QUESTIONS.every(q=>q.d[q.r]==='')")))
     r.append(("chaque question a explication, exemple, erreur, à-retenir",
@@ -208,7 +210,7 @@ async def tester_qcm(p):
     miss=await pg.evaluate("""(async()=>{const m=[];for(const q of QUESTIONS.filter(q=>q.img)){
         const ok=await new Promise(res=>{const i=new Image();i.onload=()=>res(1);i.onerror=()=>res(0);i.src=q.img.src;});
         if(!ok)m.push(q.img.src);}return m;})()""")
-    r.append(("les 11 images se chargent", not miss))
+    r.append(("les 8 images se chargent", not miss))
     liens = await pg.evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))")
     r.append(("lien de retour vers la séquence",
               "sequence_3e_C1.1-C1.4_tsinghua_feux.html" in liens))

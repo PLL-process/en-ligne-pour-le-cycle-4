@@ -34,11 +34,10 @@ IMG_PARCOURS = {
     "src": "Images/doc_parcours_cinq_etapes.svg",
     "alt": "Cinq fiches, dans l'ordre du parcours. 1. Arriver : s'approcher de la borne et lire l'écran. 2. Identifier : présenter sa carte ou son téléphone. 3. Choisir : parcourir la liste des vélos disponibles. 4. Déverrouiller : attendre le déverrouillage du point d'ancrage. 5. Partir : sortir le vélo de son ancrage.",
 }
-IMG_GRAPH = {
-    "src": "Images/corrige_temps_par_etape.svg",
-    "alt": "Graphique des durées par étape : pour chaque étape, la durée moyenne et la durée "
-           "maximale. Choisir a la moyenne la plus haute (40 s) ; déverrouiller a le plus grand "
-           "écart (29 s de moyenne, 83 s au maximum) avec 9 reprises sur 30.",
+# 21/12/2026 : le corrigé du graphique conclut à la place de l'élève ; ce document ne donne que les durées (n°345).
+IMG_DUREES = {
+    "src": "Images/doc_durees_par_etape.svg",
+    "alt": "Les durées des cinq étapes du retrait, sur 30 retraits simulés. Durée moyenne : arriver 8 s, identifier 14 s, choisir 40 s, déverrouiller 29 s, partir 13 s. Durée la plus longue : arriver 14 s, identifier 27 s, choisir 62 s, déverrouiller 83 s, partir 23 s.",
 }
 
 Q = []
@@ -120,7 +119,7 @@ q("C2.1", "Ressenti et durée", "Feng dit : « ce n'est pas que ce soit long, c'
    "Le jugement sur la personne ne règle rien : ce que dit Feng est vrai pour la plupart des gens, et cela s'observe dans tous les services d'attente.",
    "Raccourcir est une réponse possible, mais coûteuse, et Feng dit précisément que ce n'est pas ce qui le gêne : informer serait plus efficace et moins cher.",
    "Le ressenti est au contraire au cœur du programme de 4e — la formulation du code dit « ressenti et facilité d'usage »."],
-  "Attendre en le sachant, ce n'est pas attendre.")
+  "Attendre en sachant combien de temps, ce n'est pas la même chose qu'attendre sans le savoir.")
 
 q("C2.1", "La facilité d'usage", "Xu dit : « je fais ça en trente secondes, mais ma mère n'y arrive pas seule ». Ce verbatim apporte que…",
   ["la facilité d'usage dépend de l'expérience",
@@ -166,7 +165,7 @@ q("C2.1", "Ce que le schéma ne dit pas", "Une fois le parcours découpé en cin
    "Les étapes viennent justement d'être nommées : c'est ce que le schéma apporte, ce n'est pas ce qui lui manque.",
    "Si le schéma suffisait, le programme ne demanderait pas d'aboutir aussi aux graphiques et aux algorithmes."],
   "Le schéma range, il ne mesure pas.",
-  img=IMG_TRAJET)
+  img=IMG_PARCOURS)
 
 q("C2.1", "Pourquoi le pire cas", "Sur un graphique de durées, tracer le maximum à côté de la moyenne sert à…",
   ["montrer ce que vivent les plus mal servis",
@@ -188,25 +187,24 @@ q("C2.1", "Lire le graphique", "Sur la borne de Hangzhou, l'étape la plus longu
    "« déverrouiller », avec environ 40 secondes",
    "« identifier », avec environ 40 secondes",
    "« arriver », avec environ 40 secondes"],
-  "C'est le résultat qui surprend le plus : l'étape la plus coûteuse en temps n'est pas celle dont "
-  "on se plaint.",
+  "C'est le résultat qui surprend le plus : l'étape la plus coûteuse en temps n'est pas celle dont on se plaint le plus.",
   "Choisir 40 s · déverrouiller 29 s · identifier 14 s · partir 13 s · arriver 8 s.",
   "Confondre l'étape la plus longue et l'étape la plus critiquée.",
   ["",
    "Déverrouiller n'est qu'à 29 s de moyenne : c'est son MAXIMUM (83 s) qui est le plus élevé, pas sa moyenne.",
    "Identifier est à 14 s : c'est l'une des étapes les plus rapides, malgré l'hésitation qu'elle provoque chez les nouveaux venus.",
    "Arriver est l'étape la plus courte de toutes, à 8 s en moyenne."],
-  "La plus longue est « choisir » — et personne ne s'en plaint.",
-  img=IMG_GRAPH)
+  "La plus longue est « choisir » — et ce n'est pas celle dont on se plaint le plus.",
+  img=IMG_DUREES)
 
-q("C2.1", "La queue de la moyenne", "L'étape « déverrouiller » monte à 83 s au maximum pour 29 s de moyenne. Pourquoi ?",
-  ["parce que 9 retraits sur 30 ont demandé une reprise",
-   "parce que la moyenne a été mal calculée",
-   "parce que les usagers sont lents à cette étape",
-   "parce que le chronomètre a été mal utilisé"],
+q("C2.1", "La queue de la moyenne", "L'étape « déverrouiller » monte à 83 s au maximum pour 29 s de moyenne. Quelle explication les données rendent-elles la plus probable ?",
+  ["9 retraits sur 30 ont demandé une reprise",
+   "la moyenne de cette étape a été mal calculée",
+   "tous les usagers sont lents à cette étape",
+   "le chronomètre a été mal utilisé à cette étape"],
   "Quand une minorité de cas échoue et recommence, la moyenne bouge peu et le maximum explose. "
-  "C'est la signature d'un problème de fiabilité.",
-  "Vingt-et-un retraits en 25 s, neuf qui doublent ou triplent : la moyenne reste basse.",
+  "C'est l'indice d'un problème de fiabilité, à vérifier par des essais.",
+  "Vingt-et-un essais sans reprise : 19 s en moyenne. Neuf essais avec reprise : 53 s en moyenne.",
   "Croire qu'une moyenne basse signifie qu'il n'y a pas de problème.",
   ["",
    "La moyenne est exacte : c'est justement parce qu'elle est correctement calculée qu'elle masque les cas extrêmes — c'est sa nature, pas une erreur.",
@@ -224,7 +222,7 @@ q("C2.1", "Ressenti contre mesure", "Le graphique des durées, comparé aux verb
   "Le graphique ignore la colère de Chen ; Chen ignore les 40 s de « choisir ».",
   "Croire qu'une mesure rend le témoignage superflu.",
   ["",
-   "Sans les verbatims, on corrigerait l'étape la plus longue — « choisir » — dont personne ne se plaint : la mesure seule conduit ici à la mauvaise décision.",
+   "Sans les verbatims, on corrigerait l'étape la plus longue — « choisir » — où les avis sont partagés : la mesure seule conduit ici à la mauvaise décision.",
    "Ils ne disent pas la même chose : l'un porte sur des durées, l'autre sur du vécu, et les deux étapes qu'ils désignent ne sont pas les mêmes.",
    "Il n'y a pas de contradiction à trancher : les deux sont vrais, et c'est leur écart qui constitue le résultat le plus utile de l'enquête."],
   "Un ressenti n'est pas une mesure — et l'écart entre les deux informe.")
@@ -269,7 +267,7 @@ q("C2.1", "Le test sans sortie", "Un algorigramme dont un test n'a qu'une seule 
   "Sans sortie d'échec, la reprise boucle : c'est ce que Sun a vécu en recommençant trois fois.",
   "Ne dessiner que la branche « oui ».",
   ["",
-   "La rareté ne change rien : ici le cas rare arrive à 9 usagers sur 30, et ce sont eux qui écrivent au service client.",
+   "La rareté ne change rien : ici, ce cas arrive 9 fois sur 30. L'algorigramme doit dire quoi faire.",
    "Cette simplification supprime précisément l'information la plus utile ; un algorigramme complet reste lisible si on l'organise bien.",
    "La règle des deux sorties est une règle de représentation, indépendante de l'outil avec lequel on dessine."],
   "Un test a deux sorties, et la sortie « non » mène quelque part.")
@@ -378,7 +376,7 @@ q("C2.2", "L'ergonomie", "« Le retrait doit pouvoir se faire d'une seule main �
   "« J'ai une main prise. Tout demande deux mains. » (V11)",
   "Concevoir pour un usager idéal, disponible et sans contrainte.",
   ["",
-   "Ma se plaint du temps, pas du geste : son verbatim porte sur l'étape « choisir », qu'il trouve d'ailleurs pratique.",
+   "Ma ne se plaint pas : son verbatim porte sur l'étape « choisir », qu'il trouve pratique.",
    "Guo bute sur la signalétique, ce qui relève de la lisibilité et non du nombre de mains nécessaires.",
    "Cette exigence vient au contraire directement d'un verbatim, et c'est ce qui lui donne sa légitimité."],
   "L'ergonomie part d'un corps réel, pas d'un usager idéal.")
@@ -476,7 +474,7 @@ q("C2.2", "Une exigence sans plainte", "Peut-on écrire une exigence qu'aucun us
   "Les usagers ne réclament pas ce qui ne les gêne pas.")
 
 q("C2.2", "La plus grosse donnée", "L'étape « choisir » est la plus longue de toutes, et pourtant elle n'appelle aucune exigence urgente. Pourquoi ?",
-  ["parce que personne ne s'en plaint, au contraire",
+  ["parce que les avis sont partagés, sans blocage",
    "parce que 40 secondes, ce n'est pas grand-chose",
    "parce qu'on ne peut rien y changer techniquement",
    "parce que le programme ne s'intéresse pas au temps"],
@@ -501,7 +499,7 @@ q("C2.2", "Hiérarchiser", "Pour décider par quoi commencer, la meilleure faço
   "Hiérarchiser à partir d'une seule source d'information.",
   ["",
    "L'ordre du parcours est arbitraire au regard de l'importance : rien ne dit que la première étape soit la plus problématique.",
-   "La plus longue est ici « choisir », dont personne ne se plaint : commencer par elle reviendrait à dépenser pour un non-problème.",
+   "La plus longue est ici « choisir », où les avis sont partagés : commencer par elle laisserait de côté le vrai blocage.",
    "Le coût est un critère de faisabilité, utile plus tard ; commencer par le moins cher revient à traiter ce qui est facile plutôt que ce qui compte."],
   "On hiérarchise en croisant les mots et les mesures.")
 
@@ -512,7 +510,7 @@ q("C2.2", "Ce que l'exigence engage", "Écrire « le déverrouillage doit réuss
    "rien du tout : une exigence est une intention"],
   "Une exigence chiffrée crée une obligation de vérification. C'est ce qui la distingue d'un "
   "souhait, et c'est aussi ce qui la rend exigeante pour celui qui l'écrit.",
-  "Trente retraits observés après travaux, et l'on saura si le seuil est tenu.",
+  "On compte les réussites sur 100 essais après travaux : 98 ou plus, le seuil est tenu.",
   "Écrire un seuil qu'on n'a aucun moyen de mesurer.",
   ["",
    "L'exigence ne prescrit aucun moyen : changer d'ancrage est une solution possible parmi d'autres, et ce choix vient après.",

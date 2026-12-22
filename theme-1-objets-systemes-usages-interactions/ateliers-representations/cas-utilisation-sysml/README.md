@@ -1,6 +1,6 @@
 # Atelier « Le diagramme de cas d'utilisation » — Le diagramme de cas d'utilisation, souvent appelé use case SysML (SysML : Systems Modeling Language, le langage de modélisation des systèmes)
 
-Son nom français est le diagramme de cas d'utilisation ; le programme de technologie le range parmi les modes de représentation (la modélisation). Les ingénieurs l'appellent souvent par son nom anglais, use case, et précisent qu'il vient du langage SysML (Systems Modeling Language, le langage de modélisation des systèmes) : on dit alors « le use case SysML ». Si tu rencontres l'un des deux noms, c'est le même schéma.
+Son nom français est le diagramme de cas d'utilisation ; le programme de technologie le range parmi les modes de représentation (la modélisation). Les ingénieurs l'appellent souvent par son nom anglais, use case, et précisent qu'il fait partie du langage SysML (Systems Modeling Language, le langage de modélisation des systèmes) : on dit alors « le use case SysML ». Si tu rencontres l'un des deux noms, c'est le même schéma.
 
 ## Les pages
 

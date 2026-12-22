@@ -19,26 +19,20 @@ régénère.
 """
 
 IMG_PRINCIPES = {
-    "src": "Images/trois_principes_de_mesure.svg",
-    "alt": "Trois principes pour une même fonction — observer la lumière (diffusion optique), "
-           "peser un filtre (gravimétrie), freiner un rayonnement (atténuation bêta) — chacun "
-           "avec son schéma, une comparaison familière, son délai, sa précision, son prix et "
-           "ce qu'il exige.",
+    "src": "Images/doc_trois_appareils.svg",
+    "alt": "Document : Trois fiches, données simulées. Diffusion optique : une lampe éclaire l'air, un capteur compte les éclats de lumière ; résultat en 5 s, précision ± 10 %, prix 25 € ; à prévoir, un contrôle régulier. Gravimétrie : l'air traverse un filtre, on le pèse avant puis après ; résultat en 24 h, précision ± 2 %, prix 900 € ; à prévoir, changer le filtre. Atténuation bêta : un rayonnement traverse la poussière déposée sur une bande ; résultat en 1 h, précision ± 5 %, prix 6 500 € ; à prévoir, une source radioactive scellée, contrôlée par la loi.",
 }
 IMG_ARBO = {
-    "src": "Images/corrige_arborescence.svg",
-    "alt": "À gauche quatorze entrées mal nommées, à droite la même chose rangée en un "
-           "dossier racine et quatre sous-dossiers, avec les quatre règles de nommage.",
+    "src": "Images/doc_dossier_du_professeur.svg",
+    "alt": "Document : Le dossier Documents contient truc.csv, truc2.csv, graphique.png, graphique(1).png, IMG_4471.jpg, sans titre.odt et capteur mardi PIC ATTENTION.csv. Son sous-dossier Nouveau dossier contient final.csv, finalV2.csv et finalV2 (copie).csv. Son sous-dossier à ranger contient notice.pdf et rapport.odt.",
 }
 IMG_SI = {
-    "src": "Images/corrige_systeme_information.svg",
-    "alt": "Le système d'information en quatre étages — source, stockage, traitement, "
-           "diffusion — avec pour chacun qui a le droit de faire quoi.",
+    "src": "Images/doc_chaine_du_capteur.svg",
+    "alt": "Document : Quatre étages. La source : le capteur enregistre une valeur par heure ; personne n'y écrit. Le stockage : un fichier est déposé chaque soir sur le serveur ; le professeur et l'administrateur y écrivent, la classe lit. Le traitement : la classe trie, écarte des valeurs et calcule une moyenne, dans une copie. La diffusion : le graphique est publié sur l'ENT ; seul le professeur publie.",
 }
 IMG_DESIGNE = {
-    "src": "Images/la_donnee_qui_designe.svg",
-    "alt": "Le même fait vrai publié de trois façons : avec le nom de l'agent, sans dire "
-           "la cause, ou en nommant l'horaire du nettoyage et non la personne.",
+    "src": "Images/doc_trois_publications.svg",
+    "alt": "Document : La mesure : 67 µg/m³ les mardis et jeudis à 7 h, 28 en moyenne les autres jours. Ce que la classe a trouvé : la balayeuse mécanique passe dans la cour à cette heure-là, et une seule personne la conduit. Publication A : Le pic vient du passage de M. ___, agent d'entretien, avec sa photo. Publication B : La concentration monte les mardis et jeudis à 7 h. Publication C : Le pic correspond au nettoyage mécanique de la cour ; peut-on le décaler avant l'arrivée des élèves ?",
 }
 
 Q = []
@@ -171,7 +165,7 @@ q("C1.1", "Ce que coûte une donnée sale",
   "On nettoie AVANT de calculer. Sinon on calcule juste sur des données fausses."),
 
 q("C1.1", "Écarter n'est pas effacer",
-  "Le fichier porte quatre anomalies : une valeur impossible, une valeur aberrante, un capteur figé, une heure manquante. Qu'en fait-on ?",
+  "Le fichier porte deux valeurs fausses : −4,2 et 251 µg/m³ (microgrammes par mètre cube). Qu'en fait-on ?",
   ["on les écarte du calcul, en gardant une note",
    "on les efface définitivement pour ne plus les voir",
    "on les corrige en devinant la valeur attendue",
@@ -188,8 +182,7 @@ q("C1.1", "Écarter n'est pas effacer",
    "vérifier le nettoyage, ni s'apercevoir que la panne se répète.",
    "Deviner produit un chiffre que personne n'a mesuré, et qui sera ensuite traité comme "
    "s'il l'avait été : c'est le contraire du travail sur données.",
-   "Ne rien calculer laisse la question du départ sans réponse, alors que 86 relevés sur "
-   "90 sont parfaitement exploitables."],
+   "Ne rien calculer laisse la question du départ sans réponse, alors que 82 relevés sur 90 ne posent aucun problème."],
   "On écarte du calcul, on garde dans le fichier, et on écrit pourquoi."),
 
 # ═══════════ C1.2 — Comparer des principes techniques (5) ═══════════
@@ -288,7 +281,7 @@ q("C1.2", "Une contrainte qui élimine",
 
 q("C1.2", "Ce qu'on accepte de perdre",
   "La classe retient la diffusion optique. Que perd-elle en la choisissant ?",
-  ["de la précision, et l'entretien de l'optique",
+  ["de la précision, et une mesure juste sans contrôle",
    "rien : c'est le principe le moins cher et le plus rapide",
    "la possibilité de mesurer les particules fines",
    "la possibilité de comparer d'un jour à l'autre"],
@@ -304,8 +297,7 @@ q("C1.2", "Ce qu'on accepte de perdre",
    "coûterait rien ne serait pas un choix, seulement une évidence.",
    "La diffusion optique mesure bien les particules fines : c'est sa précision qui est "
    "moindre, pas sa capacité à les détecter.",
-   "Les comparaisons d'un jour à l'autre restent possibles et même fiables, puisque le "
-   "biais de l'appareil est le même chaque jour."],
+   "Les comparaisons d'un jour à l'autre restent possibles : l'encrassement est lent. Il faut seulement contrôler l'appareil de temps en temps avec une mesure de référence."],
   "Une défense sérieuse dit ce qu'on gagne ET ce qu'on accepte de perdre.",
   IMG_PRINCIPES),
 
@@ -462,8 +454,7 @@ q("C1.4", "La date qui met de l'ordre",
   "L'erreur classique est de croire que c'est une convention arbitraire. C'est un choix "
   "qui produit un effet mécanique et vérifiable.",
   ["",
-   "L'ordre anglais est mois-jour-année, différent de celui-ci : la ressemblance est "
-   "trompeuse, et cet ordre-là ne trie pas correctement non plus.",
+   "Les Anglais écrivent jour-mois-année, et les Américains mois-jour-année : ce n'est pas l'ordre d'ici, et ces deux ordres ne trient pas correctement.",
    "Les deux écritures comptent exactement le même nombre de caractères : la longueur "
    "n'est pas l'argument.",
    "Les ordinateurs acceptent n'importe quel format dans un nom de fichier ; c'est le "
@@ -502,7 +493,7 @@ q("C1.4", "Ni espaces, ni accents",
   "Les systèmes ne traitent pas ces caractères de la même façon : un accent peut se "
   "transformer en suite illisible, une majuscule être ignorée ici et distinguée là, un "
   "espace couper une adresse en deux. Un nom sobre traverse tout sans se déformer.",
-  "« relevé été.csv » déposé sur un serveur peut revenir en « relev%C3%A9%20t%C3%A9.csv ».",
+  "« relevé été.csv » déposé sur un serveur peut revenir en « relev%C3%A9%20%C3%A9t%C3%A9.csv ».",
   "L'erreur classique est de juger d'après son propre ordinateur, où tout fonctionne. Le "
   "problème n'apparaît qu'au moment du transfert — c'est-à-dire trop tard.",
   ["",
@@ -558,8 +549,7 @@ q("C1.5", "La première question après un incident",
    "et met en cause des élèves qui n'avaient même pas accès au fichier.",
    "Supprimer le fichier détruit la trace de la modification : on perd la seule pièce qui "
    "permettait de comprendre.",
-   "Changer le mot de passe peut être utile ensuite, mais fait d'abord perdre la "
-   "possibilité de savoir qui s'était connecté, et avec quels droits."],
+   "Changer le mot de passe peut être utile ensuite, mais il ne dit pas qui pouvait écrire dans le fichier, ni ce qui a changé."],
   "Avant de chercher qui, on regarde qui POUVAIT. C'est pour cela qu'on écrit les droits."),
 
 q("C1.5", "Le droit minimal",
@@ -737,10 +727,8 @@ q("C1.6", "Ce qui distingue la bonne publication",
   "L'erreur classique est de croire qu'il fallait choisir entre dire la vérité et "
   "protéger quelqu'un. La troisième voie existe presque toujours — encore faut-il la chercher.",
   ["",
-   "Sa longueur n'a aucune importance : elle est même plus longue que la deuxième, et "
-   "c'est la première qui est la plus brève.",
-   "Elle s'appuie au contraire sur les chiffres mesurés — c'est ce qui lui donne sa "
-   "force et rend la proposition crédible.",
+   "Sa longueur n'a aucune importance : c'est même la plus longue des trois.",
+   "Aucune des trois ne cite de chiffre ici : ce n'est donc pas ce qui les distingue.",
    "Elle dit exactement la même vérité que les deux autres : ce qu'elle change, c'est "
    "ce qu'elle désigne, pas ce qu'elle affirme."],
   "On n'a pas le choix des faits. On a le choix de ce qu'on en publie — et de qui cela désigne.",

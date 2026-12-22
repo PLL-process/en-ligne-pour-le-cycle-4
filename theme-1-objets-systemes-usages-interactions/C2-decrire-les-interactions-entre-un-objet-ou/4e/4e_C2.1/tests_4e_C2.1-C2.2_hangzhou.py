@@ -127,8 +127,8 @@ with sync_playwright() as p:
     t("chaque champ porte une étiquette (n°34)",
       pg.evaluate("[...document.querySelectorAll('select,textarea')].every(e=>!e.id||"
                   "document.querySelector(`label[for=\"${e.id}\"]`)||e.getAttribute('aria-label'))"))
-    t("les trois figures sont chargées, alternative longue (n°1)",
-      pg.evaluate("[...document.querySelectorAll('.fig img')].length===3 && "
+    t("les quatre figures sont chargées, alternative longue (n°1)",
+      pg.evaluate("[...document.querySelectorAll('.fig img')].length===4 && "
                   "[...document.querySelectorAll('.fig img')].every(i=>i.alt.length>120)"))
     t("le compteur annonce 4 activités (n°39)", "/ 4 activités" in pg.inner_text("#progTxt"))
 

@@ -156,7 +156,7 @@ q(C, "Le nom anglais",
    "flowchart",
    "storyboard",
    "mind map"],
-  "En anglais, « cas d'utilisation » se dit <b>use case</b>. Ce diagramme vient du langage SysML (<i>Systems Modeling "
+  "En anglais, « cas d'utilisation » se dit <b>use case</b>. Ce diagramme fait partie du langage SysML (<i>Systems Modeling "
   "Language</i>, le langage de modélisation des systèmes).",
   "Dans un logiciel de modélisation, le menu « Use case diagram » ouvre ce diagramme.",
   "Confondre les noms anglais des représentations.",

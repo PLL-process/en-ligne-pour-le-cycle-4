@@ -10,6 +10,8 @@ et `<desc>` accessibles — un lecteur d'écran restitue l'intégralité du docu
 |---|---|---|---|
 | `Images/corrige_trois_principes_de_freinage.svg` | **Corrigé** : ce qui serre quoi dans les trois principes, et la distinction fonction / principe / solution | 1 315 car. | écrit pour ce lot (Fable, 09/08/2026) |
 | `Images/corrige_le_critere_qui_tranche.svg` | **Corrigé** : le tableau renseigné, le meilleur et le moins bon de chaque colonne, et le piège du décompte | 1 694 car. | écrit pour ce lot (Fable, 09/08/2026) |
+| `Images/doc_trois_freins.svg` | Document de QCM, à lire pour répondre (neutre, sans le verdict) : Trois freins de vélo. Dessiné par `_outils/document_qcm.py`, source `documents_qcm_5e_C1.2.json` | — | écrit pour ce lot (21/12/2026) |
+| `Images/doc_tableau_freins.svg` | Document de QCM, à lire pour répondre (neutre, sans le verdict) : Le tableau comparatif des freins. Dessiné par `_outils/document_qcm.py`, source `documents_qcm_5e_C1.2.json` | — | écrit pour ce lot (21/12/2026) |
 | `Images/comparer_freins_velo.svg` | schéma de comparaison hérité du lot précédent | — | hérité, conservé |
 | `Images/eclairer_principes.svg` | trois principes d'éclairage, sert le Bonus 2 | — | hérité, conservé |
 
@@ -28,9 +30,8 @@ seule interface d'un bout à l'autre de l'encart.
 Elles montrent le fichier de **ce lot**, `donnees_freinage_sainte_luce_simulees.csv`, et son
 classeur `comparatif_freinage_groupe03.ods` : treize des quinze portent ce nom, ou celui de la
 classe. Elles ne sont donc pas reprises du lot pilote `4e_C1.1` — un élève de 5e doit voir un
-fichier de 5e. Le nom du classeur n'est pas choisi ici : il est **déjà écrit** dans l'activité
-CRCN du lot et dans la fiche pédagogique, sous la forme `comparatif_freinage_groupeXX` (règle
-d'or n°128).
+fichier de 5e. L'activité CRCN du lot part d'un autre fichier : son classeur s'appelle, depuis le
+21/12/2026, `comparatif_shenzhen_groupeXX`, pour qu'aucun des deux n'écrase l'autre.
 
 Aucune retouche : le geste est désigné dans la légende, pas sur l'image ; seuls le cadrage,
 la réduction à 1400 px de large et la quantification à 256 couleurs ont été appliqués. Le
@@ -66,7 +67,7 @@ Tous **simulés** et **déterministes** (règle n°48), et la séquence le dit �
 | Fichier | Contenu | Cohérence |
 |---|---|---|
 | `donnees_freinage_sainte_luce_simulees.csv` | 3 solutions × 6 critères | — |
-| `releves_essai_college_sainte_luce_simules.csv` | 15 freinages, avec pente et état de chaussée | **la fiche est la moyenne exacte des essais** — l'élève peut la retrouver |
+| `releves_essai_college_sainte_luce_simules.csv` | 15 freinages, avec pente et état de chaussée | **les douze essais sur le plat redonnent exactement la fiche** — l'élève peut la retrouver |
 
 Les ordres de grandeur (distances d'arrêt, masses, coûts d'entretien) sont **plausibles et
 arrondis**, à usage pédagogique. Ils ne valent pas fiche technique de fournisseur, et aucun
@@ -203,7 +204,7 @@ L'audit ChatGPT du 04/12/2026 (relu point par point) a vu juste : la figure « T
 Les 5 boutons « 🔊 Écouter » de `activite_crcn_donnees_freinage_5e_C1.2.html` (les deux listes d'étapes, le contrôle de
 cohérence, la consigne de rédaction et son critère) lisent 5 fichiers : `voix/<id>.ogg` (Opus mono) et `voix/<id>.mp3`
 (MP3 mono, secours). L'identifiant est l'empreinte du texte affiché. Texte affiché, texte dit (les noms de colonnes
-`distance_arret_pluie_m`, `priorite_usage`, `comparatif_freinage_groupeXX`, les formats `.ods` et `.xlsx`, « PDF » et
+`distance_arret_pluie_m`, `priorite_usage`, `comparatif_shenzhen_groupeXX`, les formats `.ods` et `.xlsx`, « PDF » et
 « 4/5 » mis en toutes lettres) et état de chaque prise : `voix/consignes.json`. Produites le 21/12/2026 par Fable en
 session cloud (demande de Pascal : « il leur faut une production Piper, fais-le »), par `_outils/voix_consignes/generer.py`.
 - **Moteur** : Piper (GPL-3, outil seulement : ni Piper ni le modèle ne sont dans le dépôt).

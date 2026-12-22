@@ -8,7 +8,7 @@
 
 ➡ **[Séquence 4e — Hangzhou, quelle flotte de vélos pour la ville ?](../4e_C3.1/sequence_4e_C3.1-C3.3_hangzhou.html)**
 
-L'activité 2 rapporte l'incidence au service rendu — des grammes par kilomètre, calculés au tableur — et montre que le classement se déplace selon la base retenue.
+L'activité 2 rapporte l'incidence au service rendu — des grammes par kilomètre, calculés au tableur — et montre que l'écart se déplace selon la base retenue.
 
 **Ce code y est évalué.** La banque de la ressource porte 10 questions étiquetées `4e_C3.2` (`qcm_4e_C3.1-C3.3_hangzhou.html`) : le score se reporte.
 

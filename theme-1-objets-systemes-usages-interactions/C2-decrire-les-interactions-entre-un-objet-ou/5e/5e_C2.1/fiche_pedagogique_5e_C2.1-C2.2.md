@@ -116,7 +116,11 @@ maintenance ; l'ancrage au sol gagne de la place et se paie sur le dos des usage
 
 ## Le transfert martiniquais
 
-Trois interacteurs changent à Sainte-Luce : l'**air salin**, qui attaque les métaux ; les **pluies
+La station simulée est conçue pour une rue de Shenzhen loin de la mer. Shenzhen a pourtant ses propres
+cyclones, les typhons : on ne dit donc pas que le cyclone « n'existe pas là-bas », mais que la station ne
+l'avait pas prévu.
+
+Trois interacteurs comptent davantage à Sainte-Luce : l'**air salin**, qui attaque les métaux ; les **pluies
 intenses**, bien plus fortes qu'une averse ; et le **cyclone**, qui n'est pas une pluie forte mais
 un interacteur à part entière — il impose de pouvoir démonter, arrimer ou protéger.
 
