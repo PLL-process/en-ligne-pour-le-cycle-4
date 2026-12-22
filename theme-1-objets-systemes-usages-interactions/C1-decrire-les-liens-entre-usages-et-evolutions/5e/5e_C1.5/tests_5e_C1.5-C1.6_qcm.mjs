@@ -1,5 +1,11 @@
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
+/* 22/12/2026 — sans argument, ce banc prend les fichiers de son dossier : un test qu'on ne sait pas
+   lancer n'est pas lancé, et ses défauts passent inaperçus. */
+if (process.argv.length < 3) {
+  process.chdir(new URL('.', import.meta.url).pathname);
+  process.argv.push('qcm_5e_C1.5-C1.6_le-compte-du-club.html', '5e_C1.5', '5e_C1.6', 'sequence_5e_C1.5-C1.6_le-compte-du-club.html', '15', '15');
+}
 const f = process.argv[2], c1 = process.argv[3], c2 = process.argv[4], seq = process.argv[5];
 // combien de questions chaque code doit porter — 20/10 par défaut, 15/15 pour un lot à deux codes
 const n1 = parseInt(process.argv[6] || '20', 10), n2 = parseInt(process.argv[7] || '10', 10);

@@ -1,6 +1,12 @@
 import { chromium } from 'playwright';
 import { readFileSync } from 'fs';
 import { pathToFileURL } from 'node:url';
+/* 22/12/2026 — sans argument, ce banc prend les fichiers de son dossier : un test qu'on ne sait pas
+   lancer n'est pas lancé, et ses défauts passent inaperçus. */
+if (process.argv.length < 3) {
+  process.chdir(new URL('.', import.meta.url).pathname);
+  process.argv.push('sequence_5e_C7.4_indicateur-du-hall.html', '5e', 'reponses_5e_C7.4.json');
+}
 const f = process.argv[2], niveau = process.argv[3];
 /* Révision du 15/11/2026 (n°300) : les listes de la page sont devenues des groupes de boutons radio ; ce shim garde les
  * questions du banc : selectOption, fill et inputValue visent le groupe comme ils visaient la liste. */

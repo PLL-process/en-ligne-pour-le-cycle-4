@@ -138,7 +138,7 @@ ok('7 · l’activité 0 est refusée tant que deux éprouvettes ne sont pas cas
 const casse4 = await casser('Aluminium');
 ok('8 · verrou « 2 éprouvettes » ouvert après deux ruptures (bois, aluminium)',
    await p.evaluate(() => !!window.__exp.banc2)
-   && casse4.message.includes('Deux éprouvettes cassées'), casse4.message.slice(0, 70));
+   && casse4.message.includes('testés : 2/5'), casse4.message.slice(0, 110));
 ok('9 · l’aluminium casse à 194 kg', casse4.lecture === ATTENDU['Aluminium'],
    String(casse4.lecture));
 await casser('PLA imprimé en 3D');

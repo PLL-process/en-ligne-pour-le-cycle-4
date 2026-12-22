@@ -137,6 +137,14 @@ for (const PAGE of pages) {
         verifieDernier = false;
       }
       let issue = '';
+      // le schéma à compléter (_outils/schema_a_completer/) cache ses groupes de boutons derrière les cases du dessin : l'écran
+      // les attend quand même (22/12/2026, 5e_C6.1 « Chaque étape a sa forme » — la page marchait, le banc restait muet)
+      if (e.verif && !e.etq && !e.avecCle.length) await p.evaluate(([cles, ACTIF]) => {
+        [...document.querySelectorAll(ACTIF + ' .sac')].filter(x => x.offsetParent).forEach(s => {
+          const zone = s.closest('.exo, .activite, .card') || s.parentElement;
+          zone.querySelectorAll('fieldset.qcm-groupe.ms-origine').forEach(f => { if (cles[f.id] === undefined || f.value) return;
+            const r = [...f.querySelectorAll('input[type=radio]')].find(x => x.value === cles[f.id]); if (r) r.click(); }); });
+      }, [cles, ACTIF]);
       if (e.verif && (e.etq || e.avecCle.length)) {
         // répondre juste, comme un élève qui sait : étiquettes posées une à une, boutons radio cochés
         await p.evaluate(([cles, ACTIF]) => {
