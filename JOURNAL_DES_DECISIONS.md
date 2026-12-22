@@ -47532,7 +47532,7 @@ correction : elle expliquait l'idée, sans que l'élève retrouve sa question. C
 billets d'entrée étaient données sans leur raison, alors que chaque mauvaise avait la sienne.
 
 **Ce qui change.** En tête de chaque correction, « 🔎 Les réponses, une par une, et pourquoi » : la question, la bonne réponse, sa raison.
-684 questions, 55 pages. Les 140 réponses de billet portent leur « Pourquoi » (47 pages). Onze démonstrations de calcul dans les neuf
+684 questions, 55 pages. Les 140 réponses de billet portent leur « Pourquoi » (47 pages). Dix démonstrations de calcul dans huit
 séquences chiffrées du thème 1. Les raisons sont écrites une par une, avec les valeurs de la page.
 
 **Outils.** `_outils/demonstration/questions.py` (données : `raisons/`), `banc_questions.mjs` : la bonne réponse est celle que la page
