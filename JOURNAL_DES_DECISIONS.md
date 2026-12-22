@@ -47525,7 +47525,7 @@ nombre ne peut que baisser. Le contrôle compte des mots de raison : il ne dit p
 **Captures.** Celles des réseaux sont des recadrages de captures déjà faites sur le poste de Pascal. Restent à faire là-bas : l'onglet
 Desktop avec ses icônes, les filtres et le bouton d'avance du mode Simulation, et les écrans de Vittascience, mBlock et draw.io.
 
-## 2026-12-22 — N°394, suite : les réponses une par une, avec leur raison, dans les trois thèmes (Claude, branche `fable/corrections-theme-1`)
+## 2026-12-22 — N°394, suite : les réponses une par une, avec leur raison, dans les trois thèmes (Claude, branche `fable/reponses-avec-raison`)
 
 **Ce que la mesure a montré.** Sur 1 790 questions à choix des séquences et des ateliers, 823 bonnes réponses n'étaient pas dites dans la
 correction : elle expliquait l'idée, sans que l'élève retrouve sa question. C'est le constat de Pascal, chiffré. Et 140 bonnes réponses de
