@@ -3678,14 +3678,14 @@ body.ms .sac-reserve{--sac-bas:84px}
 </fieldset>
       <fieldset class="qcm-groupe" id="a2_5" data-melange="1">
   <legend>Un sol à 30 % à 13 h : que fait le programme corrigé ?</legend>
-  <div class="qcm-option"><input type="radio" name="a2_5" id="a2_5__1" value="il attend 17 h pour arroser"><label for="a2_5__1">il attend 17 h pour arroser</label></div>
+  <div class="qcm-option"><input type="radio" name="a2_5" id="a2_5__1" value="il attend 17 h pour arroser"><label for="a2_5__1">il peut démarrer après 17 h si le sol est encore sec</label></div>
   <div class="qcm-option"><input type="radio" name="a2_5" id="a2_5__4" value="il envoie une alerte au club jardin" data-pourquoi="Le programme ne commande que la pompe : aucune ligne n'envoie de message."><label for="a2_5__4">il envoie une alerte au club jardin</label></div>
   <div class="qcm-option"><input type="radio" name="a2_5" id="a2_5__2" value="il arrose immédiatement : 30 %, c&#x27;est urgent" data-pourquoi="Le sol est sec, oui — mais la ligne 1 pose DEUX conditions : vérifie l'heure."><label for="a2_5__2">il arrose immédiatement : 30 %, c'est urgent</label></div>
   <div class="qcm-option"><input type="radio" name="a2_5" id="a2_5__3" value="il arrose moitié moins longtemps" data-pourquoi="Aucune ligne ne règle la durée : la ligne 1 pose DEUX conditions, vérifie l'heure."><label for="a2_5__3">il arrose moitié moins longtemps</label></div>
 </fieldset>
     </div>
     <details class="aide aide1"><summary>💡 Aide de niveau 1</summary><p>L'hystérésis, c'est deux portes : une porte d'ENTRÉE en arrosage (35 %) et une porte de SORTIE (45 %). <br>Tant qu'on est entre les deux, on ne change pas d'avis. <br>La plage horaire est un ET de plus dans la condition de démarrage — pas dans celle d'arrêt : un arrosage en cours peut toujours se terminer.</p></details>
-    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>Pourquoi 35 et 45 (et pas 39,9/40,1) ? Parce que l'ÉCART entre les seuils doit être plus grand que la vibration naturelle de la mesure (±1 à 2 %) : avec 10 points d’écart, les petites oscillations observées autour de 40 % ne suffisent plus à inverser la commande. <br>Et à 30 % à 13 h : la condition « heure » est fausse → pas de démarrage — le programme relit la mesure à chaque tour et peut démarrer à la première mesure après 17 h si le sol est toujours sous 35 %.</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>Pourquoi 35 et 45 (et pas 39,9/40,1) ? Parce que l'ÉCART entre les seuils doit dépasser l'étendue totale des petites variations de la mesure (±1 à 2 points autour de 40 %, soit une étendue de 2 à 4 points) : avec 10 points d’écart, les petites oscillations observées autour de 40 % ne suffisent plus à inverser la commande. <br>Et à 30 % à 13 h : la condition « heure » est fausse → pas de démarrage — le programme relit la mesure à chaque tour et peut démarrer à la première mesure après 17 h si le sol est toujours sous 35 %.</p></details>
     <button class="btn small" data-check="2" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb2" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
@@ -3699,7 +3699,7 @@ body.ms .sac-reserve{--sac-bas:84px}
       <p>L’écart 35/45 empêche les petites oscillations autour de 40 % observées ici de faire alterner marche et arrêt.
       <br>Chaque MODIFICATION répond à UNE anomalie des relevés — c'est toute la logique de 4e_C6.1.</p>
     </details>
-    <div class="retenir"><b>🧠 À retenir :</b> une modification de programme se SPÉCIFIE : hystérésis = deux seuils écartés de plus que la vibration de la mesure (démarrer &lt; 35 %, arrêter &gt; 45 %) ; plage horaire = une condition ET sur le démarrage. Une anomalie → une modification précise.</div>
+    <div class="retenir"><b>🧠 À retenir :</b> une modification de programme se SPÉCIFIE : hystérésis = deux seuils écartés de plus que l'étendue totale des petites variations de mesure (démarrer &lt; 35 %, arrêter &gt; 45 %) ; plage horaire = une condition ET sur le démarrage. Une anomalie → une modification précise.</div>
     <details class="erreurs-repliees"><summary>⚠ Pièges classiques — à ouvrir avant de vérifier</summary><div class="erreurs"><b>⚠ Pièges classiques :</b> resserrer les deux seuils (39/41 : le battement revient) ; mettre la condition horaire sur l'ARRÊT (un arrosage en cours doit pouvoir finir) ; modifier « au feeling » sans relier à une anomalie.</div></details>
     <div class="critere"><b>🎯 Critère de réussite :</b> 5/5, et l'algorithme corrigé recopié sur une feuille de brouillon en 3 lignes SI/ALORS.</div>
   </div>
@@ -3760,8 +3760,8 @@ body.ms .sac-reserve{--sac-bas:84px}
           <button class="btn small ghost scenbtn" data-scen="4" type="button">🌡 Scénario 4 — 33 % à 13 h (pompe éteinte)</button>
         </div>
         <div class="simu-ecran" aria-live="polite">
-          <div class="etiquette">BANC DE TEST DU PROGRAMME CORRIGÉ <span id="scenIcone">🧪</span></div>
-          <div id="scenTxt" style="font-size:.92em;min-height:64px">Le programme corrigé est chargé en SIMULATION (le vrai jardin n'est pas touché). Joue les 4 scénarios — chacun teste une règle différente.</div>
+          <div class="etiquette">BANC CALCULÉ DU MODÈLE DE RÉFÉRENCE <span id="scenIcone">🧪</span></div>
+          <div id="scenTxt" style="font-size:.92em;min-height:64px">Le modèle de référence calculera les 4 scénarios ; il ne valide pas ton programme personnel ni le jardin réel. Pour éprouver ton propre algorigramme, utilise le banc de l’activité 2.</div>
           <div id="scenEtat" class="etiquette" style="margin-top:6px">scénarios joués : 0 / 4</div>
           <button class="btn small ghost" id="btnScenReset" type="button">↺ Rejouer les scénarios</button>
         </div>
@@ -3808,7 +3808,7 @@ body.ms .sac-reserve{--sac-bas:84px}
 </fieldset>
     </div>
     <details class="aide aide1"><summary>💡 Aide de niveau 1</summary><p>Chaque scénario vérifie UNE règle : le démarrage (1), l'hystérésis (2), l'arrêt (3), la plage horaire (4). <br>Relis l'algorithme de l'activité 2 ligne par ligne : la réponse de chaque scénario s'y lit directement.</p></details>
-    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>Le scénario 2 est LE test de l'hystérésis : à 38 %, l'ancien programme aurait basculé (au-dessous de 40 → ON, au-dessus → OFF, au gré des vibrations). <br>Le nouveau garde l'état. <br>Et le scénario 4 est LE test de la plage horaire : même très sec, 13 h = pas d'arrosage — rendez-vous à 17 h. <br>Si les 4 verdicts sont bons en SIMULATION, alors seulement on passe au réel — sur le plant témoin d'abord.</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>Le scénario 2 est LE test de l'hystérésis : à 38 %, l'ancien programme commanderait ON quel que soit l'état précédent ; ses oscillations autour de 40 % pouvaient provoquer des bascules. <br>Le nouveau garde l'état. <br>Et le scénario 4 est LE test de la plage horaire : même très sec, 13 h = pas de nouveau démarrage — premier départ possible après 17 h si le sol est encore sec. <br>Si les 4 verdicts sont bons en SIMULATION, alors seulement on passe au réel — sur le plant témoin d'abord.</p></details>
     <button class="btn small" data-check="3" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb3" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
@@ -4078,15 +4078,29 @@ document.querySelectorAll(".seance-tab").forEach(tab=>{
 
 /* ══════ Banc de test (activité 3) — 4 scénarios, ordre libre, verrou quand tout est joué ══════ */
 window.__exp = window.__exp || {};
-const SCEN_TXT = {
-  1:"Scénario 1 — 33 % à 6 h, pompe éteinte : humidité SOUS 35 % ET heure hors des heures chaudes → les deux conditions de démarrage sont vraies. La pompe DÉMARRE. ✔ Règle testée : le démarrage.",
-  2:"Scénario 2 — 38 % à 6 h 30, pompe DÉJÀ allumée : 38 % est entre les deux seuils (35-45). L’hystérésis garde l’état : la pompe reste allumée lors de cette lecture. ✔ Règle testée : la conservation de l’état.",
-  3:"Scénario 3 — 46 % à 7 h, pompe allumée : 46 % dépasse le seuil d'arrêt de 45 %. La pompe S'ARRÊTE : le sol a assez bu. ✔ Règle testée : l'arrêt.",
-  4:"Scénario 4 — 33 % à 13 h, pompe éteinte : la sécheresse est bien repérée… mais 13 h est dans les heures chaudes. La pompe RESTE ÉTEINTE. Pas de nouveau départ à 17 h pile ; il redevient possible après 17 h si le sol reste sous 35 %. ✔ Règle testée : la plage horaire."
+// Le modèle de référence calcule une lecture : il ne lance pas le code personnel de l'élève.
+const SCENARIOS = {
+  1:{h:33,m:360,initial:false,attendu:true},
+  2:{h:38,m:390,initial:true,attendu:true},
+  3:{h:46,m:420,initial:true,attendu:false},
+  4:{h:33,m:780,initial:false,attendu:false}
 };
+function calculArrosage(h,m,initial){
+  const sec=h<35, autorise=m<480||m>1020, humide=h>45;
+  let pompe=initial;
+  if(sec&&autorise) pompe=true;
+  if(humide) pompe=false;
+  return {sec,autorise,humide,pompe};
+}
+function verdictScenario(n){
+  const c=SCENARIOS[n],r=calculArrosage(c.h,c.m,c.initial);
+  const hh=Math.floor(c.m/60)+" h "+String(c.m%60).padStart(2,"0");
+  const etat=b=>b?"allumée":"éteinte";
+  return {valide:r.pompe===c.attendu,texte:"Mesure : "+c.h+" % à "+hh+" ; état avant : "+etat(c.initial)+". Test < 35 % : "+(r.sec?"OUI":"NON")+" ; horaire autorisé : "+(r.autorise?"OUI":"NON")+" ; test > 45 % : "+(r.humide?"OUI":"NON")+". Résultat calculé : pompe "+etat(r.pompe)+(r.pompe===c.initial?" (état conservé).":" (état modifié).")+(r.pompe===c.attendu?" Conforme au scénario de référence.":" Écart avec le scénario de référence.")};
+}
 function majBanc(){
   const s = window.__exp.scens || {};
-  const n = Object.keys(s).length;
+  const n = Object.keys(SCENARIOS).filter(k=>s[k]===true).length;
   $("scenEtat").textContent = "scénarios joués : " + n + " / 4";
   if(n===4){
     window.__exp.scen = true;
@@ -4098,8 +4112,9 @@ document.querySelectorAll(".scenbtn").forEach(btn=>{
   btn.addEventListener("click", ()=>{
     const n = btn.dataset.scen;
     window.__exp.scens = window.__exp.scens || {};
-    window.__exp.scens[n] = true;
-    $("scenTxt").textContent = SCEN_TXT[n];
+    const resultat=verdictScenario(n);
+    window.__exp.scens[n] = resultat.valide;
+    $("scenTxt").textContent = resultat.texte;
     $("scenIcone").textContent = ["","🌱","💧","🛑","☀"][n] || "🧪";
     majBanc(); save(false);
   });
@@ -4107,7 +4122,7 @@ document.querySelectorAll(".scenbtn").forEach(btn=>{
 $("btnScenReset").addEventListener("click", ()=>{
   window.__exp.scens = {}; window.__exp.scen = false;
   $("scenIcone").textContent="🧪";
-  $("scenTxt").textContent="Le programme corrigé est chargé en SIMULATION (le vrai jardin n'est pas touché). Joue les 4 scénarios — chacun teste une règle différente.";
+  $("scenTxt").textContent="Le modèle de référence calculera les 4 scénarios ; il ne valide pas ton programme personnel ni le jardin réel. Pour éprouver ton propre algorigramme, utilise le banc de l’activité 2.";
   majBanc(); save(false);
 });
 
@@ -4144,7 +4159,7 @@ const CHECKS = {
                q3_2:"que tout ce qui marchait avant marche encore"};
     Object.entries(att).forEach(([id,v])=>{ if($(id).value===v) ok++; });
     const expOk = !!(window.__exp && window.__exp.scen);
-    return {score:ok,total:6,extra:expOk?"":" Joue VRAIMENT les 4 scénarios au banc de test (4/4) : une modification se valide, elle ne se devine pas.",valide:ok===6&&expOk};
+    return {score:ok,total:6,extra:expOk?"":" Joue les 4 scénarios du modèle de référence (4/4), puis confronte ton propre algorigramme aux mêmes règles avant un essai réel.",valide:ok===6&&expOk};
   },
   4: function(){
     let ok=0;
@@ -4621,7 +4636,7 @@ document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
-<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "deux seuils écartés : démarrer sous 35 %, arrêter au-dessus de 45 %", "pourquoi": "l'hystérésis : deux seuils écartés de plus que la vibration de la mesure évitent les marche-arrêt répétés.", "ancre": "rp-act1", "lien": "la séance 1"}, {"id": "rp2_2", "bon": "comparer le comportement observé au comportement attendu, puis remonter à la règle du programme", "pourquoi": "on compare l'observé à l'attendu, puis on remonte de chaque écart à la règle du programme qui l'autorise.", "ancre": "rp-act1", "lien": "la séance 1"}]}</script>
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "deux seuils écartés : démarrer sous 35 %, arrêter au-dessus de 45 %", "pourquoi": "l'hystérésis : deux seuils écartés de plus que l'étendue totale des petites variations de mesure évitent les marche-arrêt répétés.", "ancre": "rp-act1", "lien": "la séance 1"}, {"id": "rp2_2", "bon": "comparer le comportement observé au comportement attendu, puis remonter à la règle du programme", "pourquoi": "on compare l'observé à l'attendu, puis on remonte de chaque écart à la règle du programme qui l'autorise.", "ancre": "rp-act1", "lien": "la séance 1"}]}</script>
 <script>
 /* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
 (function(){
