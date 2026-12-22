@@ -3261,7 +3261,7 @@ print("Places libres :", places)</pre>
     <div class="exo">
 <div class="editeur-py" id="vs2" data-fichier="5e-BOITE-act5-TON NOM">
   <label for="progBarr">🐍 ✍ Mon programme de la barrière, dans l'éditeur Python (une ligne <code>places = …</code>, puis la condition) :</label>
-  <p class="editeur-py-note">Exécute-le avec <code>places = 10</code>, puis 32, puis 0 (change la première ligne à chaque fois) : la console doit dire OUVERTE, OUVERTE, FERMÉE. <br>Ensuite, commande la barrière simulée, juste en dessous. <br>La vérification de l'activité fait la même chose : elle exécute ton programme trois fois.</p>
+  <p class="editeur-py-note">Essaie <code>places = 10</code>, puis 32, 1 et 0 : la barrière doit s’ouvrir pour les trois premières valeurs, puis se fermer. <br>À chaque essai, la barrière attend <b>une seule ligne d’ordre</b> : <code>OUVERTE</code> ou <code>FERMÉE</code>, sans mots autour. Compare 1 et 0 : que change une seule place ?</p>
   <textarea id="progBarr" class="editeur-py-code" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off">places = 10
 # écris ici la condition : SI il reste au moins une place, ALORS print("OUVERTE"), SINON print("FERMÉE")
 </textarea>
@@ -3273,6 +3273,7 @@ print("Places libres :", places)</pre>
   <div class="bs-cmd" role="group" aria-label="Exécuter mon programme avec ce nombre de places">
     <button type="button" class="btn bs-n" data-n="10">places = 10</button>
     <button type="button" class="btn bs-n" data-n="32">places = 32</button>
+    <button type="button" class="btn bs-n" data-n="1">places = 1</button>
     <button type="button" class="btn bs-n" data-n="0">places = 0</button>
   </div>
   <svg class="bs-dessin" viewBox="0 0 320 160" role="img" aria-labelledby="bsTitre bsDesc">
@@ -3310,7 +3311,7 @@ if places &gt; 0:
     print("OUVERTE")
 else:
     print("FERMÉE")</pre>
-      <p>Avec <code>places = 10</code> et <code>places = 32</code>, la console affiche OUVERTE ; avec <code>places = 0</code>, FERMÉE. <br>Sur la barrière simulée : elle se lève pour 10 et pour 32 places, elle reste baissée pour 0. <br><code>places &gt;= 1</code> marche aussi : pour un nombre entier de places, c'est la même frontière.</p>
+      <p>Avec <code>places = 10</code> et <code>places = 32</code>, la console affiche OUVERTE ; avec <code>places = 1</code> aussi, elle affiche OUVERTE ; avec <code>places = 0</code>, FERMÉE. <br>Comparer 1 et 0 départage une condition correcte d’une condition qui exige à tort plus d’une place. <br><code>places &gt;= 1</code> marche aussi : pour un nombre entier de places, c'est la même frontière.</p>
       <p><b>Erreur classique :</b> écrire <code>places &gt;= 0</code> « pour être sûr » : à zéro place, la
       barrière resterait OUVERTE — essaie sur la barrière simulée : elle se lève, à zéro place. Aux frontières, chaque signe compte.</p>
     </details>
@@ -3624,31 +3625,40 @@ document.querySelectorAll("pre.code, #memCode > div").forEach(e => { e.innerHTML
 
 function qmark(e, state){ let m = e.previousElementSibling; if(!(m && m.classList && m.classList.contains("qmark"))){ m = document.createElement("span"); m.className = "qmark"; e.insertAdjacentElement("beforebegin", m); } if(state === null){ m.textContent = ""; m.className = "qmark"; } else { m.textContent = state ? "\u2714" : "\u2718"; m.className = "qmark " + (state ? "ok" : "ko"); } }
 function sv(id, ok){ const e = $(id); if(!e) return false; const good = e.value === ok; e.classList.toggle("ok", good && !!e.value); e.classList.toggle("ko", !good && !!e.value); qmark(e, e.value ? good : null); return good; }
-/* 5e_C9.3 — le programme de la barrière, JUGÉ EN L'EXÉCUTANT (04/11/2026) : la page l'exécute trois fois, la ligne
-   « places = … » remplacée par 10, 32 puis 0 ; il doit afficher OUVERTE, OUVERTE, puis FERMÉE. Le verdict est gardé
-   pour le texte exact du programme. Si le moteur Python manque, l'ancienne lecture des mots reste (progBarrMots). */
-function progBarrMots(){
-  const p = (($("progBarr") || {}).value || "").replace(/\s+/g, " ");
-  const cond = /if\s*\(?\s*places\s*(>\s*0|>=\s*1|!=\s*0)\s*\)?\s*:/.test(p);
-  return cond && /else\s*:/.test(p) && /OUVERT/i.test(p) && /FERM/i.test(p);
+/* Validation locale : seule l’exécution peut établir le verdict (n°333, n°374).
+   Le cas à une place distingue strictement > 0 de > 1. */
+const CAS_BARR = [[10,"OUVERTE"],[32,"OUVERTE"],[1,"OUVERTE"],[0,"FERMÉE"]];
+const jugeBarr = {code:null, ok:false, message:""};
+function avecPlaces(code,n){
+  const l=code.split("\n"), i=l.findIndex(x=>/^\s*places\s*=(?!=)/.test(x));
+  if(i>=0){ l[i]=l[i].replace(/^(\s*places\s*=).*$/,"$1 "+n); return l.join("\n"); }
+  return "places = "+n+"\n"+code;
 }
-const jugeBarr = {code: null, ok: false};
-function avecPlaces(code, n){
-  const l = code.split("\n"), i = l.findIndex(x => /^\s*places\s*=(?!=)/.test(x));
-  if(i >= 0){ l[i] = l[i].replace(/^(\s*places\s*=).*$/, "$1 " + n); return l.join("\n"); }
-  return "places = " + n + "\n" + code;
+function ordresBarr(sortie){
+  return String(sortie||"").split(/\r?\n/).map(x=>x.trim().normalize("NFC").toUpperCase())
+    .map(x=>x==="FERMEE"?"FERMÉE":x)
+    .filter(x=>x==="OUVERTE"||x==="FERMÉE");
 }
-function jugerBarr(){
-  const code = ($("progBarr") || {}).value || "";
-  if(jugeBarr.code === code) return Promise.resolve(jugeBarr.ok);
-  const fin = ok => { jugeBarr.code = code; jugeBarr.ok = ok; return ok; };
-  if(!window.EditeurPython) return Promise.resolve(fin(progBarrMots()));
-  return Promise.all([10, 32, 0].map(n => window.EditeurPython.executer(avecPlaces(code, n)))).then(rs => {
-    const dit = (r, a, b) => !r.erreur && !r.arret && a.test(r.sortie) && !b.test(r.sortie);
-    return fin(dit(rs[0], /OUVERT/i, /FERM/i) && dit(rs[1], /OUVERT/i, /FERM/i) && dit(rs[2], /FERM/i, /OUVERT/i));
-  }, () => fin(progBarrMots()));
+async function jugerBarr(){
+  const code=$("progBarr").value||"";
+  if(jugeBarr.code===code) return jugeBarr.ok;
+  const moteur=window.EditeurPython;
+  if(!moteur || typeof moteur.executer!=="function") return null;
+  let message="";
+  try{
+    for(const [n,attendu] of CAS_BARR){
+      const r=await moteur.executer(avecPlaces(code,n));
+      if(!r || (r.erreur && r.erreur.type==="Panne")) return null;
+      const ordres=ordresBarr(r.sortie);
+      if(r.erreur || r.arret){ message="À "+n+" place(s), le programme n’est pas allé au bout. Lis la console de l’éditeur."; break; }
+      if(ordres.length!==1){ message="À "+n+" place(s) : une seule ligne d’ordre attendue ; "+ordres.length+" reconnue(s)."; break; }
+      if(ordres[0]!==attendu){ message="À "+n+" place(s) : "+attendu+" attendu, "+ordres[0]+" obtenu."; break; }
+    }
+  }catch(e){ return null; }
+  jugeBarr.code=code; jugeBarr.ok=!message; jugeBarr.message=message;
+  return jugeBarr.ok;
 }
-function progBarrOk(){ const code = ($("progBarr") || {}).value || ""; return jugeBarr.code === code ? jugeBarr.ok : null; }
+function progBarrOk(){ return jugeBarr.code===$("progBarr").value ? jugeBarr.ok : null; }
 /* ══ La barrière simulée (audit du 10/12/2026, A29 — 5e_C9.3 « commander un OST ») ══
    Le programme de l'élève est exécuté tel quel, avec le nombre de places choisi : la barrière fait ce qu'il AFFICHE.
    Elle ne dit pas si c'est juste : c'est l'élève qui compare à la règle (n°333). Dès que le code change, l'essai ne vaut plus (n°373).
@@ -3668,13 +3678,14 @@ function progBarrOk(){ const code = ($("progBarr") || {}).value || ""; return ju
     window.EditeurPython.executer(avecPlaces(code, n)).then(r => {
       fin();
       if(zone.value !== code){ poser("repos", null, "EN ATTENTE", "Ton programme a changé pendant l'essai : choisis de nouveau un nombre de places."); return; }
-      const s = r.sortie || "", o = /OUVERT/i.test(s), f = /FERM/i.test(s);
+      const ordres = ordresBarr(r.sortie);
+      if(r.erreur && r.erreur.type === "Panne"){ poser("repos", n, "EN ATTENTE", "Le moteur n’a pas pu exécuter ton programme. Aucun verdict n’est établi : réessaie."); return; }
       if(r.erreur) poser("panne", n, "PAS D'ORDRE", "Avec places = " + n + ", ton programme s'arrête sur une erreur : la barrière ne reçoit aucun ordre. Exécute-le dans l'éditeur pour lire le message.");
       else if(r.arret) poser("panne", n, "PAS D'ORDRE", "Avec places = " + n + ", ton programme ne s'arrête pas : la barrière attend toujours son ordre.");
-      else if(o && f) poser("panne", n, "DEUX ORDRES", "Avec places = " + n + ", ton programme affiche OUVERTE et FERMÉE : la barrière reçoit deux ordres contraires et ne bouge pas.");
-      else if(o) poser("ouverte", n, "OUVERTE", "Avec places = " + n + ", ton programme affiche OUVERTE : la barrière se lève. Est-ce ce que demande la règle ?");
-      else if(f) poser("fermee", n, "FERMÉE", "Avec places = " + n + ", ton programme affiche FERMÉE : la barrière se baisse. Est-ce ce que demande la règle ?");
-      else poser("panne", n, "PAS D'ORDRE", "Avec places = " + n + ", ton programme n'affiche ni OUVERTE ni FERMÉE : la barrière ne reçoit aucun ordre.");
+      else if(ordres.length > 1) poser("panne", n, "PLUSIEURS ORDRES", "Avec places = " + n + ", le programme produit plusieurs lignes d’ordre. Il en faut une seule : la barrière ne bouge pas.");
+      else if(ordres[0] === "OUVERTE") poser("ouverte", n, "OUVERTE", "Avec places = " + n + ", ton programme affiche OUVERTE : la barrière se lève. Est-ce ce que demande la règle ?");
+      else if(ordres[0] === "FERMÉE") poser("fermee", n, "FERMÉE", "Avec places = " + n + ", ton programme affiche FERMÉE : la barrière se baisse. Est-ce ce que demande la règle ?");
+      else poser("panne", n, "PAS D'ORDRE", "Avec places = " + n + ", la barrière ne reconnaît aucune ligne d’ordre. Affiche OUVERTE ou FERMÉE seul sur une ligne.");
     }, () => { fin(); poser("repos", null, "EN ATTENTE", "Le moteur Python de la page n'a pas répondu : la barrière n'a pas pu exécuter ton programme. Ce n'est pas une erreur de ta part : réessaie."); });
   }));
   zone.addEventListener("input", () => { if(sim.dataset.etat !== "repos") poser("repos", null, "EN ATTENTE", "Ton programme a changé : l'essai précédent ne vaut plus. Choisis un nombre de places pour le rejouer."); });
@@ -3715,8 +3726,14 @@ const CHECKS = {
 const par = {s: []};
 document.querySelectorAll(".btn.check").forEach(btn => btn.addEventListener("click", () => {
   if(btn.dataset.check === "5" && window.__exp.testsBarriere && progBarrOk() === null){
-    const f5 = $("fb5"); f5.textContent = "⏳ La page exécute ton programme de barrière trois fois (places = 10, 32, puis 0)…"; f5.className = "feedback show";
-    jugerBarr().then(() => btn.click());
+    const f5=$("fb5"); f5.textContent="⏳ Quatre exécutions : 10, 32, 1 et 0 place(s)…"; f5.className="feedback show";
+    const code=$("progBarr").value; btn.disabled=true;
+    jugerBarr().then(ok=>{
+      btn.disabled=false;
+      if(ok===null){ f5.textContent="Le moteur Python est indisponible : verdict non établi. Réessaie, ou montre tes essais à l’enseignant."; return; }
+      if($("progBarr").value!==code){ f5.textContent="Le programme a changé pendant les essais. Relance la vérification."; return; }
+      btn.click();
+    });
     return;
   }
   const n = btn.dataset.check, r = CHECKS[n](), fb = $("fb"+n), ratio = r.score / r.total;
@@ -3725,6 +3742,7 @@ document.querySelectorAll(".btn.check").forEach(btn => btn.addEventListener("cli
     if(!par.s.includes(n)){ par.s.push(n); } }
   else if(ratio >= .5){ fb.textContent = "🟡 " + r.score + "/" + r.total + " — il y a du très bon ! Les encoches ✘ te montrent où regarder : reprends ces questions avec l'aide niveau 1, puis re-vérifie."; fb.className = "feedback show warn"; }
   else { fb.textContent = "🔴 " + r.score + "/" + r.total + " — pas de panique : relis le document de l'activité, corrige les réponses marquées ✘ (l'aide niveau 2 te guide pas à pas), et re-vérifie quand tu veux."; fb.className = "feedback show ko"; }
+  if(n==="5" && progBarrOk()===false) fb.textContent+=" "+jugeBarr.message;
   updateProg(); save();
 }));
 function updateProg(){
