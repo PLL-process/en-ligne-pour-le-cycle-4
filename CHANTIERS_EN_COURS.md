@@ -18,7 +18,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
-| Sentinelle du Continuum (21/12 21 h 12) | Audit V3 thème 1, lot 1 : tableurs et seuils | `dot/theme-1/v3-lot1-preuves-tableurs` | 5e C1.3 séquence et QCM ; 4e C2.1 Borne de Hangzhou ; 4e et 3e C3.1 séquences ; journal. Aucune page commune, index ni média. | en cours (carte blanche de Pascal ; #1376 fusionnée et ancien head inchangé) |
+| Sentinelle du Continuum (21/12 21 h 12) | Audit V3 thème 1, lot 1 : tableurs et seuils | `dot/theme-1/v3-lot1-preuves-tableurs` | 5e C1.3 séquence et QCM ; 4e C2.1 Borne de Hangzhou ; 4e et 3e C3.1 séquences ; journal. Aucune page commune, index ni média. | fini (#1459 fusionnée ; cinq pages du thème 1, aucun moteur commun) |
 | Sentinelle du Continuum (21/12 21 h 01) | Banc de la cour 5e : les deux essais du tableau | `dot/theme-3/banc-cour-deux-preuves` | 5e C7.3 : activité 2, suivi local des essais et journal uniquement. | fini (#1458 fusionnée ; modèle, barème et moteur commun inchangés) |
 | Sentinelle du Continuum (21/12 20 h 40) | Patère 5e : vérifier après les essais de traction | `dot/theme-3/patere-releve-apres-essais` | 5e C8.2 : vérificateur de la séquence et journal uniquement. | fini (#1457 fusionnée ; modèle, barème et moteur Mission commun inchangés) |
 | Sentinelle du Continuum (21/12 20 h 33) | Jardin 4e : arrondi au seuil du banc de la jardinière | `dot/theme-3/console-seuil-arrondi` | 4e C8.1 Jardin – Validation : affichage du simulateur, générateur et journal uniquement. | fini (#1456 fusionnée ; modèle, barème et ressources communes inchangés) |
