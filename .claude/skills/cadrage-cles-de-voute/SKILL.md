@@ -1,9 +1,9 @@
 ---
 name: cadrage-cles-de-voute
-description: Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les quinze clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, la n°378 « Moins à lire, plus à voir et à entendre » (en essai depuis le 05/12/2026), la n°385 « L’algorigramme se travaille là où la consigne se lit », la n°386 « Le schéma est la question, le jumeau la met à l'essai », la n°387 « Une animation parle » la n°389 « Un réseau se montre tel que Packet Tracer le dessine », la n°391 « Une question par écran : séquences et TP en mode mission », la n°392 « Les numéros d'un film se touchent » et la n°394 « La correction démontre, le logiciel est guidé »), une checklist de vingt-cinq questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe.
+description: Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les seize clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, la n°378 « Moins à lire, plus à voir et à entendre » (en essai depuis le 05/12/2026), la n°385 « L’algorigramme se travaille là où la consigne se lit », la n°386 « Le schéma est la question, le jumeau la met à l'essai », la n°387 « Une animation parle » la n°389 « Un réseau se montre tel que Packet Tracer le dessine », la n°391 « Une question par écran : séquences et TP en mode mission », la n°392 « Les numéros d'un film se touchent » la n°394 « La correction démontre, le logiciel est guidé » et la n°395 « Le losange pose une question »), une checklist de vingt-six questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe.
 ---
 
-# Cadrer, puis auditer, avec neuf clés de voûte
+# Cadrer, puis auditer, avec seize clés de voûte
 
 Décision de Pascal du 21/11/2026, sur l'audit de l'entraînement DNB de `3e_C6.2` : 360 règles ne se lisent plus ; sept
 principes cadrent une séquence, et les autres règles se rangent sous eux. Grille reprise en tête de `_outils/METHODE.md`.
@@ -49,6 +49,16 @@ principes cadrent une séquence, et les autres règles se rangent sous eux. Gril
     vérifie) et lesquelles une ligne de raison ; quels gestes de logiciel ou de site l'élève fait, et leur méthode
     illustrée (fais, tu dois voir, pourquoi, capture au cadre jaune, si ça bloque). Dès le premier geste, l’URL exacte de l’outil web et le fichier de départ nécessaire sont accessibles, sans recherche ni saut d’écran ; pour un logiciel installé, préciser comment l’ouvrir. Skill `correction-demontree`,
     contrôle `python3 _outils/controle_correction_demontree.py`.
+16. **Le losange pose une question ; ses branches donnent les réponses (n°395, décision de Pascal du 23/12/2026)** :
+    tout test binaire présenté à l'élève de cycle 4 s'écrit comme une question fermée, explicite et terminée par « ? »,
+    y compris les propositions de bonne réponse et de distracteurs d'une case à compléter. Les deux sorties portent Oui/Non
+    (ou Vrai/Faux), chacune correspond à la valeur de vérité. Les actions s'écrivent à l'infinitif ; une case vide peut rester
+    vierge ou indiquer « À compléter » sans souffler la réponse. Cette exigence didactique précise la n°393 et va au-delà de
+    la norme ISO 5807 §9.2.2.4, qui demande l'évaluation d'une condition, pas sa ponctuation. Une syntaxe de code, un sujet
+    officiel reproduit ou une décision à plusieurs sorties garde sa forme authentique ; on explique sans pénaliser une
+    expression booléenne équivalente. Ne jamais modifier valeurs internes, seuils, branchements ou barèmes pour ajouter
+    un signe de ponctuation. Contrôle ciblé : `python3 _outils/controle_questions_losanges.py` ; compléter par revue graphique
+    des dessins statiques, des autres moteurs et des aides, puis cas limites en vrai navigateur.
 
 Sept, pas neuf (22/11/2026, audit #867) : la n°331 se range sous la clé 4, la n°369 sous la clé 2 ; la n°361
 (un contrôle regarde la page ouverte) est une règle de fabrique — elle dit comment on vérifie, pas ce qu'une
@@ -77,7 +87,7 @@ question 18 ci-dessous.
 Ajouter le critère de recette demandé par Pascal (« avec 6 justes et 2 blancs, la page affiche… »). Sans critère, on
 ne sait pas quand c'est fini.
 
-## 2. Avant de valider : vingt-quatre questions
+## 2. Avant de valider : vingt-six questions
 
 Chacune se répond par un nombre ou un oui/non constaté.
 
@@ -116,6 +126,10 @@ Chacune se répond par un nombre ou un oui/non constaté.
 24. Chaque étiquette de compétence (5e_C4.1…) s'ouvre-t-elle au survol, au clavier et au toucher, avec la compétence, celle du programme dont elle dépend et les domaines du socle ? (n°388 ; `controle_infobulle_competences.py`, banc `infobulle_competences/banc_infobulle.py`)
 
 25. Au premier geste d’un logiciel ou site, l’URL officielle exacte (bon éditeur, mode/carte si connus) est-elle visible et cliquable en Mission à 390 px ? Le document de départ requis est-il accessible sans révéler de réponse, avec alternative locale honnête ? (`controle_acces_logiciels.py` pour les méthodes web connues et scénarios Onshape, puis contrôle réel de l’écran.)
+
+26. Chaque losange binaire et toutes ses étiquettes (bonnes **et** fausses) sont-ils des questions fermées, lisibles dans le
+    dessin, avec des sorties Oui/Non ou Vrai/Faux explicites, sans modification des valeurs logiques ni indice typographique
+    de la réponse ? (n°395 ; `controle_questions_losanges.py` + revue humaine SVG, autres moteurs et sujets de référence).
 
 ## 3. Noter sur 100
 
