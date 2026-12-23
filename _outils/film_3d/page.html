@@ -7,7 +7,7 @@ import * as K from '/kit.js'; const q = new URLSearchParams(location.search), W 
 const spec = await (await fetch('/film/film.json')).json(), T = await (await fetch('/temps.json')).json(); await document.fonts.ready;
 const gl = document.getElementById('gl'), cv = document.getElementById('film'); gl.width = cv.width = W; gl.height = cv.height = H; const g = cv.getContext('2d');
 const PASSES = passes > 3 && spec.passes ? spec.passes : passes;                    // un film où tout tourne vite en demande plus (`passes` dans film.json)
-const PONT = !!q.get('pont'), S = K.scene({ canvas: gl, W, H, passes: PASSES, calque: PONT ? 2 : 0 }), E = K.habillage(g, S, W, H), { construire } = await import('/film/film.js'), A = spec.accroche, D0 = T.accroche || 0, TEMPO = T.tempo || 1;
+const PONT = !!q.get('pont'), S = K.scene({ canvas: gl, W, H, passes: PASSES, calque: PONT ? 2 : 0 }), E = K.habillage(g, S, W, H, spec), { construire } = await import('/film/film.js'), A = spec.accroche, D0 = T.accroche || 0, TEMPO = T.tempo || 1;
 const film = await construire({ ...K, S, E, W, H, T: T.phrases, DUREE: T.duree, spec }); window.DUREE = T.video || D0 + T.duree; const nu = (m) => m.toLowerCase().replace(/[^a-zà-ÿ0-9]/g, '');
 window.SONS = [...(D0 && A.sons || []).map(({ mot, ...s }) => mot ? { ...s, t: T.voix[0].mots.find((m) => nu(m[0]).includes(mot))[2] + (s.t || 0.04) } : s), ...(film.sons || []).map((s) => ({ ...s, t: s.t / TEMPO + D0, ...(s.d ? { d: s.d / TEMPO } : {}) }))];      // un bruit de l'accroche se cale sur un mot (« clac ») ou sur un instant
  window.D0 = D0;
