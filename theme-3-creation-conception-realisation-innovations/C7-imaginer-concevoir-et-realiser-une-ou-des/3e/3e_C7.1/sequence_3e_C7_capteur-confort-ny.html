@@ -4653,6 +4653,17 @@ function updateProg(){
 
 /* ══ Règle d'or n°26 — le billet d'entrée, sans note et hors progression ══ */
 if($("btnBillet")) $("btnBillet").addEventListener("click", () => {
+  const repondu = ["be_1", "be_2", "be_3"].filter(id => !!$(id).value).length;
+  if(repondu < 3){
+    const fb = $("fbBillet");
+    fb.className = "feedback show";
+    fb.textContent = repondu + " / 3 réponses saisies. Réponds à toutes les questions pour te situer ; « je ne sais pas encore » est une réponse utile.";
+    if(window.__exp && Object.prototype.hasOwnProperty.call(window.__exp, "billet")){
+      delete window.__exp.billet;
+      save();
+    }
+    return;
+  }
   const bon = [
     $("be_1").value.startsWith("écrire soi-même"),
     $("be_2").value.startsWith("essayer sans fabriquer"),
@@ -4670,6 +4681,24 @@ if($("btnBillet")) $("btnBillet").addEventListener("click", () => {
   fb.textContent = m;
   window.__exp.billet = ok;
   save();
+});
+["be_1", "be_2", "be_3"].forEach(id => {
+  if($(id)) $(id).addEventListener("change", () => {
+    const fb = $("fbBillet");
+    fb.textContent = "";
+    fb.className = "feedback";
+    if(window.__exp && Object.prototype.hasOwnProperty.call(window.__exp, "billet")){
+      delete window.__exp.billet;
+      save();
+    }
+  });
+});
+window.addEventListener("load", () => {
+  if(window.__exp && Object.prototype.hasOwnProperty.call(window.__exp, "billet") &&
+     ["be_1", "be_2", "be_3"].some(id => !$(id).value)){
+    delete window.__exp.billet;
+    save();
+  }
 });
 
 /* ══ Règle d'or n°29 — mode essentiel ══ */
