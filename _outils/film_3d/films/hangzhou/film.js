@@ -2,7 +2,7 @@
    celui du fonctionnement. Le cœur du film : le verrou, vu en coupe — le pêne traverse le trou de l'attache du vélo, un moteur le remonte.
    Ni durée, ni attente, ni essai manqué, ni « est-il bien ouvert ? » : ce sont les questions des activités 1 à 4. Modèle simplifié, dessiné.
    1 unité ≈ 41 cm ; le vélo est de profil (l'avant vers -x), l'usager est en +z. */
-export function construire(K) {
+export async function construire(K) {
   const { THREE, S, E, T, C, mat, boite, cyl, sphere, tore, tube, tour, pose, groupe, carte, vis, ecran, halo, flux, va, pendant, mix, lisse, borne, camera, voile, briller, extrude, vers2D, W, H } = K, sc = S.sc, PI = Math.PI;
   const P = (c, r) => mat.plastique(c, r), blanc = mat.peint('#f1f4fa'), jaune = mat.peint('#ffbf1f'), nuit = P('#141d33', 0.35), acier = mat.metal('#d6deea', 0.3), fonte = P('#2c3650', 0.5), noir = mat.caoutchouc('#1d2435'), dedans = mat.mat('#5673a8', 0.95);
 
@@ -17,7 +17,7 @@ export function construire(K) {
   const tige = (a, b, r, m, n = 10) => { const A = new THREE.Vector3(...a), D = new THREE.Vector3(...b).sub(A), o = cyl(r, D.length(), m, r, n); o.position.copy(A).addScaledVector(D, 0.5); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), D.normalize()); return o; };   // un tube droit entre deux points
   const picto = (g, x, y, s, c, l = 0.07) => { g.save(); g.translate(x, y); g.scale(s, s); g.strokeStyle = g.fillStyle = c; g.lineWidth = l; g.lineCap = g.lineJoin = 'round'; [-0.36, 0.36].forEach((u) => { g.beginPath(); g.arc(u, 0.14, 0.22, 0, 7); g.stroke(); }); [[[-0.36, 0.14], [-0.2, -0.24], [-0.06, -0.24]], [[-0.24, -0.12], [0, 0.14], [0.36, 0.14], [0.14, -0.12], [0, 0.14]], [[0.14, -0.12], [0.1, -0.22]], [[0.02, -0.24], [0.2, -0.24]]].forEach((q) => { g.beginPath(); q.forEach(([u, v], i) => i ? g.lineTo(u, v) : g.moveTo(u, v)); g.stroke(); }); g.restore(); };   // un petit vélo dessiné
 
-  /* ── une main d'un seul tenant : des os (cônes arrondis) fondus ensemble, puis leur surface, tirée d'une grille ── */
+  /* ── une pièce souple d'un seul tenant (la selle) : des cônes arrondis fondus ensemble, puis leur surface, tirée d'une grille ── */
   function chair(paume, doigts, m, pas = 0.014) {
     const B = [9, 9, 9, -9, -9, -9]; [...paume, ...doigts.flat()].forEach((o) => { for (let k = 0; k < 3; k++) { B[k] = Math.min(B[k], o[k] - o[3], o[4 + k] - o[7]); B[k + 3] = Math.max(B[k + 3], o[k] + o[3], o[4 + k] + o[7]); } }); for (let k = 0; k < 3; k++) { B[k] -= pas * 3; B[k + 3] += pas * 3; }
     const fond = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
@@ -31,17 +31,6 @@ export function construire(K) {
     const face = (a, b, c, d, r) => { if (Math.min(a, b, c, d) < 0) return; r ? F.push(a, c, b, a, d, c) : F.push(a, b, c, a, c, d); };
     for (let k = 1; k < N[2] - 1; k++) for (let j = 1; j < N[1] - 1; j++) for (let i = 1; i < N[0] - 1; i++) { const v = V[id(i, j, k)] < 0; if (v !== V[id(i + 1, j, k)] < 0) face(ix[id(i, j - 1, k - 1)], ix[id(i, j, k - 1)], ix[id(i, j, k)], ix[id(i, j - 1, k)], !v); if (v !== V[id(i, j + 1, k)] < 0) face(ix[id(i - 1, j, k - 1)], ix[id(i - 1, j, k)], ix[id(i, j, k)], ix[id(i, j, k - 1)], !v); if (v !== V[id(i, j, k + 1)] < 0) face(ix[id(i - 1, j - 1, k)], ix[id(i, j - 1, k)], ix[id(i, j, k)], ix[id(i - 1, j, k)], !v); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Po, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(No, 3)); g.setIndex(F); const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; return o; }
-  const peau = P('#cf8259', 0.6); peau.clearcoat = 0.1; const ongle = P('#eaa98c', 0.35), manche = mat.mat('#f2563f', 0.85), poignet = mat.mat('#f3f6fb', 0.8);
-  const O = (...p) => p.slice(1).map((q, i) => [...p[i], ...q]), ong = (x, y, z, rx, l) => { const o = pose(sphere(0.05, ongle, 20), x, y, z, rx, 0, 0); o.scale.set(0.82 * l, 0.2, 1.05 * l); return o; };
-  const bras = (l = 7) => { const p = [[0, 0], [0.15, 0]]; for (let i = 0; i <= 80; i++) { const u = i / 80; p.push([0.185 + 0.2 * u + 0.012 * Math.sin(i * 1.15) * (1 - u * 0.6) + 0.02 * Math.exp(-i / 2), 0.02 + l * u]); } return groupe(tour(p, manche, 36), pose(tore(0.165, 0.055, poignet), 0, -0.01, 0, PI / 2)); };
-  /* la main qui pince : ce qu'elle tient passe par l'origine, à plat ; pouce dessus, index dessous */
-  const mainPince = () => groupe(chair([...O([0.03, -0.06, 0.52, 0.115], [0.07, 0, 0.2, 0.095]), ...O([0.03, -0.09, 0.52, 0.115], [0.075, -0.09, 0.19, 0.098]), ...O([0.03, -0.12, 0.52, 0.105], [0.07, -0.18, 0.22, 0.088]), ...O([0.03, -0.09, 0.74, 0.112], [0.03, -0.09, 0.5, 0.115])],
-    [O([0.085, -0.03, 0.16, 0.076], [0.085, -0.05, -0.05, 0.067], [0, -0.058, -0.13, 0.06], [-0.07, -0.056, -0.07, 0.052]), O([0.09, -0.115, 0.15, 0.078], [0.085, -0.14, -0.04, 0.07], [-0.03, -0.145, -0.075, 0.064], [-0.09, -0.14, 0.02, 0.058]), O([0.085, -0.2, 0.16, 0.075], [0.08, -0.225, -0.01, 0.067], [-0.03, -0.228, -0.04, 0.061], [-0.085, -0.22, 0.05, 0.056]), O([0.075, -0.275, 0.19, 0.067], [0.07, -0.3, 0.045, 0.06], [-0.025, -0.3, 0.015, 0.055], [-0.07, -0.29, 0.09, 0.05]), O([-0.02, -0.02, 0.42, 0.09], [-0.055, 0.045, 0.23, 0.078], [-0.03, 0.082, 0.06, 0.066], [0, 0.058, -0.075, 0.054])], peau), pose(bras(), 0.03, -0.09, 0.72, PI / 2), ong(0, 0.105, -0.06, 0.3, 1.1));
-
-  /* la main qui empoigne : la barre passe par l'origine, le long de x ; les doigts l'entourent, l'avant-bras part vers +z */
-  const mainPoing = () => groupe(chair([...O([0, 0.05, 0.5, 0.115], [-0.07, 0.085, 0.12, 0.095]), ...O([0.02, 0.05, 0.5, 0.115], [0.02, 0.095, 0.1, 0.098]), ...O([0.03, 0.045, 0.5, 0.105], [0.11, 0.085, 0.12, 0.09]), ...O([0.01, 0.05, 0.72, 0.112], [0.01, 0.05, 0.48, 0.115])],
-    [O([-0.14, 0.11, 0.06, 0.078], [-0.14, 0.085, -0.12, 0.068], [-0.135, -0.055, -0.14, 0.062], [-0.13, -0.12, -0.02, 0.055]), O([-0.045, 0.118, 0.05, 0.08], [-0.045, 0.09, -0.135, 0.07], [-0.043, -0.055, -0.152, 0.064], [-0.04, -0.125, -0.03, 0.058]), O([0.05, 0.112, 0.06, 0.077], [0.05, 0.085, -0.122, 0.067], [0.05, -0.055, -0.14, 0.061], [0.05, -0.12, -0.02, 0.056]), O([0.14, 0.095, 0.08, 0.069], [0.14, 0.07, -0.085, 0.06], [0.137, -0.05, -0.105, 0.055], [0.135, -0.105, 0, 0.05]), O([-0.1, 0, 0.36, 0.088], [-0.2, -0.03, 0.2, 0.078], [-0.21, -0.1, 0.06, 0.066], [-0.14, -0.14, -0.03, 0.056])], peau), pose(bras(), 0.01, 0.05, 0.7, PI / 2));
-
   /* ── la borne : un pilier au sommet incliné ── */
   const XB = -4.3, LB = 1.14, PENTE = Math.atan(0.42 / 1.45);
   const socle = groupe(pose(boite(3.0, 0.1, 1.36, mat.metal('#a9b6cc', 0.45), 0.03), -3.45, 0.05, 0), pose(boite(1.1, 0.14, 0.3, jaune, 0.05), -3.18, 0.14, 0)); [[-4.86, 0.58], [-2.04, 0.58], [-4.86, -0.58], [-2.04, -0.58]].forEach(([x, z]) => socle.add(pose(vis(0.06), x, 0.11, z))); [-3.55, -3.18, -2.81].forEach((x) => socle.add(pose(boite(0.12, 0.146, 0.306, nuit, 0.04), x, 0.14, 0))); sc.add(socle);
@@ -104,7 +93,10 @@ export function construire(K) {
 
   /* ── ce que tient la main ── */
   const badge = groupe(pose(extrude(rr(0.44, 0.29, 0.035), 0.008, P('#1fae6b', 0.35), 0.003), 0, 0, 0), pose(decalque(0.44, 0.29, (g, w, h) => { pave(g, w * 0.09, h * 0.16, w * 0.17, h * 0.2, 6, '#ffe066'); picto(g, w * 0.66, h * 0.42, w * 0.5, '#fff', 0.09); ecrit(g, 'n° 27', w * 0.3, h * 0.8, h * 0.23, '#fff'); }), 0, 0, 0.013)); pup.add(badge);
-  const main1 = mainPince(), main2 = mainPoing(); [main1, main2].forEach((m) => m.scale.setScalar(0.8)); main1.rotation.order = 'YXZ'; pup.add(main1); V.add(main2); { const x = new THREE.Vector3(-0.17, 0, -0.3).normalize(), z = new THREE.Vector3(0.8, 0.52, 0.5), y = new THREE.Vector3().crossVectors(z, x).normalize(); z.crossVectors(x, y).normalize(); main2.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); }
+  /* ── l'usager, une vraie personne (MakeHuman, CC0) : il présente sa carte, sort du cadre, puis tire son vélo ── */
+  const V3 = (x, y, z) => new THREE.Vector3(x, y, z), US = await K.personne('usager', 4.25), us = US.scene, PAS = US.foulee('Walk backwards', -1), dansPup = (x, y, z) => pup.localToWorld(V3(x, y, z)), versPup = (x, y, z) => V3(x, y, z).transformDirection(pup.matrixWorld); sc.add(us); sc.add(badge);
+  const ICI = V3(-3.62, 0, 1.62), face = Math.atan2(XB - ICI.x, 0.4 - ICI.z), presenter = (dz, k) => K.tendre(US, 'Right', dansPup(0.16, YR - 0.05, dz), versPup(-0.62, 0.74, -0.2), versPup(0.15, 0.3, 1), V3(0.6, -1, 0.35), 'pince', k), tenir = new THREE.Matrix4();
+  sc.updateMatrixWorld(true); us.position.copy(ICI); us.rotation.y = face; US.jouer('Idle', 0); presenter(0.29, 1); { const m = new THREE.Matrix4().compose(dansPup(0.02, YR + 0.03, 0.29), pup.getWorldQuaternion(new THREE.Quaternion()), V3(1, 1, 1)); tenir.copy(US.os.RightHand.matrixWorld).invert().multiply(m); }
 
   /* ── les fils, et ce qui y passe : information et ordres en cyan ── */
   const c1 = [[XB, 2.62, 0.38], [XB - 0.12, 2.6, 0.26], [XB - 0.3, 2.64, 0.24], [XB - 0.38, 2.66, 0.16]], c2 = [[XB - 0.38, 3.12, 0.12], [XB - 0.34, 3.2, 0.2], [XB - 0.18, 3.28, 0.2], [XB, 3.32, 0.2]], c3 = [[XB - 0.36, 2.26, -0.1], [XB - 0.34, 1.7, -0.08], [XB - 0.2, 0.6, 0], [XB + 0.2, 0.2, 0], [-3.2, 0.17, 0], [-2.62, 0.18, -0.06], [-2.44, 0.5, -0.11], [-2.43, 1.5, -0.11], [-2.42, 2.08, -0.11], [-2.25, 2.24, -0.1], [XL - 0.3, 2.22, -0.06]];
@@ -118,8 +110,9 @@ export function construire(K) {
   const monte = (t) => { const u = borne((t - tourne) / (sorti - tourne)); return MONTE * (0.7 * u + 0.3 * lisse(u)); }, secousse = (t) => 0.024 * (pendant(t, p3.b - 1.15, p3.b - 0.65, 0.14) + pendant(t, p3.b - 0.45, p3.b + 0.05, 0.14)), recule = (t) => RECUL * lisse(borne((t - tire) / (lache - tire)));
   const cam = camera(S, [
     { t: 0, oeil: [-3.7, 3.9, 12.4], vise: [-1.2, 1.85, 0], champ: 30 }, { t: p0.a + 1.3, oeil: [-7.9, 4.1, 3.4], vise: [-4.15, 2.78, 0.15], champ: 30, duree: 2.0 },
+    { t: p1.a + 1.1, oeil: [-7.5, 3.95, 2.3], vise: [-4.45, 2.8, -0.1], champ: 27, duree: 1.7 },
     { t: p2.a + 0.9, oeil: [-7.4, 3.3, 7.2], vise: [-3.05, 1.75, 0], champ: 30, duree: 1.8 }, { t: p3.a + 1.0, oeil: [-1.15, 2.62, 4.2], vise: [XL - 0.1, 2.12, 0], champ: 28, duree: 2.0 }, { t: p4.b, oeil: [-1.4, 2.56, 3.95], vise: [XL - 0.06, 2.18, 0], champ: 28, duree: p4.b - p3.a - 1.0 },
-    { t: p5.a + 0.8, oeil: [-6.2, 4.2, 4.4], vise: [-4.05, 3.0, 0.3], champ: 29, duree: 1.9 }, { t: p6.a - 1.4, oeil: [-5.6, 4.1, 4.7], vise: [-3.75, 2.94, 0.3], champ: 29, duree: p6.a - p5.a - 2.2 }, { t: p6.a + 0.5, oeil: [-1.9, 2.9, 8.0], vise: [-0.75, 1.72, 0], champ: 30, duree: 1.9 }, { t: p6.b + 1.9, oeil: [-9.6, 4.5, 9.7], vise: [-1.0, 1.72, 0], champ: 30, duree: 1.8 }]);
+    { t: p5.a + 0.8, oeil: [-6.2, 4.2, 4.4], vise: [-4.05, 3.0, 0.3], champ: 29, duree: 1.9 }, { t: p6.a - 1.4, oeil: [-5.6, 4.1, 4.7], vise: [-3.75, 2.94, 0.3], champ: 29, duree: p6.a - p5.a - 2.2 }, { t: p6.a + 0.5, oeil: [-2.3, 3.1, 9.5], vise: [-0.62, 2.02, 0], champ: 30, duree: 1.9 }, { t: p6.b + 1.9, oeil: [-9.6, 4.5, 9.7], vise: [-1.0, 1.72, 0], champ: 30, duree: 1.8 }]);
   S.sol.scale.setScalar(15); S.sol.position.x = -1; S.ampleur = 6; let dernier = '';
   const rougeV = new THREE.Color('#ff5a4f'), vertV = new THREE.Color('#5dff9a'), bleuV = new THREE.Color('#4aa3ff'), teinte = new THREE.Color();
   return {
@@ -128,7 +121,8 @@ export function construire(K) {
       /* l'écran */
       const [et, p] = t < lire + 0.1 ? [0, Math.sin(t * 5)] : t < montre ? [1, 0] : [2, t < p6.a ? Math.sin(t * 5) : 0], q = `${et} ${Math.round(p * 12)}`; if (q !== dernier) { dernier = q; dalle.maj(et, p); }
       /* la carte de l'usager s'approche, s'arrête sans toucher, repart */
-      const [bx, by, bz, a, b] = trajet(t, [[0.5, 0.9, -1.7, 2.6, 0.75, 0.5], [lire - 0.75, 0.03, YR + 0.03, 0.3, 0.82, 0.42], [lire + 0.75, 0.03, YR + 0.03, 0.28, 0.82, 0.42], [lire + 2.1, 1.5, -1.6, 2.9, 0.75, 0.5]]); badge.visible = main1.visible = t > 0.45 && t < lire + 2.05; badge.position.set(bx, by, bz); main1.position.set(bx + 0.1, by - 0.115, bz + 0.012); main1.rotation.set(a, b, 0);
+      us.visible = t < p1.a + 1.15 || t > p5.a + 0.4; badge.visible = t < p1.a + 1.15;
+      if (t < p5.a) { const k = va(t, lire - 2.0, lire - 0.8) * (1 - va(t, lire + 0.75, lire + 2.0)); us.position.copy(ICI); us.rotation.y = face; US.jouer('Idle', t / 5); sc.updateMatrixWorld(true); K.regarder(US, dansPup(0, 0.75, 0.1), 0.85); presenter(0.32 - 0.04 * va(t, lire - 0.8, lire), k); badge.matrix.copy(US.os.RightHand.matrixWorld).multiply(tenir); badge.matrix.decompose(badge.position, badge.quaternion, badge.scale); }
       const o = pendant(t, lire - 1.05, lire + 0.75, 0.3); ond.maj(t, o); teinte.copy(bleuV).lerp(vertV, va(t, lire - 0.05, lire + 0.15) * (1 - va(t, p5.a, p5.a + 0.5))); anneau.material.emissive.copy(teinte); ha.material.color.copy(teinte); anneau.material.emissiveIntensity = 1.3 + 1.6 * pendant(t, lire - 0.05, lire + 0.7, 0.12) + 0.5 * o; ha.force(0.5 + 0.5 * pendant(t, lire - 0.05, lire + 0.7, 0.12));
       /* le coffret devient transparent ; la carte interne reçoit, vérifie, ordonne */
       const v = va(t, p1.a - 0.5, p1.a + 0.8); voile(coque, 1 - 0.955 * v + 0.05 * va(t, p6.b, p6.b + 1.5)); voile(colles, 1 - borne(v * 2)); colles.children.forEach((m) => { m.renderOrder = 6; });
@@ -139,7 +133,8 @@ export function construire(K) {
       teinte.copy(rougeV).lerp(vertV, ouvert); voyant.material.emissive.copy(teinte); hv.material.color.copy(teinte); hv.force(mix(0.62 + 0.3 * Math.sin(t * 4), 1, ouvert));
       /* le vélo : retenu, puis libre ; ses roues roulent, son pédalier tourne à l'envers, la béquille le tient */
       V.position.x = x; rAv.rotation.z = rAr.rotation.z = -x / 0.74; manivelle.rotation.z = 0.35 - x / 0.74 / 2.1; manivelle.ped.forEach((q2) => { q2.rotation.z = -manivelle.rotation.z; }); bequille.rotation.z = 1.42 * (1 - va(t, lache + 0.25, lache + 0.7));
-      const s = va(t, p6.a - 0.7, p6.a + 0.45) * (1 - va(t, lache + 0.3, lache + 1.3)); main2.visible = s > 0.002; const e = 1 - s, g = new THREE.Vector3(-0.375, 2.545, 0.61); main2.position.set(g.x + 1.6 * e, g.y + 1.7 * e, g.z + 1.0 * e); cam(t);
+      if (t >= p5.a) { const u = va(t, tire - 0.25, tire + 0.15) * (1 - va(t, lache - 0.1, lache + 0.5)); us.position.set(x + 0.5, 0, -0.66); us.rotation.y = -PI / 2 + 0.1; US.fondre('Idle', t / 5, 'Walk backwards', 0.12 + dx / PAS, u); sc.updateMatrixWorld(true); K.regarder(US, V3(-1.7, 2.0, 0.2), 0.6); [['Left', 1], ['Right', -1]].forEach(([c, k]) => K.tendre(US, c, V.localToWorld(V3(-0.375, 2.545, 0.61 * k)), V3(-0.87, -0.12, 0.49 * k), V3(-0.25, 1, 0), V3(0.35, -1, 0.55 * k))); }
+      cam(t);
     },
     dessus(t) {
       const fin = va(t, p6.b + 1.6, p6.b + 2.2), k = (a, b) => pendant(t, a, b) * (1 - fin), g = E.g;
