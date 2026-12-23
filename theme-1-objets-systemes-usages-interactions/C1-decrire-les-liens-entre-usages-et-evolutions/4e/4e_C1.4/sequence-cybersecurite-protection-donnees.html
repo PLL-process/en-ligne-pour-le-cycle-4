@@ -6601,6 +6601,11 @@ recalc();
       }
       return e.value;
     };
+    var repondu = ["be_1", "be_2", "be_3"].filter(function(id){ return !!v(id); }).length;
+    if(repondu < 3){
+      document.getElementById("fbBillet").textContent = repondu + " / 3 réponses saisies. Réponds à toutes les questions pour te situer ; « je ne sais pas encore » est une réponse utile.";
+      return;
+    }
     var bon = [ v("be_1").indexOf("des machines qui ne t'appartiennent pas") === 0,
                 v("be_2").indexOf("toute information") === 0,
                 v("be_3").indexOf("long, et différent") === 0 ];
@@ -6610,6 +6615,10 @@ recalc();
     else if(n === 1) m += "un acquis sur trois : la séquence les reprend tous, tu ne pars pas de rien.";
     else             m += "rien de tout cela n'est encore installé — et ce n'est pas grave : c'est exactement ce que la séquence enseigne. Dis-le au professeur.";
     document.getElementById("fbBillet").textContent = m + " Ce billet ne compte pas dans ta progression.";
+  });
+  ["be_1", "be_2", "be_3"].forEach(function(id){
+    var groupe = document.getElementById(id);
+    if(groupe) groupe.addEventListener("change", function(){ document.getElementById("fbBillet").textContent = ""; });
   });
 })();
 </script>

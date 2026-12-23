@@ -47939,3 +47939,11 @@ Suite de #1539 : 7 billets d'entrée du thème 2 (énergie station, station cycl
 ### 23/12/2026 — Sentinelle : généralisation du diagnostic complet, lot Thème 1
 
 Dernier billet du modèle commun, 5e C1.5–C1.6 « Le compte du club » : ne pas confondre absence de réponse et échec. Même correction que #1539 et #1540, aucun bilan incomplet, réponse « je ne sais pas » explicitement choisie recevable, bilan périmé effacé lors d’un changement. Aucun changement de clé, de note, de correction, de progression ou du moteur Mission. QCM du club réservé à Claude non touché. 24 pages (16 T3, 7 T2, 1 T1) contrôlées dans le candidat par 630 combinaisons Node ; vérification Pages et Chrome à réaliser après cette dernière fusion. Cette campagne ne prétend pas couvrir les variantes des autres moteurs de diagnostic.
+
+
+### 23/12/2026 — Sentinelle : huit variantes de billets, lot Thème 1
+
+Complément de #1539–#1541 : les 60 séquences exactes de f0a9675e contiennent 52 correspondances de gestionnaires sur 39 pages (certaines doublées par la recherche), dont huit pages distinctes avec une variante du bilan d'entrée qui traite les blancs comme de mauvaises réponses. Ce lot corrige les deux pages du thème 1, « Numérique, société, économie, environnement, santé » (3e) et « Cybersécurité et protection des données » (4e).
+
+Avant : Chrome sur la cybersécurité, clic sans réponse, 0/3 et diagnostic d'acquis non installés. Après : compteur des réponses saisies, invitation à compléter, aucune conclusion avant les trois choix explicites ; choisir « je ne sais pas encore » est une réponse. Une modification retire le bilan obsolète. Les clés, textes de diagnostic complet, corrections, progression et moteurs restent inchangés. Aucun film ni QCM réservé par Claude touché.
+Banc Node sur les huit variantes : 1 000 combinaisons (vide + quatre options pour chacune des trois questions), 488 échecs attendus avant, 1 000 réussites après, comparaison exacte des 512 bilans complets. 54 tests complémentaires de sauvegarde sur le lot T3. Reconstruction exacte des HTML avant en retirant uniquement les ajouts locaux. La prévisualisation HTTP locale n'était pas joignable par Chrome distant ; recette réelle après déploiement à contrôler.
