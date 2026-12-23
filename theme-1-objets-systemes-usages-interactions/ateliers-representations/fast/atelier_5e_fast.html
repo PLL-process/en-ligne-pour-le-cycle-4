@@ -2732,7 +2732,7 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
   const fait=q("#fait"), lien=q("#lien"), stock=q("#stock"), msg=q("#message"), note=stock.textContent; // Suivi sans note.
   let phase=1, arme=0, voix=null, son=null; // État initial (son : la voix Piper en cours).
   function retour(){ // Autoévaluation explicite.
-    q("#retour").textContent=!fait.checked?"À reprendre • citer un fait du document.":!lien.checked?"À reprendre • relier ce fait à la décision.":"Relecture terminée. Faire discuter la justification en binôme. Aucune note automatique."; // Le choix des cases appartient à l’élève.
+    q("#retour").textContent=!fait.checked?"À reprendre • citer un fait du document.":!lien.checked?"À reprendre • relier ce fait à la décision.":"Relecture terminée. Relis ta justification seul ou discute-la avec un camarade. Aucune note automatique."; // Le choix des cases appartient à l’élève.
   } // Fin du bilan.
   function sauver(){ // Enregistrement limité aux deux textes et à leur relecture.
     try { // Certains appareils bloquent le stockage.
