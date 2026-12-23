@@ -47525,6 +47525,14 @@ nombre ne peut que baisser. Le contrôle compte des mots de raison : il ne dit p
 **Captures.** Celles des réseaux sont des recadrages de captures déjà faites sur le poste de Pascal. Restent à faire là-bas : l'onglet
 Desktop avec ses icônes, les filtres et le bouton d'avance du mode Simulation, et les écrans de Vittascience, mBlock et draw.io.
 
+## 2026-12-23 — Complément à la clé de voûte 15 (n°394) : le bon accès dès le premier geste (Sentinelle, décision de Pascal)
+
+Demande de Pascal à 7 h 22–23 : l'adresse doit être donnée dès le premier geste (éviter la recherche, une autre page et la surcharge cognitive) et cette exigence doit valoir dans les autres séquences. Elle complète le point 2 de la clé 15, sans créer un numéro concurrent.
+
+**Le bon accès dès le premier geste.** Si l'élève a besoin d'un logiciel ou d'un site, il trouve au moment de la consigne l'URL officielle directe vers l'interface appropriée (mode/carte/projet si connu), visible, cliquable, ouvrant un nouvel onglet pour ne pas quitter la mission. Pas de recherche ni de page d'accueil générique quand on connaît la destination. Si le logiciel est installé, préciser où l'ouvrir ; si un fichier de départ est requis, placer son accès exact au point de geste, sans fournir prématurément de corrigé. Si la classe a un domaine dédié ou un compte, suivre ce que le professeur a donné ; n'inventer ni adresse ni compte. Préserver les alternatives hors ligne et le travail en cours. Ne pas répéter le démarrage quand l'élève utilise déjà l'outil dans le même écran.
+
+**Mesure.** 122 pages pédagogiques exactes et 40 sources de méthodes (22 méthodes) relues ; 83 pistes textuelles, non un décompte d'erreurs. Première correction #1521, puis 14 pages et 7 sources dans #1522, #1523, #1524. Le contrôle structurel nouveau vérifie les premiers gestes web connus (Vittascience, draw.io, Onshape) : avant 8/8 manquants, après 0/8, et reconnaît 18 méthodes hors périmètre automatique (revue humaine). Tests contrôleur verts ; clic Chrome, trois téléchargements exacts, quatre TP Onshape et liens de reprise vérifiés, pas d'essai matériel. Rapport détaillé : docs/chantiers/AUDIT_ACCES_LOGICIELS_2026-12-23.md. Skills correction-demontree et cadrage-cles-de-voute, document de méthode, contrôle _outils/controle_acces_logiciels.py. La règle demeure sous n°394, pas de renumérotation, et ne remplace ni la vérification réelle du lien ni le contrôle pédagogique.
+
 ## 2026-12-22 — N°394, suite : les réponses une par une, avec leur raison, dans les trois thèmes (Claude, branche `fable/reponses-avec-raison`)
 
 **Ce que la mesure a montré.** Sur 1 790 questions à choix des séquences et des ateliers, 823 bonnes réponses n'étaient pas dites dans la

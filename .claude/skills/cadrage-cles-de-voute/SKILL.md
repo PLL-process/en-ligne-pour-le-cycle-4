@@ -1,6 +1,6 @@
 ---
 name: cadrage-cles-de-voute
-description: Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les quinze clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, la n°378 « Moins à lire, plus à voir et à entendre » (en essai depuis le 05/12/2026), la n°385 « L’algorigramme se travaille là où la consigne se lit », la n°386 « Le schéma est la question, le jumeau la met à l'essai », la n°387 « Une animation parle » la n°389 « Un réseau se montre tel que Packet Tracer le dessine », la n°391 « Une question par écran : séquences et TP en mode mission », la n°392 « Les numéros d'un film se touchent » et la n°394 « La correction démontre, le logiciel est guidé »), une checklist de vingt-deux questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe.
+description: Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les quinze clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, la n°378 « Moins à lire, plus à voir et à entendre » (en essai depuis le 05/12/2026), la n°385 « L’algorigramme se travaille là où la consigne se lit », la n°386 « Le schéma est la question, le jumeau la met à l'essai », la n°387 « Une animation parle » la n°389 « Un réseau se montre tel que Packet Tracer le dessine », la n°391 « Une question par écran : séquences et TP en mode mission », la n°392 « Les numéros d'un film se touchent » et la n°394 « La correction démontre, le logiciel est guidé »), une checklist de vingt-cinq questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe.
 ---
 
 # Cadrer, puis auditer, avec neuf clés de voûte
@@ -47,7 +47,7 @@ principes cadrent une séquence, et les autres règles se rangent sous eux. Gril
 15. **La correction démontre, le logiciel est guidé, tout le monde comprend (n°394, en vigueur depuis le 22/12/2026)** :
     quelles questions demandent une démonstration (on cherche, on sait, étapes avec leur « Pourquoi ? », résultat, on
     vérifie) et lesquelles une ligne de raison ; quels gestes de logiciel ou de site l'élève fait, et leur méthode
-    illustrée (fais, tu dois voir, pourquoi, capture au cadre jaune, si ça bloque). Skill `correction-demontree`,
+    illustrée (fais, tu dois voir, pourquoi, capture au cadre jaune, si ça bloque). Dès le premier geste, l’URL exacte de l’outil web et le fichier de départ nécessaire sont accessibles, sans recherche ni saut d’écran ; pour un logiciel installé, préciser comment l’ouvrir. Skill `correction-demontree`,
     contrôle `python3 _outils/controle_correction_demontree.py`.
 
 Sept, pas neuf (22/11/2026, audit #867) : la n°331 se range sous la clé 4, la n°369 sous la clé 2 ; la n°361
@@ -114,6 +114,8 @@ Chacune se répond par un nombre ou un oui/non constaté.
     attendues ni déplacer l’élève vers un autre écran (n°385) ?
 23. Combien d'animations pas à pas restent muettes, et la voix de chaque étape se joue-t-elle au premier geste sans second clic ? (`controle_animations_son.py` ; audit `docs/chantiers/AUDIT_ANIMATIONS_SON.md`)
 24. Chaque étiquette de compétence (5e_C4.1…) s'ouvre-t-elle au survol, au clavier et au toucher, avec la compétence, celle du programme dont elle dépend et les domaines du socle ? (n°388 ; `controle_infobulle_competences.py`, banc `infobulle_competences/banc_infobulle.py`)
+
+25. Au premier geste d’un logiciel ou site, l’URL officielle exacte (bon éditeur, mode/carte si connus) est-elle visible et cliquable en Mission à 390 px ? Le document de départ requis est-il accessible sans révéler de réponse, avec alternative locale honnête ? (`controle_acces_logiciels.py` pour les méthodes web connues et scénarios Onshape, puis contrôle réel de l’écran.)
 
 ## 3. Noter sur 100
 
