@@ -47692,6 +47692,10 @@ Avant : les liens directs ouvrir CSV et trier-filtrer choisissaient les bons éc
 
 Recette Chrome avant/après : 111,4 et 111,0 px sous rail 100,6 px ; les quatre instances de captures chargées. À 390 px en iframe de test uniquement, titre ouvrir CSV à 154,7 sous rail 144,6, contenu 375 px sans défilement horizontal. Page complète, changement d'ancre vers trier-filtrer, titre à 38,9 px et navigation non fixe. 14 scénarios VM, syntaxe JS et égalité stricte du HTML hors bloc ajouté. Les captures déjà existantes montrent d'autres fichiers de classe, identifiés dans leurs légendes ; pas de prétention à une nouvelle prise de Calc, absent ici. Pas de test tablette physique ou impression.
 
+### 23/12/2026 — Sentinelle : accès direct Vittascience, station C9.2 page 3, suite #1517
+
+Avant : sur le site, le lien direct ouvre le bon écran, mais place la méthode au-dessus du bas du rail Mission (63,7/99,6 px). Après : rattrapage local unique au chargement, limité à l'identifiant méthode, sans reprendre le contrôle après un geste de l'élève. Chrome prévisualisation exacte : cible 154,7/99,6 px, 7/7 captures chargées. Sept scénarios VM ; HTML identique hors ajout du script local. Aucun changement de programme, question, correction, fichier logiciel, voix ni moteur commun. Pas de test natif Vittascience supplémentaire ni de tablette physique.
+
 ### 22/12/2026 — Sentinelle : méthode MIN/MAX, station d'alerte 3e C4.3
 
 Avant : le lien direct ouvrait bien l'aide 2 de l'écran 11/12 de la séance 4, mais cachait le titre et le premier geste sous le bandeau (63,7 px/144,6 px). Après : mesure locale de l'en-tête et rattrapage unique après chargement, sans reprise de contrôle après geste élève. Aucune modification du bloc Mission, consigne, aide, formule, fichier de données, capture ou réponse. La lecture d'algorigramme C9.2, vérifiée réellement et déjà visible (252,1 px sous rail 181,4), n'est pas touchée.
