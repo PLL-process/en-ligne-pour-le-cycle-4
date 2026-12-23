@@ -4250,6 +4250,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
         </g>
       </svg>
       <style>
+        #act5-retour .ep-question-ecrite[hidden],#ep-pont-retour-attente[hidden]{display:none!important}
         #ep-pont-retour .ep-scene{max-width:520px}
         #ep-pont-retour .eppr-tables{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 8px;font-size:.92em}
         #ep-pont-retour .eppr-manque{color:var(--err,#ff7b88);font-weight:600}
@@ -4259,6 +4260,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     <input type="hidden" id="ep-pont-retour-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
+  <p id="ep-pont-retour-attente" hidden role="status" style="margin:12px 0">🔎 Termine les deux essais pour découvrir la question écrite.</p>
   <div class="ep-question-ecrite" data-ep="ep-pont-retour">
     <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c516906b300" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel : la table de R-MQ est complète ; R-NY a perdu sa route vers 192.168.10.0, le réseau du collège.
     <br>Le poste du collège affiche « Request timed out » (délai dépassé : aucune réponse n'est revenue à temps).
@@ -4296,9 +4298,12 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     $("epprEnvFond").setAttribute("fill", retour ? "#81fba1" : "#ffd66b");
   }
   EssaiPredit(f, {
-    depart: {pos: null, retour: false, recu: false, detruit: false, pc: ""},
-    imprimer: {pos: "rny", retour: true, recu: true, detruit: true, pc: "⏳ Request timed out"},
+    depart: {pos: null, retour: false, recu: false, detruit: false, pc: "", reponseEcrite: false},
+    imprimer: {pos: "rny", retour: true, recu: true, detruit: true, pc: "⏳ Request timed out", reponseEcrite: true},
     appliquer: function (s) {
+      var montreQuestion = s.reponseEcrite === true;
+      document.querySelector('.ep-question-ecrite[data-ep="ep-pont-retour"]').hidden = !montreQuestion;
+      document.getElementById("ep-pont-retour-attente").hidden = montreQuestion;
       env(s.pos, s.retour);
       $("epprCroix").setAttribute("class", s.detruit ? "" : "cache");
       $("epprSrv").textContent = s.recu ? "📬 demande reçue" : "";
@@ -4323,6 +4328,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
          {etat: {pos: "rny"}, texte: "R-NY cherche « 192.168.10 » dans sa table… aucune ligne : il ne sait pas où l'envoyer."},
          {etat: {detruit: true}, texte: "R-NY détruit la réponse. Elle ne repartira jamais vers la Martinique."},
          {etat: {pos: null, pc: "⏳ Request timed out"}, texte: "Au collège, PC-MQ attend… puis affiche « Request timed out » : délai dépassé. Il ne sait pas que sa demande, elle, était bien arrivée."}],
+       final: {reponseEcrite: true},
        constat: "La demande est arrivée, la réponse s'est perdue au retour, à R-NY. Le poste du collège, lui, voit seulement que rien n'est revenu.",
        regarde: "Regarde où se trouve la croix rouge : à l'aller ou au retour ?"}
     ]

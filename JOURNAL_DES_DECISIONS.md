@@ -48008,6 +48008,15 @@ l'élève travaille ; `banc_effacement.mjs` joue toujours l'effacement lui-même
 **Ce que le banc ne dit pas** : si l'élève pense à cliquer dessus avant de quitter la salle. La note « ordinateur partagé » le lui
 rappelle ; cela se regarde en classe.
 
+### 23/12/2026 — Sentinelle : tester avant de lire les résultats, trois supports du thème 2
+
+**Avant → après.** Stores domotiques 4e : le rappel écrit donnait les deux premiers résultats avant les prévisions. Pont numérique 3e : le délai dépassé et la correction étaient consultables avant même le voyage aller/retour. Lampadaire 5e, procédé du trou : les noms des deux machines, les indices et la correction révélaient le procédé ; la description destinée à la lecture d'écran donnait même les copeaux et les couches quand les machines étaient masquées. Désormais les écrits et leurs aides arrivent après les essais (3/2/2). La description accessible du trou est neutre avant la révélation puis suit l'image réellement observée. Ressources nécessaires à la prévision (algorigrammes, conditions, tables de routage, figures) toujours visibles. Les voix et films existants, titres de questions, corrections, états et sauvegardes sont conservés.
+**Pourquoi.** L'élève doit prédire, observer et expliquer, pas lire le constat avant de tester. La démarche reste accessible et utilisable sans script et sur papier.
+**Preuves.** Banc des callbacks réels des 3 sources avec doubles DOM SVG : 125/228 avant (103 constats d'écart), 228/228 après. Les trois variantes de l'essai 3 des stores sont incluses (bonne modification, seuil 700, attente), ainsi que retour à zéro, impression, retour d'impression, état du serveur, timeout, description du trou et maintien des aides. Sources et fragments HTML modifiés conjointement ; tous les identifiants de voix inchangés. Aucun film, audio, moteur partagé ou bloc Mission modifié. Chrome avant : le bonus stores affiche les deux résultats avec 0/3 essais, via phase 4 → Bonus. Lien direct #bonus-stores n'ouvre pas le panneau Phase 4 dans le moteur Mission réservé : ne pas le modifier ici, transmettre le constat à Claude.
+- Stores : https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/4e/4e_C6.2/tp_algorigrammes_domotique.html#bonus-stores (Phase 4, Bonus).
+- Pont : https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.8/sequence_3e_C4.7-C4.8_pont_numerique_packet_tracer.html#act5-retour
+- Trou : https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-2-structure-fonctionnement-comportement/C5-identifier-un-dysfonctionnement-dun-objet/5e/5e_C5.1/sequence_5e_C5.1-C5.3_depanner_lampadaire.html#act3-trou
+
 ### 23/12/2026 — Sentinelle : observation avant la question écrite, station cyclonique 3e (thème 2)
 
 **Avant.** L'essai prédit de nuit (#act1-nuit) présente trois prévisions : secteur disponible, coupé puis rétabli. Mais la question et ses aides indiquaient dès l'ouverture que la batterie se décharge seulement à l'essai 2 ; la synthèse était affichée d'avance.
