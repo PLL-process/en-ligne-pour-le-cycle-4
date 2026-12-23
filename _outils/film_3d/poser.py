@@ -54,7 +54,7 @@ def bloc(dossier, s):
          '      <source src="%s" type="video/webm">' % N["webm"], '      <source src="%s" type="video/mp4">' % N["mp4"], '      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,%s" srclang="fr" label="Français" default>' % base64.b64encode(vtt(T).encode("utf-8")).decode("ascii"), "    </video>", "  </figure>",
          '  <div class="f3d-sous" hidden>', '    <p class="f3d-texte" lang="fr"></p>', '    <div class="f3d-cote">', '    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s\'arrête.</p>', '    <ul class="f3d-bande">']
     for k, (t, a, b) in enumerate(M): L.append('      <li><button type="button" data-de="%s" data-a="%s">%s<b>%s</b></button></li>' % (a, b, vue(k), e(t)))
-    L += ["    </ul>", '    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>', "    </div>", "  </div>", '  <script type="application/json" class="f3d-donnees">%s</script>' % json.dumps(donnees(s, T), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), "  </div></div>", "</details>", '<script src="%s/film3d.js" defer></script>' % com, FIN]
+    L += ["    </ul>", '    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>', "    </div>"] + (['    <p class="f3d-note">ℹ️ %s</p>' % e(s["note"])] if s.get("note") else []) + ['    <p class="f3d-note">Modèle simplifié. Voix de synthèse : SIWIS (CC BY 4.0). Images et bruits fabriqués pour ce film.</p>', "  </div>", '  <script type="application/json" class="f3d-donnees">%s</script>' % json.dumps(donnees(s, T), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), "  </div></div>", "</details>", '<script src="%s/film3d.js" defer></script>' % com, FIN]
     return "\n".join(L)
 
 
@@ -92,8 +92,18 @@ def medias(dossier, s, R):
     ff(*sum((["-i", f] for f in im), []), "-filter_complex", "hstack=inputs=%d" % len(im), "-q:v", "4", lot / N["bande"]); [f.unlink() for f in im]
     D = json.loads(REPERES.read_text(encoding="utf-8")); vieux = s["objet"] + "_pieces.jpg"; D.pop(vieux, None); D[pathlib.Path(N["affiche"]).name] = {"reperes": [[n, round(x * 0.8), round(y * 0.8)] for n, x, y in json.loads((R / "pastilles.json").read_text(encoding="utf-8"))]}
     REPERES.write_text(json.dumps(D, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    for f in [lot / "Images" / vieux] + [lot / "Films" / (s["objet"] + "_pieces" + x) for x in (".mp4", ".webm", ".fr.vtt")]:
+    for f in [lot / "Images" / vieux] + [lot / "Films" / (s["objet"] + "_pieces" + x) for x in (".mp4", ".webm", ".fr.vtt")] + list((lot / "Audio").glob("objet3d_%s_piece*" % s["objet"])):
         if f.exists(): f.unlink()
+    shutil.rmtree(lot / "_generation" / ("voix_objet3d_" + s["objet"]), ignore_errors=True); credit(lot, N, s)
+
+
+def credit(lot, N, s):
+    """la ligne du film dans SOURCES_MEDIAS.md, à la place de celle de l'ancien film (ou de la sienne, si elle existe déjà)"""
+    p = lot / "SOURCES_MEDIAS.md"; t = p.read_text(encoding="utf-8"); n = s["objet"] + "_fonctionnement"
+    neuf = "| `%s` · `.mp4` · `.fr.vtt` ; `%s` (affiche = dernière image, n°176) ; `%s` (la bande d'images) | Le film « Comment ça marche ? » : %s. Voix, bruits de l'objet, mots sous le film, arrêt « Que va-t-il se passer ? » ; numéros touchables (n°392) | Création originale de ce dépôt : modèle, mouvements et caméra écrits en code (`_outils/film_3d/films/%s/`), rendus avec three.js 0.180.0 (licence MIT, absent de la page) ; bruits calculés (`_outils/film_3d/bruitage.py`), aucun son emprunté ; voix Piper « fr_FR-siwis-medium » | CC0, comme les images du dépôt ; voix entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0 |" % (N["webm"], N["affiche"], N["bande"], s["resume"], s["objet"])
+    r = re.compile(r"^\| `Films/(?:%s_pieces\.mp4|%s\.webm)`.*$" % (re.escape(s["objet"]), re.escape(n)), re.M)
+    if not r.search(t): raise SystemExit("SOURCES_MEDIAS.md : aucune ligne à remplacer pour " + s["objet"] + " (l'ajouter à la main)")
+    p.write_text(r.sub(lambda _: neuf, t, count=1), encoding="utf-8")
 
 
 def principal():
