@@ -98,3 +98,29 @@ de l'objet » ; Canva autorisé « pour des images réalistes et autres ». Règ
 |---|---|---|---|---|
 | `Images/doc_trajet_book_train.svg` | Les dix étapes du trajet du livre, dans l'ordre, en texte — sans les symboles, sans « Entrée » ni « Sortie », sans les flèches OUI / NON. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_4e_C4.1_book-train.json`, lui-même LU par `documents_qcm.py` dans `Images/algorigramme_book-train_correction.svg`. | CC0, comme les images du dépôt | QCM, q25, q26, q27 |
 | `Images/doc_constituants_book_train.svg` | Neuf constituants, dans le désordre, avec ce que fait chacun — sans la fonction, sans l'ordre, sans la chaîne. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_4e_C4.1_book-train.json`, écrit par `documents_qcm.py` (22/12/2026). | CC0, comme les images du dépôt | QCM, q16, q18, q21, q24 |
+
+## Captures de draw.io (23/12/2026, règles n°389 et n°394)
+
+Prises dans la session Claude, sur le vrai logiciel : draw.io 21.1.6 (paquet `ipydrawio` 1.3.0), lancé en français dans un navigateur. Le fichier ouvert est `fichiers_drawio/chaine_information_a_completer.drawio` ; l'algorigramme « traverser au feu » a été construit pour l'exemple. Elles remplacent quatre écrans redessinés en SVG. Le cadre jaune est posé par la page, pas dans le fichier.
+
+| Fichier | Type | Usage | Licence |
+|---|---|---|---|
+| `Images/drawio_algorigramme_exemple.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_animation_flux.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_ecrire.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_enregistrer.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_etiquette.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_exporter_menu.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_exporter_png.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_exporter_svg.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_fichier_ouvert.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_fleches_bleues.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_glisser_bloc.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_nom_des_formes.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_oui_non.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_ouvrir_depuis.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_point_vert.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_pointilles_couleur.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_poser_forme.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_redresser_boucle.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+| `Images/drawio_relier.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |

@@ -28,6 +28,53 @@
 })();
 </script>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:#81fba1;--dm-w:#ffd66b;
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo p.demo-temps{margin:14px 0 6px;padding:0 0 3px;border-bottom:1px solid var(--dm-b);font-weight:700;color:var(--dm-h)}
+.demo-temps span{font-weight:400;font-size:.9em;color:var(--dm-d);margin-left:.4em}
+.demo p.demo-res{width:fit-content;max-width:78%;margin:10px 0 8px auto;padding:10px 16px;border-radius:8px;border:3px double var(--dm-o);font-weight:700;text-align:left}   /* le résultat : encadré, à droite, comme sur une copie de maths */
+.demo-res code{overflow-wrap:break-word;word-break:normal}
+.demo-verif{margin:6px 0 0}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo p.demo-res{max-width:92%}.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+
 <style>
 /* Ce qui défile est caché (règle d'or n°364, 22/11/2026) : sur un téléphone, un listing à lire revient à la ligne
    au lieu de défiler. Aucun caractère n'est changé : le code copié reste le même. Le calque coloré d'un éditeur
@@ -2767,6 +2814,24 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       <div><b>Ressources :</b> la capture du palier 4 + le chronogramme + le banc d'essai.</div>
     </div></details>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf15bf0e13a" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button><b>Consigne :</b><br>a) Ajoute le palier 4 à ton programme (ou reproduis-le au banc d'essai).<br>b) Fais les DEUX expériences : acquitter une alarme, puis déclencher une NOUVELLE alerte.<br>c) Lis le chronogramme et réponds.</div>
+    <details class="vs-gestes" id="gestes-palier4"><summary>🖱 Les gestes dans Vittascience, avec captures — ouvre-les si tu ne sais plus faire</summary>
+<!-- demonstration-394 « methode-vitta-palier4 » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="methode" id="methode-vitta-palier4" data-logiciel="Vittascience" aria-label="La méthode pas à pas : Reprendre ton programme dans Vittascience, puis ajouter le palier 4">
+<p class="methode-titre">🖱 Reprendre ton programme dans Vittascience, puis ajouter le palier 4</p>
+<ol class="methode-etapes">
+<li class="avec-image"><div><p>Ouvre Vittascience. Choisis <b>Arduino UNO</b>, laisse <b>Mode shield Grove</b> allumé, puis clique sur <b>Valider</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> la page de programmation, avec les catégories à gauche.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> Le shield Grove est la carte à prises de la station. Le logiciel montre alors les bonnes broches.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/geste_vitta_1_ouvrir_choix_carte.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="Images/geste_vitta_1_ouvrir_choix_carte.png" width="1400" height="875" loading="lazy" alt="La fenêtre Choix de la carte. Deux cadres jaunes entourent Arduino UNO et le bouton Valider."><span class="dm-vise" aria-hidden="true" style="left:10.0%;top:33.14%;width:14.86%;height:23.54%"></span><span class="dm-vise" aria-hidden="true" style="left:44.14%;top:75.89%;width:11.14%;height:5.49%"></span></a><figcaption>La carte, puis Valider.</figcaption></figure></li>
+<li class="avec-image"><div><p>Clique sur le bouton <b>Mode blocs</b>, en haut à droite.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> les blocs seuls, sans le texte du programme.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> En mode code, on ne voit que du C++ et aucun bloc ne s'ouvre. C'est l'oubli le plus fréquent.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/geste_vitta_1c_ouvrir_bascule_blocs.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand" style="aspect-ratio:7000/4370"><img src="Images/geste_vitta_1c_ouvrir_bascule_blocs.png" width="1400" height="875" style="position:absolute;max-width:none;width:200.00%;left:-100.00%;top:-0.00%" loading="lazy" alt="L&#x27;interface de Vittascience en mode blocs. Un cadre jaune entoure le bouton Mode blocs."><span class="dm-vise" aria-hidden="true" style="left:68.58%;top:12.6%;width:7.14%;height:11.43%"></span></a><figcaption>Le bouton Mode blocs.</figcaption></figure></li>
+<li class="avec-image"><div><p>Clique sur le <b>dossier</b>, en haut à gauche, et rouvre ton programme du palier 3.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> tes blocs des paliers 1 à 3.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> On ajoute à ce qui marche déjà. Repartir de zéro, c'est refaire aussi les anciennes erreurs.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/geste_vitta_1b_ouvrir_interface.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand" style="aspect-ratio:7000/4370"><img src="Images/geste_vitta_1b_ouvrir_interface.png" width="1400" height="875" style="position:absolute;max-width:none;width:200.00%;left:-0.00%;top:-0.00%" loading="lazy" alt="L&#x27;interface de Vittascience. Un cadre jaune entoure le bouton en forme de dossier."><span class="dm-vise" aria-hidden="true" style="left:26.86%;top:12.6%;width:7.14%;height:11.43%"></span></a><figcaption>Le dossier&nbsp;: rouvrir un programme.</figcaption></figure></li>
+<li class="avec-image"><div><p>Dans <b>Variables</b>, clique sur <b>Créer une variable</b> et nomme-la <b>alarmeAcquittee</b>. Fais de même pour <b>niveauAlerte</b> et <b>niveauPrecedent</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> leurs blocs apparaissent dans la catégorie Variables.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> Le programme recommence cinq fois par seconde. Sans variable, il ne garde aucune trace de l'appui&nbsp;: c'est là qu'il note que l'agent a répondu.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/geste_vitta_2d_categorie_variables.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="Images/geste_vitta_2d_categorie_variables.png" width="1400" height="875" loading="lazy" alt="La catégorie Variables de Vittascience. Deux cadres jaunes entourent Variables et Créer une variable."><span class="dm-vise" aria-hidden="true" style="left:0.57%;top:51.43%;width:14.0%;height:5.03%"></span><span class="dm-vise" aria-hidden="true" style="left:16.07%;top:13.37%;width:12.14%;height:3.89%"></span></a><figcaption>Variables, puis Créer une variable.</figcaption></figure></li>
+<li class="avec-image"><div><p>Dans <b>Entrées/Sorties</b>, prends <b>[Module bouton] état sur la broche</b> et choisis <b>D2</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> un bloc à bouts pointus, qui répond vrai ou faux.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> Sa forme dit où il va&nbsp;: dans la condition d'un bloc «&nbsp;si&nbsp;». Le bouton de la station est branché sur D2, pas sur D4.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/geste_vitta_2a_categorie_entrees_sorties.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="Images/geste_vitta_2a_categorie_entrees_sorties.png" width="1400" height="875" loading="lazy" alt="La catégorie Entrées/Sorties. Deux cadres jaunes entourent la catégorie et le bloc Module bouton, état sur la broche."><span class="dm-vise" aria-hidden="true" style="left:0.57%;top:22.86%;width:14.0%;height:5.03%"></span><span class="dm-vise" aria-hidden="true" style="left:15.86%;top:57.37%;width:26.0%;height:5.49%"></span></a><figcaption>Le bloc du bouton. Choisis D2.</figcaption></figure></li>
+<li class="avec-image"><div><p>Construis le palier 4 en suivant la capture de l'activité. Puis clique sur <b>▶</b>, tout à droite.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> la carte simulée, à droite, et ses modules.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> On essaie après chaque ajout. Si quelque chose casse, c'est forcément ce que tu viens d'ajouter.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/geste_vitta_4b_simuler_en_marche.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="Images/geste_vitta_4b_simuler_en_marche.png" width="1400" height="875" loading="lazy" alt="Le simulateur de Vittascience en marche, avec un autre programme. Un cadre jaune entoure le bouton de simulation."><span class="dm-vise" aria-hidden="true" style="left:95.79%;top:6.29%;width:3.57%;height:5.71%"></span></a><figcaption>Le bouton ▶. Ici, un programme d'essai plus simple.</figcaption></figure></li>
+<li class="avec-image"><div><p>Clique sur la <b>disquette</b>, en haut à gauche, puis sur <b>Télécharger</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> un fichier dans tes téléchargements.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> Tu en auras besoin à la page 4, pour la recette. Laisse «&nbsp;Publier son projet&nbsp;» éteint&nbsp;: ton programme ne regarde que ta classe.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/geste_vitta_5_sortir_telecharger.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="Images/geste_vitta_5_sortir_telecharger.png" width="1400" height="875" loading="lazy" alt="La fenêtre Sauvegarder le projet. Deux cadres jaunes entourent la disquette et le bouton Télécharger."><span class="dm-vise" aria-hidden="true" style="left:20.5%;top:6.29%;width:3.57%;height:5.71%"></span><span class="dm-vise" aria-hidden="true" style="left:43.79%;top:61.26%;width:10.0%;height:5.26%"></span></a><figcaption>La disquette, puis Télécharger.</figcaption></figure></li>
+</ol>
+<div class="methode-bloque"><b>🧯 Si ça bloque&nbsp;:</b><ul><li><b>Je ne vois que du texte</b>&nbsp;: tu es en mode code. Reviens au bouton Mode blocs.</li><li><b>Le bouton ne fait rien</b>&nbsp;: la broche est restée sur D4. Choisis D2.</li><li><b>Pas d'Internet</b>&nbsp;: le banc d'essai de cette page suffit.</li></ul></div>
+<p class="dm-credit">Captures&nbsp;: Vittascience, interface Arduino, prises dans d'autres essais du même programme. © Vittascience. Le cadre jaune est ajouté par la page.</p>
+</section>
+<!-- demonstration-394 « methode-vitta-palier4 » : fin -->
+    </details>
     <figure style="margin:1rem 0">
       <div class="bloc-cadre" tabindex="0" role="group" aria-label="Capture du palier 4 : sur un petit écran, fais défiler l'image vers la droite">
         <img class="figure bloc-capture" src="Images/vittascience/bloc_vitta_palier4_acquitter.png" style="--l:990px" width="990" height="1958" loading="lazy" alt="Capture d'écran réelle de Vittascience au palier 4. Le bloc « Au démarrage » reçoit trois affectations de plus : niveauAlerte à 0, niveauPrecedent à 0, alarmeAcquittee à faux. Dans « Répéter indéfiniment », chaque branche de la cascade range d'abord le numéro du niveau dans niveauAlerte — 3, 2, 1 ou 0 — puis appelle son mode. Dessous, quatre blocs : si le module bouton de la broche D2 est appuyé, alors affecter à alarmeAcquittee la valeur vrai ; si niveauAlerte est différent de niveauPrecedent, alors affecter à alarmeAcquittee la valeur faux ; si niveauAlerte = 3 (ouragan majeur) et non alarmeAcquittee, alors contrôler le buzzer à l'état HAUT sur la broche D5, sinon à l'état BAS ; enfin affecter à niveauPrecedent la valeur niveauAlerte, puis attendre 200 millisecondes.">

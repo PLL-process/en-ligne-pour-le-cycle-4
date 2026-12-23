@@ -63,7 +63,9 @@ Une bonne raison remplace les nombres (« 60 > 90 ? C'est faux »), montre l'end
 ## D'où viennent les captures
 
 Une capture réelle, jamais un écran redessiné (n°32, n°308, n°389). Packet Tracer, Vittascience, mBlock, draw.io : le
-poste de Pascal (skill `reseau-packet-tracer` pour la façon de faire). Tableur : LibreOffice dans la session. Rien
+poste de Pascal (skill `reseau-packet-tracer` pour la façon de faire). Tableur : LibreOffice dans la session. Filius (`apt-get install filius`,
+Xvfb + xdotool) et draw.io (`pip download ipydrawio`, dossier `dio`, `?lang=fr&offline=1`, Playwright) tournent aussi dans la
+session, en français : vrai logiciel, vraies captures (23/12/2026). Rien
 n'est déclaré « vu » sans avoir été fait (n°299) ; sans capture, l'étape s'écrit quand même, sans image.
 
 ## Vérifier
