@@ -38,7 +38,34 @@
         <g id="epsiB2" class="cache"><rect class="bulle" id="epsiB2r" x="150" y="150" width="134" height="44" rx="8"/><text id="epsiB2a" class="bt" x="217" y="168">autorisé :</text><text id="epsiB2b" class="bt" x="217" y="186">déverrouille</text></g>
       </svg>
     </div>
-    <p class="ep-sansjs">Sans le script, les messages ne se jouent pas. Essai 1 : la demande part avec l'identifiant de Léa, le serveur autorise, la borne déverrouille. Essai 2 : la demande part sans l'identifiant, le serveur refuse, le vélo reste verrouillé.</p>
+    <style>
+      #ep-shenzhen-identifiant .ep-sansjs[hidden]{display:none!important}
+      #ep-shenzhen-identifiant .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+      #ep-shenzhen-identifiant .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+      #ep-shenzhen-identifiant .repli-defile{overflow-x:auto;margin:8px 0}
+      #ep-shenzhen-identifiant .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+      #ep-shenzhen-identifiant .repli-table th,#ep-shenzhen-identifiant .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+      #ep-shenzhen-identifiant .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+      #ep-shenzhen-identifiant .repli-correction summary{cursor:pointer;font-weight:700}
+      #essai-identifiant:has(#ep-shenzhen-identifiant .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-shenzhen-identifiant"]{display:none!important}
+      #ep-shenzhen-identifiant:has(.ep-sansjs:not([hidden])) .ep-scene{display:none!important}
+      @media print{#ep-shenzhen-identifiant .ep-sansjs h4{color:#000}#ep-shenzhen-identifiant .repli-table th,#ep-shenzhen-identifiant .repli-table td{border-color:#777}}
+    </style>
+    <noscript><style>#s3.seance-panel{display:block!important}#essai-identifiant > .ep-question-ecrite[data-ep="ep-shenzhen-identifiant"]{display:none!important}#ep-shenzhen-identifiant .ep-scene{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epsi-repli">
+      <h4>📝 Version papier — suivre deux demandes</h4>
+      <p>Sans le script, les messages peuvent être suivis sur papier. Le même téléphone demande deux fois le même vélo. Le cadenas est fermé au départ de chaque essai.</p>
+      <p><b>Trajet :</b> téléphone → serveur de la ville → borne et cadenas. Dans ce modèle, le serveur autorise seulement une demande avec un identifiant reconnu (ici 4F7-208, associé à Léa inscrite). La borne ouvre le cadenas uniquement sur ordre d'autorisation.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Les deux messages envoyés au serveur</caption><thead><tr><th scope="col">Essai</th><th scope="col">Vélo n°</th><th scope="col">Identifiant</th></tr></thead><tbody>
+      <tr><th scope="row">1</th><td>12</td><td>4F7-208</td></tr>
+      <tr><th scope="row">2</th><td>12</td><td>(vide)</td></tr></tbody></table></div>
+      <p><b>1.</b> Lis chaque demande. <b>2.</b> Applique la règle du serveur, puis déduis l'état du cadenas. Recopie et complète le tableau.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Mes deux prévisions</caption><thead><tr><th scope="col">Essai</th><th scope="col">Réponse du serveur</th><th scope="col">État du cadenas</th></tr></thead><tbody>
+      <tr><th scope="row">1</th><td>……</td><td>……</td></tr>
+      <tr><th scope="row">2</th><td>……</td><td>……</td></tr></tbody></table></div>
+      <p><b>3. Explique :</b> qu'est-ce qui manque dans le second essai ? Dans quelle famille d'interacteurs le ranges-tu (usagers, données, autres objets, environnement) ? Et le téléphone ?</p>
+      <details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>Essai 1 : autorisé, vélo libre. Essai 2 : refusé, cadenas fermé. L'identifiant de Léa manque dans le second message ; le serveur ne sait plus qui demande. C'est une information de la famille des données ; le téléphone appartient à la famille des autres objets. Même objets, mais données différentes : le résultat change.</p></details>
+    </div>
     <input type="hidden" class="bac-champ" id="ep-shenzhen-identifiant-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
