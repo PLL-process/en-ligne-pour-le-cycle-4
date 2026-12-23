@@ -111,7 +111,7 @@ export async function construire(K) {
   let dernier = '';
   return {
     maj(t) {
-      const L = avance(t), fini = t >= coupe, v = va(t, ouvre, ouvre + 1.3), rideau = 1 - 0.955 * v + 0.1 * va(t, p6.b + 0.2, p6.b + 1.6);
+      const L = avance(t), fini = t >= coupe, v = va(t, ouvre, ouvre + 1.3), rideau = 1 - 0.96 * v + 0.1 * va(t, p6.b + 0.2, p6.b + 1.6);
       /* l'écran suit la vente */
       const [et, p] = t < touche ? [0, (t * 0.55) % 1] : t < touche + 0.75 ? [1, (t - touche) / 0.75] : t < avale + 0.15 ? [2, 0.5 + 0.5 * Math.sin(t * 6)] : t < tire - 0.2 ? [3, 0] : t < chute + 0.4 ? [4, L / LT] : t < p6.b + 0.9 ? [5, 0.5 + 0.5 * Math.sin(t * 6)] : [0, 0.4], q = `${et} ${Math.round(p * 24)}`; if (q !== dernier) { dernier = q; dalle.maj(et, p); }
       /* la main qui choisit */
