@@ -9,6 +9,7 @@ L'instant de chaque mot vient d'un modèle qui écrit ce qu'il entend (CTC, fran
 import difflib, glob, json, os, pathlib, re, subprocess, sys, unicodedata
 import numpy as np, soundfile as sf
 LENT = 1.09                                                                                       # les deux voix, ralenties un peu : un documentaire ne se presse pas
+SILENCE = 1.0                                                                                     # après un point, un « ! », un « ? » au milieu d'une phrase du film : une seconde (repère de Pascal, 23/12/2026), si le créneau le permet
 nu = lambda m: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", m.lower().replace("œ", "oe")))
 PONCT = re.compile(r"^[\s:;!?.,…«»\"'()–—-]+$")
 
@@ -68,21 +69,41 @@ def etirer(x, sr, k):
     p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", "rubberband=tempo=%.4f:formant=preserved:transients=smooth:detector=soft:phase=laminar:pitchq=quality" % (1 / k), "-f", "f32le", "-"], input=x.astype(np.float32).tobytes(), capture_output=True, check=True); return np.frombuffer(p.stdout, dtype=np.float32).copy()
 
 
+def respirer(x, sr, mots, place):
+    """une seconde de silence après chaque fin de phrase, sans dépasser `place` secondes ; les mots qui suivent se décalent d'autant"""
+    e = np.sqrt(np.convolve(x ** 2, np.ones(int(.012 * sr)) / int(.012 * sr), "same") + 1e-12); C = []
+    for i in range(len(mots) - 1):
+        if not re.search(r"[.!?…]$", mots[i][0]): continue
+        a, b = int(max(mots[i][1] + .1, mots[i + 1][1] - .55) * sr), int((mots[i + 1][1] + .1) * sr); q = np.convolve(e[a:b], np.ones(int(.02 * sr)) / int(.02 * sr), "same"); c = a + int(np.argmin(q)); g = d = c
+        while g > a and e[g] < .014: g -= 1
+        while d < b and e[d] < .014: d += 1
+        C.append((i, (g + d) // 2, max(0.0, SILENCE - (d - g) / sr)))
+    besoin = sum(c[2] for c in C); f = min(1.0, max(0.0, place - len(x) / sr) / besoin) if besoin > 0 else 0; son, x0, dec, m, k = [], 0, 0.0, [list(q) for q in mots], int(.01 * sr)
+    for i, c, n in C:
+        y = x[x0:c].copy(); y[-k:] *= np.linspace(1, 0, k)
+        if x0: y[:k] *= np.linspace(0, 1, k)
+        son += [y, np.zeros(int(n * f * sr), dtype=np.float32)]; x0 = c; dec += int(n * f * sr) / sr; m[i][2] = min(m[i][2], c / sr) + dec - int(n * f * sr) / sr
+        for j in range(i + 1, len(m)): m[j][1] = mots[j][1] + dec; m[j][2] = mots[j][2] + dec
+    y = x[x0:].copy()
+    if x0: y[:k] *= np.linspace(0, 1, k)
+    return np.concatenate(son + [y]), m
+
+
 def poser(film, prises, out):
     F, D, OUT = map(pathlib.Path, (film, prises, out)); OUT.mkdir(parents=True, exist_ok=True); S = json.loads((F / "film.json").read_text(encoding="utf-8")); T0 = json.loads((OUT / "temps.json").read_text(encoding="utf-8")); K, D0, V, A = T0.get("tempo", 1.0), T0["accroche"], T0["video"], Aligneur(); nom = F.name
     def prendre(i, place):
-        x, sr = sf.read(str(D / ("%s_%02d.wav" % (nom, i + 1))), dtype="float32"); f = json.loads((D / ("%s_%02d.json" % (nom, i + 1))).read_text(encoding="utf-8")); x = x / max(1e-6, float(np.sqrt(np.mean(x[np.abs(x) > .01] ** 2)))) * .185; k = min(LENT, max(1.0, place / (len(x) / sr))); x = etirer(x, sr, k)
+        x, sr = sf.read(str(D / ("%s_%02d.wav" % (nom, i + 1))), dtype="float32"); f = json.loads((D / ("%s_%02d.json" % (nom, i + 1))).read_text(encoding="utf-8")); x = x / max(1e-6, float(np.sqrt(np.mean(x[np.abs(x) > .01] ** 2)))) * .185; arrets = len(re.findall(r"[.!?…]\s", f["dit"])); k = min(LENT, max(1.0, (place - .62 * arrets) / (len(x) / sr))); x = etirer(x, sr, k)       # la seconde de silence passe avant le ralenti
         lu, ecrits = mots_ecrits(f.get("lu", f["dit"])), mots_ecrits(f["dit"]); lus = [nu(m) for m in lu]; att = "".join(lus); _, P = A.instants(att, x, sr); ok = np.where(~np.isnan(P))[0]; Y = np.interp(np.arange(len(att)), ok, P[ok]) if len(ok) else np.linspace(0, len(x) / sr, len(att)); b = np.cumsum([0] + [len(m) for m in lus]); deb = [float(Y[min(b[j], len(att) - 1)]) for j in range(len(lus))]
         if len(lu) != len(ecrits):                                                                   # un nom écrit autrement pour la voix (« Cyber Paille » pour CyberPi) : on rapproche les deux textes
             m = difflib.SequenceMatcher(None, "".join(nu(q) for q in ecrits), att, autojunk=False); be = np.cumsum([0] + [len(nu(q)) for q in ecrits]); Z = np.full(be[-1], np.nan)
             for bl in m.get_matching_blocks():
                 for q in range(bl.size): Z[bl.a + q] = Y[bl.b + q]
             o2 = np.where(~np.isnan(Z))[0]; Z = np.interp(np.arange(len(Z)), o2, Z[o2]); deb = [float(Z[min(be[j], len(Z) - 1)]) for j in range(len(ecrits))]
-        deb = [max(0.0, q - .04) for q in deb]; mots = [[m, deb[j], deb[j + 1] if j + 1 < len(deb) else len(x) / sr - .05] for j, m in enumerate(ecrits)]; return x, sr, mots, k, f
+        deb = [max(0.0, q - .04) for q in deb]; mots = [[m, deb[j], deb[j + 1] if j + 1 < len(deb) else len(x) / sr - .05] for j, m in enumerate(ecrits)]; x, mots = respirer(x, sr, mots, place); return x, sr, mots, k, f
     poses, voix, avant = [], [], -9.0
-    if S.get("accroche"): x, sr, mots, k, f = prendre(-1, D0 - 1.0); d = max(.35, (D0 - len(x) / sr) / 2); poses.append((x, d)); voix.append((S["accroche"]["dit"], d, len(x) / sr, mots, k, 0))
+    if S.get("accroche"): x, sr, mots, k, f = prendre(-1, D0 - .7); d = max(.35, (D0 - len(x) / sr) / 2); poses.append((x, d)); voix.append((S["accroche"]["dit"], d, len(x) / sr, mots, k, 0))
     for i, p in enumerate(S["phrases"]):
-        c0, c1 = T0["phrases"][i]["a"] / K, T0["phrases"][i]["b"] / K; suite = T0["phrases"][i + 1]["a"] / K if i + 1 < len(S["phrases"]) else V - D0 - .8; x, sr, mots, k, f = prendre(i, min(suite - .35, c1 + .3) - c0); L = len(x) / sr; d = c0
+        c0, c1 = T0["phrases"][i]["a"] / K, T0["phrases"][i]["b"] / K; suite = T0["phrases"][i + 1]["a"] / K if i + 1 < len(S["phrases"]) else V - D0 - .8; x, sr, mots, k, f = prendre(i, max(min(suite - SILENCE, c1 + .3), min(suite - .35, c1)) - c0); L = len(x) / sr; d = c0
         if "cale" in p: w, quand = p["cale"]; d = quand / K - next(q[1] for q in mots if nu(w) in nu(q[0])); d = min(max(d, c0 - .5), max(c0, suite - .3 - L))
         if d < avant + .25: d = avant + .25
         if d + L > suite - .1: print("   ⚠ %s, phrase %d : touche la suivante (%.2f s)" % (nom, i, d + L - suite))
