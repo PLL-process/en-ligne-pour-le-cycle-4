@@ -3054,6 +3054,40 @@ while True:
     <br>2. Puis change le seuil du programme, sans bouger le mur.
     <br>Avant chaque essai, prévois. Ensuite, avance pas à pas.</p>
 
+<!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<link rel="stylesheet" href="../../../../_ressources-communes/film3d/film3d.css">
+<details class="o3d-film f3d-volet" id="vue-mbot-3d-film-volet">
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/mbot_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><span>🎬 Comment ça marche ? <small>Film en 3D, 44 secondes, avec la voix.</small></span></summary>
+  <div class="f3d"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="vue-mbot-3d-film" controls playsinline preload="none" width="1200" height="844" poster="Images/mbot_fonctionnement.jpg"
+      aria-label="Film en 3D de 44 secondes, avec la voix : un robot roule vers une boîte ; son capteur envoie un son, l&#x27;écho revient ; le programme compare la distance au seuil, et les moteurs font reculer le robot. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/mbot_fonctionnement.webm" type="video/webm">
+      <source src="Films/mbot_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuODAwIC0tPiAwMDowMDowNC45NDEKVW5lIGJvw650ZSwgZHJvaXQgZGV2YW50LiBDb21tZW50IGxlIHJvYm90IHZhLXQtaWwgbCfDqXZpdGVyID8KCjAwOjAwOjA2LjMzMCAtLT4gMDA6MDA6MTAuMjY0ClNvbiBjYXB0ZXVyIMOgIHVsdHJhc29ucyBlbnZvaWUgdW4gc29uLCB0cm9wIGFpZ3UgcG91ciBub3Mgb3JlaWxsZXMuCgowMDowMDoxMi4zOTQgLS0+IDAwOjAwOjE2LjEyMgpMZSBzb24gcmVib25kaXQgc3VyIGxhIGJvw650ZSwgZXQgbCfDqWNobyByZXZpZW50IGF1IGNhcHRldXIuCgowMDowMDoxNy4yOTYgLS0+IDAwOjAwOjIxLjQ3MwpEYW5zIEN5YmVyUGksIGxlIHByb2dyYW1tZSBsaXQgbGEgZGlzdGFuY2UsIGV0IGxhIGNvbXBhcmUgYXUgc2V1aWwuCgowMDowMDoyNC4wMzAgLS0+IDAwOjAwOjMwLjI2MApUcm9wIHByw6hzICEgTCdvcmRyZSBwYXJ0LiBMYSBjYXJ0ZSBtQm90MiBsZSB0cmFuc21ldCBhdXggbW90ZXVycy4KCjAwOjAwOjMxLjExMCAtLT4gMDA6MDA6MzMuOTUzCkxlcyBtb3RldXJzIGNoYW5nZW50IGRlIHNlbnMsIGV0IGxlIHJvYm90IHJlY3VsZS4KCjAwOjAwOjM1LjgyNiAtLT4gMDA6MDA6NDAuNjk4Ck1lc3VyZXIsIGTDqWNpZGVyLCBhZ2lyIDogbGUgcm9ib3QgcmVjb21tZW5jZSwgc2FucyBhcnLDqnQuCg==" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="6.03" data-a="12.04"><span class="f3d-vue"><img data-loupe="non" src="Images/mbot_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>Il envoie un son</b></button></li>
+      <li><button type="button" data-de="12.09" data-a="16.95"><span class="f3d-vue"><img data-loupe="non" src="Images/mbot_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-16.6667%)"></span><b>L&#x27;écho revient</b></button></li>
+      <li><button type="button" data-de="17.0" data-a="23.68"><span class="f3d-vue"><img data-loupe="non" src="Images/mbot_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><b>Il compare</b></button></li>
+      <li><button type="button" data-de="23.73" data-a="30.76"><span class="f3d-vue"><img data-loupe="non" src="Images/mbot_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>L&#x27;ordre part</b></button></li>
+      <li><button type="button" data-de="30.81" data-a="35.48"><span class="f3d-vue"><img data-loupe="non" src="Images/mbot_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-66.6667%)"></span><b>Il recule</b></button></li>
+      <li><button type="button" data-de="35.53" data-a="44.39"><span class="f3d-vue"><img data-loupe="non" src="Images/mbot_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-83.3333%)"></span><b>Il recommence</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <script type="application/json" class="f3d-donnees">{"voix":[[0.8,4.941,[["Une",0.8],["boîte,",0.94],["droit",1.5],["devant.",1.9],["Comment",2.99],["le",3.31],["robot",3.47],["va-t-il",3.87],["l'éviter ?",4.51]]],[6.33,10.264,[["Son",6.33],["capteur",6.33],["à",6.79],["ultrasons",6.95],["envoie",7.83],["un",8.23],["son,",8.39],["trop",8.79],["aigu",9.11],["pour",9.59],["nos",9.67],["oreilles.",9.99]]],[12.394,16.122,[["Le",12.39],["son",12.45],["rebondit",12.77],["sur",13.33],["la",13.49],["boîte,",13.57],["et",14.21],["l'écho",14.37],["revient",14.93],["au",15.33],["capteur.",15.57]]],[17.296,21.473,[["Dans",17.3],["CyberPi,",17.36],["le",18.48],["programme",18.56],["lit",19.04],["la",19.44],["distance,",19.6],["et",20.16],["la",20.32],["compare",20.48],["au",20.96],["seuil.",21.2]]],[24.03,30.26,[["Trop",24.03],["près !",24.25],["L'ordre",25.4],["part.",26.04],["La",27.25],["carte",27.41],["mBot2",27.81],["le",29.09],["transmet",29.17],["aux",29.89],["moteurs.",29.97]]],[31.11,33.953,[["Les",31.11],["moteurs",31.11],["changent",31.65],["de",32.13],["sens,",32.21],["et",32.61],["le",32.77],["robot",33.01],["recule.",33.49]]],[35.826,40.698,[["Mesurer,",35.83],["décider,",36.69],["agir :",37.57],["le",38.37],["robot",38.69],["recommence,",39.17],["sans",39.89],["arrêt.",40.37]]]],"question":{"t":23.73,"titre":"Que va-t-il se passer ?","q":"La boîte est à 14 cm. Le seuil est à 15 cm.","c":["Le robot accélère","Il pousse la boîte","Il recule"],"bon":2,"fin":35.03,"dit":"Trop près : les moteurs changent de sens."}}</script>
+  </div></div>
+</details>
+<script src="../../../../_ressources-communes/film3d/film3d.js" defer></script>
+<!-- film-3d v1 : fin -->
 <details class="o3d-volet" id="vue-mbot-3d-volet">
   <summary>🔍 Explorer en 3D : robot mbot2</summary>
   <p>Tourne le robot et regarde sa face avant : les deux ouvertures du capteur à ultrasons servent à l’émission et à la réception. Repère ensuite qui mesure et qui commande les moteurs.</p>
@@ -3075,20 +3109,6 @@ while True:
     <li>Carte mBot2 : interface avec les moteurs</li>
     <li>Moteurs des roues</li>
   </ol>
-<!-- film-pieces v1 : début — chantier « animations uniformes » ; engendré par _outils/film_2d/objets.py -->
-<details class="o3d-film" id="vue-mbot-3d-film-volet">
-  <summary>🎬 Les pièces, une à une (film en 2D, 18 secondes, avec la voix)</summary>
-  <figure class="o3d-film-ecran" style="margin:6px 0">
-    <video id="vue-mbot-3d-film" controls playsinline preload="none" width="960" height="676" style="width:100%;height:auto;border-radius:10px"
-      poster="Images/mbot_pieces.jpg"
-      aria-label="Film de 18 secondes, avec la voix et les sous-titres : l'image de l'objet ; un anneau entoure chaque pièce à son tour, et le bandeau dit son numéro et son nom. À la fin, toutes les pièces sont entourées.">
-      <source src="Films/mbot_pieces.mp4" type="video/mp4">
-      <source src="Films/mbot_pieces.webm" type="video/webm">
-      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNTAwIC0tPiAwMDowMDowNC4yNjUKTnVtw6lybyAxIDogY2FwdGV1ciDDoCB1bHRyYXNvbnMgOiDDqW1pc3Npb24gZXQgcsOpY2VwdGlvbi4KCjAwOjAwOjA0LjcxMCAtLT4gMDA6MDA6MDguNzIxCk51bcOpcm8gMiA6IEN5YmVyUGkgOiBleMOpY3V0ZSBsZSBwcm9ncmFtbWUuCgowMDowMDowOS4xODAgLS0+IDAwOjAwOjEzLjIwNwpOdW3DqXJvIDMgOiBjYXJ0ZSBtQm90MiA6IGludGVyZmFjZSBhdmVjIGxlcyBtb3RldXJzLgoKMDA6MDA6MTMuNjUwIC0tPiAwMDowMDoxNS44NTgKTnVtw6lybyA0IDogbW90ZXVycyBkZXMgcm91ZXMuCg==" srclang="fr" label="Français" default>
-    </video>
-  </figure>
-</details>
-<!-- film-pieces v1 : fin -->
 </details>
 
     <figure class="ep" id="ep-mbot-echo">
@@ -5257,7 +5277,7 @@ window.addEventListener("load", function () { rendreChamps(); majTrace(); $all("
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"mbot_3d_affiche.png":{"reperes":[[1,397,751],[2,804,272],[3,798,470],[4,1291,431]],"taille":[1600,1200]},"mbot_3d_affiche_etroite.png":{"reperes":[[1,204,312],[2,386,97],[3,384,186],[4,606,168]],"taille":[720,540]},"mbot_pieces.jpg":{"reperes":[[1,255,403],[2,460,162],[3,457,262],[4,705,242]]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"mbot_3d_affiche.png":{"reperes":[[1,397,751],[2,804,272],[3,798,470],[4,1291,431]],"taille":[1600,1200]},"mbot_3d_affiche_etroite.png":{"reperes":[[1,204,312],[2,386,97],[3,384,186],[4,606,168]],"taille":[720,540]},"mbot_fonctionnement.jpg":{"reperes":[[1,26,257],[2,431,118],[3,481,302],[4,531,469]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.
