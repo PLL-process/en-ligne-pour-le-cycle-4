@@ -12,7 +12,7 @@ from bpy_extras.anim_utils import action_ensure_channelbag_for_slot
 from mathutils import Matrix, Vector
 
 ACTIFS = pathlib.Path(os.environ.get("ACTIFS", "/home/claude/f3d/actifs3"))
-a = sys.argv[1:]
+a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]      # « blender -b --python realiste.py -- … » marche aussi
 opt = lambda n, d=None: a[a.index("--" + n) + 1] if "--" + n in a else d
 PONT, OUT = map(pathlib.Path, a[:2])
 OUT.mkdir(parents=True, exist_ok=True)
@@ -255,6 +255,9 @@ def tisser(m, d):
         if g == "mat": f = A.maison("grain", 0.9); A.l(A.relief(f, 0, 0.08, 0.006), 0, b, "Normal")
     t = tex(A, d, "normal")
     if t: nm = A.n("ShaderNodeNormalMap"); A.l(t, 0, nm, "Color"); A.l(nm, 0, b, "Normal")
+    if d.get("cul"):                                                    # surface ouverte : on ne la voit que d'un côté
+        geo, tr, mx = A.n("ShaderNodeNewGeometry"), A.n("ShaderNodeBsdfTransparent"), A.n("ShaderNodeMixShader"); v = [A.b, tr] if d["cul"] > 0 else [tr, A.b]
+        A.l(geo, "Backfacing", mx, 0); A.l(v[0], 0, mx, 1); A.l(v[1], 0, mx, 2); A.l(mx, 0, A.fin, "Surface")
     if d.get("coupe") and carte: s_ = A.n("ShaderNodeMath", operation="GREATER_THAN"); s_.inputs[1].default_value = d["coupe"]; A.l(carte, 1, s_, 0); A.l(s_, 0, b, "Alpha")
     regler(m, d)
 
@@ -379,6 +382,7 @@ def objet(k, d):
     elif neuf: o["o"] = poser(bpy.data.objects.new(k, FORMES[d["f"]]))
     elif o["f"] != d["f"] and not o["inst"]: o["o"].data = FORMES[d["f"]]
     if neuf or o["f"] != d["f"] or o["m"] != d["m"] or d.get("im"): o["f"], o["m"] = d["f"], d["m"]; habiller(o)
+    if d.get("fl") and not o["o"].data.get("plat"): o["o"].data.shade_flat(); o["o"].data["plat"] = 1
     o["o"].hide_render = False
     o["o"].visible_shadow = bool(d["om"]); o["m0"], o["m1"] = mat4(d["w"]), mat4(d["w2"]) if d["w2"] else None
     if neuf or "coins" not in o: B = [Vector(c) for c in o["o"].bound_box]; o["coins"] = [B[0], B[6], B[1], B[7]]
@@ -401,6 +405,17 @@ def lampe(k, d):
 
 
 # ───────────── le décor : une vraie pièce, un vrai ciel, un vrai sol (photographiés) ─────────────
+CIEL = {"fonds": [], "expo": 1.0}
+
+
+def ciel(d):
+    """Le soleil du film (il tourne, il baisse), la lumière du ciel (`j`), la nuit (`n`)."""
+    if CIEL.get("soleil") and CIEL["soleil"][1].get("film"):
+        o, s = CIEL["soleil"]; f = max(d["c"]); o.rotation_quaternion = (-Vector(d["d"])).to_track_quat("-Z", "Y"); o.data.energy = f * s.get("gain", 1.0); o.data.color = [v / f for v in d["c"]] if f > 1e-4 else (1, 1, 1); o.hide_render = f < 1e-3
+    for x, f in CIEL["fonds"]: x.inputs[1].default_value = f * d["j"]
+    if "nuit" in CIEL: CIEL["nuit"].default_value = d["n"]
+
+
 def decor():
     w = bpy.data.worlds.new("lieu"); sc.world = w; w.use_nodes = True; t = w.node_tree; t.nodes.clear(); N = t.nodes.new; L = t.links.new
     fin, fond = N("ShaderNodeOutputWorld"), N("ShaderNodeBackground"); L(fond.outputs[0], fin.inputs[0]); fond.inputs[1].default_value = DEC.get("force", 1.0)
@@ -410,8 +425,13 @@ def decor():
     if DEC.get("fond", 1.0) != 1.0 or DEC.get("teinte_fond"):                                       # ce que voit la caméra, réglé à part de ce qui éclaire
         f2, ch, mx = N("ShaderNodeBackground"), N("ShaderNodeLightPath"), N("ShaderNodeMixShader"); f2.inputs[1].default_value = DEC.get("force", 1.0) * DEC.get("fond", 1.0); L(im.outputs[0], f2.inputs[0]); L(ch.outputs["Is Camera Ray"], mx.inputs[0]); L(fond.outputs[0], mx.inputs[1]); L(f2.outputs[0], mx.inputs[2]); L(mx.outputs[0], fin.inputs[0])
     w.cycles.sampling_method = "MANUAL"; w.cycles.sample_map_resolution = 1024
+    CIEL["fonds"] = [(x, DEC.get("force", 1.0) * (1.0 if x is fond else DEC.get("fond", 1.0))) for x in t.nodes if x.bl_idname == "ShaderNodeBackground"]
+    if DEC.get("env2"):                                                                             # le même lieu, la nuit : on passe de l'un à l'autre
+        im2, mx = N("ShaderNodeTexEnvironment"), N("ShaderNodeMixRGB" if hasattr(bpy.types, "ShaderNodeMixRGB") else "ShaderNodeMix"); im2.image = bpy.data.images.load(str(ACTIFS / "hdri" / DEC["env2"])); mp2 = N("ShaderNodeMapping"); mp2.inputs["Rotation"].default_value = (0, 0, math.radians(DEC.get("tourne2", 0))); L(co.outputs["Generated"], mp2.inputs[0]); L(mp2.outputs[0], im2.inputs[0]); g2 = N("ShaderNodeVectorMath"); g2.operation = "SCALE"; g2.inputs["Scale"].default_value = DEC.get("force2", 1.0); L(im2.outputs[0], g2.inputs[0])
+        L(im.outputs[0], mx.inputs[1]); L(g2.outputs[0], mx.inputs[2]); mx.inputs[0].default_value = 0.0; CIEL["nuit"] = mx.inputs[0]
+        for x, _ in CIEL["fonds"]: L(mx.outputs[0], x.inputs[0])
     if "soleil" in DEC:
-        s = DEC["soleil"]; l = bpy.data.lights.new("soleil", "SUN"); l.energy = s.get("force", 3); l.angle = math.radians(s.get("angle", 1.5)); l.color = hexa(s.get("couleur", "#fff1dd")); o = poser(bpy.data.objects.new("soleil", l)); o.rotation_mode = "QUATERNION"; o.rotation_quaternion = (-Vector(s["dir"])).to_track_quat("-Z", "Y")
+        s = DEC["soleil"]; l = bpy.data.lights.new("soleil", "SUN"); l.energy = s.get("force", 3); l.angle = math.radians(s.get("angle", 1.5)); l.color = hexa(s.get("couleur", "#fff1dd")); o = poser(bpy.data.objects.new("soleil", l)); o.rotation_mode = "QUATERNION"; o.rotation_quaternion = (-Vector(s.get("dir", (0.4, 0.8, 0.5)))).to_track_quat("-Z", "Y"); CIEL["soleil"] = (o, s)
     for i, s in enumerate(DEC.get("panneaux", [])):                                                 # un panneau lumineux, comme sur un plateau
         l = bpy.data.lights.new("panneau%d" % i, "AREA"); l.shape = "RECTANGLE"; l.size, l.size_y = s["taille"]; l.energy = s["force"]; l.color = hexa(s.get("couleur", "#ffffff")); o = poser(bpy.data.objects.new("panneau%d" % i, l)); p = Vector(s["pos"]); o.location = p; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = (Vector(s["vise"]) - p).to_track_quat("-Z", "Y"); o.visible_camera = False
     if "sol" in DEC:
@@ -463,17 +483,25 @@ def appliquer(e):
     for k, d in e["matieres"].items(): matiere(k, d)
     for k, d in e["objets"].items(): objet(k, d)
     for k, d in e["lampes"].items(): lampe(k, d)
+    if e.get("ciel"): ciel(e["ciel"])
     camera(e["camera"])
 
 
 lignes = (PONT / "etat.jsonl").open(encoding="utf-8")
 liste = {int(x) for x in opt("images").split(",")} if opt("images") else None
 voulue = (lambda i: i in liste) if liste else (lambda i: int(opt("de", 0)) <= i < int(opt("a", 10 ** 9)))
-t0, faites = time.time(), 0
+fini = lambda i: any((OUT / ("%05d%s" % (i, x))).exists() and (OUT / ("%05d%s" % (i, x))).stat().st_size > 1000 for x in (".hdr", ".jpg"))
+attente, t0, faites = {"formes": {}, "matieres": {}, "objets": {}, "lampes": {}}, time.time(), 0
 for ligne in lignes:
-    e = json.loads(ligne); i = e["n"]; dest = OUT / ("%05d.hdr" % i); appliquer(e)
-    if not voulue(i) or (dest.exists() and dest.stat().st_size > 1000): continue
-    t1 = time.time(); r.use_motion_blur = "--net" not in a and vitesse(e) > 1.2; sc.frame_set(1); r.filepath = str(dest); bpy.ops.render.render(write_still=True); faites += 1
+    e = json.loads(ligne); i = e["n"]
+    for q in ("formes", "matieres", "objets", "lampes"):                 # chaque ligne ne dit que ce qui a changé : on garde la dernière nouvelle de chaque pièce
+        for k, d in e[q].items():
+            if q == "objets" and d and attente[q].get(k) and "im" in attente[q][k] and "im" not in d and attente[q][k].get("inst") == d.get("inst"): d["im"] = attente[q][k]["im"]
+            attente[q][k] = d
+    if e.get("ciel"): attente["ciel"] = e["ciel"]
+    if not voulue(i) or fini(i): continue
+    attente["camera"] = e["camera"]; appliquer(attente); attente = {"formes": {}, "matieres": {}, "objets": {}, "lampes": {}}
+    t1 = time.time(); r.use_motion_blur = "--net" not in a and vitesse(e) > 1.2; sc.frame_set(1); r.filepath = str(OUT / ("%05d.hdr" % i)); bpy.ops.render.render(write_still=True); faites += 1
     if faites <= 3 or faites % 20 == 0: print("» image %d : %.1f s (moyenne %.1f s)" % (i, time.time() - t1, (time.time() - t0) / faites), flush=True)
 print("✔ %d images, %.0f s" % (faites, time.time() - t0), flush=True)
 os._exit(0)
