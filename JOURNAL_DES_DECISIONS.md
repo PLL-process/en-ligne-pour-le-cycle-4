@@ -48008,6 +48008,13 @@ l'élève travaille ; `banc_effacement.mjs` joue toujours l'effacement lui-même
 **Ce que le banc ne dit pas** : si l'élève pense à cliquer dessus avant de quitter la salle. La note « ordinateur partagé » le lui
 rappelle ; cela se regarde en classe.
 
+### 23/12/2026 — Sentinelle : observation avant la question écrite, station cyclonique 3e (thème 2)
+
+**Avant.** L'essai prédit de nuit (#act1-nuit) présente trois prévisions : secteur disponible, coupé puis rétabli. Mais la question et ses aides indiquaient dès l'ouverture que la batterie se décharge seulement à l'essai 2 ; la synthèse était affichée d'avance.
+**Après.** La question, sa voix existante, les aides, le corrigé et le bilan écrit apparaissent après le troisième essai terminé. Message d'attente neutre ; les trois activités de prévision, les observations, les mesures et la correction restent identiques. La question et la synthèse restent accessibles en repli sans JS et à l'impression. Le retour après impression et la remise à zéro rétablissent l'état réel.
+**Pourquoi.** Ne pas transformer une prévision autonome en repérage de la réponse déjà lue ; conserver le guidage après expérimentation et l'accessibilité.
+**Contrôle.** Banc local exécutant le callback réel sur tous les états des trois essais : 23/60 avant, 60/60 après. Réinitialisation, impression, retour et repli inclus. Les identifiants de voix sont strictement inchangés ; aucun audio ni film, moteur partagé, bloc Mission ou autre séquence n'est modifié. URL : https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.1/sequence_3e_C4.1-C4.2_energie_station.html#act1-nuit
+
 ### 23/12/2026 — Sentinelle : station cyclonique 3e, deux batteries et le sens des watts (n°177, n°374, n°394)
 
 Audit L3 : dans l'essai prédit de la séance 2, à t = 1 h, le simulateur affichait encore 12 W pour B alors que la station s'arrête à cet instant ; la conclusion « B a tout donné » extrapolait une capacité totale absente de ce scénario, distinct du dimensionnement de 72 h qui le précède. Chrome réel avant : A = 6 Wh, B = 12 Wh à 1 h, carte B = 12 W ; question écrite visible dès le départ et donnant la réponse au second essai.
