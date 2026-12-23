@@ -702,6 +702,9 @@ function activite(A, E){
      volet replié n'ouvre jamais une zone. */
   if (!marquee && !A.matches(".activite")){
     for (var q = 0; q < kids.length; q++){ if (estAide(kids[q]) || estCheck(kids[q])) break; if (header.indexOf(kids[q]) < 0 && kids[q].tagName !== "DETAILS" && !kids[q].classList.contains("consigne") && porteChamp(kids[q])){ i = q; break; } }
+    /* la liste des réponses d'une grille en fait partie : sans elle, la grille ne se joue pas en étiquettes */
+    var d = i - 1; while (d >= 0 && kids[d].matches("details.epingle")) d--;
+    if (d >= 0 && kids[d].classList.contains("qcm-cles") && kids[i].matches("fieldset.qcm-grille")) i = d;
   }
   if (i < 0){ E.push({ t:"activite", titre:nom, n:kids }); return; }
   var avant = kids.slice(0, i);
@@ -987,7 +990,11 @@ function habiller(p){
   while (j < p.n.length){
     var c = p.n[j];
     if (c.classList.contains("qcm-cles")){
-      var sets = [], q = j + 1; while (q < p.n.length && p.n[q].matches("fieldset.qcm-grille")){ sets.push(p.n[q]); q++; }
+      /* l'épinglé (« 📌 Revoir le document », n°375) se pose juste avant la première question, donc ici, entre les réponses
+         et la grille : on le range avant elles, sinon la grille perd ses étiquettes (23/12/2026) */
+      while (j + 1 < p.n.length && p.n[j + 1].matches("details.epingle")){ p.n.splice(j, 0, p.n.splice(j + 1, 1)[0]); j++; }
+      var sets = [], q = j + 1;
+      while (q < p.n.length && p.n[q].matches("fieldset.qcm-grille")){ sets.push(p.n[q]); q++; }
       if (sets.length >= 2){
         var comp = el("div", "ms-etq ms-seul"); comp._sets = sets; comp._reserveId = "ms-propositions-" + (++numeroReserve);
         comp._libs = $$("input[type=radio]", sets[0]).map(function(r){ return r.value; });
