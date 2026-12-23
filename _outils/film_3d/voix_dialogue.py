@@ -2,8 +2,9 @@
 """Pose sur les films une voix enregistrée d'un seul tenant (deux narrateurs, un son .mp3), choisie par Pascal le 23/12/2026 : Nicolas et Victoria.
     python3 voix_dialogue.py decouper <son.mp3> <tours.json> <dossier des prises>      coupe le son phrase par phrase
     python3 voix_dialogue.py poser <dossier du film> <dossier des prises> <sortie>     écrit voix.wav, temps.json et film.fr.vtt
+    python3 voix_dialogue.py doubler <dossier du film> <dossier des prises> <film calculé> <sortie>     la voix sur un film déjà calculé : film.mp4, film.webm (l'image ne change pas)
 tours.json : [{"film": "mbot", "i": 0, "voix": "Nicolas", "dit": "le texte de la page", "lu": "le texte donné à la voix"}, …] ; i = -1 : l'accroche.
-L'image ne change pas : chaque phrase se pose dans le créneau que le film lui donne (temps.json déjà écrit), son mot calé sur le geste.
+Les prises gardées au dépôt : `prises/` (les sons reçus de vidIQ et leur texte). L'image ne change pas : chaque phrase se pose dans le créneau que le film lui donne (temps.json déjà écrit), son mot calé sur le geste.
 L'instant de chaque mot vient d'un modèle qui écrit ce qu'il entend (CTC, français), comparé au texte ; il coupe aussi les phrases dans les silences.
     pip install sherpa-onnx soundfile · modèle : sherpa-onnx-nemo-fast-conformer-ctc-en-de-es-fr-14288-int8 (CC BY 4.0), dossier dans la variable CTC"""
 import difflib, glob, json, os, pathlib, re, subprocess, sys, unicodedata
@@ -103,9 +104,13 @@ def poser(film, prises, out):
     poses, voix, avant = [], [], -9.0
     if S.get("accroche"): x, sr, mots, k, f = prendre(-1, D0 - .7); d = max(.35, (D0 - len(x) / sr) / 2); poses.append((x, d)); voix.append((S["accroche"]["dit"], d, len(x) / sr, mots, k, 0))
     for i, p in enumerate(S["phrases"]):
-        c0, c1 = T0["phrases"][i]["a"] / K, T0["phrases"][i]["b"] / K; suite = T0["phrases"][i + 1]["a"] / K if i + 1 < len(S["phrases"]) else V - D0 - .8; x, sr, mots, k, f = prendre(i, max(min(suite - SILENCE, c1 + .3), min(suite - .35, c1)) - c0); L = len(x) / sr; d = c0
-        if "cale" in p: w, quand = p["cale"]; d = quand / K - next(q[1] for q in mots if nu(w) in nu(q[0])); d = min(max(d, c0 - .5), max(c0, suite - .3 - L))
-        if d < avant + .25: d = avant + .25
+        c0, c1 = T0["phrases"][i]["a"] / K, T0["phrases"][i]["b"] / K; suite = T0["phrases"][i + 1]["a"] / K if i + 1 < len(S["phrases"]) else V - D0 - .8; place, d = max(min(suite - SILENCE, c1 + .3), min(suite - .35, c1)) - c0, c0
+        for tour in (0, 1):                                                                           # au second tour, la seconde de silence avant la phrase suivante passe avant le ralenti
+            x, sr, mots, k, f = prendre(i, place); L = len(x) / sr; d = c0
+            if "cale" in p: w, quand = p["cale"]; d = quand / K - next(q[1] for q in mots if nu(w) in nu(q[0])); d = min(max(d, c0 - .5), max(c0, suite - .3 - L))
+            if d < avant + .25: d = avant + .25
+            if d + L <= suite - SILENCE + .1: break
+            place = suite - SILENCE + .1 - d
         if d + L > suite - .1: print("   ⚠ %s, phrase %d : touche la suivante (%.2f s)" % (nom, i, d + L - suite))
         avant = d + L; poses.append((x, D0 + d)); voix.append((p["dit"], D0 + d, L, mots, k, c1 - c0))
     piste = np.zeros(int(V * sr) + 1, dtype=np.float32)
@@ -116,4 +121,17 @@ def poser(film, prises, out):
     print(nom, "·", f["voix"]); [print("   %6.2f → %6.2f  ×%.2f  créneau %.1f s  %s" % (d, d + L, k, c, t)) for t, d, L, mots, k, c in voix]
 
 
-if __name__ == "__main__": {"decouper": decouper, "poser": poser}[sys.argv[1]](*sys.argv[2:5])
+def doubler(film, prises, calcule, out):
+    """calcule : film.mp4, film.webm, film.jpg, temps.json, sons.json, pastilles.json (ce que rend le calcul). Un bruit de l'accroche calé sur un mot suit la nouvelle voix."""
+    C, OUT, S = pathlib.Path(calcule), pathlib.Path(out), json.loads((pathlib.Path(film) / "film.json").read_text(encoding="utf-8")); OUT.mkdir(parents=True, exist_ok=True)
+    for f in ("temps.json", "film.jpg", "pastilles.json"): (OUT / f).write_bytes((C / f).read_bytes())
+    poser(film, prises, out); T, sons = (json.loads(q.read_text(encoding="utf-8")) for q in (OUT / "temps.json", C / "sons.json"))
+    for a, q in zip((S.get("accroche") or {}).get("sons", []), sons):
+        if "mot" in a: q["t"] = round(next(m[2] for m in T["voix"][0]["mots"] if nu(a["mot"]) in nu(m[0])) + a.get("t", .04), 3)
+    (OUT / "sons.json").write_text(json.dumps(sons, ensure_ascii=False), encoding="utf-8"); subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "bruitage.py"), str(OUT)], check=True)
+    for ext, x in (("mp4", ["-c:v", "libx264", "-preset", "slow", "-crf", "28", "-g", "48", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-c:a", "aac", "-b:a", "112k"]), ("webm", ["-c:v", "copy", "-c:a", "libopus", "-b:a", "72k"])):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(C / ("film." + ext)), "-i", str(OUT / "son.wav"), "-map", "0:v", "-map", "1:a", *x, "-shortest", str(OUT / ("film." + ext))], check=True)
+    print("✔ %s : %s" % (OUT, ", ".join("%s %.1f Mo" % (e, (OUT / ("film." + e)).stat().st_size / 1e6) for e in ("mp4", "webm"))))
+
+
+if __name__ == "__main__": {"decouper": decouper, "poser": poser, "doubler": doubler}[sys.argv[1]](*sys.argv[2:6])
