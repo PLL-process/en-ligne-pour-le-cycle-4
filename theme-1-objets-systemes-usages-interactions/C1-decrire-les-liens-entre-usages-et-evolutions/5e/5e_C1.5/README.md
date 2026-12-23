@@ -15,7 +15,7 @@ compte, un mot de passe écrit au tableau. De cette seule publication sortent le
 | `5e_C1.6` | Appréhender la responsabilité de chacun dans les dérives (cyberviolence, atteinte à la vie privée, aux données personnelles, usurpation d'identité). |
 
 Le lien entre les deux n'est pas décoratif : **la responsabilité suppose qu'on puisse dire qui a
-agi**, et un compte partagé la rend indécidable. C'est la charnière de la séquence.
+agi**, et un compte partagé rend l’attribution des actions plus difficile. C'est la charnière de la séquence.
 
 ## Ce qui change par rapport à ce qui existait
 
