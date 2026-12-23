@@ -25,6 +25,7 @@ F = <span class="fn">lire_force</span>()
       <p class="eppi-unites">Unités : N (newton), l'unité de force. Tenir un paquet de 1&nbsp;kg demande environ 10&nbsp;N.
       <br>Le capteur lit de 0,2 à 20&nbsp;N. Un œuf casse vers 37&nbsp;N en moyenne, de 23 à 52&nbsp;N selon l'œuf.</p>
       <style>
+          #essai-pince .ep-question-ecrite[hidden],#ep-pince-attente[hidden]{display:none!important}
         #ep-pince .ep-scene{max-width:760px}
         #ep-pince .eppi-cadre{position:relative;border:2px solid #1d2033;border-radius:12px;overflow:hidden;background:#f3eee3;margin:0 0 8px}
         #ep-pince .eppi-image{display:block;width:100%;height:auto}
@@ -38,6 +39,7 @@ F = <span class="fn">lire_force</span>()
     <input type="hidden" id="ep-pince-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
+  <p id="ep-pince-attente" hidden role="status" style="margin:12px 0">🔎 Termine les trois essais pour découvrir la question écrite.</p>
   <div class="ep-question-ecrite" data-ep="ep-pince">
     <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : le capteur lit de 0,2 à 20&nbsp;N&nbsp;; au-delà, il répond 20&nbsp;N. Un œuf casse vers 37&nbsp;N en moyenne, de 23 à 52&nbsp;N selon l'œuf.
     <br><b>1. Avec SEUIL = 25, pourquoi la pince ne s'arrête-t-elle jamais&nbsp;? Sers-toi de 20 et de 25.</b>
@@ -105,9 +107,12 @@ F = <span class="fn">lire_force</span>()
         K("else") + ":\n    " + FN("print") + "(" + S('"PINCE STOP"') + ")";
     }
     EssaiPredit(f, {
-      depart: {prog: 0, seuil: 5, ferme: false, F: 0, casse: false},
-      imprimer: {prog: 1, seuil: 25, ferme: true, F: 28, casse: false},
+      depart: {prog: 0, seuil: 5, ferme: false, F: 0, casse: false, reponseEcrite: false},
+      imprimer: {prog: 1, seuil: 25, ferme: true, F: 28, casse: false, reponseEcrite: true},
       appliquer: function (s) {
+        var montreQuestion = s.reponseEcrite === true;
+        document.querySelector('.ep-question-ecrite[data-ep="ep-pince"]').hidden = !montreQuestion;
+        document.getElementById("ep-pince-attente").hidden = montreQuestion;
         envoyer({ferme: s.ferme, F: s.F, casse: s.casse});
         var l = lue(s.F);
         $("eppiProg").innerHTML = programme(s);
@@ -142,6 +147,7 @@ F = <span class="fn">lire_force</span>()
            {etat: {F: 20}, texte: "Mesure : 20 N, lue 20 N. 20 < 25 est vrai : PINCE SERRE."},
            {etat: {F: 28}, texte: "Force réelle : 28 N. Le capteur répond 20 N : c'est le haut de sa plage, il ne lit pas plus. 20 < 25 est vrai : PINCE SERRE."},
            {etat: {F: 37, casse: true}, texte: "Force réelle : 37 N, lue toujours 20 N. 20 < 25 reste vrai : la pince ne s'arrête jamais. Crac."}],
+         final: {reponseEcrite: true},
          constat: "Le capteur ne lit pas au-delà de 20 N : avec SEUIL = 25, le test « F < 25 » reste toujours vrai. La pince serre jusqu'à casser l'œuf.",
          regarde: "Au-dessus de 20 N, compare les deux jauges : la force réelle monte, la force lue ne bouge plus."}
       ]

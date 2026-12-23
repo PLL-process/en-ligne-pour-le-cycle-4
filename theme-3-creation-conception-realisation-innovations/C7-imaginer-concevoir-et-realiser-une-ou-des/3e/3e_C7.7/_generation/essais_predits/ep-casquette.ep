@@ -18,6 +18,7 @@
       </ul>
       <p class="epca-unites">Unités : mm (millimètre) · ° (degré). Une couche fait 0,2&nbsp;mm&nbsp;; la buse de 0,4&nbsp;mm pose un cordon de 0,45&nbsp;mm de large.</p>
       <style>
+          #essai-casquette .ep-question-ecrite[hidden],#ep-casquette-attente[hidden]{display:none!important}
         #ep-casquette .ep-scene{max-width:760px}
         #ep-casquette .epca-cadre{position:relative;border:2px solid #1d2033;border-radius:12px;overflow:hidden;background:#f3eee3;margin:0 0 8px}
         #ep-casquette .epca-image{display:block;width:100%;height:auto}
@@ -31,6 +32,7 @@
     <input type="hidden" id="ep-casquette-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
+  <p id="ep-casquette-attente" hidden role="status" style="margin:12px 0">🔎 Termine les trois essais pour découvrir la question écrite.</p>
   <div class="ep-question-ecrite" data-ep="ep-casquette">
     <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : une couche fait 0,2&nbsp;mm et un cordon 0,45&nbsp;mm de large. À 45°, chaque couche de la casquette se décale de 0,20&nbsp;mm&nbsp;; à 70°, de 0,55&nbsp;mm. Le lycée voisin imprime les douze boîtiers en une seule fournée.
     <br><b>1. Pourquoi la casquette à 70° pend-elle sans support&nbsp;? Sers-toi de 0,55&nbsp;mm et de 0,45&nbsp;mm.</b>
@@ -78,9 +80,12 @@
     // les nombres : les mêmes que le dessin (modèle : _generation/simulab/casquette/model.js)
     var DEC = {45: "0,20", 70: "0,55"}, POSE = {45: 56, 70: 0};
     EssaiPredit(f, {
-      depart: {angle: 45, n: 4, support: false, retire: false},
-      imprimer: {angle: 45, n: 10, support: false, retire: false},
+      depart: {angle: 45, n: 4, support: false, retire: false, reponseEcrite: false},
+      imprimer: {angle: 45, n: 10, support: false, retire: false, reponseEcrite: true},
       appliquer: function (s) {
+        var montreQuestion = s.reponseEcrite === true;
+        document.querySelector('.ep-question-ecrite[data-ep="ep-casquette"]').hidden = !montreQuestion;
+        document.getElementById("ep-casquette-attente").hidden = montreQuestion;
         envoyer({angle: s.angle, n: s.n, support: s.support, retire: s.retire});
         $("epcaAngle").textContent = "📐 casquette à " + s.angle + "° · décalage : " + DEC[s.angle] + " mm par couche";
         var casq = s.n > 4, tombe = casq && s.angle === 70 && !s.support;
@@ -113,6 +118,7 @@
            {etat: {n: 7}, texte: "Le logiciel ajoute des colonnes sous la casquette : chaque cordon s'appuie sur elles."},
            {etat: {n: 10}, texte: "Couche 10 : la casquette est finie. Les supports la portent."},
            {etat: {retire: true}, texte: "On arrache les supports : des fibres restent collées. Le dessous est velu, comme sur le boîtier de la situation de départ."}],
+         final: {reponseEcrite: true},
          constat: "Avec des supports, la casquette à 70° tient, mais leur trace reste : un dessous velu, et du plastique en plus.",
          regarde: "Regarde le dessous de la casquette, une fois les supports arrachés."}
       ]

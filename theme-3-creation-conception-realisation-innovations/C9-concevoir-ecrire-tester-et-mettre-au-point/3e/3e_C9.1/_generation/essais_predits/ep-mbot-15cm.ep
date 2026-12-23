@@ -9,6 +9,7 @@
           <title id="epmbT">Le robot, vu de dessus, devant un mur</title>
           <desc id="epmbD">À gauche, le robot vu de dessus, ses deux roues et son anneau de lumières. À droite, un mur. Une cote donne la distance entre l'avant du robot et le mur. Une flèche montre son mouvement.</desc>
           <style>
+          #essai-15cm .ep-question-ecrite[hidden],#ep-mbot-15cm-attente[hidden]{display:none!important}
             #ep-mbot-15cm .t{fill:#eaf1ff;font:700 16px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
             #ep-mbot-15cm .mur{fill:#3a4566;stroke:#a9b6df;stroke-width:2}
             #ep-mbot-15cm .corps{fill:#1d3b6e;stroke:#9ad3ff;stroke-width:2}
@@ -53,6 +54,7 @@
       <input type="hidden" id="ep-mbot-15cm-memoire" data-ep-memoire>
       <div class="ep-panneau"></div>
     </figure>
+    <p id="ep-mbot-15cm-attente" hidden role="status" style="margin:12px 0">🔎 Termine les trois essais pour découvrir la question écrite.</p>
     <div class="ep-question-ecrite" data-ep="ep-mbot-15cm">
       <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : <code>SEUIL = 15</code> et <code>elif d &lt; SEUIL:</code>. À 14&nbsp;cm, le robot recule et se détourne&nbsp;; à 15 et à 16&nbsp;cm, il avance.
       <br><b>À exactement 15&nbsp;cm, pourquoi le robot avance-t-il&nbsp;?</b>
@@ -100,9 +102,12 @@
       return {c2: ["c1"], else: ["c1", "c2"], c3: ["c1", "c2"], c1: []}[ligne] || [];
     }
     EssaiPredit(f, {
-      depart: {d: 15, ligne: "", eval: "", vrai: null, led: "aucune", mvt: ""},
-      imprimer: {d: 15, ligne: "elif", eval: "15 < 15 ? faux", vrai: false, led: "vert", mvt: "avance"},
+      depart: {d: 15, ligne: "", eval: "", vrai: null, led: "aucune", mvt: "", reponseEcrite: false},
+      imprimer: {d: 15, ligne: "elif", eval: "15 < 15 ? faux", vrai: false, led: "vert", mvt: "avance", reponseEcrite: true},
       appliquer: function (s) {
+        var montreQuestion = s.reponseEcrite === true;
+        document.querySelector('.ep-question-ecrite[data-ep="ep-mbot-15cm"]').hidden = !montreQuestion;
+        document.getElementById("ep-mbot-15cm-attente").hidden = montreQuestion;
         var x = 272 - 9 * s.d;
         $("epmbRobot").setAttribute("transform", "translate(" + (x - 68) + ",0)");
         $("epmbCote").setAttribute("x1", x + 2);
@@ -154,6 +159,7 @@
            {etat: {ligne: "if", eval: "non", vrai: false}, texte: "Première condition : d est-il vide, ou égal à 0 ? Non."},
            {etat: {ligne: "elif", eval: "16 < 15 ? faux", vrai: false}, texte: "Deuxième condition : 16 < 15 ? Faux."},
            {etat: {ligne: "else", eval: "", vrai: null, led: "vert", mvt: "avance"}, texte: "Le « sinon » : lumières vertes, le robot avance."}],
+         final: {reponseEcrite: true},
          constat: "À 16 cm, le robot avance aussi. Entre 14 et 15 cm, une seule chose a changé : la réponse de la condition."}
       ]
     });
