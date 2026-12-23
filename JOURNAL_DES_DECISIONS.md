@@ -47715,6 +47715,32 @@ Périmètre : huit questions (23–30) du QCM, séquence C7.7 (a3q1, REFAIRE, bi
 
 Vrai Chrome, prévisualisation exacte avant/après : séance 3 écran 6, ancienne réponse absolue acceptée auparavant ; la sauvegarde relit la nouvelle formulation à la même place, mauvais choix donne le retour explicatif d'origine, bon choix donne deux étoiles après erreur. QCM n°26 : identification de l'isotropie et différence avec l'homogénéité, réponse exacte validée ; n°27 : réponse erronée sur comparaison au plastique moulé, indice nuancé, réessai correct et rétroaction complète. Captures avant/après observées. Pas de test physique du PETG, ni import réel Éléa, ni test tablette/son revendiqué. La page C8.1 mât distingue déjà contrôle de cohérence et validation indépendante : elle n'est pas retouchée. Une assertion analogue est repérée dans un QCM C7.3 ; à traiter dans un lot distinct avec ses propres supports.
 
+## 2026-12-23 — N°394 : draw.io, Filius et Vittascience guidés par de vraies captures (Claude, branche `fable/gestes-logiciels`)
+
+Pascal a demandé ces captures sur son ordinateur. La session ne le voit pas. Deux logiciels tournent en fait dans la session : captures prises
+sur le **vrai logiciel**, en français (Filius 2.5.1, draw.io 21.1.6). Rien n'est redessiné.
+
+**Six méthodes.** Book Train (4e C4.1) : compléter la chaîne, construire un algorigramme, exporter en SVG et PNG. Sainte-Luce (3e C4.7) : la question 6
+dans Filius, puis deux réseaux et deux routeurs, avec deux montages Filius à télécharger, essayés (4 réponses sur 4, ttl 62). Station (3e C9.2, page 3) :
+reprendre son programme dans Vittascience et ajouter le palier 4, avec des captures déjà au dépôt.
+
+**Ce que le vrai logiciel a corrigé.** Le menu français de draw.io dit « Périphérique… », « Diagramme de flux », « Organiser », « Exporter en tant que » :
+la page écrivait d'autres noms. Quatre écrans de draw.io **redessinés** en SVG sont retirés (n°32, n°389). Filius a désormais une liaison Wi-Fi :
+5e C4.1 disait le contraire.
+
+**Défaut réparé.** Les quatre pages de la station (3e C9.2) n'ont pas de balise `</head>` : l'outil de pose n'y mettait pas sa feuille de style, sans rien
+dire. « Les réponses, une par une » et une démonstration y étaient donc sans mise en forme depuis le 22/12. `poser_style()` les traite, ou s'arrête.
+
+**Reste.** Le TP mBot2 : mBlock et la page mBot2 de Vittascience, à capturer sur le poste de Pascal. Trois écrans d'Impress redessinés dans le Book Train.
+Le film « adresse IP, puis ping » est fait (captures existantes, voix Piper) et attend l'écoute de Pascal : il n'est pas dans le dépôt.
+
+La correction du palier 4 montre désormais le programme complet, son fichier, et pourquoi l'ordre des quatre blocs compte. Une consigne du Book Train
+a changé de texte : sa voix est refaite (Piper), **à écouter par Pascal**.
+
+**Vérifié.** 17 suites des dossiers touchés vertes ; mode mission sans refus sur les 7 pages ; 74 contrôles au même résultat que `main`
+(`reseau_packet` non rejoué) ; tests du contrôle 34/34 ; contraste : aucune page sous 4,5 ; rendus regardés à 1 280 et 390 px. Pas vérifié :
+en classe ; draw.io et Filius dans la version installée au collège.
+
 
 ### 23/12/2026 — Sentinelle : orientation des couches, cohérence du boîtier 3e C7.3 (L3)
 

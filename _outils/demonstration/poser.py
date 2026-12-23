@@ -150,12 +150,21 @@ def placer(s, d, bloc, ou):
     raise SystemExit("✘ %s : ni « correction » ni « place »" % ou)
 
 
+def poser_style(s):
+    """La feuille de style, une seule fois. Une page sans balise </head> (elle est facultative en HTML) la reçoit après sa première
+    feuille : avant le 23/12/2026, elle n'en recevait aucune, sans que rien ne le dise."""
+    st = STYLE % CSS; m = re.search(r'<style id="demonstration-394">.*?</style>', s, re.S)
+    if m: return s[:m.start()] + st + s[m.end():]
+    for repere, apres in (("</head>", False), ("</style>", True)):
+        i = s.find(repere)
+        if i >= 0: i += len(repere) * apres; return s[:i] + "\n" * apres + st + "\n" + s[i:] if apres else s[:i] + st + "\n" + s[i:]
+    raise SystemExit("✘ ni </head> ni </style> dans la page : où poser la feuille de style ?")
+
+
 def rendre(fiche):
     j = json.loads(fiche.read_text(encoding="utf-8")); dossier = fiche.parent; page = dossier / j["page"]
     s = avant = page.read_text(encoding="utf-8")
-    st = STYLE % CSS
-    m = re.search(r'<style id="demonstration-394">.*?</style>', s, re.S)
-    s = s[:m.start()] + st + s[m.end():] if m else s.replace("</head>", st + "\n</head>", 1)
+    s = poser_style(s)
     voulus = [x["id"] for x in j.get("demonstrations", []) + j.get("methodes", [])]
     if len(set(voulus)) != len(voulus): raise SystemExit("✘ %s : identifiant en double" % fiche.name)
     for x in re.findall(r"<!-- demonstration-394 « ([^»]+) » : début", s):
