@@ -62,3 +62,8 @@ Références : [Bandinelli et al., §4.3](https://doi.org/10.3390/polym15010234)
 4. Retour d'expérience classe : chronométrer une activité et vérifier si un élève peut expliquer, après retrait des aides, pourquoi il a choisi sa réponse. Ce n'est pas une preuve d'efficacité d'apprentissage avant une vraie séance.
 
 **Dernière version main contrôlée** : [91bf2f5](https://github.com/PLL-process/en-ligne-pour-le-cycle-4/commit/91bf2f513599ddfc2d4d33a62f9d239ed8f6d1ec). Voir [journal](https://github.com/PLL-process/en-ligne-pour-le-cycle-4/blob/main/JOURNAL_DES_DECISIONS.md) et [relais](CHANTIERS_EN_COURS.md).
+
+
+## Complément 23/12, 06 h 35 : six accès aux gestes logiciels
+
+Contrôle indépendant #1517 Claude : 44/44 fichiers présents (7 HTML, 2 montages Filius, images et nouveaux sons) exacts sur Pages ; deux anciens sons retirés et non référencés dans ces pages. Six nouveaux titres masqués constatés en Chrome. Corrections #1518 et #1519 fusionnées, Pages 51310588723 succès, 3/3 HTML exacts. Vrai Chrome live : titre/rail Filius 139/99,6, draw.io 205/158, Vittascience 154,7/99,6 ; 22/22 captures chargées sur ces trois pilotes. Recette avant publication : 7 ancres (6 nouvelles + ancienne Packet Tracer), 44 images, 49 scénarios VM, égalité hors liste et scripts locaux. Profil QA étroit 390 : titres visibles ; station largeur 375/375, Book Train largeur 392/375 avant comme après, débordement à étudier, pas créé par le patch. Pas de test réel du matériel. [#1518](https://github.com/PLL-process/en-ligne-pour-le-cycle-4/pull/1518) · [#1519](https://github.com/PLL-process/en-ligne-pour-le-cycle-4/pull/1519).
