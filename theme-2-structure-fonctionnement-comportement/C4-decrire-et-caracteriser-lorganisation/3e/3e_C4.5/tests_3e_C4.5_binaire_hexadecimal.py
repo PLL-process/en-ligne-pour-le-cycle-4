@@ -193,7 +193,7 @@ with sync_playwright() as pw:
         note: !!document.querySelector('#result-panel.visible'), couleur: document.querySelector('#col-hex').textContent,
         prenom: document.querySelector('#name-input').value, bits: document.querySelector('#binary-output').textContent,
         garde: document.querySelector('#save-toggle').checked})""" % CLE)
-    point("« Recommencer à zéro » efface tout : réponses, note, sauvegarde, et les essais reviennent au départ",
+    point("« 🗑 Tout effacer » efface tout : réponses, note, sauvegarde, et les essais reviennent au départ",
           etat == {"cle": None, "reponses": 0, "verdicts": 0, "note": False, "couleur": "#2A7FD4", "prenom": "Léa", "bits": "00000000", "garde": False}, etat)
 
     # ce que la page dit du programme, et ses mentions

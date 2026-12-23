@@ -3227,8 +3227,9 @@ body.ms .sac-reserve{--sac-bas:84px}
 <div class="toolbar">
   <button class="btn" id="btnEssentiel" type="button" aria-pressed="false">🎯 Mode essentiel : OFF</button>
   <button class="btn" id="btnPrint" type="button">🖨 Imprimer / PDF</button>
+  <button class="btn" id="clear" type="button" title="Effacer définitivement tes réponses enregistrées dans ce navigateur. Un second clic te sera demandé.">🗑 Tout effacer</button>
 </div>
-<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;Effacer mes réponses locales&nbsp;».</p>
+<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>
 <p class="saved-note" style="text-align:center">Le <b>mode essentiel</b> masque le tableau <abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr>, les corrections et les bonus : il ne reste que les consignes et les productions attendues.</p>
 
 <!-- Règle d'or n°311 : l'ouverture, complète à la séance 1, se replie dans ce volet à partir de la séance 2 (jamais supprimée). -->
@@ -3723,7 +3724,7 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
   const fait=q("#fait"), lien=q("#lien"), stock=q("#stock"), msg=q("#message"), note=stock.textContent; // Suivi sans note.
   let phase=1, arme=0, voix=null, son=null; // État initial (son : la voix Piper en cours).
   function retour(){ // Autoévaluation explicite.
-    q("#retour").textContent=!fait.checked?"À reprendre • citer un fait du document.":!lien.checked?"À reprendre • relier ce fait à la décision.":"Relecture terminée. Faire discuter la justification en binôme. Aucune note automatique."; // Le choix des cases appartient à l’élève.
+    q("#retour").textContent=!fait.checked?"À reprendre • citer un fait du document.":!lien.checked?"À reprendre • relier ce fait à la décision.":"Relecture terminée. Relis ta justification seul ou discute-la avec un camarade. Aucune note automatique."; // Le choix des cases appartient à l’élève.
   } // Fin du bilan.
   function sauver(){ // Enregistrement limité aux deux textes et à leur relecture.
     try { // Certains appareils bloquent le stockage.
@@ -3871,7 +3872,7 @@ déjà un savoir-faire, et c'est celui qui sert le plus longtemps.</p></details>
 </section>
 <section class="card qcm-box"><h2>🧠 Prêt·e à t’entraîner ?</h2><p>Le QCM comporte <strong>30 questions</strong>, dont des questions illustrées sur le système d’information, l’arborescence et le traitement des données.</p><p><a class="button" href="qcm_systemes_information_donnees.html">🚀 Ouvrir le QCM d’entraînement</a></p></section>
 
-<div class="card no-print" id="sauvegarde"><h2>💾 Sauvegarde locale de tes réponses</h2><p><span id="nbZones">Les</span> zones de réponse et tes choix ne quittent pas ce navigateur.</p><button id="clear">Effacer mes réponses locales</button><p id="status" role="status" aria-live="polite"></p></div>
+<div class="card no-print" id="sauvegarde"><h2>💾 Sauvegarde locale de tes réponses</h2><p><span id="nbZones">Les</span> zones de réponse et tes choix ne quittent pas ce navigateur.</p><p>Pour les effacer&nbsp;: «&nbsp;🗑 Tout effacer&nbsp;», en haut de la page.</p><p id="status" role="status" aria-live="polite"></p></div>
 </div>
 
 <footer>Thème 1 · 5e_C1.3–C1.4 · Ressources originales · Données simulées<style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
@@ -3985,7 +3986,7 @@ const lire = k => { try{ return localStorage.getItem(k); }catch(e){ return null;
 const ecrire = (k, v) => { try{ localStorage.setItem(k, v); }catch(e){} };
 const KEY_ONGLET = "seq_5e_c1_3_c1_4_v2_onglet", KEY_POS = "seq_5e_c1_3_c1_4_v2_positionnement";
 
-/* « Je me positionne » : des boutons radio, enregistrés à part ; « Effacer mes réponses locales » les efface aussi */
+/* « Je me positionne » : des boutons radio, enregistrés à part ; « 🗑 Tout effacer » les efface aussi */
 const radios = [...document.querySelectorAll(".positionnement input[type=radio]")];
 let pos = {}; try{ pos = JSON.parse(lire(KEY_POS) || "{}") || {}; }catch(e){ pos = {}; }
 radios.forEach(r => {

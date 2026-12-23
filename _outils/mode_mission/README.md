@@ -138,7 +138,7 @@ Une page **engendrée** reçoit le bloc de son générateur : `ateliers-represen
   deux secondes ; au deuxième essai manqué sur le même écran, le coup de pouce de l'activité (`details.aide1`,
   ou le premier `details.aide`) s'ouvre sous le message, au quatrième le second. Ouvrir une aide ne retire rien.
 - **Garde** sur l'appareil le mode, l'écran en cours, les erreurs et les étoiles (`localStorage`, clé
-  `mission:<page>`) ; « Effacer ma sauvegarde » les efface aussi. La barre affiche les étoiles de la séance, le
+  `mission:<page>`) ; « 🗑 Tout effacer » les efface aussi. La barre affiche les étoiles de la séance, le
   bilan celles de la séquence et les erreurs corrigées en route.
   **La carte du bilan** est celle qui porte `id="bilan"` ou un positionnement (`#je-me-positionne`,
   `fieldset.positionnement`) ; à défaut, la dernière carte dont le titre dit « bilan » (20/11/2026 : 22 séquences
@@ -172,7 +172,7 @@ après, sur les 5 pages qui portent un éditeur).
   « 🎮 Mode mission » (dans le cadre « Ma progression », ou juste au-dessus des onglets quand la page n'a pas ce cadre —
   jamais dans la barre d'outils, jamais entre les onglets et leur séance) y retourne ; dès que ce bouton sort de
   l'écran, un petit « 🎮 Mode mission » reste en bas à droite (Pascal, 16/11/2026 : « aucun bouton apparent pour
-  revenir »), jamais imprimé ; « Effacer ma sauvegarde » remet la mission. Le contenu de la page n'est pas touché.
+  revenir »), jamais imprimé ; « 🗑 Tout effacer » remet la mission. Le contenu de la page n'est pas touché.
 - **Un robot de test ouvre la page complète** (`navigator.webdriver`) : les contrôles et les bancs du dépôt mesurent et
   jouent la page qui défile, comme avant ; ceux du mode (`banc_generique.mjs`, `banc_mission.mjs`) l'allument eux-mêmes,
   et `banc_defaut.mjs` vérifie qu'un navigateur d'élève arrive bien en mission.

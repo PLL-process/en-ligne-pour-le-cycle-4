@@ -2963,10 +2963,10 @@ body.ms details.epingle{display:none!important}
 <div class="toolbar">
   <button class="btn" id="btnSave">💾 Sauvegarder mon travail</button>
   <button class="btn ghost" id="btnPrint">🖨 Imprimer / PDF</button>
-  <button class="btn ghost" id="btnReset">🗑 Effacer ma sauvegarde</button>
+  <button class="btn ghost" id="btnReset">🗑 Tout effacer</button>
   <button class="btn ghost" id="btnEssentiel" aria-pressed="false">🎯 Mode essentiel : OFF</button>
 </div>
-<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>
+<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>
 <div class="toolbar choix-parcours-boutons" role="group" aria-label="Choisir un parcours">
   <span class="parcours-label">🔀 Mon parcours :</span>
   <button class="btn ghost parcours-btn" data-choix="b" aria-pressed="false">🅱 En simulation</button>
@@ -3371,34 +3371,23 @@ body.ms details.epingle{display:none!important}
   <div class="activite" id="act2">
     <header><span class="num">Activité 2</span><h3>La table de suivi — la méthode du technicien</h3>
 <!-- roles: 3e_C9-1 -->
-<section class="roles" id="roles-3e_C9-1" aria-label="Répartition des rôles dans le groupe">
-  <p class="roles-etiq">👥 Qui fait quoi — et quand on échange</p>
-  <p class="roles-intro">Deux rôles seulement, et <strong>on échange à la moitié du
-  temps</strong>. Un rôle est un tour, pas une étiquette.</p>
-  <ul>
-    <li><b>Le pilote</b> tient l'outil&nbsp;: le clavier et la souris, ou le matériel. Il exécute&nbsp;;
-      il ne décide pas seul.</li>
-    <li><b>Le vérificateur</b> relit tout avant qu'on le garde&nbsp;: les nombres, les unités, les symboles, les étiquettes.
-      <em>Il a le droit d'arrêter le groupe.</em></li>
-  </ul>
+<section class="roles" id="roles-3e_C9-1" aria-label="Organisation du travail, seul ou à plusieurs">
+  <p class="roles-etiq">👥 Seul ou à plusieurs : comment s'organiser</p>
+  <p class="roles-intro"><strong>Si tu travailles seul</strong>, lis chaque étape, réalise-la,
+  vérifie le résultat et garde une trace.</p>
+  <p class="roles-intro"><strong>Si tu travailles à plusieurs</strong>, organisez-vous librement
+  pour que chacun participe, manipule, comprenne et puisse expliquer le résultat.</p>
   <details>
-    <summary>Si tu travailles à trois ou à quatre</summary>
+    <summary>Exemple facultatif : répartir les tâches</summary>
     <ul>
-      <li><b>Le scribe</b> écrit la trace commune — et note aussi ce que le groupe n'a pas su faire.</li>
-      <li><b>Le porte-parole</b> explique à la classe. Il ne parle qu'avec ce que le scribe a écrit&nbsp;:
-        si la trace ne suffit pas, c'est la trace qu'il faut reprendre.</li>
+      <li><b>Manipuler</b> : réaliser les gestes sur le clavier, la souris ou le matériel.</li>
+      <li><b>Vérifier</b> : relire les nombres, les unités, les symboles et les étiquettes.</li>
+      <li><b>Garder une trace</b> : noter les résultats et les difficultés.</li>
+      <li><b>Expliquer</b> : justifier les choix et les résultats.</li>
     </ul>
+    <p class="roles-note">Choisissez les tâches et le moment de les partager ou de les échanger.
+    Le but est que chacun apprenne, non de remplir un tableau de rôles.</p>
   </details>
-  <table>
-    <thead><tr><th>Rôle</th><th>1<sup>re</sup> moitié</th><th>2<sup>e</sup> moitié</th></tr></thead>
-    <tbody>
-      <tr><th>Pilote</th><td class="vide"></td><td class="vide"></td></tr>
-      <tr><th>Vérificateur</th><td class="vide"></td><td class="vide"></td></tr>
-    </tbody>
-  </table>
-  <p class="roles-note">À recopier à chaque séance. <br>Si personne ne change de rôle, c'est
-  toujours le même qui apprend à tenir le clavier — et ce n'est pas celui qui en avait le
-  plus besoin.</p>
 </section>
 <!-- /roles: 3e_C9-1 --><span class="duree">⏱ ~25 min</span></header>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
@@ -3921,7 +3910,7 @@ print(message, minutes, "min |", temperature_c, "C")
 </section>
 <section class="card" id="billetSortie">
   <h2>🎟 Billet de sortie — seul, sans aide</h2>
-  <p>Cinq questions, chacun pour soi : ton binôme ne t'aide pas, et il n'y a pas d'aide à ouvrir. <br>Ce billet ne compte pas dans ta progression : il dit au professeur, et à toi, ce qui est acquis.</p>
+  <p>Réponds seul aux cinq questions, sans aide ni échange. <br>Ce billet ne compte pas dans ta progression : il dit au professeur, et à toi, ce qui est acquis.</p>
   <pre class="code">1  attente = 4
 2  copie = attente
 3  attente = attente - 1
@@ -4508,7 +4497,7 @@ function etatProd(){
     if(inst && memeCode(actuel, inst.depart)) return {ok: false, cls: "ko", msg: "Ta fonction renvoie encore 0 : c'est le programme de départ. Écris la fonction corrigée, puis ▶ Exécuter."};
     return {ok: false, cls: "ko", msg: "Ta fonction s'exécute. Le test T" + (i + 1) + " — vitesse_ventilation(" + t[0] + ", " + pyBool(t[1]) + ") — attend " + t[2] + " et obtient " + obtenu + " : " + PISTES_BANC[i]};
   }
-  return {ok: true, cls: "ok", msg: "Ta fonction passe les 10 tests. Explique maintenant à ton binôme ton choix pour 100, et pour le cas où les deux conditions sont vraies."};
+  return {ok: true, cls: "ok", msg: "Ta fonction passe les 10 tests. Explique maintenant par écrit ou à un camarade ton choix pour 100, et pour le cas où les deux conditions sont vraies."};
 }
 function renderBancEleve(){
   const etat = $("bancEleveEtat"); if(!etat) return;
@@ -4660,19 +4649,42 @@ function majTaches(){
   }).join("");
 }
 
+/* Billets hors progression : une réponse absente n'est pas une réponse fausse. */
+const BILLETS_COMPLETUDE = [
+  {ids:["be_1","be_2","be_3"], cle:"billet", fb:"fbBillet"},
+  {ids:["bs1","bs2","bs3","bs4","bs5"], cle:"billetSortie", fb:"fbBilletSortie"}
+];
+function effacerDiagnosticBillet(b){
+  if(window.__exp && Object.prototype.hasOwnProperty.call(window.__exp,b.cle)){ delete window.__exp[b.cle]; }
+  b.ids.forEach(id=>{ const el=$(id); if(!el)return; el.classList.remove("ok","ko"); const marque=el.previousElementSibling; if(marque && marque.classList.contains("qmark")) qmark(el,null); });
+  const fb=$(b.fb); if(fb){ fb.textContent=""; fb.className="feedback"; }
+}
+function billetComplet(b){
+  const n=b.ids.filter(id=>$(id) && $(id).value).length;
+  if(n===b.ids.length)return true;
+  effacerDiagnosticBillet(b);
+  const fb=$(b.fb); fb.className="feedback show warn";
+  fb.textContent=n+" / "+b.ids.length+" questions répondues. Réponds à toutes les questions avant de consulter ton bilan. Aucun diagnostic enregistré pour l'instant.";
+  save(); return false;
+}
+BILLETS_COMPLETUDE.forEach(b=>b.ids.forEach(id=>{const el=$(id);if(el)el.addEventListener("change",()=>{effacerDiagnosticBillet(b);});}));
+
 /* ══ Le billet de sortie (14/11/2026, règle d'or n°330) : seul, sans aide, hors progression ══ */
 if($("btnBilletSortie")) $("btnBilletSortie").addEventListener("click", () => {
+  if(!billetComplet(BILLETS_COMPLETUDE[1])) return;
   const bon = [["bs1","3"], ["bs2","4"], ["bs3",'"Train Q"'], ["bs4","la ligne 2 a rangé la VALEUR 4 dans copie ; la ligne 3 ne change qu'attente"], ["bs5",'"41", puis 5']]
     .map(([id, v]) => sv(id, v));
   const ok = bon.filter(Boolean).length, fb = $("fbBilletSortie");
   fb.className = "feedback show " + (ok === 5 ? "ok" : ok >= 3 ? "warn" : "ko");
   fb.textContent = ok + " / 5 — " + (ok === 5 ? "variables et types sont acquis, seul." : ok >= 3 ? "l'essentiel est là ; ouvre la correction pour les questions marquées ✘." : "ces notions ne sont pas encore installées : dis-le au professeur, et ouvre la correction.")
+    + (ok === 5 ? "" : " Questions à revoir : " + bon.map((v,i)=>v?null:i+1).filter(v=>v!==null).join(", ") + ".")
     + " Ce billet ne compte pas dans ta progression.";
   window.__exp = window.__exp || {}; window.__exp.billetSortie = ok; save();
 });
 
 /* ══ Règle d'or n°26 — le billet d'entrée, sans note et hors progression ══ */
 if($("btnBillet")) $("btnBillet").addEventListener("click", () => {
+  if(!billetComplet(BILLETS_COMPLETUDE[0])) return;
   const bon = [
     $("be_1").value.startsWith("un nom,"),
     $("be_2").value.startsWith("peut tourner"),
@@ -4757,6 +4769,7 @@ function restore(){
   document.querySelectorAll(".rappel-spiralaire input[type=checkbox]").forEach(c => { const v = (o.inputs || {})[c.id]; if(v !== undefined) c.checked = (v === true); });
   (o.par && o.par.s || []).forEach(n => { if(!par.s.includes(n)) par.s.push(n); });
   window.__exp = Object.assign(window.__exp || {}, o.exp || {});
+  BILLETS_COMPLETUDE.forEach(b=>{ if(b.ids.some(id=>!$(id) || !$(id).value)) delete window.__exp[b.cle]; }); // Ancien score incomplet : ne pas le reprendre.
   if(window.__exp.memoire){ step = PROG.length - 1; renderMem(); }
   if(window.__exp.tests){ $("benchBadge").textContent = "🔓 badge de démonstration obtenu — les 4 tests sont exécutés. Reste l'étape ④ : ta fonction."; }
   renderBancEleve();

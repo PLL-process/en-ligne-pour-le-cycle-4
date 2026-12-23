@@ -9,7 +9,7 @@
 | Thème | Thème 2 — Structure, fonctionnement, comportement |
 | Compétence parente | C4 — Décrire et caractériser l'organisation d'un OST |
 | Référentiel | BO n°9 du 29/02/2024 · codes arbitrés par `_outils/data_competences.py` (règle n°21) |
-| Domaines du socle | D2 « Les méthodes et outils pour apprendre » (jeu de rôle coopératif du poste-frontière, binômes pilote/copilote, fichier .pkt nommé et rangé) · D4 « Les systèmes naturels et les systèmes techniques » (conception du schéma à deux réseaux, démarche expérimentale preuve/contre-épreuve) — rattachement officiel du référentiel du dépôt. En complément, D1 « Les langages pour penser et communiquer » est réellement mobilisé (lire une table de routage comme un document normalisé, écrire adresses et masques dans une notation stricte, rédiger ce qu'une preuve établit) : utile pour le LSU, explicité dans la séquence |
+| Domaines du socle | D2 « Les méthodes et outils pour apprendre » (jeu de rôle coopératif du poste-frontière, coopération si travail à plusieurs, fichier .pkt nommé et rangé) · D4 « Les systèmes naturels et les systèmes techniques » (conception du schéma à deux réseaux, démarche expérimentale preuve/contre-épreuve) — rattachement officiel du référentiel du dépôt. En complément, D1 « Les langages pour penser et communiquer » est réellement mobilisé (lire une table de routage comme un document normalisé, écrire adresses et masques dans une notation stricte, rédiger ce qu'une preuve établit) : utile pour le LSU, explicité dans la séquence |
 | CRCN | 5.1 Résoudre des problèmes techniques (niv. 3 — l'élève monte, prouve et contre-éprouve son propre pont ; cartouche règle n°7 en act. 4) · 5.2 et 2.3 Collaborer travaillées non évaluées — le pont se construit à deux, les routes sont miroir : une erreur d'un côté fait échouer les deux · 1.3 travaillée non évaluée |
 | Logiciel embarqué | Cisco Packet Tracer **8.2** (vérifié en conditions réelles) — doctrine « obligatoire sur classique » |
 | Durée | 3 séances de 55 min |
@@ -70,7 +70,7 @@ n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaç
 | Séance | Rôle de l'enseignant | Trace écrite attendue |
 |---|---|---|
 | S1 | Faire concevoir SON schéma à deux réseaux avant de montrer la référence (ne rien projeter trop tôt) ; animer le jeu du poste-frontière avec la table DONNÉE ; exiger la justification rédigée de la nécessité du protocole. | Le schéma à deux réseaux conçu puis corrigé, et la justification rédigée du protocole. |
-| S2 | Avoir préparé les comptes Cisco AVANT la séance ; circuler pendant la recette A→H, débloquer les interfaces (no shutdown) sans faire à la place ; vérifier les routes statiques miroir binôme par binôme. | Le fichier .pkt nommé et rangé, et les deux routes statiques recopiées au cahier. |
+| S2 | Avoir préparé les comptes Cisco AVANT la séance ; circuler pendant la recette A→H, débloquer les interfaces (no shutdown) sans faire à la place ; vérifier les routes statiques miroir pour chaque élève ou groupe. | Le fichier .pkt nommé et rangé, et les deux routes statiques recopiées au cahier. |
 | S3 | Cadrer les preuves (ping, tracert) ; projeter le film du mode Simulation ; vérifier les DEUX passages du simulateur à verrou (avec et sans route) ; faire passer le billet de sortie seul et sans aide. | Les valeurs réellement mesurées (TTL=126, 3 sauts) et, pour chaque preuve, une ligne : ce qu'elle établit. |
 
 ## Outils, versions, sécurité
@@ -90,7 +90,7 @@ tout est logiciel.
 
 Règle « concevoir guidé, comme une recette » : l'élève conçoit SON schéma avant de voir la référence,
 chaque étape essentielle est illustrée par une figure fidèle au logiciel avec explication exhaustive.
-Binômes à rôles tournants ; aides ×2 par activité ; corrections exhaustives ; exercices à choix en boutons radio (DYS) ; navigation clavier + skip-link ; reduced-motion respecté (simulateur
+Travail seul ou à plusieurs, organisation libre ; aides ×2 par activité ; corrections exhaustives ; exercices à choix en boutons radio (DYS) ; navigation clavier + skip-link ; reduced-motion respecté (simulateur
 compris) ; impression A4 ; minuteur QCM désactivable ; vocabulaire FR/EN ; langue calibrée 14 ans.
 
 ## Évaluation
@@ -140,7 +140,7 @@ Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la pr
 
 Cette séquence est un atelier : ses activités ne portent pas de numéro dans la page. Ses critères de réussite, dans l'ordre de la page (la maîtrise attendue pour les repères ci-dessus) :
 
-- **② COMPARER — le schéma de référence** — 7 bonnes réponses + TON schéma rédigé et relu par le binôme voisin.
+- **② COMPARER — le schéma de référence** — 7 bonnes réponses + TON schéma rédigé et relu avec les critères donnés, et par un camarade si possible.
 - **🎲 À toi de jouer le routeur R-MQ — trois enveloppes, puis une ligne effacée** — 5 bonnes décisions + ta justification rédigée de la nécessité du protocole.
 - **🔎 Tes relevés de chantier (à lire sur TON écran)** — 4 bons relevés + tes 5 liaisons vertes + les 2 routes ajoutées dans TON fichier.
 - **🧾 Activité 4 — Les preuves du voyage : ping, TTL et tracert (~25 min)** — 5 bonnes interprétations — et, en version 🅱, tes trois commandes rejouées dans TON fichier.

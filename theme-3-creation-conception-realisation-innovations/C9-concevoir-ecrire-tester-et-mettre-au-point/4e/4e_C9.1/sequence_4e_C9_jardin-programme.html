@@ -4605,10 +4605,10 @@ body.ms details.epingle{display:none!important}
 <div class="toolbar">
   <button class="btn" id="btnSave">💾 Sauvegarder mon travail</button>
   <button class="btn ghost" id="btnPrint">🖨 Imprimer / PDF</button>
-  <button class="btn ghost" id="btnReset">🗑 Effacer ma sauvegarde</button>
+  <button class="btn ghost" id="btnReset">🗑 Tout effacer</button>
   <button class="btn ghost" id="btnEssentiel" aria-pressed="false">🎯 Mode essentiel : OFF</button>
 </div>
-<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>
+<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>
 <div class="toolbar choix-parcours-boutons" role="group" aria-label="Choisir un parcours">
   <span class="parcours-label">🔀 Mon parcours :</span>
   <button class="btn ghost parcours-btn" data-choix="b" aria-pressed="false">🅱 Je simule</button>
@@ -5156,41 +5156,41 @@ body.ms details.epingle{display:none!important}
       <div class="assoc"><fieldset class="qcm-groupe" id="ag1" data-bonne="1">
   <legend>Quel numéro porte le bloc par lequel le système démarre ?</legend>
   <div class="qcm-option"><input type="radio" name="ag1" id="ag1__1" value="1"><label for="ag1__1">1</label></div>
-  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__2" value="2"><label for="ag1__2">2</label></div>
-  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__3" value="3"><label for="ag1__3">3</label></div>
-  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__4" value="4"><label for="ag1__4">4</label></div>
-  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__5" value="5"><label for="ag1__5">5</label></div>
+  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__2" value="2" data-pourquoi="Ce bloc lit les entrées : il récupère des valeurs. Cherche le terminal qui désigne le démarrage du programme."><label for="ag1__2">2</label></div>
+  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__3" value="3" data-pourquoi="Ce losange pose une question pendant l&#x27;exécution. Cherche le terminal placé avant la première lecture."><label for="ag1__3">3</label></div>
+  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__4" value="4" data-pourquoi="Ce bloc envoie un ordre à la pompe après une décision. Le démarrage se situe avant toute mesure."><label for="ag1__4">4</label></div>
+  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__5" value="5" data-pourquoi="Ce bloc envoie un ordre quand le test est faux. Cherche la forme qui marque l&#x27;entrée dans le programme."><label for="ag1__5">5</label></div>
 </fieldset></div>
       <div class="assoc"><fieldset class="qcm-groupe" id="ag2" data-bonne="2">
   <legend>Quel numéro porte le bloc où les deux entrées, l'humidité et l'heure, sont lues ?</legend>
-  <div class="qcm-option"><input type="radio" name="ag2" id="ag2__1" value="1"><label for="ag2__1">1</label></div>
+  <div class="qcm-option"><input type="radio" name="ag2" id="ag2__1" value="1" data-pourquoi="Ce terminal marque le début, il ne lit aucune valeur. Cherche le parallélogramme qui reçoit les mesures."><label for="ag2__1">1</label></div>
   <div class="qcm-option"><input type="radio" name="ag2" id="ag2__2" value="2"><label for="ag2__2">2</label></div>
-  <div class="qcm-option"><input type="radio" name="ag2" id="ag2__3" value="3"><label for="ag2__3">3</label></div>
-  <div class="qcm-option"><input type="radio" name="ag2" id="ag2__4" value="4"><label for="ag2__4">4</label></div>
-  <div class="qcm-option"><input type="radio" name="ag2" id="ag2__5" value="5"><label for="ag2__5">5</label></div>
+  <div class="qcm-option"><input type="radio" name="ag2" id="ag2__3" value="3" data-pourquoi="Le losange utilise les valeurs pour décider ; il ne les lit pas. Repère où les valeurs entrent dans le programme."><label for="ag2__3">3</label></div>
+  <div class="qcm-option"><input type="radio" name="ag2" id="ag2__4" value="4" data-pourquoi="Ce parallélogramme est une sortie : il envoie un ordre. Cherche l&#x27;entrée depuis le capteur et l&#x27;horloge."><label for="ag2__4">4</label></div>
+  <div class="qcm-option"><input type="radio" name="ag2" id="ag2__5" value="5" data-pourquoi="Ce bloc envoie un ordre de sortie. Il ne récupère pas les informations du capteur et de l&#x27;horloge."><label for="ag2__5">5</label></div>
 </fieldset></div>
       <div class="assoc"><fieldset class="qcm-groupe" id="ag3" data-bonne="3">
   <legend>Quel numéro porte le seul bloc qui pose une question ?</legend>
-  <div class="qcm-option"><input type="radio" name="ag3" id="ag3__1" value="1"><label for="ag3__1">1</label></div>
-  <div class="qcm-option"><input type="radio" name="ag3" id="ag3__2" value="2"><label for="ag3__2">2</label></div>
+  <div class="qcm-option"><input type="radio" name="ag3" id="ag3__1" value="1" data-pourquoi="Ce terminal marque le début. Il n&#x27;a pas deux branches de réponse ; cherche la forme qui pose une question."><label for="ag3__1">1</label></div>
+  <div class="qcm-option"><input type="radio" name="ag3" id="ag3__2" value="2" data-pourquoi="Ce parallélogramme reçoit deux informations. La décision se prend ensuite, dans la forme à deux sorties."><label for="ag3__2">2</label></div>
   <div class="qcm-option"><input type="radio" name="ag3" id="ag3__3" value="3"><label for="ag3__3">3</label></div>
-  <div class="qcm-option"><input type="radio" name="ag3" id="ag3__4" value="4"><label for="ag3__4">4</label></div>
-  <div class="qcm-option"><input type="radio" name="ag3" id="ag3__5" value="5"><label for="ag3__5">5</label></div>
+  <div class="qcm-option"><input type="radio" name="ag3" id="ag3__4" value="4" data-pourquoi="Ce bloc exécute un ordre après le choix. Remonte la flèche jusqu&#x27;à la question qui détermine cet ordre."><label for="ag3__4">4</label></div>
+  <div class="qcm-option"><input type="radio" name="ag3" id="ag3__5" value="5" data-pourquoi="Ce bloc exécute un ordre sur une branche. Remonte vers le bloc d&#x27;où partent les deux réponses."><label for="ag3__5">5</label></div>
 </fieldset></div>
       <div class="assoc"><fieldset class="qcm-groupe" id="ag4" data-bonne="4">
   <legend>Quel numéro porte l'action faite quand la réponse est OUI ?</legend>
-  <div class="qcm-option"><input type="radio" name="ag4" id="ag4__1" value="1"><label for="ag4__1">1</label></div>
-  <div class="qcm-option"><input type="radio" name="ag4" id="ag4__2" value="2"><label for="ag4__2">2</label></div>
-  <div class="qcm-option"><input type="radio" name="ag4" id="ag4__3" value="3"><label for="ag4__3">3</label></div>
+  <div class="qcm-option"><input type="radio" name="ag4" id="ag4__1" value="1" data-pourquoi="Le début ne dépend pas d&#x27;une réponse. Suis la flèche qui porte OUI à partir du losange."><label for="ag4__1">1</label></div>
+  <div class="qcm-option"><input type="radio" name="ag4" id="ag4__2" value="2" data-pourquoi="La mesure précède la décision : elle n&#x27;est pas une action choisie après OUI. Suis la branche OUI."><label for="ag4__2">2</label></div>
+  <div class="qcm-option"><input type="radio" name="ag4" id="ag4__3" value="3" data-pourquoi="Le losange pose la question, mais n&#x27;exécute pas l&#x27;ordre. Suis la sortie OUI jusqu&#x27;au bloc d&#x27;action."><label for="ag4__3">3</label></div>
   <div class="qcm-option"><input type="radio" name="ag4" id="ag4__4" value="4"><label for="ag4__4">4</label></div>
-  <div class="qcm-option"><input type="radio" name="ag4" id="ag4__5" value="5"><label for="ag4__5">5</label></div>
+  <div class="qcm-option"><input type="radio" name="ag4" id="ag4__5" value="5" data-pourquoi="Ce bloc correspond au chemin NON. Relis le mot inscrit sur la flèche qui y mène, puis prends l&#x27;autre branche."><label for="ag4__5">5</label></div>
 </fieldset></div>
       <div class="assoc"><fieldset class="qcm-groupe" id="ag5" data-bonne="5">
   <legend>Quel numéro porte l'action faite quand la réponse est NON ?</legend>
-  <div class="qcm-option"><input type="radio" name="ag5" id="ag5__1" value="1"><label for="ag5__1">1</label></div>
-  <div class="qcm-option"><input type="radio" name="ag5" id="ag5__2" value="2"><label for="ag5__2">2</label></div>
-  <div class="qcm-option"><input type="radio" name="ag5" id="ag5__3" value="3"><label for="ag5__3">3</label></div>
-  <div class="qcm-option"><input type="radio" name="ag5" id="ag5__4" value="4"><label for="ag5__4">4</label></div>
+  <div class="qcm-option"><input type="radio" name="ag5" id="ag5__1" value="1" data-pourquoi="Le départ est commun aux deux chemins. Le bloc recherché vient après la décision, sur la branche NON."><label for="ag5__1">1</label></div>
+  <div class="qcm-option"><input type="radio" name="ag5" id="ag5__2" value="2" data-pourquoi="La lecture des entrées précède les deux chemins. Suis la flèche NON à la sortie du losange."><label for="ag5__2">2</label></div>
+  <div class="qcm-option"><input type="radio" name="ag5" id="ag5__3" value="3" data-pourquoi="Le losange pose la question. La sortie NON mène ensuite à l&#x27;ordre à exécuter."><label for="ag5__3">3</label></div>
+  <div class="qcm-option"><input type="radio" name="ag5" id="ag5__4" value="4" data-pourquoi="Ce bloc correspond au chemin OUI. Relis le mot de la flèche, puis suis l&#x27;autre branche."><label for="ag5__4">4</label></div>
   <div class="qcm-option"><input type="radio" name="ag5" id="ag5__5" value="5"><label for="ag5__5">5</label></div>
 </fieldset></div>
 
@@ -5851,37 +5851,24 @@ heure = <span class="num">8</span>
   <div class="activite" id="act5">
     <header><span class="num">Activité 5</span><h3>La pompe qui s'affole — diagnostiquer, corriger, re-tester</h3>
 <!-- roles: 4e_C9-1 -->
-<details class="roles-repli"><summary>👥 Si tu travailles à trois ou à quatre&nbsp;: qui fait quoi, et quand on échange</summary>
-<section class="roles" id="roles-4e_C9-1" aria-label="Répartition des rôles dans le groupe">
-  <p class="roles-etiq">👥 Qui fait quoi — et quand on échange</p>
-  <p class="roles-intro">Deux rôles seulement, et <strong>on échange à la moitié du
-  temps</strong>. Un rôle est un tour, pas une étiquette.</p>
-  <ul>
-    <li><b>Le pilote</b> tient l'outil&nbsp;: le clavier et la souris, ou le matériel. Il exécute&nbsp;;
-      il ne décide pas seul.</li>
-    <li><b>Le vérificateur</b> relit tout avant qu'on le garde&nbsp;: les nombres, les unités, les symboles, les étiquettes.
-      <em>Il a le droit d'arrêter le groupe.</em></li>
-  </ul>
+<section class="roles" id="roles-4e_C9-1" aria-label="Organisation du travail, seul ou à plusieurs">
+  <p class="roles-etiq">👥 Seul ou à plusieurs : comment s'organiser</p>
+  <p class="roles-intro"><strong>Si tu travailles seul</strong>, lis chaque étape, réalise-la,
+  vérifie le résultat et garde une trace.</p>
+  <p class="roles-intro"><strong>Si tu travailles à plusieurs</strong>, organisez-vous librement
+  pour que chacun participe, manipule, comprenne et puisse expliquer le résultat.</p>
   <details>
-    <summary>Si tu travailles à trois ou à quatre</summary>
+    <summary>Exemple facultatif : répartir les tâches</summary>
     <ul>
-      <li><b>Le scribe</b> écrit la trace commune — et note aussi ce que le groupe n'a pas su faire.</li>
-      <li><b>Le porte-parole</b> explique à la classe. Il ne parle qu'avec ce que le scribe a écrit&nbsp;:
-        si la trace ne suffit pas, c'est la trace qu'il faut reprendre.</li>
+      <li><b>Manipuler</b> : réaliser les gestes sur le clavier, la souris ou le matériel.</li>
+      <li><b>Vérifier</b> : relire les nombres, les unités, les symboles et les étiquettes.</li>
+      <li><b>Garder une trace</b> : noter les résultats et les difficultés.</li>
+      <li><b>Expliquer</b> : justifier les choix et les résultats.</li>
     </ul>
+    <p class="roles-note">Choisissez les tâches et le moment de les partager ou de les échanger.
+    Le but est que chacun apprenne, non de remplir un tableau de rôles.</p>
   </details>
-  <table>
-    <thead><tr><th>Rôle</th><th>1<sup>re</sup> moitié</th><th>2<sup>e</sup> moitié</th></tr></thead>
-    <tbody>
-      <tr><th>Pilote</th><td class="vide"></td><td class="vide"></td></tr>
-      <tr><th>Vérificateur</th><td class="vide"></td><td class="vide"></td></tr>
-    </tbody>
-  </table>
-  <p class="roles-note">À recopier à chaque séance. <br>Si personne ne change de rôle, c'est
-  toujours le même qui apprend à tenir le clavier — et ce n'est pas celui qui en avait le
-  plus besoin.</p>
 </section>
-</details>
 <!-- /roles: 4e_C9-1 --><span class="duree">⏱ ~30 min</span></header>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> identifier l'écart entre le comportement observé (la pompe s'affole : elle s'allume et s'éteint sans arrêt) et le comportement acceptable, en trouver la cause, corriger par l'hystérésis, puis re-tester.</div>
@@ -7239,6 +7226,17 @@ if($("btnReset")) $("btnReset").addEventListener("click", ()=>{
 
 /* ══════ Le billet d'entrée — sans note, hors progression (règle n°26) ══════ */
 if($("btnBillet")) $("btnBillet").addEventListener("click", ()=>{
+  const repondu = ["be_1", "be_2", "be_3"].filter(id => !!$(id).value).length;
+  if(repondu < 3){
+    const fb = $("fbBillet");
+    fb.className = "feedback show";
+    fb.textContent = repondu + " / 3 réponses saisies. Réponds à toutes les questions pour te situer ; « je ne sais pas encore » est une réponse utile.";
+    if(window.__exp && Object.prototype.hasOwnProperty.call(window.__exp, "billet")){
+      delete window.__exp.billet;
+      save(false);
+    }
+    return;
+  }
   const rep = [
     $("be_1").value.startsWith("une boîte"),
     $("be_2").value.startsWith("une condition"),
@@ -7256,6 +7254,24 @@ if($("btnBillet")) $("btnBillet").addEventListener("click", ()=>{
   fb.textContent = msg;
   window.__exp.billet = ok;
   save(false);
+});
+["be_1", "be_2", "be_3"].forEach(id => {
+  if($(id)) $(id).addEventListener("change", () => {
+    const fb = $("fbBillet");
+    fb.textContent = "";
+    fb.className = "feedback";
+    if(window.__exp && Object.prototype.hasOwnProperty.call(window.__exp, "billet")){
+      delete window.__exp.billet;
+      save(false);
+    }
+  });
+});
+window.addEventListener("load", () => {
+  if(window.__exp && Object.prototype.hasOwnProperty.call(window.__exp, "billet") &&
+     ["be_1", "be_2", "be_3"].some(id => !$(id).value)){
+    delete window.__exp.billet;
+    save(false);
+  }
 });
 
 /* ══════ LE BANC D'ESSAI DU JARDIN ══════ */

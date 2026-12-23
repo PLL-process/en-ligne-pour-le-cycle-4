@@ -2791,10 +2791,10 @@ body.ms details.epingle{display:none!important}
 <div class="toolbar">
   <button class="btn" id="btnSave">💾 Sauvegarder mon travail</button>
   <button class="btn ghost" id="btnPrint">🖨 Imprimer / PDF</button>
-  <button class="btn ghost" id="btnReset">🗑 Effacer ma sauvegarde</button>
+  <button class="btn ghost" id="btnReset">🗑 Tout effacer</button>
   <button class="btn ghost" id="btnEssentiel" aria-pressed="false">🎯 Mode essentiel : OFF</button>
 </div>
-<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>
+<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>
 <div class="toolbar choix-parcours-boutons" role="group" aria-label="Choisir un parcours">
   <span class="parcours-label">🔀 Mon parcours :</span>
   <button class="btn ghost parcours-btn" data-choix="b" aria-pressed="false">🅱 En simulation</button>
@@ -4036,6 +4036,17 @@ function majTaches(){
 
 /* ══ Règle d'or n°26 — le billet d'entrée, sans note et hors progression ══ */
 if($("btnBillet")) $("btnBillet").addEventListener("click", () => {
+  const repondu = ["be_1", "be_2", "be_3"].filter(id => !!$(id).value).length;
+  if(repondu < 3){
+    const fb = $("fbBillet");
+    fb.className = "feedback show";
+    fb.textContent = repondu + " / 3 réponses saisies. Réponds à toutes les questions pour te situer ; « je ne sais pas encore » est une réponse utile.";
+    if(window.__exp && Object.prototype.hasOwnProperty.call(window.__exp, "billet")){
+      delete window.__exp.billet;
+      save();
+    }
+    return;
+  }
   const bon = [
     $("be_1").value.startsWith("range le nombre"),
     $("be_2").value.startsWith("peut très bien"),
@@ -4054,6 +4065,24 @@ if($("btnBillet")) $("btnBillet").addEventListener("click", () => {
   window.__exp = window.__exp || {};
   window.__exp.billet = ok;
   save();
+});
+["be_1", "be_2", "be_3"].forEach(id => {
+  if($(id)) $(id).addEventListener("change", () => {
+    const fb = $("fbBillet");
+    fb.textContent = "";
+    fb.className = "feedback";
+    if(window.__exp && Object.prototype.hasOwnProperty.call(window.__exp, "billet")){
+      delete window.__exp.billet;
+      save();
+    }
+  });
+});
+window.addEventListener("load", () => {
+  if(window.__exp && Object.prototype.hasOwnProperty.call(window.__exp, "billet") &&
+     ["be_1", "be_2", "be_3"].some(id => !$(id).value)){
+    delete window.__exp.billet;
+    save();
+  }
 });
 
 /* ══ Règle d'or n°29 — mode essentiel ══ */

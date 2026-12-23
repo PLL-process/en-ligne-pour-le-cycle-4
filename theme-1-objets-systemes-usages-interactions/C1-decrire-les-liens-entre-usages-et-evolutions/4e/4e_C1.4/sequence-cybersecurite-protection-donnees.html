@@ -3405,9 +3405,9 @@ body.ms details.epingle{display:none!important}
 <div class="container">
 <div class="toolbar">
   <button class="btn-essentiel" id="btnEssentiel" type="button" aria-pressed="false">🎯 Mode essentiel : OFF</button>
-  <button class="btn-essentiel" id="btnReset" type="button" title="Effacer définitivement tes réponses enregistrées dans ce navigateur. Un second clic te sera demandé.">🗑 Effacer ma sauvegarde</button>
+  <button class="btn-essentiel" id="btnReset" type="button" title="Effacer définitivement tes réponses enregistrées dans ce navigateur. Un second clic te sera demandé.">🗑 Tout effacer</button>
 </div>
-<p class="saved-note" data-note="poste-partage" style="max-width:1000px;margin:4px auto 14px;padding:0 16px;font-size:.92em;line-height:1.5">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>
+<p class="saved-note" data-note="poste-partage" style="max-width:1000px;margin:4px auto 14px;padding:0 16px;font-size:.92em;line-height:1.5">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>
 </div>
 <details class="rappel-ouverture" id="ouverture" open>
 <summary>📖 Rappel : la situation et ton hypothèse</summary>
@@ -5358,7 +5358,7 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
   const fait=q("#fait"), lien=q("#lien"), stock=q("#stock"), msg=q("#message"), note=stock.textContent; // Suivi sans note.
   let phase=1, arme=0, voix=null, son=null; // État initial (son : la voix Piper en cours).
   function retour(){ // Autoévaluation explicite.
-    q("#retour").textContent=!fait.checked?"À reprendre • citer un fait du document.":!lien.checked?"À reprendre • relier ce fait à la décision.":"Relecture terminée. Faire discuter la justification en binôme. Aucune note automatique."; // Le choix des cases appartient à l’élève.
+    q("#retour").textContent=!fait.checked?"À reprendre • citer un fait du document.":!lien.checked?"À reprendre • relier ce fait à la décision.":"Relecture terminée. Relis ta justification seul ou discute-la avec un camarade. Aucune note automatique."; // Le choix des cases appartient à l’élève.
   } // Fin du bilan.
   function sauver(){ // Enregistrement limité aux deux textes et à leur relecture.
     try { // Certains appareils bloquent le stockage.
@@ -6601,6 +6601,11 @@ recalc();
       }
       return e.value;
     };
+    var repondu = ["be_1", "be_2", "be_3"].filter(function(id){ return !!v(id); }).length;
+    if(repondu < 3){
+      document.getElementById("fbBillet").textContent = repondu + " / 3 réponses saisies. Réponds à toutes les questions pour te situer ; « je ne sais pas encore » est une réponse utile.";
+      return;
+    }
     var bon = [ v("be_1").indexOf("des machines qui ne t'appartiennent pas") === 0,
                 v("be_2").indexOf("toute information") === 0,
                 v("be_3").indexOf("long, et différent") === 0 ];
@@ -6610,6 +6615,10 @@ recalc();
     else if(n === 1) m += "un acquis sur trois : la séquence les reprend tous, tu ne pars pas de rien.";
     else             m += "rien de tout cela n'est encore installé — et ce n'est pas grave : c'est exactement ce que la séquence enseigne. Dis-le au professeur.";
     document.getElementById("fbBillet").textContent = m + " Ce billet ne compte pas dans ta progression.";
+  });
+  ["be_1", "be_2", "be_3"].forEach(function(id){
+    var groupe = document.getElementById(id);
+    if(groupe) groupe.addEventListener("change", function(){ document.getElementById("fbBillet").textContent = ""; });
   });
 })();
 </script>
@@ -6776,7 +6785,7 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 })();
 </script>
 <script>
-/* « 🗑 Effacer ma sauvegarde » : tout ce que cette page garde dans le navigateur, en deux clics et sans boîte modale
+/* « 🗑 Tout effacer » : tout ce que cette page garde dans le navigateur, en deux clics et sans boîte modale
    (règle d'or n°322 ; audit hebdomadaire du 15/11/2026). Les clés effacées : celles de la page, celle du mode mission,
    et celles des exercices incrustés (attribut data-cle, et leur croquis). */
 (function(){

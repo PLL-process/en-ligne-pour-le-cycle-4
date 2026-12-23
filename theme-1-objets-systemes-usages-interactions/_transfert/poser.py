@@ -10,7 +10,7 @@ def poser(nom, cas):  # Intégration dans le parcours existant.
     page = ICI.parent / nom  # Destination déclarée.
     source = page.read_bytes().decode('utf-8')  # Conserver les fins de ligne.
     texte = re.sub(re.escape(DEBUT)+'.*?'+re.escape(FIN), '', source, flags=re.S).replace(RELAIS, '')  # Pose idempotente.
-    titre = re.findall(r'<h2[^>]*>(?:🎁 Bonus|🏁 Mon bilan du cahier|Récapitulatif & Export).*?</h2>', texte)  # Repère visible.
+    titre = re.findall(r'<h2[^>]*>(?:🎁 Bonus|🎁 Pour aller plus loin(?=</h2>)|🏁 Mon bilan du cahier|Récapitulatif & Export).*?</h2>', texte)  # Repère visible.
     if len(titre) != 1: raise ValueError(nom)  # Refuser une insertion ambiguë.
     lien = ''  # Par défaut, la page a son propre bouton.
     if nom.startswith('ateliers-representations/'):  # Le moteur des ateliers efface chaque clé déclarée.

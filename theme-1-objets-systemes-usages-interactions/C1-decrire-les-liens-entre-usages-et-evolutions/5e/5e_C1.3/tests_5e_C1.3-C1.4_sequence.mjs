@@ -159,7 +159,7 @@ await p.click('#clear'); await p.waitForTimeout(120);
 const vides = await p.$$eval('[data-save]', (l) => l.every((e) => !e.value));
 const radiosVides = await p.$$eval('.positionnement input[type=radio]', (l) => l.every((r) => !r.checked));
 const fermeesVides = await p.$$eval('.verif-c13 input[type=radio]', (l) => l.every((r) => !r.checked));
-ok('« Effacer mes réponses locales » vide les zones, le positionnement et les questions fermées', vides && radiosVides && fermeesVides && await p.evaluate(() => document.getElementById('rappelHyp').hidden));
+ok('« 🗑 Tout effacer » vide les zones, le positionnement et les questions fermées', vides && radiosVides && fermeesVides && await p.evaluate(() => document.getElementById('rappelHyp').hidden));
 await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(250);
 ok('après effacement et rechargement, rien ne revient', await p.$$eval('[data-save]', (l) => l.every((e) => !e.value)) && await p.$$eval('.positionnement input[type=radio]', (l) => l.every((r) => !r.checked))
   && await p.$$eval('.verif-c13 input[type=radio]', (l) => l.every((r) => !r.checked)) && !(await p.evaluate(() => document.getElementById('tachesBandeau').innerText)).includes('☑'));

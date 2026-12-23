@@ -2778,12 +2778,12 @@ body.ms details.epingle{display:none!important}
 
 <div class="toolbar">
   <button class="btn" id="btnPrint" type="button">🖨 Imprimer / PDF</button>
-  <button class="btn ghost" id="btnReset" type="button" title="Effacer définitivement tes réponses enregistrées dans ce navigateur. Un second clic te sera demandé.">🗑 Effacer ma sauvegarde</button>
+  <button class="btn ghost" id="btnReset" type="button" title="Effacer définitivement tes réponses enregistrées dans ce navigateur. Un second clic te sera demandé.">🗑 Tout effacer</button>
 
   <button class="btn ghost" id="btnEssentiel" type="button" aria-pressed="false" title="Masquer les corrections et les compléments, pour ne garder que les consignes et les exercices. Un second clic ramène tout.">🎯 Mode essentiel : OFF</button>
 </div>
 
-<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>
+<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>
 <!-- Règle d'or n°311 : l'ouverture, complète à la séance 1, se replie dans ce volet à partir de la séance 2 (jamais supprimée). -->
 <details class="rappel-ouverture" id="ouverture" open>
 <summary>📖 Rappel : la situation et ton hypothèse</summary>
@@ -3042,12 +3042,18 @@ body.ms details.epingle{display:none!important}
     return li ? li.querySelector(".rattrapage a") : null;
   }
   function bilan(){
-    var fb = document.getElementById("fbBillet"), ok = 0, manque = [];
+    var fb = document.getElementById("fbBillet"), ok = 0, manque = [], repondu = 0;
     for(var i = 1; i <= BONNES.length; i++){
       var r = document.querySelector('#billet input[name="be_' + i + '"]:checked');
+      if(r) repondu++;
       if(r && r.value === BONNES[i - 1]) ok++; else manque.push(i);
     }
     fb.textContent = "";
+    if(repondu !== BONNES.length){
+      fb.className = "billet-retour warn";
+      fb.textContent = repondu + " / " + BONNES.length + " questions répondues. Réponds à tout avant de consulter ton bilan. Aucun diagnostic pour l'instant.";
+      return;
+    }
     var tete = document.createElement("p");
     var n = BONNES.length;
     tete.innerHTML = "<b>" + ok + " / " + n + "</b> — " + (ok === n
@@ -3071,6 +3077,11 @@ body.ms details.epingle{display:none!important}
     fb.className = "billet-retour " + (ok === n ? "ok" : ok ? "warn" : "ko");
   }
   document.getElementById("btnBillet").addEventListener("click", bilan);
+  document.getElementById("billet").addEventListener("change", function(e){
+    if(!e.target.matches('input[type="radio"]')) return;
+    var fb = document.getElementById("fbBillet");
+    fb.textContent = ""; fb.className = "billet-retour";
+  });
   window.addEventListener("load", function(){
     if(document.querySelectorAll("#billet input[type=radio]:checked").length === BONNES.length) bilan();
   });

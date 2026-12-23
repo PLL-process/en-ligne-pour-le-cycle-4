@@ -85,6 +85,8 @@
 | 392 | 🔑 Les numéros d'un film — et d'un objet 3D — se touchent : image numérotée, toucher un numéro affiche le nom de la pièce (clé de voûte pédagogique 14) | Pascal (20/12/2026 : « toucher les numéros du film et on a sa désignation », « créer ce skill et une clef de voûte », « rendre cela possible dans les anciennes vidéos » ; puis « Les numéros des objets en 3D aussi doivent être pareillement nomenclaturés », « Partout ») ; écrite par Claude | ✅ En vigueur — `_outils/film_reperes/` (moteur, positions, détecteur, poseur), `_outils/controle_film_reperes.py` (R1-R3) ; skill `film-reperes-touchables` ; 9 affiches de films et 18 affiches d'objets 3D (9 objets, image fixe et vue qu'on tourne), 14 pages |
 | 393 | Un algorigramme suit la norme ISO 5807, de la 5e à la 3e : ovale = début ou fin ; parallélogramme = ce qui entre (lire un capteur) ou ce qui sort (allumer, afficher, envoyer) ; rectangle = ce que la carte fait en elle-même (calculer, compter, attendre) ou le geste d'une personne ; losange = une question | Pascal (22/12/2026 : « on harmonise tout sur la norme ») — mise en œuvre Claude | ✅ En vigueur depuis le 22/12/2026 — contrôle `_outils/controle_symboles_algorigramme.py` |
 | 394 | 🔑 La correction démontre sa réponse comme un exercice de maths bien corrigé ; toute manipulation d'un logiciel ou d'un site est guidée geste par geste, captures à l'appui ; le tout est vulgarisé (clé de voûte pédagogique 15) | Pascal (22/12/2026 : « les corrections doivent justifier la réponse », « on demande d'entrer des IP, sans donner la méthode », « compris par tous facilement », « On doit établir pour ces trois points une clef de voûte », « valable pour n'importe quel logiciel ou site comme Vittascience ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — `_outils/demonstration/` (poseur, style, registre), `_outils/controle_correction_demontree.py` (D1 à D5, ne peut que baisser), skill `correction-demontree` ; amende la n°389, point 6 (cadre jaune posé par la page) ; pilotes `5e_C4.7`, `4e_C4.7`, `3e_C4.8` |
+| 395 | 🔑 Le losange pose une question ; ses branches donnent les réponses (clé de voûte 16) | Pascal (23/12/2026) — Sentinelle | ✅ Convention didactique, contrôle `_outils/controle_questions_losanges.py` ; pilotes #1531/#1532 |
+| 396 | Une manipulation se réalise seul ou à plusieurs ; les groupes organisent librement leur coopération | Pascal (23/12/2026 : « l’élève peut être amené à travailler seul ») — Sentinelle | ✅ Règle d’or, complément clés 4 et 7 ; `_outils/poser_roles.py` ; consignes, voix et guides alignés |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -47868,3 +47870,134 @@ Pascal (10 h 44–46) valide la convention didactique : dans un algorigramme él
 Sur 23 libellés de test repérés dans l'atelier des neuf situations, deux distracteurs génériques (« Emprunter toujours Oui/Non ») étaient des ordres et pouvaient être éliminés sur la forme. Ils deviennent les conditions explicites « 1 = 1 ? » et « 1 = 0 ? », en préservant les ids force-yes/force-no et leurs fonctions constantes. Chrome : avec le radar à 89 km/h le premier suit Oui, à 91 le second suit Non ; le véritable test > 90 suit Non à 90 et Oui à 91. Aucun nouveau type de test ni changement du code évalué.
 
 Autre anomalie reproduite en Chrome sur Pages après #1530 : Mission écran 1 ne montrait que l'introduction et le sélecteur, sans algorigramme, tableau, jumeau ou Vérifier. Un conteneur local de type section réunit exactement leur poste de travail et donne un titre stable à l'écran ; aucune classe moteur commune, aucun fichier de données changé. Après : 9/9 situations visibles avec dessin, tableau, jumeau et Vérifier ; sens inverse affiché, Bonus sur son écran, retour conserve la situation. Le profil iframe 390 (neutralisation de la garde iframe uniquement pour recette) montre un document 375/375 et un cadre de schéma 324 px défilant intérieurement, sans élargir la page. Contrôle avant/après des branches et navigation réalisé en Chrome prévisualisation ; les essais réels industriels ne sont pas revendiqués.
+
+
+## 2026-12-23 — Règle d'or n°395 (clé de voûte 16) : le losange pose une question, ses branches donnent les réponses (Sentinelle, décision de Pascal)
+
+**La clé.** Dans les algorigrammes pédagogiques de cycle 4, tout test binaire s'écrit sous forme interrogative explicite, terminée par « ? », dans le dessin comme dans toutes les propositions de la réserve, y compris les distracteurs. Le losange ne contient pas une action ; Oui/Non ou Vrai/Faux nomment les sorties. La ponctuation ne doit pas trahir la réponse. Les actions sont des verbes, les cases vierges restent à compléter, et les sujets officiels, syntaxes du code et décisions multi-branche sont respectés. Une condition booléenne correcte reste acceptable dans une production élève : cette convention graphique est un étayage d'apprentissage et non un barème de ponctuation.
+
+**Justification.** La n°393 définit les formes ISO et disait déjà « une question à deux sorties ». La présente clé transforme ce principe en exigence didactique opératoire, adaptée à toutes les propositions d'étiquettes. ISO 5807:1985 §9.2.2.4 (https://www.iso.org/fr/standard/11955.html) définit l'évaluation de conditions, pas une obligation grammaticale ; la formulation interrogative est recommandée pour expliciter le passage à la logique booléenne et la lecture des branches. Référence didactique : https://pedagogie.ac-toulouse.fr/sii/sites/default/files/ressources/ressources-eleves/programmation/exo-logique-niv1-correction.pdf#page=3.
+
+**Mise à l'épreuve.** Audit lecture 795 HTML/SVG exacts, 25 sources spécifiques/Draw.io, repérage heuristique de 50 dessins candidats et 89 losanges ; quatre ambiguïtés relues (deux placeholders, deux questions avec annotation, non fautives). Nouveau `_outils/controle_questions_losanges.py` : 43 propositions structurées, 8 écarts avant puis 0 après les correctifs Jardin #1531 et atelier Toulouse #1532 sur fixture ; trois tests unitaires. Après #1532, les cinq sources contrôlées sont exactes à main 180eee58 et 0/43 à nouveau. Valeurs internes et comportements conservés, 13 cas limites Jardin, 4 parcours Toulouse, poste de travail visible en Mission. Limites : autres moteurs, SVG libres et images/films nécessitent revue humaine, sans prétention d'exhaustivité automatique. Rapport docs/chantiers/AUDIT_QUESTIONS_LOSANGES_2026-12-23.md, skill cadrage-cles-de-voute et METHODE alignés. Fusion transversale manuelle selon règle n°5.
+
+
+## 2026-12-23 — Règle d’or n°396 : une consigne de manipulation accessible seul ou à plusieurs (Sentinelle, décision de Pascal)
+
+**La règle.** La consigne principale décrit d’abord ce que l’élève fait seul : lire, réaliser, observer, vérifier et garder une preuve. À plusieurs, les élèves organisent librement leur répartition pour que chacun participe, manipule, comprenne et puisse expliquer. Les rôles pilote/copilote, relectures croisées et exemples de répartition sont facultatifs, sans permutation imposée. Si une activité vise réellement la coopération (CRCN 2.3), distinguer l'entraînement seul de la preuve effective observée par l'enseignant ; ne jamais valider fictivement la coopération. Synchroniser les consignes, titres d’étapes, sources, rendus, voix et fiches professeur.
+
+**Audit et corrections.** 581 sources exactes, 48 fichiers candidats du premier lot : 14 blocs générés universalisés, 3 guides Packet Tracer (5e, SOS serre 4e, Pont numérique 3e), CAO socle, parcours débranchés et autres consignes, fiches, générateurs, deux voix et quatre fichiers audio ajoutés au manifeste hors ligne. 30/30 HTML conservent les identifiants, champs et boutons (hors voix), liens et ressources. Contrôle voix 16/16 ; les deux enregistrements à écouter humainement. Trois guides vérifiés en mode Mission dans Chrome ; bouton audio 5e activé/désactivé, aucune prétention de test Packet Tracer natif ou en classe. Aucun barème/clé de correction modifié.
+
+**Suite.** Un autre lot T1 source + 37 rendus de transfert préparé, 152 tests différentiels JS passés, 36/37 reposes natives sans divergence (refus 2FA préexistant). Attendre coordination/libération des pages réservées Claude. Rapport : `docs/chantiers/AUDIT_CONSIGNES_AUTONOMIE_2026-12-23.md`. Fusion transversale manuelle selon règle n°5.
+
+
+### 23/12/2026 — Sentinelle : relecture autonome dans 37 transferts du thème 1 (suite n°396)
+
+**Avant** : le retour élève des contre-épreuves disait « Faire discuter la justification en binôme », y compris lorsque l’élève travaille seul.
+**Après** : « Relis ta justification seul ou discute-la avec un camarade. » Aucun changement des deux critères de preuve, des réponses, des aides, du stockage, de la note ni des blocs Mission/film réservés par Claude. Source `_transfert/mission.html.in` synchronisée avec les 37 rendus.
+**Fiabilité** : le poseur `_transfert/poser.py` ne reconnaissait pas l’intitulé exact « 🎁 Pour aller plus loin » de l'activité 2FA (zéro repère). Ajout d'une alternative ciblée, sans modifier la page hors retour élève. Nouveau `test_repose.py` : 37/37 reposes à l'identique sur copie temporaire (36/37 avant). 152 cas différentiels JavaScript testés sur les quatre états de relecture, y compris les états incomplets qui restent identiques. Chrome FAST 4e : parcours et relecture avant/après, conservation des deux cases cochées ; message autonome affiché. La suite native de 74 parcours n'a pas pu démarrer faute de binaire Chromium dans l'environnement de test. Vérification du déploiement à effectuer après fusion. Périmètre exclusif T1 plus journal, aucun moteur commun modifié.
+
+
+### 23/12/2026 — Sentinelle : retour immédiat qui distingue les six modes de représentation (Pékin 3e, n°394)
+
+Audit ciblé des rétroactions : 153 HTML exacts (séquences, TP, activités et QCM nommés), 414 occurrences textuelles de messages génériques sur 151 fichiers. La majeure partie provient des moteurs partagés : ces occurrences ne prouvent pas autant d'anomalies. Les non-réponses de diagnostic, autoévaluations, reprises dotées de leur propre correction et simulateurs demandent un traitement distinct.
+
+**Anomalie reproduite** à `#a2_v1` en Mission : après avoir choisi « une carte d'empathie », l'élève ne reçoit que « Pas encore. Relis la consigne, puis réessaie. » Les six questions de vocabulaire (a2_v1 à a2_v6) ont déjà leur correction démontrée n°394 ; mais aucun des 18 distracteurs n'a de retour individuel avant la réussite.
+
+**Correction** : 18 attributs `data-pourquoi` écrits, chacun oppose la représentation choisie à l'indice de la consigne sans nommer la bonne réponse. Les six questions, quatre propositions chacune, 6 clés, corrections démontrées, barèmes, stockage, moteur Mission et bloc du film réservé par Claude restent byte-identiques hors ces attributs (reconstruction exacte). Chrome avant : retour générique ; après : distinction de la carte d'empathie et étape en images ; correction au second essai : deux étoiles, comptage inchangé. Aucun changement de source commune. Déploiement à contrôler après fusion.
+
+
+### 23/12/2026 — Sentinelle : vérifier chaque geste de conception du Pont numérique (3e, n°394 / n°396)
+
+**Avant** : les quatre questions e1c_1–e1c_4 sont dans les volets repliables de la recette, dans l'écran Mission 5. Chrome, question 1 : la réponse fausse reste cochée mais aucun bouton Vérifier ni retour local ; écran suivant consacré à la production, la validation globale arrive après comparaison.
+**Après** : chaque volet comporte « ✔ Vérifier cette étape », un retour formatif `role=status` accessible et trois explications propres aux distracteurs. Le contrôle utilise les quatre clés existantes (ID sélectionnés et valeurs comparés aux clés `att` de l'activité 1), ne valide pas la séance, ne modifie aucun barème et n'affiche pas la bonne proposition avant la correction. Changer de réponse retire le retour périmé. Aucun moteur Mission ni bloc ressource touché ; reconstruction exacte du HTML avant en retirant les seuls ajouts.
+**Tests** : Chrome preview : 4/4 étapes ouvertes et vérifiables, 4 erreurs ciblées puis correction (4/4), 4 effacements du retour lors du changement de réponse et contrôle initial sans réponse. Le test du routeur est borné au montage (deux interfaces IP) et les explications distinguent les réseaux IP des distances physiques. Le contrôle global de l'activité et les preuves restent intacts. Pas de test Packet Tracer natif revendiqué. Déploiement à contrôler après fusion.
+
+
+### 23/12/2026 — Sentinelle : billets de diagnostic fiables et cinq blocs de l’algorigramme (Thème 3)
+
+Audit ciblé de six séquences C7/C9 après la passe de 153 HTML : conserver sans aide prématurée les prédictions suivies d’une exécution (boîte étiquetée et variables) et les choix manipulés dans les simulateurs (C7.8). Deux défauts reproduits en Chrome.
+
+**3e C9.1 Variables, types et systèmes** : cliquer sur « Voir mon billet de sortie » sans cocher une seule réponse affichait 0/5 et « ces notions ne sont pas encore installées » ; le score était enregistré comme s'il s'agissait d'erreurs. Même formule de score au billet d’entrée. Désormais, le bilan n'est calculé qu'avec cinq (sortie) ou trois (entrée) réponses explicites. Une réponse « je ne sais pas encore » au billet d’entrée demeure recevable, distincte d’une absence de réponse. Si l’élève change de réponse, le diagnostic périmé est retiré ; une ancienne sauvegarde incomplète ne restaure pas son score. Ce billet reste sans note, hors progression et sans aide avant réponse ; les questions à revoir sont nommées après le diagnostic complet, la correction détaillée reste distincte. Clés et barèmes conservés. Chrome preview : billet sortie vide, 1/5 réponses, 4/5 avec question n°3 à revoir, changement efface retour, 5/5 ; billet entrée vide puis trois « je ne sais pas » (0/3 légitime). Banc Node sur le code exact : 270 configurations (non-réponse/fausse/juste : 3³ + 3⁵), zéro écart, aucune modification des autres traces.
+
+**4e C9.1 Jardin programme** : les cinq questions ag1–ag5 de lecture du dessin délivraient un simple « Relis la consigne, puis réessaie » en cas d’erreur. Ajout de 20 `data-pourquoi`, distinguant terminal, entrée, test, sortie et branches Oui/Non ; le texte renvoie au dessin sans livrer le numéro juste. Les 25 choix, cinq clés, dessin, seuils et moteur sont inchangés (reconstruction exacte hors ces attributs). Chrome avant/après : ag1 décision → erreur expliquée (lecture ≠ démarrage), puis correction à 2 étoiles ; ag4 inversion de branche Oui/Non explicitée. Aucun bloc de film ni moteur Mission réservé Claude n'a été modifié. Déploiement à contrôler après fusion.
+
+
+### 23/12/2026 — Sentinelle : généralisation du diagnostic complet, lot Thème 3
+
+Audit complémentaire des 60 HTML de séquence exacts à 4ff791d1 : 24 billets d'entrée présentent le même code de bilan, qui traitait une absence de réponse comme une erreur, et affichait par exemple 0/3 « rien n'est encore en place » avant toute réponse. Répartition : 16 T3, 7 T2, 1 T1. Le présent lot ne touche que les 16 pages du thème 3.
+
+**Correction** : compteur des réponses effectivement choisies ; tant que le billet est incomplet, aucun score ni liste de remédiation. Une réponse explicite « je ne sais pas » reste un choix utile et déclenche le bilan seulement une fois toutes les questions répondues. Toute nouvelle réponse efface le bilan périmé ; la logique de calcul, les clés, les liens de remédiation et l'ouverture volontaire de la correction restent en place. Le bilan reste sans note et hors progression. Aucun moteur Mission ni bloc film réservé touché ; pas de nouvelle règle transversale.
+
+**Recette** : même fonction `bilan()` confirmée à l’identique dans les 24 pages. Banc Node sur les 24 fonctions corrigées : 630 combinaisons (vide/faux/juste) réussies. Chrome avant/après sur 3e C7.4 Énergie station : 0/3 non acquis avant ; après, 0/3 puis 1/3 réponses saisies sans diagnostic ; trois « je ne sais pas » donnent uniquement alors 0/3 et les liens de remédiation ; un changement efface le bilan. Déploiement à contrôler après fusion. Les autres huit pages seront livrées en lots séparés T1/T2 avec la même correction.
+
+
+### 23/12/2026 — Sentinelle : généralisation du diagnostic complet, lot Thème 2
+
+Suite de #1539 : 7 billets d'entrée du thème 2 (énergie station, station cyclonique, Internet Sainte-Luce, SOS station, dépannage jardin, ajuster le programme du jardin, arrosage automatique) reçoivent le même correctif local testé. Une absence de réponse ne se confond plus avec un échec ; aucun bilan ni liste de remédiation tant que le billet est incomplet. Les réponses explicites « je ne sais pas » restent recevables. Une nouvelle réponse efface le bilan périmé. Aucun changement de clé, barème, correction, progression, lien, film ou moteur Mission. Audit de 60 séquences : 24 occurrences exactes du modèle, 630 combinaisons Node sur les 24 fonctions corrigées ; Chrome avant/après réalisé sur le pilote 3e C7.4, Pages de ce lot à vérifier après fusion. Un dernier billet T1 sera livré séparément.
+
+
+### 23/12/2026 — Sentinelle : généralisation du diagnostic complet, lot Thème 1
+
+Dernier billet du modèle commun, 5e C1.5–C1.6 « Le compte du club » : ne pas confondre absence de réponse et échec. Même correction que #1539 et #1540, aucun bilan incomplet, réponse « je ne sais pas » explicitement choisie recevable, bilan périmé effacé lors d’un changement. Aucun changement de clé, de note, de correction, de progression ou du moteur Mission. QCM du club réservé à Claude non touché. 24 pages (16 T3, 7 T2, 1 T1) contrôlées dans le candidat par 630 combinaisons Node ; vérification Pages et Chrome à réaliser après cette dernière fusion. Cette campagne ne prétend pas couvrir les variantes des autres moteurs de diagnostic.
+
+
+### 23/12/2026 — Sentinelle : huit variantes de billets, lot Thème 1
+
+Complément de #1539–#1541 : les 60 séquences exactes de f0a9675e contiennent 52 correspondances de gestionnaires sur 39 pages (certaines doublées par la recherche), dont huit pages distinctes avec une variante du bilan d'entrée qui traite les blancs comme de mauvaises réponses. Ce lot corrige les deux pages du thème 1, « Numérique, société, économie, environnement, santé » (3e) et « Cybersécurité et protection des données » (4e).
+
+Avant : Chrome sur la cybersécurité, clic sans réponse, 0/3 et diagnostic d'acquis non installés. Après : compteur des réponses saisies, invitation à compléter, aucune conclusion avant les trois choix explicites ; choisir « je ne sais pas encore » est une réponse. Une modification retire le bilan obsolète. Les clés, textes de diagnostic complet, corrections, progression et moteurs restent inchangés. Aucun film ni QCM réservé par Claude touché.
+Banc Node sur les huit variantes : 1 000 combinaisons (vide + quatre options pour chacune des trois questions), 488 échecs attendus avant, 1 000 réussites après, comparaison exacte des 512 bilans complets. 54 tests complémentaires de sauvegarde sur le lot T3. Reconstruction exacte des HTML avant en retirant uniquement les ajouts locaux. La prévisualisation HTTP locale n'était pas joignable par Chrome distant ; recette réelle après déploiement à contrôler.
+
+
+### 23/12/2026 — Sentinelle : huit variantes de billets, lot Thème 3
+
+Six autres séquences : 3e Capteur confort, 4e Jardin conception, 5e Mini-projet objet, 4e Jardin validation, 4e Jardin programme, 5e Boîte étiquetée. Le code du bouton d'entrée btnBillet comptait aussi les non-réponses comme des erreurs et mémorisait alors un bilan injustifié. Le garde-fou compte les choix réels, ne diagnostique qu'après trois réponses et efface le bilan périmé lors d'un changement ; une sauvegarde antérieure incomplète ne conserve plus un score de billet. Les autres données enregistrées demeurent intactes.
+
+Tests sur les huit variantes (avec lot T1) : 1 000 combinaisons réelles des propositions (512 complètes avec résultat antérieur strictement identique ; 488 incomplètes qui échouaient avant puis passent toutes), 54 contrôles de sauvegarde (effacement sélectif du score périmé, conservation des autres données et du score d'un billet complet inchangé). Réponse NSP distincte du blanc. Reconstruction exacte des huit documents hors fonctions de billet ; aucun changement de questions, clés, film, moteur Mission ou ressource commune. Les cinq pages de station cyclonique et Programmer l'alerte possèdent déjà une garde de complétude, non modifiées ici. Validation sur site après fusion.
+
+
+### 23/12/2026 — Sentinelle : DNB 3e, rafale et échantillonnage (n°177, n°374)
+
+Contrôle de l'exercice complémentaire 6, bloc ep-dnb-rafale. Avant, Chrome réel : le chiffre 90 de l'axe vertical était décalé par rapport au vrai seuil 90 km/h (y = 83,5) alors que la géométrie de la courbe était correcte. La phrase de révélation pouvait suggérer un palier à 110 km/h pendant toute la durée de la rafale (18–42 s, au lieu du plateau 24–36 s) ; le descriptif accessible révélait la courbe masquée et le récapitulatif de la question écrite précédait l'essai.
+
+Après : graduations verticales régulières 0, 40, 80, 120 km/h, graduations temporelles tous les 10 s, trait du seuil au même y = 83,5, unité explicite. Description accessible synchronisée avec la révélation ; la question écrite, son aide, sa correction et son champ sont conservés et apparaissent après le dernier pas du premier essai, sans dévoiler l'observation avant. Le dessin complet et la question restent présents sans script et à l'impression (état prévu par le moteur). La correction explique qu'un échantillonnage plus fréquent permet ici de détecter le dépassement sans garantir la détection de toute rafale.
+
+Aucun modèle ni seuil changé : 0/10/20/30/40/50/60 s donnent 40/40/63/110/63/40/40 km/h ; exactement une mesure au-dessus de 90 à 30 s. 24 assertions Node (11 échouaient avant, toutes passent ensuite), source .ep et bloc HTML exacts ; pose native inserer.py sur copie identique et idempotente ; contrôle natif de l'essai prédit vert (1 page, 1 figure). Ajout d'un banc local réutilisable. Le banc Playwright local n'a pas démarré (binaire Chromium absent et téléchargement refusé HTTP 403) ; Chrome distant a reproduit le défaut avant, recette après publication à contrôler. Les 30 exercices, clés, calculs, autres blocs, moteur commun, bouton d'effacement réservé Claude et barèmes sont intacts.
+
+## 2026-12-23 (suite) — Règle d'or n°322, point 5 : « 🗑 Tout effacer », ce nom-là, à portée sur chaque séquence et chaque TP (Claude, branche `fable/tout-effacer`)
+
+**La demande.** Pascal, le 23/12/2026 : « Il faudrait aussi vérifier que dans toutes les séquences et TP que le bouton "Tout
+effacer" est présent. »
+
+**Mesuré au navigateur** sur `main` (f0a9675ed), les 60 séquences et les 13 pages de TP, en page complète puis en mission — ce que
+l'élève voit en arrivant —, sur un ordinateur et sur un téléphone :
+- **60 séquences sur 60** ont le bouton, mais **54 l'appellent « Effacer ma sauvegarde »** et 1 « Effacer mes réponses locales ».
+  L'une d'elles (`5e_C1.3`, l'organisation des données) ne l'a qu'au bas de sa page complète : **en mission, aucun écran ne le montre**.
+- **9 TP sur 13 ne l'ont pas** : les trois TP d'Onshape sans essai prédit et les six pages de passage. Un dixième (les algorigrammes de
+  domotique) le cache à la fin de son bilan. Les trois autres le portent sous deux noms, et le perdent de vue en mission.
+- **Une séquence n'efface pas tout** (`5e_C4.1`, le lampadaire) : les adresses tapées par l'élève dans le simulateur de réseau, et son
+  journal, restaient après l'effacement (clé `smartcity-network-v1`). Ce simulateur est arrivé après la mesure du 20/11.
+
+> **Règle d'or n°322, complétée — (5) le bouton qui efface tout s'appelle « 🗑 Tout effacer » sur toutes les pages, et chaque
+> séquence et chaque TP le garde à portée, à chaque écran de la mission comme en page complète. Un bouton qui n'efface qu'un
+> morceau porte un autre nom.**
+
+**Pourquoi ce nom.** C'est celui que Pascal emploie, et « sauvegarde » est un mot de l'ordinateur, pas de l'élève. Le titre du bouton
+dit ce qui part, et un second clic est demandé. **Pourquoi les TP aussi** : un TP n'a pas de champ à remplir, mais la mission y mène
+l'élève écran par écran. Sans bouton, elle ne retenait rien d'une visite à l'autre (point 1 de la règle) ; avec lui, **l'élève qui
+rouvre un TP de deux séances retrouve l'écran où il en était**, et l'efface s'il partage l'ordinateur.
+
+**Ce qui change**
+- **Un nom** : 178 fichiers — séquences, QCM, ateliers, cahiers, planification, et leurs générateurs. Les croquis, qui portaient déjà
+  « Tout effacer » pour leur seul dessin, disent maintenant « 🗑 Effacer le dessin ».
+- **Les TP** : la barre commune (`barre_tp`, dans `controle_sauvegarde_locale.py`) est posée **sous la navigation du site**, hors des
+  cartes. Posée d'abord sous le titre, elle ne se voyait qu'au premier écran de la mission : le banc l'a dit. `build_tp.py` la pose dans
+  les quatre TP d'Onshape ; une page de passage efface aussi ce que garde son TP. Les algorigrammes et le mBot2 l'ont dans leur en-tête.
+- **`5e_C1.3`** : le bouton monte dans la barre d'outils. **`5e_C4.1`** : les deux simulateurs s'effacent avec le reste.
+
+**Ce qui empêche le retour en arrière** : `controle_sauvegarde_locale.py` refuse une séquence ou un TP sans ce bouton, un autre nom,
+une note absente (22 épreuves sur 22) ; `banc_tout_effacer.mjs` (nouveau) ouvre chaque séquence et chaque TP et cherche le bouton là où
+l'élève travaille ; `banc_effacement.mjs` joue toujours l'effacement lui-même.
+
+**Ce que le banc ne dit pas** : si l'élève pense à cliquer dessus avant de quitter la salle. La note « ordinateur partagé » le lui
+rappelle ; cela se regarde en classe.

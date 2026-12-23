@@ -1928,12 +1928,12 @@ qui décide de la date de fin.</p>
 
 <div class="toolbar">
   <button class="btn" id="btnPrint" title="Imprimer la page, ou l'enregistrer en PDF. Tes réponses écrites sont imprimées avec.">&#128424; Imprimer</button>
-  <button class="btn ghost" id="btnReset" title="Effacer définitivement tes réponses enregistrées dans ce navigateur. Une confirmation te sera demandée.">&#128465; Effacer ma sauvegarde</button>
+  <button class="btn ghost" id="btnReset" title="Effacer définitivement tes réponses enregistrées dans ce navigateur. Une confirmation te sera demandée.">🗑 Tout effacer</button>
   <button class="btn ghost" id="btnEssentiel" aria-pressed="false" aria-describedby="aide-essentiel" title="Masquer les corrections et les compléments, pour ne garder que les consignes et les exercices.">&#127919; Mode essentiel&nbsp;: OFF</button>
 </div>
 <p class="saved-note">Tes réponses sont enregistrées <b>dans ce navigateur uniquement</b>&nbsp;:
 elles ne partent nulle part, et tu les retrouveras sur <b>ce même ordinateur</b>.</p>
-<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>
+<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>
 <p class="saved-note" id="aide-essentiel">&#127919; <b>Le mode essentiel</b> masque les corrections et les compléments&nbsp;: il ne reste que les consignes et les exercices. Rien n'est
 perdu — un second clic ramène tout.</p>
 
@@ -1975,7 +1975,7 @@ perdu — un second clic ramène tout.</p>
 <section class="card">
   <h2>&#128173; Ton hypothèse de départ</h2>
   <p>Réponds avant de lire la suite. Personne ne te note, et tu reliras ta réponse à la fin.</p>
-  <p>Un projet dure 9 séances. Ton groupe décide de travailler deux fois plus vite sur une
+  <p>Un projet dure 9 séances. Imagine une équipe de projet qui décide de travailler deux fois plus vite sur une
   tâche&nbsp;: elle passe de 2 séances à 1.<br>
   <b>Le projet finira-t-il plus tôt&nbsp;?</b><br>
   Réponds par
@@ -2670,7 +2670,7 @@ const CHECKS = {
     else if(!datesOk) extra=" "+pl(rd.total-rd.ok,"date ne tombe","dates ne tombent")+" pas juste. Reprends de proche en proche : chaque tâche commence après la PLUS TARDIVE de celles qu'elle attend — pas après la première.";
     else if(!ecritOk){
       extra=" Ton texte doit NOMMER les deux tâches, dire POURQUOI elles peuvent avancer ensemble, et dire qui ferait quoi pendant ce temps.";
-      if(nomme && pourquoi && !groupe) extra=" Il manque la décision : concrètement, dans ton groupe, qui travaille sur l'une pendant que qui travaille sur l'autre ?";
+      if(nomme && pourquoi && !groupe) extra=" Il manque la décision : concrètement, dans l’équipe du projet, qui travaille sur l'une pendant que qui travaille sur l'autre ?";
     } else extra=" ✅ Tu ne lis pas seulement le planning : tu en tires une décision d'équipe.";
     return {score:r.ok, total:r.total, extra:extra, valide: antsOk && datesOk && r.ok>=r.total-1 && ecritOk};
   },

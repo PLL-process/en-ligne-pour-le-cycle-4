@@ -95,26 +95,14 @@ def essai_predit_html(ident):
     if 'id="%s"' % ident not in bloc or not re.search(r'data-ep-tp="[^"]{20,}"', bloc):
         raise SystemExit("Essai prédit « %s » : la figure doit porter id=\"%s\" et data-ep-tp=\"<raison>\" "
                          "(un TP de prise en main ne pose pas de question de cours, n°81)." % (ident, ident))
-    return '<div class="essai-predit-tp">' + bloc + EFFACER_PREVISION + "</div>"
+    return '<div class="essai-predit-tp">' + bloc + "</div>"
 
 
-# Une page qui garde la prévision de l'élève dans le navigateur sait l'effacer et prévient du poste
-# partagé (`_outils/controle_sauvegarde_locale.py` ; deux TP étaient refusés, audit du 10/12/2026).
-# Le texte de la note est celui du contrôle (NOTE_POSTE_PARTAGE) ; l'effacement se fait en deux
-# clics, sans boîte modale, et retire toutes les clés « atelier-cao: » que le moteur a écrites.
-EFFACER_PREVISION = (
-    '<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre '
-    "de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes "
-    'réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur '
-    '«&nbsp;🗑 Effacer mes réponses&nbsp;».</p>'
-    '<p class="no-print"><button class="btn ghost" id="btnEffacer" type="button" data-ep-effacer>🗑 Effacer mes réponses</button></p>'
-    '<script>/* effacer la prévision gardée dans ce navigateur : deux clics, six secondes, pas de boîte modale */\n'
-    '(function(){ var b = document.currentScript.previousElementSibling.querySelector("[data-ep-effacer]"), arme = 0, texte = b.textContent;\n'
-    '  b.addEventListener("click", function(){ var t = Date.now();\n'
-    '    if (arme && t - arme < 6000){ try { Object.keys(localStorage).forEach(function(k){ if (k.indexOf("atelier-cao:") === 0) localStorage.removeItem(k); }); } catch (e) {} location.reload(); return; }\n'
-    '    arme = t; b.textContent = "🗑 Clique encore pour confirmer l\'effacement";\n'
-    '    setTimeout(function(){ if (arme === t){ arme = 0; b.textContent = texte; } }, 6000); });\n'
-    '})();</script>')
+# Chaque TP porte la barre commune « 🗑 Tout effacer » et la note « ordinateur partagé » (n°322, point 5 — Pascal, 23/12/2026),
+# sous la navigation : elle retire l'écran retenu par la mission et les clés « atelier-cao: » (la prévision d'un essai prédit).
+# Source unique : `_outils/controle_sauvegarde_locale.py`. Avant, seuls deux TP l'avaient, sous leur essai prédit.
+_spec_sl = _iu_lis.spec_from_file_location("controle_sauvegarde", next(d / "_outils" / "controle_sauvegarde_locale.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "controle_sauvegarde_locale.py").is_file()))
+SAUVEGARDE = _iu_lis.module_from_spec(_spec_sl); _spec_sl.loader.exec_module(SAUVEGARDE)
 
 STYLE_TP = """
   .palier{background:var(--panel);border:1px solid var(--border);border-radius:12px;
@@ -616,13 +604,13 @@ def construire(scenario_path: pathlib.Path, sortie_ailleurs=None) -> pathlib.Pat
   <a href="../../../index.html">&#8962; Accueil</a>
   <a href="%(retour)s">&#8592; Revenir à la séquence de %(niveau)s</a>
 </nav>
-<main>
+%(effacer)s<main>
 <div class="page">
 <h1>%(titre)s</h1>
 <p class="sous">%(sous)s</p>
 <div class="badges"><span class="badge niveau">%(niveau)s</span>
 <span class="badge code">%(logiciel)s</span>%(badges)s</div>
-%(objet)s<p class="legende-badges">🧭 <b>Comment lire ce TP.</b> En clair, <b>ce que tu fais</b>.
+%(note_partage)s%(objet)s<p class="legende-badges">🧭 <b>Comment lire ce TP.</b> En clair, <b>ce que tu fais</b>.
 Après <span style="color:var(--head)">👁, dans un filet coloré, ce que tu dois voir se
 produire à l'écran</span> — si tu ne le vois pas, ne continue pas&nbsp;: reprends l'étape.
 Les encadrés orange préviennent des pièges. À la fin de chaque partie, une image te montre
@@ -646,7 +634,7 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
        # (règle n°4 §4). HTML brut, ligne à ligne, tel quel — le scénario en est la
        # source ; l'écrire dans la page engendrée s'efface à la régénération (n°283).
        "apres": apres,
-       "retour": retour, "rappel": rappel, "avant": avant_bloc, "objet": objet_bloc,
+       "retour": retour, "rappel": rappel, "avant": avant_bloc, "objet": objet_bloc, "effacer": SAUVEGARDE.barre_tp(["atelier-cao:"]), "note_partage": SAUVEGARDE.NOTE_TP,
        "et_ensuite": et_ensuite.replace("@@RETOUR@@", retour)}
 
     sortie = pathlib.Path(sortie_ailleurs) if sortie_ailleurs else D / s["fichier_sortie"]
@@ -662,9 +650,6 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
     if "@@LOUPE@@" in page or "loupe-images-v2" not in page:
         raise SystemExit("Règle n°92 : l'agrandisseur d'images n'a pas été posé "
                          "dans la page — arrêt avant écriture.")
-    if sum(1 for p in paliers if p.get("essai_predit")) > 1:
-        raise SystemExit("Deux essais prédits dans un TP : le bouton « Effacer mes réponses » (id btnEffacer) "
-                         "serait en double — n'en garder qu'un, sous le dernier essai.")
     if any(p.get("essai_predit") for p in paliers):
         page = ESSAI_PREDIT.poser(page)   # le moteur commun des essais prédits, une fois, dans <head>
     page = intituler_codes.poser_texte(page)   # chaque étiquette de code dit sa compétence au survol (17/11/2026)
