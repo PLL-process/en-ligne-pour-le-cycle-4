@@ -5575,7 +5575,7 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
 
 <!-- ep:ep-shenzhen-identifiant : début -->
 <div class="ep-bloc" id="essai-identifiant">
-  <h4 aria-level="3">🔬 Même téléphone, même vélo… pourquoi reste-t-il verrouillé&nbsp;?</h4>
+  <h4 aria-level="3">🔬 Même téléphone, même vélo… le résultat sera-t-il identique&nbsp;?</h4>
   <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c76e0bdaad6" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>Léa veut emprunter le vélo n°12 avec son téléphone, deux fois de suite.
   <br>Avant chaque essai, prévois. Puis suis les messages, pas à pas.</p>
   <figure class="ep" id="ep-shenzhen-identifiant">
@@ -5618,6 +5618,8 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
     <input type="hidden" class="bac-champ" id="ep-shenzhen-identifiant-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
+  <p id="ep-shenzhen-identifiant-attente" hidden role="status" style="margin:12px 0">🔎 Termine tous les essais pour découvrir la question écrite.</p>
+  <style>#ep-shenzhen-identifiant-attente[hidden],.ep-question-ecrite[data-ep="ep-shenzhen-identifiant"][hidden]{display:none!important}</style>
   <div class="ep-question-ecrite" data-ep="ep-shenzhen-identifiant">
     <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c89d8d93405" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel : essai 1, la demande part avec l'identifiant de Léa, le vélo se déverrouille. Essai 2, même téléphone, même vélo, la demande part sans l'identifiant, le vélo reste verrouillé.
     <br><b>Le téléphone est là dans les deux essais. Qu'est-ce qui manque dans le second&nbsp;? Dans quelle famille d'interacteurs le ranges-tu&nbsp;?</b></p>
@@ -5655,9 +5657,11 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
   function $(id) { return document.getElementById(id); }
   function voir(id, oui) { var e = $(id); e.setAttribute("class", (e.getAttribute("class") || "").replace(/ ?cache/, "") + (oui ? "" : " cache")); }
   EssaiPredit(f, {
-    depart: {m1: false, m2: false, id: true, ok: true, ouvert: false},
-    imprimer: {m1: true, m2: true, id: false, ok: false, ouvert: false},
+    depart: {reponseEcrite: false, m1: false, m2: false, id: true, ok: true, ouvert: false},
+    imprimer: {reponseEcrite: true, m1: true, m2: true, id: false, ok: false, ouvert: false},
     appliquer: function (s) {
+      document.querySelector('.ep-question-ecrite[data-ep="ep-shenzhen-identifiant"]').hidden = !s.reponseEcrite;
+      document.getElementById("ep-shenzhen-identifiant-attente").hidden = !!s.reponseEcrite;
       voir("epsiF1", s.m1); voir("epsiB1", s.m1); voir("epsiF2", s.m2); voir("epsiB2", s.m2);
       $("epsiB1t").textContent = s.id ? "id. 4F7-208" : "id. : (vide)";
       $("epsiB1r").setAttribute("class", "bulle" + (s.id ? "" : " non"));
@@ -5684,6 +5688,7 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
          {etat: {m1: true}, texte: "Le téléphone envoie la même demande : le vélo n°12. Mais la case de l'identifiant est vide."},
          {etat: {m2: true}, texte: "Le serveur ne sait pas qui demande. Il envoie à la borne : refusé."},
          {etat: {}, texte: "Le cadenas reste fermé. Le téléphone est là, le vélo aussi : il manque la donnée."}],
+       final: {reponseEcrite: true},
        constat: "Rien n'a changé dans les objets. Ce qui manque ne se voit pas : c'est une information.",
        regarde: "Compare la première bulle des deux essais : qu'est-ce qui a disparu ?"}
     ]
