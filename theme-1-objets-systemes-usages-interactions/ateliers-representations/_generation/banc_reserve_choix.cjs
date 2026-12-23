@@ -40,21 +40,26 @@ for(const [f,a,k] of lignes.filter(r=>process.argv.includes('--tous') || r[0].st
   yes(await c.isVisible(),a+' cases');
   if(k){
    const old=p.locator('#'+k);eq(await old.inputValue(),'');
+   if(a==='#bac_a')eq(await l.locator('.re-banque').getAttribute('hidden'),'');
    await touch(c);
    const opts=await old.locator('option[value]:not([value=""])').evaluateAll(nodes=>nodes.map(x=>[x.value,x.textContent.trim().replace(/\s+/g,' ')]));
    await touch(find(opts.at(-1)[1]));eq(await old.inputValue(),opts.at(-1)[0]);
+   if(a==='#bac_a')eq(await l.locator('.re-banque').getAttribute('hidden'),'');
    await touch(c);await touch(find(opts[1][1]));eq(await old.inputValue(),opts[1][0]);
    yes((await c.innerText()).includes(opts[1][1]),a+' affichage');
    if(a==='#bac_a'){
+    await touch(l.getByRole('button',{name:'Voir les propositions'}));
+    await touch(find(opts.at(-1)[1]));await touch(c);eq(await old.inputValue(),opts.at(-1)[0]);
+    await touch(l.getByRole('button',{name:'Masquer les propositions'}));
     await p.locator('[data-bac="a"].bac-verifier').click();
     yes(await p.locator('#'+k+'_verdict').isVisible(),a+' retour');
    }
   }else{
    const wrong=a.includes('jardin')?'une deuxième électrovanne':'la chaîne';
    const good=a.includes('jardin')?"le capteur de niveau d'eau":'les enfants';
-   await touch(find(wrong));await touch(c);
+   await touch(c);await touch(find(wrong));
    yes((await c.getAttribute('aria-label')).includes(wrong),a+' faux');
-   await touch(find(good));await touch(c);
+   await touch(c);await touch(find(good));
    yes((await c.getAttribute('aria-label')).includes(good),a+' juste');
   }
   eq(errs.length,0);eq(await p.evaluate(()=>document.documentElement.scrollWidth),w);
@@ -64,3 +69,4 @@ for(const [f,a,k] of lignes.filter(r=>process.argv.includes('--tous') || r[0].st
  }
 }
 await b.close();console.log(checks+' contrôles');})().catch(e=>{console.error(e);process.exit(1)});
+

@@ -2821,6 +2821,45 @@ body.ms details.epingle{display:none!important}
 [data-reserve-bac-menu] .ms-case.faux .re-cible{border:2px solid var(--err,#a00)}
 @media print{[data-reserve-rappel-station] .station-rappel-modele{display:none!important}}
 
+/* BAC guidées : choix au pied du dessin, dévoilé seulement sur demande. Les autres réserves restent inchangées. */
+.re-bac-mode .re-bac-fondu{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;box-sizing:border-box;padding:.55rem .65rem;background:var(--panel,#fff);box-shadow:0 6px 18px #06182833}
+body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.re-bac-entete{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.re-bac-compteur{font-size:.875rem;font-weight:650}
+.re-bac-mode .re-banque[hidden],.re-bac-mode .re-guide[hidden]{display:none!important}
+.re-bac-fondu .re-options{max-height:min(28vh,13.75rem);overflow-y:auto;overscroll-behavior:contain}
+.re-bac-ouvert .re-banque{animation:re-bac-fondu 200ms ease-out}
+.re-bac-mode .re-cible.re-bac-apparait{animation:re-bac-fondu 200ms ease-out}
+@keyframes re-bac-fondu{from{opacity:0}to{opacity:1}}
+.re-bac-mode .re-cible{white-space:normal;overflow-wrap:break-word}
+.re-bac-mode .re-cible.re-inscrit:not([aria-pressed="true"]){background:transparent;color:var(--text,#18283c);border-color:transparent;text-align:center}
+[data-reserve-bac-menu] .ms-case.juste .re-cible.re-inscrit:not([aria-pressed="true"]){border-color:var(--ok,#087441)}
+[data-reserve-bac-menu] .ms-case.faux .re-cible.re-inscrit:not([aria-pressed="true"]){border-color:var(--err,#a00)}
+.bac.re-bac-mode .bac-ctrl:not(.juste):not(.faux):not(.vide) .menu-case.re-inscrit{background:transparent;border-color:transparent}
+@container (min-width:620px){
+  [data-reserve-bac-menu].re-bac-mode .re-cible.re-inscrit:not([aria-pressed="true"]){color:#1b2438}
+}
+@container bac (min-width:800px){
+  .bac.re-bac-mode .re-cible.re-inscrit:not([aria-pressed="true"]){color:#1b2438}
+}
+@media(max-width:600px){.re-bac-fondu .re-etiquette{flex:1 1 9rem;text-align:left;overflow-wrap:break-word}}
+@media(max-height:520px){.re-bac-mode .re-bac-fondu{position:static}}
+@media(prefers-reduced-motion:reduce){.re-bac-ouvert .re-banque,.re-bac-mode .re-cible.re-bac-apparait{animation:none}}
+/* Les verdicts sur le papier blanc du diagramme ne doivent pas reprendre le vert clair du fond sombre. */
+@container (min-width:620px){
+  [data-reserve-bac-menu].re-bac-mode .ms-case .ms-marque.juste{color:#166534}
+  [data-reserve-bac-menu].re-bac-mode .ms-case .ms-marque.faux{color:#b91c1c}
+  [data-reserve-bac-menu].re-bac-mode .ms-case .ms-marque.vide{color:#92400e}
+}
+@media(max-width:600px){
+  .re-bac-fondu .re-bac-entete{gap:.3rem;justify-content:space-between}
+  .re-bac-fondu .re-bac-volet{font-size:.82rem;padding:.3rem .44rem;min-height:44px}
+  .re-bac-fondu .re-guide{font-size:.8rem;margin:.2rem 0}
+  .re-bac-fondu .re-annonce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+  .re-bac-fondu .re-options{max-height:min(21vh,10rem);gap:.35rem}
+  .re-bac-fondu .re-options .re-etiquette{flex:1 1 calc(50% - .35rem);width:auto!important;min-width:0;max-width:100%;font-size:.9rem}
+}
+
 [data-reserve-cdc] .re-cdc-plus{--re-top:64px;--re-haut:0px;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:12px}
 [data-reserve-cdc] .re-cdc-plus>.defile{min-width:0;margin:0}
 [data-reserve-cdc] .re-cdc-plus>.re-reserve{position:sticky;top:var(--re-top);z-index:4;margin:0;padding:10px 12px;border:1px solid #8da7b7;border-radius:14px;background:var(--panel2,#eaf5fa);color:var(--text,#123342);box-shadow:0 6px 16px #06182843}
@@ -2884,6 +2923,9 @@ body.ms details.epingle{display:none!important}
   function activer(racine, controle, avant, titre, colonne, legende, cadreSelecteur = '.menu-case') {
     const champs = [...racine.querySelectorAll(controle)].filter(s => (s.id || (legende && s.dataset.reserveCle)) && s.closest(cadreSelecteur));
     if (!champs.length || !avant || racine.querySelector('.re-reserve')) return;
+    // Seulement les BAC guidées ; les CdC validés et le rappel de la station gardent leur fonctionnement.
+    const fondu = racine.matches('[data-reserve-bac-menu], #bac_a.bac, #bac_m.bac, #bac_c.bac');
+    if (fondu) racine.classList.add('re-bac-mode');
     const bouton = (texte, classe) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = classe; b.textContent = texte; return b;
@@ -2902,6 +2944,17 @@ body.ms details.epingle{display:none!important}
     message.className = 're-annonce'; message.setAttribute('role','status');
     const effacer = bouton('Vider la case', 're-effacer'); effacer.hidden = true;
     reserve.append(indication, groupes, banque, effacer, message);
+    let ouverte = !fondu, manuelle = false;
+    const volet = fondu ? bouton('Voir les propositions','re-bac-volet') : null;
+    const compteur = fondu ? document.createElement('span') : null;
+    if (fondu) {
+      reserve.classList.add('re-bac-fondu');
+      const entete = document.createElement('div'); entete.className='re-bac-entete';
+      compteur.className='re-bac-compteur'; entete.append(compteur,volet); reserve.prepend(entete);
+      volet.addEventListener('click',()=> {
+        ouverte=!ouverte; manuelle=ouverte; cible=null; pris=null; peindre();
+      });
+    }
     avant.parentNode.insertBefore(reserve, avant.nextSibling);
     const cases = new Map(), boutons = new Map(), onglets = new Map();
     const texte = o => o.textContent.replace(/\s+/g,' ').trim();
@@ -2927,7 +2980,7 @@ body.ms details.epingle{display:none!important}
           if (!o) { message.textContent = 'Cette étiquette ne va pas dans cette case. Choisis-en une de cette case.'; cible = s; pris = null; peindre(); return; }
           poser(s,o.value); return;
         }
-        famille = g; cible = s; pris = null; peindre();
+        famille = g; cible = s; pris = null; if (fondu) ouverte=true; peindre();
         message.textContent = nom(s) + ' : choisis une étiquette dans la réserve.';
       });
     }
@@ -2966,6 +3019,7 @@ body.ms details.epingle{display:none!important}
       for (const [s,b] of cases){
         const o=s.selectedOptions[0], t=s.value && o ? texte(o) : 'Case vide';
         b.textContent = t;
+        if (fondu) { b.classList.toggle('re-inscrit',!!s.value); b.parentElement.classList.toggle('re-inscrit',!!s.value); }
         b.setAttribute('aria-label',nom(s) + ' — ' + t);
         b.setAttribute('aria-pressed',String(s===cible));
         if (legende) b.setAttribute('aria-invalid',s.getAttribute('aria-invalid') || 'false');
@@ -2983,23 +3037,32 @@ body.ms details.epingle{display:none!important}
       }
       onglets.forEach((b,g)=>b.setAttribute('aria-pressed',String(g===famille)));
       effacer.hidden = !cible || !cible.value;
+      if (fondu) {
+        banque.hidden=!ouverte; indication.hidden=!ouverte;
+        volet.textContent=ouverte?'Masquer les propositions':'Voir les propositions';
+        volet.setAttribute('aria-expanded',String(ouverte));
+        compteur.textContent=champs.filter(s=>s.value).length+'/'+champs.length+' cases remplies';
+        reserve.classList.toggle('re-bac-ouvert',ouverte);
+      }
     }
     function poser(s,v) {
       s.value=v;
       if (!legende) s.dispatchEvent(new Event('input',{bubbles:true}));
       s.dispatchEvent(new Event('change',{bubbles:!legende}));
-      cible=null; pris=null; peindre();
-      const b=cases.get(s); b.focus({preventScroll:true});
+      cible=null; pris=null; if (fondu && !manuelle) ouverte=false; peindre();
+      const b=cases.get(s);
+      if (fondu && v) { b.classList.remove('re-bac-apparait'); void b.offsetWidth; b.classList.add('re-bac-apparait'); } b.focus({preventScroll:true});
       message.textContent = b.getAttribute('aria-label');
     }
     effacer.addEventListener('click',()=> { if(cible) poser(cible,''); });
+    if (fondu) racine.addEventListener('keydown',e=>{ if(e.key==='Escape' && ouverte){ e.preventDefault(); const b=cible&&cases.get(cible); ouverte=false; manuelle=false; cible=null; pris=null; peindre(); (b||volet).focus({preventScroll:true}); } });
     racine.addEventListener('focusin',()=>repeindreCases());
     racine.addEventListener('click',e=> { if (e.target.closest('button:not(.re-cible):not(.re-etiquette):not(.re-onglet):not(.re-effacer)')) setTimeout(peindre,0); });
     window.addEventListener('pageshow',peindre);
     peindre();
   }
   function lancer(){
-    for (const id of ['bac_a','bac_c']) {
+    for (const id of ['bac_a','bac_m','bac_c']) {
       const r=document.getElementById(id);
       if (r?.classList.contains('bac')) activer(r,'.bac-ctrl select',r.querySelector('.bac-dessin'),'Étiquettes de la bête à cornes',false);
     }
