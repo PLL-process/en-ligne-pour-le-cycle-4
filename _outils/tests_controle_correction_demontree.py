@@ -33,6 +33,11 @@ r = juger(cor("<p>Question 1 → la carte Arduino</p><p>Question 2 → le capteu
 cas("D2 : deux réponses sans raison sont vues", len(r[0]) == 1, r)
 r = juger(cor("<p>Question 1 → la carte, parce qu'elle décide</p><p>Question 2 → le capteur, car il mesure</p>"))
 cas("D2 : deux réponses expliquées passent", not r[0], r)
+_lu, DEUX = C.relues, "<p>Question 1 → la carte Arduino</p><p>Question 2 → le capteur de lumière</p>"
+C.relues = lambda: {C.empreinte("<summary>Correction</summary>" + DEUX)}
+r = juger(cor(DEUX)); cas("D2 : une correction relue ne compte plus", not r[0], r)
+r = juger(cor(DEUX.replace("Arduino", "Uno"))); cas("D2 : si son texte change, elle redevient à relire", len(r[0]) == 1, r)
+C.relues = _lu
 r = juger(cor("<p>Prix total : 3 × 12 = 36 €, à payer</p>"))
 cas("D2 : un calcul écrit vaut raison", not r[0], r)
 r = juger(cor('<section class="demo"></section><p>Question 1 → la carte Arduino</p>'))

@@ -1,0 +1,42 @@
+{
+ "page": "sequence_C1.3-C1.4_SI_gestion_donnees.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-quatre-prioritaires",
+   "titre": "Pourquoi ces quatre vélos, et pas les autres",
+   "cherche": "quels vélos il faut réparer en premier.",
+   "sait": [
+    "Un vélo est prioritaire s'il a au moins 3 incidents, <b>ou</b> moins de 35 % d'autonomie.",
+    "« Ou » : une seule des deux raisons suffit."
+   ],
+   "etapes": [
+    {
+     "fait": "On lit la colonne des incidents.",
+     "pourquoi": "« Au moins 3 » veut dire 3, ou plus. Un vélo qui a 3 incidents pile compte donc.",
+     "calcul": "V-104 : 4 ✔ · V-108 : 3 ✔ · les autres : 0, 1 ou 2"
+    },
+    {
+     "fait": "On lit la colonne de l'autonomie, pour les vélos qui restent.",
+     "pourquoi": "C'est l'étape qu'on oublie. Un vélo sans incident peut avoir une batterie presque vide.",
+     "calcul": "V-105 : 31 < 35 ✔ · V-112 : 28 < 35 ✔ · les autres : 63 et plus"
+    },
+    {
+     "fait": "On réunit les deux listes.",
+     "pourquoi": "Avec « ou », on additionne les vélos trouvés. Avec « et », il n'en resterait aucun : regarde, aucun n'a les deux défauts.",
+     "calcul": "2 + 2 = 4 vélos"
+    },
+    {
+     "fait": "On les range par nombre d'incidents.",
+     "pourquoi": "Le tri dit par lequel commencer. Il ne choisit pas les prioritaires : c'est le critère qui choisit.",
+     "calcul": "V-104 (4) d'abord"
+    }
+   ],
+   "resultat": "V-104, V-105, V-108 et V-112. On commence par V-104.",
+   "verifie": "prends un vélo refusé, V-106 : 2 incidents, c'est moins de 3 ; 63 %, c'est plus de 35. Les deux réponses sont « non » : il attend.",
+   "place": {
+    "apres": "<details class=\"correction\"><summary>✅ Correction du tableur, du PDF et de la conclusion</summary>"
+   }
+  }
+ ]
+}

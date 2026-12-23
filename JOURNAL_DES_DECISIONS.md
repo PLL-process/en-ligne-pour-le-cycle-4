@@ -47641,3 +47641,21 @@ Périmètre : 8 pages déjà dotées de l'outil, 23 blocs dont 19 interactifs et
 Avant : la réserve des schémas à compléter restait déployée et encombrait l'écran, même sans case choisie. Après : la case sélectionnée dévoile les propositions en fondu de 200 ms ; la réponse apparaît directement dans la forme SVG comme du texte, puis la réserve se replie. Le choix inverse reste possible via « Voir les propositions » ; Entrée/Espace, focus, aide, correction, propositions propres à chaque case, les verrous et le dessin préexistant sont préservés. Pas de doublon si une étiquette est verrouillée. Réduction des animations sur préférence système. Les productions libres ne sont pas transformées en QCM.
 
 Périmètre : 20 HTML canoniques, 27 schémas (dont 6 lectures FAST et un banc algorigramme), 89 placements via JSDOM, 27 géométries SVG strictement identiques, aucun échec. Régénération avec poser.py, aucune différence hors bloc, idempotence contrôlée. Vrai Chrome avant/après des fichiers exacts en prévisualisation : jardin 4e S1 E11, réserve de 9 choix permanents avant, 3 choix propres à la case après ; 13/13 tests du banc avec seuil H<35%, 12/13 avec H≤35% (contre-exemple 35%, 7 h). FAST 5e : lecture dans les deux sens conservée. Pieuvre 5e à 390 px en iframe de test uniquement : document 377 px, les cinq propositions horizontales sans débordement (333 px), le texte « les enfants » intégré et réserve repliée. Pas de test sur tablette physique, ni impression, ni glisser-déposer réel ; contrôle local dépôt indisponible faute de BeautifulSoup, vérification CI requise. Aucun changement de clés, barèmes ni composants hors moteur SAC.
+
+## 2026-12-22 — N°394 : les 91 corrections « sans raison », lues une par une (Claude, branche `fable/corrections-raisons`)
+
+**Ce que la lecture a montré.** Le contrôle cherche des mots (« pourquoi », « car », « donc »…). Sur les 91 corrections qu'il signalait, 14
+manquaient vraiment d'une raison. Les autres expliquaient déjà, autrement : une réponse ouverte avec son critère, un programme commenté ligne
+par ligne, un animé à revoir. Annoncer « 91 corrections n'expliquent pas leur réponse » était donc faux.
+
+**Corrigé.** Huit démonstrations : vélos prioritaires (5e C1.3), ordre du message et table du routeur (3e C4.7), lecture de table et huit
+fonctions du lampadaire (5e C4.1), ordre du dépannage (3e C5.1), cinq coefficients (5e C8.1), code couleur FF (TP mBot2). Et sept
+« Pourquoi ? » courts : ordre d'un planning et choix du bac (4e C7), deux horloges (4e C7.8), trois exercices du TP mBot2, couper le courant d'abord
+(5e C5.1). Aucune question, clé ni barème ne change.
+
+**La mesure devient honnête.** `_outils/demonstration/relues.json` note les 81 corrections lues en entier et jugées suffisantes, avec le motif
+et l'empreinte du texte : si le texte change, la correction redevient à relire. On n'y ajoute rien sans lecture complète.
+Reste : 0 correction sans raison, 4 logiciels non guidés (captures à prendre sur le poste de Pascal).
+
+**Vérifié.** 31 suites des dossiers touchés vertes ; mode mission sans refus sur les 9 pages ; tests du contrôle 32/32 ; rendus regardés à
+1 000 px, sans débordement à 390 px. Pas vérifié : en classe, avec des élèves.

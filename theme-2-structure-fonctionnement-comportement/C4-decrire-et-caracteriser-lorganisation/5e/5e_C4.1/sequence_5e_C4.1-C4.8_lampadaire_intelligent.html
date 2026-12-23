@@ -5894,6 +5894,24 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Un bon descripteur est court, clair et sans espace. <br>Pour la lecture : « n'éclaire plus » = cherche dans la colonne <b>etat</b> ; « batterie la plus faible » = le plus petit nombre de <b>batterie_pct</b>.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>L5 a « LED en panne » (il n'éclaire plus) ; L3 a 12 % (batterie faible mais il éclaire encore un peu) : les deux problèmes sont différents ! 2025 : L4 et L6, donc 2.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- demonstration-394 « demo-lire-la-table » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-lire-la-table" aria-label="La réponse démontrée : Lire la table sans se tromper de colonne">
+<p class="demo-titre">🧭 Lire la table sans se tromper de colonne</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> quel lampadaire dépanner, lequel a la batterie la plus faible, et combien datent de 2025.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Une ligne =&nbsp;un lampadaire. Une colonne =&nbsp;un renseignement.</li><li>Le titre de la colonne s'appelle un descripteur.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On choisit d'abord la colonne.</p><p class="demo-calcul">n'éclaire plus →&nbsp;etat · batterie →&nbsp;batterie_pct · posé en →&nbsp;annee_pose</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La question parle d'un seul renseignement. Regarder toute la table à la fois embrouille.</p></div></li>
+<li><div><p>Qui n'éclaire plus&nbsp;? On descend la colonne etat.</p><p class="demo-calcul">L5&nbsp;: LED en panne</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;LED en panne&nbsp;»&nbsp;: plus de lumière du tout. «&nbsp;Batterie faible&nbsp;»&nbsp;: il éclaire encore. Ce n'est donc pas la même urgence.</p></div></li>
+<li><div><p>Quelle batterie est la plus faible&nbsp;? On descend batterie_pct.</p><p class="demo-calcul">12 < 66 < 74 < 78 < 85 < 91 →&nbsp;L3</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La plus faible, c'est le plus petit nombre.</p></div></li>
+<li><div><p>Combien en 2025&nbsp;? On descend annee_pose et on compte.</p><p class="demo-calcul">L4, L6 →&nbsp;2 lampadaires</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On compte les cases qui portent 2025, pas les nombres eux-mêmes.</p></div></li>
+<li><div><p>La couleur du mât&nbsp;: pourquoi une colonne, et pas une ligne&nbsp;?</p><p class="demo-calcul">couleur_mat</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une ligne de plus serait un lampadaire de plus. La couleur est un renseignement sur chacun d'eux&nbsp;: c'est donc une colonne.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">L5 à dépanner, L3 pour la batterie, 2 lampadaires posés en 2025.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> relis la ligne entière de chaque réponse. L5&nbsp;: 66&nbsp;% de batterie, donc sa batterie va bien. C'est bien la LED le problème.</p>
+</section>
+<!-- demonstration-394 « demo-lire-la-table » : fin -->
       <p><b>a) Les descripteurs :</b>
       <br><b>1.</b> Le meilleur descripteur pour le niveau de batterie&nbsp;: <b>batterie_pct</b> (un seul mot, sans espace ni accent).
       <br><b>2.</b> «&nbsp;batterie_pct&nbsp;» contient <b>des nombres</b>.
@@ -6422,6 +6440,24 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
     </div>
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>En haut, l'information&nbsp;: elle est prise par les capteurs, la carte la traite, puis elle part en ordre. <br>En bas, l'énergie&nbsp;: elle change de forme, elle est gardée, puis envoyée vers les LED.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- demonstration-394 « demo-huit-fonctions » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-huit-fonctions" aria-label="La réponse démontrée : Trouver la fonction de chaque élément">
+<p class="demo-titre">🧭 Trouver la fonction de chaque élément</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> la fonction des huit éléments du lampadaire.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Chaîne d'information&nbsp;: elle sait et elle décide. Chaîne d'énergie&nbsp;: elle fait.</li><li>Une fonction dit ce que l'élément <b>fait</b>, pas comment il s'appelle.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On trie d'abord&nbsp;: information ou énergie&nbsp;?</p><p class="demo-calcul">capteurs, carte, sortie de commande en haut · les cinq autres en bas</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On se demande ce qui circule. Un renseignement&nbsp;: c'est en haut. De quoi éclairer&nbsp;: c'est en bas.</p></div></li>
+<li><div><p>En haut, on suit le renseignement.</p><p class="demo-calcul">capteurs →&nbsp;ACQUÉRIR · carte →&nbsp;TRAITER · sortie →&nbsp;COMMUNIQUER</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est comme toi&nbsp;: tu vois, tu réfléchis, tu parles.</p></div></li>
+<li><div><p>En bas, on suit l'énergie, à partir du soleil.</p><p class="demo-calcul">panneau →&nbsp;CONVERTIR · régulateur →&nbsp;ALIMENTER · batterie →&nbsp;STOCKER</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le panneau change la lumière en électricité&nbsp;: changer de forme, c'est convertir. Le régulateur fournit la bonne tension. La batterie garde l'énergie pour la nuit.</p></div></li>
+<li><div><p>On finit par les LED.</p><p class="demo-calcul">interrupteur →&nbsp;DISTRIBUER · LED →&nbsp;CONVERTIR</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'interrupteur commandé ouvre ou ferme le passage, comme un robinet. Les LED changent l'électricité en lumière&nbsp;: c'est encore convertir.</p></div></li>
+<li><div><p>On regarde l'étiquette qui reste.</p><p class="demo-calcul">TRANSMETTRE&nbsp;: en trop</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> TRANSMETTRE, c'est faire passer un mouvement, comme la chaîne d'un vélo. Rien ne tourne et rien n'avance dans ce lampadaire.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Trois fonctions en haut, cinq en bas. CONVERTIR sert deux fois.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> à chaque CONVERTIR, la forme doit changer. Panneau&nbsp;: lumière →&nbsp;électricité. LED&nbsp;: électricité →&nbsp;lumière. C'est bien le cas.</p>
+</section>
+<!-- demonstration-394 « demo-huit-fonctions » : fin -->
       <p><b>En haut, la chaîne d'information&nbsp;:</b>
       <br>les capteurs → <b>ACQUÉRIR</b>&nbsp;;
       <br>la carte électronique → <b>TRAITER</b>&nbsp;;

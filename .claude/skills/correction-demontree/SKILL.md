@@ -75,6 +75,8 @@ python3 _outils/tests_controle_correction_demontree.py
 ```
 
 Le registre `_outils/demonstration/etat.json` garde le nombre de corrections sans raison et de logiciels non guidés par
-page : il ne peut que baisser (`--ecrire` après correction). Le contrôle ne juge pas si la raison est **la bonne** :
+page : il ne peut que baisser (`--ecrire` après correction). Il cherche des mots : une
+correction qui explique autrement est signalée à tort. La lire **en entier** ; si elle suffit, la noter dans
+`_outils/demonstration/relues.json` avec son motif (81 le 22/12/2026). Le contrôle ne juge pas si la raison est **la bonne** :
 relire la page comme un élève, réponse cachée, et se demander « est-ce que je saurais le refaire ? ».
 Capture d'écran à 1 280 et 390 px, impression comprise. Modèles : `5e_C4.7`, `4e_C4.7`, `3e_C4.8`.
