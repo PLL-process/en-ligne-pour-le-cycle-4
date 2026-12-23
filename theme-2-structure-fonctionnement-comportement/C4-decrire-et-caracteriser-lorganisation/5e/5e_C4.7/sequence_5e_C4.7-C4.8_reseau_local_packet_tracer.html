@@ -5131,18 +5131,57 @@ function appliqueSeance(idPanneau){
 let ouvertEnImpression = null;
 window.addEventListener("beforeprint", ()=>{ const v=document.getElementById("ouverture"); if(v){ ouvertEnImpression=v.open; v.open=true; } });
 window.addEventListener("afterprint", ()=>{ const v=document.getElementById("ouverture"); if(v && ouvertEnImpression!==null){ v.open=ouvertEnImpression; ouvertEnImpression=null; } });
-/* Lien direct : #ancre ouvre la séance qui la contient, sans l'ouverture. */
+/* Lien direct : #ancre ouvre la séance qui la contient, sans l'ouverture.
+   Pour la méthode IP, le défilement natif tardif ne doit pas recouvrir le titre
+   sous le bandeau Mission. Mesurer les deux en-têtes réellement visibles. */
+function montrerMethodeIP(cible){
+  if(!cible || !cible.getClientRects().length || location.hash !== "#methode-adresse-ip") return;
+  const nav = document.getElementById("navharm");
+  const rail = document.body.classList.contains("ms") && document.querySelector(".ms-tete");
+  const hauteur = e => e && e.getClientRects().length
+    ? (parseFloat(getComputedStyle(e).top) || 0) + e.offsetHeight : 0;
+  const marge = Math.max(hauteur(nav), hauteur(rail)) + 10;
+  const y = Math.max(0, window.scrollY + cible.getBoundingClientRect().top - marge);
+  try { window.scrollTo({top:y, behavior:"instant"}); } catch(e) { window.scrollTo(0,y); }
+}
 function ouvrirSeanceDeLAncre(){
-  const id = decodeURIComponent(location.hash.slice(1)); if(!id) return;
+  let id; try { id = decodeURIComponent(location.hash.slice(1)); } catch(e) { return; }
+  if(!id) return;
   const cible = document.getElementById(id); const pan = cible && cible.closest(".seance-panel");
-  if(!pan || pan.classList.contains("active")) return;
-  const onglet = document.querySelector('.seance-tab[data-panel="' + pan.id + '"]');
-  if(onglet) onglet.click();
-  setTimeout(()=>cible.scrollIntoView({block:"start"}), 60);
+  if(!pan) return;
+  const methode = id === "methode-adresse-ip";
+  if(pan.classList.contains("active") && !methode) return;
+  if(!pan.classList.contains("active")){
+    const onglet = document.querySelector('.seance-tab[data-panel="' + pan.id + '"]');
+    if(onglet) onglet.click();
+  }
+  const ancre = location.hash;
+  setTimeout(()=>{
+    if(location.hash !== ancre) return;
+    if(methode) montrerMethodeIP(cible);
+    else cible.scrollIntoView({block:"start"});
+  }, 60);
 }
 window.addEventListener("hashchange", ouvrirSeanceDeLAncre);
 appliqueSeance((document.querySelector(".seance-panel.active")||{}).id);
 ouvrirSeanceDeLAncre();
+/* Au chargement, le navigateur peut encore recaler le fragment après les images.
+   Un seul rattrapage, seulement pour cette ancre et sans reprendre la main à l'élève. */
+if(location.hash === "#methode-adresse-ip"){
+  let interaction = false;
+  const gestes = ["wheel","touchstart","pointerdown","keydown"];
+  const noteGeste = ()=>{ interaction = true; };
+  gestes.forEach(n=>window.addEventListener(n,noteGeste,{capture:true,passive:true}));
+  const finale = ()=>{
+    requestAnimationFrame(()=>{
+      if(!interaction && location.hash === "#methode-adresse-ip")
+        montrerMethodeIP(document.getElementById("methode-adresse-ip"));
+      gestes.forEach(n=>window.removeEventListener(n,noteGeste,true));
+    });
+  };
+  if(document.readyState === "complete") finale();
+  else window.addEventListener("load",finale,{once:true});
+}
 
 /* ══ Règle d'or n°101 — chaque séance mène explicitement à la suivante ══ */
 document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click", () => {
