@@ -74,8 +74,7 @@ l'administre.
 * **🅰 avec le matériel** — deux cartes, un vrai réseau, le moniteur série pour lire les trames.
 * **🅱 avec le banc de la page** — hors ligne, sans installation. Seule voie qui permette de
   **couper le lien** pour voir ce que l'objet devient.
-* **🅲 sans écran (débranché)** — deux élèves jouent les deux objets, une feuille pliée fait le
-  message, le professeur intercepte.
+* **🅲 sans écran (débranché)** — À plusieurs, deux élèves représentent les objets et le professeur peut intercepter le message. Seul, pose deux cartes nommées (un objet par carte), fais circuler un papier-message puis teste la perte en gardant ce message de côté.
 
 ## 7. Ce que ce lot ne fait pas
 
