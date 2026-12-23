@@ -522,7 +522,10 @@ def camera(d):
 def loupe(d, f):
     """Une seconde vue, carrée, que melange.py pose dans un rond : le détail pendant qu'on regarde l'ensemble."""
     if "l" not in CAM: q = bpy.data.cameras.new("loupe"); q.sensor_fit, q.sensor_height, q.sensor_width = "VERTICAL", 240.0, 240.0; q.clip_start, q.clip_end = 0.02, 2000; CAM["l"] = poser(bpy.data.objects.new("loupe", q))
+    caches = [OBJ[k]["o"] for k in d.get("cache", []) if k in OBJ and not OBJ[k]["o"].hide_render]           # ce qui s'ouvre pour laisser voir dedans, dans la loupe seulement
+    for q in caches: q.hide_render = True
     o = CAM["l"]; o.matrix_basis = mat4(d["m"]); o.data.lens = 240.0 / (2 * math.tan(math.radians(d["f"]) / 2)); n = max(64, round(2 * d["r"] * W)); sc.camera, r.resolution_x, r.resolution_y = o, n, n; r.filepath = str(f); bpy.ops.render.render(write_still=True)
+    for q in caches: q.hide_render = False
     sc.camera, r.resolution_x, r.resolution_y = CAM["o"], W, H; f.with_suffix(".json").write_text(json.dumps(d), encoding="utf-8")
 
 
