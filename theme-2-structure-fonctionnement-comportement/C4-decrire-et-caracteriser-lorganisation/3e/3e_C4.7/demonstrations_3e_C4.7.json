@@ -108,6 +108,325 @@
     "<b>Je ne peux pas écrire l'adresse</b> : DHCP est encore coché."
    ],
    "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc., prises dans un autre réseau de la classe : les fenêtres sont les mêmes, les adresses changent. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "methode-filius-ping",
+   "logiciel": "Filius",
+   "titre": "La question 6 dans Filius, geste par geste",
+   "place": {
+    "apres": "<summary>🅰 Version Filius — la question 6 dans Filius, pas à pas</summary>"
+   },
+   "etapes": [
+    {
+     "fais": "Glisse un <b>Portable</b> sur la page blanche, puis un <b>Switch</b>, puis un second <b>Portable</b>.",
+     "vois": "trois appareils, sans fil entre eux.",
+     "pourquoi": "Le switch, c'est le commutateur du collège : tout le monde se branche dessus. Si les appareils de gauche sont cachés, replie le panneau du bas avec la petite flèche noire.",
+     "image": {
+      "src": "Images/filius_poser.png",
+      "alt": "Filius, en mode conception. Deux cadres jaunes entourent le Portable et le Switch, dans la colonne de gauche.",
+      "legende": "Les appareils à glisser.",
+      "vise": [
+       [
+        2.6,
+        42.97,
+        9.6,
+        15.62
+       ],
+       [
+        2.6,
+        59.38,
+        9.6,
+        11.25
+       ]
+      ]
+     }
+    },
+    {
+     "fais": "Clique sur <b>Connexion</b>, puis sur un portable, puis sur le switch. Recommence pour l'autre. Finis par un <b>clic droit</b> dans le vide.",
+     "vois": "un trait noir entre les appareils.",
+     "pourquoi": "Le clic droit repose le câble. Sans lui, chaque clic continue de brancher.",
+     "image": {
+      "src": "Images/filius_cabler.png",
+      "alt": "Un câble en train d'être tiré vers le switch. Deux cadres jaunes entourent Connexion et la prise au bout du câble.",
+      "legende": "Connexion, puis les deux appareils.",
+      "vise": [
+       [
+        2.8,
+        13.12,
+        8.6,
+        12.19
+       ],
+       [
+        40.0,
+        33.59,
+        8.0,
+        9.38
+       ]
+      ]
+     }
+    },
+    {
+     "fais": "<b>Double-clique</b> sur le premier portable. En bas, écris : Nom <b>PC-Techno</b>, Adresse IP <b>192.168.20.12</b>, Masque <b>255.255.255.0</b>, Passerelle <b>192.168.20.1</b>. Fais de même sur le second : <b>Station-Alerte</b>, <b>192.168.20.40</b>.",
+     "vois": "les noms changent sous les appareils.",
+     "pourquoi": "Ce sont les adresses du plan : même rue (192.168.20), numéros différents.",
+     "image": {
+      "src": "Images/filius_adresse.png",
+      "alt": "Les réglages de PC-Techno. Un cadre jaune entoure le nom, l'adresse IP, le masque et la passerelle.",
+      "legende": "Le nom, l'adresse, le masque, la passerelle.",
+      "vise": [
+       0.2,
+       62.19,
+       28.4,
+       28.44
+      ]
+     }
+    },
+    {
+     "fais": "Clique sur la <b>flèche verte</b>, en haut.",
+     "vois": "la colonne de gauche disparaît.",
+     "pourquoi": "Le marteau sert à construire, la flèche verte à faire marcher. En mode marteau, aucun message ne part.",
+     "image": {
+      "src": "Images/filius_simulation.png",
+      "alt": "Filius en mode simulation. Un cadre jaune entoure la flèche verte.",
+      "legende": "La flèche verte : mode simulation.",
+      "vise": [
+       41.9,
+       3.59,
+       5.3,
+       8.44
+      ]
+     }
+    },
+    {
+     "fais": "<b>Double-clique</b> sur PC-Techno. Clique sur <b>Installation des logiciels</b>, choisis <b>Ligne de commande</b>, puis la <b>flèche verte vers la gauche</b>, puis <b>Appliquer les modifications</b>.",
+     "vois": "une icône « Ligne de commande » sur son bureau.",
+     "pourquoi": "L'ordinateur de Filius est neuf : il n'a aucun logiciel. On installe celui dont on a besoin.",
+     "image": {
+      "src": "Images/filius_installer.png",
+      "alt": "L'installation des logiciels. Trois cadres jaunes entourent Ligne de commande, la flèche verte et Appliquer les modifications.",
+      "legende": "Choisir, installer, appliquer.",
+      "vise": [
+       [
+        1.25,
+        17.49,
+        36.76,
+        4.32
+       ],
+       [
+        47.35,
+        39.09,
+        4.98,
+        8.23
+       ],
+       [
+        34.11,
+        84.77,
+        31.15,
+        6.38
+       ]
+      ]
+     }
+    },
+    {
+     "fais": "Clique sur <b>Ligne de commande</b>. Tape <b>ping 192.168.20.40</b>, puis <b>Entrée</b>.",
+     "vois": "quatre lignes « From 192.168.20.40 », puis « 4 paquets transmis, 4 paquets reçus ».",
+     "pourquoi": "Packet Tracer écrit « Reply from », Filius écrit « From ». Le sens est le même : la station a répondu. Le premier message est plus lent, car PC-Techno cherche d'abord qui porte cette adresse.",
+     "image": {
+      "src": "Images/filius_ping.png",
+      "alt": "La ligne de commande de PC-Techno. Un cadre jaune entoure le ping vers 192.168.20.40 et ses quatre réponses.",
+      "legende": "Quatre réponses sur quatre.",
+      "vise": [
+       0.47,
+       62.35,
+       71.96,
+       23.66
+      ]
+     }
+    },
+    {
+     "fais": "Essaie la Mairie : <b>ping 192.168.30.10</b>.",
+     "vois": "« Timeout! », ligne après ligne.",
+     "pourquoi": "Timeout veut dire : temps écoulé, personne n'a répondu. La Mairie est dans une autre rue, et ton montage n'a pas de routeur.",
+     "image": {
+      "src": "Images/filius_ping_mairie.png",
+      "alt": "Un ping vers 192.168.30.10. Un cadre jaune entoure les lignes Timeout.",
+      "legende": "La Mairie ne répond pas.",
+      "vise": [
+       0.47,
+       76.75,
+       66.98,
+       11.93
+      ]
+     }
+    }
+   ],
+   "bloque": [
+    "<b>« Il n'y a plus de port disponible »</b> : le câble est encore dans ta main. OK, puis clic droit dans le vide.",
+    "<b>Je ne peux plus rien régler</b> : tu es en mode simulation. Clique sur le marteau.",
+    "<b>Timeout vers 192.168.20.40</b> : relis les deux adresses. Le troisième nombre doit être 20 des deux côtés.",
+    "<b>Toujours rien</b> : compare avec <a href=\"3e_ping_college_FILIUS.fls\" download>📦 le montage terminé</a>, à ouvrir avec le dossier jaune."
+   ],
+   "credit": "Captures : Filius 2.5.1, en français (S. Freischlad et l'Université de Siegen, licence GPL). Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "methode-filius-deux-reseaux",
+   "logiciel": "Filius",
+   "titre": "Deux réseaux et deux routeurs, geste par geste",
+   "place": {
+    "apres": "<summary>🅰 Version Filius (au labo, avec le professeur)</summary>"
+   },
+   "etapes": [
+    {
+     "fais": "Glisse un <b>Routeur</b> sur la page. À la question, garde <b>2</b> interfaces. Pose-en un second.",
+     "vois": "la fenêtre « Nombre d'interfaces ».",
+     "pourquoi": "Une interface, c'est une prise. Un routeur a un pied dans chaque réseau : il lui en faut deux.",
+     "image": {
+      "src": "Images/filius_routeur_interfaces.png",
+      "alt": "La fenêtre Nombre d'interfaces, réglée sur 2. Un cadre jaune l'entoure.",
+      "legende": "Deux prises par routeur.",
+      "vise": [
+       32.2,
+       39.84,
+       34.7,
+       18.91
+      ]
+     }
+    },
+    {
+     "fais": "Pose un switch et deux ordinateurs de chaque côté. Relie tout, comme sur l'image. Finis par un <b>clic droit</b>.",
+     "vois": "une chaîne : ordinateurs, switch, routeur, routeur, switch, ordinateurs.",
+     "pourquoi": "Chaque switch rassemble une rue. Les deux routeurs font le pont entre les rues.",
+     "image": {
+      "src": "Images/filius_deux_reseaux.png",
+      "alt": "Le montage câblé : deux ordinateurs et un switch à gauche, deux routeurs au milieu, un switch et deux ordinateurs à droite.",
+      "legende": "Le montage complet.",
+      "zoom": [
+       14.0,
+       12.5,
+       86.0,
+       50.0
+      ]
+     }
+    },
+    {
+     "fais": "Règle les ordinateurs. À gauche : <b>192.168.1.11</b> et <b>.12</b>, passerelle <b>192.168.1.1</b>. À droite : <b>192.168.2.11</b> et <b>.12</b>, passerelle <b>192.168.2.1</b>.",
+     "vois": "les quatre noms sous les ordinateurs.",
+     "pourquoi": "La passerelle est la porte de sortie de la rue. Sans elle, l'ordinateur ne sait pas à qui confier un message qui part loin.",
+     "image": {
+      "src": "Images/filius_passerelle.png",
+      "alt": "Les réglages de PC-B2. Un cadre jaune entoure la passerelle, 192.168.2.1.",
+      "legende": "La passerelle, sur chaque ordinateur.",
+      "vise": [
+       0.2,
+       84.38,
+       28.4,
+       5.94
+      ]
+     }
+    },
+    {
+     "fais": "Clique sur le premier routeur. Ouvre l'onglet de sa <b>première prise</b>, au câble rouge. Écris <b>192.168.1.1</b>.",
+     "vois": "le câble de cette prise devient <b>vert</b> sur le dessin.",
+     "pourquoi": "Le vert te dit de quel côté tu te trouves : ici, le côté de la salle.",
+     "image": {
+      "src": "Images/filius_routeur_cote_salle.png",
+      "alt": "Les réglages du routeur R1. Trois cadres jaunes entourent l'onglet de la prise, le câble devenu vert et l'adresse IP 192.168.1.1.",
+      "legende": "L'onglet, le câble vert, l'adresse.",
+      "vise": [
+       [
+        7.2,
+        62.81,
+        14.1,
+        5.0
+       ],
+       [
+        35.2,
+        35.78,
+        7.4,
+        3.44
+       ],
+       [
+        41.0,
+        75.62,
+        27.6,
+        5.62
+       ]
+      ]
+     }
+    },
+    {
+     "fais": "Ouvre l'onglet de l'<b>autre prise</b> et écris <b>10.0.0.1</b>. Sur le second routeur : <b>10.0.0.2</b> côté pont, <b>192.168.2.1</b> côté salle. Masque <b>255.255.255.0</b> partout.",
+     "vois": "le câble vert passe entre les deux routeurs.",
+     "pourquoi": "Le pont entre les routeurs est une petite rue à lui tout seul : 10.0.0."
+    },
+    {
+     "fais": "Sur R1, ouvre <b>Table de routage</b>. Décoche <b>Afficher toutes les lignes</b>, clique sur <b>Nouvelle ligne</b>, puis remplis les quatre cases : <b>192.168.2.0</b>, <b>255.255.255.0</b>, <b>10.0.0.2</b>, <b>10.0.0.1</b>.",
+     "vois": "une ligne : destination, masque, passerelle suivante, interface.",
+     "pourquoi": "R1 connaît ses deux rues, pas la troisième. Cette ligne lui dit : « pour 192.168.2, donne le message à 10.0.0.2, en sortant par 10.0.0.1 ».",
+     "image": {
+      "src": "Images/filius_route_r1.png",
+      "alt": "La table de routage de R1. Un cadre jaune entoure la ligne 192.168.2.0, 255.255.255.0, 10.0.0.2, 10.0.0.1.",
+      "legende": "La route de R1.",
+      "vise": [
+       0.2,
+       79.06,
+       98.1,
+       3.28
+      ],
+      "zoom": [
+       0.0,
+       60.94,
+       100.0,
+       29.69
+      ]
+     }
+    },
+    {
+     "fais": "Fais la ligne de R2, dans l'autre sens : <b>192.168.1.0</b>, <b>255.255.255.0</b>, <b>10.0.0.1</b>, <b>10.0.0.2</b>.",
+     "vois": "une ligne sur chaque routeur.",
+     "pourquoi": "Un ping fait l'aller et le retour. Sans cette ligne, le message arrive, mais la réponse se perd.",
+     "image": {
+      "src": "Images/filius_route_r2.png",
+      "alt": "La table de routage de R2. Un cadre jaune entoure la ligne 192.168.1.0, 255.255.255.0, 10.0.0.1, 10.0.0.2.",
+      "legende": "La route de R2 : le retour.",
+      "vise": [
+       0.2,
+       79.06,
+       98.1,
+       3.28
+      ],
+      "zoom": [
+       0.0,
+       60.94,
+       100.0,
+       29.69
+      ]
+     }
+    },
+    {
+     "fais": "Passe en <b>simulation</b> (flèche verte). Sur PC-A1, installe la ligne de commande, puis tape <b>ping 192.168.2.11</b>.",
+     "vois": "quatre réponses, avec <b>ttl=62</b>.",
+     "pourquoi": "Le message part avec 64, et chaque routeur retire 1. 64 − 62 = 2 : il a bien traversé deux routeurs.",
+     "image": {
+      "src": "Images/filius_ping_deux_reseaux.png",
+      "alt": "La ligne de commande de PC-A1. Un cadre jaune entoure le ping vers 192.168.2.11 et ses quatre réponses, ttl égal 62.",
+      "legende": "ttl=62 : deux routeurs traversés.",
+      "vise": [
+       0.47,
+       62.35,
+       71.96,
+       23.66
+      ]
+     }
+    }
+   ],
+   "bloque": [
+    "<b>Timeout partout</b> : une route manque, ou la passerelle d'un ordinateur est vide.",
+    "<b>Je me suis trompé de prise</b> : regarde quel câble est vert.",
+    "<b>La case de la table ne s'ouvre pas</b> : double-clique dessus.",
+    "<b>Toujours rien</b> : compare avec <a href=\"3e_deux_reseaux_FILIUS.fls\" download>📦 le montage terminé</a>."
+   ],
+   "credit": "Captures : Filius 2.5.1, en français (S. Freischlad et l'Université de Siegen, licence GPL). Le cadre jaune est ajouté par la page."
   }
  ],
  "demonstrations": [

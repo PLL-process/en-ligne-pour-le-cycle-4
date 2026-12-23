@@ -18,7 +18,7 @@ Sortie : 0 à jour · 1 une page n'est pas à jour, ou refus · 2 rien lu.
 """
 import html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from poser import CSS, STYLE, att, typo  # noqa: E402
+from poser import att, poser_style, typo  # noqa: E402
 
 RACINE = pathlib.Path(__file__).resolve().parents[2]
 RAISONS = RACINE / "_outils/demonstration/raisons"
@@ -45,8 +45,7 @@ def poser(s, j):
         corps = "\n".join('<li><p>%s</p><p>✅ <b>%s</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> %s</p></li>' % (ligne(q.get("affiche") or q["question"]), ligne(q["reponse"]), ligne(q["pourquoi"])) for q in L)
         titre = "🔎 Les réponses, une par une, et pourquoi" if len(L) > 1 else "🔎 La réponse, et pourquoi"
         s = s[:i] + '\n<!-- questions-394 « %s » : début (questions.py, donnée raisons/) -->\n<section class="demo dm-questions" id="reponses-%s" aria-label="%s"><p class="demo-titre">%s</p>\n<ul class="dm-q">\n%s\n</ul></section>\n<!-- questions-394 « %s » : fin -->' % (n, n, att(titre[2:]), titre, corps, n) + s[i:]
-    st = STYLE % CSS; m = re.search(r'<style id="demonstration-394">.*?</style>', s, re.S)
-    return s[:m.start()] + st + s[m.end():] if m else s.replace("</head>", st + "\n</head>", 1)
+    return poser_style(s)
 
 
 def main(a):
