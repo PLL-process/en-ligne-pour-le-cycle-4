@@ -1,7 +1,9 @@
 /* kit.js — l'atelier commun des films « comment ça marche » (three.js, rendu image par image, sans carte graphique).
    Un film = un dossier avec `film.json` (les phrases, les pièces) et `film.js` (`export function construire(K)`).
    Le temps du film vient de la voix : K.T[i] = { a, b } = début et fin de la phrase i, en secondes.
-   Rendu : chaque image est la moyenne de N passes (lumière et caméra légèrement déplacées) → ombres douces, bords nets.
+   Rendu : chaque image est la moyenne de N passes ; d'une passe à l'autre, la lumière, le point de vue et l'instant bougent un peu
+   → ombres douces, bords nets, flou de mouvement (comme une vraie caméra) et, si `S.ouverture` > 0, arrière-plan flou (très gros plan).
+   Donc `film.maj(t)` doit ne dépendre que de t : on l'appelle dans le désordre.
    Unités : 1 = 10 cm environ ; y vers le haut. Couleurs du site (n°381) : information cyan, énergie orange, eau bleue. */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -45,7 +47,7 @@ export const mat = {
 /* ── formes : chaque fonction rend un Mesh prêt (ombres portées et reçues) ── */
 export function pose(m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) { m.position.set(x, y, z); m.rotation.set(rx, ry, rz); return m; }
 const maille = (g, m) => { const o = new THREE.Mesh(g, m); o.castShadow = !m.transparent; o.receiveShadow = true; return o; };
-export const boite = (w, h, d, m, r = 0.04) => maille(new RoundedBoxGeometry(w, h, d, 4, Math.min(r, w / 2.01, h / 2.01, d / 2.01)), m);
+export const boite = (w, h, d, m, r = 0.04) => { const q = Math.min(r, w / 2.01, h / 2.01, d / 2.01); return maille(new RoundedBoxGeometry(w, h, d, q < 0.012 ? 1 : q < 0.05 ? 2 : 4, q), m); };
 export const cyl = (r, h, m, r2 = r, n = 48, ouvert = false) => maille(new THREE.CylinderGeometry(r2, r, h, n, 1, ouvert), m);
 export const sphere = (r, m, n = 32) => maille(new THREE.SphereGeometry(r, n, n / 2), m);
 export const tore = (R, r, m, arc = Math.PI * 2) => maille(new THREE.TorusGeometry(R, r, 20, 72, arc), m);
@@ -93,35 +95,37 @@ export function scene({ canvas, W, H, passes = 6 }) {
   /* le décor : dégradé rond, dessiné derrière tout */
   const decor = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { a: { value: new THREE.Color(C.fond0) }, b: { value: new THREE.Color(C.fond1) }, c: { value: new THREE.Vector2(0.5, 0.56) }, r: { value: W / H } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,1.,1.);}', fragmentShader: 'varying vec2 u;uniform vec3 a,b;uniform vec2 c;uniform float r;void main(){float d=length((u-c)*vec2(r,1.))/.85;gl_FragColor=vec4(mix(a,b,smoothstep(0.,1.,d)),1.);}' })); decor.renderOrder = -1000; decor.frustumCulled = false; sc.add(decor);
   /* accumulation */
-  const opt = { type: THREE.HalfFloatType, colorSpace: THREE.LinearSRGBColorSpace }, rt = new THREE.WebGLRenderTarget(W, H, { ...opt, samples: 4 }), acc = new THREE.WebGLRenderTarget(W, H, { type: THREE.FloatType, colorSpace: THREE.LinearSRGBColorSpace, depthBuffer: false });
+  const opt = { type: THREE.HalfFloatType, colorSpace: THREE.LinearSRGBColorSpace }, rt = new THREE.WebGLRenderTarget(W, H, { ...opt, samples: 0 }), acc = new THREE.WebGLRenderTarget(W, H, { type: THREE.FloatType, colorSpace: THREE.LinearSRGBColorSpace, depthBuffer: false });
   const quad = (fs, u, extra = {}) => { const s = new THREE.Scene(), m = new THREE.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: fs, ...extra }); s.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m)); s.m = m; return s; }, oc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const plus = quad('varying vec2 u;uniform sampler2D t;uniform float k;void main(){gl_FragColor=vec4(min(texture2D(t,u).rgb,vec3(12.))*k,1.);}', { t: { value: rt.texture }, k: { value: 1 / passes } }, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, transparent: true });
   const fin = quad(`varying vec2 u;uniform sampler2D t;vec3 f(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);} vec3 s(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c));}
     void main(){vec3 c=texture2D(t,u).rgb*.82;c=mix(c,f(c*1.05),smoothstep(.55,1.2,max(c.r,max(c.g,c.b)))*.0+1.);vec2 v=u-.5;c*=1.-dot(v,v)*.22;gl_FragColor=vec4(s(c),1.);}`, { t: { value: acc.texture } });
   const suite = [[0, 0], [0.5, -0.33], [-0.5, 0.33], [0.25, 0.44], [-0.25, -0.44], [0.4, 0.1], [-0.4, -0.1], [0.05, -0.5], [-0.1, 0.48], [0.33, -0.05], [-0.33, 0.12], [0.15, 0.3]];
   const S = { rendu, sc, cam, cle, contre, doux, sol, decor, base, vise: new THREE.Vector3(0, 1, 0), oeil: new THREE.Vector3(6, 4, 8), champ: 30, ampleur: 5, lumiere: 1.6,
-    dessiner() { cam.fov = S.champ; cam.position.copy(S.oeil); cam.lookAt(S.vise); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); sc.updateMatrixWorld(true);
-      const o = cle.shadow.camera, a = S.ampleur; o.left = o.bottom = -a; o.right = o.top = a; o.near = 0.5; o.far = 40; o.updateProjectionMatrix(); cle.target.position.copy(S.vise);
+    ouverture: 0,
+    /** place la caméra d'après S.oeil, S.vise, S.champ ; dx, dy : décalage de l'œil sur l'ouverture */
+    cadrer(dx = 0, dy = 0) { cam.fov = S.champ; cam.position.copy(S.oeil); cam.lookAt(S.vise); if (dx || dy) { cam.updateMatrixWorld(); const e = cam.matrixWorld.elements; cam.position.x += e[0] * dx + e[4] * dy; cam.position.y += e[1] * dx + e[5] * dy; cam.position.z += e[2] * dx + e[6] * dy; cam.lookAt(S.vise); } cam.updateProjectionMatrix(); cam.updateMatrixWorld(); },
+    /** avant(k) : appelé avant chaque passe, k de -0,5 à 0,5 = la place de la passe dans l'image */
+    dessiner(avant, n = passes) { plus.m.uniforms.k.value = 1 / n; const o = cle.shadow.camera, a = S.ampleur; o.left = o.bottom = -a; o.right = o.top = a; o.near = 0.5; o.far = 40; o.updateProjectionMatrix();
       rendu.setRenderTarget(acc); rendu.setClearColor(0, 1); rendu.clear();
-      for (let i = 0; i < passes; i++) { const j = suite[i % suite.length], an = i / passes * Math.PI * 2, d = S.lumiere * Math.sqrt((i + 0.5) / passes); cle.position.set(S.vise.x + base.x + Math.cos(an * 1.618 * 2) * d, S.vise.y + base.y, S.vise.z + base.z + Math.sin(an * 1.618 * 2) * d);
-        cam.setViewOffset(W, H, j[0], j[1], W, H); rendu.setRenderTarget(rt); rendu.autoClear = true; rendu.render(sc, cam); rendu.autoClear = false; rendu.setRenderTarget(acc); rendu.render(plus, oc); }
-      cam.clearViewOffset(); rendu.setRenderTarget(null); rendu.autoClear = true; rendu.render(fin, oc); } };
+      for (let i = 0; i < n; i++) { if (avant) avant((i + 0.5) / n - 0.5); const j = suite[i % suite.length], an = i / n * Math.PI * 2, d = S.lumiere * Math.sqrt((i + 0.5) / n), w = i * 2.39996, q = S.ouverture * Math.sqrt((i + 0.5) / n); S.cadrer(Math.cos(w) * q, Math.sin(w) * q); sc.updateMatrixWorld(true); cle.target.position.copy(S.vise); cle.target.updateMatrixWorld(); cle.position.set(S.vise.x + base.x + Math.cos(an * 1.618 * 2) * d, S.vise.y + base.y, S.vise.z + base.z + Math.sin(an * 1.618 * 2) * d);
+        cam.setViewOffset(W, H, j[0], j[1], W, H); rendu.setRenderTarget(rt); rendu.autoClear = true; rendu.render(sc, cam); rendu.autoClear = false; rendu.setRenderTarget(acc); rendu.render(plus, oc); cam.clearViewOffset(); }
+      rendu.setRenderTarget(null); rendu.autoClear = true; rendu.render(fin, oc); } };
   return S;
 }
 
 /** Où tombe un point de la scène sur l'image, en pixels. */
 export function vers2D(S, p, W, H) { const v = (p.isVector3 ? p.clone() : p.isObject3D ? p.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(...p)).project(S.cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, devant: v.z < 1 }; }
 
-/* ── ce qui s'écrit par-dessus : pastille numérotée et nom de la pièce, bandeau, jauge ── */
+/* ── ce qui s'écrit par-dessus : pastille numérotée et nom de la pièce, valeur, titre ── */
 export function habillage(g, S, W, H) {
   const F = (t, w = 600) => { g.font = `${w} ${t}px Inter, "DejaVu Sans", sans-serif`; }, rond = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
   const E = {
+    pastilles: [],                                                    // [numéro, x, y] de l'image en cours : les repères à toucher de l'affiche (n°392)
     /** étiquette(n, 'La batterie', point, dx, dy, k) : la pastille au bout d'un trait qui touche la pièce */
     etiquette(n, texte, p, dx, dy, k = 1, c = C.info) { if (k < 0.01) return; const a = vers2D(S, p, W, H), x = a.x + dx * mix(0.7, 1, k), y = a.y + dy * mix(0.7, 1, k); g.save(); g.globalAlpha = borne(k); F(25, 700); const l = texte ? g.measureText(texte).width : 0, R = 21, h = 46, w = texte ? l + R * 2 + 32 : h, droite = dx >= 0, x0 = borne(droite ? x - R - 4 : x - w + R + 4, 8, W - w - 8), y0 = borne(y - h / 2, 84, H - h - 104), px = x0 + R + 3, py = y0 + h / 2;
       g.strokeStyle = 'rgba(5,15,36,.55)'; g.lineWidth = 7; g.beginPath(); g.moveTo(a.x, a.y); const bx = borne(a.x, x0 + 12, x0 + w - 12), by = a.y > y0 + h ? y0 + h : a.y < y0 ? y0 : py, tx = a.y >= y0 && a.y <= y0 + h ? (a.x < x0 ? x0 : x0 + w) : bx; g.lineTo(tx, by); g.stroke(); g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke(); g.fillStyle = c; g.beginPath(); g.arc(a.x, a.y, 7, 0, 7); g.fill(); g.lineWidth = 2.5; g.stroke();
-      g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 14; g.shadowOffsetY = 4; g.fillStyle = 'rgba(9,24,54,.94)'; rond(x0, y0, w, h, 23); g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 2; g.strokeStyle = c; g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(px, py, R - 3, 0, 7); g.fill(); g.fillStyle = '#050f24'; F(23, 800); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), px, py + 1.5); if (texte) { g.textAlign = 'left'; g.fillStyle = C.texte; F(25, 700); g.fillText(texte, px + R + 7, py + 1.5); } g.restore(); },
-    /** la phrase courte du moment, en bas */
-    bandeau(texte, k = 1) { if (k < 0.01 || !texte) return; g.save(); g.globalAlpha = borne(k); let t = 32; F(t, 600); while (g.measureText(texte).width > W - 130 && t > 20) F(--t, 600); const w = g.measureText(texte).width + 64, h = 66, x = (W - w) / 2, y = H - h - 24; g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 18; g.fillStyle = 'rgba(9,24,54,.93)'; rond(x, y, w, h, 18); g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 2; g.strokeStyle = C.bord; g.stroke(); g.fillStyle = C.texte; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(texte, W / 2, y + h / 2 + 2); g.restore(); },
+      g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 14; g.shadowOffsetY = 4; g.fillStyle = 'rgba(9,24,54,.94)'; rond(x0, y0, w, h, 23); g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 2; g.strokeStyle = c; g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(px, py, R - 3, 0, 7); g.fill(); { const m = g.getTransform(); if (k > 0.98) E.pastilles.push([n, Math.round(m.a * px + m.c * py + m.e), Math.round(m.b * px + m.d * py + m.f)]); } g.fillStyle = '#050f24'; F(23, 800); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), px, py + 1.5); if (texte) { g.textAlign = 'left'; g.fillStyle = C.texte; F(25, 700); g.fillText(texte, px + R + 7, py + 1.5); } g.restore(); },
     /** une valeur qui change (humidité, distance…), posée près d'un point */
     valeur(texte, p, dx, dy, k = 1, c = C.info) { if (k < 0.01) return; const a = vers2D(S, p, W, H); g.save(); g.globalAlpha = borne(k); F(34, 800); const w = g.measureText(texte).width + 40, x = borne(a.x + dx - w / 2, 8, W - w - 8), y = borne(a.y + dy - 29, 84, H - 58 - 104); g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 14; g.fillStyle = 'rgba(5,15,36,.92)'; rond(x, y, w, 58, 14); g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 3; g.strokeStyle = c; g.stroke(); g.fillStyle = c; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(texte, x + w / 2, y + 31); g.restore(); },
     titre(texte, k = 1) { if (k < 0.01) return; g.save(); g.globalAlpha = borne(k); F(30, 800); const w = g.measureText(texte).width + 48; g.fillStyle = 'rgba(9,24,54,.9)'; rond(24, 22, w, 54, 27); g.fill(); g.lineWidth = 2; g.strokeStyle = C.titre; g.stroke(); g.fillStyle = C.titre; g.textBaseline = 'middle'; g.fillText(texte, 48, 51); g.restore(); },
@@ -136,3 +140,5 @@ export function camera(S, vues, suivre) { return (t) => { let i = 0; while (i < 
 export function voile(o, k) { o.traverse((m) => { if (!m.isMesh) return; if (!m.userData.v) { m.material = m.material.clone(); m.userData.v = { t: m.material.transparent, o: m.material.opacity, d: m.material.depthWrite, c: m.castShadow }; } const v = m.userData.v, tr = v.t || k < 0.995; if (m.material.transparent !== tr) { m.material.transparent = tr; m.material.needsUpdate = true; } m.material.opacity = v.o * k; m.material.depthWrite = k > 0.6 ? v.d : false; m.castShadow = v.c && k > 0.5; m.visible = k > 0.004; m.renderOrder = k < 0.995 ? 5 : 0; }); }
 /** Fait briller un objet (la pièce dont on parle) : k de 0 à 1. */
 export function briller(o, k, c = C.info) { o.traverse((m) => { if (!m.isMesh || !m.material.emissive) return; if (!m.userData.b) { m.material = m.material.clone(); m.userData.b = { e: m.material.emissive.clone(), i: m.material.emissiveIntensity }; } const b = m.userData.b; if (k < 0.003) { m.material.emissive.copy(b.e); m.material.emissiveIntensity = b.i; } else { m.material.emissive.copy(b.e).lerp(new THREE.Color(c), k); m.material.emissiveIntensity = mix(b.i, 0.45, k); } }); }
+/** Les instants, entre a et b, où f(t) passe un multiple de `pas` : un tour de roue, un pas du passant… (pour caler un bruit). */
+export function passages(f, a, b, pas = 1) { const l = []; let n = Math.floor(f(a) / pas); for (let t = a; t < b; t += 0.01) { const m = Math.floor(f(t) / pas); if (m !== n) { l.push(+t.toFixed(2)); n = m; } } return l; }

@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw
 from scipy import ndimage
 
 
-def pastilles(chemin, seuil=235):
+def pastilles(chemin, seuil=235, mini=40, maxi=90):
     a = np.asarray(Image.open(chemin).convert("RGB")).astype(int)
     blanc = (a[:, :, 0] > seuil) & (a[:, :, 1] > seuil) & (a[:, :, 2] > seuil)
     lab, n = ndimage.label(ndimage.binary_fill_holes(blanc))
@@ -25,9 +25,14 @@ def pastilles(chemin, seuil=235):
         if len(xs) < 300:
             continue
         h, w = ys.max() - ys.min() + 1, xs.max() - xs.min() + 1
-        if 40 <= w <= 90 and 0.8 < w / h < 1.25 and len(xs) > 0.6 * w * h * 0.785:
+        if mini <= w <= maxi and 0.8 < w / h < 1.25 and len(xs) > 0.6 * w * h * 0.785:
             out.append((int(xs.mean()), int(ys.mean())))
     return out
+
+
+def pastilles_film3d(chemin):
+    """Les pastilles d'un film « Comment ça marche ? » (`_outils/film_3d/`) : le même disque blanc, plus petit (29 px sur 960)."""
+    return pastilles(chemin, mini=22, maxi=39)
 
 
 def pastilles_o3d(chemin):

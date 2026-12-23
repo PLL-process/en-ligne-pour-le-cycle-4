@@ -433,7 +433,6 @@ export function construire(K) {
       loupe(pendant(t, SORT + 0.1, p6.b + 0.1, 0.5));
       const fin = va(t, p6.b + 0.55, p6.b + 1.1), fi = fin > 0.01, L = (n, texte, p, a, b, [x1, y1], [x2, y2]) => calque(1,
           () => E.etiquette(n, texte, p, fi ? x2 : x1, fi ? y2 : y1, Math.max(pendant(t, a, b), fin)));
-      calque(1, () => E.titre("Le jardin s'arrose tout seul", 1 - va(t, p1.a - 0.9, p1.a - 0.4)));
       const pS = [SX - 0.2, 1.6, ZC + 0.14]; lien(pS, Math.max(pendant(t, p1.a + 0.7, p2.a - 0.7, 0.4), pendant(t, SORT + 0.4, p6.b - 0.2, 0.4)));
           lien([B.x - 0.5, B.y - 0.36, 0], pendant(t, p2.a + 0.3, p3.a - 0.3, 0.4));
       const ok = t > ASSEZ; jauge(niveau(t), Math.max(pendant(t, p1.a + 0.5, p3.a + 0.1, 0.4), pendant(t, SORT, p6.b + 0.1, 0.4)), va(t, p2.a + 0.5, p2.a + 1.0),
@@ -449,5 +448,8 @@ export function construire(K) {
       L(4, 'Pompe', [Q.x + 0.32, YC + 0.4, 0.45], mot(p4, 0.82), mot(p5, 0.48), [130, 12], [140, 90]);
       L(3, "Réservoir d'eau", fi ? [Q.x - 0.88, 0.75, 0.68] : [Q.x + 0.85, 1.7, 0.7], mot(p5, 0.2), mot(p5, 0.54), [40, -230], [-60, 130]);
       L(5, 'Tuyau vers le bac', fi ? [3.5, 3.32, 0.6] : [2.3, 1.78, 0.84], mot(p5, 0.36), mot(p5, 0.78), [-60, 130], [60, -70]); },
+    sons: [{ t: 0.1, nom: 'oiseaux', d: p1.a - 0.4 }, { t: 0, nom: 'vent', d: p1.a + 1, force: 0.4 }, { t: mot(p1, 0.45), nom: 'info', d: 1.9 }, { t: p2.a + 0.4, nom: 'info', d: p2.b - p2.a - 0.4, pan: 0.2 }, { t: mot(p2, 0.72), nom: 'bip', f: 1250, d: 0.14 },
+      { t: SIGNAL, nom: 'info', d: 1.2, f: 16 }, { t: AIMANT, nom: 'energie', d: CLAC - AIMANT + 0.1, force: 1.2 }, { t: CLAC - 0.01, nom: 'clac', force: 1.5 }, { t: FIL, nom: 'energie', d: MARCHE - FIL + 0.5 }, { t: MARCHE, nom: 'pompe', d: ARRET - MARCHE },
+      { t: MARCHE + 0.6, nom: 'eau', d: SORT - MARCHE, force: 0.5, pan: 0.5 }, { t: SORT + 0.1, nom: 'eau', d: ARRET - SORT + 0.5, pan: -0.3 }, { t: ASSEZ, nom: 'bon', force: 0.7 }, { t: LEVE + 0.28, nom: 'clac', force: 1.1 }, ...[0.75, 1.25, 2.0].map((d, i) => ({ t: ARRET + d, nom: 'goutte', force: 0.9 - i * 0.2, pan: -0.3 })), { t: p6.b + 0.5, nom: 'oiseaux', d: 2.6 }],
   };
 }

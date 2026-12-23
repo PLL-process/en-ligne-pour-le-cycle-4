@@ -143,7 +143,7 @@ export function construire(K) {
     },
     dessus(t) {
       const fin = va(t, p6.b + 1.6, p6.b + 2.2), k = (a, b) => pendant(t, a, b) * (1 - fin), g = E.g;
-      E.titre('La borne libère un vélo', 1 - va(t, p0.a + 0.1, p0.a + 0.6));
+      
       const L = (n, nom, p, dx, dy, a, b) => E.etiquette(n, nom, p, dx, dy, k(a, b)), bordLect = lecteur.localToWorld(new THREE.Vector3(-0.24, -0.12, 0.07)), hautCarte = [XB - 0.36, 3.1, -0.3];
       L(2, 'Lecteur de carte', bordLect, -130, 120, p0.a + 0.2, p1.a - 0.3); L(4, 'Carte interne de commande', hautCarte, -60, -190, p1.a - 0.1, p2.a + 0.3);
       L(3, "Verrou du point d'attache", [-1.36, 2.6, 0], 20, -120, p3.a + 0.5, p4.b + 0.1); L(1, 'Écran côté usager', coinEcran, 130, -90, p5.a - 0.1, p6.a - 0.3);
@@ -153,5 +153,7 @@ export function construire(K) {
       E.valeur('n° 27', [XB - 0.38, 2.64, 0.2], -190, 20, k(p1.a + 1.6, p1.b - 0.35), C.info); E.valeur('n° 27 : oui', [XB - 0.38, 2.64, 0.2], -190, 20, k(p1.b - 0.3, p2.a + 0.7), C.ok); E.valeur('ouvrir', [-3.2, 0.17, 0], 40, -90, k(part + 0.5, p3.a - 0.1), C.info);
       if (fin > 0.01) [[4, 'Carte interne de commande', hautCarte, 60, 110], [1, 'Écran côté usager', coinEcran, 480, 175], [3, "Verrou du point d'attache", [-1.7, 2.78, 0], 560, 240], [2, 'Lecteur de carte', bordLect, 480, 692]].forEach(([n, nom, p, X, Y]) => { const a = vers2D(S, p, W, H); E.etiquette(n, nom, p, W * X / 1200 - a.x, H * Y / 844 - a.y, fin); });
     },
+    sons: [{ t: lire - 0.05, nom: 'bip', f: 1900, d: 0.13, force: 1.2 }, { t: p1.a + 1.5, nom: 'info', d: p2.a - p1.a - 1.6 }, { t: p1.b - 0.5, nom: 'bon' }, { t: part, nom: 'info', d: 2.2, f: 17, pan: 0.2 }, { t: p3.b - 1.13, nom: 'choc', f: 320 }, { t: p3.b - 0.43, nom: 'choc', f: 300 },
+      { t: tourne, nom: 'moteur', d: sorti - tourne, f: 170, montee: 0.2, descente: 0.15 }, { t: sorti - 0.5, nom: 'verrou', d: 0.5, force: 1.2 }, { t: montre, nom: 'bon', force: 0.9 }, { t: tire, nom: 'roule', d: lache - tire + 0.5, f: 3 }, { t: tire, nom: 'chaine', d: lache - tire, f: 9 }],
   };
 }

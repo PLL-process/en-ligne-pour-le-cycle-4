@@ -82,8 +82,8 @@ _spec_ib = _iu_lis.spec_from_file_location("poser_infobulle", next(d / "_outils"
 INFOBULLE = _iu_lis.module_from_spec(_spec_ib); _spec_ib.loader.exec_module(INFOBULLE)
 _spec_fr = _iu_lis.spec_from_file_location("poser_film_reperes", next(d / "_outils" / "film_reperes" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "film_reperes" / "poser.py").is_file()))
 FILM_REPERES = _iu_lis.module_from_spec(_spec_fr); _spec_fr.loader.exec_module(FILM_REPERES)
-_spec_fp = _iu_lis.spec_from_file_location("poser_film_pieces", next(d / "_outils" / "film_2d" / "objets.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "film_2d" / "objets.py").is_file()))
-FILM_PIECES = _iu_lis.module_from_spec(_spec_fp); _spec_fp.loader.exec_module(FILM_PIECES)
+_spec_fp = _iu_lis.spec_from_file_location("poser_film_3d", next(d / "_outils" / "film_3d" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "film_3d" / "poser.py").is_file()))
+FILM_3D = _iu_lis.module_from_spec(_spec_fp); _spec_fp.loader.exec_module(FILM_3D)
 
 
 def essai_predit_html(ident):
@@ -681,10 +681,10 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
         _spec_hl = _iu.spec_from_file_location("hors_ligne_poser", _hl)
         _mod_hl = _iu.module_from_spec(_spec_hl); _spec_hl.loader.exec_module(_mod_hl)
         page = _mod_hl.poser(page, _mod_hl.racine_de(D / s["fichier_sortie"]))
-    # le film « pièce par pièce » de l'objet 3D (chantier « animations uniformes ») : `Films/` se cherche à côté de la page
+    # le film « Comment ça marche ? » de l'objet 3D (`_outils/film_3d/`, 23/12/2026) : ses fichiers se cherchent à côté de la page
     # du dépôt, pas de `--sortie` — `verif_chaine.py` engendre dans un dossier temporaire et compare octet par octet
     # (audit du 20/12/2026 : le TP de 4e perdait son film dans le témoin)
-    page = FILM_PIECES.poser_texte(page, D / s["fichier_sortie"])
+    page = FILM_3D.pour_page(page, D / s["fichier_sortie"])
     page = FILM_REPERES.poser_texte(page)   # les numéros de l'objet 3D se touchent (n°392), en dernier : avant </body>
     # la voix des consignes (n°379, #1373 du 20/12/2026), source unique `_outils/voix_consignes/` : sans elle, une
     # régénération effaçait les boutons 🔊 et le lecteur (audit du 20/12/2026 : 28 fichiers de dérive)

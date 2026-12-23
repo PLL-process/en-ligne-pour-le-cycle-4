@@ -112,10 +112,12 @@ export function construire(K) {
       ancM.position.y = borne(S.vise.y + 0.2, 3.6, 5.0); },
     dessus(t) {
       const fin = va(t, tFin + 0.5, tFin + 1.1), f = fin > 0.01, L = (n, nom, p, pf, a, b, [x1, y1], [x2, y2]) => E.etiquette(n, nom, f ? pf : p, f ? x2 : x1, f ? y2 : y1, Math.max(pendant(t, a, b), fin));
-      E.titre("Le voyage de l'énergie", 1 - va(t, P1.a + 0.2, P1.a + 0.6)); E.titre('Au ralenti', pendant(t, P6.a, tPlein + 0.6));
+      E.titre('Au ralenti', pendant(t, P6.a, tPlein + 0.6));
       L(1, 'Panneau solaire', ancP, ancP, P1.a + 0.3, P1.b + 0.2, [-150, 130], [-120, 40]); L(4, 'Mât', ancM, ancM2, P2.a, P2.b + 0.1, [170, 0], [-150, 0]);
       L(5, 'Coffret', ancC, ancC, P3.a, P4.a - 0.1, [-170, -70], [-150, 0]); L(6, 'Batterie', ancB, ancB, dans(P3, 0.38), P4.a - 0.1, [230, 40], [150, 45]);
       L(2, 'Bloc de LED', ancL, ancL, dans(P4, 0.35), P4.b + 0.2, [130, 90], [120, 60]); L(3, 'Détecteur de mouvement', ancD, ancD, P5.a, P5.b + 0.2, [-330, 110], [60, 130]);
       E.valeur(`${this.n} %`, ancB, 250, -60, pendant(t, P3.a + 1.0, P4.a - 0.1), C.energie); mot(`${this.n} %`, ancG, -190, -205, pendant(t, P6.a + 0.4, tFin + 0.4), C.energie, 34); E.valeur(`${this.n} %`, ancB, 215, -48, fin, C.energie); },
+    sons: [{ t: 0, nom: 'oiseaux', d: P1.b }, { t: P2.a - 0.3, nom: 'energie', d: P3.b - P2.a + 0.4 }, { t: tNuit, nom: 'nuit', d: K.DUREE - tNuit - 0.1 }, { t: tNuit + 0.8, nom: 'allume', force: 0.5 }, ...K.passages((t) => xP(t) / 0.775, P5.a - 0.6, tFin + 0.5).map((t) => ({ t, nom: 'pas', pan: Math.max(-1, Math.min(1, xP(t) / 5)) })),
+      { t: tMsg - 0.1, nom: 'info', d: tRem - tMsg + 0.3, f: 15 }, { t: tRem - 0.1, nom: 'bip', f: 1250, d: 0.12 }, { t: tRem, nom: 'energie', d: tPlein - tRem + 0.8 }, { t: tPlein - 0.35, nom: 'allume', force: 1.3 }],
   };
 }

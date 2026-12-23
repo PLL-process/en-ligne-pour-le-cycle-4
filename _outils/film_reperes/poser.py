@@ -39,6 +39,8 @@ def bloc(affiches):
 
 def affiches_de(html, D):
     sans = BLOC_RE.sub("", html)
+    if "<video" not in sans and 'class="o3d"' not in sans:      # une image fixe d'un QCM (« sans leur nom ») n'est pas un film
+        return {}
     return {k: D[k] for k in sorted(D) if re.search(r'["/]' + re.escape(k) + r'"', sans)}
 
 

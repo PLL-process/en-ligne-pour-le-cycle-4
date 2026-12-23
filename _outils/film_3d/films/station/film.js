@@ -135,11 +135,13 @@ export function construire(K) {
       briller(mat3, 0.16 * pendant(t, P6.a, P6.b, 0.8)); briller(aileron, 0.35 * pendant(t, P5.a, dans(P5, 0.5))); },
     dessus(t) {
       const fin = va(t, tFin + 0.7, tFin + 1.3), f = fin > 0.01, L = (n, nom, p, pf, a, b, [x1, y1], [x2, y2]) => E.etiquette(n, nom, f ? pf : p, f ? x2 : x1, f ? y2 : y1, Math.max(pendant(t, a, b), fin));
-      E.titre('Comment la station mesure le vent', 1 - va(t, P2.a - 0.4, P2.a)); E.titre('Au ralenti', pendant(t, P2.a + 0.8, tTourne + 0.3));
+      E.titre('Au ralenti', pendant(t, P2.a + 0.8, tTourne + 0.3));
       mot('pousse fort', boutF, 60, -95, this.kF); mot('pousse peu', boutP, 40, -105, this.kP);
       mot('aimant', ancA, -270, 30, pendant(t, P4.a + 0.1, P5.a - 0.1)); mot('capteur', capteur, 240, 95, pendant(t, dans(P4, 0.3), P5.a - 0.1), C.info); E.valeur(`${this.n} tour${this.n > 1 ? 's' : ''}`, capteur, 265, -60, pendant(t, P4.a + 0.72, P5.a - 0.05, 0.25), C.info);
       const kv = pendant(t, dans(P7, 0.66), tFin - 0.3); mot('vitesse', cabA, -190, 0, kv, C.info); mot('direction', cabG, 200, 0, kv, C.info);
       L(1, 'Anémomètre à coupelles', anc1, anc1f, P2.a - 0.05, tTourne + 0.6, [-190, 60], [-130, -60]); L(2, 'Girouette', pied, anc2f, P5.a - 0.05, P5.b + 0.2, [250, 110], [90, -40]);
       L(3, 'Mât', anc3, anc3, P6.a - 0.05, P6.b + 0.2, [150, 0], [150, 0]); L(4, 'Boîtier', anc4, anc4, P7.a + 0.3, P7.b + 0.1, [190, 60], [150, 30]); },
+    sons: [{ t: 0, nom: 'vent', d: P7.a + 0.5, force: 1.25 }, { t: P7.a, nom: 'vent', d: K.DUREE - P7.a, force: 0.7 }, { t: 0, nom: 'roule', d: P5.a, f: 5, force: 0.7 }, ...K.passages(tours, P4.a - 0.4, P5.a, 1).map((t) => ({ t, nom: 'tic', force: 1.2, pan: 0.2 })), { t: tChange - 0.3, nom: 'souffle', d: 1.2, f0: 300, f1: 1100, force: 1.2 },
+      { t: P7.a - 0.2, nom: 'pluie', d: tFin - P7.a + 1.1 }, { t: dans(P7, 0.6), nom: 'info', d: tFin - dans(P7, 0.6) }],
   };
 }

@@ -1,12 +1,20 @@
 <!doctype html><meta charset="utf-8"><title>film 3D</title><style>body{margin:0;background:#000}canvas{display:block}#gl{display:none}</style><canvas id="gl"></canvas><canvas id="film"></canvas>
 <script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
 <script type="module">
-import * as K from '/kit.js'; const q = new URLSearchParams(location.search), W = +q.get('w') || 1200, H = +q.get('h') || 844, passes = +q.get('passes') || 6;
+/* Une image de la vidéo, à l'instant t. Les D0 premières secondes sont l'accroche : un extrait du film, au ralenti et en très gros plan, sur lequel
+   la voix pose la question. Puis le film commence (instant 0 du film = D0 de la vidéo). Aucun mot de la voix n'est gravé dans l'image. */
+import * as K from '/kit.js'; const q = new URLSearchParams(location.search), W = +q.get('w') || 1200, H = +q.get('h') || 844, passes = +q.get('passes') || 6, IPS = +q.get('ips') || 25;
 const spec = await (await fetch('/film/film.json')).json(), T = await (await fetch('/temps.json')).json(); await document.fonts.ready;
 const gl = document.getElementById('gl'), cv = document.getElementById('film'); gl.width = cv.width = W; gl.height = cv.height = H; const g = cv.getContext('2d');
-const S = K.scene({ canvas: gl, W, H, passes }), E = K.habillage(g, S, W, H); const { construire } = await import('/film/film.js');
-const film = await construire({ ...K, S, E, W, H, T: T.phrases, DUREE: T.duree, spec }); window.DUREE = T.duree;
-window.image = (t) => { film.maj(t); S.dessiner(); g.clearRect(0, 0, W, H); g.drawImage(gl, 0, 0); film.dessus && film.dessus(t); 
-  const i = T.phrases.findIndex((p) => t >= p.a - 0.25 && t < p.b + 0.35); if (i >= 0) E.bandeau(spec.phrases[i].ecrit, K.pendant(t, T.phrases[i].a - 0.25, T.phrases[i].b + 0.35, 0.25)); return cv.toDataURL('image/jpeg', 0.94).slice(23); };
+const S = K.scene({ canvas: gl, W, H, passes }), E = K.habillage(g, S, W, H), { construire } = await import('/film/film.js'), A = spec.accroche, D0 = T.accroche || 0;
+const film = await construire({ ...K, S, E, W, H, T: T.phrases, DUREE: T.duree, spec }); window.DUREE = D0 + T.duree; window.SONS = (film.sons || []).map((s) => ({ ...s, t: s.t + D0 })); window.D0 = D0;
+const OBTURATEUR = 0.55 / IPS;                                                   // l'image « dure » 55 % d'un vingt-cinquième de seconde
+function gros(u) { if (!A) return; const m = (a, b) => a.map((x, i) => K.mix(x, b[i], u)); if (A.oeil) { S.oeil.set(...m(A.oeil, A.oeil2 || A.oeil)); S.vise.set(...m(A.vise, A.vise2 || A.vise)); } S.champ = K.mix(A.champ || S.champ, A.champ2 || A.champ || S.champ, u); S.ouverture = A.ouverture || 0; }
+window.image = (t) => { const dans = t < D0, v = dans ? (A.vitesse ?? 0.5) : 1, f = dans ? A.de + t * v : t - D0, u = dans ? t / D0 : 0;
+  const poser = (k) => { S.ouverture = 0; film.maj(f + k * OBTURATEUR * v); if (dans) gros(u + k * OBTURATEUR / D0); };
+  S.dessiner(poser, dans ? Math.round(passes * 1.5) : passes); poser(0); S.cadrer(); S.sc.updateMatrixWorld(true);
+  g.clearRect(0, 0, W, H); g.globalAlpha = 1; g.drawImage(gl, 0, 0); E.pastilles.length = 0; if (!dans && film.dessus) film.dessus(f); window.PASTILLES = E.pastilles.slice();
+  if (D0) { const c = K.borne(1 - Math.abs(t - D0) / 0.14) * 0.85; if (c > 0) { g.globalAlpha = c; g.fillStyle = '#050f24'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; } }   // la coupe
+  return cv.toDataURL('image/jpeg', 0.94).slice(23); };
 window.pret = true;
 </script>

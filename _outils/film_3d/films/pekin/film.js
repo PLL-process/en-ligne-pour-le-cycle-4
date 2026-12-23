@@ -159,7 +159,7 @@ export function construire(K) {
     },
     dessus(t) {
       const fin = va(t, p6.b + 1.75, p6.b + 2.3), k = (a, b) => pendant(t, a, b) * (1 - fin);
-      E.titre('La borne vend un ticket', 1 - va(t, p0.a + 0.2, p0.a + 0.7));
+      
       const L = (n, nom, p, dx, dy, a, b) => E.etiquette(n, nom, p, dx, dy, k(a, b));
       L(1, 'Écran côté usager', coinEcran, 60, -120, p0.a - 0.1, p1.a - 0.3); L(2, 'Fente de paiement', [1.36, YF, AV + 0.08], 40, 130, p1.a - 0.1, p2.a - 0.4);
       L(5, 'Carte interne de commande', [1.0, 4.12, -0.66], 30, -120, p2.a - 0.1, p4.a - 0.2); L(4, 'Imprimante et rouleau de papier', [XE + LP / 2, yr + 0.18, zr], 90, -190, p4.a - 0.1, p5.a - 0.1);
@@ -167,5 +167,8 @@ export function construire(K) {
       if (fin > 0.01) [[1, 'Écran côté usager', coinEcran, 150], [5, 'Carte interne de commande', [1.1, 3.9, -0.66], 250], [2, 'Fente de paiement', [1.36, YF, AV + 0.08], 350], [4, 'Imprimante et rouleau de papier', [XE + LP / 2, yr, zr], 450], [3, 'Bac de sortie du ticket', bordBac, 550]].forEach(([n, nom, p, y]) => { const a = vers2D(S, p, W, H); E.etiquette(n, nom, p, W * 0.575 - a.x, H * y / 844 - a.y, fin); });
       E.valeur('1 trajet', [XE + 0.86, 3.3, 0.3], -40, 80, pendant(t, p2.a + 1.9, p3.a + 0.3), C.info); E.valeur('5 ¥', [1.2, 3.5, -0.3], 120, 40, pendant(t, p2.a + 3.1, p3.a + 0.3), C.info);
     },
+    sons: [{ t: touche, nom: 'bip', f: 1650, d: 0.09 }, { t: touche + 0.74, nom: 'bon', force: 0.7 }, { t: entre - 0.1, nom: 'papier', d: 1.0 }, { t: entre + 0.15, nom: 'moteur', d: 1.0, f: 190, force: 0.6 }, { t: avale + 0.12, nom: 'bon' }, { t: ouvre, nom: 'souffle', d: 1.3, force: 0.6 },
+      { t: p2.a + 1.9, nom: 'info', d: 1.7, pan: -0.3 }, { t: p2.a + 3.1, nom: 'info', d: 1.6, pan: 0.4 }, { t: part, nom: 'info', d: 1.9, f: 16, pan: -0.3 }, { t: tire, nom: 'imprime', d: arret - tire }, { t: tire, nom: 'moteur', d: arret - tire + 0.1, f: 140, force: 0.5, montee: 0.1, descente: 0.1 },
+      { t: coupe - 0.02, nom: 'clac', force: 1.3 }, { t: chute + 0.1, nom: 'papier', d: 0.45, force: 0.7 }, { t: chute + 0.62, nom: 'choc', f: 190, force: 0.6 }, { t: prend, nom: 'papier', d: 0.6, force: 0.8 }],
   };
 }

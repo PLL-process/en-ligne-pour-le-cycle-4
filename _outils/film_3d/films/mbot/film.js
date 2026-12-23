@@ -31,25 +31,32 @@ export function construire(K) {
   /* ordre (cyan) puis énergie (orange), dans le robot */
   const ordre = [1, -1].map((s) => flux([[-0.45, 1.5, 0.1 * s], [-0.45, 1.2, 0.55 * s], [-0.5, 0.9, 0.62 * s], [-0.55, 0.55, 0.5 * s]], C.info, { n: 5, r: 0.055, vitesse: 1.1, travers: true })), energie = [1, -1].map((s) => flux([[-0.1, 1.05, 0.2 * s], [0.0, 0.85, 0.6 * s], [-0.25, 0.6, 0.62 * s], [-0.5, 0.45, 0.5 * s]], C.energie, { n: 5, r: 0.06, vitesse: 1.1, travers: true })); [...ordre, ...energie].forEach((f) => R.add(f));
   /* ── le temps ── */
-  const [p0, p1, p2, p3, p4, p5, p6] = T, stop = p4.a + 0.15, recul = p5.a + 1.0, X0 = -4.6, Xs = FACE - 1.95 - 1.05;       // 15 cm ≈ 1,05 unité
+  const [p0, p1, p2, p3, p4, p5, p6] = T, stop = p4.a + 0.15, recul = p5.a + 1.0, X0 = -4.6, Xs = FACE - 1.95 - 0.95;       // 15 cm ≈ 1,05 unité : il s'arrête à 14 cm
   const avance = (t) => t < p1.a ? mix(X0, -0.9, lisse(borne(t / p1.a)) * 0.6 + borne(t / p1.a) * 0.4) : t < stop ? mix(-0.9, Xs, 1 - Math.pow(1 - borne((t - p1.a) / (stop - p1.a)), 1.6)) : Xs;
   const x = (t) => avance(t) - 2.3 * va(t, recul, recul + 1.5), cap = (t) => -2.36 * va(t, recul + 1.5, recul + 2.9), loin = (t) => 1.7 * va(t, p6.a + 0.4, p6.b + 0.6), dist = (t) => Math.max(0, FACE - 1.95 - x(t)) / 1.05 * 15;
-  const cam = camera(S, [
-    { t: 0, oeil: [4.2, 3.6, 10.6], vise: [2.2, 0.9, 0], champ: 36 }, { t: p1.a + 0.2, oeil: [4.4, 3.2, 9.0], vise: [1.55, 1.0, 0], champ: 33, duree: 2.2 },
-    { t: p3.a + 0.4, oeil: [-0.6, 5.6, 5.6], vise: [-0.1, 1.15, 0.1], champ: 30, duree: 1.7 }, { t: p4.a + 0.9, oeil: [0.6, 3.0, 7.6], vise: [0.1, 0.9, 0], champ: 31, duree: 1.5 }, { t: p5.a + 1.4, oeil: [1.8, 4.6, 9.8], vise: [0.9, 0.7, 0], champ: 36, duree: 2.0 }, { t: p6.a + 1.2, oeil: [2.6, 4.2, 9.4], vise: [-1.2, 0.95, 0.6], champ: 33, duree: 2.0 }], (t) => [t < recul ? x(t) : mix(Xs, Xs - 2.1, va(t, recul, recul + 2)), 0, 0]);
+  let OUI = stop; while (OUI > p3.a && dist(OUI - 0.02) < 14.5) OUI -= 0.02;                        // l'instant où la distance passe sous le seuil
+  const suivi = camera(S, [
+    { t: 0, oeil: [3.7, 1.95, 2.1], vise: [1.62, 1.4, 0.05], champ: 31 }, { t: p1.a + 3.9, oeil: [4.4, 3.2, 9.0], vise: [1.55, 1.0, 0], champ: 33, duree: 2.0 },
+    { t: p3.a + 0.7, oeil: [-1.15, 4.5, 3.3], vise: [-0.42, 1.4, 0.02], champ: 29, duree: 1.6 }, { t: p4.a + 1.5, oeil: [0.6, 3.0, 7.6], vise: [0.1, 0.9, 0], champ: 31, duree: 1.5 }, { t: p5.a + 1.4, oeil: [1.8, 4.6, 9.8], vise: [0.9, 0.7, 0], champ: 36, duree: 1.9 }, { t: p6.a + 1.2, oeil: [2.6, 4.2, 9.4], vise: [-1.2, 1.0, 0.6], champ: 29, duree: 2.0 }], (t) => [t < recul ? x(t) : mix(Xs, Xs - 2.1, va(t, recul, recul + 2)), 0, 0]);
+  /* premier plan : derrière le carton, le robot arrive vers nous ; puis on coupe sur le capteur, en très gros plan */
+  const COUPE = p1.a - 0.3, cam = (t) => { if (t >= COUPE) return suivi(t); const k = t / COUPE; S.oeil.set(mix(9.2, 8.5, k), mix(3.1, 2.15, k), mix(3.9, 3.3, k)); S.vise.set(mix(0.4, 1.6, k), mix(0.95, 1.05, k), mix(0.3, 0.1, k)); S.champ = mix(33, 30, k); };
   return {
     maj(t) { const X = x(t), a = cap(t), L = loin(t); R.position.set(X + Math.cos(-a) * L, 0, -Math.sin(a) * -1 * 0 + Math.sin(-a) * L); R.rotation.y = a;
       const roule = (avance(t) - X0) - 2.3 * va(t, recul, recul + 1.5) + L, pivot = a * 1.18; roues[0].rotation.z = -(roule - pivot) / 0.79; roues[1].rotation.z = -(roule + pivot) / 0.79;
       const d = dist(t), alerte = va(t, stop, stop + 0.2) * (1 - va(t, p6.a, p6.a + 0.5)), c = new THREE.Color('#5dff9a').lerp(new THREE.Color('#ff9d2e'), alerte); leds.forEach((m) => m.material.emissive.copy(c)); hl.material.color.copy(c); if (Math.round(d) !== this.d || alerte > 0.5 !== this.e) { this.d = Math.round(d); this.e = alerte > 0.5; aff.maj(this.d, this.e); }
-      const D = Math.max(0.2, FACE - 1.95 - X); son.maj(t, pendant(t, p1.a + 2.0, p2.a + 0.5, 0.5) + 0.7 * pendant(t, p6.a, T[6].b, 0.5) * 0, 1, D); echo.maj(t, pendant(t, p2.a + 0.1, p3.a + 0.3, 0.5), -1, D);
+      const D = Math.max(0.2, FACE - 1.95 - X); son.maj(t, pendant(t, p1.a + 1.35, p2.a + 0.7, 0.4), 1, D); echo.maj(t, pendant(t, p2.a + 0.9, p3.a + 0.1, 0.5), -1, D);
       ordre.forEach((f) => f.maj(t, pendant(t, p4.a + 0.9, p5.a + 0.6))); energie.forEach((f) => f.maj(t, pendant(t, p5.a + 0.3, recul + 3)));
       const v = pendant(t, p4.a + 0.7, p5.a + 3.2, 0.7); voile(roues[0], 1 - 0.86 * v); voile(chassis, 1 - 0.7 * v);
       briller(capteur, 0.55 * pendant(t, p1.a, p1.a + 2.4)); briller(moteurs, 0.4 * pendant(t, p5.a, p5.a + 2.6), C.energie); cam(t); },
     dessus(t) { const fin = va(t, p6.b + 0.1, p6.b + 0.8), k = (a, b) => Math.max(pendant(t, a, b), fin);
-      E.titre("Le robot évite l'obstacle", 1 - va(t, p1.a - 0.4, p1.a));
+      
       const L = (n, nom, p, a, b, [x1, y1], [x2, y2]) => { const f = fin > 0.01; E.etiquette(n, nom, p, f ? x2 : x1, f ? y2 : y1, k(a, b)); };
       L(1, 'Capteur à ultrasons', capteur, p1.a - 0.1, p3.a - 0.2, [40, -170], [-130, -120]); L(2, 'CyberPi : le programme', coin, p3.a - 0.1, p4.a + 0.3, [-150, -210], [60, -190]);
       L(3, 'Carte mBot2', bouclier, p4.a + 1.2, p5.a - 0.1, [-190, -190], [210, -40]); L(4, 'Moteurs des roues', moteurs.children[0], p5.a - 0.05, p5.b + 0.2, [150, 150], [200, 110]);
-      E.valeur(`d = ${Math.round(dist(t))} cm`, [Math.min(4.6, R.position.x + 3.1), 0.25, 1.1], 0, 40, pendant(t, p2.a + 0.8, p4.a + 0.5), dist(t) < 16 ? C.energie : C.info); E.valeur('d < 15 ?  Oui', cyber, 40, 175, pendant(t, p4.a - 0.7, p4.a + 1.0), C.energie); },
+      E.valeur(`d = ${Math.round(dist(t))} cm`, [Math.min(4.6, R.position.x + 3.1), 0.25, 1.1], 0, 40, pendant(t, p2.a + 0.8, p4.a + 0.5), dist(t) < 14.5 ? C.energie : C.info); E.valeur('d < 15 ?', cyber, 260, 175, pendant(t, p3.a + 2.4, OUI + 0.1, 0.25), C.info); E.valeur('d < 15 ?  Oui', cyber, 260, 175, pendant(t, OUI, p4.a + 1.2, 0.25), C.energie); },
+    sons: [{ t: 0, nom: 'roule', d: stop + 0.3, f: 3.2 }, { t: 0.1, nom: 'moteur', d: stop, f: 150, force: 0.55, montee: 0.2, descente: 0.15 },
+      ...[1.4, 2.3, 3.2].map((d, i) => ({ t: p1.a + d, nom: 'ping', force: 1 - i * 0.2, pan: 0.2 })), ...[1.0, 1.9, 2.7].map((d, i) => ({ t: p2.a + d, nom: 'ping', f: 1750, force: 0.6 - i * 0.08, pan: 0.5 })),
+      { t: p3.a + 0.9, nom: 'info', d: p4.a - p3.a - 1.2 }, { t: stop, nom: 'bip', f: 1250, d: 0.16, force: 1.2 }, { t: p4.a + 1.0, nom: 'info', d: p5.a - p4.a - 0.7, f: 16 }, { t: recul - 0.55, nom: 'energie', d: 3.0 },
+      { t: recul, nom: 'moteur', d: 3.0, f: 165, force: 0.9, montee: 0.25, descente: 0.3 }, { t: recul, nom: 'roule', d: 3.0, f: 4 }, { t: p6.a + 0.4, nom: 'moteur', d: p6.b - p6.a + 0.2, f: 150, force: 0.6 }, { t: p6.a + 0.4, nom: 'roule', d: p6.b - p6.a + 0.4, f: 3.2 }],
   };
 }
