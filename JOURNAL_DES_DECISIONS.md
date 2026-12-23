@@ -48001,3 +48001,11 @@ l'élève travaille ; `banc_effacement.mjs` joue toujours l'effacement lui-même
 
 **Ce que le banc ne dit pas** : si l'élève pense à cliquer dessus avant de quitter la salle. La note « ordinateur partagé » le lui
 rappelle ; cela se regarde en classe.
+
+### 23/12/2026 — Sentinelle : station cyclonique 3e, deux batteries et le sens des watts (n°177, n°374, n°394)
+
+Audit L3 : dans l'essai prédit de la séance 2, à t = 1 h, le simulateur affichait encore 12 W pour B alors que la station s'arrête à cet instant ; la conclusion « B a tout donné » extrapolait une capacité totale absente de ce scénario, distinct du dimensionnement de 72 h qui le précède. Chrome réel avant : A = 6 Wh, B = 12 Wh à 1 h, carte B = 12 W ; question écrite visible dès le départ et donnant la réponse au second essai.
+
+Après : convention de lecture explicite à l'instant après arrêt (A = 6 W jusqu'à la fin du scénario, B = 12 W avant 1 h, puis 0 W ; à 2 h le scénario A se termine). L'énergie cumulée ne disparaît pas quand la puissance devient nulle. A et B ont fourni chacune 12 Wh ; aucune conclusion sur leur capacité totale ou la charge restante. Question écrite, aides, étayage, correction et voix existantes conservés ; la question apparaît seulement à 2 h, avec un message d'attente avant, complète dans le repli sans JS et dans l'état destiné à l'impression. Les deux prévisions, choix justes, quatre étapes, géométrie des courbes et l'activité précédente sont inchangés.
+
+Banc Node sur le vrai callback du fragment : 52 assertions, 15 échecs avant et 52/52 après, aux instants 0, 0,5, 1, 1,5, 2 h et au retour à 0, état imprimable compris. Poseur natif puis réinsertion des deux boutons voix byte pour byte (ajoutés par le moteur de voix après génération). Bloc extérieur strictement identique ; contrôle natif des essais prédits vert (1 page, 2 figures). Aucun changement du moteur commun, du film, de la sauvegarde, du mode Mission ou du bouton Tout effacer. Test sur batteries physiques, lecteur d'écran réel et impression papier non réalisés. La recette Chrome après déploiement est vérifiée séparément dans le relais.
