@@ -11,7 +11,7 @@ permissions:
   contents: read
 concurrency:
   group: films-realistes
-  cancel-in-progress: true
+  cancel-in-progress: false
 env:
   ACTIFS: /tmp/actifs
   F: _outils/film_3d
@@ -34,12 +34,13 @@ jobs:
         uses: actions/cache@v4
         with: { path: ~/roues, key: bpy-5.3.1-cp313 }
       - run: ls ~/roues/*.whl 2>/dev/null || pip download -q bpy==5.3.1 numpy opencv-python-headless -d ~/roues
-      - run: pip install -q numpy opencv-python-headless && python3 "$F/actifs.py" "$ACTIFS"
+      - run: pip install -q numpy opencv-python-headless && python3 "$F/actifs.py" "$ACTIFS" --personnes
       - name: Le film en nombres, et le calque des effets
         env: { THREE_DIR: /tmp/js/node_modules/three, PLAYWRIGHT_DEPUIS: /tmp/js/x.js, CHROME_EXE: /usr/bin/google-chrome, PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1', FILMS: '${{ steps.plan.outputs.films }}' }
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter > /dev/null
           mkdir -p /tmp/js && (cd /tmp/js && npm init -y > /dev/null && npm install --no-audit --no-fund --ignore-scripts three@0.180.0 playwright@1.56.1)
+          node "$F/personnes.mjs" "$ACTIFS"
           for f in $(python3 -c 'import json,os; print(*json.loads(os.environ["FILMS"]))'); do
             mkdir -p "/tmp/r/$f" && cp "$F/rendu/$f/temps.json" "/tmp/r/$f/" && node "$F/pont.mjs" "$F/films/$f" "/tmp/r/$f" --w 1200 --h 844
           done
@@ -54,7 +55,7 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: 14
+      max-parallel: 16
       matrix:
         lot: ${{ fromJSON(needs.preparer.outputs.lots) }}
     steps:
