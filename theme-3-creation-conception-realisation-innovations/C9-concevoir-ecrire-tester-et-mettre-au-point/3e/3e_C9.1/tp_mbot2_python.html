@@ -2512,6 +2512,7 @@ fieldset.choix input{width:20px;height:20px;flex:0 0 auto}
     <span class="badge socle" title="CRCN 3.4 Programmer — niveau 3.&#10;Le cadre : « Écrire des programmes et des algorithmes pour répondre à un besoin. »&#10;Ici : tu remets en ordre, complètes et écris des programmes Python qui commandent le robot mBot2, tu les essaies sur le robot ou sur le robot simulé, puis tu corriges ce qui ne va pas."><abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 3.4 Programmer (Niv. 3)</span>
     <span class="badge duree">⏱ 3 séances de 55 min</span>
   </div>
+  <div class="toolbar no-print" style="display:flex;justify-content:center;margin:10px 0 0"><button class="btn" type="button" id="btnEffacer" title="Effacer de ce navigateur ton nom et tes réponses. Un second clic te sera demandé.">🗑 Tout effacer</button></div>
 </header>
 
 <main>
@@ -2583,10 +2584,9 @@ fieldset.choix input{width:20px;height:20px;flex:0 0 auto}
     </div>
     <div class="actions no-print">
       <button class="btn" type="button" id="btnImprimer">🖨 Imprimer ma fiche (<abbr class="sigle" title="format de document portable : un fichier qui garde sa mise en page" tabindex="0">PDF</abbr>)</button>
-      <button class="btn" type="button" id="btnEffacer">🗑 Effacer ma sauvegarde</button>
     </div>
     <p class="saved-note" id="noteSauvegarde" role="status" aria-live="polite">Tes réponses s’enregistrent sur cet ordinateur, dans ce navigateur seulement.</p>
-    <p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d’information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra ton nom et tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>
+    <p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d’information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra ton nom et tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>
   </section>
 
   <section class="card gestes-outil" id="gestes" aria-labelledby="gestes-titre">
@@ -4905,7 +4905,7 @@ function rendreChamps() {
   b.addEventListener("click", function () {
     if (Date.now() - arme < 6000) { clearTimeout(_attente); try { localStorage.removeItem(KEY); } catch (x) {} E = etatNeuf(); location.reload(); return; }
     arme = Date.now(); b.textContent = "🗑 Clique encore pour tout effacer"; $id("noteSauvegarde").textContent = "Un second clic efface ton nom, tes réponses et tes points. Sans second clic, rien ne s’efface.";
-    setTimeout(function () { arme = 0; b.textContent = "🗑 Effacer ma sauvegarde"; }, 6000);
+    setTimeout(function () { arme = 0; b.textContent = "🗑 Tout effacer"; }, 6000);
   });
 })();
 

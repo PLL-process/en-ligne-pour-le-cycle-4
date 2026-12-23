@@ -29,17 +29,23 @@ Pour chaque page `.html` publiée qui appelle `localStorage.setItem(` :
      bloque la page et échappe au lecteur d'écran. Comptée, pas refusée. Seul le CODE est
      lu (15/11/2026, `sans_modale.code_seul`) : deux QCM étaient comptés pour le mot
      « confirm() » écrit dans un commentaire qui explique `demande`.
+  4. UN SEUL NOM, ET TOUJOURS LÀ (Pascal, 23/12/2026 : « vérifier que dans toutes les séquences et TP le bouton
+     "Tout effacer" est présent ») — le bouton s'appelle « 🗑 Tout effacer » sur toutes les pages, et chaque séquence
+     et chaque TP le porte, même un TP où l'élève n'écrit rien : la mission y retient l'écran où il en est. Mesuré le
+     23/12 : 60 séquences sur 60 l'avaient, 54 sous un autre nom ; 9 TP sur 13 ne l'avaient pas, un dixième le cachait
+     au bas du bilan. Un bouton qui n'efface qu'un morceau (un croquis, un exercice) porte un autre nom.
 
 `--corriger` répare ce qui suit un gabarit connu, et seulement cela :
   · une séquence dont la barre `.toolbar` porte « Imprimer » mais pas de bouton d'effacement,
-    avec `const KEY = "…"` : le bouton « 🗑 Effacer ma sauvegarde » est ajouté, et un script
+    avec `const KEY = "…"` : le bouton « 🗑 Tout effacer » est ajouté, et un script
     autonome l'arme en deux clics (six secondes) puis efface la clé et recharge ;
   · une séquence ou un atelier qui porte un bouton `btnReset` et pas de note poste partagé :
     la note est posée après la note « enregistrées dans ce navigateur » si elle existe, sinon
     après la barre d'outils ;
   · « personne d'autre ne les voit » devient « rien n'est envoyé en ligne » ;
+  · un TP sans bouton : la barre commune (`barre_tp`) est posée sous la navigation, sa note sous le titre ;
   · un QCM du gabarit maison (`#savedNote`, `const KEY`, `demande()`) sans note : la note
-    QCM et le bouton « 🗑 Effacer ma sauvegarde » sont posés sous `#savedNote`, et un script
+    QCM et le bouton « 🗑 Tout effacer » sont posés sous `#savedNote`, et un script
     l'arme en deux clics, retire la clé et recharge (15/11/2026).
 Le reste (pages sans gabarit connu, `confirm(` hors forme reconnue) est listé, pas touché ;
 `_outils/sans_modale.py` remplace les `if(confirm("…"))`.
@@ -87,6 +93,7 @@ Usage : python3 _outils/controle_sauvegarde_locale.py [--racine .] [--corriger] 
 Sortie 0 si rien à refuser, 1 s'il reste un écart (effacement ou note manquants sur une
 séquence ou un atelier), 2 si aucune page n'a pu être lue (règle d'or n°299).
 """
+import json
 import os
 import re
 import sys
@@ -95,6 +102,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sans_modale  # noqa: E402  (le code seul : un mot dans un commentaire n'est pas un appel)
 
 EXCLUS = {"_archive-anciennes-versions", ".git", "node_modules", "__pycache__", "_exports", "_generation"}
+
+#: le seul nom du bouton qui efface tout (23/12/2026)
+LIBELLE = "🗑 Tout effacer"
 
 NOTE_POSTE_PARTAGE = (
     '<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d\'information)&nbsp;: '
@@ -109,9 +119,9 @@ NOTE_QCM = (
     '<p class="saved-note" data-note="poste-partage" style="font-size:.88em;color:var(--sub);'
     'text-align:left;max-width:880px;margin:6px auto 12px">🖥️ <b>Ordinateur partagé</b> (salle de techno, '
     'CDI — le centre de documentation et d\'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra ton nom et tes réponses.<br>'
-    'Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis efface ta sauvegarde.<br>'
+    'Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis efface tout.<br>'
     '<button class="btn ghost" id="btnEffacer" type="button" title="Effacer de ce navigateur ton nom, '
-    'tes réponses et ton temps. Un second clic te sera demandé.">🗑 Effacer ma sauvegarde</button></p>'
+    'tes réponses et ton temps. Un second clic te sera demandé.">🗑 Tout effacer</button></p>'
     '<style>@media print{[data-note="poste-partage"]{display:none}}</style>'
 )
 
@@ -126,12 +136,43 @@ SCRIPT_EFFACER_QCM = (
     '  }\n'
     '});\n</script>\n'
 )
+#: la barre d'un TP (23/12/2026) : le bouton et ce qui le fait marcher, sous la navigation du site — hors des cartes, donc à
+#: portée à CHAQUE écran de la mission (posé dans la page, il ne se voyait qu'au premier). Un TP n'a pas de clé à lui : la
+#: mission retient l'écran où l'élève en est et ses étoiles (elle s'efface au même geste, `mission.js`), et `cles` nomme par
+#: leur début les autres clés à retirer. `atelier-cao/_generation/build_tp.py` pose la même barre et la même note.
+_BARRE_TP = """<!-- tout-effacer v1 : début — règle d'or n°322, point 5 ; source unique : _outils/controle_sauvegarde_locale.py (barre_tp). Ne pas le modifier dans la page. -->
+<div class="toolbar no-print" style="display:flex;justify-content:center;gap:8px;margin:10px auto 0"><button class="btn ghost" id="btnEffacer" type="button" data-cles='@@CLES@@' style="min-height:44px" title="Effacer de ce navigateur ce que tu as fait dans ce TP. Un second clic te sera demandé.">🗑 Tout effacer</button></div>
+<style>@media print{[data-note="poste-partage"],.no-print{display:none!important}}</style>
+<script>/* « 🗑 Tout effacer » : ce que ce TP garde dans ce navigateur, en deux clics (six secondes), sans boîte modale. */
+(function(){ var b = document.getElementById("btnEffacer"), cles = JSON.parse(b.getAttribute("data-cles")), arme = 0, texte = b.textContent; b.setAttribute("aria-live", "polite");
+  b.addEventListener("click", function(){ var t = Date.now();
+    if (arme && t - arme < 6000){
+      try { Object.keys(localStorage).forEach(function(k){ if (cles.some(function(c){ return k.indexOf(c) === 0; })) localStorage.removeItem(k); }); localStorage.removeItem("tp:efface"); } catch (e) {}
+      document.querySelectorAll("main input, main textarea, main select").forEach(function(e){ if (/^(checkbox|radio)$/.test(e.type)) e.checked = e.defaultChecked; else if (e.tagName === "SELECT") e.selectedIndex = 0; else e.value = e.defaultValue; });
+      location.reload(); return; }
+    arme = t; b.textContent = "🗑 Clique encore pour tout effacer";
+    setTimeout(function(){ if (arme === t){ arme = 0; b.textContent = texte; } }, 6000); });
+})();</script>
+<!-- tout-effacer v1 : fin -->
+"""
+
+#: la note d'un TP, sous le titre et les étiquettes : l'élève n'y écrit rien, mais la mission retient où il en est
+NOTE_TP = ('<p class="saved-note" data-note="poste-partage" style="text-align:center;margin:6px auto 12px;font-size:.88em">🖥️ <b>Ordinateur '
+           "partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la "
+           "même session verra où tu en es.<br>Quand tu as fini, clique sur «&nbsp;🗑 Tout effacer&nbsp;», en haut de la page.</p>\n")
+
+
+def barre_tp(cles=()):
+    """La barre « 🗑 Tout effacer » d'un TP ; `cles` : le début des clés à retirer, en plus de la mission de la page."""
+    return _BARRE_TP.replace("@@CLES@@", json.dumps(list(cles), ensure_ascii=False).replace("'", "&#39;"))
+
+
 #: le bandeau `#savedNote` du gabarit maison des QCM, sous l'identité de l'élève
 SAVEDNOTE_QCM = '<p class="saved-note" id="savedNote" role="status" aria-live="polite"></p>'
 
 BOUTON_RESET = ('  <button class="btn ghost" id="btnReset" type="button" '
                 'title="Effacer définitivement tes réponses enregistrées dans ce navigateur. '
-                'Un second clic te sera demandé.">🗑 Effacer ma sauvegarde</button>\n')
+                'Un second clic te sera demandé.">🗑 Tout effacer</button>\n')
 
 SCRIPT_RESET = '''
 <script>
@@ -234,7 +275,17 @@ def bouton_reset(src):
 
 def texte_bouton_reset(src):
     b = bouton_reset(src)
-    return b[1] if b else "Effacer ma sauvegarde"
+    return b[1] if b else LIBELLE
+
+
+def doit_porter(rel):
+    """Une séquence ou un TP, à lui seul, porte le bouton — même s'il n'enregistre rien lui-même (n°322, point 5)."""
+    nom = os.path.basename(rel).lower()
+    return rel.startswith("theme-") and (nom.startswith("sequence") or nom.startswith("tp_") or nom.startswith("tp-"))
+
+
+#: page → (le nom de son bouton ou None, porte la note) : rempli par `mesurer`, lu par `main` (point 5)
+NOMS = {}
 
 
 def mesurer_page(src):
@@ -254,6 +305,7 @@ def mesurer_page(src):
 
 def mesurer(racine):
     lignes = []
+    NOMS.clear()
     for p in sorted(pages_html(racine)):
         try:
             src = open(p, encoding="utf-8").read()
@@ -261,6 +313,9 @@ def mesurer(racine):
             src = open(p, encoding="utf-8", errors="replace").read()
         brut, src = src, sans_mission(src)
         rel = os.path.relpath(p, racine).replace("\\", "/")
+        if doit_porter(rel) or 'data-note="poste-partage"' in src:
+            b = bouton_reset(src)
+            NOMS[rel] = (b[1] if b else None, 'data-note="poste-partage"' in src)
         if "localStorage.setItem(" not in src:
             if "localStorage.setItem(" in brut:
                 lignes.append({"rel": rel, "genre": genre(rel), "mission_seule": True})
@@ -271,6 +326,20 @@ def mesurer(racine):
         e["preference"] = pref[1] if pref and ecrit_seulement(src, pref[0]) else None
         lignes.append(e)
     return lignes
+
+
+def corriger_tp(src):
+    """Un TP sans bouton : la barre commune sous la navigation, la note sous le titre et les étiquettes. Une page de passage
+    vers un TP d'atelier-cao efface aussi ce que ce TP garde."""
+    nav = re.search(r'<nav id="navharm".*?</nav>\s*\n', src, re.S) or re.search(r'<body[^>]*>\s*\n', src)
+    if bouton_reset(sans_mission(src)) or not nav:
+        return src, []
+    m = re.compile(r'<div class="badges[^>]*>.*?</div>\s*\n', re.S).search(src, nav.end()) or re.compile(r'<p class="sous">.*?</p>\s*\n', re.S).search(src, nav.end())
+    if not m:
+        return src, []
+    but = re.search(r'href="[^"]*/(atelier-cao/tp_[\w-]+\.html)"[^>]*>[^<]*Ouvrir le TP', src[m.end():])
+    return (src[:nav.end()] + barre_tp(["mission:" + but.group(1), "atelier-cao:"] if but else ["atelier-cao:"]) + src[nav.end():m.end()] + NOTE_TP + src[m.end():],
+            ["TP : barre « %s » et sa note posées" % LIBELLE])
 
 
 def corriger_page(src):
@@ -288,7 +357,7 @@ def corriger_page(src):
         if mk and tb and "</body>" in src and "localStorage.setItem(KEY" in src:
             src = src[:tb.end()] + BOUTON_RESET + src[tb.end():]
             src = src.replace("</body>", SCRIPT_RESET % mk.group(1) + "</body>", 1)
-            gestes.append("bouton « Effacer ma sauvegarde » et son script en deux clics ajoutés")
+            gestes.append("bouton « %s » et son script en deux clics ajoutés" % LIBELLE)
     # 1 bis. Le QCM du gabarit maison : sa note et son bouton qui efface tout (nom compris).
     if ('data-note="poste-partage"' not in src and src.count(SAVEDNOTE_QCM) == 1
             and re.search(r"\bconst KEY\s*=", src) and "function demande(" in src
@@ -297,7 +366,7 @@ def corriger_page(src):
         src = src[:i] + "\n" + NOTE_QCM + src[i:]
         j = src.rindex("</body>")
         src = src[:j] + SCRIPT_EFFACER_QCM + src[j:]
-        gestes.append("QCM : note poste partagé et bouton « Effacer ma sauvegarde » (nom compris) posés")
+        gestes.append("QCM : note poste partagé et bouton « %s » (nom compris) posés" % LIBELLE)
     # 2. La note poste partagé, là où la page a un bouton d'effacement nommé.
     if 'data-note="poste-partage"' not in src and bouton_reset(src):
         note = NOTE_POSTE_PARTAGE.format(bouton=texte_bouton_reset(src))
@@ -341,6 +410,13 @@ def main(argv):
                 open(p, "w", encoding="utf-8").write(src2); faits += 1
                 if not muet:
                     print("✎ %s\n    %s" % (e["rel"], "\n    ".join(gestes)))
+        for rel, (nom, _) in sorted(NOMS.items()):
+            if nom is None and os.path.basename(rel).lower().startswith("tp"):
+                p = os.path.join(racine, rel); src = open(p, encoding="utf-8").read(); src2, gestes = corriger_tp(src)
+                if gestes:
+                    open(p, "w", encoding="utf-8").write(src2); faits += 1
+                    if not muet:
+                        print("✎ %s\n    %s" % (rel, "\n    ".join(gestes)))
         print("— %d page(s) corrigée(s), mesure à nouveau —" % faits)
         lignes = mesurer(racine)
 
@@ -364,6 +440,19 @@ def main(argv):
         if e["faux"]:
             refus.append((e["rel"], "affirme « personne d'autre ne les voit » : faux sur un poste partagé"))
 
+    # point 5 : un seul nom, et sur chaque séquence et chaque TP
+    porteurs = 0
+    for rel, (nom, note) in sorted(NOMS.items()):
+        if nom is None:
+            if doit_porter(rel):
+                refus.append((rel, "séquence ou TP sans bouton « %s »" % LIBELLE))
+        elif nom != LIBELLE:
+            refus.append((rel, "le bouton qui efface tout s'appelle « %s » : un seul nom sur tout le site, « %s »" % (nom, LIBELLE)))
+        else:
+            porteurs += doit_porter(rel)
+            if not note and doit_porter(rel) and not any(r == rel for r, _ in refus):
+                refus.append((rel, "aucune note « ordinateur partagé » (data-note=\"poste-partage\")"))
+
     n = len(lignes)
     if not muet:
         for rel, raison in refus:
@@ -383,6 +472,7 @@ def main(argv):
                   "mission (joué par banc_defaut.mjs et banc_lecture.mjs ; pas de refus)" % len(mission_seule))
     print("%d page(s) lues qui écrivent dans localStorage · %d refus · %d confirm() · %d QCM sans note"
           % (n, len(refus), len(comptes["modale"]), len(comptes["qcm_sans_note"])))
+    print("« %s » : %d séquence(s) et TP sur %d le portent, sous ce nom" % (LIBELLE, porteurs, sum(1 for r in NOMS if doit_porter(r))))
     if refus:
         print("✘ une page qui garde les réponses de l'élève doit savoir les effacer et prévenir du poste partagé")
         return 1

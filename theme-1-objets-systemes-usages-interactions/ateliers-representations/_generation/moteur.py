@@ -402,7 +402,7 @@ class Rendu:
              '<button type="button" class="btn" data-outil="rouge" aria-pressed="false">🔴 Crayon rouge (cotes, flèches)</button>',
              '<button type="button" class="btn" data-outil="gomme" aria-pressed="false">🧽 Gomme</button>',
              '<button type="button" class="btn ghost" data-action="annuler">↶ Annuler le dernier trait</button>',
-             '<button type="button" class="btn ghost" data-action="effacer">🗑 Tout effacer</button>',
+             '<button type="button" class="btn ghost" data-action="effacer">🗑 Effacer le dessin</button>',
              '</div>',
              '<canvas class="croquis-zone" width="760" height="440" data-cle-croquis="%s__croquis" '
              'aria-labelledby="%s-lab" role="img" tabindex="0">Zone de dessin</canvas>' % (cle, name),
@@ -823,13 +823,13 @@ def page_atelier(at, niv, chemins):
          '<p class="mission">%s</p>' % N["mission"],
          "".join(etq),
          '<div class="toolbar"><button type="button" class="btn" id="btnImprimer">🖨 Imprimer</button>'
-         '<button type="button" class="btn ghost" id="btnEffacer">🗑 Effacer ma sauvegarde</button>'
+         '<button type="button" class="btn ghost" id="btnEffacer">🗑 Tout effacer</button>'
          '<button type="button" class="btn ghost" id="btnEssentiel" aria-pressed="false">🎯 Mode essentiel : désactivé</button></div>',
          '<p class="note" id="noteSauvegarde" style="text-align:center" aria-live="polite">Ton travail s\'enregistre tout seul dans ce navigateur.</p>',
          # Audit externe A05 (08/11/2026) : sur un poste partagé, l'élève suivant lit les réponses du précédent.
          '<p class="note" data-note="poste-partage" style="text-align:center">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d\'information)&nbsp;: '
          'un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF '
-         'si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>']
+         'si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>']
     h.append(referentiel_replie(at))          # n°298 amendée : replié, fermé, sous les étiquettes
     # Ouverture (repliée à partir du 2e onglet)
     h.append('<details class="rappel-ouverture" open><summary>📖 Rappel : la situation et ton hypothèse</summary>')

@@ -2,7 +2,7 @@
 //
 // LE CONSTAT (audit externe du jardin connecté de 4e, transmis par Pascal le 20/11/2026)
 // ----------------------------------------------------------------------------------
-// Une phrase écrite dans le cahier des charges de la séance 4, puis « 🗑 Effacer ma sauvegarde », confirmation,
+// Une phrase écrite dans le cahier des charges de la séance 4, puis « 🗑 Tout effacer », confirmation,
 // rechargement : la phrase était encore là. Le bouton retirait la clé de la séquence ; l'exercice incrusté (kit des
 // ateliers) garde son travail sous sa propre clé. Sur un poste partagé, l'élève suivant lit la réponse du précédent.
 // Pascal : « ils devraient être généralisés à toutes les séances et QCM ».

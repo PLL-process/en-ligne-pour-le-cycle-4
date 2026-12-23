@@ -180,7 +180,7 @@ Répartition des bonnes réponses (n°137) :
 - `python3 _outils/controle_unites.py --muet` — chaque unité nommée dans sa question (n°312).
 - `python3 _outils/controle_sauvegarde_locale.py` — **ordinateur partagé** (n°322, étendue aux QCM le
   15/11/2026) : le QCM garde le nom, chaque réponse et le temps, et « ♻ Recommencer entièrement » garde le nom.
-  Sous `#savedNote`, la note `data-note="poste-partage"` et le bouton « 🗑 Effacer ma sauvegarde »
+  Sous `#savedNote`, la note `data-note="poste-partage"` et le bouton « 🗑 Tout effacer »
   (`#btnEffacer`, deux clics par `demande()`, retire toute la clé). Le gabarit des ateliers
   (`gabarit_qcm.tpl`) les porte ; un QCM du gabarit maison qui ne les a pas les reçoit par `--corriger`.
   Aucune boîte `confirm()` : `_outils/sans_modale.py`.

@@ -82,7 +82,7 @@ ajouté à l'écran d'accueil y échappe. Cela vaut pour tout le dépôt, pas se
       (`banc_generique.mjs`) : chaque page jouée écran par écran, chaque réponse croisée avec la vérification de la page.
 - [x] Essai sur une vraie tablette, par Pascal (11/11/2026) : « Sur une tablette c'est bon. » Reste l'essai en classe.
 - [x] La vue par défaut (14/11/2026, Pascal : « Le mode mission est pour toutes les séquences déclenché d'emblée ») :
-      l'élève arrive en mission ; « 📄 Page complète » s'en souvient ; « Effacer ma sauvegarde » remet la mission.
+      l'élève arrive en mission ; « 📄 Page complète » s'en souvient ; « 🗑 Tout effacer » remet la mission.
       Un robot de test (`navigator.webdriver`) ouvre la page complète, que les bancs et les contrôles mesurent comme
       avant ; `banc_defaut.mjs` vérifie le comportement d'un navigateur d'élève sur les 60 séquences.
 - [x] Gabarit « atelier » (`3e_C4.8`, `3e_C6.2`) et ancien gabarit (`div.act` posées dans une seule carte :

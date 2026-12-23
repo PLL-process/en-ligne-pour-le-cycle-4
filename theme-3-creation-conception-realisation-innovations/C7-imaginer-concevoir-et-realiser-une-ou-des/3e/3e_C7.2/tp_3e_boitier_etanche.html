@@ -1668,12 +1668,27 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <a href="../3e_C7.1/sequence_3e_C7_capteur-confort-ny.html">&#8592; Revenir à la séquence de 3e</a>
   <a href="../../atelier-cao/tp_modele_demonstration.html">&#128209; Le modèle de démonstration</a>
 </nav>
+<!-- tout-effacer v1 : début — règle d'or n°322, point 5 ; source unique : _outils/controle_sauvegarde_locale.py (barre_tp). Ne pas le modifier dans la page. -->
+<div class="toolbar no-print" style="display:flex;justify-content:center;gap:8px;margin:10px auto 0"><button class="btn ghost" id="btnEffacer" type="button" data-cles='["mission:atelier-cao/tp_3e_boitier_etanche.html", "atelier-cao:"]' style="min-height:44px" title="Effacer de ce navigateur ce que tu as fait dans ce TP. Un second clic te sera demandé.">🗑 Tout effacer</button></div>
+<style>@media print{[data-note="poste-partage"],.no-print{display:none!important}}</style>
+<script>/* « 🗑 Tout effacer » : ce que ce TP garde dans ce navigateur, en deux clics (six secondes), sans boîte modale. */
+(function(){ var b = document.getElementById("btnEffacer"), cles = JSON.parse(b.getAttribute("data-cles")), arme = 0, texte = b.textContent; b.setAttribute("aria-live", "polite");
+  b.addEventListener("click", function(){ var t = Date.now();
+    if (arme && t - arme < 6000){
+      try { Object.keys(localStorage).forEach(function(k){ if (cles.some(function(c){ return k.indexOf(c) === 0; })) localStorage.removeItem(k); }); localStorage.removeItem("tp:efface"); } catch (e) {}
+      document.querySelectorAll("main input, main textarea, main select").forEach(function(e){ if (/^(checkbox|radio)$/.test(e.type)) e.checked = e.defaultChecked; else if (e.tagName === "SELECT") e.selectedIndex = 0; else e.value = e.defaultValue; });
+      location.reload(); return; }
+    arme = t; b.textContent = "🗑 Clique encore pour tout effacer";
+    setTimeout(function(){ if (arme === t){ arme = 0; b.textContent = texte; } }, 6000); });
+})();</script>
+<!-- tout-effacer v1 : fin -->
 <main>
 <div class="page">
 <h1>🌧️ TP n°4 — Le boîtier étanche</h1>
 <p class="sous">3e · 3e_C7.2 — Proposer et fabriquer un ensemble de solutions pour produire un nouvel OST (croquis, schéma, graphique, algorithme, modélisation)</p>
 <div class="badges ligne-comp"><span class="badge niveau">Niveau 3e</span> <span title="Programme 2024 — 3e_C7.2 : Proposer et fabriquer un ensemble de solutions pour produire un nouvel objet ou système technique (croquis, schéma, graphique, algorithme, modélisation)." class="badge code">3e_C7.2</span></div>
 
+<p class="saved-note" data-note="poste-partage" style="text-align:center;margin:6px auto 12px;font-size:.88em">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra où tu en es.<br>Quand tu as fini, clique sur «&nbsp;🗑 Tout effacer&nbsp;», en haut de la page.</p>
 <div class="card">
 <h2 style="font-size:1.05em;margin:.2em 0 .6em">&#128205; Où tu es</h2>
 <p class="fil">

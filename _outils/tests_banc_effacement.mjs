@@ -37,7 +37,7 @@ const page = ({ efface, mission = false, bouton = true }) => `<!DOCTYPE html><ht
 <p><label for="b">L'exercice voisin</label> <textarea id="b"></textarea></p>
 <p><label for="m">Ton choix</label> <select id="m"><option value="">—</option><option value="fp">FP</option><option value="fc">FC</option></select></p>
 ${mission ? '<button type="button" id="btnMission">🎮 Mode mission</button>' : ''}
-${bouton ? '<button type="button" id="btnReset">🗑 Effacer ma sauvegarde</button>' : ''}
+${bouton ? '<button type="button" id="btnReset">🗑 Tout effacer</button>' : ''}
 </main>
 <script>
 (function(){
