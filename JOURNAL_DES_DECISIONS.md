@@ -47856,3 +47856,8 @@ lisent les réponses, pas la place des cases ; et je n'avais regardé que la que
 **La réparation.** Le moteur ne touche plus un dessin sur lequel des cases sont posées, un schéma à compléter ni un tableau.
 `controle_schema_chaque_question.mjs` refuse maintenant (type C) deux blocs qui se recouvrent ou une case sortie de son dessin : 20 refus sur `main`,
 0 ici. Le banc (10 / 10) échoue avec l'ancien moteur.
+
+
+### 23/12/2026 — Sentinelle : jardin 4e, les étiquettes des losanges se lisent comme des questions (pilote n°395)
+
+Pascal (10 h 44–46) valide la convention didactique : dans un algorigramme élève, un test binaire est une question fermée, même pour les distracteurs (pas de ponctuation-indice). La norme ISO 5807:1985 §9.2.2.4 exige l'évaluation d'une condition, pas la ponctuation ; la convention retenue est une exigence pédagogique supplémentaire. Ici : six étiquettes de A/B reçoivent toutes « ? » et le titre indicatif du rectangle C devient « Traitement ». Les neuf valeurs techniques, data-sac, clés, seuils, branches, réponses et sauvegardes restent inchangés. Source testée après rebase sur #1530 : avant 6/6 étiquettes sans interrogation, après 6/6 avec interrogation, C garde trois actions sans interrogation. Chrome réel avant publication : trois propositions visibles pour chaque losange, texte posé correct dans les cases, valeurs internes inchangées, banc natif « Sur les 13 cas limites, ton algorigramme fait ce que demande le cahier des charges ». Les sept substitutions sont strictement réversibles ; pas de moteur ni audio changé. Nouvelle clé officielle en lot transversal distinct conformément à la décision n°5.
