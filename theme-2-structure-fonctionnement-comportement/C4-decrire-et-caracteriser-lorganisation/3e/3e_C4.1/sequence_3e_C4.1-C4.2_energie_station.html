@@ -3944,6 +3944,21 @@ body.ms .cac-reserve{--cac-bas:84px}
         <title id="epsnT">La chaîne d'énergie de la station, avec ses deux sources</title>
         <desc id="epsnD">Chaîne horizontale, de gauche à droite. CONVERTIR (panneau solaire), ALIMENTER (régulateur de charge), DISTRIBUER (basculement), ALIMENTER (convertisseur 12 V vers 5 V), puis la carte. Sous le régulateur, STOCKER (batterie 12 V), reliée par une double flèche. Sous le basculement, ALIMENTER (alimentation secteur), qui lui envoie l'énergie du secteur. Les flèches où passe l'énergie sont pleines et orange ; les autres sont en pointillés gris. Unités : V (volts).</desc>
         <style>
+          #ep-station-nuit .ep-sansjs[hidden]{display:none!important}
+          #ep-station-nuit .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+          #ep-station-nuit .ep-sansjs h4,#ep-station-nuit .ep-sansjs h5{margin:0 0 8px;color:var(--text,#e4eaf5)}
+          #ep-station-nuit .repli-regles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:10px 0}
+          #ep-station-nuit .repli-regles>div{padding:10px;border:1px solid var(--border,#64748b);border-radius:8px}
+          #ep-station-nuit .repli-regles ol{padding-left:1.4em;margin:4px 0}
+          #ep-station-nuit .repli-defile{overflow-x:auto;margin:8px 0}
+          #ep-station-nuit .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+          #ep-station-nuit .repli-table th,#ep-station-nuit .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+          #ep-station-nuit .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+          #ep-station-nuit .repli-correction summary{cursor:pointer;font-weight:700}
+          #act1-nuit:has(#ep-station-nuit .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-station-nuit"]{display:none!important}
+          @media print{#ep-station-nuit .ep-sansjs h4,#ep-station-nuit .ep-sansjs h5{color:#000}#ep-station-nuit .repli-table th,#ep-station-nuit .repli-table td{border-color:#777}}
+          #act1-nuit:has(#ep-station-nuit .ep-sansjs:not([hidden])) > #epsnRetenir{display:none!important}
+
           #act1-nuit .ep-question-ecrite[hidden],#ep-station-nuit-attente[hidden],#epsnRetenir[hidden]{display:none!important}
           #ep-station-nuit .bl{fill:#0f2346;stroke:#f5c451;stroke-width:2}
           #ep-station-nuit .fn{fill:#f5c451;font:700 17px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
@@ -4019,7 +4034,23 @@ body.ms .cac-reserve{--cac-bas:84px}
         <path id="epsnConv" class="f on" d="M754 150H812"/><path class="flux" d="M754 150H812"/>
       <text data-legende-unites="ligne" x="480" y="419.1" text-anchor="middle" font-size="14" fill="#3d4b66">Unités : V (volts)</text></svg>
     </div></div>
-    <div class="ep-sansjs"><p>Sans le script, l'animation ne se joue pas. Fais les trois essais en suivant les flèches avec ton doigt :</p><ol><li>il fait nuit, le secteur est disponible ;</li><li>il fait nuit, le secteur est coupé ;</li><li>il fait nuit, le secteur revient.</li></ol><p>Pour chacun, écris quelle source alimente la carte.</p></div>
+    <noscript><style>#act1-nuit > .ep-question-ecrite[data-ep="ep-station-nuit"]{display:none!important} #epsnRetenir{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epsn-repli">
+      <h4>📝 Version papier — suivre la chaîne d'énergie</h4>
+      <p>Sans le script, le dessin n'évolue pas. Garde sa structure : les trajets sont les mêmes, mais la source qui alimente la carte dépend de la situation.</p>
+      <div class="repli-regles">
+        <div><h5>Trajet secteur</h5><p>Alimentation secteur (12 V) → basculement (DISTRIBUER) → convertisseur (12 V → 5 V) → carte.</p></div>
+        <div><h5>Trajet batterie</h5><p>Batterie (12 V) → régulateur de charge → basculement → convertisseur → carte.</p></div>
+      </div>
+      <p><b>Règles du modèle :</b> il fait nuit ; le panneau ne produit donc pas. Le basculement privilégie le secteur s'il est disponible, sinon choisit la batterie. La réserve initiale est de 100 %. Si la batterie alimente la carte au cours d'un essai, elle perd 3 points de pourcentage dans ce scénario. Sinon, sa réserve reste identique.</p>
+      <p>1. Recopie et complète le tableau dans l'ordre. 2. Repère le trajet de l'énergie pour chaque ligne. 3. Explique dans quel cas la réserve diminue et pourquoi la carte peut rester allumée.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Mes trois essais de nuit</caption><thead><tr><th scope="col">Secteur</th><th scope="col">Source</th><th scope="col">Réserve finale</th><th scope="col">Carte</th></tr></thead><tbody>
+      <tr><th scope="row">Disponible</th><td>……</td><td>…… %</td><td>……</td></tr>
+      <tr><th scope="row">Coupé</th><td>……</td><td>…… %</td><td>……</td></tr>
+      <tr><th scope="row">Revenu</th><td>……</td><td>…… %</td><td>……</td></tr>
+      </tbody></table></div>
+      <details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>Essai 1 : secteur, 100 %, carte allumée. Essai 2 : batterie, 97 %, carte allumée. Essai 3 : secteur, 97 %, carte allumée. Dans les trois cas, le convertisseur fournit 5 V à la carte ; seule la source change. La batterie se décharge uniquement quand le basculement la choisit.</p></details>
+    </div>
     <input type="hidden" id="ep-station-nuit-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
