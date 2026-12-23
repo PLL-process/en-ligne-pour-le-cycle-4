@@ -62,6 +62,8 @@ de lecture pure. Elle garde l'accès au texte que les sept exigent.
 
 **Douze depuis le 11/12/2026 (n°387 le 10/12, n°389 le 11/12, décisions de Pascal).** La dixième dit ce que l'élève fait du schéma ; la douzième dit d'où vient le schéma d'un réseau : du logiciel que l'élève ouvrira, capturé, et non d'un dessin qui l'imite.
 
+**Complément de la clé de voûte 15 (n°394, 23/12/2026, décision de Pascal).** Le logiciel est guidé et son accès se trouve au premier geste : URL officielle directe, visible, en nouvel onglet pour l'outil web, nom et lancement précis pour le logiciel local, fichier de départ nécessaire accessible sur le même écran sans révéler de correction. La grille complète des quinze clés est dans le skill `cadrage-cles-de-voute` ; le contrôle des accès web connus et des scénarios Onshape est `controle_acces_logiciels.py` et le rapport d'audit complète la revue humaine.
+
 ## Pilier 1 — Produire un lot pédagogique premium
 
 ### Avant de concevoir (préalables obligatoires)
