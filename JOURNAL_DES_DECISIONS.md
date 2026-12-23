@@ -48117,3 +48117,11 @@ bande ouvrait la loupe de la page ; la question disait « 14 cm » sur une image
 
 **Limites.** L'effet sur de vrais élèves reste à observer en classe. Un film pèse 4 à 6 Mo (contre 0,2 Mo avant) : il ne se télécharge qu'au clic, mais une classe entière
 qui le lance ensemble demande un réseau correct.
+
+### 23/12/2026 — Sentinelle : deux expériences papier autonomes, Chengdu et Shenzhen (n°177, n°394)
+
+**Avant.** Tri Chengdu : le tableau statique de départ était déjà réordonné et le pied annonçait le résultat ; le repli demandait de reproduire un tri à partir de ce tableau. Shenzhen : les deux verdicts du cadenas étaient directement donnés dans le texte sans script. Dans les deux séquences, la question et ses rappels dévoilaient le résultat en l'absence de JS ; l'onglet non initial de séance était masqué.
+
+**Après.** Sans JavaScript : données initiales accessibles au point d'usage, deux essais à prévoir/reconstituer sur papier, tableau de réponses vierges, justification et vérification distincte repliée. Chengdu : lundi 9 h 22, mercredi 11 h 68, vendredi 16 h 31 µg/m³, distinction tri d'une colonne et tri de lignes entières. Shenzhen : deux demandes du vélo 12 avec/sans identifiant, règle du serveur explicitée, distinction entre donnée et objet. Accès natif à chaque repli, y compris si les onglets ne répondent pas ; la scène initiale non exploitable et la question interactive anticipant les réponses sont masquées uniquement pendant le repli. En fonctionnement normal, les essais, réponses, voix, aides et démonstrations restent inchangés.
+
+**Contrôle.** Banc local statique : 6/34 avant, 34/34 après sur les deux sources et 34/34 sur les deux HTML. Les 74 blocs script des deux pages restent identiques octet pour octet ; aucun média, bloc Mission, moteur commun ni QCM modifié. Banc enseignant au même endroit que la source Chengdu, deux cadres sandbox sans autorisation de scripts pour le contrôle réel après déploiement. Aucun fonctionnement navigateur ou matériel revendiqué avant ce contrôle.
