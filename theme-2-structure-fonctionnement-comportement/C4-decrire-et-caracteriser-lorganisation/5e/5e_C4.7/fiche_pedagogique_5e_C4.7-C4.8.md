@@ -9,8 +9,8 @@
 | Thème | Thème 2 — Structure, fonctionnement, comportement |
 | Compétence parente | C4 — Décrire et caractériser l'organisation d'un OST |
 | Référentiel | BO n°9 du 29/02/2024 · codes arbitrés par `_outils/data_competences.py` (règle n°21) |
-| Domaines du socle | D2 « Les méthodes et outils pour apprendre » (coopération pilote/copilote, jeu de rôles, outils numériques) · D4 « Les systèmes naturels et les systèmes techniques » (conception-réalisation du schéma, démarche scientifique du doublon) — rattachement officiel du référentiel du dépôt. En complément, D1 « Les langages pour penser et communiquer » est réellement mobilisé (lire un schéma technique, écrire une adresse normalisée, rédiger ce qu'un test prouve) : utile pour le LSU, explicité dans la séquence |
-| CRCN | 5.1 Résoudre des problèmes techniques (niv. 2, cartouche règle n°7 en act. 5) · 5.2 Évoluer dans un environnement numérique et 2.3 Collaborer, travaillées non évaluées (binôme pilote/copilote, jeu du facteur) |
+| Domaines du socle | D2 « Les méthodes et outils pour apprendre » (coopération si travail à plusieurs, jeu de rôles, outils numériques) · D4 « Les systèmes naturels et les systèmes techniques » (conception-réalisation du schéma, démarche scientifique du doublon) — rattachement officiel du référentiel du dépôt. En complément, D1 « Les langages pour penser et communiquer » est réellement mobilisé (lire un schéma technique, écrire une adresse normalisée, rédiger ce qu'un test prouve) : utile pour le LSU, explicité dans la séquence |
+| CRCN | 5.1 Résoudre des problèmes techniques (niv. 2, cartouche règle n°7 en act. 5) · 5.2 Évoluer dans un environnement numérique et 2.3 Collaborer, travaillées non évaluées (coopération si travail à plusieurs, jeu du facteur) |
 | Logiciel embarqué | Cisco Packet Tracer **8.2** (version vérifiée en conditions réelles) — doctrine « obligatoire sur classique » |
 | Durée | 3 séances de 55 min |
 
@@ -51,7 +51,7 @@ décrire (5e, ce lot) → paramétrer une IP fixe et dépanner (4e, « SOS jardi
 S1 : jeu du facteur débranché — prénoms, doublon, enveloppe sans nom (act. 1) ; CONCEPTION guidée de son
 propre schéma (recette en 4 étapes, règle n°22) puis lecture du schéma de référence comme correction, et
 les 4 mots du réseau (act. 2). S2 : construction complète dans Packet Tracer 8.2 — guide inclusif A→H
-(règle n°20) avec figures reconstituées d'après le vrai logiciel, binômes pilote/copilote, 4 relevés 🔎 faits
+(règle n°20) avec figures reconstituées d'après le vrai logiciel, coopération si travail à plusieurs, 4 relevés 🔎 faits
 dans le logiciel, sauvegarde `reseau_5X_NOM_Prenom.pkt` (act. 3). S3 : adresses IP par l'analogie de la rue,
 table .10→.50 (act. 4) ; preuves — ping filaire vs WiFi, enveloppe du mode Simulation, « panne interdite » du
 doublon d'adresse, mini-simulateur intégré à verrou expérientiel (act. 5) ; bilan, auto-positionnement par
@@ -75,7 +75,7 @@ n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaç
 | Séance | Rôle de l'enseignant | Trace écrite attendue |
 |---|---|---|
 | S1 | Animer le jeu du facteur (prénoms, doublon, enveloppe sans nom) ; faire concevoir SON schéma avant de montrer la référence ; introduire les 4 mots du réseau par le jeu, jamais par une définition parachutée. | Le schéma du réseau conçu puis corrigé, et les 4 mots du réseau avec leur rôle. |
-| S2 | Avoir préparé les comptes Cisco AVANT la séance ; circuler pendant le guide A→H, binômes pilote/copilote à rôles tournants ; vérifier les 4 relevés 🔎 et la sauvegarde nommée. | Les 4 relevés faits dans le logiciel et le nom du fichier .pkt enregistré. |
+| S2 | Avoir préparé les comptes Cisco AVANT la séance ; circuler pendant le guide A→H, travail à plusieurs si possible, organisation libre ; vérifier les 4 relevés 🔎 et la sauvegarde nommée. | Les 4 relevés faits dans le logiciel et le nom du fichier .pkt enregistré. |
 | S3 | Dérouler l'analogie de la rue ; provoquer la « panne interdite » du doublon ; vérifier le verrou du mini-simulateur ; faire passer le billet de sortie seul et sans aide. | La table d'adresses .10 → .50, une phrase « ce que le ping prouve », et le billet de sortie. |
 
 ## Outils, versions, sécurité
@@ -94,7 +94,7 @@ facteur + schémas + mini-simulateur. En 🅱 et 🅲, aucune manipulation
 Pratique exhaustivement guidée « comme une recette » (règle n°22) : l'élève conçoit son schéma avant de
 voir la référence, et pose les appareils selon SON plan dans Packet Tracer. Guide logiciel inclusif A→H
 sans étape implicite, chaque geste illustré par une figure fidèle au logiciel
-(règle n°20) ; binômes à rôles tournants ; aides ×2 par activité ; corrections exhaustives ; exercices en
+(règle n°20) ; travail seul ou à plusieurs, organisation libre ; aides ×2 par activité ; corrections exhaustives ; exercices en
 questions à choix exclusivement (DYS), en boutons radio depuis la révision du 14/11/2026 (chaque question fausse est marquée « à revoir ») ; navigation clavier + skip-link ; reduced-motion respecté (y compris
 par l'animation du mini-simulateur) ; impression A4 ; minuteur QCM désactivable ; vocabulaire FR/EN ;
 langue calibrée 12 ans.

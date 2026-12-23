@@ -66,6 +66,9 @@ de lecture pure. Elle garde l'accès au texte que les sept exigent.
 
 **Clé de voûte 16 (n°395, décision de Pascal du 23/12/2026).** Le losange pose une question ; ses branches donnent les réponses. Dans un algorigramme pédagogique de cycle 4, chaque test binaire et toutes ses propositions sont des questions fermées terminées par « ? » (Oui/Non ou Vrai/Faux) ; les actions restent des verbes d'action. Les cases vierges, sujets officiels, syntaxes de code et branchements multiples ne sont pas altérés artificiellement. Les valeurs techniques, seuils et clés restent identiques. Précision didactique de la n°393, non une exigence de ponctuation ISO 5807. `controle_questions_losanges.py` contrôle les sources structurées connues ; revue graphique humaine et tests de cas limites obligatoires pour les autres supports.
 
+**Règle d'or n°396 (23/12/2026, décision de Pascal).** Une manipulation se réalise seul ou à plusieurs. Écrire d'abord les étapes que l'élève peut exécuter seul : lire, réaliser, observer, vérifier et garder sa preuve. Si plusieurs élèves travaillent ensemble, ils choisissent librement leur organisation pour que chacun participe, manipule, comprenne et explique. Les exemples « pilote/copilote », répartitions de tâches et relectures croisées sont facultatifs, pas une condition d'accès ou de réussite ; aucune permutation imposée. L'objectif de coopération réel (CRCN 2.3) ne s'évalue pas fictivement en solo : prévoir l'entraînement individuel distinct lorsque possible et l'observation de la coopération réelle par l'enseignant. Synchroniser textes, titres, voix, fiches, sources et rendus.
+
+
 ## Pilier 1 — Produire un lot pédagogique premium
 
 ### Avant de concevoir (préalables obligatoires)

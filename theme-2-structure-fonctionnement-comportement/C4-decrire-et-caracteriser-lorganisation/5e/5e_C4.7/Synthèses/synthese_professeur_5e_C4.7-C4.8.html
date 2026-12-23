@@ -62,7 +62,7 @@
   <p><b>5e_C4.7</b> — «&nbsp;Identifier les composants qui constituent un réseau local (terminaux, commutateurs, liaisons filaires et sans fil (WiFi)) et sa topologie.&nbsp;» → <em>concevoir son schéma, le lire, puis construire le réseau dans Packet Tracer (act. 2-3).</em></p>
   <p><b>5e_C4.8</b> — «&nbsp;Justifier la nécessité d'identifier les terminaux pour communiquer sur un réseau local (activité débranchée et vérification par un outil de simulation).&nbsp;» → <em>jeu du facteur, adressage, preuves ping/Simulation et panne du doublon (act. 1, 4, 5).</em></p>
   <h4 aria-level="3">Socle commun — domaines et composantes mobilisés</h4>
-  <p><b>D2 — Les méthodes et outils pour apprendre</b>&nbsp;: composante «&nbsp;coopération et réalisation de projets&nbsp;» (binômes pilote/copilote à rôles tournants, jeu de rôles du facteur) et composante «&nbsp;outils numériques pour échanger et communiquer&nbsp;» (le simulateur, le fichier .pkt nommé et rangé).</p>
+  <p><b>D2 — Les méthodes et outils pour apprendre</b>&nbsp;: composante «&nbsp;coopération et réalisation de projets&nbsp;» (travail à plusieurs si possible, organisation libre, jeu de rôles du facteur) et composante «&nbsp;outils numériques pour échanger et communiquer&nbsp;» (le simulateur, le fichier .pkt nommé et rangé).</p>
   <p><b>D4 — Les systèmes naturels et les systèmes techniques</b>&nbsp;: composante «&nbsp;conception, création, réalisation&nbsp;» (concevoir SON schéma puis le réaliser en simulation) et composante «&nbsp;démarches scientifiques&nbsp;» (hypothèse de départ, expérience du doublon, preuve par le ping).</p>
   <h4 aria-level="3">Et le domaine 1 du socle&nbsp;?</h4>
   <p>L'atelier mobilise aussi, en pratique, le <b>domaine 1 — Les langages
@@ -73,10 +73,7 @@
 
   <h4 aria-level="3">CRCN (cadre de référence des compétences numériques)</h4>
   <p><b>5.1 — Résoudre des problèmes techniques</b>, niveau 2 visé — repère officiel&nbsp;: «&nbsp;Identifier des problèmes techniques liés à un environnement informatique.&nbsp;» → <em>provoquer, diagnostiquer puis réparer le doublon d'adresse (act. 5, cartouche complet dans l'activité)</em>. La compétence <b>5.2 — Évoluer dans un environnement numérique</b> est travaillée (manipulation guidée du simulateur) mais non évaluée.</p>
-  <p>S'y ajoute <b>2.3 — Collaborer</b>, travaillée tout au long de l'atelier par le binôme pilote/copilote à
-  rôles tournants et par le jeu du facteur&nbsp;: produire à deux un même réseau, se relire, se corriger.
-  Elle est travaillée, non évaluée ici — mais elle prépare directement l'atelier de 4e, où le diagnostic se
-  fait à deux.</p>
+  <p>S'y ajoute <b>2.3 — Collaborer</b>, travaillée si l'élève réalise l'atelier à plusieurs : produire un réseau commun, se relire, se corriger, notamment avec le jeu du facteur. Elle n'est pas évaluée ici ; le parcours individuel reste complet.</p>
   <p style="font-size:.9em"><b>Référence normative</b>&nbsp;: programme de technologie du cycle 4, BO n°9 du 29 février 2024. <b>Codification opérationnelle</b>&nbsp;: les codes <code>5e_C4.7</code> · <code>5e_C4.8</code> sont des codes de classement <b>internes à ce dépôt</b>&nbsp;; ils ne figurent pas comme tels au BO.</p>
 </div>
 <p class="pb">Atelier réseau 5e en 3 séances de 55 min — première découverte des réseaux, Packet Tracer 8.2 embarqué en pratique guidée</p>
@@ -88,7 +85,7 @@
     <dt>5e_C4.7</dt><dd>«&nbsp;Identifier les composants qui constituent un réseau local (terminaux, commutateurs, liaisons filaires et sans fil (WiFi)) et sa topologie.&nbsp;» — travaillé aux activités 2 et 3, évalué au QCM (16 q).</dd>
     <dt>5e_C4.8</dt><dd>«&nbsp;Justifier la nécessité d'identifier les terminaux pour communiquer sur un réseau local (activité débranchée et vérification par un outil de simulation).&nbsp;» — la séquence suit LITTÉRALEMENT le libellé&nbsp;: jeu du facteur (débranché, act. 1) puis vérification Packet Tracer + mini-simulateur (act. 4-5). QCM&nbsp;: 14 q.</dd>
     <dt>Garde-fou 5e</dt><dd>vocabulaire limité à&nbsp;: terminal, commutateur, liaison filaire/sans fil, point d'accès, topologie, adresse IP (lecture «&nbsp;rue + maison&nbsp;»), SSID, ping. <b>Exclus (programme 4e/3e)&nbsp;:</b> masque de sous-réseau (montré comme «&nbsp;case qui se remplit seule&nbsp;»), passerelle, routeur, table de routage, protocole. La progressivité 5e→4e→3e du dépôt&nbsp;: décrire (5e) → paramétrer/dépanner (4e, jardin connecté) → routage Internet (3e, Sainte-Luce → New York).</dd>
-    <dt>Socle</dt><dd>D2 (méthodes, coopération pilote/copilote) · D4 (systèmes techniques).</dd>
+    <dt>Socle</dt><dd>D2 (méthodes, coopération si travail à plusieurs) · D4 (systèmes techniques).</dd>
   </dl>
 </div>
 
@@ -97,9 +94,9 @@
     <h2 style="margin-top:0">Déroulé et matériel</h2>
     <ul>
       <li><b>S1 — À quoi ressemble un réseau&nbsp;?</b> Act. 1 «&nbsp;facteur du réseau&nbsp;» (20&nbsp;min, enveloppes + cartes-prénoms)&nbsp;; act. 2 lecture du schéma topologie + les 4 mots (25&nbsp;min).</li>
-      <li><b>S2 — Construire.</b> Act. 3&nbsp;: guide A→H dans Packet Tracer 8.2, binômes pilote/copilote (échange à l'étape E), 4 relevés 🔎 faits dans le logiciel. Sauvegarde <code>reseau_5X_NOM_Prenom.pkt</code>.</li>
+      <li><b>S2 — Construire.</b> Act. 3&nbsp;: guide A→H dans Packet Tracer 8.2, travail seul ou à plusieurs, organisation libre, 4 relevés 🔎 faits dans le logiciel. Sauvegarde <code>reseau_5X_NOM_Prenom.pkt</code>.</li>
       <li><b>S3 — Identifier et prouver.</b> Act. 4 adresses (table .10→.50, 20&nbsp;min)&nbsp;; act. 5 (25&nbsp;min) ping + mode Simulation + «&nbsp;panne interdite&nbsp;» (doublon) et mini-simulateur intégré (verrou).</li>
-      <li><b>Matériel&nbsp;:</b> 1 poste/binôme avec Packet Tracer 8.2 (compte Cisco Skills for All de la classe)&nbsp;; secours sans réseau électrique&nbsp;: versions 🅰 (observation salle, ou TP sur réseau ISOLÉ à 2 PC + commutateur dédié si l'établissement en dispose) et 🅲 (jeu + schémas + mini-simulateur sur un seul poste).</li>
+      <li><b>Matériel&nbsp;:</b> 1 poste par élève ou groupe avec Packet Tracer 8.2 (compte Cisco Skills for All de la classe)&nbsp;; secours sans réseau électrique&nbsp;: versions 🅰 (observation salle, ou TP sur réseau ISOLÉ à 2 PC + commutateur dédié si l'établissement en dispose) et 🅲 (jeu + schémas + mini-simulateur sur un seul poste).</li>
     </ul>
   </div>
   <div class="bloc">
@@ -126,13 +123,13 @@
       <li>Module WiFi du portable&nbsp;: le changement ne marche que machine ÉTEINTE (bouton rond, vue de profil).</li>
       <li>SSID sensible à la casse&nbsp;: TECHNO-C4 exactement.</li>
       <li>Premier ping parfois «&nbsp;timed out&nbsp;» sur la 1ʳᵉ ligne (résolution d'adresse)&nbsp;: relancer avant de conclure à une panne.</li>
-      <li>Après la «&nbsp;panne interdite&nbsp;», vérifier que les binômes ont bien REMIS l'adresse .40 à la tablette.</li>
+      <li>Après la «&nbsp;panne interdite&nbsp;», vérifier que les élèves ont bien REMIS l'adresse .40 à la tablette.</li>
     </ul>
   </div>
   <div class="bloc">
     <h2 style="margin-top:0">Différenciation et évaluation</h2>
     <ul>
-      <li><b>Fragiles&nbsp;:</b> rôle copilote d'abord&nbsp;; aides à 2 niveaux&nbsp;; version 🅲 (le mini-simulateur suffit pour C4.8)&nbsp;; QCM en mode «&nbsp;10 questions&nbsp;».</li>
+      <li><b>Fragiles&nbsp;:</b> lecture guidée et vérification avant la manipulation&nbsp;; aides à 2 niveaux&nbsp;; version 🅲 (le mini-simulateur suffit pour C4.8)&nbsp;; QCM en mode «&nbsp;10 questions&nbsp;».</li>
       <li><b>Rapides&nbsp;:</b> Bonus outillés (réseau de la maison, IP réelle du téléphone, Filius)&nbsp;; leur confier un 2ᵉ montage avec imprimante ajoutée (6ᵉ terminal).</li>
       <li><b>Positionnement&nbsp;:</b> auto-positionnement par code en fin de séquence + bilan par compétence du QCM (report LSU direct&nbsp;: 2 familles C4.7/C4.8).</li>
       <li><b>Sommative&nbsp;:</b> à construire par l'enseignant (mêmes verbes, objet transféré — ex. le réseau du <abbr class="sigle" title="centre de documentation et d&#x27;information" tabindex="0">CDI</abbr>)&nbsp;; AUCUN corrigé sommatif dans le dépôt public.</li>

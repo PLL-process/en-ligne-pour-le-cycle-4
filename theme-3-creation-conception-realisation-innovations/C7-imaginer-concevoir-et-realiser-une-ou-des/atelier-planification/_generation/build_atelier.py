@@ -366,7 +366,7 @@ HAUT = """
 <section class="card">
   <h2>&#128173; Ton hypothèse de départ</h2>
   <p>Réponds avant de lire la suite. Personne ne te note, et tu reliras ta réponse à la fin.</p>
-  <p>Un projet dure 9 séances. Ton groupe décide de travailler deux fois plus vite sur une
+  <p>Un projet dure 9 séances. Imagine une équipe de projet qui décide de travailler deux fois plus vite sur une
   tâche&nbsp;: elle passe de 2 séances à 1.<br>
   <b>Le projet finira-t-il plus tôt&nbsp;?</b><br>
   Réponds par
@@ -708,7 +708,7 @@ P5_HTML = """
   <div class="q"><label for="p5_2">2. Même chose avec la tâche <b>D</b> (choisir le matériau)&nbsp;:
   une séance de retard. Que devient la mise en service&nbsp;?</label>
     <select id="p5_2">%(q2)s</select></div>
-  <div class="q"><label for="p5_3">3. Ton groupe est en avance sur <b>D</b> et la finit en une
+  <div class="q"><label for="p5_3">3. L’équipe du projet est en avance sur <b>D</b> et la finit en une
   demi-séance. Le projet finit-il plus tôt&nbsp;?</label>
     <select id="p5_3">%(q3)s</select></div>
   <div class="q"><label for="p5_4">4. Pourquoi <b>E</b> ne peut-elle pas commencer avant la
@@ -881,9 +881,9 @@ P4_HTML = """
 
   <h3>c) Ce que tu écris</h3>
   <p>Deux tâches de ce projet peuvent avancer <b>en même temps</b>. Nomme-les, dis <b>pourquoi</b>
-  elles le peuvent, et dis ce que ton groupe ferait concrètement de cette information — qui fait
+  elles le peuvent, et dis ce qu’une équipe de projet ferait concrètement de cette information — qui fait
   quoi, pendant que qui fait quoi.</p>
-  <textarea id="p4_para" style="min-height:110px" aria-label="Deux tâches qui peuvent avancer en même temps, pourquoi, et ce que ton groupe en ferait"></textarea>
+  <textarea id="p4_para" style="min-height:110px" aria-label="Deux tâches qui peuvent avancer en même temps, pourquoi, et ce qu’une équipe de projet en ferait"></textarea>
   <button class="btn small" data-check="3">Vérifier mon organisation</button>
   <p class="feedback" id="fb3" role="status"></p>
 
@@ -914,7 +914,7 @@ P4_HTML = """
   faire descendre les dates de proche en proche&nbsp;: chaque tâche commence après la <b>plus
   tardive</b> de celles qu'elle attend. Les tâches qui ne s'attendent pas se mènent ensemble.</p>
   <p class="saved-note"><b>Critère de réussite&nbsp;:</b> tes dates sont justes, et tu peux dire à
-  ton groupe qui travaille sur quoi <b>en même temps</b>.</p>
+  qui, dans une équipe de projet, travaille sur quoi <b>en même temps</b>.</p>
 </section>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="gp" type="button">Le logiciel — Pas à pas ›</button></p>
 </div>
@@ -1556,7 +1556,7 @@ const CHECKS = {
     else if(!datesOk) extra=" "+pl(rd.total-rd.ok,"date ne tombe","dates ne tombent")+" pas juste. Reprends de proche en proche : chaque tâche commence après la PLUS TARDIVE de celles qu'elle attend — pas après la première.";
     else if(!ecritOk){
       extra=" Ton texte doit NOMMER les deux tâches, dire POURQUOI elles peuvent avancer ensemble, et dire qui ferait quoi pendant ce temps.";
-      if(nomme && pourquoi && !groupe) extra=" Il manque la décision : concrètement, dans ton groupe, qui travaille sur l'une pendant que qui travaille sur l'autre ?";
+      if(nomme && pourquoi && !groupe) extra=" Il manque la décision : concrètement, dans l’équipe du projet, qui travaille sur l'une pendant que qui travaille sur l'autre ?";
     } else extra=" ✅ Tu ne lis pas seulement le planning : tu en tires une décision d'équipe.";
     return {score:r.ok, total:r.total, extra:extra, valide: antsOk && datesOk && r.ok>=r.total-1 && ecritOk};
   },

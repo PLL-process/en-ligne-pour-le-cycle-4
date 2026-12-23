@@ -1,6 +1,6 @@
 ---
 name: cadrage-cles-de-voute
-description: Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les seize clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, la n°378 « Moins à lire, plus à voir et à entendre » (en essai depuis le 05/12/2026), la n°385 « L’algorigramme se travaille là où la consigne se lit », la n°386 « Le schéma est la question, le jumeau la met à l'essai », la n°387 « Une animation parle » la n°389 « Un réseau se montre tel que Packet Tracer le dessine », la n°391 « Une question par écran : séquences et TP en mode mission », la n°392 « Les numéros d'un film se touchent » la n°394 « La correction démontre, le logiciel est guidé » et la n°395 « Le losange pose une question »), une checklist de vingt-six questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe.
+description: Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les seize clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, la n°378 « Moins à lire, plus à voir et à entendre » (en essai depuis le 05/12/2026), la n°385 « L’algorigramme se travaille là où la consigne se lit », la n°386 « Le schéma est la question, le jumeau la met à l'essai », la n°387 « Une animation parle » la n°389 « Un réseau se montre tel que Packet Tracer le dessine », la n°391 « Une question par écran : séquences et TP en mode mission », la n°392 « Les numéros d'un film se touchent » la n°394 « La correction démontre, le logiciel est guidé » et la n°395 « Le losange pose une question »), une checklist de vingt-sept questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe.
 ---
 
 # Cadrer, puis auditer, avec seize clés de voûte
@@ -87,7 +87,7 @@ question 18 ci-dessous.
 Ajouter le critère de recette demandé par Pascal (« avec 6 justes et 2 blancs, la page affiche… »). Sans critère, on
 ne sait pas quand c'est fini.
 
-## 2. Avant de valider : vingt-six questions
+## 2. Avant de valider : vingt-sept questions
 
 Chacune se répond par un nombre ou un oui/non constaté.
 
@@ -130,6 +130,12 @@ Chacune se répond par un nombre ou un oui/non constaté.
 26. Chaque losange binaire et toutes ses étiquettes (bonnes **et** fausses) sont-ils des questions fermées, lisibles dans le
     dessin, avec des sorties Oui/Non ou Vrai/Faux explicites, sans modification des valeurs logiques ni indice typographique
     de la réponse ? (n°395 ; `controle_questions_losanges.py` + revue humaine SVG, autres moteurs et sujets de référence).
+
+27. Une consigne de manipulation reste-t-elle entièrement réalisable seul ? Si plusieurs élèves travaillent ensemble,
+    leur organisation est-elle libre, chacun manipulant, observant, justifiant et vérifiant, sans rôle ou permutation
+    imposés ? Les preuves sont-elles individuelles ou explicitement attribuables ? Si la coopération elle-même est un
+    objectif, l'activité indique-t-elle une alternative d'entraînement seul et distingue-t-elle la preuve de collaboration
+    effective ? (n°396, complément aux clés 4 et 7 ; relecture des consignes, titres d'étapes, voix et fiches professeur).
 
 ## 3. Noter sur 100
 

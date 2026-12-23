@@ -121,8 +121,7 @@ au-delà desquels l'inclinaison de la station fausse la mesure de direction du v
    valeurs en traction, laisser désigner la barre pleine acier, puis basculer le banc en
    flexion. La surprise est le levier pédagogique.
 2. **Activité 2 — l'écriture.** Le vérificateur juge les six décisions et compte les lignes ;
-   **il ne juge pas le texte**, et la page l'écrit à l'élève. C'est la relecture croisée en
-   binôme, avec sa grille de 7 critères, qui porte l'évaluation du protocole rédigé.
+   **il ne juge pas le texte**, et la page l'écrit à l'élève. C'est la relecture avec la grille de 7 critères qui soutient l'évaluation du protocole rédigé. L'élève seul utilise la même grille ; le professeur juge le protocole.
 3. **Activité 5 — les 1,1 mm.** La question la plus difficile : refuser un candidat pour
    1,1 mm suppose une incertitude annoncée. La bonne réponse n'est ni « on accepte » ni
    « on refuse » sèchement, mais « on refuse en l'état, et mon protocole était incomplet ».

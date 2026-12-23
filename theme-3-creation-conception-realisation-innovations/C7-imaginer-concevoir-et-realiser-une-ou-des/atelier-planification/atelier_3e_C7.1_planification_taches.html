@@ -1975,7 +1975,7 @@ perdu — un second clic ramène tout.</p>
 <section class="card">
   <h2>&#128173; Ton hypothèse de départ</h2>
   <p>Réponds avant de lire la suite. Personne ne te note, et tu reliras ta réponse à la fin.</p>
-  <p>Un projet dure 9 séances. Ton groupe décide de travailler deux fois plus vite sur une
+  <p>Un projet dure 9 séances. Imagine une équipe de projet qui décide de travailler deux fois plus vite sur une
   tâche&nbsp;: elle passe de 2 séances à 1.<br>
   <b>Le projet finira-t-il plus tôt&nbsp;?</b><br>
   Réponds par
@@ -2670,7 +2670,7 @@ const CHECKS = {
     else if(!datesOk) extra=" "+pl(rd.total-rd.ok,"date ne tombe","dates ne tombent")+" pas juste. Reprends de proche en proche : chaque tâche commence après la PLUS TARDIVE de celles qu'elle attend — pas après la première.";
     else if(!ecritOk){
       extra=" Ton texte doit NOMMER les deux tâches, dire POURQUOI elles peuvent avancer ensemble, et dire qui ferait quoi pendant ce temps.";
-      if(nomme && pourquoi && !groupe) extra=" Il manque la décision : concrètement, dans ton groupe, qui travaille sur l'une pendant que qui travaille sur l'autre ?";
+      if(nomme && pourquoi && !groupe) extra=" Il manque la décision : concrètement, dans l’équipe du projet, qui travaille sur l'une pendant que qui travaille sur l'autre ?";
     } else extra=" ✅ Tu ne lis pas seulement le planning : tu en tires une décision d'équipe.";
     return {score:r.ok, total:r.total, extra:extra, valide: antsOk && datesOk && r.ok>=r.total-1 && ecritOk};
   },
