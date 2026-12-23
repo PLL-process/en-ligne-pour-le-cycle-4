@@ -41,7 +41,78 @@
       </g>
     </svg>
   </div>
-  <p class="ep-sansjs">Sans le script, les vues ne changent pas. De face, l'ancien point (Ø10) et la calotte (Ø10,54) sont deux ronds presque pareils. En coupe, les deux creux descendent de 1,5&nbsp;mm : fond plat à gauche, fond rond à droite.</p>
+  <style>
+    #ep-de-coupe .ep-sansjs[hidden]{display:none!important}
+    #ep-de-coupe .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+    #ep-de-coupe .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+    #ep-de-coupe .repli-correction{margin:12px 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+    #ep-de-coupe .repli-correction summary{cursor:pointer;font-weight:700}
+    #ep-de-coupe:has(.ep-sansjs:not([hidden])) .ep-scene{display:none!important}
+    @media print{#ep-de-coupe .ep-sansjs h4{color:#000}}
+  </style>
+  <noscript><style>#ep-de-coupe .ep-scene{display:none!important}</style></noscript>
+  <div class="ep-sansjs" id="replidc">
+    <h4>📝 Version sans script — préparer la coupe</h4>
+    <p>Observe d'abord les deux vues de face, à la même échelle. Prévois si une vue de face suffit pour distinguer la forme des fonds.</p>
+    <svg viewBox="0 0 300 192" role="img" aria-labelledby="replidcfT replidcfD" data-loupe="non" style="display:block;width:100%;height:auto;max-width:520px;margin:10px auto">
+      <title id="replidcfT">Les deux points du dé vus de face</title>
+      <desc id="replidcfD">Deux cercles à la même échelle, ancien point de diamètre 10 mm à gauche, calotte de diamètre 10,54 mm à droite.</desc>
+      <style>
+        #ep-de-coupe .t{fill:#e4eaf5;font:700 15px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+        #ep-de-coupe .c{fill:#ffd66b;font:700 15px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+        #ep-de-coupe .matiere{fill:#1d3b6e;stroke:#9bbefc;stroke-width:2}
+        #ep-de-coupe .cote{stroke:#ffd66b;stroke-width:2;fill:none}
+        #ep-de-coupe .fond{stroke:#ffb454;stroke-width:5;fill:none;stroke-linecap:round}
+        #ep-de-coupe .plan{stroke:#ff7b88;stroke-width:2.5;stroke-dasharray:8 5}
+        @media print{#ep-de-coupe .t{fill:#000}#ep-de-coupe .c{fill:#7a5200}#ep-de-coupe .matiere{fill:#dfe7f3;stroke:#1d4e89}#ep-de-coupe .cote{stroke:#7a5200}}
+      </style>
+      <defs>
+        <radialGradient id="replidcfCuillere" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1b3f75"/><stop offset="1" stop-color="#0f2a55"/></radialGradient>
+        <marker id="replidcfP" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffd66b"/></marker>
+      </defs>
+      <!-- 12 unités = 1 mm. Ancien point : Ø10, 1,5 de profondeur. Calotte : bille Ø20 centrée 8,5 au-dessus de la face → Ø10,54. -->
+      <text class="t" x="78" y="18">ancien point</text><text class="t" x="222" y="18">la calotte</text>
+      <g id="replidcfFace">
+        <circle cx="78" cy="100" r="60" fill="#0f2a55" stroke="#9bbefc" stroke-width="2.5"/>
+        <circle cx="222" cy="100" r="63.2" fill="url(#replidcfCuillere)" stroke="#9bbefc" stroke-width="2"/>
+        <text class="t" x="78" y="186">Ø10</text><text class="t" x="222" y="186">Ø10,54</text>
+        </g>
+      </svg>
+    <details class="repli-correction"><summary>🔍 Observer les deux points en coupe — après ta prévision</summary><svg viewBox="0 0 300 192" role="img" aria-labelledby="replidccT replidccD" data-loupe="non" style="display:block;width:100%;height:auto;max-width:520px;margin:10px auto">
+      <title id="replidccT">Comparaison en coupe des deux points du dé</title>
+      <desc id="replidccD">Les deux creux ont 1,5 mm de profondeur, fond plat à gauche et rond à droite.</desc>
+      <style>
+        #ep-de-coupe .t{fill:#e4eaf5;font:700 15px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+        #ep-de-coupe .c{fill:#ffd66b;font:700 15px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+        #ep-de-coupe .matiere{fill:#1d3b6e;stroke:#9bbefc;stroke-width:2}
+        #ep-de-coupe .cote{stroke:#ffd66b;stroke-width:2;fill:none}
+        #ep-de-coupe .fond{stroke:#ffb454;stroke-width:5;fill:none;stroke-linecap:round}
+        #ep-de-coupe .plan{stroke:#ff7b88;stroke-width:2.5;stroke-dasharray:8 5}
+        @media print{#ep-de-coupe .t{fill:#000}#ep-de-coupe .c{fill:#7a5200}#ep-de-coupe .matiere{fill:#dfe7f3;stroke:#1d4e89}#ep-de-coupe .cote{stroke:#7a5200}}
+      </style>
+      <defs>
+        <radialGradient id="replidccCuillere" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1b3f75"/><stop offset="1" stop-color="#0f2a55"/></radialGradient>
+        <marker id="replidccP" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffd66b"/></marker>
+      </defs>
+      <!-- 12 unités = 1 mm. Ancien point : Ø10, 1,5 de profondeur. Calotte : bille Ø20 centrée 8,5 au-dessus de la face → Ø10,54. -->
+      <text class="t" x="78" y="18">ancien point</text><text class="t" x="222" y="18">la calotte</text>
+      <g id="replidccCoupe">
+        <path class="matiere" d="M6 70H18V88H138V70H158.8A120 120 0 0 0 285.2 70H294V140H6Z"/>
+        <path class="cote" d="M18 52H138M158.8 52H285.2" marker-start="url(#replidccP)" marker-end="url(#replidccP)"/>
+        <text class="t" x="78" y="44">Ø10</text><text class="t" x="222" y="44">Ø10,54</text>
+        <g id="replidccProf">
+          <line class="cote" x1="78" y1="71" x2="78" y2="87" marker-start="url(#replidccP)" marker-end="url(#replidccP)"/>
+          <line class="cote" x1="222" y1="71" x2="222" y2="87" marker-start="url(#replidccP)" marker-end="url(#replidccP)"/>
+          <text class="c" x="78" y="162">1,5 mm</text><text class="c" x="222" y="162">1,5 mm</text>
+        </g>
+        <g id="replidccFond">
+          <path class="fond" d="M20 88H136"/><path class="fond" d="M161 71.6A120 120 0 0 0 283 71.6"/>
+          <text class="t" x="78" y="186">fond plat</text><text class="t" x="222" y="186">fond rond</text>
+        </g>
+      </g>
+    </svg><p>Le fond et la profondeur s’observent en coupe : à toi de retrouver ces mesures dans Onshape avec les étapes qui suivent.</p></details>
+    <p><b>Le geste de TP reste le même :</b> utilise « Voir en coupe » dans Onshape avec le guide ci-dessous. Cette préparation est disponible sans script ; Onshape exige une connexion Internet.</p>
+  </div>
   <input type="hidden" id="ep-de-coupe-memoire" data-ep-memoire>
   <div class="ep-panneau"></div>
 </figure>

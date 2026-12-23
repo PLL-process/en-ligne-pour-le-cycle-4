@@ -55,7 +55,53 @@
       #ep-socle-volume .epsv-loupe-titre{margin:8px 0 4px;font-weight:700}
     </style>
   </div>
-  <p class="ep-sansjs">Sans le script, les essais ne se jouent pas. La pointe du dé s'enfonce de 5&nbsp;mm dans le socle. Outil le dé, cible le socle : le socle perd la zone commune et garde un creux. Outil le socle, cible le dé : c'est la pointe du dé qui disparaît. Avec un décalage de 0,25&nbsp;mm, le creux s'élargit de 0,25&nbsp;mm tout autour ; le dé garde sa taille.</p>
+  <style>
+    #ep-socle-volume .ep-sansjs[hidden]{display:none!important}
+    #ep-socle-volume .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+    #ep-socle-volume .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+    #ep-socle-volume .repli-correction{margin:12px 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+    #ep-socle-volume .repli-correction summary{cursor:pointer;font-weight:700}
+    #ep-socle-volume:has(.ep-sansjs:not([hidden])) .ep-scene{display:none!important}
+    @media print{#ep-socle-volume .ep-sansjs h4{color:#000}}
+  </style>
+  <noscript><style>#ep-socle-volume .ep-scene{display:none!important}</style></noscript>
+  <div class="ep-sansjs" id="replisv">
+    <h4>📝 Version sans script — préparer le Booléen</h4>
+    <p>Repère la zone commune hachurée : la pointe du dé pénètre de 5 mm dans le socle. L’outil sert à découper, la cible est la forme que l’on modifie.</p>
+    <svg viewBox="0 0 300 230" role="img" aria-labelledby="replisvT replisvD" data-loupe="non" style="display:block;width:100%;height:auto;max-width:520px;margin:10px auto">
+      <title id="replisvT">Zone commune du dé et du socle</title>
+      <desc id="replisvD">Vue en coupe de la pointe du dé qui pénètre de 5 mm sous la face supérieure du socle. La zone commune aux deux volumes est hachurée.</desc>
+      <style>
+        #ep-socle-volume .t{fill:#e4eaf5;font:700 16px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+        #ep-socle-volume .de{fill:#8a6a1e;stroke:#ffd66b;stroke-width:2}
+        #ep-socle-volume .socle{fill:#3a4566;stroke:#c9d3ee;stroke-width:2}
+        #ep-socle-volume .zone{fill:url(#replisvH);stroke:#ff7b88;stroke-width:2.5}
+        #ep-socle-volume .cadre{fill:none;stroke:#9bbefc;stroke-width:1.5}
+        @media print{#ep-socle-volume .t{fill:#000}#ep-socle-volume .de{fill:#f3e3b5;stroke:#7a5200}#ep-socle-volume .socle{fill:#dde3ef;stroke:#333}}
+      </style>
+      <defs>
+        <clipPath id="replisvFenetre"><rect x="8" y="8" width="284" height="214"/></clipPath>
+        <pattern id="replisvH" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="rgba(255,123,136,.25)"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ff7b88" stroke-width="2.5"/></pattern>
+      </defs>
+      <!-- 9 unités = 1 mm. Coupe par le plan de symétrie qui contient la grande diagonale : demi-angle 39,2°, pointe arrondie
+           de rayon Rde = C/φ⁴ ≈ 8,03 mm, enfoncée de 5 mm (penetr) sous le dessus du socle (y = 130). Ouverture ≈ 15,8 mm.
+           Dessin simplifié : la vraie empreinte porte aussi les arrondis des trois arêtes. -->
+      <g clip-path="url(#replisvFenetre)">
+        <path id="replisvSocle" class="socle" d="M8 130H292V222H8Z"/>
+        <g id="replisvDe">
+          <path id="replisvDeForme" class="de" d="M-35.3 -10.0 L94.1 148.5 A72.2 72.2 0 0 0 205.9 148.5 L335.3 -10.0 Z"/>
+        </g>
+        <!-- l'étiquette ne monte pas avec le dé : à y = 62, elle reste dans sa matière, soulevé ou non -->
+        <text id="replisvDeNom" class="t" x="150" y="62">Dé</text>
+        <path id="replisvZone" class="zone" d="M79.0 130.0 L94.1 148.5 A72.2 72.2 0 0 0 205.9 148.5 L221.0 130.0 Z"/>
+        <text id="replisvSoNom" class="t" x="150" y="206">Socle</text>
+      </g>
+      <rect class="cadre" x="8" y="8" width="284" height="214" rx="4"/>
+    </svg>
+    <p>Prévois ce qui restera si le dé est l’outil et le socle la cible, puis si tu inverses ces deux rôles. Prévois ensuite l’effet d’un jeu de 0,25 mm autour du creux.</p>
+    <details class="repli-correction"><summary>🔍 Vérifier tes prévisions — après le geste</summary><p>Outil dé, cible socle : le socle perd la zone commune, le dé est conservé si « Conserver les outils » est coché. Outil socle, cible dé : c’est la pointe du dé qui disparaît, le socle reste plein. Avec le dé comme outil, un décalage de 0,25 mm élargit le creux d'autant tout autour ; le dé final garde ses dimensions.</p></details>
+    <p><b>Le geste de TP reste le même :</b> réalise le Booléen puis vérifie la zone commune et le jeu dans Onshape avec les étapes qui suivent. Cette préparation est disponible sans script ; Onshape exige une connexion Internet.</p>
+  </div>
   <input type="hidden" id="ep-socle-volume-memoire" data-ep-memoire>
   <div class="ep-panneau"></div>
 </figure>
