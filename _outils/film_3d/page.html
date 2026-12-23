@@ -15,12 +15,12 @@ const OBTURATEUR = 0.55 / IPS;                                                  
 function gros(u) { if (!A) return; const m = (a, b) => a.map((x, i) => K.mix(x, b[i], u)); if (A.oeil) { S.oeil.set(...m(A.oeil, A.oeil2 || A.oeil)); S.vise.set(...m(A.vise, A.vise2 || A.vise)); } S.champ = K.mix(A.champ || S.champ, A.champ2 || A.champ || S.champ, u); S.ouverture = A.ouverture || 0; }
 /* l'instant t de la vidéo : k = -0,5 … 0,5 déplace le film d'un demi-obturateur (flou de mouvement) */
 function instant(t) { const dans = t < D0, v = dans ? (A.vitesse ?? 0.5) : TEMPO, f = dans ? A.de + t * v : (t - D0) * TEMPO, u = dans ? t / D0 : 0;
-  return { dans, f, poser: (k) => { S.ouverture = 0; S.nette = null; film.maj(f + k * OBTURATEUR * v); if (dans) gros(u + k * OBTURATEUR / D0); } }; }
+  return { dans, f, poser: (k) => { S.ouverture = 0; S.nette = null; S.loupe = null; film.maj(f + k * OBTURATEUR * v); if (dans) { gros(u + k * OBTURATEUR / D0); S.loupe = null; } } }; }
 function dessus(t, i) { g.globalAlpha = 1; E.pastilles.length = 0; if (!i.dans && film.dessus) film.dessus(i.f); window.PASTILLES = E.pastilles.slice();
   if (D0) { const c = K.borne(1 - Math.abs(t - D0) / 0.14) * 0.85; if (c > 0) { g.globalAlpha = c; g.fillStyle = '#050f24'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; } } }   // la coupe
 window.image = (t) => { const i = instant(t); S.dessiner(i.poser, i.dans ? Math.max(9, PASSES) : PASSES); i.poser(0); S.cadrer(); S.sc.updateMatrixWorld(true);
   g.clearRect(0, 0, W, H); g.globalAlpha = 1; g.drawImage(gl, 0, 0); dessus(t, i); return cv.toDataURL('image/jpeg', 0.94).slice(23); };
-if (PONT) { const P = (await import('/pont.js')).pont(S, W, H); g.imageSmoothingQuality = 'high';       // pour realiste.py : la scène en nombres, et le calque des effets
+if (PONT) { S.pont = true; const P = (await import('/pont.js')).pont(S, W, H); g.imageSmoothingQuality = 'high';       // pour realiste.py : la scène en nombres, et le calque des effets
   window.etat = (t) => P.etat(instant(t).poser, 0.5);
   window.calque = (t) => { const i = instant(t); i.poser(0); S.cadrer(); S.sc.updateMatrixWorld(true); g.clearRect(0, 0, W, H); if (P.calque()) g.drawImage(gl, 0, 0, W, H); dessus(t, i); return cv.toDataURL('image/png').slice(22); };
   window.decor = spec.decor || {}; }

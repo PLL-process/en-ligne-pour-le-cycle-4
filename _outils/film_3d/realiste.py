@@ -221,7 +221,7 @@ def tisser(m, d):
             except Exception: pass
         ombre_claire(A)
     elif g == "eau":                                                    # l'eau n'est presque pas bleue : juste une pointe, pour qu'on la reconnaisse
-        x = A.melange("MIX", 0.3); x.inputs[6].default_value = (0.93, 0.97, 1.0, 1); A.l(*couleur, x, 7); A.l(x, 2, b, "Base Color"); E["Transmission Weight"].default_value = 0.92; E["Roughness"].default_value = 0.02; E["IOR"].default_value = 1.33
+        x = A.melange("MIX", d.get("teinte", 0.3)); x.inputs[6].default_value = (0.93, 0.97, 1.0, 1); A.l(*couleur, x, 7); A.l(x, 2, b, "Base Color"); E["Transmission Weight"].default_value = 0.92; E["Roughness"].default_value = 0.02; E["IOR"].default_value = 1.33
         f = A.maison("usure", 1.6); A.l(A.relief(f, 0, 0.15, 0.02), 0, b, "Normal"); ombre_claire(A)
     elif g == "asphalte":                                               # le bitume : un grain serré, des plaques un peu plus claires, aucun reflet
         n, f = A.maison("usure", 60.0), A.maison("sable", 1.6); x = A.melange("MULTIPLY", 1.0); A.l(*couleur, x, 6); A.l(A.etale(n, 0, 0.8, 1.2), 0, x, 7); y = A.melange("MULTIPLY", 1.0); A.l(x, 2, y, 6); A.l(A.etale(f, 0, 0.55, 1.5, 0.2, 0.8), 0, y, 7); A.l(y, 2, b, "Base Color")
@@ -231,6 +231,7 @@ def tisser(m, d):
         c, r = A.n("ShaderNodeTexImage", image=image(D / "grass-color.jpg")), A.n("ShaderNodeTexImage", image=image(D / "grass-normal.jpg", False)); A.l(mp, 0, c, 0); A.l(mp, 0, r, 0); n = A.maison("usure", 300.0); x = A.melange("MULTIPLY", 1.0); A.l(c, 0, x, 6); A.l(A.etale(n, 0, 0.72, 1.25), 0, x, 7); A.l(x, 2, b, "Base Color"); E["Roughness"].default_value = 0.95; A.l(A.relief(r, 0, 0.8, 0.3), 0, b, "Normal")
     elif g in ("bois", "terre", "carton", "tissu", "beton"):
         doss, t, nf = {"bois": ("Wood027_2K-JPG", 7.0, 0.8), "terre": ("forrest_ground_03_2k_jpg", 9.0, 1.4), "carton": ("ambientcg512", 5.0, 0.35), "tissu": ("Fabric026_2K-JPG", 4.0, 0.8), "beton": ("sandstone_cracks_2k_jpg", 14.0, 0.5)}[g]
+        doss, t = d.get("photo", doss), d.get("pas", t)
         if g == "carton":
             D = ACTIFS / "textures/ambientcg512"; mp = A.n("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / (t * ECH),) * 3; A.l(A.co, "Object", mp, 0)
             ph = {}
@@ -256,9 +257,15 @@ def tisser(m, d):
     elif g == "pcb":
         n = grand(); A.l(A.etale(n, 0, 0.26, 0.4), 0, b, "Roughness"); A.l(*couleur, b, "Base Color"); E["Coat Weight"].default_value = 0.4
         if carte: A.l(A.relief(carte, 0, 0.12, 0.004), 0, b, "Normal")
+    elif g == "feuille":                                                # une nervure claire, des côtés, et la lumière qui la traverse
+        uv = A.n("ShaderNodeSeparateXYZ"); A.l(A.co, "UV", uv, 0); v = A.n("ShaderNodeMath", operation="ABSOLUTE"); A.l(uv, 1, v, 0)
+        s1 = A.n("ShaderNodeMath", operation="MULTIPLY_ADD"); A.l(v, 0, s1, 0); s1.inputs[1].default_value = -0.16; A.l(uv, 0, s1, 2); s2 = A.n("ShaderNodeMath", operation="MULTIPLY"); A.l(s1, 0, s2, 0); s2.inputs[1].default_value = 7 * 2 * math.pi; s3 = A.n("ShaderNodeMath", operation="SINE"); A.l(s2, 0, s3, 0)
+        ner = A.n("ShaderNodeMath", operation="MAXIMUM"); A.l(A.etale(s3, 0, 0.0, 0.5, 0.9, 1.0), 0, ner, 0); A.l(A.etale(v, 0, 1.0, 0.0, 0.02, 0.07), 0, ner, 1)
+        n = A.maison("usure", 1.2); x = A.melange("MULTIPLY", 1.0); A.l(*couleur, x, 6); A.l(A.etale(n, 0, 0.72, 1.25), 0, x, 7); y = A.melange("MIX"); q = A.n("ShaderNodeMath", operation="MULTIPLY"); A.l(ner, 0, q, 0); q.inputs[1].default_value = 0.3; A.l(q, 0, y, 0); A.l(x, 2, y, 6); y.inputs[7].default_value = (0.62, 0.72, 0.36, 1); A.l(y, 2, b, "Base Color")
+        E["Roughness"].default_value = 0.42; A.l(A.relief(ner, 0, 0.35, 0.01), 0, b, "Normal"); tr, mx = A.n("ShaderNodeBsdfTranslucent"), A.n("ShaderNodeMixShader"); cl = A.melange("MULTIPLY", 1.0); A.l(y, 2, cl, 6); cl.inputs[7].default_value = (1.5, 1.6, 0.7, 1); A.l(cl, 2, tr, 0); mx.inputs[0].default_value = 0.38; A.l(A.b, 0, mx, 1); A.l(tr, 0, mx, 2); A.l(mx, 0, A.fin, "Surface")
     elif g == "peau":                                                   # la lumière entre un peu dans la peau : sans cela, un visage paraît en plastique
         A.l(*couleur, b, "Base Color"); E["Subsurface Weight"].default_value = 0.16; E["Subsurface Radius"].default_value = (1.0, 0.35, 0.2); E["Subsurface Scale"].default_value = 0.25 * ECH; E["Roughness"].default_value = 0.52; E["Specular IOR Level"].default_value = 0.4
-    else:                                                               # meuble, objet à images, matière simple
+    else:                                                               # meuble, objet à images, autocollant, matière simple
         A.l(*couleur, b, "Base Color")
         for q, port, canal in (("rug", "Roughness", 1), ("met", "Metallic", 2)):
             t = tex(A, d, q)
@@ -268,6 +275,7 @@ def tisser(m, d):
     if t: nm = A.n("ShaderNodeNormalMap"); A.l(t, 0, nm, "Color"); A.l(nm, 0, b, "Normal")
     if d.get("ta") and carte:                                           # cheveux, cils : la photo dit où c'est transparent
         q = A.n("ShaderNodeMath", operation="MULTIPLY", name="OP"); A.l(carte, 1, q, 0); q.inputs[1].default_value = d["o"]; A.l(q, 0, b, "Alpha")
+        if d.get("vc"): s_ = A.n("ShaderNodeMath", operation="MULTIPLY"); v_ = A.n("ShaderNodeVertexColor", layer_name="Col"); A.l(q, 0, s_, 0); A.l(v_, 1, s_, 1); A.l(s_, 0, b, "Alpha")          # la craquelure s'efface quand la terre boit
     if d.get("cul"):                                                    # surface ouverte : on ne la voit que d'un côté
         geo, tr, mx = A.n("ShaderNodeNewGeometry"), A.n("ShaderNodeBsdfTransparent"), A.n("ShaderNodeMixShader"); v = [A.b, tr] if d["cul"] > 0 else [tr, A.b]
         A.l(geo, "Backfacing", mx, 0); A.l(v[0], 0, mx, 1); A.l(v[1], 0, mx, 2); A.l(mx, 0, A.fin, "Surface")
@@ -280,7 +288,7 @@ def regler(m, d):
     t = m.node_tree.nodes
     t["C"].outputs[0].default_value = (*d["c"], 1)
     b = t["B"].inputs
-    if not b["Alpha"].is_linked: b["Alpha"].default_value = d["o"] if d["genre"] not in ("verre", "coque", "eau") else 1.0
+    if not b["Alpha"].is_linked: b["Alpha"].default_value = d["o"] if d["genre"] not in ("verre", "coque", "eau") else d.get("vk", 1.0)
     if "OP" in t: t["OP"].inputs[1].default_value = d["o"]
     if d["genre"] in ("ecran", "lumiere"): return
     e = d.get("e") or [0, 0, 0]
@@ -294,21 +302,21 @@ MATS = {}
 
 def matiere(k, d):
     vieux = MATS.get(k)
-    sig = json.dumps({q: v for q, v in d.items() if q not in ("c", "e", "o")}, sort_keys=True)
+    sig = json.dumps({q: v for q, v in d.items() if q not in ("c", "e", "o", "vk")}, sort_keys=True)
     if vieux and vieux[1] == sig:
         regler(vieux[0], d)
         return
-    if vieux and "i_map" in d and json.dumps({q: v for q, v in d.items() if q not in ("c", "e", "o", "i_map")}, sort_keys=True) == vieux[2]:      # l'écran a changé d'image
+    if vieux and "i_map" in d and json.dumps({q: v for q, v in d.items() if q not in ("c", "e", "o", "vk", "i_map")}, sort_keys=True) == vieux[2]:      # l'écran a changé d'image
         q = d["i_map"]; vieux[0].node_tree.nodes["I_map"].image = image(PONT / "images" / ("%s_%s.png" % (q["i"], q["v"])), bool(q["srgb"])); regler(vieux[0], d); vieux[1] = sig
         return
     m = vieux[0] if vieux else bpy.data.materials.new(k)
     tisser(m, d)
-    MATS[k] = [m, sig, json.dumps({q: v for q, v in d.items() if q not in ("c", "e", "o", "i_map")}, sort_keys=True)]
+    MATS[k] = [m, sig, json.dumps({q: v for q, v in d.items() if q not in ("c", "e", "o", "vk", "i_map")}, sort_keys=True)]
 
 
 # ───────────── les formes ─────────────
 lire = lambda s, t, n=None: None if s is None else (np.frombuffer(base64.b64decode(s), dtype=t) if n is None else np.frombuffer(base64.b64decode(s), dtype=t).reshape(-1, n))
-FORMES, OBJ, BRUT, CHAIR, OS = {}, {}, {}, {}, {}
+FORMES, OBJ, BRUT, CHAIR, OS, FORMABLE = {}, {}, {}, {}, {}, {}
 
 
 def maillage(nom, pos, nor, uv, idx, gr=None, col=None):
@@ -319,7 +327,7 @@ def maillage(nom, pos, nor, uv, idx, gr=None, col=None):
     me.polygons.add(n); me.polygons.foreach_set("loop_start", np.arange(0, n * 3, 3, dtype=np.int32))
     if gr is not None: me.polygons.foreach_set("material_index", gr)
     if uv is not None: me.uv_layers.new(name="UVMap").data.foreach_set("uv", uv[idx.ravel()].astype(np.float32).ravel())
-    if col is not None: me.color_attributes.new(name="Col", type="FLOAT_COLOR", domain="POINT").data.foreach_set("color", np.c_[col, np.ones(len(col))].astype(np.float32).ravel())
+    if col is not None: me.color_attributes.new(name="Col", type="FLOAT_COLOR", domain="POINT").data.foreach_set("color", (col if col.shape[1] == 4 else np.c_[col, np.ones(len(col))]).astype(np.float32).ravel())
     me.update(calc_edges=True)
     if nor is not None and len(nor) == len(pos):
         L = np.linalg.norm(nor, axis=1, keepdims=True); me.normals_split_custom_set_from_vertices((nor / np.maximum(L, 1e-9)).astype(np.float32))
@@ -327,13 +335,14 @@ def maillage(nom, pos, nor, uv, idx, gr=None, col=None):
 
 
 def forme(k, d):
-    pos, nor, uv, col = lire(d["p"], np.float32, 3), lire(d["n"], np.float32, 3), lire(d["u"], np.float32, 2), lire(d.get("c"), np.float32, 3)
+    pos, nor, uv, col = lire(d["p"], np.float32, 3), lire(d["n"], np.float32, 3), lire(d["u"], np.float32, 2), lire(d.get("c"), np.float32, d.get("cn", 3))
     idx = lire(d["i"], np.uint32, 3) if d["i"] else np.arange(len(pos), dtype=np.uint32).reshape(-1, 3)
     gr = None
     if d.get("gr"):
         gr = np.zeros(len(idx), dtype=np.int32)
         for a0, n, mi in d["gr"]: gr[a0 // 3:(a0 + n) // 3] = mi or 0
     BRUT[k] = (pos, nor, uv, idx, gr, col)
+    if d.get("mp"): FORMABLE[k] = [(lire(p_, np.float32, 3) - pos, lire(n_, np.float32, 3) - nor) for p_, n_ in zip(d["mp"], d["mn"])]
     if d.get("si"): CHAIR[k] = (np.c_[pos, np.ones(len(pos), np.float32)], nor, lire(d["si"], np.uint16, 4).astype(np.int64), lire(d["sw"], np.float32, 4))
     vieux = FORMES.get(k)
     FORMES[k] = maillage(k, pos, nor, uv, idx, gr, col)
@@ -351,6 +360,14 @@ def bouger_chair(os_):
         n = np.einsum("va,vab->vb", N, M[:, :3, :3]); me.normals_split_custom_set_from_vertices((n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)).astype(np.float32)); me.update()
 
 
+def deformer(o, w):
+    """Une feuille qui fane : la même forme, plus ou moins poussée vers une autre. Chaque pièce garde la sienne."""
+    if not o.get("mo"): o["o"].data = o["o"].data.copy(); habiller(o)
+    pos, nor = BRUT[o["f"]][0].copy(), BRUT[o["f"]][1].copy()
+    for q, (dp, dn) in zip(w, FORMABLE[o["f"]]): pos += q * dp; nor += q * dn
+    me = o["o"].data; me.vertices.foreach_set("co", pos.astype(np.float32).ravel()); me.normals_split_custom_set_from_vertices((nor / np.maximum(np.linalg.norm(nor, axis=1, keepdims=True), 1e-9)).astype(np.float32)); me.update(); o["mo"] = w
+
+
 def semer(k, im, ic=None):
     """Des centaines d'exemplaires (herbe, feuilles, crampons) : une seule forme, multipliée."""
     pos, nor, uv, idx, gr, col = BRUT[k]
@@ -363,7 +380,9 @@ def semer(k, im, ic=None):
 def habiller(o):
     me = o["o"].data
     noms = [MATS[k][0] for k in o["m"]]
-    if [x for x in me.materials] != noms: me.materials.clear(); [me.materials.append(x) for x in noms]
+    if [x for x in me.materials] != noms:
+        me.materials.clear(); [me.materials.append(x) for x in noms]; gr = BRUT[o["f"]][4]
+        if gr is not None and len(me.polygons) % len(gr) == 0: me.polygons.foreach_set("material_index", np.tile(gr, len(me.polygons) // len(gr)))      # vider la liste remet toutes les faces à la première matière
     for i, x in enumerate(noms):                                        # deux objets peuvent partager une forme sans partager la matière
         o["o"].material_slots[i].link = "OBJECT"; o["o"].material_slots[i].material = x
 
@@ -408,6 +427,7 @@ def objet(k, d):
     elif o["f"] != d["f"] and not o["inst"]: o["o"].data = FORMES[d["f"]]
     if neuf or o["f"] != d["f"] or o["m"] != d["m"] or d.get("im"): o["f"], o["m"] = d["f"], d["m"]; habiller(o)
     if d.get("fl") and not o["o"].data.get("plat"): o["o"].data.shade_flat(); o["o"].data["plat"] = 1
+    if d.get("mo") and o.get("mo") != d["mo"]: deformer(o, d["mo"])
     if d.get("sk"):
         if o["o"].hide_render and o.get("sk") in OS: o["o"].hide_render = False; bouger_chair({o["sk"]: base64.b64encode(OS[o["sk"]].tobytes()).decode()})
         o["sk"] = d["sk"]
@@ -499,6 +519,13 @@ def camera(d):
     if r > 0: cam.dof.focus_distance = d["d"]; cam.dof.aperture_fstop = max(0.1, cam.lens / 1000.0 / (2 * r)); cam.dof.aperture_blades = 7; cam.dof.aperture_rotation = 0.3
 
 
+def loupe(d, f):
+    """Une seconde vue, carrée, que melange.py pose dans un rond : le détail pendant qu'on regarde l'ensemble."""
+    if "l" not in CAM: q = bpy.data.cameras.new("loupe"); q.sensor_fit, q.sensor_height, q.sensor_width = "VERTICAL", 240.0, 240.0; q.clip_start, q.clip_end = 0.02, 2000; CAM["l"] = poser(bpy.data.objects.new("loupe", q))
+    o = CAM["l"]; o.matrix_basis = mat4(d["m"]); o.data.lens = 240.0 / (2 * math.tan(math.radians(d["f"]) / 2)); n = max(64, round(2 * d["r"] * W)); sc.camera, r.resolution_x, r.resolution_y = o, n, n; r.filepath = str(f); bpy.ops.render.render(write_still=True)
+    sc.camera, r.resolution_x, r.resolution_y = CAM["o"], W, H; f.with_suffix(".json").write_text(json.dumps(d), encoding="utf-8")
+
+
 sc.render.engine = "CYCLES"; c = sc.cycles; c.device = "CPU"; c.samples = int(opt("ech", 16)); c.use_adaptive_sampling = False; c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.denoising_prefilter = opt("prefiltre", "ACCURATE"); c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
 c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 6, 2, 3, 6, 10; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect, c.sample_clamp_direct, c.blur_glossy = 4.0, 30.0, 1.0; c.seed = 7
 r = sc.render; r.resolution_x, r.resolution_y, r.resolution_percentage = W, H, 100; r.use_persistent_data = True; r.use_motion_blur = "--net" not in a; r.motion_blur_shutter = 0.55; r.film_transparent = False; r.image_settings.file_format = "HDR"; r.image_settings.color_mode = "RGB"; r.use_file_extension = False; r.use_compositing = r.use_sequencer = False
@@ -542,7 +569,9 @@ for ligne in lignes:
     if e.get("ciel"): attente["ciel"] = e["ciel"]
     if not voulue(i) or fini(i): continue
     attente["camera"] = e["camera"]; appliquer(attente); attente = VIDE()
-    t1 = time.time(); r.use_motion_blur = "--net" not in a and vitesse(e) > 1.2; sc.frame_set(1); r.filepath = str(OUT / ("%05d.hdr" % i)); bpy.ops.render.render(write_still=True); faites += 1
+    t1 = time.time(); r.use_motion_blur = "--net" not in a and vitesse(e) > 1.2; sc.frame_set(1)
+    if e.get("loupe"): loupe(e["loupe"], OUT / ("%05d_l.hdr" % i))
+    r.filepath = str(OUT / ("%05d.hdr" % i)); bpy.ops.render.render(write_still=True); faites += 1
     if faites <= 3 or faites % 20 == 0: print("» image %d : %.1f s (moyenne %.1f s)" % (i, time.time() - t1, (time.time() - t0) / faites), flush=True)
 print("✔ %d images, %.0f s" % (faites, time.time() - t0), flush=True)
 os._exit(0)

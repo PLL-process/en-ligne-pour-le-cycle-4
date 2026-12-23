@@ -29,6 +29,13 @@ def developper(hdr, expo=1.0, sature=1.2, contraste=1.12, halo=0.5):
     x = pellicule(x, sature, contraste); yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); d = ((xx / w - 0.5) ** 2 + (yy / h - 0.5) ** 2); return np.clip(x * (1 - 0.30 * d)[..., None], 0, 1)
 
 
+def sertir(x, l, d):
+    """La loupe : la seconde vue, dans un rond (son bord et son nom sont sur le calque)."""
+    h, w = x.shape[:2]; R = max(3.0, d["r"] * w * (0.3 + 0.7 * min(1, d["k"]))); cx, cy = d["x"] * w, d["y"] * h; n = max(2, int(round(2 * R))); l = cv2.resize(l, (n, n), interpolation=cv2.INTER_AREA if n < len(l) else cv2.INTER_CUBIC)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); f = np.zeros_like(x); x0, y0 = int(round(cx - n / 2)), int(round(cy - n / 2)); a0, b0, a1, b1 = max(0, x0), max(0, y0), min(w, x0 + n), min(h, y0 + n); f[b0:b1, a0:a1] = l[b0 - y0:b1 - y0, a0 - x0:a1 - x0]
+    m = (np.clip(R - np.hypot(xx + 0.5 - cx, yy + 0.5 - cy), 0, 1) * min(1.0, d["k"] * 1.5))[..., None]; return np.clip(x * (1 - m) + f * m, 0, 1).astype(np.float32)
+
+
 def habiller(x, calque=None, n=0, grain=0.009):
     """Le grain (très léger, il évite les bandes dans les fonds flous), puis le calque des effets, net, à la taille finale."""
     if calque is not None and calque.shape[:2] != x.shape[:2]: h, w = calque.shape[:2]; x = np.clip(cv2.resize(x, (w, h), interpolation=cv2.INTER_CUBIC), 0, 1); x = np.clip(x + 0.35 * (x - cv2.GaussianBlur(x, (0, 0), 1.1)), 0, 1)
@@ -41,12 +48,13 @@ REGLAGES = lambda dec: {"expo": float(opt("expo", dec.get("expo", 1.0))), "satur
 
 if __name__ == "__main__":
     IN, CAL, OUT = map(pathlib.Path, a[:3]); OUT.mkdir(parents=True, exist_ok=True); P = CAL.parent / "scene.json"; k = REGLAGES(json.loads(P.read_text(encoding="utf-8")).get("decor", {}) if P.exists() else {})
-    for f in sorted(IN.glob("*.hdr")):
+    for f in sorted(q for q in IN.glob("*.hdr") if not q.stem.endswith("_l")):
         s = OUT / (f.stem + ".jpg")
         if s.exists() and s.stat().st_size > 5000: continue
         im = cv2.imread(str(f), cv2.IMREAD_UNCHANGED)
         if im is None: print("⚠ illisible :", f.name); f.unlink(); continue
-        x = developper(im, **k); c = CAL / (f.stem + ".png")
+        x = developper(im, **k); c = CAL / (f.stem + ".png"); l = IN / (f.stem + "_l.hdr")
+        if l.exists(): x = sertir(x, developper(cv2.imread(str(l), cv2.IMREAD_UNCHANGED), **k), json.loads(l.with_suffix(".json").read_text(encoding="utf-8")))
         if "--nu" in a: cv2.imwrite(str(s), (x * 255 + 0.5).astype(np.uint8)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 97, cv2.IMWRITE_JPEG_SAMPLING_FACTOR, cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])      # sans texte ni grain : on pourra changer une étiquette sans tout recalculer
         else: cv2.imwrite(str(s), habiller(x, cv2.imread(str(c), cv2.IMREAD_UNCHANGED) if c.exists() else None, int(f.stem)), [cv2.IMWRITE_JPEG_QUALITY, 95])
-        if "--garder" not in a: f.unlink()
+        if "--garder" not in a: f.unlink(); l.unlink(missing_ok=True); l.with_suffix(".json").unlink(missing_ok=True)

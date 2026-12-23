@@ -1,8 +1,8 @@
 /* La borne vend un ticket : écran (1), fente de paiement (2), carte interne (5), imprimante (4), bac (3). Les numéros sont ceux de la
    légende ; l'ordre du film est celui du fonctionnement. C'est un jour ordinaire : le rouleau est plein, et le film ne parle jamais du papier
    qui manque ni d'une vérification (c'est la question de l'activité 3). Modèle simplifié, dessiné. 1 unité ≈ 36 cm ; l'usager est en +z. */
-export function construire(K) {
-  const { THREE, S, E, T, C, mat, boite, cyl, sphere, tore, tube, tour, pose, groupe, carte, vis, ecran, halo, flux, va, pendant, mix, lisse, borne, camera, voile, briller, extrude, hasard, vers2D, W, H } = K, sc = S.sc, PI = Math.PI;
+export async function construire(K) {
+  const { THREE, S, E, T, C, mat, boite, cyl, sphere, tore, tube, tour, pose, groupe, carte, vis, ecran, halo, flux, va, pendant, mix, lisse, borne, camera, voile, briller, extrude, hasard, vers2D, main, W, H } = K, sc = S.sc, PI = Math.PI;
   const P = (c, r) => mat.plastique(c, r), blanc = mat.peint('#f1f4fa'), rouge = mat.peint('#ef4a3c'), nuit = P('#141d33', 0.35), acier = mat.metal('#d6deea', 0.3), fonte = P('#2c3650', 0.5), noir = mat.caoutchouc('#20273a'), creme = '#fff9ec';
 
   /* ── petits outils de ce film ── */
@@ -14,30 +14,6 @@ export function construire(K) {
   const pave = (g, x, y, w, h, r, c) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = c; g.fill(); };
   const train = (g, x, y, s, c, f) => { pave(g, x - s * 0.36, y - s * 0.5, s * 0.72, s * 0.84, s * 0.2, c); pave(g, x - s * 0.26, y - s * 0.34, s * 0.52, s * 0.32, s * 0.07, f); [-1, 1].forEach((k) => { g.beginPath(); g.arc(x + k * s * 0.19, y + s * 0.14, s * 0.07, 0, 7); g.fillStyle = f; g.fill(); g.beginPath(); g.moveTo(x + k * s * 0.16, y + s * 0.36); g.lineTo(x + k * s * 0.32, y + s * 0.56); g.lineWidth = s * 0.08; g.strokeStyle = c; g.lineCap = 'round'; g.stroke(); }); };
   const fleche = (g, x, y, s, a, c) => { g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.moveTo(-s * 0.5, -s * 0.16); g.lineTo(s * 0.05, -s * 0.16); g.lineTo(s * 0.05, -s * 0.42); g.lineTo(s * 0.55, 0); g.lineTo(s * 0.05, s * 0.42); g.lineTo(s * 0.05, s * 0.16); g.lineTo(-s * 0.5, s * 0.16); g.closePath(); g.fillStyle = c; g.fill(); g.restore(); };
-
-  /* ── une main d'un seul tenant : des os (cônes arrondis) fondus ensemble, puis leur surface, tirée d'une grille ── */
-  function chair(paume, doigts, m, pas = 0.014) {
-    const B = [9, 9, 9, -9, -9, -9]; [...paume, ...doigts.flat()].forEach((o) => { for (let k = 0; k < 3; k++) { B[k] = Math.min(B[k], o[k] - o[3], o[4 + k] - o[7]); B[k + 3] = Math.max(B[k + 3], o[k] + o[3], o[4 + k] + o[7]); } }); for (let k = 0; k < 3; k++) { B[k] -= pas * 3; B[k + 3] += pas * 3; }
-    const fond = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
-    const os = (o, x, y, z) => { const ax = x - o[0], ay = y - o[1], az = z - o[2], bx = o[4] - o[0], by = o[5] - o[1], bz = o[6] - o[2], t = Math.min(1, Math.max(0, (ax * bx + ay * by + az * bz) / (bx * bx + by * by + bz * bz))); return Math.hypot(ax - t * bx, ay - t * by, az - t * bz) - (o[3] + (o[7] - o[3]) * t); };
-    const chaine = (l, k, x, y, z) => { let d = 9; for (const o of l) d = fond(d, os(o, x, y, z), k); return d; }, f = (x, y, z) => { let d = 9; for (const l of doigts) d = fond(d, chaine(l, 0.035, x, y, z), 0.012); return fond(chaine(paume, 0.09, x, y, z), d, 0.045); };
-    const N = [0, 1, 2].map((k) => Math.ceil((B[k + 3] - B[k]) / pas) + 1), id = (i, j, k) => i + N[0] * (j + N[1] * k), V = new Float32Array(N[0] * N[1] * N[2]), ix = new Int32Array(V.length).fill(-1), Po = [], No = [], F = [], e = pas * 0.5;
-    for (let k = 0; k < N[2]; k++) for (let j = 0; j < N[1]; j++) for (let i = 0; i < N[0]; i++) V[id(i, j, k)] = f(B[0] + i * pas, B[1] + j * pas, B[2] + k * pas);
-    const co = [0, 1, 2, 3, 4, 5, 6, 7].map((q) => [q & 1, q >> 1 & 1, q >> 2]), ar = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
-    for (let k = 0; k < N[2] - 1; k++) for (let j = 0; j < N[1] - 1; j++) for (let i = 0; i < N[0] - 1; i++) { let s = 0, x = 0, y = 0, z = 0; for (const [a, b] of ar) { const p = co[a], q = co[b], va = V[id(i + p[0], j + p[1], k + p[2])], vb = V[id(i + q[0], j + q[1], k + q[2])]; if (va < 0 === vb < 0) continue; const t = va / (va - vb); x += mix(p[0], q[0], t); y += mix(p[1], q[1], t); z += mix(p[2], q[2], t); s++; }
-      if (!s) continue; const X = B[0] + (i + x / s) * pas, Y = B[1] + (j + y / s) * pas, Z = B[2] + (k + z / s) * pas, n = new THREE.Vector3(f(X + e, Y, Z) - f(X - e, Y, Z), f(X, Y + e, Z) - f(X, Y - e, Z), f(X, Y, Z + e) - f(X, Y, Z - e)).normalize(); ix[id(i, j, k)] = Po.length / 3; Po.push(X, Y, Z); No.push(n.x, n.y, n.z); }
-    const face = (a, b, c, d, r) => { if (Math.min(a, b, c, d) < 0) return; r ? F.push(a, c, b, a, d, c) : F.push(a, b, c, a, c, d); };
-    for (let k = 1; k < N[2] - 1; k++) for (let j = 1; j < N[1] - 1; j++) for (let i = 1; i < N[0] - 1; i++) { const v = V[id(i, j, k)] < 0; if (v !== V[id(i + 1, j, k)] < 0) face(ix[id(i, j - 1, k - 1)], ix[id(i, j, k - 1)], ix[id(i, j, k)], ix[id(i, j - 1, k)], !v); if (v !== V[id(i, j + 1, k)] < 0) face(ix[id(i - 1, j, k - 1)], ix[id(i - 1, j, k)], ix[id(i, j, k)], ix[id(i, j, k - 1)], !v); if (v !== V[id(i, j, k + 1)] < 0) face(ix[id(i - 1, j - 1, k)], ix[id(i, j - 1, k)], ix[id(i, j, k)], ix[id(i - 1, j, k)], !v); }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Po, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(No, 3)); g.setIndex(F); const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; return o; }
-  const peau = P('#cf8259', 0.6); peau.clearcoat = 0.1; const ongle = P('#eaa98c', 0.35), manche = mat.mat('#ffc22e', 0.85), poignet = mat.mat('#f3f6fb', 0.8);
-  const O = (...p) => p.slice(1).map((q, i) => [...p[i], ...q]), ong = (x, y, z, rx, l) => { const o = pose(sphere(0.05, ongle, 20), x, y, z, rx, 0, 0); o.scale.set(0.82 * l, 0.2, 1.05 * l); return o; };
-  const bras = (l = 7) => { const p = [[0, 0], [0.15, 0]]; for (let i = 0; i <= 80; i++) { const u = i / 80; p.push([0.185 + 0.2 * u + 0.012 * Math.sin(i * 1.15) * (1 - u * 0.6) + 0.02 * Math.exp(-i / 2), 0.02 + l * u]); } return groupe(tour(p, manche, 36), pose(tore(0.165, 0.055, poignet), 0, -0.01, 0, PI / 2)); };
-  /* la main qui montre : le bout de l'index est à l'origine et vise -z ; le dos de la main est en haut */
-  const mainPointe = () => { const g = groupe(chair([...O([0, 0, 0.42, 0.115], [-0.07, 0.01, 0.06, 0.1]), ...O([0.02, 0, 0.42, 0.115], [0.02, 0.02, 0.04, 0.1]), ...O([0.03, -0.01, 0.42, 0.105], [0.1, 0, 0.08, 0.09]), ...O([0.01, -0.005, 0.62, 0.112], [0.01, -0.005, 0.4, 0.115])],
-    [O([-0.15, 0.035, 0.03, 0.078], [-0.152, 0.035, -0.2, 0.066], [-0.15, 0.018, -0.36, 0.06], [-0.15, 0, -0.47, 0.052]), O([-0.045, 0.05, 0, 0.08], [-0.05, 0, -0.165, 0.072], [-0.05, -0.125, -0.145, 0.066], [-0.045, -0.15, -0.03, 0.06]), O([0.06, 0.04, 0.01, 0.077], [0.055, -0.01, -0.145, 0.07], [0.055, -0.125, -0.12, 0.064], [0.05, -0.15, -0.01, 0.058]), O([0.155, 0.01, 0.04, 0.07], [0.152, -0.035, -0.09, 0.062], [0.15, -0.13, -0.065, 0.057], [0.145, -0.145, 0.03, 0.052]), O([-0.09, -0.03, 0.34, 0.085], [-0.2, -0.075, 0.16, 0.078], [-0.2, -0.13, 0, 0.066], [-0.12, -0.165, -0.11, 0.056])], peau), pose(bras(), 0.01, -0.005, 0.6, PI / 2), ong(-0.15, 0.041, -0.465, 0.2, 1)); g.children.forEach((o) => { o.position.x += 0.15; o.position.z += 0.52; }); return groupe(g); };
-  /* la main qui pince : ce qu'elle tient passe par l'origine, à plat ; pouce dessus, index dessous */
-  const mainPince = () => groupe(chair([...O([0.03, -0.06, 0.52, 0.115], [0.07, 0, 0.2, 0.095]), ...O([0.03, -0.09, 0.52, 0.115], [0.075, -0.09, 0.19, 0.098]), ...O([0.03, -0.12, 0.52, 0.105], [0.07, -0.18, 0.22, 0.088]), ...O([0.03, -0.09, 0.74, 0.112], [0.03, -0.09, 0.5, 0.115])],
-    [O([0.085, -0.03, 0.16, 0.076], [0.085, -0.05, -0.05, 0.067], [0, -0.058, -0.13, 0.06], [-0.07, -0.056, -0.07, 0.052]), O([0.09, -0.115, 0.15, 0.078], [0.085, -0.14, -0.04, 0.07], [-0.03, -0.145, -0.075, 0.064], [-0.09, -0.14, 0.02, 0.058]), O([0.085, -0.2, 0.16, 0.075], [0.08, -0.225, -0.01, 0.067], [-0.03, -0.228, -0.04, 0.061], [-0.085, -0.22, 0.05, 0.056]), O([0.075, -0.275, 0.19, 0.067], [0.07, -0.3, 0.045, 0.06], [-0.025, -0.3, 0.015, 0.055], [-0.07, -0.29, 0.09, 0.05]), O([-0.02, -0.02, 0.42, 0.09], [-0.055, 0.045, 0.23, 0.078], [-0.03, 0.082, 0.06, 0.066], [0, 0.058, -0.075, 0.054])], peau), pose(bras(), 0.03, -0.09, 0.72, PI / 2), ong(0, 0.105, -0.06, 0.3, 1.1));
 
   /* ── le meuble ── */
   const XE = -0.38, AV = 0.9, YF = 3.3;                                                        // milieu de l'écran, du bac et de l'imprimante ; face avant
@@ -121,7 +97,7 @@ export function construire(K) {
   const lampe = new THREE.PointLight('#dfeaff', 0, 6, 1.4); lampe.position.set(0.9, 2.4, 2.2); sc.add(lampe);
 
   /* ── les mains ── */
-  const doigt = mainPointe(), pince = mainPince(); [doigt, pince].forEach((h) => { h.rotation.order = 'YXZ'; sc.add(h); });
+  const doigt = await main('montre', 0.56, 26), pince = await main('pince', 0.56, 34); [doigt, pince].forEach((h) => { h.rotation.order = 'YXZ'; sc.add(h); });
 
   /* ── le temps ── */
   const [p0, p1, p2, p3, p4, p5, p6] = T, touche = p0.a + 2.15, entre = p1.a + 2.05, avale = entre + 0.95, ouvre = p2.a - 0.55, part = p3.a + 0.55, tire = p4.a + 0.95, arret = p4.b + 0.2, coupe = p5.a + 0.9, chute = coupe + 0.28, prend = p6.a + 0.55;
@@ -139,7 +115,7 @@ export function construire(K) {
       /* l'écran suit la vente */
       const [et, p] = t < touche ? [0, (t * 0.55) % 1] : t < touche + 0.75 ? [1, (t - touche) / 0.75] : t < avale + 0.15 ? [2, 0.5 + 0.5 * Math.sin(t * 6)] : t < tire - 0.2 ? [3, 0] : t < chute + 0.4 ? [4, L / LT] : t < p6.b + 0.9 ? [5, 0.5 + 0.5 * Math.sin(t * 6)] : [0, 0.4], q = `${et} ${Math.round(p * 24)}`; if (q !== dernier) { dernier = q; dalle.maj(et, p); }
       /* la main qui choisit */
-      doigt.visible = t > 0.2 && t < p1.a + 0.6; if (doigt.visible) { const [x, y, z, a, b] = trajet(t, [[0.7, 2.6, 1.7, 4.4, 0.42, 0.42], [touche - 0.45, PE[0] + 0.16, PE[1] - 0.12, PE[2] + 0.42, 0.34, 0.34], [touche, ...PE, 0.3, 0.32], [touche + 0.28, ...PE, 0.3, 0.32], [touche + 1.6, 2.9, 1.5, 4.6, 0.42, 0.42]]); doigt.position.set(x, y, z); doigt.rotation.set(a, b, 0); }
+      doigt.visible = t > p0.a + 0.55 && t < p1.a + 0.6; if (doigt.visible) { const [x, y, z, a, b] = trajet(t, [[p0.a + 0.55, 1.9, 1.5, 4.3, 0.42, 0.42], [touche - 0.45, PE[0] + 0.16, PE[1] - 0.12, PE[2] + 0.42, 0.34, 0.34], [touche, ...PE, 0.3, 0.32], [touche + 0.28, ...PE, 0.3, 0.32], [touche + 1.6, 2.9, 1.5, 4.6, 0.42, 0.42]]); doigt.position.set(x, y, z); doigt.rotation.set(a, b, 0); }
       /* le billet : la main l'approche, l'engage ; la borne l'avale */
       const rentre = (u) => 1.05 * lisse(borne((u - entre) / (avale - entre)) * 0.92), [bx, by, bz] = trajet(t, [[p0.b + 0.1, 3.2, 1.9, 4.4], [entre - 0.35, PF[0], PF[1], PF[2] + 0.34], [entre, PF[0], PF[1], PF[2] - 0.12]]); billet.visible = t > p0.b && t < avale + 0.05; billet.position.set(bx, by, bz - rentre(t));
       const tick = t >= prend - 1.2; pince.visible = (t > p0.b && t < p2.a + 0.5) || (tick && t < p6.b + 1.6);

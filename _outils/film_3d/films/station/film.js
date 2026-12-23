@@ -1,7 +1,7 @@
 /* La station d'alerte mesure le vent, VUE DE PRÈS. Le grand film de la page montre la station entière dans la tempête ; celui-ci montre
    comment chaque pièce fait son travail : la coupelle et l'aimant (1), la girouette (2), le mât (3), le boîtier (4).
    Traits blancs : le vent. Perles cyan : les mesures. Bleu : la pluie. Modèle simplifié, dessiné ; les capteurs sont grossis. */
-export function construire(K) {
+export async function construire(K) {
   const { THREE, S, E, T, C, DUREE, mat, boite, cyl, sphere, tore, tour, tube, pose, groupe, carte, vis, halo, flux, extrude, va, pendant, mix, borne, camera, voile, briller, hasard, vers2D } = K, sc = S.sc;
   const [P1, P2, P3, P4, P5, P6, P7] = T, dans = (p, f) => mix(p.a, p.b, f), TAU = Math.PI * 2, V3 = (x, y, z) => new THREE.Vector3(x, y, z), alea = hasard(41);
   const acier = () => mat.metal('#d5deec', 0.32), blanc = (c = '#f4f7fd') => mat.plastique(c), noir = mat.caoutchouc('#1c2436'), CYAN = '#2fc3f5';
@@ -69,7 +69,7 @@ export function construire(K) {
   const basVent = new THREE.Group(), obst = new THREE.Group(); monde.add(basVent); basVent.add(obst); obst.position.x = -1.1; const pierre = ['#e6d3b1', '#dcc6a0', '#efdfc3'].map((c) => mat.mat(c));
   for (let r = 0; r < 5; r++) for (let i = 0; i < 5; i++) { if (r % 2 === 0 && i === 4) continue; const w = r % 2 && (i === 0 || i === 4) ? 0.24 : 0.5, z = r % 2 ? (i === 0 ? -0.87 : i === 4 ? 1.13 : -0.49 + (i - 1) * 0.52) : -0.74 + i * 0.52; obst.add(pose(boite(0.3, 0.225, w, pierre[Math.floor(alea() * 3)], 0.03), -3.1, 0.115 + r * 0.24, z)); }
   obst.add(pose(boite(0.4, 0.09, 2.36, mat.mat('#f3e7d0'), 0.03), -3.1, 1.26, 0.03));
-  const verts = ['#43b765', '#5fce7d', '#349a54'].map((c) => mat.mat(c)), bac = (x, z, e) => { const g = groupe(pose(cyl(0.26, 0.46, mat.mat('#d9744c'), 0.34, 40), 0, 0.23, 0), pose(tore(0.335, 0.045, mat.mat('#e58a63')), 0, 0.45, 0, Math.PI / 2), pose(cyl(0.3, 0.03, mat.terre()), 0, 0.45, 0)); const h = new THREE.Group(); for (let i = 0; i < 26; i++) { const a = alea() * TAU, q = Math.sqrt(alea()) * 0.32, y = 0.12 + alea() * 0.56; h.add(pose(sphere(0.13 + alea() * 0.09, verts[i % 3], 14), Math.cos(a) * q * (1.1 - y * 0.5), y, Math.sin(a) * q * (1.1 - y * 0.5))); } h.position.y = 0.45; g.add(h); g.feuilles = h; g.position.set(x, 0, z); g.scale.setScalar(e); obst.add(g); return g; }, bacs = [bac(-2.25, 0.62, 1), bac(-2.05, -0.62, 1.12)];
+  const bac = async (nom, x, z, e, a) => { const g = groupe(await K.meuble(nom, 1.7)); g.position.set(x, 0, z); g.rotation.y = a; g.scale.setScalar(e); obst.add(g); return g; }; await bac('plant.floor-02', -2.25, 0.72, 1.05, 0.6); await bac('plant.floor-tall', -2.05, -0.68, 0.85, 2.1);
 
   /* ── le temps : la force du vent, le rotor, la girouette ── */
   const TH0 = -35 * Math.PI / 180, TH1 = 20 * Math.PI / 180, tRal = P2.a - 0.3, tRal2 = P2.a + 1.2, tTourne = dans(P3, 0.76), tVite = dans(P4, 0.46), tChange = dans(P5, 0.5), tFin = P7.b + 0.1;
@@ -119,7 +119,7 @@ export function construire(K) {
       const d = dVent(t), gros = pendant(t, P2.a + 0.1, P4.b + 0.5, 0.8), pluieK = va(t, P7.a - 0.2, P7.a + 0.8) * (1 - va(t, tFin + 0.1, tFin + 0.9)), fini = va(t, tChange - 0.3, tChange), change = va(t, tChange - 0.05, tChange + 0.35);
       ventA.maj(d, (0.4 + 0.6 * va(t, 0, 1.5)) * (1 - fini) * (1 - gros)); ventB.maj(d, change * (1 - 0.5 * va(t, P7.a, P7.a + 0.8))); const kG = pendant(t, P5.a + 0.3, P6.a + 0.6, 0.6); presN.maj(d, pendant(t, tVite - 0.1, P5.a + 0.5, 0.4)); presA.maj(d * 0.8, kG * (1 - fini)); presB.maj(d * 0.8, kG * change);
       const fk = pendant(t, dans(P6, 0.18), P7.a + 0.3, 0.6) + 0.6 * va(t, tFin + 0.3, tFin + 1); freine.forEach((q) => { const s = (d * 0.3 / q.L * 2 + q.ph) % 1, u = s < 0.3 ? s / 0.3 * 0.3 : mix(0.3, 1.1, (s - 0.3) / 0.7); q.regle(u, 0.15, fk); }); libres.maj(d, pendant(t, dans(P6, 0.66), P7.a + 0.4, 0.4));
-      voile(obst, 1 - Math.max(gros, pendant(t, P5.a - 0.6, P6.a + 0.7, 0.5), pendant(t, P7.a + 0.1, tFin + 0.8, 0.8))); bacs.forEach((b, i) => { b.feuilles.rotation.z = -0.05 * force(t) + 0.03 * Math.sin(t * 5 + i * 2); b.feuilles.rotation.x = 0.02 * Math.sin(t * 4.1 + i); });
+      voile(obst, 1 - Math.max(gros, pendant(t, P5.a - 0.6, P6.a + 0.7, 0.5), pendant(t, P7.a + 0.1, tFin + 0.8, 0.8)));
       /* l'air sur les coupelles : le groupe suit sa coupelle, tourné comme le vent */
       const kC = pendant(t, dans(P2, 0.25), tTourne + 0.35, 0.5), kB = pendant(t, P3.a - 0.6, tTourne + 0.35, 0.5); [[airC, coupelles[0]], [airB, coupelles[2]]].forEach(([g, c]) => { c.getWorldPosition(g.position); });
       filC.forEach((f) => { const s = (d * 0.17 + f.ph) % 1, u = s < 0.36 ? s / 0.36 * 0.6 : s < 0.86 ? mix(0.6, 0.76, (s - 0.36) / 0.5) : mix(0.76, 1.0, (s - 0.86) / 0.14); f.regle(u, mix(0.24, 0.12, va(s, 0.3, 0.4)), kC * (1 - va(s, 0.84, 1))); }); filB.forEach((f) => { const s = (d * 0.26 + f.ph) % 1; f.regle(s * 1.25, 0.25, kB); });

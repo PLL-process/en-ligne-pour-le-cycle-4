@@ -28,10 +28,12 @@ export function construire(K) {
   const mVis = metal('#aab4c5', 0.35), mFente = mate('#39435a'), vis = (r) => groupe(cyl(r, r * 0.7, mVis, r, 14),
       pose(new THREE.Mesh(new THREE.BoxGeometry(r * 1.5, r * 0.2, r * 0.3), mFente), 0, r * 0.32, 0));
   /** du plastique clair : presque invisible de face, marqué sur ses bords (cuve, tuyau, boîtier du relais) */
-  const clair = (c, centre, bord, p = 2) => { const m = new THREE.MeshStandardMaterial({ color: c, transparent: true, depthWrite: false, roughness: 0.3, envMapIntensity: 0.5 }),
+  const clair = (c, centre, bord, p = 2) => { const m = new THREE.MeshStandardMaterial({ color: c, transparent: true, depthWrite: false, roughness: 0.03, envMapIntensity: 0.5 }),
       f = (x) => x.toFixed(3); m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>',
       `diffuseColor.a *= mix(${f(centre)}, ${f(bord)}, pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), ${f(p)}));\n#include <opaque_fragment>`); };
-      m.customProgramCacheKey = () => `clair ${centre} ${bord} ${p}`; return m; };
+      m.customProgramCacheKey = () => `clair ${centre} ${bord} ${p}`; m.userData.genre = 'coque'; return m; };
+  /** de la vraie eau ; `teinte` : la part de bleu qu'on lui laisse, pour la reconnaître dans un tuyau */
+  const eau = (c = '#7cc2ff', teinte = 0.3, o = 0.7) => { const m = mat.eau(o); m.color.set(c); m.userData.reglage = { teinte }; return m; };
 
   /* ── les moments : début et fin des phrases, et les mots sur lesquels un geste tombe ── */
   const [p0, p1, p2, p3, p4, p5, p6] = T, mot = (p, f) => p.a + (p.b - p.a) * f;
@@ -59,7 +61,7 @@ export function construire(K) {
       [5200, 0.7, 2.4, 0.42]].forEach(([k, a, b, o]) => { for (let i = 0; i < k; i++) { const v = 90 + r() * 165; x.fillStyle = `rgba(${v},${v},${v},${o})`; x.beginPath();
       x.arc(r() * n, r() * n, a + r() * (b - a), 0, 7); x.fill(); } }); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
       })();
-  const mTerre = new THREE.MeshStandardMaterial({ map: texTerre, bumpMap: texTerre, bumpScale: 2.2, roughness: 1, vertexColors: true, envMapIntensity: 0.6 });
+  const mTerre = new THREE.MeshStandardMaterial({ map: texTerre, bumpMap: texTerre, bumpScale: 2.2, roughness: 1, vertexColors: true, envMapIntensity: 0.6 }); mTerre.userData = { genre: 'terre', reglage: { photo: 'sandstone_cracks_2k_jpg', pas: 5 } };
   /* les craquelures : des cellules (la plus proche graine contre la suivante), en brun transparent */
   const mFentes = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 300;
       const x = c.getContext('2d'), d = x.createImageData(512, 300), r = hasard(11), G = Array.from({ length: 74 }, () => [r() * 512, r() * 300]);
@@ -86,7 +88,7 @@ export function construire(K) {
       { fond: (p) => mix(1, 0.72, borne((SOL - p[1]) / 0.95)) });
   /* mottes, cailloux et racines */
   const mottes = (n, z0, z1, s) => { const r = hasard(s), m = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0),
-      new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), n), M = new THREE.Matrix4(), D = [], F = [];
+      Object.assign(new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), { userData: { genre: 'terre', reglage: { photo: 'sandstone_cracks_2k_jpg', pas: 3 } } }), n), M = new THREE.Matrix4(), D = [], F = [];
       for (let i = 0; i < n; i++) { const x = mix(XG + 0.05, XD - 0.05, r()), z = mix(z0 + 0.03, z1 - 0.03, r()), e = 0.016 + 0.034 * r() * r();
       M.compose(V3(x, haut(x, z) + e * 0.35, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(r() * 3, r() * 3, r() * 3)),
       V3(e * (1 + r() * 0.6), e * (0.7 + r() * 0.4), e)); m.setMatrixAt(i, M); m.setColorAt(i, SEC); D.push(dSurf([x, 0, z])); F.push(0.6 + 0.2 * r(), r());
@@ -115,7 +117,7 @@ export function construire(K) {
 
   /* ── les plantes : une tige articulée, et des feuilles qui ont deux formes (ferme, fanée) ── */
   const VERT = coul('#5fc952'), FANE = coul('#bfae5a'), mF = new THREE.MeshStandardMaterial({
-      color: VERT, roughness: 0.6, side: THREE.DoubleSide, vertexColors: true, envMapIntensity: 0.8 }), mTige = mate('#5fae4a', 0.7);
+      color: VERT, roughness: 0.6, side: THREE.DoubleSide, vertexColors: true, envMapIntensity: 0.8, userData: { genre: 'feuille' } }), mTige = mate('#5fae4a', 0.7);
   const feuilleGeo = (f) => { const l = [], N = 14, ax = []; let x = 0, y = 0;
       for (let i = 0; i <= N; i++) { const a = mix(0.72, -0.3, i / N) - f * (0.5 + 1.0 * i / N); ax.push([x, y, a]); x += Math.cos(a) / N; y += Math.sin(a) / N; }
     const teinte = (geo, k) => { const n = geo.attributes.position.count, c = new Float32Array(n * 3);
@@ -226,11 +228,8 @@ export function construire(K) {
   const prof = [[0.9, 0], [1.0, 0.02], [1.06, 0.08], [1.08, 0.16]]; for (let i = 0; i < 3;
       i++) prof.push([1.08, 0.5 + i * 0.62], [1.12, 0.56 + i * 0.62], [1.12, 0.64 + i * 0.62], [1.08, 0.7 + i * 0.62]); prof.push([1.07, 2.2], [0.98, 2.42], [0.72, 2.52]);
   const coque = pose(tour(prof, clair('#dcebff', 0.03, 0.6, 1.8)), 0, YC, 0),
-      eauC = maille(new THREE.CylinderGeometry(1.04, 1.04, 1, 56, 1, true), clair('#1a74ff', 0.08, 0.75, 1.5)),
-      miroir = pose(disque(1.04, new THREE.MeshStandardMaterial({ color: '#7fc0ff', transparent: true, opacity: 0.62, roughness: 0.2, depthWrite: false, side: THREE.DoubleSide })),
-      0, 0, 0, -PI / 2); const eauF = maille(eauC.geometry, clair('#1160e8', 0.8, 0.95, 1.2)); eauF.material.side = THREE.BackSide; eauF.renderOrder = 4; coque.renderOrder = 8;
-      eauC.renderOrder = 6; miroir.renderOrder = 7;
-  cuve.add(coque, eauC, eauF, miroir, pose(disque(1.03, mate('#3f86ea', 0.6)), 0, YC + 0.012, 0, -PI / 2),
+      eauC = maille(new THREE.CylinderGeometry(1.045, 1.045, 1, 72), eau('#4a9dff', 0.5, 0.45)); coque.renderOrder = 8; eauC.renderOrder = 6;
+  cuve.add(coque, eauC, pose(disque(1.03, mate('#3f86ea', 0.6)), 0, YC + 0.012, 0, -PI / 2),
       pose(tour([[0.76, 0], [0.79, 0.02], [0.79, 0.14], [0.72, 0.18], [0, 0.2]], P('#24498a', 0.35)), 0, YC + 2.46, 0), pose(cyl(0.2, 0.09, P('#3566b5')), 0.25, YC + 2.68, -0.25));
       fondre(cuve);
   const pompe = new THREE.Group(), mR = peint('#f22a1c', 0.35); pompe.position.set(-0.08, YC + 0.03, 0.14); cuve.add(pompe);
@@ -251,8 +250,7 @@ export function construire(K) {
       [2.97, 2.62, 0.87], [2.74, 2.08, 0.9], [2.25, 1.77, 0.84], [1.4, 1.74, 0.62], [0.6, 1.88, 0.24], [-0.1, RY, 0.04], [-0.7, RY, RZ], [-1.95, RY, RZ], [-3.0, RY, RZ],
       [-3.62, RY, RZ]], 0.5);
   const mTuyau = clair('#dcebff', 0.07, 0.75, 1.9), tuyau = maille(new THREE.TubeGeometry(chemin, NS, 0.105, 16), mTuyau),
-      eauT = maille(new THREE.TubeGeometry(chemin, NS, 0.08, 12), new THREE.MeshStandardMaterial({
-      color: '#0a5cf0', roughness: 0.35, emissive: '#0743cf', emissiveIntensity: 0.5, envMapIntensity: 0.5 })); tuyau.renderOrder = 9; sc.add(tuyau, eauT);
+      eauT = maille(new THREE.TubeGeometry(chemin, NS, 0.088, 12), eau('#1f7dff', 0.9, 0.85)); tuyau.renderOrder = 9; sc.add(tuyau, eauT);
       fixe.add(pose(sphere(0.112, bague), -3.62, RY, RZ)); { let u = 0.08; while (chemin.getPointAt(u).y < YC + 2.655) u += 0.001; const c = cyl(0.17, 0.09, bague, 0.15);
       c.position.copy(chemin.getPointAt(u)); c.quaternion.setFromUnitVectors(V3(0, 1, 0), chemin.getTangentAt(u));
       fixe.add(c, pose(cyl(0.075, 0.12, bague), 3.45, YC + 2.66, -0.3)); }
@@ -262,16 +260,15 @@ export function construire(K) {
   const NJ = 7, YJ = RY - 0.2, chute = (a, u, p = 0.27) => [Math.cos(a) * p * u, -0.12 * u - 0.6 * u * u, Math.sin(a) * p * u], az = (e, j) => (j + 0.3 * e) / NJ * 2 * PI,
       filets = [], ronds = [];
   const gouttes = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6),
-      new THREE.MeshStandardMaterial({ color: '#a9d8ff', roughness: 0.15, emissive: '#2b86ff', emissiveIntensity: 0.6 }), PIEDS.length * NJ * 3); gouttes.frustumCulled = false;
+      eau('#a9d8ff', 0.35, 0.85), PIEDS.length * NJ * 3); gouttes.frustumCulled = false;
       sc.add(gouttes);
   PIEDS.forEach((x, e) => { fixe.add(pose(cyl(0.09, 0.07, bague, 0.04, 18), x, RY - 0.155, RZ), pose(cyl(0.035, 0.08, bague), x, RY - 0.11, RZ)); const l = [];
       for (let j = 0; j < NJ; j++) l.push(new THREE.TubeGeometry(courbe([0, 0.25, 0.5, 0.75,
       1].map((u) => { const c = chute(az(e, j), u); return [x + 0.05 * Math.cos(az(e, j)) + c[0], YJ + c[1], RZ + 0.05 * Math.sin(az(e, j)) + c[2]]; })), 8, 0.014, 5));
-      const f = maille(mergeGeometries(l), new THREE.MeshStandardMaterial({
-      color: '#7cc2ff', transparent: true, depthWrite: false, roughness: 0.2, emissive: '#2b86ff', emissiveIntensity: 0.5 })); sc.add(f); filets.push(f);
+      const f = maille(mergeGeometries(l), eau('#7cc2ff', 0.45, 0.6)); sc.add(f); filets.push(f);
     for (let q = 0; q < 3; q++) { const a = az(e, q * 2 + 1), o = pose(new THREE.Mesh(new THREE.TorusGeometry(1, 0.09, 6, 24),
         new THREE.MeshBasicMaterial({ color: '#cfeaff', transparent: true, depthWrite: false })), x + Math.cos(a) * 0.32, 0, RZ + Math.sin(a) * 0.32, -PI / 2);
-        o.position.y = haut(o.position.x, o.position.z) + 0.025; sc.add(o); ronds.push({ o, e, q }); } });
+        o.position.y = haut(o.position.x, o.position.z) + 0.025; o.userData.graphique = true; sc.add(o); ronds.push({ o, e, q }); } });
   fondre(fixe);
   const Mg = new THREE.Matrix4(), q0 = new THREE.Quaternion(), debit = (t, e) => va(t, SORT + 0.14 * (2 - e), SORT + 0.14 * (2 - e) + 0.35) * (1 - va(t, ARRET, ARRET + 0.7)),
       arroser = (t) => { const tau = 0.5; let i = 0; PIEDS.forEach((x, e) => { const k = debit(t, e); filets[e].visible = k > 0.01; filets[e].material.opacity = 0.62 * k;
@@ -318,7 +315,7 @@ export function construire(K) {
 
   /* ── le soleil ── */
   const soleil = groupe(new THREE.Mesh(new THREE.SphereGeometry(0.52, 32, 20),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 2.3, 0.75), toneMapped: false, transparent: true })), halo('#ffc65a', 4.6, 0.8)); sc.add(soleil);
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 2.3, 0.75), toneMapped: false, transparent: true })), halo('#ffc65a', 4.6, 0.8));      // il n'est pas dans l'image (le lieu est une photo) : on voit sa lumière tourner
       const fond0 = S.decor.material.uniforms.a.value, FOND = fond0.clone(), JOUR = coul('#5d93d6');
 
   /* ── ce qui s'écrit en plus : la jauge d'humidité (sans nombre), les petits noms, le « clac », la loupe ──
@@ -379,15 +376,15 @@ export function construire(K) {
     (t) => { const a = mix(0.17, 0.05, pendant(t, p3.a - 0.4, p4.b, 1.4)) * (1 - va(t, p6.b - 1.0, p6.b + 0.5)); return [a * Math.sin(t * 0.55), 0.35 * a * Math.sin(t * 0.8), 0]; });
   const recaler = () => { S.cam.fov = S.champ; S.cam.position.copy(S.oeil); S.cam.lookAt(S.vise); S.cam.updateProjectionMatrix(); S.cam.updateMatrixWorld(); };
   /* la loupe : le relais vu de près, dans un rond, pendant qu'on regarde l'eau. On ne calcule que le rond (ciseaux) et que le coffret. */
-  const RL = 164, XL = 1200 - RL - 20, YL = 92 + RL, loupe = (k) => { if (k < 0.01) return;
+  const RL = 164, XL = 1200 - RL - 20, YL = 92 + RL, kLoupe = (t) => pendant(t, SORT + 0.1, p6.b + 0.1, 0.5), loupe = (k) => { if (k < 0.01) return; if (!S.pont) {
       const o = S.oeil.clone(), v = S.vise.clone(), c = S.champ, a = S.ampleur, q = Math.ceil(RL * U), cible = S.rendu.setRenderTarget, cibles = new Set();
     const caches = sc.children.filter((x) => x.visible && x !== coffret && !x.isLight && x !== S.decor && x !== S.cle.target); caches.forEach((x) => { x.visible = false; });
     S.rendu.setRenderTarget = (r, ...z) => { if (r && r.width === W && r.height === H) { r.scissorTest = true; r.scissor.set(W / 2 - q - 3, H / 2 - q - 3, 2 * q + 6, 2 * q + 6);
         cibles.add(r); } cible.call(S.rendu, r, ...z); };
     S.oeil.set(...vR.oeil); S.vise.set(...vR.vise); S.champ = 57; S.ampleur = 1.6; S.dessiner(); S.rendu.setRenderTarget = cible; cibles.forEach((r) => { r.scissorTest = false; });
-        caches.forEach((x) => { x.visible = true; }); S.oeil.copy(o); S.vise.copy(v); S.champ = c; S.ampleur = a; recaler();
-    calque(k * 1.5, () => { const R = RL * mix(0.3, 1, k); g.beginPath(); g.arc(XL, YL, R, 0, 7); g.save(); g.clip();
-        g.drawImage(S.rendu.domElement, W / 2 - q, H / 2 - q, 2 * q, 2 * q, XL - R, YL - R, 2 * R, 2 * R); g.restore(); g.lineWidth = 12; g.strokeStyle = '#0b1c3d'; g.stroke();
+        caches.forEach((x) => { x.visible = true; }); S.oeil.copy(o); S.vise.copy(v); S.champ = c; S.ampleur = a; recaler(); }
+    calque(k * 1.5, () => { const R = RL * mix(0.3, 1, k); g.beginPath(); g.arc(XL, YL, R, 0, 7); if (!S.pont) { const q = Math.ceil(RL * U); g.save(); g.clip();
+        g.drawImage(S.rendu.domElement, W / 2 - q, H / 2 - q, 2 * q, 2 * q, XL - R, YL - R, 2 * R, 2 * R); g.restore(); } g.lineWidth = 12; g.strokeStyle = '#0b1c3d'; g.stroke();
         g.lineWidth = 6; g.strokeStyle = '#fff'; g.stroke(); });
     calque(k * 2 - 1, () => { E.F(25, 700); const w = g.measureText('Relais').width + 74, x = XL - w / 2, y = YL + RL - 20; cadre(x, y, w, 46, 23, C.info);
         point(x + 24, y + 23, 18, '#fff', 0); ecrire('7', x + 24, y + 24.5, 23, 800, '#050f24', 'center'); ecrire('Relais', x + 52, y + 24.5, 25, 700, C.texte); }); };
@@ -396,6 +393,7 @@ export function construire(K) {
   return {
     maj(t) {
       cam(t); S.ampleur = borne(S.oeil.distanceTo(S.vise) * 0.52, 1.6, 7); S.sol.scale.setScalar(16);
+      S.loupe = { k: kLoupe(t), oeil: vR.oeil, vise: vR.vise, champ: 24, x: XL / 1200, y: YL / HU, r: RL / 1200 };
       /* le jour passe, la terre sèche, les plantes penchent */
       const j = borne(t / (p0.b + 0.1)), soir = va(t, p0.b - 0.3, p0.b + 0.5), chaud = Math.sin(PI * j) * (1 - soir);
           soleil.position.set(mix(-6.6, 9.6, j), 3.2 + 1.5 * Math.sin(PI * mix(0.05, 0.95, j)), -7); soleil.visible = soir < 0.99; soleil.children[0].material.opacity = 1 - soir;
@@ -413,7 +411,7 @@ export function construire(K) {
           const kO = va(t, SIGNAL - 0.15, SIGNAL) * (1 - va(t, LEVE - 0.3, LEVE - 0.2)); iOrdre.maj(t * 0.42, kO, 0, iOrdre.L * borne((t - SIGNAL) / 1.2));
           ledO.material.emissiveIntensity = mix(0.05, 2.6, kO); hO.force(kO);
       /* le relais : la bobine s'aimante, la lame bascule */
-      voile(boitierR, 1 - va(t, p3.a - 0.6, p3.a + 0.25)); voile(couvercle, 1 - va(t, p2.a - 0.6, p2.a + 0.5)); mTuyau.opacity = 1 - pendant(t, p3.a + 0.2, FIL + 0.9, 0.7);
+      voile(boitierR, 1 - va(t, p3.a - 0.6, p3.a + 0.25)); voile(couvercle, 1 - va(t, p2.a - 0.6, p2.a + 0.5)); voile(tuyau, 1 - pendant(t, p3.a + 0.2, FIL + 0.9, 0.7));
       const kB = va(t, AIMANT, AIMANT + 0.5) * (1 - va(t, LEVE - 0.14, LEVE)); hB.force(kB * (0.5 + 0.1 * Math.sin(t * 9)));
           champ.children.forEach((m, i) => { m.material.opacity = kB * (0.6 + 0.4 * Math.sin(t * 7 - (i >> 1) * 1.4)); m.visible = kB > 0.01; });
       const th = 0.235 * (1 - ferme(t)); lame.rotation.z = th; const yL = YA + (XR - XA) * Math.sin(th) + 0.012; ress.position.y = yL; ress.scale.y = 0.335 - yL;
@@ -427,10 +425,9 @@ export function construire(K) {
           aspire.forEach((a, i) => a.maj((t + i * 0.13) * 0.55, kA)); const plein = borne((t - MARCHE - 0.25) / (SORT - MARCHE - 0.25));
           eauT.geometry.setDrawRange(0, Math.round(NS * plein) * 72); eauT.visible = plein > 0.005;
           bulles.maj(course(t, MARCHE + 0.25, ARRET, 2.0), pendant(t, MARCHE + 0.3, ARRET + 0.5, 0.4), 0.05, bulles.L * plein - 0.12);
-      const niv = NIV0 - 0.2 * borne((t - MARCHE) / (ARRET - MARCHE)); eauC.scale.y = eauF.scale.y = niv; eauC.position.y = eauF.position.y = YC + 0.02 + niv / 2;
-          miroir.position.y = YC + 0.02 + niv; arroser(t); },
+      const niv = NIV0 - 0.2 * borne((t - MARCHE) / (ARRET - MARCHE)); eauC.scale.y = niv; eauC.position.y = YC + 0.02 + niv / 2; arroser(t); },
     dessus(t) {
-      loupe(pendant(t, SORT + 0.1, p6.b + 0.1, 0.5));
+      loupe(kLoupe(t));
       const fin = va(t, p6.b + 0.55, p6.b + 1.1), fi = fin > 0.01, L = (n, texte, p, a, b, [x1, y1], [x2, y2]) => calque(1,
           () => E.etiquette(n, texte, p, fi ? x2 : x1, fi ? y2 : y1, Math.max(pendant(t, a, b), fin)));
       const pS = [SX - 0.2, 1.6, ZC + 0.14]; lien(pS, Math.max(pendant(t, p1.a + 0.7, p2.a - 0.7, 0.4), pendant(t, SORT + 0.4, p6.b - 0.2, 0.4)));
