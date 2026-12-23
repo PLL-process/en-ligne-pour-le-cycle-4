@@ -73,8 +73,8 @@
       q.c.forEach(function (c, i) { var b = el("button", "f3d-btn", c); b.type = "button"; b.addEventListener("click", function () { choix = i; reprendre(); }); rang.appendChild(b); });
       var suite = el("button", "f3d-suite", "▶ Voir la suite"); suite.type = "button"; suite.addEventListener("click", reprendre); zone.appendChild(suite);
     }
-    function demander() { posee = attente = true; v.pause(); texte.hidden = true; zone.hidden = false; zone.focus({ preventScroll: true }); if (zone.scrollIntoView) zone.scrollIntoView({ block: "nearest" }); }
-    function finAttente() { attente = false; zone.hidden = true; texte.hidden = false; }
+    function demander() { posee = attente = true; v.pause(); boite.classList.add("f3d-attend"); texte.hidden = true; zone.hidden = false; zone.focus({ preventScroll: true }); if (zone.scrollIntoView) zone.scrollIntoView({ block: "nearest" }); }
+    function finAttente() { attente = false; boite.classList.remove("f3d-attend"); zone.hidden = true; texte.hidden = false; }
     function reprendre() { finAttente(); if (choix !== null) { bilan.textContent = "Ta prévision : « " + q.c[choix] + " ». Regarde…"; bilan.className = "f3d-bilan"; bilan.hidden = false; } var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     function repondre() { var juste = choix === q.bon; bilan.className = "f3d-bilan " + (juste ? "f3d-juste" : "f3d-autre"); bilan.textContent = (juste ? "✅ Bien prévu ! " : "👀 Tu avais prévu : « " + q.c[choix] + " ». ") + q.dit; choix = null; }
 
