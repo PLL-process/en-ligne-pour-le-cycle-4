@@ -3223,12 +3223,18 @@ luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électrolu
     return li ? li.querySelector(".rattrapage a") : null;
   }
   function bilan(){
-    var fb = document.getElementById("fbBillet"), ok = 0, manque = [];
+    var fb = document.getElementById("fbBillet"), ok = 0, manque = [], repondu = 0;
     for(var i = 1; i <= BONNES.length; i++){
       var r = document.querySelector('#billet input[name="be_' + i + '"]:checked');
+      if(r) repondu++;
       if(r && r.value === BONNES[i - 1]) ok++; else manque.push(i);
     }
     fb.textContent = "";
+    if(repondu !== BONNES.length){
+      fb.className = "billet-retour warn";
+      fb.textContent = repondu + " / " + BONNES.length + " questions répondues. Réponds à tout avant de consulter ton bilan. Aucun diagnostic pour l'instant.";
+      return;
+    }
     var tete = document.createElement("p");
     var n = BONNES.length;
     tete.innerHTML = "<b>" + ok + " / " + n + "</b> — " + (ok === n
@@ -3252,6 +3258,11 @@ luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électrolu
     fb.className = "billet-retour " + (ok === n ? "ok" : ok ? "warn" : "ko");
   }
   document.getElementById("btnBillet").addEventListener("click", bilan);
+  document.getElementById("billet").addEventListener("change", function(e){
+    if(!e.target.matches('input[type="radio"]')) return;
+    var fb = document.getElementById("fbBillet");
+    fb.textContent = ""; fb.className = "billet-retour";
+  });
   window.addEventListener("load", function(){
     if(document.querySelectorAll("#billet input[type=radio]:checked").length === BONNES.length) bilan();
   });
