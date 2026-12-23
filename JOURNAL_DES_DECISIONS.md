@@ -47661,6 +47661,15 @@ Reste : 0 correction sans raison, 4 logiciels non guidés (captures à prendre s
 1 000 px, sans débordement à 390 px. Pas vérifié : en classe, avec des élèves.
 
 
+### 23/12/2026 — Sentinelle : accès directs aux nouvelles méthodes Filius et draw.io, suite #1517
+
+Contrôle indépendant de #1517 : sept HTML, deux montages Filius et les ressources pertinentes téléchargées concordent octet pour octet avec Pages (44/44 fichiers présents ; deux anciens audios retirés à la source). Chrome a reproduit cinq nouveaux titres recouverts par le rail Mission : Filius ping 62,0/99,6 px, deux réseaux 57,8/99,6 ; draw.io chaîne 79,0/158,0, algorigramme 56,2/140,1, export 55,8/102,0. Correction ciblée : ajouter les deux identifiants Filius à la liste locale déjà éprouvée (Packet Tracer conservé) ; sur Book Train, rattrapage limité aux trois identifiants draw.io après chargement, en mesurant le bandeau, sans reprendre la main après geste élève. Aucune modification de question, capture, fichier logiciel, voix ou moteur partagé.
+
+Recette : Chrome prévisualisation exacte nouveau code : Filius 139,0/99,6 et 152,1/99,6, Packet Tracer 144,3/99,6 ; draw.io 211,8/158,0, 194,2/140,1 et 152,8/102,0. 37 instances d'images chargées dans les méthodes (dont deux à la demande après défilement, et quatre de la méthode Packet Tracer préservée), 42 scénarios VM, égalité octet à octet hors liste et script ajoutés. Pas d'essai natif supplémentaire des logiciels ni de test tablette physique. 
+
+### 23/12/2026 — Sentinelle : accès draw.io et ODS immédiatement (thème 2)
+Suite à la demande de Pascal du 23/12 (URL au premier geste, contrôle des trois thèmes). Book Train : trois méthodes draw.io, guide et version web comportent l'URL officielle https://app.diagrams.net/ dans un nouvel onglet si le logiciel n'est pas déjà ouvert. Le fichier embarqué d'information à compléter est téléchargeable dans la première méthode : bouton natif, modèle corrigé non ajouté. L'adresse officielle des extensions LibreOffice est cliquable, la consigne de prudence demeure. Station C4.3 MIN/MAX : lien vers les mesures simulées .ods directement au premier geste (pas le corrigé). Sources JSON et poseur natif avant/après OK, scripts/entrées/IDs conservés. Chrome preview : liens visibles, téléchargement du .drawio exact 5 324 octets identique au fichier embarqué et du .ods exact 20 218 octets SHA Git 4e23069. Pas d'installation d'extension ni de lancement natif de LibreOffice. Les URLs sont vérifiées dans les sources officielles : https://app.diagrams.net/ et https://extensions.libreoffice.org/.
+
 ### 22/12/2026 — Sentinelle : accès direct aux méthodes réseau, sans titre masqué
 
 Après la recette du lien IP de la Salle techno (#1511), les 12 autres ancres de méthode des six séquences réseau C4 ont été examinées sur le site en Chrome. Plusieurs titres et premiers gestes étaient recouverts par le rail Mission, notamment la méthode d'adresse fixe SOS serre (haut à 63,9 px), le ping du jardin, du lampadaire, de Sainte-Luce, et le routage du Pont numérique. Le ping Salle techno était partiellement visible sur les côtés mais son titre et sa première étape étaient effectivement coupés. La méthode ping de la serre pouvait déjà être visible selon le chargement. Les 13 ancres explicites (dont IP déjà corrigée) bénéficient maintenant de la même mesure des en-têtes visibles, avec rattrapage unique après chargement et annulation si l'élève a interagi. Aucune modification du moteur commun, du dessin, des captures, des consignes, des réponses ni des barèmes. Aucun autre lien n'est volontairement recadré.
@@ -47680,11 +47689,22 @@ Les deux séquences, synthèses élève, synthèse professeur du Club, aides, le
 Recette Chrome : ancienne réponse B sélectionnée et 3 étoiles retrouvées avec le nouveau libellé, choix « malhonnête » → rétroaction spécifique → bonne réponse, 2 étoiles. Rappels visibles aux trois écrans, a5_8 et a5_9 à 156 px sous rail 146 px ; rédaction avec données et zone vide. Profil 390 px en iframe QA uniquement : 375 px de largeur réelle sans débordement horizontal, cible 198,1 sous rail 190,1, document 303 px. Club : deux anciennes placements relus (libellé corrigé), deux placements restants avec ouverture/repli, 4/4 et 3 étoiles ; erreur « piraté » puis correction a4q2 2 étoiles. QCM Club 1/29 et Chengdu 28 réellement validés, retours observés. Pas d'import Éléa, ni test tablette physique, ni test d'impression réelle ou du son. Branche transversale réservée à fusion MANUELLE Pascal selon règle n°5 ; ne pas publier avant.
 
 
+### 23/12/2026 — Sentinelle : CSV de départ directement dans le premier geste (thème 1)
+Suite à la décision de Pascal du 23/12, 07 h 22–23 : l'accès au support nécessaire est au premier geste, sans recherche. Dans la méthode d'ouverture du CSV freinage, le lien de téléchargement de l'original est maintenant dans l'instruction. La source JSON et la page sont synchronisées par le poseur n°394 (contrôle avant/après OK) ; aucun autre changement. Chrome : lien visible, téléchargement du CSV original 388 octets SHA Git 1ab98a8 exact ; scripts et champs intacts. Le tri qui suit ne redemande pas le fichier s'il est déjà ouvert. Le tableur est local, on ne le remplace pas par un site.
+
 ### 22/12/2026 — Sentinelle : deux liens du tableur, activité CRCN freinage 5e C1.2
 
 Avant : les liens directs ouvrir CSV et trier-filtrer choisissaient les bons écrans (3/8 et 4/8), mais leurs titres se plaçaient à 64,4 et 64,0 px sous le rail qui se terminait à 100,6 px. Après : un rattrapage local unique, après Mission et le chargement, mesure le bandeau et s'arrête si l'élève a déjà interagi ; une nouvelle ancre invalide le déplacement ancien. Aucune modification du bloc généré Mission, des consignes, données, captures, formules ni réponses.
 
 Recette Chrome avant/après : 111,4 et 111,0 px sous rail 100,6 px ; les quatre instances de captures chargées. À 390 px en iframe de test uniquement, titre ouvrir CSV à 154,7 sous rail 144,6, contenu 375 px sans défilement horizontal. Page complète, changement d'ancre vers trier-filtrer, titre à 38,9 px et navigation non fixe. 14 scénarios VM, syntaxe JS et égalité stricte du HTML hors bloc ajouté. Les captures déjà existantes montrent d'autres fichiers de classe, identifiés dans leurs légendes ; pas de prétention à une nouvelle prise de Calc, absent ici. Pas de test tablette physique ou impression.
+
+### 23/12/2026 — Sentinelle : accès direct Vittascience, station C9.2 page 3, suite #1517
+
+Avant : sur le site, le lien direct ouvre le bon écran, mais place la méthode au-dessus du bas du rail Mission (63,7/99,6 px). Après : rattrapage local unique au chargement, limité à l'identifiant méthode, sans reprendre le contrôle après un geste de l'élève. Chrome prévisualisation exacte : cible 154,7/99,6 px, 7/7 captures chargées. Sept scénarios VM ; HTML identique hors ajout du script local. Aucun changement de programme, question, correction, fichier logiciel, voix ni moteur commun. Pas de test natif Vittascience supplémentaire ni de tablette physique.
+
+### 23/12/2026 — Sentinelle : Vittascience accessible au premier geste, station C9.2 page 3
+
+Demande de Pascal à 7 h 22 : le premier geste « Ouvre Vittascience » devait donner le lien direct pour éviter les recherches et une surcharge extrinsèque. La donnée demonstrations_3e_C9.2_station_3.json contient maintenant dans l'étape 1 le lien officiel https://fr.vittascience.com/arduino/ (adresse confirmée dans la documentation de l'éditeur, déjà utilisée pour Arduino dans cette page) ouvert dans un nouvel onglet pour conserver la mission et l'écran courant. URL visible et sécable au besoin. Poseur natif avant et après --verifier vert ; seul le premier geste change, les sept captures, consignes suivantes, scripts et programme n'ont pas changé. Cette correction répond à la clé n°394, à compléter par le contrôle systématique des autres méthodes ; l'élève ne doit pas chercher un outil web ni un fichier de départ dont l'adresse exacte est connue.
 
 ### 22/12/2026 — Sentinelle : méthode MIN/MAX, station d'alerte 3e C4.3
 
@@ -47704,6 +47724,9 @@ Le moteur `reserve_choix` sert aussi aux CdC, dont la réserve contextualisée a
 
 Recette : depuis main c382886, 32 blocs générés avec `reserve_choix.py`, réinjectés à leur emplacement original pour ne déplacer ni aides ni autres scripts ; égalité stricte hors bloc 32/32, idempotence du bloc. JSDOM : 15 BAC, 58 placements, 58 effacements, 58 gestes inverses, aucune erreur ; 30 CdC et 2 rappels station : état initial/options/cases identiques avant/après sans dock simulé. Vrai Chrome avant/après 5e BAC `#bc_5e_mots` écran 2 : 7 propositions permanentes avant, 7 cachées au départ puis sur case après ; texte Utilisateur transparent (fond et bordure), focus/repli ; réponse Matériau erronée : trois bonnes conservées, explication, correction 4/4 et 2 étoiles. Rechargement conserve quatre valeurs. Profil 390 px en iframe de test uniquement : document 375 px, banque 160 px hauteur, propositions 133–273 px sans débordement, texte SVG et repli. Vrai Chrome Shenzhen `#bac_a` : 3/3 et `#bac_m` 4/4, retours natifs explicatifs conservés. Le banc Playwright préexistant a été adapté au geste case-first dans les SAC, et à l'ouverture/fermeture BAC, syntaxe vérifiée, non exécuté dans ce lot ; pas de test de tablette physique, impression réelle ni déconnexion réseau.
 
+
+### 23/12/2026 — Sentinelle : lancement Onshape et reprises Vittascience accessibles au premier geste (thème 3)
+Audit des accès : 122 pages et 40 données de méthodes (22 méthodes générées), 83 mentions de démarrage à classifier, pas toutes des anomalies. Quatre TP Onshape canoniques : 5e dé, 5e-bis calottes, 4e socle, 3e boîtier. Leur première étape donne https://cad.onshape.com/signin, nouvel onglet, et précise de suivre l'adresse dédiée communiquée par le collège si applicable ; la documentation officielle Onshape distingue ce cas. Le compte est celui indiqué par le professeur, aucun compte ni domaine d'établissement inventé. Quatre scénarios JSON et leurs quatre premières étapes engendrées avec la fonction native etape_html, avant exactement retrouvé dans les HTML existants, après remplacé intégralement uniquement à cet endroit. Les 4 liens visibles dans Chrome à #palier-1. Cinq guides Python (C7 capteur/mini-projet, C9 jardin/boîte/variables) lient directement l'éditeur existant au lieu de renvoyer au lien d'une autre activité, modes code ou mixte conservés. Deux pages station (page 2 et complète) lient la reprise Arduino à l'URL officielle, sans ouvrir de modèle partagé à la place du fichier élève. Chrome : lien Python mode code dans l'aide et lien station en page complète vérifiés ; vérification statique des sept URL, entrées/IDs/scripts exactement intacts sur onze pages, aucun changement de questions, barèmes, voix ou images. Pas d'accès compte Onshape, ni essai matériel ou tablette physique.
 
 ### 22/12/2026 — Sentinelle, audit L3 : le modèle mécanique et la pièce imprimée (3e C7.7, appui C8.1)
 
@@ -47740,6 +47763,21 @@ a changé de texte : sa voix est refaite (Piper), **à écouter par Pascal**.
 **Vérifié.** 17 suites des dossiers touchés vertes ; mode mission sans refus sur les 7 pages ; 74 contrôles au même résultat que `main`
 (`reseau_packet` non rejoué) ; tests du contrôle 34/34 ; contraste : aucune page sous 4,5 ; rendus regardés à 1 280 et 390 px. Pas vérifié :
 en classe ; draw.io et Filius dans la version installée au collège.
+
+## 2026-12-23 — N°394 : le film « une adresse IP, puis un ping » est publié (Claude, branche `fable/film-adresse-ping`)
+
+Pascal a écouté les deux voix et écrit : « Je valide ».
+
+**Le film** (1 min, sept écrans, sous-titres) est dans la méthode « adresse IP » de 5e C4.7 et dans la méthode « adresse fixe » de 4e C4.7. Il est
+monté sur les vraies captures de Packet Tracer déjà dans la séquence ; rien n'est redessiné. La 4e lit le même fichier : la page lui dit de garder
+les adresses de son tableau et de remplir aussi la passerelle, que le film ne montre pas.
+
+**La voix de la consigne d'export** du Book Train passe à « validée à l'oreille ». Une autre consigne de cette page (`c0f46f67408`, la chaîne
+d'énergie à compléter) reste « à écouter » : elle n'était pas dans l'envoi.
+
+**Vérifié.** Film lancé dans Chromium à 1 280 et 390 px dans les deux pages, sept sous-titres chargés ; 6 suites vertes ; mode mission sans refus
+sur les 2 pages ; contrôles au même résultat que `main` (`reseau_packet` non rejoué). `controle_film_reperes.py` garde le refus qu'il a déjà sur
+`main` (QCM 5e C1.2). Pas vérifié : en classe, sur les postes du collège.
 
 
 ### 23/12/2026 — Sentinelle : orientation des couches, cohérence du boîtier 3e C7.3 (L3)

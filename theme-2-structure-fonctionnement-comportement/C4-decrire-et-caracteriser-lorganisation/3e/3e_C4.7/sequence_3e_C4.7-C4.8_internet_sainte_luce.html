@@ -5311,7 +5311,7 @@ window.addEventListener("afterprint", ()=>{ const v=document.getElementById("ouv
 /* Lien direct : #ancre ouvre la séance qui la contient, sans l'ouverture.
    Pour les méthodes réseau, le défilement natif tardif ne doit pas recouvrir le titre
    sous le bandeau Mission. Mesurer les deux en-têtes réellement visibles. */
-const methodesReseau = ["methode-ping-station"];
+const methodesReseau = ["methode-ping-station", "methode-filius-ping", "methode-filius-deux-reseaux"];
 function montrerMethodeReseau(cible){
   if(!cible || !cible.getClientRects().length || !methodesReseau.includes(location.hash.slice(1)) || cible.id !== location.hash.slice(1)) return;
   const nav = document.getElementById("navharm");
