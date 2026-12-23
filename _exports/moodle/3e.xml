@@ -23982,7 +23982,7 @@
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>le procédé de fabrication qui sera employé pour produire la pièce</p>]]></text>
-      <feedback format="html"><text><![CDATA[<p>❌ Pas celle-là. le procédé n'entre pas dans le calcul — et c'est justement l'une de ses limites</p>]]></text></feedback>
+      <feedback format="html"><text><![CDATA[<p>❌ Pas celle-là. le modèle simplifié étudié ne représente pas les effets du procédé : c'est une limite à expliciter</p>]]></text></feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>un maillage tracé à la main sur les zones les plus sollicitées</p>]]></text>
@@ -24007,7 +24007,7 @@
     <questiontext format="html">
       <text><![CDATA[<p>À quoi sert le maillage dans une simulation ?</p>]]></text>
     </questiontext>
-    <generalfeedback format="html"><text><![CDATA[<div class="corrige-cycle4"><p><strong>✅ La bonne réponse :</strong> <em>à découper la pièce en petits éléments où le calcul devient possible</em></p><ol><li><strong>Pourquoi</strong> — Le calcul ne se fait pas sur une forme continue mais sur un assemblage d'éléments simples. Plus le maillage est fin, plus le résultat est précis — et plus c'est long.</li><li><strong>Un exemple</strong> — On raffine le maillage là où la contrainte varie vite : les angles, les congés.</li><li><strong>Le piège classique</strong> — Croire qu'un maillage grossier donne un résultat simplement « approximatif » partout.</li></ol><p><strong>📌 À retenir :</strong> Le maillage découpe la pièce en éléments calculables. On le raffine où ça varie vite.</p></div>]]></text></generalfeedback>
+    <generalfeedback format="html"><text><![CDATA[<div class="corrige-cycle4"><p><strong>✅ La bonne réponse :</strong> <em>à découper la pièce en petits éléments où le calcul devient possible</em></p><ol><li><strong>Pourquoi</strong> — Le calcul ne se fait pas sur une forme continue mais sur un assemblage d'éléments simples. Un maillage plus fin peut améliorer le calcul, mais ne corrige pas un modèle mal choisi ; il demande davantage de calcul. Compare les résultats après raffinement.</li><li><strong>Un exemple</strong> — On raffine le maillage là où la contrainte varie vite : les angles, les congés.</li><li><strong>Le piège classique</strong> — Croire qu'un maillage grossier donne un résultat simplement « approximatif » partout.</li></ol><p><strong>📌 À retenir :</strong> Le maillage découpe la pièce en éléments calculables. On le raffine où ça varie vite.</p></div>]]></text></generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.3333333</penalty>
     <hidden>0</hidden>
@@ -24025,7 +24025,7 @@
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>à représenter la matière ajoutée couche par couche lors de l'impression</p>]]></text>
-      <feedback format="html"><text><![CDATA[<p>❌ Pas celle-là. le maillage n'a aucun rapport avec les couches d'impression : c'est un outil de calcul</p>]]></text></feedback>
+      <feedback format="html"><text><![CDATA[<p>❌ Pas celle-là. le maillage sert au calcul ; ses éléments ne sont pas nécessairement les couches imprimées</p>]]></text></feedback>
     </answer>
     <answer fraction="100" format="html">
       <text><![CDATA[<p>à découper la pièce en petits éléments où le calcul devient possible</p>]]></text>
@@ -24054,7 +24054,7 @@
     <questiontext format="html">
       <text><![CDATA[<p>Pourquoi ajoute-t-on un coefficient de sécurité aux efforts calculés ?</p>]]></text>
     </questiontext>
-    <generalfeedback format="html"><text><![CDATA[<div class="corrige-cycle4"><p><strong>✅ La bonne réponse :</strong> <em>parce que les charges réelles, la matière et la fabrication varient toujours un peu</em></p><ol><li><strong>Pourquoi</strong> — Le vent n'a pas exactement la vitesse prévue, la matière n'a pas exactement la résistance annoncée, la pièce n'est pas exactement conforme. Le coefficient couvre cela.</li><li><strong>Un exemple</strong> — En 3e_C8.2, le mât a été dimensionné avec un coefficient de 3.</li><li><strong>Le piège classique</strong> — Prendre le résultat d'un calcul pour la réalité exacte.</li></ol><p><strong>📌 À retenir :</strong> Un coefficient de sécurité couvre ce qui varie : la charge, la matière, la fabrication.</p></div>]]></text></generalfeedback>
+    <generalfeedback format="html"><text><![CDATA[<div class="corrige-cycle4"><p><strong>✅ La bonne réponse :</strong> <em>parce que les charges réelles, la matière et la fabrication varient toujours un peu</em></p><ol><li><strong>Pourquoi</strong> — Le vent n'a pas exactement la vitesse prévue, la matière n'a pas exactement la résistance annoncée, la pièce n'est pas exactement conforme. Le coefficient prévoit une marge pour ces variabilités connues ; il ne corrige pas un modèle erroné.</li><li><strong>Un exemple</strong> — En 3e_C8.2, le mât a été dimensionné avec un coefficient de 3.</li><li><strong>Le piège classique</strong> — Prendre le résultat d'un calcul pour la réalité exacte.</li></ol><p><strong>📌 À retenir :</strong> Un coefficient de sécurité couvre ce qui varie : la charge, la matière, la fabrication.</p></div>]]></text></generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.3333333</penalty>
     <hidden>0</hidden>
@@ -24072,7 +24072,7 @@
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>parce que les logiciels de simulation sous-estiment systématiquement les contraintes</p>]]></text>
-      <feedback format="html"><text><![CDATA[<p>❌ Pas celle-là. un logiciel bien paramétré ne sous-estime pas : il calcule ce qu'on lui a donné</p>]]></text></feedback>
+      <feedback format="html"><text><![CDATA[<p>❌ Pas celle-là. une simulation peut surestimer ou sous-estimer : cela dépend du modèle et des données, pas d'un défaut systématique</p>]]></text></feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>parce que la réglementation impose un coefficient de trois à toute pièce technique</p>]]></text>
@@ -24097,11 +24097,11 @@
     </tags>
   </question>
   <question type="multichoice">
-    <name><text>26 · 3e_C8.1 · Le matériau homogène</text></name>
+    <name><text>26 · 3e_C8.1 · Le matériau isotrope</text></name>
     <questiontext format="html">
-      <text><![CDATA[<p>Quelle hypothèse une simulation courante fait-elle sur le matériau ?</p>]]></text>
+      <text><![CDATA[<p>Dans le modèle simplifié de tenue du boîtier, que veut dire « matériau isotrope » ?</p>]]></text>
     </questiontext>
-    <generalfeedback format="html"><text><![CDATA[<div class="corrige-cycle4"><p><strong>✅ La bonne réponse :</strong> <em>qu'il a les mêmes propriétés dans toutes les directions de l'espace</em></p><ol><li><strong>Pourquoi</strong> — On dit qu'il est isotrope. C'est vrai pour un métal moulé, à peu près vrai pour une plaque — et faux pour une pièce imprimée, qui est un empilement de couches.</li><li><strong>Un exemple</strong> — La liaison entre deux couches est plus faible que la matière d'une couche.</li><li><strong>Le piège classique</strong> — Appliquer un résultat de simulation à une pièce imprimée sans réserve.</li></ol><p><strong>📌 À retenir :</strong> Une simulation suppose un matériau isotrope. Une pièce imprimée ne l'est pas.</p></div>]]></text></generalfeedback>
+    <generalfeedback format="html"><text><![CDATA[<div class="corrige-cycle4"><p><strong>✅ La bonne réponse :</strong> <em>qu'il a les mêmes propriétés dans toutes les directions de l'espace</em></p><ol><li><strong>Pourquoi</strong> — On dit qu'il est isotrope : les propriétés sont identiques dans toutes les directions. Homogène signifie qu'elles ne changent pas selon l'endroit. Le modèle utilisé ne tient pas compte des différences de résistance selon le sens des couches imprimées.</li><li><strong>Un exemple</strong> — Une traction qui sépare les couches peut provoquer leur décollement ; une traction dans leur direction peut produire une rupture différente.</li><li><strong>Le piège classique</strong> — Appliquer un résultat de simulation à une pièce imprimée sans réserve.</li></ol><p><strong>📌 À retenir :</strong> Isotrope signifie que les propriétés sont identiques dans toutes les directions. Ce modèle ne représente pas les différences liées au sens d'impression.</p></div>]]></text></generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.3333333</penalty>
     <hidden>0</hidden>
@@ -24127,14 +24127,14 @@
     </answer>
     <answer fraction="100" format="html">
       <text><![CDATA[<p>qu'il a les mêmes propriétés dans toutes les directions de l'espace</p>]]></text>
-      <feedback format="html"><text><![CDATA[<p>✅ Exact. Une simulation suppose un matériau isotrope. Une pièce imprimée ne l'est pas.</p>]]></text></feedback>
+      <feedback format="html"><text><![CDATA[<p>✅ Exact. Isotrope signifie que les propriétés sont identiques dans toutes les directions. Ce modèle ne représente pas les différences liées au sens d'impression.</p>]]></text></feedback>
     </answer>
     <hint format="html">
       <text><![CDATA[<p>💡 Indice 1 — le piège classique : Appliquer un résultat de simulation à une pièce imprimée sans réserve.</p>]]></text>
       <clearwrong/>
     </hint>
     <hint format="html">
-      <text><![CDATA[<p>💡 Indice 2 — à retenir : Une simulation suppose un matériau isotrope. Une pièce imprimée ne l'est pas.</p>]]></text>
+      <text><![CDATA[<p>💡 Indice 2 — à retenir : Isotrope signifie que les propriétés sont identiques dans toutes les directions. Ce modèle ne représente pas les différences liées au sens d'impression.</p>]]></text>
       <clearwrong/>
     </hint>
     <tags>
@@ -24146,9 +24146,9 @@
   <question type="multichoice">
     <name><text>27 · 3e_C8.1 · L'anisotropie de l'impression</text></name>
     <questiontext format="html">
-      <text><![CDATA[<p>Pourquoi une pièce imprimée ne se comporte-t-elle pas comme la simulation le prévoit ?</p>]]></text>
+      <text><![CDATA[<p>Pourquoi une pièce imprimée peut-elle ne pas se comporter comme un modèle isotrope le prévoit ?</p>]]></text>
     </questiontext>
-    <generalfeedback format="html"><text><![CDATA[<div class="corrige-cycle4"><p><strong>✅ La bonne réponse :</strong> <em>elle est un empilement, et elle cède d'abord entre deux couches</em></p><ol><li><strong>Pourquoi</strong> — La direction d'impression décide de la direction où la pièce cédera — et la simulation, qui suppose un matériau homogène, n'en sait rien.</li><li><strong>Un exemple</strong> — Un boîtier imprimé debout se fend le long des couches sous un effort de flexion.</li><li><strong>Le piège classique</strong> — Conclure d'une simulation verte que la pièce imprimée tiendra, quelle que soit son orientation.</li></ol><p><strong>📌 À retenir :</strong> L'orientation d'impression décide où la pièce cédera. La simulation l'ignore.</p></div>]]></text></generalfeedback>
+    <generalfeedback format="html"><text><![CDATA[<div class="corrige-cycle4"><p><strong>✅ La bonne réponse :</strong> <em>sa résistance dépend du sens des couches et de l'effort</em></p><ol><li><strong>Pourquoi</strong> — L'impression par couches peut donner des propriétés différentes selon les directions : c'est l'anisotropie. Le modèle isotrope de l'activité néglige cet effet. Le sens de l'effort et les réglages d'impression influencent aussi la rupture.</li><li><strong>Un exemple</strong> — Deux pièces identiques imprimées dans des orientations différentes peuvent supporter des efforts différents avant de casser.</li><li><strong>Le piège classique</strong> — Conclure d'une simulation verte que la pièce imprimée tiendra, quelle que soit son orientation.</li></ol><p><strong>📌 À retenir :</strong> L'orientation influence la résistance ; le modèle isotrope ne représente pas cette différence.</p></div>]]></text></generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.3333333</penalty>
     <hidden>0</hidden>
@@ -24161,8 +24161,8 @@
     <partiallycorrectfeedback format="html"><text>Réponse partiellement correcte.</text></partiallycorrectfeedback>
     <incorrectfeedback format="html"><text>Ce n’est pas la bonne réponse : lis le corrigé ci-dessous, il est fait pour ça.</text></incorrectfeedback>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>elle est un empilement, et elle cède d'abord entre deux couches</p>]]></text>
-      <feedback format="html"><text><![CDATA[<p>✅ Exact. L'orientation d'impression décide où la pièce cédera. La simulation l'ignore.</p>]]></text></feedback>
+      <text><![CDATA[<p>sa résistance dépend du sens des couches et de l'effort</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>✅ Exact. L'orientation influence la résistance ; le modèle isotrope ne représente pas cette différence.</p>]]></text></feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>elle contient toujours des vides que la simulation ne peut pas connaître</p>]]></text>
@@ -24170,7 +24170,7 @@
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>le plastique imprimé est bien plus résistant que le plastique moulé</p>]]></text>
-      <feedback format="html"><text><![CDATA[<p>❌ Pas celle-là. le plastique imprimé est généralement moins résistant que le même plastique moulé</p>]]></text></feedback>
+      <feedback format="html"><text><![CDATA[<p>❌ Pas celle-là. le procédé seul ne suffit pas à comparer les résistances : elles dépendent aussi de l'orientation et des réglages</p>]]></text></feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>la simulation ne sait pas calculer les matériaux plastiques, seulement les métaux</p>]]></text>
@@ -24181,7 +24181,7 @@
       <clearwrong/>
     </hint>
     <hint format="html">
-      <text><![CDATA[<p>💡 Indice 2 — à retenir : L'orientation d'impression décide où la pièce cédera. La simulation l'ignore.</p>]]></text>
+      <text><![CDATA[<p>💡 Indice 2 — à retenir : L'orientation influence la résistance ; le modèle isotrope ne représente pas cette différence.</p>]]></text>
       <clearwrong/>
     </hint>
     <tags>
@@ -24195,7 +24195,7 @@
     <questiontext format="html">
       <text><![CDATA[<p>Une simulation dispense-t-elle de tout essai réel ?</p>]]></text>
     </questiontext>
-    <generalfeedback format="html"><text><![CDATA[<div class="corrige-cycle4"><p><strong>✅ La bonne réponse :</strong> <em>non : elle en remplace beaucoup, et aucun de ceux qui portent sur la fabrication</em></p><ol><li><strong>Pourquoi</strong> — Elle remplace les essais qui portent sur la matière et la géométrie. Elle ne remplace aucun de ceux qui portent sur la façon dont la pièce a été faite.</li><li><strong>Un exemple</strong> — Elle ne dira jamais qu'un couvercle imprimé à 0,1 mm de jeu se soudera au fond.</li><li><strong>Le piège classique</strong> — Traiter une simulation verte comme une validation complète.</li></ol><p><strong>📌 À retenir :</strong> Une simulation remplace beaucoup d'essais, jamais ceux qui portent sur la fabrication.</p></div>]]></text></generalfeedback>
+    <generalfeedback format="html"><text><![CDATA[<div class="corrige-cycle4"><p><strong>✅ La bonne réponse :</strong> <em>non : elle peut éviter certains essais, mais il faut encore vérifier la pièce fabriquée</em></p><ol><li><strong>Pourquoi</strong> — Elle peut éviter certains essais de conception en étudiant la matière et la géométrie. Pour valider la pièce réelle, il reste à contrôler sa fabrication et à effectuer les essais nécessaires.</li><li><strong>Un exemple</strong> — Le modèle mécanique de cette activité ne prédit pas si un couvercle imprimé avec 0,1 mm de jeu restera soudé au fond.</li><li><strong>Le piège classique</strong> — Traiter une simulation verte comme une validation complète.</li></ol><p><strong>📌 À retenir :</strong> Le modèle peut éviter des essais de conception ; la validation de la fabrication reste nécessaire.</p></div>]]></text></generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.3333333</penalty>
     <hidden>0</hidden>
@@ -24208,27 +24208,27 @@
     <partiallycorrectfeedback format="html"><text>Réponse partiellement correcte.</text></partiallycorrectfeedback>
     <incorrectfeedback format="html"><text>Ce n’est pas la bonne réponse : lis le corrigé ci-dessous, il est fait pour ça.</text></incorrectfeedback>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>non : elle en remplace beaucoup, et aucun de ceux qui portent sur la fabrication</p>]]></text>
-      <feedback format="html"><text><![CDATA[<p>✅ Exact. Une simulation remplace beaucoup d'essais, jamais ceux qui portent sur la fabrication.</p>]]></text></feedback>
+      <text><![CDATA[<p>non : elle peut éviter certains essais, mais il faut encore vérifier la pièce fabriquée</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>✅ Exact. Le modèle peut éviter des essais de conception ; la validation de la fabrication reste nécessaire.</p>]]></text></feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>oui : c'est précisément son intérêt, et elle coûte bien moins cher qu'un essai</p>]]></text>
-      <feedback format="html"><text><![CDATA[<p>❌ Pas celle-là. elle coûte moins cher, et elle ignore tout de l'orientation d'impression et des couches</p>]]></text></feedback>
+      <feedback format="html"><text><![CDATA[<p>❌ Pas celle-là. ce modèle coûte moins cher à essayer, mais néglige la structure en couches : cela ne suffit pas à valider la pièce</p>]]></text></feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>oui, à condition que le maillage soit assez fin et le matériau bien renseigné</p>]]></text>
-      <feedback format="html"><text><![CDATA[<p>❌ Pas celle-là. un maillage fin améliore le calcul, il ne lève pas l'hypothèse de matériau homogène</p>]]></text></feedback>
+      <feedback format="html"><text><![CDATA[<p>❌ Pas celle-là. un maillage plus fin ne corrige pas l'hypothèse de matériau isotrope</p>]]></text></feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>non : elle ne remplace aucun essai, elle sert seulement à orienter la conception</p>]]></text>
-      <feedback format="html"><text><![CDATA[<p>❌ Pas celle-là. elle remplace réellement beaucoup d'essais : le dire autrement serait injuste</p>]]></text></feedback>
+      <feedback format="html"><text><![CDATA[<p>❌ Pas celle-là. un modèle fiable peut réduire les essais de conception ; il ne suffit pas à valider la pièce réelle</p>]]></text></feedback>
     </answer>
     <hint format="html">
       <text><![CDATA[<p>💡 Indice 1 — le piège classique : Traiter une simulation verte comme une validation complète.</p>]]></text>
       <clearwrong/>
     </hint>
     <hint format="html">
-      <text><![CDATA[<p>💡 Indice 2 — à retenir : Une simulation remplace beaucoup d'essais, jamais ceux qui portent sur la fabrication.</p>]]></text>
+      <text><![CDATA[<p>💡 Indice 2 — à retenir : Le modèle peut éviter des essais de conception ; la validation de la fabrication reste nécessaire.</p>]]></text>
       <clearwrong/>
     </hint>
     <tags>
@@ -24242,7 +24242,7 @@
     <questiontext format="html">
       <text><![CDATA[<p>Pourquoi simuler prend-il tout son sens quand il n'y a qu'une seule fournée ?</p>]]></text>
     </questiontext>
-    <generalfeedback format="html"><text><![CDATA[<div class="corrige-cycle4"><p><strong>✅ La bonne réponse :</strong> <em>parce qu'elle remplace des itérations qu'on n'aura pas le droit de faire</em></p><ol><li><strong>Pourquoi</strong> — Quand on peut recommencer, on apprend en cassant. Quand on ne le peut pas, il faut savoir avant — et la simulation est l'outil qui remplace le mieux l'itération.</li><li><strong>Un exemple</strong> — Ce qu'on aurait appris en imprimant, mesurant et corrigeant doit être trouvé avant.</li><li><strong>Le piège classique</strong> — Simuler par habitude, sans savoir quel essai on cherche à éviter.</li></ol><p><strong>📌 À retenir :</strong> Sans droit à l'erreur, la simulation remplace l'itération. C'est là qu'elle vaut le plus.</p></div>]]></text></generalfeedback>
+    <generalfeedback format="html"><text><![CDATA[<div class="corrige-cycle4"><p><strong>✅ La bonne réponse :</strong> <em>parce qu'elle permet d'étudier plusieurs solutions avant la seule fournée</em></p><ol><li><strong>Pourquoi</strong> — Quand les essais physiques sont limités, la simulation aide à comparer les solutions avant fabrication. Elle ne remplace pas le contrôle de la première pièce.</li><li><strong>Un exemple</strong> — Comparer le calcul de deux formes avant d'imprimer peut éviter un aller-retour, puis on vérifie la première pièce.</li><li><strong>Le piège classique</strong> — Simuler par habitude, sans savoir quel essai on cherche à éviter.</li></ol><p><strong>📌 À retenir :</strong> En comparant les solutions avant fabrication, la simulation peut réduire les itérations physiques.</p></div>]]></text></generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.3333333</penalty>
     <hidden>0</hidden>
@@ -24256,7 +24256,7 @@
     <incorrectfeedback format="html"><text>Ce n’est pas la bonne réponse : lis le corrigé ci-dessous, il est fait pour ça.</text></incorrectfeedback>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>parce qu'elle est exigée par le sous-traitant avant tout lancement de série</p>]]></text>
-      <feedback format="html"><text><![CDATA[<p>❌ Pas celle-là. aucun sous-traitant ne l'exige : c'est notre intérêt, pas une formalité</p>]]></text></feedback>
+      <feedback format="html"><text><![CDATA[<p>❌ Pas celle-là. le scénario ne dit pas que l'atelier l'impose : simuler ici sert à comparer des choix avant fabrication</p>]]></text></feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>parce qu'elle garantit que la première pièce sortira parfaitement conforme</p>]]></text>
@@ -24267,15 +24267,15 @@
       <feedback format="html"><text><![CDATA[<p>❌ Pas celle-là. le coefficient couvre la variabilité réelle : une simulation ne la supprime pas</p>]]></text></feedback>
     </answer>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>parce qu'elle remplace des itérations qu'on n'aura pas le droit de faire</p>]]></text>
-      <feedback format="html"><text><![CDATA[<p>✅ Exact. Sans droit à l'erreur, la simulation remplace l'itération. C'est là qu'elle vaut le plus.</p>]]></text></feedback>
+      <text><![CDATA[<p>parce qu'elle permet d'étudier plusieurs solutions avant la seule fournée</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>✅ Exact. En comparant les solutions avant fabrication, la simulation peut réduire les itérations physiques.</p>]]></text></feedback>
     </answer>
     <hint format="html">
       <text><![CDATA[<p>💡 Indice 1 — le piège classique : Simuler par habitude, sans savoir quel essai on cherche à éviter.</p>]]></text>
       <clearwrong/>
     </hint>
     <hint format="html">
-      <text><![CDATA[<p>💡 Indice 2 — à retenir : Sans droit à l'erreur, la simulation remplace l'itération. C'est là qu'elle vaut le plus.</p>]]></text>
+      <text><![CDATA[<p>💡 Indice 2 — à retenir : En comparant les solutions avant fabrication, la simulation peut réduire les itérations physiques.</p>]]></text>
       <clearwrong/>
     </hint>
     <tags>
@@ -24289,7 +24289,7 @@
     <questiontext format="html">
       <text><![CDATA[<p>Comment lit-on honnêtement le résultat d'une simulation ?</p>]]></text>
     </questiontext>
-    <generalfeedback format="html"><text><![CDATA[<div class="corrige-cycle4"><p><strong>✅ La bonne réponse :</strong> <em>en disant ce qu'elle a calculé, sous quelles hypothèses, et ce qu'elle ignore</em></p><ol><li><strong>Pourquoi</strong> — Un résultat sans ses hypothèses n'est pas un résultat. Charges appliquées, fixations, matériau supposé homogène : tout cela conditionne le nombre affiché.</li><li><strong>Un exemple</strong> — « Von Mises maximal 38 MPa sous 300 N, matériau supposé isotrope — non vérifié en impression. » (newtons) (mégapascals)</li><li><strong>Le piège classique</strong> — Rapporter une valeur sans dire de quel calcul elle vient.</li></ol><p><strong>📌 À retenir :</strong> Un résultat de simulation se rapporte toujours avec ses hypothèses et ses limites.</p></div>]]></text></generalfeedback>
+    <generalfeedback format="html"><text><![CDATA[<div class="corrige-cycle4"><p><strong>✅ La bonne réponse :</strong> <em>en disant ce qu'elle a calculé, sous quelles hypothèses, et ce qu'elle ignore</em></p><ol><li><strong>Pourquoi</strong> — Un résultat sans ses hypothèses n'est pas un résultat. Charges appliquées, fixations, matériau supposé isotrope : tout cela conditionne le nombre affiché.</li><li><strong>Un exemple</strong> — « Von Mises maximal 38 MPa sous 300 N, matériau supposé isotrope — non vérifié en impression. » (newtons) (mégapascals)</li><li><strong>Le piège classique</strong> — Rapporter une valeur sans dire de quel calcul elle vient.</li></ol><p><strong>📌 À retenir :</strong> Un résultat de simulation se rapporte toujours avec ses hypothèses et ses limites.</p></div>]]></text></generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.3333333</penalty>
     <hidden>0</hidden>
