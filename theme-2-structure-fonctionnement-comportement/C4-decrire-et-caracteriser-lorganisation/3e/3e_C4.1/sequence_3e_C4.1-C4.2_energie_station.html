@@ -3444,6 +3444,7 @@ body.ms .cac-reserve{--cac-bas:84px}
 </style>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="lexique_3e_C4.1.html">📖 Lexique</a></nav>
 <main id="principal">
+<noscript><p class="card">JavaScript est désactivé : <a href="#epsb-repli">comparer les batteries sur papier</a>.</p></noscript>
 <h1>Thème 2 · Martinique — 3e · S4 : L'énergie de la station</h1>
 <p class="subtitle">Élaborer la chaîne d'énergie autonome de la station d'alerte — et justifier chaque matériau face au cyclone</p>
 <div class="toolbar">
@@ -4308,7 +4309,30 @@ body.ms .cac-reserve{--cac-bas:84px}
         @media print{#ep-station-batteries .epsb-carte{background:#fff;color:#000}}
       </style>
     </div>
-    <p class="ep-sansjs">Sans le script, l'animation ne se joue pas. Le graphique montre les deux courbes complètes : lis l'énergie fournie par A et par B au bout de 1 h, puis au bout de 2 h.</p>
+    <style>
+      #ep-station-batteries .ep-sansjs[hidden]{display:none!important}
+      #ep-station-batteries .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+      #ep-station-batteries .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+      #ep-station-batteries .repli-defile{overflow-x:auto;margin:8px 0}
+      #ep-station-batteries .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+      #ep-station-batteries .repli-table th,#ep-station-batteries .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+      #ep-station-batteries .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+      #ep-station-batteries .repli-correction summary{cursor:pointer;font-weight:700}
+      #act2-batteries:has(#ep-station-batteries .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-station-batteries"]{display:none!important}
+      #ep-station-batteries:has(.ep-sansjs:not([hidden])) .epsb-cartes,#ep-station-batteries:has(.ep-sansjs:not([hidden])) .epsb-horloge{display:none!important}
+      @media print{#ep-station-batteries .ep-sansjs h4{color:#000}#ep-station-batteries .repli-table th,#ep-station-batteries .repli-table td{border-color:#777}}
+    </style>
+    <noscript><style>#s2.seance-panel{display:block!important}#ep-station-batteries .epsb-cartes,#ep-station-batteries .epsb-horloge{display:none!important}#act2-batteries > .ep-question-ecrite[data-ep="ep-station-batteries"]{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epsb-repli">
+      <h4>📝 Version papier — comparer puissance et énergie</h4>
+      <p>Sans le script, utilise la courbe complète ci-dessus. La station A fonctionne 2 h à 6 W ; B fonctionne 1 h à 12 W, puis s'arrête. L'énergie est le total fourni depuis le départ. La puissance affichée à un instant s'entend après un éventuel arrêt.</p>
+      <p><b>1.</b> Pour chaque instant, prévois quelle batterie aura fourni le plus d'énergie. <b>2.</b> Lis les deux courbes et vérifie par calcul : énergie (Wh) = puissance (W) × durée de fonctionnement (h). Complète les quatre colonnes sur ta feuille.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Mes deux essais : énergie cumulée et puissance à l'instant indiqué</caption><thead><tr><th scope="col">Temps</th><th scope="col">A (Wh)</th><th scope="col">B (Wh)</th><th scope="col">A (W)</th><th scope="col">B (W)</th></tr></thead><tbody>
+      <tr><th scope="row">1 h</th><td>……</td><td>……</td><td>……</td><td>……</td></tr>
+      <tr><th scope="row">2 h</th><td>……</td><td>……</td><td>……</td><td>……</td></tr></tbody></table></div>
+      <p><b>3. Explique :</b> en quoi les deux stations diffèrent-elles ? Utilise les mots puissance et énergie, avec leurs unités. Peut-on déduire la capacité des batteries ou leur charge restante ?</p>
+      <details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>1 h : A = 6 Wh, B = 12 Wh ; A = 6 W, B = 0 W (B vient de s'arrêter). 2 h : A = 12 Wh, B = 12 Wh ; A et B = 0 W (fin du scénario). Pendant la première heure B fournit l'énergie deux fois plus vite ; sa courbe est plus pentue. Son énergie cumulée ne disparaît pas quand la station s'arrête. Même énergie fournie, mais durée et puissance différentes. Les courbes ne donnent ni la capacité totale ni la charge restante des batteries.</p></details>
+    </div>
     <input type="hidden" id="ep-station-batteries-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
