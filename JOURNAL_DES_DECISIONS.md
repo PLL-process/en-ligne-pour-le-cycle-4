@@ -24,6 +24,7 @@
 | 19 | Consignes a l infinitif (verbe d action en tete de chaque consigne) | ChatGPT/Fable (candidate referencee par les lots Book Train) | 🕐 Candidate - numero regularise le 02/08/2026, a enteriner |
 | 20 | Guides logiciels inclusifs pas-a-pas (A->H, captures, aucune etape implicite) | Fable (candidate referencee par les lots Book Train) | 🕐 Candidate - numero regularise le 02/08/2026, a enteriner |
 | 21 | Convocation systematique des skills - avant toute creation d exercice et toute redaction relevant des trois themes, convoquer les skills pertinents (curriculum-assessment-cycle4, methode-fable, explicit-instruction, questioning-discussion, dnb-technologie, skill-crcn-2026, manuels-2024-mecaniques) et faire arbitrer toute etiquette de competence par _outils/data_competences.py ; aucun code pose de memoire | Pascal (decision du 02/08/2026), redaction Fable | 🔄 PR en cours |
+| 331 | 🔑 L'élève répond le schéma sous les yeux, **à chaque question** (clé de voûte) | Pascal (15/11/2026, Book Train ; précisée le 23/12/2026 sur `5e_C4.7` : « le schéma devrait apparaître pour chaque question ») ; écrite par Fable, précisée par Claude | ✅ En vigueur — `_outils/controle_schema_sous_les_yeux.py` (carte par carte), `_outils/controle_schema_chaque_question.mjs` (question par question, en mission) ; tenue par le moteur du mode mission ; **inscrite à ce tableau le 23/12/2026** (oubliée le 15/11) |
 | 333 | Une réussite affichée prouve la production réelle | Fable (audit de `3e_C9.1`, 14/11/2026) | ✅ En vigueur — **renumérotée** le 15/11/2026 (#721) : écrite n°322 le 14/11, numéro déjà pris le 10/11 ; **rangée sous la clé de voûte n°6** le 22/11/2026 (décision de Pascal) ; mesurée par `controle_verification_execute.py` |
 | 334 | Une règle enseignée est juste dans toute sa portée | Fable (audit de `3e_C9.1`, 14/11/2026) | ✅ En vigueur — **renumérotée** le 15/11/2026 (#721) : écrite n°323 le 14/11, numéro déjà pris le 10/11 |
 | 337 | Avant de commencer, trois lignes : ce que tu vas apprendre, ce que tu dois savoir faire, comment réussir | Pascal (17/11/2026), écrite par Fable | ✅ En vigueur — pilote 5e_C2.1 (#762) ; outil `_outils/trois_lignes.py`, skill `avant-de-commencer-trois-lignes` |
@@ -47803,3 +47804,39 @@ En mode Mission, séance 2, activité 2 (#rp-act2), la consigne « Ouvre le fich
 ### 23/12/2026 — Sentinelle : le nom de fichier du Book Train tient sur le téléphone (L2)
 
 Le profil 390 px en iframe de recette Chrome donnait une largeur de document 392 au lieu de 375 dans la méthode draw.io : la grille de la méthode faisait 255 px mais sa ligne débordait à 330 px, le nom non sécable « chaine_information_a_completer.drawio » occupant à lui seul 325 px. Ajout du seul style overflow-wrap:anywhere à ce nom dans le JSON source, puis poseur natif (1 démonstration/3 méthodes conformes avant et après). Le rendu est identique octet à octet hors cette insertion ; aucun CSS commun, script, moteur mission (chantier Claude n°331), fichier .drawio, voix ou exercice retouché. Chrome après : document 375/375, liste 255/255 sur profil iframe 390, document 1265/1265 et méthode 852/852 sur profil iframe 1280 ; bouton de téléchargement présent et dimensions naturelles des huit captures conservées. Images différées non toutes chargées au moment de la mesure. Pas de test sur tablette physique. La carte et l'agrandissement des captures restent intacts.
+
+## 2026-12-23 (suite) — N°331 précisée : le schéma apparaît à CHAQUE question ; tout le site mesuré (Claude, branche `fable/schema-sous-les-yeux`)
+
+**La demande.** Pascal, sur « Lire le schéma du technicien » (5e C4.7) : « le schéma devrait apparaître pour chaque question […] Il me semblait que
+l'on avait créé une clef de voûte ou une règle d'or à ce sujet ? Sinon il le faut. Pourrais-tu me le faire et vérifier pour toutes les séquences si
+l'on ne déroge pas à cette règle. »
+
+**La règle existait** : n°331, clé de voûte du 15/11/2026. Elle n'est pas doublée par une autre, elle est précisée :
+
+> **N°331, précision du 23/12/2026.** Une série de questions sur un schéma le montre à **chaque** question, pas à la première seule. En mode mission,
+> chaque écran de question porte son schéma ; sur grand écran, le schéma est à gauche et la question à droite.
+
+**Pourquoi elle n'était pas tenue.** Deux raisons. Le moteur du mode mission donnait la figure à la première question d'une série, puis l'oubliait.
+Et `controle_schema_sous_les_yeux.py` juge la **carte** : un schéma quelque part dans la carte lui suffisait, il rendait donc 0 refus.
+
+**La mesure.** `_outils/controle_schema_chaque_question.mjs` ouvre chaque page en mission et lit chaque écran de question. Sur `main`, avec le même
+outil : 264 pages, 2 686 questions, **124 sans leur schéma, dans 27 pages**. Sur cette branche : **0**. Seize écrans sont jugés sans besoin de schéma,
+chacun avec sa raison dans l'outil (question de connaissance, schéma que l'élève produit, journal d'essais). Banc : 8 / 8.
+
+**Ce qui change.**
+- Le moteur (`mission.js`) : la dernière figure lue suit les questions d'après, jusqu'à la suivante. Un schéma que l'élève vient de remplir (pieuvre,
+  FAST, bête à cornes, croquis) se remontre seul, tel qu'il l'a laissé. Une page peut désigner un document avec `data-schema-pour="q1 q2"`.
+- 5e C1.1 (Chengdu) : les trois appareils en 3D aux questions a), le tableau des chiffres aux questions b) et c).
+- 3e C2.1 (Pékin) : l'algorigramme d'aujourd'hui aux quatre questions de l'activité 3.
+- 4e C6.2 (jardin connecté) : la consigne disait « retrouve dans le schéma des chaînes », rangé dans une autre carte ; il est là.
+- 4e C4.1 (Book Train, 2.3) : « la Fig. 1 en haut de la séance 1 » devient « juste ici », avec la figure.
+
+**Limites.** L'outil voit qu'une figure est là, pas qu'elle est la bonne : 34 questions montrent une autre figure que la dernière lue avant elles ;
+j'en ai regardé une par page. Il ne voit pas une question qui aurait besoin d'un schéma sans le nommer ni en avoir un dans son activité. En page
+complète, le schéma d'une longue série reste à un geste (« 📌 Revoir le document », n°375). Au téléphone, il est au-dessus de la question : il faut
+souvent défiler.
+
+**Vérifié.** Mode mission joué écran par écran sur les 264 pages : 254 sans refus, 10 ateliers ou cahiers avec un refus « correction restée repliée »
+(les six rejoués sur `main` y ont le même) ; suites à côté des pages : les seuls échecs sont ceux de `main` (5e C1.5, 3e C7.3 et 3e C7.7, longueur d'une bonne réponse ;
+4e C9.1, une suite qui attend la page complète) ; 74 contrôles comparés à `main`, `reseau_packet` non rejoué. `banc_mission`, `banc_barre` et
+`banc_lecture` s'arrêtent sur une erreur, ici comme sur `main` : ils sont à remettre en état. Rendus regardés à 1 280 et 390 px. Pas vérifié : en classe.

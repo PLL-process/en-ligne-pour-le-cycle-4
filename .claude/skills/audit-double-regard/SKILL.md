@@ -25,7 +25,8 @@ python3 _outils/controle_memes_nombres.py <lot>              # n°338 : N1 annon
 python3 _outils/corriger_billet.py <page>                    # n°336 : le billet d'entrée a-t-il sa correction ?
 python3 _outils/controle_correction_illustree.py <page>      # n°336 : un dessin attendu est dessiné dans la correction
 python3 _outils/controle_correction_complete.py <page>       # n°332
-python3 _outils/controle_schema_sous_les_yeux.py <page>      # n°331
+python3 _outils/controle_schema_sous_les_yeux.py <page>      # n°331, carte par carte
+node _outils/controle_schema_chaque_question.mjs <page>     # n°331, question par question, en mission
 node _outils/mode_mission/banc_generique.mjs <page>          # le mode mission joué écran par écran
 node _outils/mode_mission/banc_editeur.mjs <page>            # l'éditeur Python se voit là où on l'annonce
 node _outils/mesurer_charge.mjs <page>                       # mots visibles par séance (repère : 1 200)

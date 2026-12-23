@@ -1,7 +1,7 @@
 /* Mode mission v1 — un exercice à la fois. Source unique : _outils/mode_mission/ (poser.py).
    Tout ce qui cache est sous @media screen : la fiche papier s'imprime comme avant, entière. */
 @media screen{
-  body.ms .ms-cache,body.ms .ms-origine,body:not(.ms) .ms-seul{display:none!important}
+  body.ms .ms-cache,body.ms .ms-tait,body.ms .ms-origine,body:not(.ms) .ms-seul{display:none!important}
   body.ms .ms-sans-outil{display:none!important} /* l'annonce de l'éditeur intégré, sur un écran qui ne le montre pas */
   /* le trou ▢ de l'écran, marqué dans le code qu'il complète (un écran par trou) */
   body.ms .ms-trou-ici{background:#fde68a!important;color:#1c1917!important;outline:2px solid #b45309;outline-offset:1px;border-radius:3px}
@@ -169,6 +169,14 @@
     body.ms .seance-panel>section.card{padding:14px 12px}
     body.ms .seance-panel .activite{padding:0;border:0;background:none;margin:0}
     body.ms .seance-panel .activite>.exo{padding:12px;margin:8px 0}
+  }
+  /* grand écran : le schéma à gauche, sa question à droite (n°331, 23/12/2026) — la classe vient de coteACote() */
+  @media (min-width:1000px){
+    body.ms .ms-cote{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:1.2rem;align-items:start}
+    body.ms .ms-cote>*{grid-column:1/-1;min-width:0}
+    body.ms .ms-cote>.ms-cote-fig{grid-column:1;width:auto;max-width:100%;margin:.5rem 0}
+    body.ms .ms-cote>.ms-cote-q{grid-column:2;margin-top:.5rem}
+    body.ms .ms-cote>.ms-cote-fig img,body.ms .ms-cote>img.ms-cote-fig{max-width:100%;max-height:66vh;width:auto;height:auto;margin-inline:auto}
   }
   .ms-bilan{border:1px solid var(--energie,#ffb454);border-radius:14px;padding:12px 14px;margin:0 0 14px;display:grid;gap:6px}
   .ms-bilan p{margin:0}

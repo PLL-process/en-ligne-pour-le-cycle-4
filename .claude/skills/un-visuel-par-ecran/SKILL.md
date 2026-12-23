@@ -69,6 +69,8 @@ touchent pas, simples, lisibles par un élève de 6e.
 - Une image décorative, un fond d'écran, une illustration « pour faire joli » : elle détourne l'attention (cohérence).
 - Une image qui donne la réponse à la question posée sur le même écran (n°341, n°348).
 - Un schéma sous la question qu'il faut faire défiler pour lire (n°331, n°375).
+- Un schéma montré à la première question d'une série et oublié aux suivantes (n°331, 23/12/2026) :
+  `node _outils/controle_schema_chaque_question.mjs <page>`.
 - Le schéma replié alors que la question en dépend.
 - Un deuxième visuel animé pour ce qu'un banc, un établi, un film ou un objet 3D de la page montre déjà (n°208) :
   améliorer celui qui existe.
