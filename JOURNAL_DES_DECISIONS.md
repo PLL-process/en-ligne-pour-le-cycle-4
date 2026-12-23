@@ -47673,6 +47673,12 @@ Avant : les liens directs ouvrir CSV et trier-filtrer choisissaient les bons éc
 
 Recette Chrome avant/après : 111,4 et 111,0 px sous rail 100,6 px ; les quatre instances de captures chargées. À 390 px en iframe de test uniquement, titre ouvrir CSV à 154,7 sous rail 144,6, contenu 375 px sans défilement horizontal. Page complète, changement d'ancre vers trier-filtrer, titre à 38,9 px et navigation non fixe. 14 scénarios VM, syntaxe JS et égalité stricte du HTML hors bloc ajouté. Les captures déjà existantes montrent d'autres fichiers de classe, identifiés dans leurs légendes ; pas de prétention à une nouvelle prise de Calc, absent ici. Pas de test tablette physique ou impression.
 
+### 22/12/2026 — Sentinelle : méthode MIN/MAX, station d'alerte 3e C4.3
+
+Avant : le lien direct ouvrait bien l'aide 2 de l'écran 11/12 de la séance 4, mais cachait le titre et le premier geste sous le bandeau (63,7 px/144,6 px). Après : mesure locale de l'en-tête et rattrapage unique après chargement, sans reprise de contrôle après geste élève. Aucune modification du bloc Mission, consigne, aide, formule, fichier de données, capture ou réponse. La lecture d'algorigramme C9.2, vérifiée réellement et déjà visible (252,1 px sous rail 181,4), n'est pas touchée.
+
+Recette Chrome avant/après : cible 150,0 sous rail 144,6, deux images chargées. À 390 px en iframe QA uniquement, cible 199,3 sous rail 188,6, document 375 px sans défilement horizontal ; titre et premier geste visibles. Page complète, retour #s4 puis #methode-min-max : cible 57,1 sous nav 47. 7 scénarios VM et syntaxe JS, égalité stricte du HTML hors fonction. Pas de test réel du logiciel Calc, tablette physique ou impression.
+
 ### 22/12/2026 — Sentinelle, retour sur la Salle techno : lien direct vers la méthode IP (5e C4.7)
 
 Avant : l'ouverture de `#methode-adresse-ip` en Mission amenait bien à la séance 3, écran 2 sur 22, mais le haut de la méthode apparaissait à 64,2 px quand le bandeau occupait jusqu'à 136,6 px. Le titre et le premier geste étaient recouverts. Après : défilement spécifique à cette ancre ; marge calculée d'après la hauteur effective du bandeau et de la navigation, sans offset arbitraire. Un rattrapage unique après chargement des images si l'élève n'a pas déjà déplacé la page ; un nouveau hash annule tout défilement ancien. Aucun moteur commun n'est modifié. Les sept gestes, six captures, consignes, réponses et autres ancres sont inchangés.
