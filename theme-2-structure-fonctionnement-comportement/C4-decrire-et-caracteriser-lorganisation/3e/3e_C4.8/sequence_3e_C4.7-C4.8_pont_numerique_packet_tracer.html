@@ -3035,6 +3035,7 @@ body.ms details.epingle{display:none!important}
   @media print{#tachesBandeau{display:none}}
 </style>
 <main id="principal">
+<noscript><p class="card">JavaScript est désactivé : <a href="#eppr-repli">suivre le message sur papier</a>.</p></noscript>
 <h1>🌉 Le pont numérique Martinique → New York</h1>
 <p class="subtitle">Thème 2 · Martinique — 3e · Atelier : faire communiquer DEUX réseaux — routeurs, tables de routage et preuves (Cisco Packet Tracer 8.2)</p>
 <div class="toolbar">
@@ -4256,7 +4257,32 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
         #ep-pont-retour .eppr-manque{color:var(--err,#ff7b88);font-weight:600}
       </style>
     </div>
-    <p class="ep-sansjs">Sans le script, l'animation ne se joue pas. Suis le message avec ton doigt : à l'aller, R-MQ connaît la route, le message arrive au serveur. Au retour, R-NY ne connaît plus la route du collège : la réponse est détruite à R-NY.</p>
+    <style>
+      #ep-pont-retour .ep-sansjs[hidden]{display:none!important}
+      #ep-pont-retour .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+      #ep-pont-retour .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+      #ep-pont-retour .repli-defile{overflow-x:auto;margin:8px 0}
+      #ep-pont-retour .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+      #ep-pont-retour .repli-table th,#ep-pont-retour .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+      #ep-pont-retour .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+      #ep-pont-retour .repli-correction summary{cursor:pointer;font-weight:700}
+      #act5-retour:has(#ep-pont-retour .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-pont-retour"]{display:none!important}
+      #ep-pont-retour:has(.ep-sansjs:not([hidden])) #epprPC,#ep-pont-retour:has(.ep-sansjs:not([hidden])) #epprSrv,#ep-pont-retour:has(.ep-sansjs:not([hidden])) #epprCroix,#ep-pont-retour:has(.ep-sansjs:not([hidden])) #epprEnv{display:none!important}
+      #ep-pont-retour .repli-planches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+      #ep-pont-retour .repli-planches h5{margin:6px 0}
+      @media print{#ep-pont-retour .ep-sansjs h4{color:#000}#ep-pont-retour .repli-table th,#ep-pont-retour .repli-table td{border-color:#777}}
+    </style>
+    <noscript><style>#seance3.seance-panel{display:block!important}#ep-pont-retour #epprPC,#ep-pont-retour #epprSrv,#ep-pont-retour #epprCroix,#ep-pont-retour #epprEnv{display:none!important}#act5-retour > .ep-question-ecrite[data-ep="ep-pont-retour"]{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="eppr-repli">
+      <h4>📝 Version papier — suivre la demande et la réponse</h4>
+      <p>Sans le script, le plan et les deux tables au-dessus permettent de suivre le message au crayon. Dans ce modèle, un routeur peut remettre un message à un réseau directement connecté. Pour un réseau distant, il cherche une route dans sa table ; sans route adaptée, il ne transfère pas le message.</p>
+      <p><b>1.</b> Suis les liens du PC-MQ vers le serveur (192.168.30.10) et note chaque équipement rencontré. <b>2.</b> En repartant du serveur, suis la réponse vers PC-MQ (192.168.10.10). À chaque routeur, vérifie la destination et la table. Recopie les deux lignes du tableau.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Mes deux parcours (simulation papier)</caption><thead><tr><th scope="col">Voyage</th><th scope="col">Équipements traversés</th><th scope="col">Arrivée ou arrêt ? Où ?</th></tr></thead><tbody>
+      <tr><th scope="row">Aller (demande)</th><td>……</td><td>……</td></tr>
+      <tr><th scope="row">Retour (réponse)</th><td>……</td><td>……</td></tr></tbody></table></div>
+      <p><b>3. Explique :</b> si le poste du collège indique « Request timed out » (délai dépassé), cette seule indication prouve-t-elle que la demande n'est jamais arrivée ? Quel autre indice permet de trancher ?</p>
+      <details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>Aller : PC-MQ → Switch-MQ → R-MQ → R-NY → Switch-NY → serveur. La route de R-MQ permet d'atteindre R-NY, puis le réseau directement connecté : le serveur reçoit la demande. Retour : serveur → Switch-NY → R-NY. Il manque la route vers 192.168.10.0, donc R-NY abandonne la réponse. Le délai dépassé indique seulement qu'aucune réponse n'est revenue à temps. L'observation au serveur ou l'Event List de Packet Tracer permettent de distinguer l'aller du retour.</p></details>
+    </div>
     <input type="hidden" id="ep-pont-retour-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
