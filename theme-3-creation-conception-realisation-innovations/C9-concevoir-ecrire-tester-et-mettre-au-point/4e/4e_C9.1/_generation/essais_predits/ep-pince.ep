@@ -35,7 +35,23 @@ F = <span class="fn">lire_force</span>()
         @media print{#ep-pince .eppi-labo{display:none!important}#ep-pince .eppi-image{display:block!important}}
       </style>
     </div>
-    <p class="ep-sansjs">Sans le script, les essais ne se jouent pas. Le capteur lit de 0,2 à 20&nbsp;N&nbsp;; au-delà, il répond 20&nbsp;N. Un œuf moyen casse à 37&nbsp;N. Suis le programme mesure par mesure, avec des forces réelles de 2, 5, 10, 20, 28 puis 37&nbsp;N&nbsp;: avec SEUIL = 5, puis avec SEUIL = 25, à quelle mesure la pince s'arrête-t-elle&nbsp;?</p>
+    <style>
+      #ep-pince .ep-sansjs[hidden]{display:none!important}
+      #ep-pince .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+      #ep-pince .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+      #ep-pince .repli-defile{overflow-x:auto;margin:8px 0}
+      #ep-pince .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+      #ep-pince .repli-table th,#ep-pince .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+      #ep-pince .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+      #ep-pince .repli-correction summary{cursor:pointer;font-weight:700}
+      #essai-pince:has(#ep-pince .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-pince"]{display:none!important}
+      #ep-pince:has(.ep-sansjs:not([hidden])) .ep-scene{display:none!important}
+      @media print{#ep-pince .ep-sansjs h4{color:#000}#ep-pince .repli-table th,#ep-pince .repli-table td{border-color:#777}}
+    </style>
+    <noscript><style>#s4.seance-panel{display:block!important}#ep-pince .ep-scene{display:none!important}#essai-pince > .ep-question-ecrite[data-ep="ep-pince"]{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="eppi-repli">
+      <h4>📝 Version papier — tester la pince</h4><p>Dans le modèle de l’exercice, le capteur lit de 0,2 à 20 N ; au-dessus, sa lecture reste à 20 N. L’œuf modèle casse à 37 N (une valeur moyenne, les œufs réels diffèrent). Sans test, la pince continue de serrer. Avec un seuil, la règle est : si F &lt; SEUIL, serrer ; sinon, arrêter.</p><p>Prévois le résultat sans test, puis complète le tableau avec les lectures du capteur et les ordres pour SEUIL = 5 N et SEUIL = 25 N. Lorsqu’une pince s’arrête, barre les lignes suivantes pour elle : ce sont des forces hypothétiques, non atteintes dans cet essai.</p><div class="repli-defile"><table class="repli-table"><caption>Mes lectures et décisions</caption><thead><tr><th scope="col">Force possible (N)</th><th scope="col">Force lue (N)</th><th scope="col">Seuil 5 : ordre</th><th scope="col">Seuil 25 : ordre</th></tr></thead><tbody><tr><th scope="row">2</th><td>……</td><td>……</td><td>……</td></tr><tr><th scope="row">5</th><td>……</td><td>……</td><td>……</td></tr><tr><th scope="row">10</th><td>……</td><td>……</td><td>……</td></tr><tr><th scope="row">20</th><td>……</td><td>……</td><td>……</td></tr><tr><th scope="row">28</th><td>……</td><td>……</td><td>……</td></tr><tr><th scope="row">37</th><td>……</td><td>……</td><td>……</td></tr></tbody></table></div><p><b>Justifie :</b> Pourquoi un seuil supérieur à 20 N pose-t-il problème ? Propose une garde avant le test de décision pour traiter la saturation du capteur.</p><details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>Sans test : le modèle casse à 37 N. Seuil 5 : 2 N → serrer ; arrêt dès 5 N, ne pas poursuivre les lignes de cette configuration. Seuil 25 : lectures 2, 5, 10, 20, 20, 20 N ; toujours inférieures à 25 N, donc serrer jusqu’à 37 N et casse. Garde possible : si F &gt;= 20, afficher « capteur saturé » et commander STOP avant la comparaison au seuil. Ce modèle ne constitue pas une garantie de sécurité pour un système réel.</p></details>
+    </div>
     <input type="hidden" id="ep-pince-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>

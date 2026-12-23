@@ -50,7 +50,23 @@
           @media print{#ep-mbot-15cm .epmb-l.lu{background:#fff3cd}#ep-mbot-15cm .epmb-eval{background:#fff!important;color:#000;border:1px solid #000}}
         </style>
       </div>
-      <p class="ep-sansjs">Sans le script, les essais ne se jouent pas. Pour chaque distance, 14, 15 puis 16&nbsp;cm, remplace d par la mesure dans la ligne <code>elif d &lt; SEUIL:</code>, dis si elle est vraie ou fausse, puis ce que fait le robot.</p>
+    <style>
+      #ep-mbot-15cm .ep-sansjs[hidden]{display:none!important}
+      #ep-mbot-15cm .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+      #ep-mbot-15cm .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+      #ep-mbot-15cm .repli-defile{overflow-x:auto;margin:8px 0}
+      #ep-mbot-15cm .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+      #ep-mbot-15cm .repli-table th,#ep-mbot-15cm .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+      #ep-mbot-15cm .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+      #ep-mbot-15cm .repli-correction summary{cursor:pointer;font-weight:700}
+      #essai-15cm:has(#ep-mbot-15cm .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-mbot-15cm"]{display:none!important}
+      #ep-mbot-15cm:has(.ep-sansjs:not([hidden])) .epmb-robot,#ep-mbot-15cm:has(.ep-sansjs:not([hidden])) .epmb-etat{display:none!important}
+      @media print{#ep-mbot-15cm .ep-sansjs h4{color:#000}#ep-mbot-15cm .repli-table th,#ep-mbot-15cm .repli-table td{border-color:#777}}
+    </style>
+    <noscript><style>#ep-mbot-15cm .epmb-robot,#ep-mbot-15cm .epmb-etat{display:none!important}#essai-15cm > .ep-question-ecrite[data-ep="ep-mbot-15cm"]{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epmb-repli">
+      <h4>📝 Version papier — comparer les distances limites</h4><p>Sans le script, lis le code ci-dessus. Il traite d’abord une mesure vide ou nulle ; ici les trois mesures sont valides. Il compare ensuite d à SEUIL = 15 cm.</p><p>Pour chaque distance, remplace d par la mesure dans la condition et indique vrai ou faux. Déduis le cas choisi et le mouvement.</p><div class="repli-defile"><table class="repli-table"><caption>Mes trois essais</caption><thead><tr><th scope="col">d (cm)</th><th scope="col">d &lt; 15 ?</th><th scope="col">Cas choisi</th><th scope="col">Mouvement</th></tr></thead><tbody><tr><th scope="row">14</th><td>……</td><td>……</td><td>……</td></tr><tr><th scope="row">15</th><td>……</td><td>……</td><td>……</td></tr><tr><th scope="row">16</th><td>……</td><td>……</td><td>……</td></tr></tbody></table></div><p><b>Justifie :</b> Pourquoi le robot avance-t-il à 15 cm pile ? Pour inclure exactement 15 cm dans la branche d’évitement, quel signe faut-il modifier ?</p><details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>14 &lt; 15 : vrai, cas 2 (orange, arrêt puis recul et détournement). 15 &lt; 15 : faux, cas 3 (vert, avance). 16 &lt; 15 : faux, cas 3 (avance). Remplacer par <code>elif d &lt;= SEUIL:</code> inclut 15 cm dans la branche d’évitement ; le robot s’arrête avant de reculer. Cela ne signifie pas un arrêt permanent.</p></details>
+    </div>
       <input type="hidden" id="ep-mbot-15cm-memoire" data-ep-memoire>
       <div class="ep-panneau"></div>
     </figure>
