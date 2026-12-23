@@ -83,6 +83,9 @@ def chaine(d=2, f=13, **_):
 def trace(d=2, n=8, **_):
     """un crayon qui trace n traits"""
     t = T(d); u = (t / d * n) % 1; return filtre(bruit(d), 1400, 5200) * np.sin(np.pi * np.clip(u / .82, 0, 1)) ** .7 * lent(d, 40, .4, 1) * env(d, .05, .1)
+def frotte(d=3, **_):
+    """deux pièces qui frottent : un souffle râpeux au rythme de la roue, qui ralentit, et un léger chant à la fin"""
+    t = T(d); v = np.clip(1 - t / d, 0, 1) ** .8; ph = 2 * np.pi * np.cumsum(1.1 * v) / R; r = filtre(bruit(d), 480, 2600) * (.62 + .38 * np.sin(ph)) * (.35 + .65 * v); f = 640 + 120 * v; c = np.sin(2 * np.pi * np.cumsum(f) / R) * np.clip((t / d - .45) / .3, 0, 1) * v * .22; return (r + c * lent(d, 7, .3, 1)) * env(d, .25, .12)
 def pas(**_): x = modes([(95, 1, .035), (210, .35, .018)], .16, .002); g = filtre(bruit(.06), 900, 3500) * np.exp(-T(.06) / .012) * .5; x[: len(g)] += g; return x
 def allume(d=1.1, **_): t = T(d); return (np.sin(2 * np.pi * 784 * t) + .6 * np.sin(2 * np.pi * 1176 * t) + .3 * np.sin(2 * np.pi * 1568 * t)) * np.exp(-t / .35) * np.minimum(1, t / .06) * .5 + np.pad(tic(), (0, max(0, len(t) - len(tic()))))[: len(t)] * .5
 def nuit(d=5, **_):
@@ -106,7 +109,7 @@ def oiseaux(d=4, **_):
     return x
 # niveau de chaque bruit (dB, crête) quand force = 1 ; la voix culmine vers -2 dB
 NIVEAU = dict(souffle=-21, clac=-13, verrou=-14, moteur=-25, pompe=-25, eau=-22, goutte=-20, bip=-22, bon=-21, ping=-21, vent=-22, pluie=-25, imprime=-23, papier=-22, choc=-17, tic=-20, roule=-25, chaine=-27,
-              trace=-25, pas=-24, allume=-22, nuit=-34, grave=-21, info=-30, energie=-27, oiseaux=-33)
+              trace=-25, pas=-24, frotte=-21, allume=-22, nuit=-34, grave=-21, info=-30, energie=-27, oiseaux=-33)
 GAIN = 7                                                                                             # tous les bruits, plus ou moins fort (dB)
 
 
