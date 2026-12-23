@@ -7226,6 +7226,17 @@ if($("btnReset")) $("btnReset").addEventListener("click", ()=>{
 
 /* ══════ Le billet d'entrée — sans note, hors progression (règle n°26) ══════ */
 if($("btnBillet")) $("btnBillet").addEventListener("click", ()=>{
+  const repondu = ["be_1", "be_2", "be_3"].filter(id => !!$(id).value).length;
+  if(repondu < 3){
+    const fb = $("fbBillet");
+    fb.className = "feedback show";
+    fb.textContent = repondu + " / 3 réponses saisies. Réponds à toutes les questions pour te situer ; « je ne sais pas encore » est une réponse utile.";
+    if(window.__exp && Object.prototype.hasOwnProperty.call(window.__exp, "billet")){
+      delete window.__exp.billet;
+      save(false);
+    }
+    return;
+  }
   const rep = [
     $("be_1").value.startsWith("une boîte"),
     $("be_2").value.startsWith("une condition"),
@@ -7243,6 +7254,24 @@ if($("btnBillet")) $("btnBillet").addEventListener("click", ()=>{
   fb.textContent = msg;
   window.__exp.billet = ok;
   save(false);
+});
+["be_1", "be_2", "be_3"].forEach(id => {
+  if($(id)) $(id).addEventListener("change", () => {
+    const fb = $("fbBillet");
+    fb.textContent = "";
+    fb.className = "feedback";
+    if(window.__exp && Object.prototype.hasOwnProperty.call(window.__exp, "billet")){
+      delete window.__exp.billet;
+      save(false);
+    }
+  });
+});
+window.addEventListener("load", () => {
+  if(window.__exp && Object.prototype.hasOwnProperty.call(window.__exp, "billet") &&
+     ["be_1", "be_2", "be_3"].some(id => !$(id).value)){
+    delete window.__exp.billet;
+    save(false);
+  }
 });
 
 /* ══════ LE BANC D'ESSAI DU JARDIN ══════ */

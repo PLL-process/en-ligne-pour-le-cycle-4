@@ -47941,6 +47941,29 @@ Suite de #1539 : 7 billets d'entrée du thème 2 (énergie station, station cycl
 Dernier billet du modèle commun, 5e C1.5–C1.6 « Le compte du club » : ne pas confondre absence de réponse et échec. Même correction que #1539 et #1540, aucun bilan incomplet, réponse « je ne sais pas » explicitement choisie recevable, bilan périmé effacé lors d’un changement. Aucun changement de clé, de note, de correction, de progression ou du moteur Mission. QCM du club réservé à Claude non touché. 24 pages (16 T3, 7 T2, 1 T1) contrôlées dans le candidat par 630 combinaisons Node ; vérification Pages et Chrome à réaliser après cette dernière fusion. Cette campagne ne prétend pas couvrir les variantes des autres moteurs de diagnostic.
 
 
+### 23/12/2026 — Sentinelle : huit variantes de billets, lot Thème 1
+
+Complément de #1539–#1541 : les 60 séquences exactes de f0a9675e contiennent 52 correspondances de gestionnaires sur 39 pages (certaines doublées par la recherche), dont huit pages distinctes avec une variante du bilan d'entrée qui traite les blancs comme de mauvaises réponses. Ce lot corrige les deux pages du thème 1, « Numérique, société, économie, environnement, santé » (3e) et « Cybersécurité et protection des données » (4e).
+
+Avant : Chrome sur la cybersécurité, clic sans réponse, 0/3 et diagnostic d'acquis non installés. Après : compteur des réponses saisies, invitation à compléter, aucune conclusion avant les trois choix explicites ; choisir « je ne sais pas encore » est une réponse. Une modification retire le bilan obsolète. Les clés, textes de diagnostic complet, corrections, progression et moteurs restent inchangés. Aucun film ni QCM réservé par Claude touché.
+Banc Node sur les huit variantes : 1 000 combinaisons (vide + quatre options pour chacune des trois questions), 488 échecs attendus avant, 1 000 réussites après, comparaison exacte des 512 bilans complets. 54 tests complémentaires de sauvegarde sur le lot T3. Reconstruction exacte des HTML avant en retirant uniquement les ajouts locaux. La prévisualisation HTTP locale n'était pas joignable par Chrome distant ; recette réelle après déploiement à contrôler.
+
+
+### 23/12/2026 — Sentinelle : huit variantes de billets, lot Thème 3
+
+Six autres séquences : 3e Capteur confort, 4e Jardin conception, 5e Mini-projet objet, 4e Jardin validation, 4e Jardin programme, 5e Boîte étiquetée. Le code du bouton d'entrée btnBillet comptait aussi les non-réponses comme des erreurs et mémorisait alors un bilan injustifié. Le garde-fou compte les choix réels, ne diagnostique qu'après trois réponses et efface le bilan périmé lors d'un changement ; une sauvegarde antérieure incomplète ne conserve plus un score de billet. Les autres données enregistrées demeurent intactes.
+
+Tests sur les huit variantes (avec lot T1) : 1 000 combinaisons réelles des propositions (512 complètes avec résultat antérieur strictement identique ; 488 incomplètes qui échouaient avant puis passent toutes), 54 contrôles de sauvegarde (effacement sélectif du score périmé, conservation des autres données et du score d'un billet complet inchangé). Réponse NSP distincte du blanc. Reconstruction exacte des huit documents hors fonctions de billet ; aucun changement de questions, clés, film, moteur Mission ou ressource commune. Les cinq pages de station cyclonique et Programmer l'alerte possèdent déjà une garde de complétude, non modifiées ici. Validation sur site après fusion.
+
+
+### 23/12/2026 — Sentinelle : DNB 3e, rafale et échantillonnage (n°177, n°374)
+
+Contrôle de l'exercice complémentaire 6, bloc ep-dnb-rafale. Avant, Chrome réel : le chiffre 90 de l'axe vertical était décalé par rapport au vrai seuil 90 km/h (y = 83,5) alors que la géométrie de la courbe était correcte. La phrase de révélation pouvait suggérer un palier à 110 km/h pendant toute la durée de la rafale (18–42 s, au lieu du plateau 24–36 s) ; le descriptif accessible révélait la courbe masquée et le récapitulatif de la question écrite précédait l'essai.
+
+Après : graduations verticales régulières 0, 40, 80, 120 km/h, graduations temporelles tous les 10 s, trait du seuil au même y = 83,5, unité explicite. Description accessible synchronisée avec la révélation ; la question écrite, son aide, sa correction et son champ sont conservés et apparaissent après le dernier pas du premier essai, sans dévoiler l'observation avant. Le dessin complet et la question restent présents sans script et à l'impression (état prévu par le moteur). La correction explique qu'un échantillonnage plus fréquent permet ici de détecter le dépassement sans garantir la détection de toute rafale.
+
+Aucun modèle ni seuil changé : 0/10/20/30/40/50/60 s donnent 40/40/63/110/63/40/40 km/h ; exactement une mesure au-dessus de 90 à 30 s. 24 assertions Node (11 échouaient avant, toutes passent ensuite), source .ep et bloc HTML exacts ; pose native inserer.py sur copie identique et idempotente ; contrôle natif de l'essai prédit vert (1 page, 1 figure). Ajout d'un banc local réutilisable. Le banc Playwright local n'a pas démarré (binaire Chromium absent et téléchargement refusé HTTP 403) ; Chrome distant a reproduit le défaut avant, recette après publication à contrôler. Les 30 exercices, clés, calculs, autres blocs, moteur commun, bouton d'effacement réservé Claude et barèmes sont intacts.
+
 ## 2026-12-23 (suite) — Règle d'or n°322, point 5 : « 🗑 Tout effacer », ce nom-là, à portée sur chaque séquence et chaque TP (Claude, branche `fable/tout-effacer`)
 
 **La demande.** Pascal, le 23/12/2026 : « Il faudrait aussi vérifier que dans toutes les séquences et TP que le bouton "Tout
