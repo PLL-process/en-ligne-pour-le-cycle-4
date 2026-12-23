@@ -47661,6 +47661,12 @@ Reste : 0 correction sans raison, 4 logiciels non guidés (captures à prendre s
 1 000 px, sans débordement à 390 px. Pas vérifié : en classe, avec des élèves.
 
 
+### 23/12/2026 — Sentinelle : accès directs aux nouvelles méthodes Filius et draw.io, suite #1517
+
+Contrôle indépendant de #1517 : sept HTML, deux montages Filius et les ressources pertinentes téléchargées concordent octet pour octet avec Pages (44/44 fichiers présents ; deux anciens audios retirés à la source). Chrome a reproduit cinq nouveaux titres recouverts par le rail Mission : Filius ping 62,0/99,6 px, deux réseaux 57,8/99,6 ; draw.io chaîne 79,0/158,0, algorigramme 56,2/140,1, export 55,8/102,0. Correction ciblée : ajouter les deux identifiants Filius à la liste locale déjà éprouvée (Packet Tracer conservé) ; sur Book Train, rattrapage limité aux trois identifiants draw.io après chargement, en mesurant le bandeau, sans reprendre la main après geste élève. Aucune modification de question, capture, fichier logiciel, voix ou moteur partagé.
+
+Recette : Chrome prévisualisation exacte nouveau code : Filius 139,0/99,6 et 152,1/99,6, Packet Tracer 144,3/99,6 ; draw.io 211,8/158,0, 194,2/140,1 et 152,8/102,0. 37 instances d'images chargées dans les méthodes (dont deux à la demande après défilement, et quatre de la méthode Packet Tracer préservée), 42 scénarios VM, égalité octet à octet hors liste et script ajoutés. Pas d'essai natif supplémentaire des logiciels ni de test tablette physique. 
+
 ### 22/12/2026 — Sentinelle : accès direct aux méthodes réseau, sans titre masqué
 
 Après la recette du lien IP de la Salle techno (#1511), les 12 autres ancres de méthode des six séquences réseau C4 ont été examinées sur le site en Chrome. Plusieurs titres et premiers gestes étaient recouverts par le rail Mission, notamment la méthode d'adresse fixe SOS serre (haut à 63,9 px), le ping du jardin, du lampadaire, de Sainte-Luce, et le routage du Pont numérique. Le ping Salle techno était partiellement visible sur les côtés mais son titre et sa première étape étaient effectivement coupés. La méthode ping de la serre pouvait déjà être visible selon le chargement. Les 13 ancres explicites (dont IP déjà corrigée) bénéficient maintenant de la même mesure des en-têtes visibles, avec rattrapage unique après chargement et annulation si l'élève a interagi. Aucune modification du moteur commun, du dessin, des captures, des consignes, des réponses ni des barèmes. Aucun autre lien n'est volontairement recadré.
