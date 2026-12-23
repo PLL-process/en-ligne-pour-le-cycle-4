@@ -4649,19 +4649,42 @@ function majTaches(){
   }).join("");
 }
 
+/* Billets hors progression : une réponse absente n'est pas une réponse fausse. */
+const BILLETS_COMPLETUDE = [
+  {ids:["be_1","be_2","be_3"], cle:"billet", fb:"fbBillet"},
+  {ids:["bs1","bs2","bs3","bs4","bs5"], cle:"billetSortie", fb:"fbBilletSortie"}
+];
+function effacerDiagnosticBillet(b){
+  if(window.__exp && Object.prototype.hasOwnProperty.call(window.__exp,b.cle)){ delete window.__exp[b.cle]; }
+  b.ids.forEach(id=>{ const el=$(id); if(!el)return; el.classList.remove("ok","ko"); const marque=el.previousElementSibling; if(marque && marque.classList.contains("qmark")) qmark(el,null); });
+  const fb=$(b.fb); if(fb){ fb.textContent=""; fb.className="feedback"; }
+}
+function billetComplet(b){
+  const n=b.ids.filter(id=>$(id) && $(id).value).length;
+  if(n===b.ids.length)return true;
+  effacerDiagnosticBillet(b);
+  const fb=$(b.fb); fb.className="feedback show warn";
+  fb.textContent=n+" / "+b.ids.length+" questions répondues. Réponds à toutes les questions avant de consulter ton bilan. Aucun diagnostic enregistré pour l'instant.";
+  save(); return false;
+}
+BILLETS_COMPLETUDE.forEach(b=>b.ids.forEach(id=>{const el=$(id);if(el)el.addEventListener("change",()=>{effacerDiagnosticBillet(b);});}));
+
 /* ══ Le billet de sortie (14/11/2026, règle d'or n°330) : seul, sans aide, hors progression ══ */
 if($("btnBilletSortie")) $("btnBilletSortie").addEventListener("click", () => {
+  if(!billetComplet(BILLETS_COMPLETUDE[1])) return;
   const bon = [["bs1","3"], ["bs2","4"], ["bs3",'"Train Q"'], ["bs4","la ligne 2 a rangé la VALEUR 4 dans copie ; la ligne 3 ne change qu'attente"], ["bs5",'"41", puis 5']]
     .map(([id, v]) => sv(id, v));
   const ok = bon.filter(Boolean).length, fb = $("fbBilletSortie");
   fb.className = "feedback show " + (ok === 5 ? "ok" : ok >= 3 ? "warn" : "ko");
   fb.textContent = ok + " / 5 — " + (ok === 5 ? "variables et types sont acquis, seul." : ok >= 3 ? "l'essentiel est là ; ouvre la correction pour les questions marquées ✘." : "ces notions ne sont pas encore installées : dis-le au professeur, et ouvre la correction.")
+    + (ok === 5 ? "" : " Questions à revoir : " + bon.map((v,i)=>v?null:i+1).filter(v=>v!==null).join(", ") + ".")
     + " Ce billet ne compte pas dans ta progression.";
   window.__exp = window.__exp || {}; window.__exp.billetSortie = ok; save();
 });
 
 /* ══ Règle d'or n°26 — le billet d'entrée, sans note et hors progression ══ */
 if($("btnBillet")) $("btnBillet").addEventListener("click", () => {
+  if(!billetComplet(BILLETS_COMPLETUDE[0])) return;
   const bon = [
     $("be_1").value.startsWith("un nom,"),
     $("be_2").value.startsWith("peut tourner"),
@@ -4746,6 +4769,7 @@ function restore(){
   document.querySelectorAll(".rappel-spiralaire input[type=checkbox]").forEach(c => { const v = (o.inputs || {})[c.id]; if(v !== undefined) c.checked = (v === true); });
   (o.par && o.par.s || []).forEach(n => { if(!par.s.includes(n)) par.s.push(n); });
   window.__exp = Object.assign(window.__exp || {}, o.exp || {});
+  BILLETS_COMPLETUDE.forEach(b=>{ if(b.ids.some(id=>!$(id) || !$(id).value)) delete window.__exp[b.cle]; }); // Ancien score incomplet : ne pas le reprendre.
   if(window.__exp.memoire){ step = PROG.length - 1; renderMem(); }
   if(window.__exp.tests){ $("benchBadge").textContent = "🔓 badge de démonstration obtenu — les 4 tests sont exécutés. Reste l'étape ④ : ta fonction."; }
   renderBancEleve();
