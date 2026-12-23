@@ -48165,3 +48165,7 @@ qui le lance ensemble demande un réseau correct.
 **Après.** Repli CAO du dé : deux vues distinctes à la même échelle (face seule, puis coupe ouverte dans un détail natif après prévision), avec des alternatives accessibles adaptées. Socle : vue neutre de la zone commune en coupe, sans loupe incohérente, préparation du choix outil/cible et du jeu, repère de vérification distinct. L'élève réalise toujours le vrai geste dans Onshape ; aucune question écrite artificielle introduite, conformément au n°81. La préparation seule ne nécessite pas JavaScript, l'utilisation du logiciel Onshape exige Internet.
 
 **Contrôle.** 9/27 statique avant, 27/27 sources et 27/27 HTML après ; sources .ep reposées à l'identique du nouveau fragment dans les deux TP. Les scripts, éléments de film de Claude, voix, ressources et instructions logicielles restent strictement inchangés hors fragments. Banc enseignant sandbox pour les deux TP réels, à vérifier après déploiement. Aucun média, composant commun ou bloc Mission modifié.
+
+### 23/12/2026 — Sentinelle : dernier contrôle visuel des cotes du dé (T3)
+
+La vérification réelle du repli CAO a montré une seule pointe de flèche à l'extrémité de chacun des deux diamètres, parce que les deux segments étaient dans un même chemin SVG. Séparation en deux chemins indépendants avec marqueur début et fin chacun, dans le SVG interactif et sa vue papier. Deux assertions dédiées passent sur la source et la pose HTML (14/16 avant, 16/16 après). Dimensions, profondeur, mise en page, texte, scripts et films inchangés.

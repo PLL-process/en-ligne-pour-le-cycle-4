@@ -28,6 +28,8 @@ if ident=='ep-de-coupe':
  check('coupe sans face',len(svg)==2 and len(svg[1].xpath('.//*[@id="replidccCoupe"]'))==1 and not svg[1].xpath('.//*[@id="replidccFace"]'))
  check('face neutre accessible',len(svg)==2 and not any(x in norm(svg[0]) for x in ('fond plat','fond rond','1,5 mm')))
  check('dimensions exactes en coupe',len(svg)==2 and all(x in norm(svg[1]) for x in ('Ø10','Ø10,54','1,5 mm','fond plat','fond rond')))
+ check('2 cotes horizontales indépendantes en scène originale',len(fig.xpath('.//*[@id="epdcCoupe"]/*[@data-cote="diametre"]'))==2 and all(x.get('marker-start') and x.get('marker-end') for x in fig.xpath('.//*[@id="epdcCoupe"]/*[@data-cote="diametre"]')))
+ check('2 cotes horizontales indépendantes en repli',len(r.xpath('.//*[@id="replidccCoupe"]/*[@data-cote="diametre"]'))==2 and all(x.get('marker-start') and x.get('marker-end') for x in r.xpath('.//*[@id="replidccCoupe"]/*[@data-cote="diametre"]')))
 else:
  check('seule coupe zone commune',len(svg)==1 and len(svg[0].xpath('.//*[@id="replisvZone"]'))==1)
  check('pas de loupe incohérente',not r.xpath('.//*[@id="replisvLoupe" or @id="replisvCote"]'))
