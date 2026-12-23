@@ -31,7 +31,7 @@ def main():
         if "_archive" in page.parts:
             continue
         html = page.read_text(encoding="utf-8")
-        sources = [(m.group(1), pastilles_film3d if m.group(1).endswith("_fonctionnement.jpg") else pastilles)
+        sources = [(m.group(1), pastilles_o3d if m.group(1).endswith("_pieces.jpg") else pastilles_film3d if m.group(1).endswith("_fonctionnement.jpg") else pastilles)
                    for m in re.finditer(r"<video\b[^>]*\bposter=\"([^\"]+)\"", html)]
         for f in re.finditer(r"<figure\b[^>]*data-o3d-modele=.*?</figure>", html, re.S):
             sources += [(s, pastilles_o3d) for s in re.findall(r"(?:src|srcset)=\"([^\"]+\.(?:png|jpe?g|webp))\"", f.group(0))]

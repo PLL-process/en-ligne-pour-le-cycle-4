@@ -87,6 +87,7 @@
 | 394 | 🔑 La correction démontre sa réponse comme un exercice de maths bien corrigé ; toute manipulation d'un logiciel ou d'un site est guidée geste par geste, captures à l'appui ; le tout est vulgarisé (clé de voûte pédagogique 15) | Pascal (22/12/2026 : « les corrections doivent justifier la réponse », « on demande d'entrer des IP, sans donner la méthode », « compris par tous facilement », « On doit établir pour ces trois points une clef de voûte », « valable pour n'importe quel logiciel ou site comme Vittascience ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — `_outils/demonstration/` (poseur, style, registre), `_outils/controle_correction_demontree.py` (D1 à D5, ne peut que baisser), skill `correction-demontree` ; amende la n°389, point 6 (cadre jaune posé par la page) ; pilotes `5e_C4.7`, `4e_C4.7`, `3e_C4.8` |
 | 395 | 🔑 Le losange pose une question ; ses branches donnent les réponses (clé de voûte 16) | Pascal (23/12/2026) — Sentinelle | ✅ Convention didactique, contrôle `_outils/controle_questions_losanges.py` ; pilotes #1531/#1532 |
 | 396 | Une manipulation se réalise seul ou à plusieurs ; les groupes organisent librement leur coopération | Pascal (23/12/2026 : « l’élève peut être amené à travailler seul ») — Sentinelle | ✅ Règle d’or, complément clés 4 et 7 ; `_outils/poser_roles.py` ; consignes, voix et guides alignés |
+| 397 | 🔑 Un film sur un objet le montre en train de fonctionner : une cause, puis son effet ; une pièce n'est nommée qu'au moment où elle agit ; l'image est réaliste, et la page dit qu'elle est calculée (clé de voûte 17) | Pascal (23/12/2026 : « il faudrait absolument montrer comment l'objet fonctionne », « ma référence sont les chaînes scientifiques américaines comme Discovery », « je m'attendais à un film réaliste ») ; écrite par Claude | ✅ En vigueur — `_outils/film_3d/` (chaîne, crédits, `poser.py --verifier`), `_ressources-communes/film3d/` (lecteur), skill `film-3d-comment-ca-marche` ; robot mBot2 (3e C9.1) et borne de Pékin (3e C2.1) publiés, dix autres films en calcul |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -48048,3 +48049,50 @@ Banc Node sur le vrai callback du fragment : 52 assertions, 15 échecs avant et 
 Audit sur les 16 sources exactes d'essais prédits après #1546. Chrome avant : à Chengdu (tri), l'énoncé écrit immédiatement visible donnait le jour et l'heure attendus du mauvais tri avant que l'élève ait prédit ; à Shenzhen (identifiant), il donnait les deux verdicts du cadenas avant les deux expériences. Les deux questions écrites, leurs aides, corrections, champs et voix ne changent pas : elles sont dévoilées une fois les deux essais achevés, avec un message invitant à expérimenter avant. Le titre de Shenzhen ne suggère plus le résultat négatif. Les situations, prévisions, choix justes, étapes, graphiques et données ne changent pas. Le repli sans JS et l'état d'impression restent complets. La reprise sur sauvegarde et le retour à zéro exploitent l'état natif des essais, sans modifier le moteur commun.
 
 Banc Node local (banc_ep_revelation.cjs) sur les callbacks et états natifs : 58/58 assertions après, 30/58 avant (28 échecs) ; contrôle natif de l'essai prédit vert. Les deux blocs de démonstration n°394 intercalés, quatre voix de consignes, et toute la page hors fragment sont conservés à l'identique ; la source Shenzhen reprend la dimension de flèche déjà validée et publiée, pour que la repose ne la perde pas. Pas de modification du film, Mission, sauvegarde commune ni QCM. Le troisième cas T1, Hangzhou, annonce aussi les 8 s dans le titre/consigne parlée : il nécessite une nouvelle prise de voix et l'actualisation du manifeste hors-ligne transversal, traité à part selon la règle n°5.
+
+## 2026-12-23 (soir) — Règle d'or n°397 (clé de voûte 17) : un film montre l'objet en train de fonctionner, en image réaliste (Claude, décision de Pascal)
+
+**Ce que Pascal a demandé**, dans l'ordre : « Il y aurait des animations que tu pourrais améliorer de beaucoup avec ma carte blanche quant à la méthode ? » ;
+« il faudrait absolument montrer comment l'objet fonctionne » ; « ma référence sont les chaînes scientifiques américaines comme Discovery » ; puis, devant une
+première version en 3D simple : « C'est bien mieux qu'avant. Cependant […] je m'attendais à un film réaliste » ; enfin « De mémoire les animations de freins
+devraient être réalisées de nouveau », « Celui du lampadaire intelligent également ».
+
+**L'état d'avant.** Revue de toutes les animations du site (`docs/audits/REVUE_ANIMATIONS_2026-12-23.md`). Les plus faibles : les neuf films « Les pièces, une à une »
+du 20/12. Un anneau se promenait sur une image fixe, une voix disait « Numéro 1 : écran côté usager ». L'élève n'y voyait rien fonctionner.
+
+> **Règle d'or n°397 (clé de voûte 17) — Un film sur un objet technique le montre en train de fonctionner : une cause, puis son effet. Une pièce n'est nommée
+> qu'au moment où elle agit, avec le numéro et le mot de la légende. L'image est réaliste ; la page dit qu'elle est calculée par un ordinateur, pas filmée.**
+
+**La méthode, pour refaire ou relire** (`_outils/film_3d/README.md`)
+- L'objet est modélisé et animé par du code ; **Blender Cycles** suit chaque rayon de lumière, dans un lieu photographié. Une image demande de 1 à 4 minutes.
+- **Le calcul se fait sur GitHub** : Pascal l'a autorisé (« Ne pourrais-tu pas automatiser cela » … « Oui ») pour un seul fichier, `films-realistes.yml`, sur la branche
+  `fable/rendu-films`, qui ne se fusionne jamais. `main`, le site et les contrôles des thèmes ne changent pas.
+- **Les voix** : le français de SIWIS sonnait « robotisé », et une voix libre (Kyutai) disait « ultrazon ». Sur la demande de Pascal (« un logiciel qui parle un français de
+  France », « alterner entre une voix de femme et d'hommes »), deux narrateurs d'ElevenLabs, par vidIQ : **Nicolas** et **Victoria**, une voix par film. Il les a écoutés et
+  validés le 23/12 (« Validées continue », « Extra »). Dépense accordée : 140 crédits ; dépensés : 52. Les sons reçus sont gardés (`prises/`) : changer d'image ne redemande pas de crédit.
+- **Une seconde après chaque point**, repère fixé par Pascal le même jour (transmis par Sentinelle) : mesuré entre 0,94 et 1,02 s à l'intérieur des phrases, davantage entre elles.
+- **Les bruits** de l'objet sont fabriqués par le calcul, à l'instant du geste, bas sous la voix (−35 dB contre −19 dB).
+
+**Dans la page.** Le volet « 🎬 Comment ça marche ? » : le film, les mots de la voix qui s'éclairent dessous (ils se cachent d'un geste), une bande d'images à toucher, un
+arrêt « Que va-t-il se passer ? » (une prévision, sans note), « 🎤 À toi de raconter ». Toucher un numéro de la dernière image donne son nom (n°392).
+
+**Pourquoi ces choix, et ce que disent les sources**
+- Prévoir le mouvement d'une machine aide à la comprendre, et trois images des étapes valaient l'animation : Mary Hegarty, 2003 (<https://apps.dtic.mil/sti/pdfs/ADA426950.pdf>),
+  chez des étudiants.
+- « La valeur éducative des animations sans interactivité est assez limitée » : projet PhET, 2008, plus de 200 entretiens
+  (<https://phet.colorado.edu/publications/PhET%20Interview%20Paper%20Final.pdf>).
+- Les sous-titres aident (Gernsbacher, 2015), mais un lecteur critique y trouve peu de preuves pour des collégiens qui lisent bien, et lire en regardant peut gêner
+  (<https://www.learningandthebrain.com/blog/video-captions-benefit-everyone-an-investigation/>). D'où le bouton « Cacher les mots ».
+
+**Ce qui est emprunté** : lieux, sols et meubles photographiés (Poly Haven, ambientCG), personnes MakeHuman, tous **CC0** ; gestes captés par l'université Carnegie-Mellon (usage
+libre). Vérifié à la source, nommé film par film dans `_outils/film_3d/SOURCES_MEDIAS.md` et dans chaque lot. La carrosserie du robot est dessinée pour le site : ce n'est pas la copie du produit.
+
+**Ce lot** : le robot mBot2 (3e C9.1, Nicolas) et la borne de tickets de Pékin (3e C2.1, Nicolas) sont publiés. Les autres suivent, chacun quand ses images sont calculées et que
+Pascal a entendu sa voix : Hangzhou (Victoria, prêt ; il attend la fusion de #1548 par Pascal), jardin, station, composants, presse-papier, vélo-cargo, lampadaire, trois freins.
+
+**Contrôlé** : dans chaque page, 13 gestes à 1 366 et 390 px (un moment rejoué puis arrêté à sa fin, la question posée quand l'image dit la même chose, le bilan quand le film
+répond, les mots cachés puis montrés, « À toi de raconter » muet puis comparé, aucun débordement, aucune erreur). Trois défauts trouvés ainsi et corrigés : toucher une image de la
+bande ouvrait la loupe de la page ; la question disait « 14 cm » sur une image qui affichait 16 ; la bande montrait la réponse pendant la question.
+
+**Limites.** L'effet sur de vrais élèves reste à observer en classe. Un film pèse 4 à 6 Mo (contre 0,2 Mo avant) : il ne se télécharge qu'au clic, mais une classe entière
+qui le lance ensemble demande un réseau correct.

@@ -8,8 +8,9 @@ Chaque animation a été ouverte et regardée, au début, au milieu et à la fin
 
 | Famille | Combien | Verdict |
 |---|---|---|
-| Films « Les pièces, une à une » (un anneau sur une image fixe) | 9 | **Les plus faibles : refaits en 3D** (`_outils/film_3d/`) |
-| Films 3D racontés (trois freins, trois appareils de Chengdu, lampadaire, jardin, station d'alerte) | 9 | Bons : l'objet agit. Gardés |
+| Films « Les pièces, une à une » (un anneau sur une image fixe) | 9 | **Les plus faibles : refaits en images réalistes** (`_outils/film_3d/`) |
+| Films 3D racontés : les trois freins (5e C1.2) et le lampadaire intelligent (5e C4.1, repris en C5.1 et C6.1) | 4 | L'objet agit, mais l'image a vieilli : **à refaire** dans le même style (Pascal, 23/12 : « De mémoire les animations de freins devraient être réalisées de nouveau », « Celui du lampadaire intelligent également ») |
+| Films 3D racontés : trois appareils de Chengdu, jardin, station d'alerte | 5 | Bons : l'objet agit. Gardés |
 | Leurs jumeaux 2D (freins, lampadaire, jardin, station) | 6 | Gardés : le même mouvement, en schéma |
 | Gestes Packet Tracer, adresse IP puis ping | 2 | Bons : on voit la main et le clic. Gardés |
 | Animations pas à pas | 20 | 17 gardées, **3 à refaire** (ci-dessous) |
@@ -30,4 +31,5 @@ Chaque animation a été ouverte et regardée, au début, au milieu et à la fin
 
 ## Ce qui n'a pas été vérifié
 
-L'effet sur de vrais élèves. Les voix n'ont été entendues que par une machine (transcription) avant l'écoute de Pascal.
+L'effet sur de vrais élèves. Les voix ont d'abord été entendues par une machine (transcription), puis par Pascal, qui a choisi Nicolas et Victoria
+le 23/12/2026 (« Validées continue ») sur les films du robot, de Hangzhou et de Pékin ; les autres films lui sont envoyés avant d'être publiés.

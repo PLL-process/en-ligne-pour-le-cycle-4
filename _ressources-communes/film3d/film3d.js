@@ -1,6 +1,6 @@
 /* film3d.js — le lecteur des films « Comment ça marche ? » (voir LISEZMOI.md). Aucune dépendance, marche hors ligne (file://).
    La page porte déjà la vidéo, ses sous-titres et la bande d'images ; ce fichier ajoute :
-   1. les mots de la voix, sous le film : celui qu'on entend s'éclaire (rien n'est gravé dans l'image) ;
+   1. les mots de la voix, sous le film : celui qu'on entend s'éclaire (rien n'est gravé dans l'image) ; un bouton les cache à qui n'en a pas besoin ;
    2. la bande d'images : toucher une image rejoue ce moment, puis le film s'arrête ;
    3. un arrêt, une seule fois, juste avant l'instant important : « Que va-t-il se passer ? » (une prévision, pas une note) ;
    4. « À toi de raconter » : le film se tait, l'élève parle, puis il compare avec la voix.
@@ -10,13 +10,23 @@
   var D = document;
   function el(n, c, t) { var e = D.createElement(n); if (c) e.className = c; if (t !== undefined) e.textContent = t; return e; }
 
+  /* ce que les barres fixes de la page cachent, en haut et en bas de l'écran (navigation, mode mission) */
+  function barres() {
+    var x = innerWidth / 2, haut = 0, bas = 0, y;
+    function fixe(e) { while (e && e !== D.body) { var p = getComputedStyle(e).position; if (p === "fixed" || p === "sticky") return e.getBoundingClientRect(); e = e.parentElement; } return null; }
+    for (y = 2; y < 240; y += 8) { var h = fixe(D.elementFromPoint(x, y)); if (h) haut = Math.max(haut, h.bottom); }
+    for (y = innerHeight - 2; y > innerHeight - 160; y -= 8) { var b = fixe(D.elementFromPoint(x, y)); if (b) bas = Math.max(bas, innerHeight - b.top); }
+    return [Math.min(haut, 240), Math.min(bas, 160)];
+  }
+  function montrer(e) { var m = barres(); e.style.scrollMargin = Math.max(76, Math.round(m[0]) + 8) + "px 0 " + Math.max(12, Math.round(m[1]) + 8) + "px"; if (e.scrollIntoView) e.scrollIntoView({ block: "nearest" }); }
+
   function monter(boite) {
     var v = boite.querySelector("video"), src = boite.querySelector("script.f3d-donnees"), sous = boite.querySelector(".f3d-sous");
     if (!v || !src || !sous || boite.getAttribute("data-f3d-pret")) return;
     var d; try { d = JSON.parse(src.textContent); } catch (e) { return; }
     boite.setAttribute("data-f3d-pret", "1"); sous.hidden = false;
     var texte = sous.querySelector(".f3d-texte"), images = [].slice.call(sous.querySelectorAll(".f3d-bande button")), q = d.question;
-    var arret = null, raconte = false, posee = false, attente = false, choix = null, prec = 0, phrase = -2, tourne = false, moi = false;
+    var arret = null, raconte = false, posee = false, attente = false, choix = null, prec = 0, phrase = -2, tourne = false, moi = false, sansMots = false;
 
     /* ── les sous-titres du lecteur : seulement en plein écran, sinon les mots sont sous le film ── */
     function plein() { return D.fullscreenElement === v || D.webkitFullscreenElement === v || !!v.webkitDisplayingFullscreen; }
@@ -26,6 +36,7 @@
 
     /* ── les mots ── */
     var ligne = el("span", "f3d-ligne"); texte.appendChild(ligne);
+    function panneau() { texte.hidden = attente || (sansMots && !raconte); }
     function ecrire(i) {
       if (i === phrase) return; phrase = i; ligne.textContent = "";
       if (raconte) { ligne.appendChild(el("span", "f3d-consigne", "🎤 À toi : raconte à voix haute ce que tu vois.")); return; }
@@ -59,7 +70,7 @@
     function aller(t, fin) {
       function partir() { moi = true; arret = fin; v.currentTime = t; prec = t; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
       if (attente) finAttente();
-      if (v.scrollIntoView) (v.closest(".f3d-ecran") || v).scrollIntoView({ block: "nearest" });
+      montrer(v.closest(".f3d-ecran") || v);
       if (v.readyState >= 1) partir(); else { v.addEventListener("loadedmetadata", partir, { once: true }); v.load(); }
     }
     images.forEach(function (b) { b.addEventListener("click", function () { aller(+b.getAttribute("data-de"), +b.getAttribute("data-a")); }); });
@@ -73,20 +84,29 @@
       q.c.forEach(function (c, i) { var b = el("button", "f3d-btn", c); b.type = "button"; b.addEventListener("click", function () { choix = i; reprendre(); }); rang.appendChild(b); });
       var suite = el("button", "f3d-suite", "▶ Voir la suite"); suite.type = "button"; suite.addEventListener("click", reprendre); zone.appendChild(suite);
     }
-    function demander() { posee = attente = true; v.pause(); boite.classList.add("f3d-attend"); texte.hidden = true; zone.hidden = false; zone.focus({ preventScroll: true }); if (zone.scrollIntoView) zone.scrollIntoView({ block: "nearest" }); }
-    function finAttente() { attente = false; boite.classList.remove("f3d-attend"); zone.hidden = true; texte.hidden = false; }
+    function demander() { posee = attente = true; v.pause(); boite.classList.add("f3d-attend"); panneau(); zone.hidden = false; zone.focus({ preventScroll: true }); montrer(zone); }
+    function finAttente() { attente = false; boite.classList.remove("f3d-attend"); zone.hidden = true; panneau(); }
     function reprendre() { finAttente(); if (choix !== null) { bilan.textContent = "Ta prévision : « " + q.c[choix] + " ». Regarde…"; bilan.className = "f3d-bilan"; bilan.hidden = false; } var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     function repondre() { var juste = choix === q.bon; bilan.className = "f3d-bilan " + (juste ? "f3d-juste" : "f3d-autre"); bilan.textContent = (juste ? "✅ Bien prévu ! " : "👀 Tu avais prévu : « " + q.c[choix] + " ». ") + q.dit; choix = null; }
 
     /* ── « À toi de raconter » ── */
     var bouton = sous.querySelector(".f3d-raconte");
-    function finRaconte() { raconte = false; v.muted = false; phrase = -2; bouton.textContent = "🔊 Réécouter avec la voix, et comparer"; bouton.setAttribute("data-comparer", "1"); ligne.textContent = ""; ligne.appendChild(el("span", "f3d-consigne", "Tu as tout dit ? Réécoute, et compare.")); phrase = -3; sousTitres(); }
+    function finRaconte() { raconte = false; v.muted = false; phrase = -2; bouton.textContent = "🔊 Réécouter avec la voix, et comparer"; bouton.setAttribute("data-comparer", "1"); ligne.textContent = ""; ligne.appendChild(el("span", "f3d-consigne", "Tu as tout dit ? Réécoute, et compare.")); phrase = -3; sousTitres(); panneau(); }
     if (bouton) bouton.addEventListener("click", function () {
       if (raconte) { v.pause(); finRaconte(); return; }
       if (bouton.getAttribute("data-comparer")) { bouton.removeAttribute("data-comparer"); bouton.textContent = "🎤 À toi de raconter"; aller(0, null); return; }
-      raconte = true; v.muted = true; phrase = -2; bouton.textContent = "⏹ J'ai fini de raconter"; sousTitres(); aller(0, null); ecrire(-1);
+      raconte = true; v.muted = true; phrase = -2; bouton.textContent = "⏹ J'ai fini de raconter"; sousTitres(); panneau(); aller(0, null); ecrire(-1);
     });
+
+    /* ── cacher les mots : ils aident qui lit mal ; un bon lecteur peut préférer ne regarder que l'image ── */
+    if (bouton) { var mots = el("button", "f3d-mots", "💬 Cacher les mots"); mots.type = "button"; bouton.parentNode.insertBefore(mots, bouton.nextSibling);
+      mots.addEventListener("click", function () { sansMots = !sansMots; mots.textContent = sansMots ? "💬 Montrer les mots" : "💬 Cacher les mots"; panneau(); }); }
     ecrire(-1);
+
+    /* ── un lien direct vers le film l'ouvre (n°359) ── */
+    var volet = boite.closest("details");
+    function parLien() { if (volet && location.hash === "#" + volet.id && !volet.open) { volet.open = true; volet.scrollIntoView({ block: "start" }); } }
+    parLien(); window.addEventListener("hashchange", parLien);
   }
 
   function tout() { [].forEach.call(D.querySelectorAll(".f3d"), monter); }
