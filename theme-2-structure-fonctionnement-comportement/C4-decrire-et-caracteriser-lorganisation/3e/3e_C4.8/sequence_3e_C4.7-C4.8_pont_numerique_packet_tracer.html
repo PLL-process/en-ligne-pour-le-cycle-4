@@ -3319,11 +3319,12 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     la 4e que deux rues différentes = deux réseaux qui ne s'entendent PAS tout seuls.</p>
     <div class="ligne-exo"><fieldset class="qcm-groupe" id="e1c_1" data-melange="1">
   <legend>Pourquoi le PC martiniquais ne peut-il pas joindre directement le serveur new-yorkais, même avec un très long câble vers son commutateur&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="e1c_1" id="e1c_1__1" value="parce que l&#x27;océan bloque les signaux"><label for="e1c_1__1">parce que l'océan bloque les signaux</label></div>
+  <div class="qcm-option"><input type="radio" name="e1c_1" id="e1c_1__1" value="parce que l&#x27;océan bloque les signaux" data-pourquoi="Le réseau peut transmettre des données par câble sous-marin. Cherche plutôt ce qui distingue les deux adresses IP de l&#x27;atelier."><label for="e1c_1__1">parce que l'océan bloque les signaux</label></div>
   <div class="qcm-option"><input type="radio" name="e1c_1" id="e1c_1__2" value="parce que les deux machines sont dans deux rues différentes"><label for="e1c_1__2">parce que les deux machines sont dans deux rues différentes</label></div>
-  <div class="qcm-option"><input type="radio" name="e1c_1" id="e1c_1__3" value="parce que les serveurs américains refusent les messages français"><label for="e1c_1__3">parce que les serveurs américains refusent les messages français</label></div>
-  <div class="qcm-option"><input type="radio" name="e1c_1" id="e1c_1__4" value="il peut le joindre directement : une rue n&#x27;est qu&#x27;un détail"><label for="e1c_1__4">il peut le joindre directement : une rue n'est qu'un détail</label></div>
-</fieldset></div></details>
+  <div class="qcm-option"><input type="radio" name="e1c_1" id="e1c_1__3" value="parce que les serveurs américains refusent les messages français" data-pourquoi="L&#x27;origine géographique n&#x27;empêche pas à elle seule une communication. Compare les préfixes des deux réseaux IP."><label for="e1c_1__3">parce que les serveurs américains refusent les messages français</label></div>
+  <div class="qcm-option"><input type="radio" name="e1c_1" id="e1c_1__4" value="il peut le joindre directement : une rue n&#x27;est qu&#x27;un détail" data-pourquoi="Un câble plus long prolonge une liaison ; il ne fait pas communiquer à lui seul deux sous-réseaux IP distincts."><label for="e1c_1__4">il peut le joindre directement : une rue n'est qu'un détail</label></div>
+</fieldset>
+  <button type="button" class="btn small" data-pont-autoverif="e1c_1" data-attendu="e1c_1__2" data-juste="Correct : dans cet atelier, les deux adresses appartiennent à deux réseaux IP différents. Les routeurs relient ces réseaux." aria-controls="e1c_1-auto-retour">✔ Vérifier cette étape</button><p id="e1c_1-auto-retour" class="pont-auto-retour" style="margin:.5rem 0 0;font-weight:600" role="status" aria-live="polite"></p></div></details>
 
   <details class="recette recette-repliee"><summary><h4>Étape 2 — Poser un poste-frontière à la porte de chaque quartier : le ROUTEUR</h4></summary>
     <p>Dans un réseau local, on réserve le <b>.1</b> à la «&nbsp;passerelle&nbsp;», la porte du quartier. <br>Cette année, la porte prend corps&nbsp;: c'est un <b>routeur</b> — un appareil qui possède UN pied dans le
@@ -3331,10 +3332,11 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     <div class="ligne-exo"><fieldset class="qcm-groupe" id="e1c_2" data-melange="1">
   <legend>Quelle est LA différence entre un commutateur et un routeur&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="e1c_2" id="e1c_2__2" value="le routeur passe d&#x27;un réseau à l&#x27;autre"><label for="e1c_2__2">le routeur passe d'un réseau à l'autre</label></div>
-  <div class="qcm-option"><input type="radio" name="e1c_2" id="e1c_2__1" value="le routeur est plus rapide, c&#x27;est tout"><label for="e1c_2__1">le routeur est plus rapide, c'est tout</label></div>
-  <div class="qcm-option"><input type="radio" name="e1c_2" id="e1c_2__3" value="le commutateur a plus de prises que le routeur"><label for="e1c_2__3">le commutateur a plus de prises que le routeur</label></div>
-  <div class="qcm-option"><input type="radio" name="e1c_2" id="e1c_2__4" value="aucune : ce sont deux noms du même appareil"><label for="e1c_2__4">aucune : ce sont deux noms du même appareil</label></div>
-</fieldset></div></details>
+  <div class="qcm-option"><input type="radio" name="e1c_2" id="e1c_2__1" value="le routeur est plus rapide, c&#x27;est tout" data-pourquoi="La vitesse dépend du matériel. La différence recherchée concerne le rôle des appareils dans la circulation des données."><label for="e1c_2__1">le routeur est plus rapide, c'est tout</label></div>
+  <div class="qcm-option"><input type="radio" name="e1c_2" id="e1c_2__3" value="le commutateur a plus de prises que le routeur" data-pourquoi="Le nombre de prises varie selon le modèle. Compare plutôt le rôle de chaque appareil dans ton schéma."><label for="e1c_2__3">le commutateur a plus de prises que le routeur</label></div>
+  <div class="qcm-option"><input type="radio" name="e1c_2" id="e1c_2__4" value="aucune : ce sont deux noms du même appareil" data-pourquoi="Ils n&#x27;ont pas le même rôle : l&#x27;un distribue les trames dans le réseau local de l&#x27;atelier, l&#x27;autre achemine les paquets entre réseaux."><label for="e1c_2__4">aucune : ce sont deux noms du même appareil</label></div>
+</fieldset>
+  <button type="button" class="btn small" data-pont-autoverif="e1c_2" data-attendu="e1c_2__2" data-juste="Correct : dans ce montage le commutateur relie les appareils du réseau local, le routeur relie des réseaux IP différents." aria-controls="e1c_2-auto-retour">✔ Vérifier cette étape</button><p id="e1c_2-auto-retour" class="pont-auto-retour" style="margin:.5rem 0 0;font-weight:600" role="status" aria-live="polite"></p></div></details>
 
   <details class="recette recette-repliee"><summary><h4>Étape 3 — Tracer la rue-pont entre les deux routeurs</h4></summary>
     <p>Les deux routeurs doivent se parler&nbsp;: on crée pour eux une minuscule rue privée, la rue-pont
@@ -3342,11 +3344,12 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     croisé entre les deux routeurs.</p>
     <div class="ligne-exo"><fieldset class="qcm-groupe" id="e1c_3" data-melange="1">
   <legend>Combien d'adresses porte chaque routeur, et pourquoi&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="e1c_3" id="e1c_3__1" value="une seule, comme toutes les autres machines"><label for="e1c_3__1">une seule, comme toutes les autres machines</label></div>
-  <div class="qcm-option"><input type="radio" name="e1c_3" id="e1c_3__4" value="autant d&#x27;adresses que de machines dans son quartier"><label for="e1c_3__4">autant d'adresses que de machines dans son quartier</label></div>
-  <div class="qcm-option"><input type="radio" name="e1c_3" id="e1c_3__3" value="aucune : les routeurs n&#x27;ont pas d&#x27;adresse"><label for="e1c_3__3">aucune : les routeurs n'ont pas d'adresse</label></div>
+  <div class="qcm-option"><input type="radio" name="e1c_3" id="e1c_3__1" value="une seule, comme toutes les autres machines" data-pourquoi="Dans ce montage, chaque routeur touche deux réseaux. Repère ses interfaces de chaque côté de la frontière."><label for="e1c_3__1">une seule, comme toutes les autres machines</label></div>
+  <div class="qcm-option"><input type="radio" name="e1c_3" id="e1c_3__4" value="autant d&#x27;adresses que de machines dans son quartier" data-pourquoi="Les terminaux gardent leurs propres adresses. Compte les interfaces IP utilisées par le routeur, pas les machines du réseau."><label for="e1c_3__4">autant d'adresses que de machines dans son quartier</label></div>
+  <div class="qcm-option"><input type="radio" name="e1c_3" id="e1c_3__3" value="aucune : les routeurs n&#x27;ont pas d&#x27;adresse" data-pourquoi="Une interface IP du routeur doit être identifiée pour que les machines puissent lui transmettre des paquets. Observe ses deux liaisons."><label for="e1c_3__3">aucune : les routeurs n'ont pas d'adresse</label></div>
   <div class="qcm-option"><input type="radio" name="e1c_3" id="e1c_3__2" value="deux : une dans son quartier, une sur la rue-pont"><label for="e1c_3__2">deux : une dans son quartier, une sur la rue-pont</label></div>
-</fieldset></div></details>
+</fieldset>
+  <button type="button" class="btn small" data-pont-autoverif="e1c_3" data-attendu="e1c_3__2" data-juste="Correct : chaque routeur de ce montage possède deux interfaces IP actives, une côté réseau local et une côté pont." aria-controls="e1c_3-auto-retour">✔ Vérifier cette étape</button><p id="e1c_3-auto-retour" class="pont-auto-retour" style="margin:.5rem 0 0;font-weight:600" role="status" aria-live="polite"></p></div></details>
 
   <details class="recette recette-repliee"><summary><h4>Étape 4 — Vérifier : chaque quartier garde son commutateur</h4></summary>
     <p>Le routeur ne remplace pas le commutateur&nbsp;: DANS chaque quartier, le trafic local passe toujours par
@@ -3354,11 +3357,12 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     de gauche à droite&nbsp;: PC-MQ → Switch-MQ → R-MQ ⇢ pont ⇢ R-NY → Switch-NY → Serveur-NY.</p>
     <div class="ligne-exo"><fieldset class="qcm-groupe" id="e1c_4" data-melange="1">
   <legend>Dans ton schéma, où placer le commutateur de chaque quartier&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="e1c_4" id="e1c_4__3" value="on le supprime : le routeur fait tout le travail"><label for="e1c_4__3">on le supprime : le routeur fait tout le travail</label></div>
-  <div class="qcm-option"><input type="radio" name="e1c_4" id="e1c_4__2" value="sur la rue-pont, entre les deux routeurs"><label for="e1c_4__2">sur la rue-pont, entre les deux routeurs</label></div>
-  <div class="qcm-option"><input type="radio" name="e1c_4" id="e1c_4__4" value="à New York seulement, près du serveur"><label for="e1c_4__4">à New York seulement, près du serveur</label></div>
+  <div class="qcm-option"><input type="radio" name="e1c_4" id="e1c_4__3" value="on le supprime : le routeur fait tout le travail" data-pourquoi="Le routeur assure la communication entre réseaux ; le commutateur sert encore aux échanges dans chaque réseau local de ce montage."><label for="e1c_4__3">on le supprime : le routeur fait tout le travail</label></div>
+  <div class="qcm-option"><input type="radio" name="e1c_4" id="e1c_4__2" value="sur la rue-pont, entre les deux routeurs" data-pourquoi="La rue-pont relie les deux routeurs. Le commutateur doit desservir les terminaux de son propre quartier."><label for="e1c_4__2">sur la rue-pont, entre les deux routeurs</label></div>
+  <div class="qcm-option"><input type="radio" name="e1c_4" id="e1c_4__4" value="à New York seulement, près du serveur" data-pourquoi="Chaque quartier possède ses terminaux et son réseau local. Le besoin de relier les appareils existe des deux côtés."><label for="e1c_4__4">à New York seulement, près du serveur</label></div>
   <div class="qcm-option"><input type="radio" name="e1c_4" id="e1c_4__1" value="entre les terminaux du quartier et son routeur"><label for="e1c_4__1">entre les terminaux du quartier et son routeur</label></div>
-</fieldset></div></details>
+</fieldset>
+  <button type="button" class="btn small" data-pont-autoverif="e1c_4" data-attendu="e1c_4__1" data-juste="Correct : le commutateur rassemble les terminaux de chaque réseau local et le relie à son routeur." aria-controls="e1c_4-auto-retour">✔ Vérifier cette étape</button><p id="e1c_4-auto-retour" class="pont-auto-retour" style="margin:.5rem 0 0;font-weight:600" role="status" aria-live="polite"></p></div></details>
 
   <div class="exo">
     <label for="e1c_prod"><b>🖊 TON schéma rédigé (production de concepteur)&nbsp;:</b> décris l'architecture que TU proposes,
@@ -5848,5 +5852,20 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+
+<script id="pont-autoverif-local">
+(function(){
+  // Retour formatif sans note : le contrôle global de l'activité 1 reste inchangé.
+  document.querySelectorAll('[data-pont-autoverif]').forEach(function(b){
+    const f=document.getElementById(b.dataset.pontAutoverif), r=document.getElementById(b.getAttribute('aria-controls'));
+    if(!f || !r) return;
+    b.addEventListener('click',function(){
+      const choix=f.querySelector('input[type="radio"]:checked');
+      r.textContent=!choix ? 'Choisis une réponse avant de vérifier.' : choix.id===b.dataset.attendu ? b.dataset.juste : 'Pas encore. '+choix.dataset.pourquoi;
+    });
+    f.addEventListener('change',function(){r.textContent='';});
+  });
+})();
+</script>
 </body>
 </html>
