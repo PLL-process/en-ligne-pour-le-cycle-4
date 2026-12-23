@@ -1221,7 +1221,11 @@ function coteACote(s){
   $$(".ms-cote,.ms-cote-fig,.ms-cote-q", D).forEach(function(x){ x.classList.remove("ms-cote", "ms-cote-fig", "ms-cote-q"); });
   if (s.t !== "partie" || !s.champs.length) return;
   var q = $$(".ms-etq", panneau).filter(function(c){ return c._sets && c._sets.indexOf(s.champs[0]) >= 0; })[0] || s.champs[0], voit = function(x){ return !x.classList.contains("ms-cache") && x.getClientRects().length > 0; };
+  /* une case posée SUR un dessin (bête à cornes), un schéma à compléter, un tableau : le dessin est la question, on n'y
+     touche pas (23/12/2026 : la première version séparait les cases de leur bête à cornes, sept pages) */
+  if (q.closest(".ms-dessin,.menus-schema,.tableau-menus,.sac,.cac,table")) return;
   for (; q && q !== panneau && panneau.contains(q); q = q.parentElement){
+    if ([q].concat([].slice.call(q.parentElement.children)).some(function(x){ return /absolute|fixed/.test(getComputedStyle(x).position) && x.getClientRects().length; })) return;
     var f = q.previousElementSibling; while (f && !voit(f)) f = f.previousElementSibling;
     if (!f) continue;
     var seul = f.classList.contains("ms-dessin-seul") ? f : $(".ms-dessin-seul", f);

@@ -47845,3 +47845,14 @@ souvent défiler.
 ### 23/12/2026 — Sentinelle : le BON schéma à chaque question, Jardin C6.1–C6.3 (n°331, suite #1528)
 
 Contrôle indépendant de #1528 : 6 HTML contrôlés sur Pages, 6/6 octets identiques à main 1438e1d ; 4 accès précédemment corrigés visibles en Chrome, 8 écrans Chengdu montrent la bonne planche désignée. Sur Jardin 4e, séance 1 écran 12 à 16, les cinq questions a2_1 à a2_5 montraient le graphique de l'hystérésis (présence d'une figure détectée), mais pas l'algorigramme que l'élève venait de compléter, notamment pour la plage horaire. L'algorigramme initial est désormais associé aux cinq questions par data-schema-pour (moteur existant), sans le jumeau ni seconde palette de réponses ; il reste tel que l'élève l'a laissé. La largeur de la carte se libère uniquement en relecture, plafonnée à 420 px, sans modifier la taille de l'atelier interactif. Chrome après : cocher volontairement H ≤ 35 % (fausse condition), la même étiquette reste visible sur les cinq questions, une question seule, puis redevient modifiable au retour écran 11, aucun corrigé injecté. Bureau : 420/398 px de dessin aux écrans 12/15, doc 1348/1348 ; profil iframe 390 (garde anti-iframe seule neutralisée pour recette) : écrans 12/15/16 doc 375/375. Pas de test tablette physique. Diff : une association de figure et une ligne de style local ; aucun moteur, audio, clé de réponse, valeur ni simulation retouchés. Le contrôle automatique de présence du schéma ne peut à lui seul établir la pertinence de la ressource.
+
+## 2026-12-23 (suite) — Réparation : la mise en page côte à côte avait défait les bêtes à cornes (Claude, branche `fable/restes-rouges-mission`)
+
+**Le défaut, introduit par la PR #1528 (n°331) et en ligne environ quatre heures.** Sur un écran d'au moins 1 000 px, dans les bêtes à cornes à compléter, les
+cases ne se posaient plus sur le dessin : la mise en page « schéma à gauche, question à droite » s'était appliquée à l'intérieur du dessin. Sept
+pages : les trois ateliers « bête à cornes », les trois cahiers de représentations, la séquence de Shenzhen (5e C2.1). Les bancs ne l'ont pas vu : ils
+lisent les réponses, pas la place des cases ; et je n'avais regardé que la question suivante.
+
+**La réparation.** Le moteur ne touche plus un dessin sur lequel des cases sont posées, un schéma à compléter ni un tableau.
+`controle_schema_chaque_question.mjs` refuse maintenant (type C) deux blocs qui se recouvrent ou une case sortie de son dessin : 20 refus sur `main`,
+0 ici. Le banc (10 / 10) échoue avec l'ancien moteur.
