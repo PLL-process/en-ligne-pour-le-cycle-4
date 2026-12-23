@@ -47825,3 +47825,8 @@ chacun avec sa raison dans l'outil (question de connaissance, schéma que l'él�
 j'en ai regardé une par page. Il ne voit pas une question qui aurait besoin d'un schéma sans le nommer ni en avoir un dans son activité. En page
 complète, le schéma d'une longue série reste à un geste (« 📌 Revoir le document », n°375). Au téléphone, il est au-dessus de la question : il faut
 souvent défiler.
+
+**Vérifié.** Mode mission joué écran par écran sur les 264 pages : 254 sans refus, 10 ateliers ou cahiers avec un refus « correction restée repliée »
+(les six rejoués sur `main` y ont le même) ; suites à côté des pages : les seuls échecs sont ceux de `main` (5e C1.5, 3e C7.3 et 3e C7.7, longueur d'une bonne réponse ;
+4e C9.1, une suite qui attend la page complète) ; 74 contrôles comparés à `main`, `reseau_packet` non rejoué. `banc_mission`, `banc_barre` et
+`banc_lecture` s'arrêtent sur une erreur, ici comme sur `main` : ils sont à remettre en état. Rendus regardés à 1 280 et 390 px. Pas vérifié : en classe.
