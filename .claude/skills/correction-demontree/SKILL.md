@@ -1,6 +1,6 @@
 ---
 name: correction-demontree
-description: "Clé de voûte n°394 (Pascal, 22/12/2026) du dépôt en-ligne-pour-le-cycle-4 : une correction démontre sa réponse comme un exercice de maths bien corrigé, toute manipulation d'un logiciel ou d'un site (Packet Tracer, Vittascience, tableur, Onshape, mBlock, draw.io…) est guidée geste par geste avec captures, et le tout est vulgarisé. À utiliser pour écrire ou relire toute correction, tout pas-à-pas de logiciel, et à chaque audit de page."
+description: "Clé de voûte n°394 (Pascal, 22/12/2026) du dépôt en-ligne-pour-le-cycle-4 : une correction démontre sa réponse comme un exercice de maths bien corrigé, toute manipulation d'un logiciel ou d'un site (Packet Tracer, Vittascience, tableur, Onshape, mBlock, draw.io…) est guidée geste par geste avec captures, le bon accès (URL ou fichier) est donné au premier geste, et le tout est vulgarisé. À utiliser pour écrire ou relire toute correction, tout pas-à-pas de logiciel, et à chaque audit de page."
 ---
 
 # La correction démontre, le logiciel est guidé, tout le monde comprend (n°394)
@@ -25,6 +25,7 @@ logiciel ou site comme Vittascience » ; « une vulgarisation scientifique afin 
    - « Pourquoi : c'est la bonne définition » n'est pas une raison. Répéter la réponse non plus.
 2. **Le logiciel est guidé.** Chaque étape : ce que tu **fais** (un geste, le nom exact du bouton, sa traduction s'il
    est en anglais), ce que tu **dois voir**, **pourquoi** on le fait, l'**image** avec un cadre jaune sur l'endroit.
+   **Dès le premier geste (complément de Pascal, 23/12/2026)** : l'accès à l'environnement de travail est exact, explicite et immédiatement disponible. Pour un outil web, placer le lien officiel profond (interface, mode ou carte si connus), avec l'URL lisible et un nouvel onglet pour conserver l'exercice ; ne pas renvoyer à une recherche ou une page d'accueil générique. Pour un logiciel installé, donner le nom exact et le moyen de l'ouvrir ; si un fichier de départ est requis, proposer son téléchargement dans le geste même, sans révéler le corrigé. Si la classe a un domaine dédié ou un compte, suivre l'adresse/compte fourni par le professeur, ne rien inventer. Préserver une alternative hors ligne honnête et le geste déjà accompli ; ne pas obliger à rouvrir le logiciel à chaque opération. Vérifier le lien et sa lisibilité à 390 px, en Mission.
    À la fin, « Si ça bloque » : les deux ou trois erreurs que font vraiment les élèves. Un film court peut s'y ajouter.
    Guider le geste ne donne pas la réponse : l'élève fait toujours sa prédiction avant l'essai.
 3. **Tout le monde comprend.** Des phrases courtes, une idée par phrase, un mot technique expliqué la première fois, une
@@ -74,6 +75,8 @@ n'est déclaré « vu » sans avoir été fait (n°299) ; sans capture, l'étape
 python3 _outils/demonstration/poser.py --verifier-tout
 python3 _outils/controle_correction_demontree.py --liste <page>   # D1 à D5 ; sans page : tout le site
 python3 _outils/tests_controle_correction_demontree.py
+python3 _outils/controle_acces_logiciels.py              # méthodes web connues + scénarios Onshape
+python3 _outils/tests_controle_acces_logiciels.py
 ```
 
 Le registre `_outils/demonstration/etat.json` garde le nombre de corrections sans raison et de logiciels non guidés par
