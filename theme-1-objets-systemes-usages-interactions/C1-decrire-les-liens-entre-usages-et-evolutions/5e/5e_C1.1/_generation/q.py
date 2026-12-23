@@ -620,16 +620,13 @@ q("C1.5", "La notice trouvée sur internet",
 
 q("C1.5", "Le mot de passe partagé",
   "Un mot de passe unique, partagé par toute la classe…",
-  ["ne protège rien et cache qui a fait quoi",
+  ["augmente le risque de diffusion et ne distingue pas les actions des élèves",
    "est acceptable, s'il est assez long",
    "est plus sûr qu'un mot de passe par élève",
    "est obligatoire pour travailler en classe"],
-  "Un mot de passe remplit deux fonctions : empêcher l'accès des autres, et rattacher "
-  "chaque action à quelqu'un. Partagé, il perd les deux — il circule bien au-delà de la "
-  "classe, et toutes les actions se ressemblent.",
-  "Un cahier signé « la classe » n'engage personne et ne prouve rien.",
-  "L'erreur classique est de juger un mot de passe à sa solidité seule. Un mot de passe "
-  "de trente caractères connu de trente personnes ne vaut rien.",
+  "Un mot de passe partagé peut encore limiter les accès, mais il risque davantage de circuler. Le compte commun ne distingue pas les élèves ; des comptes individuels et des traces d'accès aident à établir les faits.",
+  "Un cahier signé « la classe » ne précise pas quel élève a écrit, même si d'autres indices peuvent le montrer.",
+  "Même long, un mot de passe connu de trente personnes peut être transmis ; la longueur ne règle pas ce risque.",
   ["",
    "La longueur protège contre une attaque par essais successifs ; elle ne change rien "
    "au fait que trente personnes le connaissent.",
@@ -637,7 +634,7 @@ q("C1.5", "Le mot de passe partagé",
    "individuellement et de rattacher chaque action à son auteur.",
    "Rien ne l'impose ; les environnements scolaires fournissent au contraire un compte "
    "personnel à chaque élève, précisément pour cette raison."],
-  "Un mot de passe partagé ne protège plus et ne prouve plus rien."),
+  "Un compte individuel, un mot de passe personnel et des droits adaptés."),
 
 # ═══════════ C1.6 — La responsabilité de chacun (4) ═══════════
 
@@ -665,28 +662,23 @@ q("C1.6", "Exacte et inacceptable",
   "La question n'est pas seulement « est-ce vrai ? » mais « qui cela désigne, et pour quel effet ? »",
   IMG_DESIGNE),
 
-q("C1.6", "Acceptable et inutile",
+q("C1.6", "Acceptable mais incomplète",
   "Publier seulement « la concentration monte les mardis et jeudis à 7 h », sans dire "
   "pourquoi. Cette publication est…",
-  ["acceptable et inutile : on ne peut pas agir",
+  ["acceptable, mais insuffisante pour choisir une action ciblée",
    "la meilleure des trois : elle ne met personne en cause",
    "malhonnête, puisqu'elle cache la cause du pic",
    "identique à la troisième publication proposée"],
-  "Protéger quelqu'un en supprimant toute information utile n'est pas une solution : "
-  "c'est un renoncement. Le travail consiste à trouver la formulation qui protège ET "
-  "permet d'agir — pas à choisir entre les deux.",
-  "Signaler qu'un couloir est glissant certains matins, sans dire quand ni pourquoi, ne "
-  "fait rien changer.",
-  "L'erreur classique est de croire qu'on a bien fait dès qu'on n'a nui à personne. Un "
-  "travail qui ne sert à rien n'est pas pour autant réussi.",
+  "L'horaire du pic est utile pour alerter ou observer de nouveau. Pour choisir une action ciblée, préciser le procédé concerné et proposer une solution, sans désigner la personne.",
+  "Un couloir glissant à 7 h peut justifier une alerte ; préciser qu'il vient d'être lavé aide à choisir quand le sécher ou signaler le danger.",
+  "Une publication peut être utile sans suffire à résoudre un problème. Distingue l'observation de la piste d'action.",
   ["",
-   "Elle ne met personne en cause, c'est vrai, mais elle laisse le problème entier : "
-   "aucune décision ne peut en découler.",
+   "Elle respecte la personne et donne un horaire, mais C précise le procédé et propose une piste d'amélioration.",
    "Elle ne cache rien de trompeur : elle dit un fait exact, simplement incomplet. La "
    "malhonnêteté supposerait une intention de tromper.",
    "La troisième nomme la cause — le nettoyage mécanique — et propose une action ; "
    "celle-ci ne fait ni l'un ni l'autre."],
-  "Protéger en supprimant toute utilité n'est pas une solution : c'est un abandon.",
+  "Préserver la personne, indiquer les faits utiles et proposer une action ciblée.",
   IMG_DESIGNE),
 
 q("C1.6", "Désigner sans nommer",

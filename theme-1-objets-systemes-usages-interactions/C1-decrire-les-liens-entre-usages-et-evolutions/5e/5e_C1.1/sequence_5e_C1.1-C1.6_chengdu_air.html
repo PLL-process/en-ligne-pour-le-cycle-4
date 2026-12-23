@@ -3259,6 +3259,15 @@ body.ms details.epingle{display:none!important}
 }
 @media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
+<style id="document-publications-au-point-usage">
+/* Un document de travail par écran Mission ; la page complète garde la figure d'origine. */
+.publications-rappel{display:none}
+body.ms .publications-rappel{display:block; padding:.75rem .9rem; margin:.65rem 0 1rem; border:1px solid var(--line,#365987); border-radius:12px; background:var(--card,#132846); font-size:1rem; line-height:1.55; overflow-wrap:anywhere}
+.publications-rappel p{margin:.25rem 0 .45rem}
+.publications-rappel ul{margin:.35rem 0 0;padding-left:1.3rem}
+.publications-rappel li{margin:.25rem 0}
+@media print{body.ms .publications-rappel{display:none!important}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -4860,7 +4869,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <legend>Un mot de passe partagé entre tous les élèves de la classe : qu'en penses-tu ?</legend>
   <div class="qcm-option"><input type="radio" name="a5_5" id="a5_5__4" value="est obligatoire en classe" data-pourquoi="Il n&#x27;est pas nécessaire de partager un mot de passe pour travailler ensemble. Des accès individuels au fichier le permettent."><label for="a5_5__4">est obligatoire en classe</label></div>
   <div class="qcm-option"><input type="radio" name="a5_5" id="a5_5__3" value="est plus sûr qu'un mot de passe par élève" data-pourquoi="Un compte individuel permet de gérer les accès et d&#x27;attribuer les actions. Le compte partagé perd cette distinction."><label for="a5_5__3">est plus sûr qu'un mot de passe par élève</label></div>
-  <div class="qcm-option"><input type="radio" name="a5_5" id="a5_5__1" value="empêche de savoir qui a fait quoi"><label for="a5_5__1">empêche de savoir qui a fait quoi</label></div>
+  <div class="qcm-option"><input type="radio" name="a5_5" id="a5_5__1" value="empêche de savoir qui a fait quoi"><label for="a5_5__1">ne permet pas, à lui seul, de distinguer les actions des élèves</label></div>
   <div class="qcm-option"><input type="radio" name="a5_5" id="a5_5__2" value="est acceptable s'il est long et compliqué" data-pourquoi="La longueur du mot de passe protège contre certaines devinettes, pas contre le partage d&#x27;un même compte entre personnes."><label for="a5_5__2">est acceptable s'il est long et compliqué</label></div>
 </fieldset>
 
@@ -4896,14 +4905,16 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <div class="qcm-option"><input type="radio" name="a5_6" id="a5_6__4" value="acceptable si l'agent est prévenu" data-pourquoi="Prévenir quelqu&#x27;un n&#x27;est pas la même chose qu&#x27;obtenir une autorisation adaptée. Ici, le nom n&#x27;est pas nécessaire pour proposer une solution."><label for="a5_6__4">acceptable si l'agent est prévenu</label></div>
 </fieldset>
   <fieldset class="qcm-groupe" id="a5_7">
-  <legend>La publication <b>B</b> tait la cause. Comment est-elle ?</legend>
-  <div class="qcm-option"><input type="radio" name="a5_7" id="a5_7__4" value="identique à la publication C"><label for="a5_7__4">identique à la publication C</label></div>
-  <div class="qcm-option"><input type="radio" name="a5_7" id="a5_7__1" value="acceptable, mais inutile"><label for="a5_7__1">acceptable, mais inutile</label></div>
-  <div class="qcm-option"><input type="radio" name="a5_7" id="a5_7__3" value="malhonnête"><label for="a5_7__3">malhonnête</label></div>
-  <div class="qcm-option"><input type="radio" name="a5_7" id="a5_7__2" value="la meilleure des trois"><label for="a5_7__2">la meilleure des trois</label></div>
+  <legend>La publication <b>B</b> indique l'horaire, mais pas la cause. Comment est-elle ?</legend>
+  <div class="publications-rappel" role="group" aria-label="Document de travail : les trois publications"><p><b>📄 Document à lire</b> · Le pic est observé les mardis et jeudis à 7 h (67 µg/m³ contre 28 les autres jours). À cette heure passe la balayeuse mécanique ; une personne la conduit.</p><ul><li><b>A</b> — Le pic vient du passage de M. ___, agent d’entretien (avec sa photo).</li><li><b>B</b> — La concentration monte les mardis et jeudis à 7 h.</li><li><b>C</b> — Le pic correspond au nettoyage mécanique. Le décaler avant l’arrivée des élèves ?</li></ul></div>
+  <div class="qcm-option"><input type="radio" name="a5_7" id="a5_7__4" value="identique à la publication C" data-pourquoi="C ajoute le nettoyage mécanique et une piste d’action ; B indique seulement quand le pic est observé."><label for="a5_7__4">identique à la publication C</label></div>
+  <div class="qcm-option"><input type="radio" name="a5_7" id="a5_7__1" value="acceptable, mais inutile"><label for="a5_7__1">acceptable, mais insuffisante pour choisir une action ciblée</label></div>
+  <div class="qcm-option"><input type="radio" name="a5_7" id="a5_7__3" value="malhonnête" data-pourquoi="Une information exacte mais incomplète ne prouve pas une intention de tromper."><label for="a5_7__3">malhonnête</label></div>
+  <div class="qcm-option"><input type="radio" name="a5_7" id="a5_7__2" value="la meilleure des trois" data-pourquoi="B évite de désigner une personne et donne un horaire utile. C ajoute une piste d’action qui répond mieux au problème."><label for="a5_7__2">la meilleure des trois</label></div>
 </fieldset>
   <fieldset class="qcm-groupe" id="a5_8">
   <legend>Même sans nommer l'agent, écrire « la personne qui passe la balayeuse le mardi » : qu'est-ce que cela fait ?</legend>
+  <div class="publications-rappel" role="group" aria-label="Document de travail"><p><b>📄 Contexte</b> · Dans ce collège, une seule personne conduit la balayeuse mécanique qui passe les mardis et jeudis à 7 h.</p></div>
   <div class="qcm-option"><input type="radio" name="a5_8" id="a5_8__3" value="le rend anonyme" data-pourquoi="Retirer un nom ne suffit pas à rendre une personne anonyme si les autres indices permettent de la reconnaître."><label for="a5_8__3">le rend anonyme</label></div>
   <div class="qcm-option"><input type="radio" name="a5_8" id="a5_8__2" value="protège suffisamment son identité" data-pourquoi="Une seule personne conduit cette balayeuse. Même sans son nom, les lecteurs peuvent reconnaître de qui on parle."><label for="a5_8__2">protège suffisamment son identité</label></div>
   <div class="qcm-option"><input type="radio" name="a5_8" id="a5_8__1" value="le désigne quand même"><label for="a5_8__1">le désigne quand même</label></div>
@@ -4911,6 +4922,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 </fieldset>
   <fieldset class="qcm-groupe" id="a5_9">
   <legend>Qu'est-ce qui distingue la publication <b>C</b> des deux autres ?</legend>
+  <div class="publications-rappel" role="group" aria-label="Document de travail : les trois publications"><p><b>📄 Document à lire</b> · Le pic est observé les mardis et jeudis à 7 h (67 µg/m³ contre 28 les autres jours). À cette heure passe la balayeuse mécanique ; une personne la conduit.</p><ul><li><b>A</b> — Le pic vient du passage de M. ___, agent d’entretien (avec sa photo).</li><li><b>B</b> — La concentration monte les mardis et jeudis à 7 h.</li><li><b>C</b> — Le pic correspond au nettoyage mécanique. Le décaler avant l’arrivée des élèves ?</li></ul></div>
   <div class="qcm-option"><input type="radio" name="a5_9" id="a5_9__2" value="elle est plus courte que les deux autres publications" data-pourquoi="Le nombre de mots ne suffit pas à juger une publication. Compare ce qu&#x27;elle révèle sur les personnes et ce qu&#x27;elle propose."><label for="a5_9__2">elle est plus courte que les deux autres publications</label></div>
   <div class="qcm-option"><input type="radio" name="a5_9" id="a5_9__3" value="elle ne donne pas de chiffre" data-pourquoi="L&#x27;absence de chiffre ne protège pas à elle seule une identité. Regarde le sujet du message et la solution proposée."><label for="a5_9__3">elle ne donne pas de chiffre</label></div>
   <div class="qcm-option"><input type="radio" name="a5_9" id="a5_9__1" value="elle parle d'un horaire, pas d'une personne"><label for="a5_9__1">elle parle d'un horaire, pas d'une personne</label></div>
@@ -4919,6 +4931,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 
   <div class="assoc">
     <label for="a5_publication">Rédige la publication que <b>tu</b> mettrais sur l'ENT — trois ou quatre phrases. Puis explique <b>ce que tu as volontairement écarté</b>, et <b>pour protéger qui</b>.</label>
+    <div class="publications-rappel" id="a5_publication_donnees" role="group" aria-label="Données disponibles pour rédiger"><p><b>📄 Données à exploiter</b> · Mardis et jeudis à 7 h : 67 µg/m³ ; autres jours à 7 h : 28 µg/m³ en moyenne. La balayeuse mécanique passe à l’heure du pic ; une seule personne la conduit. Le texte sera publié sur l’ENT.</p></div>
     <textarea id="a5_publication" style="min-height:150px" aria-label="Ta publication, puis ce que tu as écarté et pour protéger qui"></textarea>
   </div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -4952,7 +4965,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <li><p>Le fichier était déposé en écriture pour tout le monde. Quelle règle manquait&nbsp;?</p><p>✅ <b>donner à chacun le droit minimal dont il a besoin</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un élève qui doit seulement lire n'a pas besoin d'écrire. Sans ce droit, il ne peut rien effacer, même par accident.</p></li>
 <li><p>Qu'aurait permis une sauvegarde de l'original&nbsp;?</p><p>✅ <b>de comparer et de revenir en arrière</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On met les deux fichiers côte à côte&nbsp;: ce qui est différent a été modifié. Puis on remet l'original.</p></li>
 <li><p>La notice du capteur, en anglais, a été trouvée sur le site du fabricant. Peut-on la republier sur l'ENT&nbsp;?</p><p>✅ <b>demande de vérifier sa licence et de la citer</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un texte trouvé en ligne a un auteur. La licence dit ce qu'il autorise&nbsp;; citer dit d'où vient le texte.</p></li>
-<li><p>Un mot de passe partagé entre tous les élèves de la classe&nbsp;: qu'en penses-tu&nbsp;?</p><p>✅ <b>empêche de savoir qui a fait quoi</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Quand trente personnes ont la même clé, on ne peut pas savoir laquelle a ouvert la porte.</p></li>
+<li><p>Un mot de passe partagé entre tous les élèves de la classe&nbsp;: qu'en penses-tu&nbsp;?</p><p>✅ <b>ne permet pas, à lui seul, de distinguer les actions des élèves</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Avec la même clé pour trente personnes, la serrure seule ne distingue pas les utilisateurs. D'autres traces peuvent aider.</p></li>
 <li><p>Même sans nommer l'agent, écrire «&nbsp;la personne qui passe la balayeuse le mardi&nbsp;»&nbsp;: qu'est-ce que cela fait&nbsp;?</p><p>✅ <b>le désigne quand même</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Tout le collège sait qui passe la balayeuse le mardi. Un détail suffit donc à reconnaître la personne, même sans son nom.</p></li>
 </ul></section>
 <!-- questions-394 « a5_1 » : fin -->
@@ -4970,11 +4983,9 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <p><b>Sur la notice du fabricant</b>&nbsp;: être trouvable sur internet ne veut pas dire libre de
     droits. On <b>vérifie la licence</b>, et on <b>cite la source</b> dans tous les cas — même quand
     la republication est autorisée.</p>
-    <p><b>Sur le mot de passe partagé</b>&nbsp;: il ne protège plus rien, et surtout il rend
-    impossible de savoir qui a fait quoi. Un compte par personne n'est pas une formalité&nbsp;: c'est
-    ce qui permet de <b>ne soupçonner personne</b>.</p>
+    <p><b>Sur le mot de passe partagé</b>&nbsp;: il peut encore limiter l'accès aux personnes qui le connaissent, mais le risque de diffusion augmente. Le compte commun ne distingue pas les actions de chacun. Un <b>compte par personne</b> et des traces d'accès aident à établir les faits.</p>
 
-    <p style="margin-top:14px"><b>Les trois publications.</b> <b>A</b> est exacte, mais <b>inacceptable</b>&nbsp;: elle désigne quelqu'un. <br><b>B</b> est acceptable, mais <b>inutile</b>&nbsp;: personne ne peut agir. <br><b>C</b> dit le fait et sa cause, et propose une action&nbsp;: elle parle d'un horaire, pas d'une personne.</p>
+    <p style="margin-top:14px"><b>Les trois publications.</b> <b>A</b> est exacte, mais <b>inacceptable</b>&nbsp;: elle désigne quelqu'un. <br><b>B</b> est <b>acceptable, mais insuffisante pour choisir une action ciblée</b>&nbsp;: l'horaire est utile pour alerter, mais B ne dit pas quel procédé étudier. <br><b>C</b> dit le fait et sa cause, et propose une action&nbsp;: elle parle d'un horaire, pas d'une personne.</p>
     <p style="margin-top:14px"><b>La publication.</b> Voici la version <b>C</b>, développée&nbsp;:</p>
     <blockquote style="border-left:4px solid var(--ok);margin:8px 0;padding:2px 14px">
       «&nbsp;Les relevés du capteur de la cour montrent une concentration de particules
@@ -4986,8 +4997,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     de le reconnaître — y compris «&nbsp;la personne qui passe la balayeuse&nbsp;», qui dans un
     collège ne désigne qu'une personne. <br><b>Pour protéger</b> quelqu'un qui n'a rien fait de mal&nbsp;:
     il fait son travail, à l'heure qu'on lui a donnée.</p>
-    <p><b>Et ce qui n'a pas été écarté</b>&nbsp;: le chiffre, la cause et la proposition. Sans eux, la
-    publication serait honnête et <b>inutile</b> — et l'air de la cour resterait le même.</p>
+    <p><b>Et ce qui n'a pas été écarté</b>&nbsp;: le chiffre, la cause et la proposition. Sans eux, la publication resterait honnête et pourrait alerter sur l'horaire, mais aiderait moins à choisir une action ciblée.</p>
     <p class="meta">🧭 <b>Le test qui tranche</b>&nbsp;: si cette personne lisait ta publication,
     pourrait-elle continuer à travailler sereinement le lendemain&nbsp;? Avec la version C, oui&nbsp;:
     ce qui est mis en cause est un <b>horaire</b>, pas quelqu'un.</p>
@@ -5459,17 +5469,59 @@ document.querySelectorAll(".seance-tab").forEach(tab=>{
   });
 });
 
-/* Lien direct : #ancre ouvre la séance qui la contient, sans l'ouverture. */
+/* Lien direct : #ancre ouvre la séance qui la contient, sans l'ouverture.
+   Pour les questions sur les publications, le défilement natif tardif ne doit pas recouvrir le titre
+   sous le bandeau Mission. Mesurer les deux en-têtes réellement visibles. */
+const questionsPublications = ["a5_7","a5_8","a5_9","a5_publication"];
+function montrerQuestionPublication(cible){
+  if(!cible || !cible.getClientRects().length || !questionsPublications.includes(location.hash.slice(1)) || cible.id !== location.hash.slice(1)) return;
+  const nav = document.getElementById("navharm");
+  const rail = document.body.classList.contains("ms") && document.querySelector(".ms-tete");
+  const hauteur = e => e && e.getClientRects().length
+    ? (parseFloat(getComputedStyle(e).top) || 0) + e.offsetHeight : 0;
+  const marge = Math.max(hauteur(nav), hauteur(rail)) + 10;
+  const cadre = cible.id === "a5_publication" ? cible.closest(".assoc") || cible : cible;
+  const y = Math.max(0, window.scrollY + cadre.getBoundingClientRect().top - marge);
+  try { window.scrollTo({top:y, behavior:"instant"}); } catch(e) { window.scrollTo(0,y); }
+}
 function ouvrirSeanceDeLAncre(){
-  const id = decodeURIComponent(location.hash.slice(1)); if(!id) return;
+  let id; try { id = decodeURIComponent(location.hash.slice(1)); } catch(e) { return; }
+  if(!id) return;
   const cible = document.getElementById(id); const pan = cible && cible.closest(".seance-panel");
-  if(!pan || pan.classList.contains("active")) return;
-  const onglet = document.querySelector('.seance-tab[data-panel="' + pan.id + '"]');
-  if(onglet) onglet.click();
-  setTimeout(()=>cible.scrollIntoView({block:"start"}), 60);
+  if(!pan) return;
+  const methode = questionsPublications.includes(id);
+  if(pan.classList.contains("active") && !methode) return;
+  if(!pan.classList.contains("active")){
+    const onglet = document.querySelector('.seance-tab[data-panel="' + pan.id + '"]');
+    if(onglet) onglet.click();
+  }
+  const ancre = location.hash;
+  setTimeout(()=>{
+    if(location.hash !== ancre) return;
+    if(methode) montrerQuestionPublication(cible);
+    else cible.scrollIntoView({block:"start"});
+  }, 60);
 }
 window.addEventListener("hashchange", ouvrirSeanceDeLAncre);
 appliqueSeance((document.querySelector(".seance-panel.active")||{}).id);
+/* Au chargement, le navigateur peut encore recaler le fragment après les images.
+   Un seul rattrapage, seulement pour cette ancre et sans reprendre la main à l'élève. */
+if(questionsPublications.includes(location.hash.slice(1))){
+  const initialeMethode = location.hash;
+  let interaction = false;
+  const gestes = ["wheel","touchstart","pointerdown","keydown"];
+  const noteGeste = ()=>{ interaction = true; };
+  gestes.forEach(n=>window.addEventListener(n,noteGeste,{capture:true,passive:true}));
+  const finale = ()=>{
+    requestAnimationFrame(()=>{
+      if(!interaction && location.hash === initialeMethode)
+        montrerQuestionPublication(document.getElementById(initialeMethode.slice(1)));
+      gestes.forEach(n=>window.removeEventListener(n,noteGeste,true));
+    });
+  };
+  if(document.readyState === "complete") finale();
+  else window.addEventListener("load",finale,{once:true});
+}
 /* Après la fin du script : ouvrir la séance d'une ancre clique un onglet, qui appelle majTaches() ;
    appelé ici tout de suite, TACHES (déclaré plus bas) n'existait pas encore et le script s'arrêtait. */
 setTimeout(ouvrirSeanceDeLAncre, 0);
