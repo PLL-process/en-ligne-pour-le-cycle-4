@@ -5132,10 +5132,11 @@ let ouvertEnImpression = null;
 window.addEventListener("beforeprint", ()=>{ const v=document.getElementById("ouverture"); if(v){ ouvertEnImpression=v.open; v.open=true; } });
 window.addEventListener("afterprint", ()=>{ const v=document.getElementById("ouverture"); if(v && ouvertEnImpression!==null){ v.open=ouvertEnImpression; ouvertEnImpression=null; } });
 /* Lien direct : #ancre ouvre la séance qui la contient, sans l'ouverture.
-   Pour la méthode IP, le défilement natif tardif ne doit pas recouvrir le titre
+   Pour les méthodes réseau, le défilement natif tardif ne doit pas recouvrir le titre
    sous le bandeau Mission. Mesurer les deux en-têtes réellement visibles. */
-function montrerMethodeIP(cible){
-  if(!cible || !cible.getClientRects().length || location.hash !== "#methode-adresse-ip") return;
+const methodesReseau = ["methode-adresse-ip", "methode-ping", "methode-enveloppe"];
+function montrerMethodeReseau(cible){
+  if(!cible || !cible.getClientRects().length || !methodesReseau.includes(location.hash.slice(1)) || cible.id !== location.hash.slice(1)) return;
   const nav = document.getElementById("navharm");
   const rail = document.body.classList.contains("ms") && document.querySelector(".ms-tete");
   const hauteur = e => e && e.getClientRects().length
@@ -5149,7 +5150,7 @@ function ouvrirSeanceDeLAncre(){
   if(!id) return;
   const cible = document.getElementById(id); const pan = cible && cible.closest(".seance-panel");
   if(!pan) return;
-  const methode = id === "methode-adresse-ip";
+  const methode = methodesReseau.includes(id);
   if(pan.classList.contains("active") && !methode) return;
   if(!pan.classList.contains("active")){
     const onglet = document.querySelector('.seance-tab[data-panel="' + pan.id + '"]');
@@ -5158,7 +5159,7 @@ function ouvrirSeanceDeLAncre(){
   const ancre = location.hash;
   setTimeout(()=>{
     if(location.hash !== ancre) return;
-    if(methode) montrerMethodeIP(cible);
+    if(methode) montrerMethodeReseau(cible);
     else cible.scrollIntoView({block:"start"});
   }, 60);
 }
@@ -5167,15 +5168,16 @@ appliqueSeance((document.querySelector(".seance-panel.active")||{}).id);
 ouvrirSeanceDeLAncre();
 /* Au chargement, le navigateur peut encore recaler le fragment après les images.
    Un seul rattrapage, seulement pour cette ancre et sans reprendre la main à l'élève. */
-if(location.hash === "#methode-adresse-ip"){
+if(methodesReseau.includes(location.hash.slice(1))){
+  const initialeMethode = location.hash;
   let interaction = false;
   const gestes = ["wheel","touchstart","pointerdown","keydown"];
   const noteGeste = ()=>{ interaction = true; };
   gestes.forEach(n=>window.addEventListener(n,noteGeste,{capture:true,passive:true}));
   const finale = ()=>{
     requestAnimationFrame(()=>{
-      if(!interaction && location.hash === "#methode-adresse-ip")
-        montrerMethodeIP(document.getElementById("methode-adresse-ip"));
+      if(!interaction && location.hash === initialeMethode)
+        montrerMethodeReseau(document.getElementById(initialeMethode.slice(1)));
       gestes.forEach(n=>window.removeEventListener(n,noteGeste,true));
     });
   };
