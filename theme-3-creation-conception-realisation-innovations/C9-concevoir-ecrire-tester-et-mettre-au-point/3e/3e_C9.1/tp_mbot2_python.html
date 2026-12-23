@@ -3125,6 +3125,7 @@ while True:
         </ul>
         <p class="epme-unites">Unités : cm (centimètre) · µs (microseconde, un millionième de seconde) · m/s (mètre par seconde).</p>
         <style>
+          #essai-echo .ep-question-ecrite[hidden],#ep-mbot-echo-attente[hidden]{display:none!important}
           #ep-mbot-echo .ep-scene{max-width:760px}
           #ep-mbot-echo .epme-cadre{position:relative;border:2px solid #1d2033;border-radius:12px;overflow:hidden;background:#f3eee3;margin:0 0 8px}
           #ep-mbot-echo .epme-image{display:block;width:100%;height:auto}
@@ -3144,6 +3145,7 @@ while True:
       <input type="hidden" id="ep-mbot-echo-memoire" data-ep-memoire>
       <div class="ep-panneau"></div>
     </figure>
+    <p id="ep-mbot-echo-attente" hidden role="status" style="margin:12px 0">🔎 Termine les deux essais pour découvrir la question écrite.</p>
     <div class="ep-question-ecrite" data-ep="ep-mbot-echo">
       <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cd896ca168d" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel : le mur est à 20&nbsp;cm du capteur. L'écho revient après 1&nbsp;166&nbsp;µs (microsecondes). Avec <code>SEUIL = 15</code>, le robot avance&nbsp;; avec <code>SEUIL = 25</code>, il recule. Le mur n'a pas bougé.
       <br><b>1. Pourquoi le capteur divise-t-il par 2 la distance parcourue par le son&nbsp;?</b>
@@ -3214,9 +3216,12 @@ while True:
       orange: "💡 lumières orange · 🛞 arrêt, recul, puis virage"
     };
     EssaiPredit(f, {
-      depart: {d: 20, seuil: 15, phase: "pret", ligne: "", eval: "", vrai: null, led: "aucune", mvt: "", lu: false},
-      imprimer: {d: 20, seuil: 25, phase: "calcul", ligne: "elif", eval: "20 < 25 ? vrai", vrai: true, led: "orange", mvt: "recul", lu: true},
+      depart: {d: 20, seuil: 15, phase: "pret", ligne: "", eval: "", vrai: null, led: "aucune", mvt: "", lu: false, reponseEcrite: false},
+      imprimer: {d: 20, seuil: 25, phase: "calcul", ligne: "elif", eval: "20 < 25 ? vrai", vrai: true, led: "orange", mvt: "recul", lu: true, reponseEcrite: true},
       appliquer: function (s) {
+        var montreQuestion = s.reponseEcrite === true;
+        document.querySelector('.ep-question-ecrite[data-ep="ep-mbot-echo"]').hidden = !montreQuestion;
+        document.getElementById("ep-mbot-echo-attente").hidden = montreQuestion;
         envoyer({d: s.d, seuil: s.seuil, phase: s.phase, led: s.led, mvt: s.mvt});
         f.querySelector(".epme-seuil").textContent = s.seuil;
         $("epmeSon").textContent = SON[s.phase] || SON.pret;
@@ -3252,6 +3257,7 @@ while True:
            {etat: {seuil: 25, phase: "pret", ligne: "seuil", eval: "", vrai: null, led: "aucune", mvt: "", lu: false}, texte: "On remplace une ligne : SEUIL = 25. La zone hachurée « trop près » s'agrandit jusqu'à 25 cm. Le robot et le mur n'ont pas bougé."},
            {etat: {phase: "calcul", ligne: "mes", eval: "d vaut 20", lu: true}, texte: "Nouvelle mesure : le son fait toujours 40 cm, d vaut toujours 20 cm."},
            {etat: {ligne: "elif", eval: "20 < 25 ? vrai", vrai: true, led: "orange", mvt: "recul"}, texte: "Le programme teste 20 < 25 : vrai. Cas 2 : lumières orange, le robot recule et se détourne."}],
+         final: {reponseEcrite: true},
          constat: "La mesure n'a pas changé : 20 cm. C'est la décision du programme qui a changé, parce que le seuil a changé.",
          regarde: "Compare la règle graduée (le repère reste sur 20) et la zone hachurée : c'est la zone qui a grandi, pas la distance."}
       ]
@@ -3274,6 +3280,7 @@ while True:
           <title id="epmbT">Le robot, vu de dessus, devant un mur</title>
           <desc id="epmbD">À gauche, le robot vu de dessus, ses deux roues et son anneau de lumières. À droite, un mur. Une cote donne la distance entre l'avant du robot et le mur. Une flèche montre son mouvement.</desc>
           <style>
+          #essai-15cm .ep-question-ecrite[hidden],#ep-mbot-15cm-attente[hidden]{display:none!important}
             #ep-mbot-15cm .t{fill:#eaf1ff;font:700 16px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
             #ep-mbot-15cm .mur{fill:#3a4566;stroke:#a9b6df;stroke-width:2}
             #ep-mbot-15cm .corps{fill:#1d3b6e;stroke:#9ad3ff;stroke-width:2}
@@ -3318,6 +3325,7 @@ while True:
       <input type="hidden" id="ep-mbot-15cm-memoire" data-ep-memoire>
       <div class="ep-panneau"></div>
     </figure>
+    <p id="ep-mbot-15cm-attente" hidden role="status" style="margin:12px 0">🔎 Termine les trois essais pour découvrir la question écrite.</p>
     <div class="ep-question-ecrite" data-ep="ep-mbot-15cm">
       <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c0dc4385ebc" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel : <code>SEUIL = 15</code> et <code>elif d &lt; SEUIL:</code>. À 14&nbsp;cm, le robot recule et se détourne&nbsp;; à 15 et à 16&nbsp;cm, il avance.
       <br><b>À exactement 15&nbsp;cm, pourquoi le robot avance-t-il&nbsp;?</b>
@@ -3365,9 +3373,12 @@ while True:
       return {c2: ["c1"], else: ["c1", "c2"], c3: ["c1", "c2"], c1: []}[ligne] || [];
     }
     EssaiPredit(f, {
-      depart: {d: 15, ligne: "", eval: "", vrai: null, led: "aucune", mvt: ""},
-      imprimer: {d: 15, ligne: "elif", eval: "15 < 15 ? faux", vrai: false, led: "vert", mvt: "avance"},
+      depart: {d: 15, ligne: "", eval: "", vrai: null, led: "aucune", mvt: "", reponseEcrite: false},
+      imprimer: {d: 15, ligne: "elif", eval: "15 < 15 ? faux", vrai: false, led: "vert", mvt: "avance", reponseEcrite: true},
       appliquer: function (s) {
+        var montreQuestion = s.reponseEcrite === true;
+        document.querySelector('.ep-question-ecrite[data-ep="ep-mbot-15cm"]').hidden = !montreQuestion;
+        document.getElementById("ep-mbot-15cm-attente").hidden = montreQuestion;
         var x = 272 - 9 * s.d;
         $("epmbRobot").setAttribute("transform", "translate(" + (x - 68) + ",0)");
         $("epmbCote").setAttribute("x1", x + 2);
@@ -3419,6 +3430,7 @@ while True:
            {etat: {ligne: "if", eval: "non", vrai: false}, texte: "Première condition : d est-il vide, ou égal à 0 ? Non."},
            {etat: {ligne: "elif", eval: "16 < 15 ? faux", vrai: false}, texte: "Deuxième condition : 16 < 15 ? Faux."},
            {etat: {ligne: "else", eval: "", vrai: null, led: "vert", mvt: "avance"}, texte: "Le « sinon » : lumières vertes, le robot avance."}],
+         final: {reponseEcrite: true},
          constat: "À 16 cm, le robot avance aussi. Entre 14 et 15 cm, une seule chose a changé : la réponse de la condition."}
       ]
     });

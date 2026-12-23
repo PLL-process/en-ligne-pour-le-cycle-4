@@ -10,6 +10,7 @@
         <title id="epjmT">L'humidité du sol et l'état de la pompe, mesure après mesure</title>
         <desc id="epjmD">En haut, l'humidité H en pourcentage, avec les seuils de 35 et de 45 % ; entre les deux, une bande « on ne change rien ». Sous le dessin, la valeur de chaque mesure, puis la pompe : allumée ou éteinte à chaque mesure.</desc>
         <style>
+          #act5-memoire .ep-question-ecrite[hidden],#ep-jardin-memoire-attente[hidden]{display:none!important}
           #ep-jardin-memoire .t{fill:#e4eaf5;font:15px 'Segoe UI',Arial,sans-serif}
           #ep-jardin-memoire .ax{stroke:#9bbefc;stroke-width:1.5;fill:none}
           #ep-jardin-memoire .s{stroke:#ffd66b;stroke-width:2;stroke-dasharray:6 5}
@@ -42,6 +43,7 @@
     <input type="hidden" id="ep-jardin-memoire-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
+  <p id="ep-jardin-memoire-attente" hidden role="status" style="margin:12px 0">🔎 Termine les deux essais pour découvrir la question écrite.</p>
   <div class="ep-question-ecrite" data-ep="ep-jardin-memoire">
     <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : règle à deux seuils, allumer si H &lt; 35, éteindre si H &gt; 45. Journée A : 30 → 40 %. Journée B : 50 → 40 %.
     <br><b>À 40 % dans les deux cas, pourquoi la pompe reste-t-elle allumée dans la journée A et éteinte dans la journée B&nbsp;?</b></p>
@@ -77,9 +79,12 @@
   function chemin(serie, n) { return serie.slice(0, n).map(function (h, i) { return (i ? "L" : "M") + X(i) + " " + Y(h); }).join(""); }
   function el(nom, a, parent, t) { var e = document.createElementNS(NS, nom); for (var k in a) e.setAttribute(k, a[k]); if (t !== undefined) e.textContent = t; parent.appendChild(e); return e; }
   EssaiPredit(f, {
-    depart: {jour: "A", n: 0, fantome: false},
-    imprimer: {jour: "B", n: 6, fantome: true},
+    depart: {jour: "A", n: 0, fantome: false, reponseEcrite: false},
+    imprimer: {jour: "B", n: 6, fantome: true, reponseEcrite: true},
     appliquer: function (s) {
+      var montreQuestion = s.reponseEcrite === true;
+      document.querySelector('.ep-question-ecrite[data-ep="ep-jardin-memoire"]').hidden = !montreQuestion;
+      document.getElementById("ep-jardin-memoire-attente").hidden = montreQuestion;
       var serie = JOURS[s.jour], etats = pompe(serie), pts = $("epjmPts"), voie = $("epjmVoie"), val = $("epjmValeurs"), coul = s.jour === "A" ? "#61dafb" : "#ffb454";
       $("epjmCourbe").setAttribute("d", chemin(serie, s.n)); $("epjmCourbe").setAttribute("class", "c " + (s.jour === "A" ? "cA" : "cB"));
       $("epjmFantome").setAttribute("d", s.fantome ? chemin(JOURS.A, 6) : "");
@@ -106,6 +111,7 @@
          {etat: {n: 3}, texte: "50 % : H > 45 ? oui, la pompe s'éteint. Puis 48 et 46 % : toujours au-dessus de 45, elle reste éteinte."},
          {etat: {n: 5}, texte: "44 et 42 % : ni sous 35, ni au-dessus de 45. Aucun ordre : la pompe garde son état, éteinte."},
          {etat: {n: 6}, texte: "40 % : même valeur que dans la journée A, et pourtant la pompe est éteinte."}],
+       final: {reponseEcrite: true},
        constat: "Même humidité, 40 %, deux états différents : entre les deux seuils, la pompe se souvient d'où l'on vient.",
        regarde: "Cherche, dans chaque journée, la dernière mesure en dehors de la bande « on ne change rien »."}
     ]
