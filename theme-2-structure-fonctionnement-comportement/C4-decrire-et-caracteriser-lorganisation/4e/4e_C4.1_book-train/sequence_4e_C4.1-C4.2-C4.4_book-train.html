@@ -904,7 +904,7 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
 /* Mode mission v1 — un exercice à la fois. Source unique : _outils/mode_mission/ (poser.py).
    Tout ce qui cache est sous @media screen : la fiche papier s'imprime comme avant, entière. */
 @media screen{
-  body.ms .ms-cache,body.ms .ms-origine,body:not(.ms) .ms-seul{display:none!important}
+  body.ms .ms-cache,body.ms .ms-tait,body.ms .ms-origine,body:not(.ms) .ms-seul{display:none!important}
   body.ms .ms-sans-outil{display:none!important} /* l'annonce de l'éditeur intégré, sur un écran qui ne le montre pas */
   /* le trou ▢ de l'écran, marqué dans le code qu'il complète (un écran par trou) */
   body.ms .ms-trou-ici{background:#fde68a!important;color:#1c1917!important;outline:2px solid #b45309;outline-offset:1px;border-radius:3px}
@@ -1072,6 +1072,14 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
     body.ms .seance-panel>section.card{padding:14px 12px}
     body.ms .seance-panel .activite{padding:0;border:0;background:none;margin:0}
     body.ms .seance-panel .activite>.exo{padding:12px;margin:8px 0}
+  }
+  /* grand écran : le schéma à gauche, sa question à droite (n°331, 23/12/2026) — la classe vient de coteACote() */
+  @media (min-width:1000px){
+    body.ms .ms-cote{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:1.2rem;align-items:start}
+    body.ms .ms-cote>*{grid-column:1/-1;min-width:0}
+    body.ms .ms-cote>.ms-cote-fig{grid-column:1;width:auto;max-width:100%;margin:.5rem 0}
+    body.ms .ms-cote>.ms-cote-q{grid-column:2;margin-top:.5rem}
+    body.ms .ms-cote>.ms-cote-fig img,body.ms .ms-cote>img.ms-cote-fig{max-width:100%;max-height:66vh;width:auto;height:auto;margin-inline:auto}
   }
   .ms-bilan{border:1px solid var(--energie,#ffb454);border-radius:14px;padding:12px 14px;margin:0 0 14px;display:grid;gap:6px}
   .ms-bilan p{margin:0}
@@ -1466,10 +1474,10 @@ function activite(A, E){
   E.push({ t:"depart", titre:nom, n:tete.concat(ress, consigne) });
   /* sur un écran de question, la ressource ne repose pas une question déjà posée ailleurs (une question à la fois,
      règle d'or n°335) : un bloc de la ressource qui porte un champ de réponse reste sur l'écran de départ */
-  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)); });
+  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.hasAttribute("data-schema-pour"); });      // un document désigné pour certaines questions ne va qu'à elles
   var ressBtn = null;
   if (ressQ.length){ ressBtn = el("button", "ms-ressbtn ms-seul"); ressBtn.type = "button"; ressBtn.setAttribute("data-ms", "ress"); A.insertBefore(ressBtn, ress[0].parentNode === A ? ress[0] : kids[i]); }
-  var J = 0;
+  var J = 0, figs = [], ressFig = ressQ.some(visuel);
   zones.forEach(function(z){
     var retour = el("div", "ms-retour ms-seul"); retour.setAttribute("aria-live", "polite");
     if (z.check) z.check.parentNode.insertBefore(retour, z.check);
@@ -1479,15 +1487,53 @@ function activite(A, E){
     var tous = [];
     z.parts.forEach(function(p){ habiller(p); var ps = pas(p); ps.forEach(function(st, q){ tous.push({ p:p, st:st, j:J, q:q, sur:ps.length }); }); J++; });
     if (z.avant.length && tous.length) tous[0].st.n = z.avant.concat(tous[0].st.n);
+    /* le schéma apparaît à CHAQUE question (clé de voûte n°331, précisée le 23/12/2026 — Pascal, 5e C4.7 : « le schéma
+       devrait apparaître pour chaque question ») : la figure qui précède une série n'accompagnait que sa première
+       question. La dernière figure lue suit maintenant les questions d'après, jusqu'à ce qu'une autre la remplace. Une
+       question qui a sa figure à elle garde la sienne ; une figure d'une autre partie ne vient que si rien d'autre ne
+       se voit (la ressource de l'activité a déjà la sienne). */
+    tous.forEach(function(x, r){
+      /* la page peut le dire elle-même : `data-schema-pour="q1 q2"` sur un document de l'activité (une planche trop
+         longue pour être redite en entier) — il se montre seul à ces questions */
+      var dits = x.st.champs.length ? $$("[data-schema-pour]", A).filter(function(d){ var l = d.getAttribute("data-schema-pour").split(/\s+/); return x.st.champs.some(function(f){ return l.indexOf(f.id) >= 0; }); })
+        : $$("[data-schema-pour]", A).filter(function(d){ return d.getAttribute("data-schema-pour").split(/\s+/).some(function(i){ var e = D.getElementById(i); return !!e && x.st.n.some(function(c){ return c === e || c.contains(e); }); }); });
+      if (dits.length){ x.st.dessin = dits; return; }
+      if (r === 0 && z.avant.some(visuel)) figs = [];
+      var siennes = x.st.n.filter(function(c){ return visuel(c) && !porteChamp(c); });
+      /* un schéma que l'élève remplit (menus posés dessus, étiquettes) : son bloc porte des champs. La question d'après
+         montre le dessin seul, tel que l'élève l'a laissé (FIG_SEULE), jamais ses menus : une question à la fois */
+      if (!siennes.length && x.st.n.some(function(c){ return porteDessin(c); })){
+        figs = x.st.n.filter(porteDessin); figs.partie = x.p; figs.seule = true; return;
+      }
+      if (siennes.length){ figs = siennes; figs.partie = x.p; figs.zone = z.avant.some(function(c){ return siennes.indexOf(c) >= 0; }) ? z : null; return; }
+      if (x.preuve || !figs.length || x.st.n.some(visuel) || (figs.partie !== x.p && figs.zone !== z && ressFig)) return;
+      if (figs.seule) x.st.dessin = figs; else x.st.n = figs.concat(x.st.n);
+    });
     if (z.preuve){ if (tous.length) tous.push({ p:{ h:null }, st:{ n:z.preuve, champs:[] }, j:"p" + J, q:0, sur:1, preuve:true }); else fin = z.preuve.concat(fin); }
     tous.forEach(function(x, r){
       var dernier = r === tous.length - 1, base = x.preuve ? "Avant de vérifier" : x.p.h ? net(x.p.h.textContent) : "À toi de jouer";
-      E.push({ t:"partie", titre: base + (x.sur > 1 ? " · " + (x.q + 1) + " sur " + x.sur : ""), act:A, ress:ressQ, ressBtn:ressBtn, retour:retour, champs:x.st.champs, trou:x.st.trou || "", dernier:dernier, check:z.check, fb:z.fb[0],
+      E.push({ t:"partie", titre: base + (x.sur > 1 ? " · " + (x.q + 1) + " sur " + x.sur : ""), act:A, ress:ressQ, ressBtn:ressBtn, retour:retour, champs:x.st.champs, dessin:x.st.dessin || [], trou:x.st.trou || "", dernier:dernier, check:z.check, fb:z.fb[0],
                id:(A.id || nom) + "#" + x.j + "." + x.q, n:(ressBtn ? [ressBtn] : []).concat(carte ? header : [], x.st.n, [retour], dernier ? z.fb.concat(z.suite) : [], aides) });
     });
   });
   if (fin.length) E.push({ t:"retenir", titre:"Je retiens — " + nom, act:A, n:header.concat(fin) });
 }
+/* x est-il caché DANS c ? Pas au-delà : au moment où les écrans se bâtissent, les autres séances sont fermées */
+function cacheDans(x, c){ for (var p = x; p; p = p.parentElement){ if (p.matches("details:not([open]),[aria-hidden=true],[hidden]")) return true; if (p === c) return false; } return false; }
+/* un bloc à regarder : une figure, une image, un dessin d'au moins 120 unités, hors dépliant — pas une icône */
+function visuel(c){
+  if (c.matches("details,.ms-seul")) return false;
+  return [c].concat($$("figure,img,svg,canvas,object,.cac[data-cac]", c)).some(function(x){
+    if (!x.matches("figure,img,svg,canvas,object,.cac[data-cac]") || cacheDans(x, c)) return false;
+    if (x.matches("img")) return x.getAttribute("alt") !== "" && (+x.getAttribute("width") || x.naturalWidth || 999) >= 120;
+    if (x.matches("svg")) return ((x.viewBox && x.viewBox.baseVal && x.viewBox.baseVal.width) || +x.getAttribute("width") || 0) >= 120;
+    return true;
+  });
+}
+/* le dessin d'un bloc à remplir : un schéma complété par des menus ou des étiquettes, un croquis (jamais une figure
+   rangée dans une question, qui est la sienne) */
+var FIG_SEULE = ".sac figure, .menus-schema .ms-dessin, .croquis-boite canvas";
+function porteDessin(c){ return !!c.querySelector && porteChamp(c) && !c.matches("fieldset") && (!!$(FIG_SEULE, c) || (c.matches(".sac") && !!$("figure", c)) || (c.matches(".menus-schema") && !!$(".ms-dessin", c)) || (c.matches(".croquis-boite") && !!$("canvas", c))); }
 /* Une partie se joue pas à pas : chaque question à choix sur son écran, chaque jeu d'étiquettes sur le sien, une
    série de réponses courtes (rangée) ensemble, un écrit (zone de texte et sa version étayée) sur le sien.
    Ce qui précède une question sans rien demander (un simulateur, un tableau) l'accompagne. */
@@ -1937,6 +1983,28 @@ function ouvrirCorrections(s, A){
                    : "🔎 La correction est juste en dessous. Réponds d'abord aux questions et vérifie : elle s'ouvrira toute seule.";
 }
 
+/* Grand écran : la figure à gauche, la question à droite (n°331, 23/12/2026) — l'une au-dessus de l'autre, la figure
+   poussait la question sous le bas de l'écran. Seulement quand elles se suivent dans la page et que la figure n'est pas
+   un long bandeau (une chaîne de gauche à droite garde toute la largeur). La feuille de style ne l'applique qu'à
+   l'écran, dès 1 000 px : au téléphone, la figure reste au-dessus. */
+function coteACote(s){
+  $$(".ms-cote,.ms-cote-fig,.ms-cote-q", D).forEach(function(x){ x.classList.remove("ms-cote", "ms-cote-fig", "ms-cote-q"); });
+  if (s.t !== "partie" || !s.champs.length) return;
+  var q = $$(".ms-etq", panneau).filter(function(c){ return c._sets && c._sets.indexOf(s.champs[0]) >= 0; })[0] || s.champs[0], voit = function(x){ return !x.classList.contains("ms-cache") && x.getClientRects().length > 0; };
+  for (; q && q !== panneau && panneau.contains(q); q = q.parentElement){
+    var f = q.previousElementSibling; while (f && !voit(f)) f = f.previousElementSibling;
+    if (!f) continue;
+    var seul = f.classList.contains("ms-dessin-seul") ? f : $(".ms-dessin-seul", f);
+    if (!seul && (!visuel(f) || porteChamp(f))) continue;
+    if (!seul && !f.matches("figure,img,svg,picture,.figure,.schema") || $$("figure,img,svg,canvas,object,table", f).filter(function(x){ return !x.closest("figure figure,svg svg,figure svg svg") && x.getBoundingClientRect().height >= 60 && !x.matches("figure"); }).length > 1) return;
+    var o = seul || f, m = o.matches("img,svg,canvas,object") ? o : $("img,svg,canvas,object", o); if (!m) return;
+    if (m.tagName === "IMG" && !m.naturalWidth && !m.complete) m.addEventListener("load", function(){ if (ecrans[k] === s) coteACote(s); }, { once:true });
+    var bo = m.getBoundingClientRect(), L = m.naturalWidth || bo.width, H = m.naturalHeight || bo.height;
+    if (!L || !H || L / H > 1.9 || !/^(block|flow-root)$/.test(getComputedStyle(q.parentElement).display)) return;
+    q.parentElement.classList.add("ms-cote"); f.classList.add("ms-cote-fig"); q.classList.add("ms-cote-q"); return;
+  }
+}
+
 /* ═══ Montrer un écran : tout ce qui n'en fait pas partie se cache (à l'écran seulement) ═══ */
 function vide(s){ return (s.t === "carte" || s.t === "retenir") && s.n.every(function(n){ return !n.offsetParent || (!net(n.innerText) && !$("img,svg,canvas,video,iframe,object,input,textarea,select", n)); }); }
 function montrer(haut){
@@ -1944,6 +2012,16 @@ function montrer(haut){
   if (s.t === "retenir" && s.act) ouvrirCorrections(s, s.act);
   s.n.forEach(function(n){ vis.push(n); for (var p = n.parentNode; p && p !== panneau && panneau.contains(p); p = p.parentNode) vis.push(p); });
   if (s.t === "partie" && s.ress.length && ressVue()) s.ress.forEach(function(n){ vis.push(n); for (var p = n.parentNode; p && p !== panneau && panneau.contains(p); p = p.parentNode) vis.push(p); });
+  /* le dessin seul d'un bloc déjà rempli (n°331) : le bloc se montre, tout ce qui n'est pas le dessin se tait */
+  $$(".ms-tait", D).forEach(function(n){ n.classList.remove("ms-tait"); });
+  $$(".ms-dessin-seul", D).forEach(function(n){ n.classList.remove("ms-dessin-seul"); n.removeAttribute("inert"); });
+  (s.dessin || []).forEach(function(c){
+    var f = c.hasAttribute("data-schema-pour") ? c : $$("figure,.ms-dessin,canvas", c)[0]; if (!f) return;
+    if (f === c) while (c.parentNode !== s.act && s.act.contains(c.parentNode)) c = c.parentNode;          // le document que la page désigne : seul dans son bloc
+    for (var p = f; p && p !== panneau && panneau.contains(p); p = p.parentNode) if (vis.indexOf(p) < 0) vis.push(p);
+    f.classList.add("ms-dessin-seul"); if ($("button,select,input,textarea,[tabindex]", f)) f.setAttribute("inert", "");
+    for (var q = f; q !== c; q = q.parentNode) [].forEach.call(q.parentNode.children, function(x){ if (x !== q && !vis.some(function(v){ return x === v || x.contains(v); })) x.classList.add("ms-tait"); });      // jamais la question elle-même
+  });
   ecrans.tous.forEach(function(n){ n.classList.toggle("ms-cache", vis.indexOf(n) < 0); });
   horsPanneaux().forEach(function(n){ if (ecrans.tous.indexOf(n) < 0) n.classList.add("ms-cache"); });      // la clôture rangée après les panneaux : au dernier seulement
   var ouv = $("#ouverture"); if (ouv) ouv.classList.toggle("ms-cache", !s.ouverture);
@@ -1955,6 +2033,7 @@ function montrer(haut){
     b.classList.toggle("ms-sans-outil", !edIci);
   });
   if (s.ressBtn) s.ressBtn.textContent = ressVue() ? "📎 Masquer la ressource de l'activité" : "📎 Revoir la ressource de l'activité";
+  coteACote(s);
   $$(".ms-etq", panneau).forEach(peindre); peindreRetour(s); bilan(s); marquerTrou(s);
   if (ecrans.length > 1 && vide(s)){ ecrans.splice(k, 1); k = Math.min(k, ecrans.length - 1); return montrer(haut); }
   if (!G.onglet){ var bout = k === ecrans.length - 1 && !voisine(1); $$(".page-suivante").forEach(function(x){ x.classList.toggle("ms-montre", bout && !x.closest(G.panneau)); }); }
@@ -2182,6 +2261,8 @@ function entrer(){
 }
 function sortir(){
   if (G.phases) $$(G.panneau).forEach(function(P){ P.classList.remove("ms-cache"); });
+  $$(".ms-dessin-seul", D).forEach(function(n){ n.classList.remove("ms-dessin-seul"); n.removeAttribute("inert"); });
+  $$(".ms-tait", D).forEach(function(n){ n.classList.remove("ms-tait"); });
   actif = false; M.on = false; ecrire(); D.body.classList.remove("ms"); D.body.classList.remove("ms-suite"); voirRevenir();
   niveaux();
   var ouv = $("#ouverture"); if (ouv) ouv.classList.remove("ms-cache");
@@ -4259,7 +4340,11 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
       <strong>Ressources :</strong> fichiers fournis par ton professeur : <code>chaine_energie_book-train.drawio</code> (modèle) et <code>chaine_information_a_completer.drawio</code> (à compléter).
     </div>
     <p>🧭 <em>Besoin d'aide pour ouvrir les fichiers, tracer une flèche ou trouver une forme ? Le <strong>Guide draw.io pas à pas</strong> complet (avec captures) t'attend en séance 3, activité 3.2 — les étapes A à G couvrent tout, de l'ouverture à l'animation.</em></p>
-    <p>👀 <strong>L'œil de l'ingénieur :</strong> regarde bien la Fig. <br>1 en haut de la séance 1… elle ne montre <em>aucun capteur</em> ! Pourtant, sans capteurs, le wagonnet est aveugle : impossible de savoir où il est ni si le poste de chargement est libre. <br>Un schéma incomplet, ça se répare — et c'est ton travail d'aujourd'hui.</p>
+    <p>👀 <strong>L'œil de l'ingénieur :</strong> regarde bien la Fig. 1, juste ici. Elle ne montre <em>aucun capteur</em> ! Pourtant, sans capteurs, le wagonnet est aveugle : impossible de savoir où il est ni si le poste de chargement est libre. <br>Un schéma incomplet, ça se répare — et c'est ton travail d'aujourd'hui.</p>
+    <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux">
+      <img src="fichiers_drawio/parcours_book-train.svg" width="760" height="400" style="max-height:none" alt="Fig. 1, reprise de la séance 1 : le parcours du Book Train en coupe, des rayonnages souterrains au comptoir du 3e étage, avec ses wagonnets. Aucun capteur n'est dessiné." loading="lazy">
+      <figcaption>Fig. 1 — Le parcours du Book Train. Cherche&nbsp;: où faudrait-il un capteur&nbsp;?</figcaption>
+    </figure>
     <details class="guide-replie" id="modele-energie"><summary>🖼 Le modèle à imiter — la chaîne d'énergie du Book Train, dessinée dans draw.io (Fig. 4) : ouvre-le pour copier la convention</summary>
     <figure>
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="811.2" style="width:100%;height:auto" viewBox="0 0 1600 811.2" role="img" aria-labelledby="fig4t fig4d" font-family="Segoe UI, Arial, sans-serif" content="&lt;mxfile host=&quot;app.diagrams.net&quot; type=&quot;device&quot;&gt;&lt;diagram id=&quot;chaine&quot; name=&quot;Book Train : chaîne d’énergie du déplacement&quot;&gt;&lt;mxGraphModel page=&quot;1&quot; pageWidth=&quot;1600&quot; pageHeight=&quot;765&quot; background=&quot;#050f24&quot; adaptiveColors=&quot;auto&quot;&gt;&lt;root&gt;&lt;mxCell id=&quot;0&quot; /&gt;&lt;mxCell id=&quot;1&quot; parent=&quot;0&quot; /&gt;&lt;mxCell id=&quot;2&quot; value=&quot;Book Train : chaîne d’énergie du déplacement&quot; style=&quot;text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#81aaff;fontSize=30;fontStyle=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;411.20000000000005&quot; y=&quot;14&quot; width=&quot;777.5999999999999&quot; height=&quot;37&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;3&quot; value=&quot;CHAÎNE D’INFORMATION — en haut (rappel)&quot; style=&quot;text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#61dafb;fontSize=23;fontStyle=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;35&quot; y=&quot;77&quot; width=&quot;532.26&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;5&quot; value=&quot;TRAITER&quot; style=&quot;rounded=1;arcSize=16;html=0;whiteSpace=wrap;fillColor=#0d2347;strokeColor=#c68ef2;strokeWidth=3;fontColor=#c68ef2;fontSize=23;fontStyle=1;fontFamily=Arial;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;300&quot; y=&quot;150&quot; width=&quot;260&quot; height=&quot;76&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;6&quot; value=&quot;Automate et programme&quot; style=&quot;text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#e4eaf5;fontSize=21;fontStyle=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;296.11&quot; y=&quot;240&quot; width=&quot;267.78&quot; height=&quot;28&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;8&quot; value=&quot;COMMUNIQUER&quot; style=&quot;rounded=1;arcSize=16;html=0;whiteSpace=wrap;fillColor=#0d2347;strokeColor=#81fba1;strokeWidth=3;fontColor=#81fba1;fontSize=23;fontStyle=1;fontFamily=Arial;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;720&quot; y=&quot;150&quot; width=&quot;260&quot; height=&quot;76&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;9&quot; value=&quot;Ordres au variateur&quot; style=&quot;text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#e4eaf5;fontSize=21;fontStyle=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;728.29&quot; y=&quot;240&quot; width=&quot;243.42&quot; height=&quot;28&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;10&quot; style=&quot;edgeStyle=none;html=0;strokeColor=#61dafb;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;dashed=0;flowAnimation=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;560&quot; y=&quot;188&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;710&quot; y=&quot;188&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;11&quot; style=&quot;edgeStyle=none;html=0;strokeColor=#81fba1;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;dashed=1;flowAnimation=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;850&quot; y=&quot;275&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;585&quot; y=&quot;430&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;850&quot; y=&quot;325&quot; /&gt;&lt;mxPoint x=&quot;585&quot; y=&quot;325&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;12&quot; value=&quot;Ordres : démarrer, ralentir, arrêter&quot; style=&quot;text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#81fba1;fontSize=18;fontStyle=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;870&quot; y=&quot;294&quot; width=&quot;387.84&quot; height=&quot;25&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;13&quot; style=&quot;edgeStyle=none;html=0;strokeColor=#61dafb;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;dashed=1;flowAnimation=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;1265&quot; y=&quot;415&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;545&quot; y=&quot;142&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;1265&quot; y=&quot;112&quot; /&gt;&lt;mxPoint x=&quot;545&quot; y=&quot;112&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;14&quot; value=&quot;Comptes rendus des capteurs&quot; style=&quot;text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#61dafb;fontSize=18;fontStyle=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;973.06&quot; y=&quot;122&quot; width=&quot;293.88&quot; height=&quot;25&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;15&quot; value=&quot;CHAÎNE D’ÉNERGIE — en bas&quot; style=&quot;text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#ffb454;fontSize=23;fontStyle=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;35&quot; y=&quot;353&quot; width=&quot;345.5&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;17&quot; value=&quot;ALIMENTER&quot; style=&quot;rounded=1;arcSize=16;html=0;whiteSpace=wrap;fillColor=#0d2347;strokeColor=#ffd66b;strokeWidth=3;fontColor=#ffd66b;fontSize=23;fontStyle=1;fontFamily=Arial;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;135&quot; y=&quot;450&quot; width=&quot;200&quot; height=&quot;76&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;18&quot; value=&quot;Convertisseur&amp;#10;480 V ~ / 24 V ⎓&quot; style=&quot;text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#e4eaf5;fontSize=21;fontStyle=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;131.56&quot; y=&quot;540&quot; width=&quot;206.88&quot; height=&quot;56&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;20&quot; value=&quot;DISTRIBUER&quot; style=&quot;rounded=1;arcSize=16;html=0;whiteSpace=wrap;fillColor=#0d2347;strokeColor=#61dafb;strokeWidth=3;fontColor=#61dafb;fontSize=23;fontStyle=1;fontFamily=Arial;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;485&quot; y=&quot;450&quot; width=&quot;200&quot; height=&quot;76&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;21&quot; value=&quot;Armoire : contacteurs,&amp;#10;relais, variateur&quot; style=&quot;text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#e4eaf5;fontSize=21;fontStyle=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;445.02&quot; y=&quot;540&quot; width=&quot;279.96&quot; height=&quot;56&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;23&quot; value=&quot;CONVERTIR&quot; style=&quot;rounded=1;arcSize=16;html=0;whiteSpace=wrap;fillColor=#0d2347;strokeColor=#c68ef2;strokeWidth=3;fontColor=#c68ef2;fontSize=23;fontStyle=1;fontFamily=Arial;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;835&quot; y=&quot;450&quot; width=&quot;200&quot; height=&quot;76&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;24&quot; value=&quot;Moteur électrique&amp;#10;24 V ⎓&quot; style=&quot;text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#e4eaf5;fontSize=21;fontStyle=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;825.47&quot; y=&quot;540&quot; width=&quot;219.05999999999997&quot; height=&quot;56&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;26&quot; value=&quot;TRANSMETTRE&quot; style=&quot;rounded=1;arcSize=16;html=0;whiteSpace=wrap;fillColor=#0d2347;strokeColor=#81fba1;strokeWidth=3;fontColor=#81fba1;fontSize=23;fontStyle=1;fontFamily=Arial;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;1185&quot; y=&quot;450&quot; width=&quot;220&quot; height=&quot;76&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;27&quot; value=&quot;Réducteur&amp;#10;et galets&quot; style=&quot;text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#e4eaf5;fontSize=21;fontStyle=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;1234.19&quot; y=&quot;540&quot; width=&quot;121.61999999999999&quot; height=&quot;56&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;28&quot; value=&quot;Source : réseau électrique du bâtiment&quot; style=&quot;text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#81aaff;fontSize=20;fontStyle=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;80&quot; y=&quot;605&quot; width=&quot;452.79999999999995&quot; height=&quot;27&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;29&quot; style=&quot;edgeStyle=none;html=0;strokeColor=#ffb454;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;dashed=0;flowAnimation=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;15&quot; y=&quot;488&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;125&quot; y=&quot;488&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;30&quot; value=&quot;Énergie électrique&amp;#10;alternative (480 V ~)&quot; style=&quot;text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#ffb454;fontSize=18;fontStyle=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;15&quot; y=&quot;394&quot; width=&quot;231.23999999999998&quot; height=&quot;50&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;31&quot; style=&quot;edgeStyle=none;html=0;strokeColor=#ffb454;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;dashed=0;flowAnimation=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;335&quot; y=&quot;488&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;475&quot; y=&quot;488&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;32&quot; value=&quot;Énergie électrique&amp;#10;continue (24 V ⎓)&quot; style=&quot;text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#ffb454;fontSize=18;fontStyle=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;305.04&quot; y=&quot;394&quot; width=&quot;199.92&quot; height=&quot;50&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;33&quot; style=&quot;edgeStyle=none;html=0;strokeColor=#ffb454;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;dashed=0;flowAnimation=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;685&quot; y=&quot;488&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;825&quot; y=&quot;488&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;34&quot; value=&quot;Énergie électrique&amp;#10;continue, modulée (24 V ⎓)&quot; style=&quot;text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#ffb454;fontSize=18;fontStyle=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;613.28&quot; y=&quot;394&quot; width=&quot;283.44&quot; height=&quot;50&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;35&quot; style=&quot;edgeStyle=none;html=0;strokeColor=#ffb454;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;dashed=0;flowAnimation=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;1035&quot; y=&quot;488&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;1175&quot; y=&quot;488&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;36&quot; value=&quot;Énergie cinétique&amp;#10;de rotation&quot; style=&quot;text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#ffb454;fontSize=18;fontStyle=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;1010.26&quot; y=&quot;394&quot; width=&quot;189.48&quot; height=&quot;50&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;37&quot; style=&quot;edgeStyle=none;html=0;strokeColor=#ffb454;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;dashed=0;flowAnimation=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;1405&quot; y=&quot;488&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;1570&quot; y=&quot;488&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;38&quot; value=&quot;Énergie cinétique&amp;#10;de translation&quot; style=&quot;text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#ffb454;fontSize=18;fontStyle=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;1393.26&quot; y=&quot;394&quot; width=&quot;189.48&quot; height=&quot;50&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;39&quot; value=&quot;Déplacer&amp;#10;le wagonnet&amp;#10;et sa nacelle&quot; style=&quot;text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#e4eaf5;fontSize=20;fontStyle=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;1408.6&quot; y=&quot;535&quot; width=&quot;162.79999999999998&quot; height=&quot;81&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;40&quot; value=&quot;Modèle fonctionnel : le 24 V ⎓ est publié par la bibliothèque ; le 480 V ~ est la tension habituelle des grands bâtiments américains.&quot; style=&quot;text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#81aaff;fontSize=18;fontStyle=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;99.74000000000001&quot; y=&quot;657&quot; width=&quot;1400.52&quot; height=&quot;25&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;41&quot; value=&quot;Schéma original CC0 — séquence « Book Train » · convention : information en haut, énergie en bas, la flèche d’ordre descend.&quot; style=&quot;text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#81aaff;fontSize=17;fontStyle=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;182.68000000000006&quot; y=&quot;705&quot; width=&quot;1234.6399999999999&quot; height=&quot;24&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;&lt;/diagram&gt;&lt;/mxfile&gt;" data-legende-unites="46.2"><style id="fig4flux-anime">.flux{fill:none;stroke:#ffffff;stroke-opacity:.9;stroke-linecap:round;stroke-dasharray:.1 42;animation:flux-avance 1.6s linear infinite;pointer-events:none}.flux.retour{animation-direction:reverse;animation-delay:-.8s}@keyframes flux-avance{from{stroke-dashoffset:42.1}to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.flux{display:none}}@media print{.flux{display:none}}</style>

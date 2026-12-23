@@ -61,6 +61,9 @@ Les skills qui posent une vague (`question-qui-se-lit-seule`, `moins-lire-voir-e
   aucune flèche ne traverse un cadre ou un texte, un repère vit à part sans flèche, les tailles écrites sont celles qu'on voit —
   `node _outils/controle_schemas.mjs <dossier du lot> --planche <dossier>` ; puis chaque schéma regardé sur la planche :
   simple et vulgarisé (lisible par un élève de 6e), pédagogique, beau ; refait avec le meilleur outil disponible ;
+- le schéma apparaît à CHAQUE question (n°331, précisée le 23/12/2026) : une série de sept questions montre sept fois
+  son schéma, un écran de mission après l'autre. `node _outils/controle_schema_chaque_question.mjs <page>` : 0 refus.
+  Un document trop long pour être redit en entier : `data-schema-pour="q1 q2"` sur la partie utile ;
 - l'élève répond le schéma sous les yeux (n°331, clé de voûte, 15/11/2026) : toute question qui porte sur un schéma
   l'affiche **dans le même bloc** (`figure.schema-sous-les-yeux`, épinglée sur téléphone, à gauche des questions sur grand
   écran), jamais « ci-dessus » ; répété à chaque activité qui le lit ; **muet** sur ce que la question fait produire

@@ -103,7 +103,9 @@ Une page **engendrée** reçoit le bloc de son générateur : `ateliers-represen
 - **Découpe** chaque séance en écrans : la séance (et la situation de départ) ; pour chaque activité l'atelier
   incrusté, le départ (objectif, ressources, consigne), puis **une question par écran** — chacune porte sa propre
   consigne, une à la fois (règle d'or n°335), et montre la ressource de l'activité (schéma, document), ouverte par
-  défaut, téléphone compris (règle d'or n°331, 15/11/2026 ; « 📎 Masquer la ressource » la replie ; un bloc de la
+  défaut, téléphone compris ; **la figure lue juste avant une série la suit à chaque question**, et non à la première
+  seule (23/12/2026 : le dessin que l'élève vient de remplir se montre seul, sans ses menus ; une page désigne elle-même
+  un document avec `data-schema-pour="q1 q2"` ; dès 1 000 px, figure à gauche et question à droite) (règle d'or n°331, 15/11/2026 ; « 📎 Masquer la ressource » la replie ; un bloc de la
   ressource qui porte lui-même une question reste sur l'écran de départ ; **les trous d'un même code** — « ▢1 — … »,
   « Trou ① — … » — ont chacun leur écran, le code redit au-dessus et le trou en cours marqué dans le code, décision
   de Pascal du 16/11/2026) —, puis « je retiens »

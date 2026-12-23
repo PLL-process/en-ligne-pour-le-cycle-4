@@ -25,7 +25,7 @@ Méthode et grille d'audit sur 100 points : skill `cadrage-cles-de-voute`.
 | 1 | Un squelette unique | n°306 | ouverture, séances en onglets, Bonus → Bilan → QCM à la dernière séance |
 | 2 | On rappelle avant d'exiger | n°87, n°311, n°369 | rappel court (règle, exemple guidé, cas neuf), replié à partir de la séance 2 ; en vigueur depuis le 03/12/2026 : une « 🔁 Reprise » de deux ou trois questions résolues de mémoire AVANT le rappel (skill `reprise-espacee`, `controle_reprise_espacee.py`) |
 | 3 | Trois lignes avant de commencer | n°337 | apprendre, savoir faire, réussir — avec les mêmes seuils que le code (n°338) |
-| 4 | Une question se lit seule | n°343 (n°331) | objet nommé, nombres, état de départ, unité sous les yeux (n°350) ; le schéma dont elle parle affiché avec elle (n°331) |
+| 4 | Une question se lit seule | n°343 (n°331) | objet nommé, nombres, état de départ, unité sous les yeux (n°350) ; le schéma dont elle parle affiché avec elle, à chaque question de la série (n°331 : `controle_schema_chaque_question.mjs`) |
 | 5 | Choisir n'est pas expliquer | n°346 | une réponse rédigée, sans propositions, sur un document inédit |
 | 6 | Un score dit quoi reprendre | n°347 (n°333) | rempli, réussi et à reprendre séparés ; numéros sans la solution ; le score juge la production réelle — un programme exécuté, pas son texte ; un essai, pas une prévision (n°333, rangée ici le 22/11/2026) |
 | 7 | Le document parle la langue du cours | n°348 | mêmes formes, mots, nombres que le rappel ; aucun document qui porte sa réponse |

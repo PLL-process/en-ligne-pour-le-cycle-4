@@ -190,7 +190,7 @@
 /* Mode mission v1 — un exercice à la fois. Source unique : _outils/mode_mission/ (poser.py).
    Tout ce qui cache est sous @media screen : la fiche papier s'imprime comme avant, entière. */
 @media screen{
-  body.ms .ms-cache,body.ms .ms-origine,body:not(.ms) .ms-seul{display:none!important}
+  body.ms .ms-cache,body.ms .ms-tait,body.ms .ms-origine,body:not(.ms) .ms-seul{display:none!important}
   body.ms .ms-sans-outil{display:none!important} /* l'annonce de l'éditeur intégré, sur un écran qui ne le montre pas */
   /* le trou ▢ de l'écran, marqué dans le code qu'il complète (un écran par trou) */
   body.ms .ms-trou-ici{background:#fde68a!important;color:#1c1917!important;outline:2px solid #b45309;outline-offset:1px;border-radius:3px}
@@ -358,6 +358,14 @@
     body.ms .seance-panel>section.card{padding:14px 12px}
     body.ms .seance-panel .activite{padding:0;border:0;background:none;margin:0}
     body.ms .seance-panel .activite>.exo{padding:12px;margin:8px 0}
+  }
+  /* grand écran : le schéma à gauche, sa question à droite (n°331, 23/12/2026) — la classe vient de coteACote() */
+  @media (min-width:1000px){
+    body.ms .ms-cote{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:1.2rem;align-items:start}
+    body.ms .ms-cote>*{grid-column:1/-1;min-width:0}
+    body.ms .ms-cote>.ms-cote-fig{grid-column:1;width:auto;max-width:100%;margin:.5rem 0}
+    body.ms .ms-cote>.ms-cote-q{grid-column:2;margin-top:.5rem}
+    body.ms .ms-cote>.ms-cote-fig img,body.ms .ms-cote>img.ms-cote-fig{max-width:100%;max-height:66vh;width:auto;height:auto;margin-inline:auto}
   }
   .ms-bilan{border:1px solid var(--energie,#ffb454);border-radius:14px;padding:12px 14px;margin:0 0 14px;display:grid;gap:6px}
   .ms-bilan p{margin:0}
@@ -752,10 +760,10 @@ function activite(A, E){
   E.push({ t:"depart", titre:nom, n:tete.concat(ress, consigne) });
   /* sur un écran de question, la ressource ne repose pas une question déjà posée ailleurs (une question à la fois,
      règle d'or n°335) : un bloc de la ressource qui porte un champ de réponse reste sur l'écran de départ */
-  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)); });
+  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.hasAttribute("data-schema-pour"); });      // un document désigné pour certaines questions ne va qu'à elles
   var ressBtn = null;
   if (ressQ.length){ ressBtn = el("button", "ms-ressbtn ms-seul"); ressBtn.type = "button"; ressBtn.setAttribute("data-ms", "ress"); A.insertBefore(ressBtn, ress[0].parentNode === A ? ress[0] : kids[i]); }
-  var J = 0;
+  var J = 0, figs = [], ressFig = ressQ.some(visuel);
   zones.forEach(function(z){
     var retour = el("div", "ms-retour ms-seul"); retour.setAttribute("aria-live", "polite");
     if (z.check) z.check.parentNode.insertBefore(retour, z.check);
@@ -765,15 +773,53 @@ function activite(A, E){
     var tous = [];
     z.parts.forEach(function(p){ habiller(p); var ps = pas(p); ps.forEach(function(st, q){ tous.push({ p:p, st:st, j:J, q:q, sur:ps.length }); }); J++; });
     if (z.avant.length && tous.length) tous[0].st.n = z.avant.concat(tous[0].st.n);
+    /* le schéma apparaît à CHAQUE question (clé de voûte n°331, précisée le 23/12/2026 — Pascal, 5e C4.7 : « le schéma
+       devrait apparaître pour chaque question ») : la figure qui précède une série n'accompagnait que sa première
+       question. La dernière figure lue suit maintenant les questions d'après, jusqu'à ce qu'une autre la remplace. Une
+       question qui a sa figure à elle garde la sienne ; une figure d'une autre partie ne vient que si rien d'autre ne
+       se voit (la ressource de l'activité a déjà la sienne). */
+    tous.forEach(function(x, r){
+      /* la page peut le dire elle-même : `data-schema-pour="q1 q2"` sur un document de l'activité (une planche trop
+         longue pour être redite en entier) — il se montre seul à ces questions */
+      var dits = x.st.champs.length ? $$("[data-schema-pour]", A).filter(function(d){ var l = d.getAttribute("data-schema-pour").split(/\s+/); return x.st.champs.some(function(f){ return l.indexOf(f.id) >= 0; }); })
+        : $$("[data-schema-pour]", A).filter(function(d){ return d.getAttribute("data-schema-pour").split(/\s+/).some(function(i){ var e = D.getElementById(i); return !!e && x.st.n.some(function(c){ return c === e || c.contains(e); }); }); });
+      if (dits.length){ x.st.dessin = dits; return; }
+      if (r === 0 && z.avant.some(visuel)) figs = [];
+      var siennes = x.st.n.filter(function(c){ return visuel(c) && !porteChamp(c); });
+      /* un schéma que l'élève remplit (menus posés dessus, étiquettes) : son bloc porte des champs. La question d'après
+         montre le dessin seul, tel que l'élève l'a laissé (FIG_SEULE), jamais ses menus : une question à la fois */
+      if (!siennes.length && x.st.n.some(function(c){ return porteDessin(c); })){
+        figs = x.st.n.filter(porteDessin); figs.partie = x.p; figs.seule = true; return;
+      }
+      if (siennes.length){ figs = siennes; figs.partie = x.p; figs.zone = z.avant.some(function(c){ return siennes.indexOf(c) >= 0; }) ? z : null; return; }
+      if (x.preuve || !figs.length || x.st.n.some(visuel) || (figs.partie !== x.p && figs.zone !== z && ressFig)) return;
+      if (figs.seule) x.st.dessin = figs; else x.st.n = figs.concat(x.st.n);
+    });
     if (z.preuve){ if (tous.length) tous.push({ p:{ h:null }, st:{ n:z.preuve, champs:[] }, j:"p" + J, q:0, sur:1, preuve:true }); else fin = z.preuve.concat(fin); }
     tous.forEach(function(x, r){
       var dernier = r === tous.length - 1, base = x.preuve ? "Avant de vérifier" : x.p.h ? net(x.p.h.textContent) : "À toi de jouer";
-      E.push({ t:"partie", titre: base + (x.sur > 1 ? " · " + (x.q + 1) + " sur " + x.sur : ""), act:A, ress:ressQ, ressBtn:ressBtn, retour:retour, champs:x.st.champs, trou:x.st.trou || "", dernier:dernier, check:z.check, fb:z.fb[0],
+      E.push({ t:"partie", titre: base + (x.sur > 1 ? " · " + (x.q + 1) + " sur " + x.sur : ""), act:A, ress:ressQ, ressBtn:ressBtn, retour:retour, champs:x.st.champs, dessin:x.st.dessin || [], trou:x.st.trou || "", dernier:dernier, check:z.check, fb:z.fb[0],
                id:(A.id || nom) + "#" + x.j + "." + x.q, n:(ressBtn ? [ressBtn] : []).concat(carte ? header : [], x.st.n, [retour], dernier ? z.fb.concat(z.suite) : [], aides) });
     });
   });
   if (fin.length) E.push({ t:"retenir", titre:"Je retiens — " + nom, act:A, n:header.concat(fin) });
 }
+/* x est-il caché DANS c ? Pas au-delà : au moment où les écrans se bâtissent, les autres séances sont fermées */
+function cacheDans(x, c){ for (var p = x; p; p = p.parentElement){ if (p.matches("details:not([open]),[aria-hidden=true],[hidden]")) return true; if (p === c) return false; } return false; }
+/* un bloc à regarder : une figure, une image, un dessin d'au moins 120 unités, hors dépliant — pas une icône */
+function visuel(c){
+  if (c.matches("details,.ms-seul")) return false;
+  return [c].concat($$("figure,img,svg,canvas,object,.cac[data-cac]", c)).some(function(x){
+    if (!x.matches("figure,img,svg,canvas,object,.cac[data-cac]") || cacheDans(x, c)) return false;
+    if (x.matches("img")) return x.getAttribute("alt") !== "" && (+x.getAttribute("width") || x.naturalWidth || 999) >= 120;
+    if (x.matches("svg")) return ((x.viewBox && x.viewBox.baseVal && x.viewBox.baseVal.width) || +x.getAttribute("width") || 0) >= 120;
+    return true;
+  });
+}
+/* le dessin d'un bloc à remplir : un schéma complété par des menus ou des étiquettes, un croquis (jamais une figure
+   rangée dans une question, qui est la sienne) */
+var FIG_SEULE = ".sac figure, .menus-schema .ms-dessin, .croquis-boite canvas";
+function porteDessin(c){ return !!c.querySelector && porteChamp(c) && !c.matches("fieldset") && (!!$(FIG_SEULE, c) || (c.matches(".sac") && !!$("figure", c)) || (c.matches(".menus-schema") && !!$(".ms-dessin", c)) || (c.matches(".croquis-boite") && !!$("canvas", c))); }
 /* Une partie se joue pas à pas : chaque question à choix sur son écran, chaque jeu d'étiquettes sur le sien, une
    série de réponses courtes (rangée) ensemble, un écrit (zone de texte et sa version étayée) sur le sien.
    Ce qui précède une question sans rien demander (un simulateur, un tableau) l'accompagne. */
@@ -1223,6 +1269,28 @@ function ouvrirCorrections(s, A){
                    : "🔎 La correction est juste en dessous. Réponds d'abord aux questions et vérifie : elle s'ouvrira toute seule.";
 }
 
+/* Grand écran : la figure à gauche, la question à droite (n°331, 23/12/2026) — l'une au-dessus de l'autre, la figure
+   poussait la question sous le bas de l'écran. Seulement quand elles se suivent dans la page et que la figure n'est pas
+   un long bandeau (une chaîne de gauche à droite garde toute la largeur). La feuille de style ne l'applique qu'à
+   l'écran, dès 1 000 px : au téléphone, la figure reste au-dessus. */
+function coteACote(s){
+  $$(".ms-cote,.ms-cote-fig,.ms-cote-q", D).forEach(function(x){ x.classList.remove("ms-cote", "ms-cote-fig", "ms-cote-q"); });
+  if (s.t !== "partie" || !s.champs.length) return;
+  var q = $$(".ms-etq", panneau).filter(function(c){ return c._sets && c._sets.indexOf(s.champs[0]) >= 0; })[0] || s.champs[0], voit = function(x){ return !x.classList.contains("ms-cache") && x.getClientRects().length > 0; };
+  for (; q && q !== panneau && panneau.contains(q); q = q.parentElement){
+    var f = q.previousElementSibling; while (f && !voit(f)) f = f.previousElementSibling;
+    if (!f) continue;
+    var seul = f.classList.contains("ms-dessin-seul") ? f : $(".ms-dessin-seul", f);
+    if (!seul && (!visuel(f) || porteChamp(f))) continue;
+    if (!seul && !f.matches("figure,img,svg,picture,.figure,.schema") || $$("figure,img,svg,canvas,object,table", f).filter(function(x){ return !x.closest("figure figure,svg svg,figure svg svg") && x.getBoundingClientRect().height >= 60 && !x.matches("figure"); }).length > 1) return;
+    var o = seul || f, m = o.matches("img,svg,canvas,object") ? o : $("img,svg,canvas,object", o); if (!m) return;
+    if (m.tagName === "IMG" && !m.naturalWidth && !m.complete) m.addEventListener("load", function(){ if (ecrans[k] === s) coteACote(s); }, { once:true });
+    var bo = m.getBoundingClientRect(), L = m.naturalWidth || bo.width, H = m.naturalHeight || bo.height;
+    if (!L || !H || L / H > 1.9 || !/^(block|flow-root)$/.test(getComputedStyle(q.parentElement).display)) return;
+    q.parentElement.classList.add("ms-cote"); f.classList.add("ms-cote-fig"); q.classList.add("ms-cote-q"); return;
+  }
+}
+
 /* ═══ Montrer un écran : tout ce qui n'en fait pas partie se cache (à l'écran seulement) ═══ */
 function vide(s){ return (s.t === "carte" || s.t === "retenir") && s.n.every(function(n){ return !n.offsetParent || (!net(n.innerText) && !$("img,svg,canvas,video,iframe,object,input,textarea,select", n)); }); }
 function montrer(haut){
@@ -1230,6 +1298,16 @@ function montrer(haut){
   if (s.t === "retenir" && s.act) ouvrirCorrections(s, s.act);
   s.n.forEach(function(n){ vis.push(n); for (var p = n.parentNode; p && p !== panneau && panneau.contains(p); p = p.parentNode) vis.push(p); });
   if (s.t === "partie" && s.ress.length && ressVue()) s.ress.forEach(function(n){ vis.push(n); for (var p = n.parentNode; p && p !== panneau && panneau.contains(p); p = p.parentNode) vis.push(p); });
+  /* le dessin seul d'un bloc déjà rempli (n°331) : le bloc se montre, tout ce qui n'est pas le dessin se tait */
+  $$(".ms-tait", D).forEach(function(n){ n.classList.remove("ms-tait"); });
+  $$(".ms-dessin-seul", D).forEach(function(n){ n.classList.remove("ms-dessin-seul"); n.removeAttribute("inert"); });
+  (s.dessin || []).forEach(function(c){
+    var f = c.hasAttribute("data-schema-pour") ? c : $$("figure,.ms-dessin,canvas", c)[0]; if (!f) return;
+    if (f === c) while (c.parentNode !== s.act && s.act.contains(c.parentNode)) c = c.parentNode;          // le document que la page désigne : seul dans son bloc
+    for (var p = f; p && p !== panneau && panneau.contains(p); p = p.parentNode) if (vis.indexOf(p) < 0) vis.push(p);
+    f.classList.add("ms-dessin-seul"); if ($("button,select,input,textarea,[tabindex]", f)) f.setAttribute("inert", "");
+    for (var q = f; q !== c; q = q.parentNode) [].forEach.call(q.parentNode.children, function(x){ if (x !== q && !vis.some(function(v){ return x === v || x.contains(v); })) x.classList.add("ms-tait"); });      // jamais la question elle-même
+  });
   ecrans.tous.forEach(function(n){ n.classList.toggle("ms-cache", vis.indexOf(n) < 0); });
   horsPanneaux().forEach(function(n){ if (ecrans.tous.indexOf(n) < 0) n.classList.add("ms-cache"); });      // la clôture rangée après les panneaux : au dernier seulement
   var ouv = $("#ouverture"); if (ouv) ouv.classList.toggle("ms-cache", !s.ouverture);
@@ -1241,6 +1319,7 @@ function montrer(haut){
     b.classList.toggle("ms-sans-outil", !edIci);
   });
   if (s.ressBtn) s.ressBtn.textContent = ressVue() ? "📎 Masquer la ressource de l'activité" : "📎 Revoir la ressource de l'activité";
+  coteACote(s);
   $$(".ms-etq", panneau).forEach(peindre); peindreRetour(s); bilan(s); marquerTrou(s);
   if (ecrans.length > 1 && vide(s)){ ecrans.splice(k, 1); k = Math.min(k, ecrans.length - 1); return montrer(haut); }
   if (!G.onglet){ var bout = k === ecrans.length - 1 && !voisine(1); $$(".page-suivante").forEach(function(x){ x.classList.toggle("ms-montre", bout && !x.closest(G.panneau)); }); }
@@ -1468,6 +1547,8 @@ function entrer(){
 }
 function sortir(){
   if (G.phases) $$(G.panneau).forEach(function(P){ P.classList.remove("ms-cache"); });
+  $$(".ms-dessin-seul", D).forEach(function(n){ n.classList.remove("ms-dessin-seul"); n.removeAttribute("inert"); });
+  $$(".ms-tait", D).forEach(function(n){ n.classList.remove("ms-tait"); });
   actif = false; M.on = false; ecrire(); D.body.classList.remove("ms"); D.body.classList.remove("ms-suite"); voirRevenir();
   niveaux();
   var ouv = $("#ouverture"); if (ouv) ouv.classList.remove("ms-cache");
