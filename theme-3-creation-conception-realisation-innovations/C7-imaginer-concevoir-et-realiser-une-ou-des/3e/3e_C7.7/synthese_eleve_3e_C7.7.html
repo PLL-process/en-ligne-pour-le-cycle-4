@@ -1795,16 +1795,14 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc savoir">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-5" style="margin-top:0">5. Que dit la simulation de tenue, et que ne dit-elle pas&nbsp;?</h2>
-  <p>La simulation de 3e_C8.1 dit que le boîtier tient le vent. Voici ce qu'elle sait vraiment&nbsp;:</p>
+  <p>Imaginons un calcul de tenue du boîtier, suivant la démarche étudiée pour le mât en 3e_C8.1. Voici ce que ce modèle permet de savoir&nbsp;:</p>
   <div class="chaine">
     <div><b>Ce qu'il lui faut</b>Un matériau, des fixations et des efforts.</div>
     <div class="ok"><b>Ce qu'elle calcule</b>Où la pièce est chargée, et si la contrainte dépasse la limite élastique.</div>
-    <div class="ko"><b>Ce qu'elle ignore</b>Une pièce imprimée est un empilement&nbsp;: elle cède d'abord entre deux couches.</div>
+    <div class="ko"><b>Ce qu'elle ignore</b>Une pièce imprimée est un empilement de couches&nbsp;: sa résistance peut changer selon le sens de l'effort.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: une <b>simulation</b> suppose un matériau <b>homogène</b>, pareil dans toutes
-  les directions. Elle remplace beaucoup d'essais, mais <b>aucun</b> de ceux qui portent sur la <b>fabrication</b>.</p>
-  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire qu'une simulation réussie garantit la pièce imprimée. L'orientation
-  d'impression décide où elle cédera.</p>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: le <b>modèle étudié</b> suppose un matériau <b>isotrope</b> (mêmes propriétés dans toutes les directions). Il peut éviter des essais de conception ; il faut encore vérifier la <b>fabrication</b> réelle.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire qu'une simulation réussie garantit la pièce imprimée. Le sens des couches, le sens de l'effort et les réglages influencent la rupture.</p>
 </div>
 
 <!-- ══ 6 ══ -->
@@ -1841,7 +1839,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><dt>fournée <span class="en">— batch</span></dt><dd>toutes les pièces produites d'un seul lancement.</dd></div>
     <div><dt>simulation <span class="en">— simulation</span></dt><dd>un calcul sur ordinateur qui prévoit la tenue d'une pièce.</dd></div>
     <div><dt>limite élastique <span class="en">— yield strength</span></dt><dd>au-delà, la pièce reste déformée.</dd></div>
-    <div><dt>homogène <span class="en">— homogeneous</span></dt><dd>pareil partout et dans toutes les directions.</dd></div>
+    <div><dt>homogène <span class="en">— homogeneous</span></dt><dd>mêmes propriétés d’un point à un autre.</dd></div>
+    <div><dt>isotrope <span class="en">— isotropic</span></dt><dd>mêmes propriétés quelle que soit la direction. Anisotrope : elles changent selon la direction.</dd></div>
     <div><dt>impression 3D <span class="en">— 3D printing</span></dt><dd>une pièce faite couche par couche, capot fermé, en local ventilé.</dd></div>
     <div><dt>PETG, PMMA <span class="en">— PETG, PMMA</span></dt><dd>deux plastiques&nbsp;: le premier s'imprime, le second se découpe en plaques.</dd></div>
   </dl>
