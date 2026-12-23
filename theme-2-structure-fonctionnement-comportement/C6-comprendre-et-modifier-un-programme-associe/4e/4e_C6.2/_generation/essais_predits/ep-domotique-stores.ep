@@ -12,6 +12,21 @@
         <svg viewBox="0 0 260 304" role="img" aria-labelledby="epstTB" data-loupe="non" data-prog="B"><title id="epstTB">Programme B : il teste la lumière, puis le vent</title></svg>
       </div>
       <style>
+          #ep-domotique-stores .ep-sansjs[hidden]{display:none!important}
+          #ep-domotique-stores .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+          #ep-domotique-stores .ep-sansjs h4,#ep-domotique-stores .ep-sansjs h5{margin:0 0 8px;color:var(--text,#e4eaf5)}
+          #ep-domotique-stores .repli-regles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:10px 0}
+          #ep-domotique-stores .repli-regles>div{padding:10px;border:1px solid var(--border,#64748b);border-radius:8px}
+          #ep-domotique-stores .repli-regles ol{padding-left:1.4em;margin:4px 0}
+          #ep-domotique-stores .repli-defile{overflow-x:auto;margin:8px 0}
+          #ep-domotique-stores .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+          #ep-domotique-stores .repli-table th,#ep-domotique-stores .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+          #ep-domotique-stores .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+          #ep-domotique-stores .repli-correction summary{cursor:pointer;font-weight:700}
+          #bonus-stores:has(#ep-domotique-stores .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-domotique-stores"]{display:none!important}
+          @media print{#ep-domotique-stores .ep-sansjs h4,#ep-domotique-stores .ep-sansjs h5{color:#000}#ep-domotique-stores .repli-table th,#ep-domotique-stores .repli-table td{border-color:#777}}
+          #ep-domotique-stores:has(.ep-sansjs:not([hidden])) .ep-scene{display:none!important}
+
         #bonus-stores .ep-question-ecrite[hidden],#ep-domotique-stores-attente[hidden]{display:none!important}
         #ep-domotique-stores .ep-scene{max-width:640px}
         #ep-domotique-stores .epst-cond{margin:0 0 8px;text-align:center;font-weight:700;color:var(--yellow,#facc15)}
@@ -32,7 +47,23 @@
         @media print{#ep-domotique-stores .bx{fill:#fff}#ep-domotique-stores .tx,#ep-domotique-stores .ti{fill:#000}}
       </style>
     </div>
-    <p class="ep-sansjs">Sans le script, l'animation ne se joue pas. Joue les essais sur une feuille de brouillon : 900 lux et 20 km/h, puis 900 lux et 70 km/h. Suis chaque algorigramme du doigt et note ce que fait chaque store.</p>
+    <noscript><style>#bonus-stores > .ep-question-ecrite[data-ep="ep-domotique-stores"]{display:none!important} #phase4.hidden{display:block!important} #ep-domotique-stores .ep-scene{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epsd-repli">
+      <h4>📝 Version papier — tester deux programmes</h4>
+      <p>Sans le script, les deux algorigrammes ne se dessinent pas. Tu peux toutefois les suivre avec les règles ci-dessous, sans modifier le besoin.</p>
+      <div class="repli-regles">
+        <div><h5>Programme A</h5><ol><li>Lire le vent et la lumière.</li><li>Vent &gt; 50 km/h ? Si oui, <b>remonter</b> ; sinon, passer au test 3.</li><li>Lumière &gt; 800 lux ? Si oui, <b>descendre</b> ; sinon, <b>remonter</b>.</li></ol></div>
+        <div><h5>Programme B</h5><ol><li>Lire le vent et la lumière.</li><li>Lumière &gt; 800 lux ? Si oui, <b>descendre</b> ; sinon, passer au test 3.</li><li>Vent &gt; 50 km/h ? Si oui, <b>remonter</b> ; sinon, <b>remonter</b>.</li></ol></div>
+      </div>
+      <p>1. Sur ta feuille, note le premier test qui décide et l'action de chaque store pour les deux situations. 2. Propose une modification du programme B, puis rejoue la rafale.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Mes essais (lux et km/h)</caption><thead><tr><th scope="col">Situation</th><th scope="col">Programme A</th><th scope="col">Programme B</th></tr></thead><tbody>
+      <tr><th scope="row">900 lux · 20 km/h</th><td>……</td><td>……</td></tr>
+      <tr><th scope="row">900 lux · 70 km/h</th><td>……</td><td>……</td></tr>
+      <tr><th scope="row">Même rafale, B modifié</th><td>……</td><td>……</td></tr>
+      </tbody></table></div>
+      <p><b>3. Explique :</b> pourquoi un seul essai par beau temps ne suffit-il pas pour valider un programme ? Quelle modification protège le store ?</p>
+      <details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>Par temps calme, les deux descendent. Par vent fort et grand soleil, A remonte ; B reste baissé. Le test vent doit passer en premier dans cette structure ; si B le teste en premier, les deux remontent lors du troisième essai. Un essai ne distingue les deux programmes que si les conditions révèlent leur différence.</p></details>
+    </div>
     <input type="hidden" id="ep-domotique-stores-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
