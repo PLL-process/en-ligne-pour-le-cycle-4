@@ -2,7 +2,7 @@
    nuit ; celui-ci suit l'énergie : les cases du panneau (1), le mât creux (4), le coffret (5) et la batterie (6) ; puis, le soir, le
    détecteur (3) que traverse un passant, le message qui descend, l'énergie qui remonte jusqu'aux LED (2).
    Perles orange : l'énergie. Perles cyan : le message. Modèle simplifié, dessiné ; le détecteur est sous la tête, comme dans la vue 3D de la page. */
-export function construire(K) {
+export async function construire(K) {
   const { THREE, S, E, T, C, DUREE, mat, boite, cyl, sphere, tube, courbe, pose, groupe, carte, vis, ecran, halo, va, pendant, mix, borne, camera, voile, briller, hasard, vers2D } = K, sc = S.sc;
   const [P1, P2, P3, P4, P5, P6, P7] = T, dans = (p, f) => mix(p.a, p.b, f), V3 = (x, y, z) => new THREE.Vector3(x, y, z), teinte = (c) => new THREE.Color(c), alea = hasard(23);
   const acier = (c = '#d5deec') => mat.metal(c, 0.32), blanc = (c = '#f4f7fd') => mat.plastique(c), noir = mat.caoutchouc('#1c2436');
@@ -61,10 +61,7 @@ export function construire(K) {
 
   /* ── les zones invisibles du détecteur, et le passant ── */
   const ZW = -0.7, D = V3(1.76, 5.36, 0), ZX = [5.4, 4.25, 3.1, 1.95, 0.8], zones = ZX.map((x) => { const b = V3(x, Y0 + 0.01, ZW), v = D.clone().sub(b), h = v.length(), m = () => new THREE.MeshBasicMaterial({ color: C.info, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }), c = new THREE.Mesh(new THREE.ConeGeometry(0.42, h, 40, 1, true), m()), s = pose(new THREE.Mesh(new THREE.RingGeometry(0.36, 0.44, 48), m()), x, Y0 + 0.02, ZW, -Math.PI / 2), f = pose(new THREE.Mesh(new THREE.CircleGeometry(0.4, 48), m()), x, Y0 + 0.015, ZW, -Math.PI / 2); c.quaternion.setFromUnitVectors(V3(0, 1, 0), v.normalize()); c.position.copy(D).add(b).multiplyScalar(0.5); [c, s, f].forEach((o) => { o.renderOrder = 6; sc.add(o); }); return { x, c, s, f }; });
-  const capsule = (r, l, m) => forme(new THREE.CapsuleGeometry(r, l, 8, 18), m), peau = mat.mat('#9a6644', 0.65), haut = mat.mat('#ffd84d'), bas = mat.mat('#e8e2f2'), rouge = mat.mat('#ef4f5f'), clair = mat.mat('#ffffff'), P = new THREE.Group(), corpsP = new THREE.Group(); sc.add(P); P.add(corpsP); P.rotation.y = Math.PI; P.position.set(9, Y0, ZW);
-  corpsP.add(pose(boite(0.27, 0.62, 0.46, haut, 0.12), 0, 1.36, 0), pose(boite(0.25, 0.24, 0.38, bas, 0.1), 0, 1.05, 0), pose(cyl(0.065, 0.12, peau), 0.01, 1.7, 0), pose(boite(0.2, 0.44, 0.36, rouge, 0.08), -0.22, 1.4, 0), pose(boite(0.07, 0.2, 0.26, mat.mat('#c93b4b'), 0.03), -0.34, 1.3, 0)); const teteP = sphere(0.175, peau); teteP.scale.set(1, 1.12, 0.94); corpsP.add(pose(teteP, 0.03, 1.89, 0));
-  const casq = forme(new THREE.SphereGeometry(0.188, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), rouge); casq.scale.set(1.02, 0.95, 0.97); corpsP.add(pose(casq, 0.02, 1.93, 0), pose(boite(0.19, 0.025, 0.25, rouge, 0.012), 0.24, 1.94, 0, 0, 0, -0.12)); [-1, 1].forEach((s) => corpsP.add(pose(sphere(0.02, mat.mat('#1b2130'), 10), 0.19, 1.885, s * 0.062)));
-  const membres = [-1, 1].map((s) => { const hanche = new THREE.Group(), genou = new THREE.Group(), epaule = new THREE.Group(), coude = new THREE.Group(); hanche.position.set(0, 1.02, s * 0.105); genou.position.y = -0.47; hanche.add(pose(capsule(0.1, 0.3, bas), 0, -0.23, 0), genou); genou.add(pose(capsule(0.08, 0.3, bas), 0, -0.2, 0), pose(boite(0.32, 0.12, 0.15, clair, 0.05), 0.06, -0.45, 0)); epaule.position.set(0, 1.58, s * 0.275); coude.position.y = -0.3; epaule.add(pose(capsule(0.072, 0.2, haut), 0, -0.13, 0), coude); coude.add(pose(capsule(0.055, 0.2, peau), 0, -0.13, 0), pose(sphere(0.065, peau, 16), 0, -0.3, 0)); corpsP.add(hanche, epaule); return { hanche, genou, epaule, coude, s }; });
+  const eleve = await K.personne('eleve', 2.12), P = eleve.scene, FOULEE = eleve.foulee('Walk'); sc.add(P); P.rotation.y = -Math.PI / 2; P.position.set(9, Y0, ZW);      // un élève qui rentre chez lui, son sac sur le dos
 
   /* ── le temps ── */
   const tFin = P7.b + 0.1, tNuit = P4.a + 0.1, tMsg = P6.a + 0.1, tRem = dans(P6, 0.36), tPlein = dans(P6, 0.68), tBaisse = dans(P7, 0.3);
@@ -93,8 +90,8 @@ export function construire(K) {
     maj(t) {
       cam(t); S.ampleur = borne(S.oeil.distanceTo(S.vise) * 0.42, 1.8, 7); const kO = va(t, P3.b - 0.2, tNuit + 0.5), kN = va(t, tNuit + 0.3, tNuit + 1.6), jour = 1 - kN;
       ['a', 'b'].forEach((q, i) => { S.decor.material.uniforms[q].value.copy(CIEL[0][i]).lerp(CIEL[1][i], kO).lerp(CIEL[2][i], kN); });
-      S.base.set(mix(6, -6, kO), mix(9, 4.5, kO), mix(6, 4, kO)); S.cle.color.copy(teinte('#fff3df')).lerp(teinte('#ff9d5c'), kO).lerp(teinte('#86a8ff'), kN); S.cle.intensity = mix(mix(2.25, 1.9, kO), 0.55, kN); S.contre.intensity = mix(1.4, 0.75, kN); S.doux.intensity = mix(0.62, 0.3, kN); sc.environmentIntensity = mix(0.42, 0.2, kN);
-      const kj = 1 - va(t, P1.b + 0.6, P1.b + 1.2); if (t < P3.a) soleil.position.set(...SOL); else soleil.position.set(-7.6, mix(8.6, 0.2, va(t, P4.a - 0.7, tNuit + 1.5)), -6.5); soleil.children[0].material.color.copy(teinte('#ffe9a0')).lerp(teinte('#ff8a45'), kO); hSol.material.color.copy(soleil.children[0].material.color); soleil.children[0].material.color.multiplyScalar(2.4); soleil.visible = kN < 0.98; hSol.force(1 - kN); etoiles.material.opacity = 0.9 * kN; etoiles.visible = kN > 0.01;
+      S.base.set(mix(6, -6, kO), mix(9, 4.5, kO), mix(6, 4, kO)); S.cle.color.copy(teinte('#fff3df')).lerp(teinte('#ff9d5c'), kO).lerp(teinte('#86a8ff'), kN); S.cle.intensity = mix(mix(4.2, 2.6, kO), 0.1, kN); S.jour = mix(1, 0.42, kO); S.nuit = kN; S.contre.intensity = mix(1.4, 0.75, kN); S.doux.intensity = mix(0.62, 0.3, kN); sc.environmentIntensity = mix(0.42, 0.2, kN);
+      const kj = 1 - va(t, P1.b + 0.6, P1.b + 1.2); if (t < P3.a) soleil.position.set(...SOL); else soleil.position.set(-7.6, mix(8.6, 0.2, va(t, P4.a - 0.7, tNuit + 1.5)), -6.5); soleil.children[0].material.color.copy(teinte('#ffe9a0')).lerp(teinte('#ff8a45'), kO); hSol.material.color.copy(soleil.children[0].material.color); soleil.children[0].material.color.multiplyScalar(2.4); soleil.visible = etoiles.visible = false;                              // le soleil et les étoiles sont ceux du vrai ciel photographié
       rayons.forEach((r) => { const u = (t * r.v + r.ph) % 1; r.regle(u * 1.3, 0.3, kj * va(t, 0, 0.8)); });
       cases.forEach((c) => { const q = jour * (1 - kO) * va(t, 0.2, 1.2) * va(Math.sin(t * c.v + c.f), 0.62, 0.86); c.material.color.copy(BLEU).lerp(DORE, 0.9 * q); c.material.emissiveIntensity = 0.35 * q; });
       const kP = pendant(t, 0.8, P3.a, 0.8); filsP.forEach((f) => f.maj((t + f.ph) * 0.62, kP));
@@ -106,8 +103,7 @@ export function construire(K) {
       const soir = pendant(t, tNuit + 0.8, P5.a + 0.7, 0.5), nuit = va(t, P6.a - 0.2, P6.a + 0.3) * (1 - va(t, tFin, tFin + 0.7)), fort = va(t, tRem, tPlein + 0.1) * 1.02; enB.maj(dB(t), Math.max(soir, nuit), t < tBaisse ? fort : 1.02, t < tBaisse ? 0 : va(t, tBaisse, tBaisse + 1.2) * 1.05, 0.75);
       info.maj((t - tMsg) * 2.4, pendant(t, tMsg - 0.2, tRem + 0.9, 0.3), va(t, tMsg - 0.2, tRem + 0.1) * 1.02, va(t, tMsg + 0.5, tRem + 0.8)); const recu = pendant(t, tRem - 0.25, tPlein + 0.4, 0.3); hLed.force(recu); led.material.emissiveIntensity = 0.4 + 3 * recu; briller(puce, 0.35 * recu);
       /* le passant et les zones */
-      const x = xP(t), ph = x / 1.55 * Math.PI * 2, kz = pendant(t, dans(P5, 0.3), tPlein + 0.6, 0.6); P.position.x = x; P.visible = t > P5.a - 0.8 && x > -9; corpsP.position.y = 0.92 * (Math.cos(0.46 * Math.sin(ph)) - 1) * 0.85; let touche = 0;
-      membres.forEach((m) => { const q = ph + (m.s > 0 ? 0 : Math.PI), s = -Math.sin(q), c = -Math.cos(q); m.hanche.rotation.z = 0.46 * s; m.genou.rotation.z = -(0.1 + 0.78 * Math.pow(Math.max(0, -c), 1.4)); m.epaule.rotation.z = -0.44 * s; m.coude.rotation.z = 0.4 + 0.15 * s; });
+      const x = xP(t), kz = pendant(t, dans(P5, 0.3), tPlein + 0.6, 0.6); P.position.x = x; P.visible = t > P5.a - 0.8 && x > -9; if (P.visible) eleve.jouer('Walk', -x / FOULEE); let touche = 0;
       zones.forEach((z) => { z.c.visible = z.s.visible = z.f.visible = kz > 0.003; const d = Math.exp(-Math.pow((x - z.x) / 0.42, 2)); touche = Math.max(touche, d); z.c.material.opacity = kz * (0.055 + 0.3 * d); z.s.material.opacity = kz * (0.35 + 0.65 * d); z.f.material.opacity = kz * (0.05 + 0.4 * d); }); hDet.force(kz * touche * (t < P7.a ? 1 : 0.4)); briller(dome, 0.8 * kz * touche);
       ancM.position.y = borne(S.vise.y + 0.2, 3.6, 5.0); },
     dessus(t) {
@@ -117,7 +113,7 @@ export function construire(K) {
       L(5, 'Coffret', ancC, ancC, P3.a, P4.a - 0.1, [-170, -70], [-150, 0]); L(6, 'Batterie', ancB, ancB, dans(P3, 0.38), P4.a - 0.1, [230, 40], [150, 45]);
       L(2, 'Bloc de LED', ancL, ancL, dans(P4, 0.35), P4.b + 0.2, [130, 90], [120, 60]); L(3, 'Détecteur de mouvement', ancD, ancD, P5.a, P5.b + 0.2, [-330, 110], [60, 130]);
       E.valeur(`${this.n} %`, ancB, 250, -60, pendant(t, P3.a + 1.0, P4.a - 0.1), C.energie); mot(`${this.n} %`, ancG, -190, -205, pendant(t, P6.a + 0.4, tFin + 0.4), C.energie, 34); E.valeur(`${this.n} %`, ancB, 215, -48, fin, C.energie); },
-    sons: [{ t: 0, nom: 'oiseaux', d: P1.b }, { t: P2.a - 0.3, nom: 'energie', d: P3.b - P2.a + 0.4 }, { t: tNuit, nom: 'nuit', d: K.DUREE - tNuit - 0.1 }, { t: tNuit + 0.8, nom: 'allume', force: 0.5 }, ...K.passages((t) => xP(t) / 0.775, P5.a - 0.6, tFin + 0.5).map((t) => ({ t, nom: 'pas', pan: Math.max(-1, Math.min(1, xP(t) / 5)) })),
+    sons: [{ t: 0, nom: 'oiseaux', d: P1.b }, { t: P2.a - 0.3, nom: 'energie', d: P3.b - P2.a + 0.4 }, { t: tNuit, nom: 'nuit', d: K.DUREE - tNuit - 0.1 }, { t: tNuit + 0.8, nom: 'allume', force: 0.5 }, ...K.passages((t) => xP(t) / (FOULEE / 2), P5.a - 0.6, tFin + 0.5).map((t) => ({ t, nom: 'pas', pan: Math.max(-1, Math.min(1, xP(t) / 5)) })),
       { t: tMsg - 0.1, nom: 'info', d: tRem - tMsg + 0.3, f: 15 }, { t: tRem - 0.1, nom: 'bip', f: 1250, d: 0.12 }, { t: tRem, nom: 'energie', d: tPlein - tRem + 0.8 }, { t: tPlein - 0.35, nom: 'allume', force: 1.3 }],
   };
 }
