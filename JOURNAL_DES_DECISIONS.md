@@ -47734,4 +47734,9 @@ dire. « Les réponses, une par une » et une démonstration y étaient donc san
 **Reste.** Le TP mBot2 : mBlock et la page mBot2 de Vittascience, à capturer sur le poste de Pascal. Trois écrans d'Impress redessinés dans le Book Train.
 Le film « adresse IP, puis ping » est fait (captures existantes, voix Piper) et attend l'écoute de Pascal : il n'est pas dans le dépôt.
 
-@@P@@
+La correction du palier 4 montre désormais le programme complet, son fichier, et pourquoi l'ordre des quatre blocs compte. Une consigne du Book Train
+a changé de texte : sa voix est refaite (Piper), **à écouter par Pascal**.
+
+**Vérifié.** 17 suites des dossiers touchés vertes ; mode mission sans refus sur les 7 pages ; 74 contrôles au même résultat que `main`
+(`reseau_packet` non rejoué) ; tests du contrôle 34/34 ; contraste : aucune page sous 4,5 ; rendus regardés à 1 280 et 390 px. Pas vérifié :
+en classe ; draw.io et Filius dans la version installée au collège.
