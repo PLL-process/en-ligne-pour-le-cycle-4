@@ -1,0 +1,116 @@
+name: Films réalistes (calcul des images)
+# Ajouté le 23/12/2026 avec l'accord de Pascal (« Ne pourrais-tu pas automatiser cela » … « Oui »).
+# Ne vit que sur la branche fable/rendu-films : ni `main`, ni le site, ni les contrôles des thèmes ne changent.
+# Un film = environ 1 100 images. Elles sont partagées entre plusieurs machines, puis assemblées avec la voix et les bruits.
+# Pour lancer : modifier _outils/film_3d/rendu/commande.json et pousser. Résultat : _outils/film_3d/rendu/<film>/film.mp4 (et .webm, .jpg).
+on:
+  push:
+    branches: [fable/rendu-films]
+    paths: [_outils/film_3d/rendu/commande.json]
+permissions:
+  contents: read
+concurrency:
+  group: films-realistes
+  cancel-in-progress: true
+env:
+  ACTIFS: /tmp/actifs
+  F: _outils/film_3d
+jobs:
+  preparer:
+    name: Préparer
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      films: ${{ steps.plan.outputs.films }}
+      lots: ${{ steps.plan.outputs.lots }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, filter: 'blob:none', sparse-checkout: _outils/film_3d, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - id: plan
+        run: python3 "$F/rendu/plan.py" >> "$GITHUB_OUTPUT"
+      - name: Garder Blender sous la main (une seule fois pour toutes les machines)
+        uses: actions/cache@v4
+        with: { path: ~/roues, key: bpy-5.3.1-cp313 }
+      - run: ls ~/roues/*.whl 2>/dev/null || pip download -q bpy==5.3.1 numpy opencv-python-headless -d ~/roues
+      - run: pip install -q numpy opencv-python-headless && python3 "$F/actifs.py" "$ACTIFS"
+      - name: Le film en nombres, et le calque des effets
+        env: { THREE_DIR: /tmp/js/node_modules/three, PLAYWRIGHT_DEPUIS: /tmp/js/x.js, CHROME_EXE: /usr/bin/google-chrome, PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1', FILMS: '${{ steps.plan.outputs.films }}' }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter > /dev/null
+          mkdir -p /tmp/js && (cd /tmp/js && npm init -y > /dev/null && npm install --no-audit --no-fund --ignore-scripts three@0.180.0 playwright@1.56.1)
+          for f in $(python3 -c 'import json,os; print(*json.loads(os.environ["FILMS"]))'); do
+            mkdir -p "/tmp/r/$f" && cp "$F/rendu/$f/temps.json" "/tmp/r/$f/" && node "$F/pont.mjs" "$F/films/$f" "/tmp/r/$f" --w 1200 --h 844
+          done
+          tar -czf /tmp/pont.tgz -C /tmp r && ls -la /tmp/pont.tgz
+      - uses: actions/upload-artifact@v4
+        with: { name: pont, path: /tmp/pont.tgz, retention-days: 7, compression-level: 0 }
+
+  images:
+    name: ${{ matrix.lot.film }} ${{ matrix.lot.de }}-${{ matrix.lot.a }}
+    needs: preparer
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        lot: ${{ fromJSON(needs.preparer.outputs.lots) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, filter: 'blob:none', sparse-checkout: _outils/film_3d, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/cache/restore@v4
+        with: { path: ~/roues, key: bpy-5.3.1-cp313 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 > /dev/null
+      - run: pip install -q --no-index --find-links ~/roues bpy==5.3.1 numpy opencv-python-headless || pip install -q bpy==5.3.1 numpy opencv-python-headless
+      - run: python3 "$F/actifs.py" "$ACTIFS"
+      - uses: actions/download-artifact@v4
+        with: { name: pont, path: /tmp }
+      - name: Calculer les images
+        env: { FILM: '${{ matrix.lot.film }}', DE: '${{ matrix.lot.de }}', A: '${{ matrix.lot.a }}', ECH: '${{ matrix.lot.ech }}', L: '${{ matrix.lot.w }}', H: '${{ matrix.lot.h }}' }
+        run: |
+          nproc; tar -xzf /tmp/pont.tgz -C /tmp
+          python3 "$F/realiste.py" "/tmp/r/$FILM/pont" /tmp/hdr --de "$DE" --a "$A" --ech "$ECH" --w "$L" --h "$H" 2>&1 | grep -v "render   "
+          python3 "$F/melange.py" /tmp/hdr "/tmp/r/$FILM/pont/calque" /tmp/nu --nu
+          n=$(ls /tmp/nu/*.jpg | wc -l); echo "$n images"; test "$n" -eq $((A - DE))
+      - uses: actions/upload-artifact@v4
+        with: { name: 'nu-${{ matrix.lot.film }}-${{ matrix.lot.de }}', path: /tmp/nu, retention-days: 30, compression-level: 0 }
+
+  film:
+    name: Assembler ${{ matrix.film }}
+    needs: [preparer, images]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        film: ${{ fromJSON(needs.preparer.outputs.films) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, filter: 'blob:none', sparse-checkout: _outils/film_3d }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; pip install -q numpy scipy opencv-python-headless
+      - uses: actions/download-artifact@v4
+        with: { name: pont, path: /tmp }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'nu-${{ matrix.film }}-*', path: /tmp/nu, merge-multiple: true }
+      - name: Voix, bruits, étiquettes, vidéo
+        env: { FILM: '${{ matrix.film }}' }
+        run: |
+          tar -xzf /tmp/pont.tgz -C /tmp; D="/tmp/r/$FILM"; V="$F/rendu/$FILM"
+          ffmpeg -v error -y -i "$V/voix.flac" "$D/voix.wav"
+          python3 "$F/assembler.py" "$D" /tmp/nu
+          cp "$D"/film.mp4 "$D"/film.webm "$D"/film.jpg "$D"/planche.jpg "$D"/pastilles.json "$D"/sons.json "$V/"
+      - name: Ranger le film sur la branche
+        env: { FILM: '${{ matrix.film }}' }
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse "$F/rendu/$FILM"; git commit -q -m "Film calculé : $FILM"
+          for i in 1 2 3 4; do git push && break; git pull --rebase -q; sleep 5; done
