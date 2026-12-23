@@ -47934,3 +47934,8 @@ Audit complémentaire des 60 HTML de séquence exacts à 4ff791d1 : 24 billets d
 ### 23/12/2026 — Sentinelle : généralisation du diagnostic complet, lot Thème 2
 
 Suite de #1539 : 7 billets d'entrée du thème 2 (énergie station, station cyclonique, Internet Sainte-Luce, SOS station, dépannage jardin, ajuster le programme du jardin, arrosage automatique) reçoivent le même correctif local testé. Une absence de réponse ne se confond plus avec un échec ; aucun bilan ni liste de remédiation tant que le billet est incomplet. Les réponses explicites « je ne sais pas » restent recevables. Une nouvelle réponse efface le bilan périmé. Aucun changement de clé, barème, correction, progression, lien, film ou moteur Mission. Audit de 60 séquences : 24 occurrences exactes du modèle, 630 combinaisons Node sur les 24 fonctions corrigées ; Chrome avant/après réalisé sur le pilote 3e C7.4, Pages de ce lot à vérifier après fusion. Un dernier billet T1 sera livré séparément.
+
+
+### 23/12/2026 — Sentinelle : généralisation du diagnostic complet, lot Thème 1
+
+Dernier billet du modèle commun, 5e C1.5–C1.6 « Le compte du club » : ne pas confondre absence de réponse et échec. Même correction que #1539 et #1540, aucun bilan incomplet, réponse « je ne sais pas » explicitement choisie recevable, bilan périmé effacé lors d’un changement. Aucun changement de clé, de note, de correction, de progression ou du moteur Mission. QCM du club réservé à Claude non touché. 24 pages (16 T3, 7 T2, 1 T1) contrôlées dans le candidat par 630 combinaisons Node ; vérification Pages et Chrome à réaliser après cette dernière fusion. Cette campagne ne prétend pas couvrir les variantes des autres moteurs de diagnostic.
