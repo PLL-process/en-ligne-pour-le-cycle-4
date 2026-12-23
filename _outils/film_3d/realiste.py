@@ -500,7 +500,7 @@ def decor():
         mp0 = A.n("ShaderNodeMapping"); mp0.inputs["Rotation"].default_value = (math.pi / 2, 0, 0); A.l(A.co, "Object", mp0, 0); mp = A.n("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / T,) * 3; mp.inputs["Rotation"].default_value = (0, 0, math.radians(s.get("tourne", 0))); mp.inputs["Location"].default_value = (*s.get("decale", (0, 0)), 0); A.l(mp0, 0, mp, 0)
         D = ACTIFS / "textures" / s["tex"]; pref = s.get("nom", ""); f = lambda *q: next((x for x in sorted(D.glob("*")) if x.name.startswith(pref) and any(z in x.name.lower() for z in q)), None)
         c = A.n("ShaderNodeTexImage", image=image(f("_color", "_diff", "-color", "basecolor"))); A.l(mp, 0, c, 0); r = f("_rough", "roughness"); nn = f("_nor", "-normal", "_normal")
-        tache = A.maison("usure", 31.0); tache.projection = "FLAT"; A.t.links.remove(tache.inputs[0].links[0]); mt = A.n("ShaderNodeMapping"); mt.inputs["Scale"].default_value = (1 / 31.0,) * 3; A.l(mp0, 0, mt, 0); A.l(mt, 0, tache, 0); x = A.melange("MULTIPLY", 1.0); A.l(c, 0, x, 6); te = A.melange("MULTIPLY", 1.0); te.inputs[6].default_value = (*hexa(s.get("teinte", "#ffffff")), 1); A.l(A.etale(tache, 0, 0.82, 1.1), 0, te, 7); A.l(te, 2, x, 7); A.l(x, 2, b, "Base Color")
+        tache = A.maison("usure", 31.0); tache.projection = "FLAT"; A.t.links.remove(tache.inputs[0].links[0]); mt = A.n("ShaderNodeMapping"); mt.inputs["Scale"].default_value = (1 / 31.0,) * 3; A.l(mp0, 0, mt, 0); A.l(mt, 0, tache, 0); x = A.melange("MULTIPLY", 1.0); A.l(c, 0, x, 6); te = A.melange("MULTIPLY", 1.0); te.inputs[6].default_value = (*[q * s.get("gain", 1.0) for q in hexa(s.get("teinte", "#ffffff"))], 1); A.l(A.etale(tache, 0, 0.82, 1.1), 0, te, 7); A.l(te, 2, x, 7); A.l(x, 2, b, "Base Color")
         bas, haut = s.get("rug", (0.3, 0.75))
         if r: ri = A.n("ShaderNodeTexImage", image=image(r, False)); A.l(mp, 0, ri, 0); q = A.n("ShaderNodeMath", operation="MULTIPLY_ADD"); A.l(A.etale(ri, 0, bas, haut, 0.0, 1.0), 0, q, 0); q.inputs[1].default_value = 1.0; A.l(A.etale(tache, 0, -0.06, 0.1), 0, q, 2); A.l(q, 0, b, "Roughness")
         else: A.l(A.etale(tache, 0, bas, haut), 0, b, "Roughness")
@@ -551,6 +551,7 @@ def appliquer(e):
     if e.get("os"): bouger_chair(e["os"])
     for k, d in e["lampes"].items(): lampe(k, d)
     if e.get("ciel"): ciel(e["ciel"])
+    if "solY" in e and "sol" in bpy.data.objects: bpy.data.objects["sol"].location.y = e["solY"]     # la table descend sous une pile de feuilles
     camera(e["camera"])
 
 
@@ -567,6 +568,7 @@ for ligne in lignes:
             if q == "objets" and d and attente[q].get(k) and "im" in attente[q][k] and "im" not in d and attente[q][k].get("inst") == d.get("inst"): d["im"] = attente[q][k]["im"]
             attente[q][k] = d
     if e.get("ciel"): attente["ciel"] = e["ciel"]
+    if "solY" in e: attente["solY"] = e["solY"]
     if not voulue(i) or fini(i): continue
     attente["camera"] = e["camera"]; appliquer(attente); attente = VIDE()
     t1 = time.time(); r.use_motion_blur = "--net" not in a and vitesse(e) > 1.2; sc.frame_set(1)
