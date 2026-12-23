@@ -46,7 +46,36 @@
         #ep-dnb-rafale .epra-mes{margin:0 0 6px;font-size:.95em}
       </style>
     </div>
-    <p class="ep-sansjs">Sans le script, l'animation ne se joue pas. Lis la courbe : la rafale dure de 18 s à 42 s après 10 h. Une mesure par minute (à 0 s et à 60 s) la manque ; une mesure toutes les 10 s la voit une fois, à 30 s.</p>
+    <style>
+      #ep-dnb-rafale .ep-sansjs[hidden]{display:none!important}
+      #ep-dnb-rafale .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+      #ep-dnb-rafale .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+      #ep-dnb-rafale .repli-defile{overflow-x:auto;margin:8px 0}
+      #ep-dnb-rafale .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+      #ep-dnb-rafale .repli-table th,#ep-dnb-rafale .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+      #ep-dnb-rafale .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+      #ep-dnb-rafale .repli-correction summary{cursor:pointer;font-weight:700}
+      #exo6-rafale:has(#ep-dnb-rafale .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-dnb-rafale"]{display:none!important}
+      #ep-dnb-rafale:has(.ep-sansjs:not([hidden])) #epraMes{display:none!important}
+      @media print{#ep-dnb-rafale .ep-sansjs h4{color:#000}#ep-dnb-rafale .repli-table th,#ep-dnb-rafale .repli-table td{border-color:#777}}
+    </style>
+    <noscript><style>#m1.seance-panel{display:block!important}#ep-dnb-rafale #epraMes{display:none!important}#exo6-rafale > .ep-question-ecrite[data-ep="ep-dnb-rafale"]{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epra-repli">
+      <h4>📝 Version papier — retrouver les mesures prises</h4>
+      <p>Sans le script, utilise la courbe du vent ci-dessus. Le programme lit le vent aux instants de mesure et déclenche la sirène seulement si la vitesse mesurée est strictement supérieure à 90 km/h.</p>
+      <p><b>1.</b> Pour une mesure par minute, repère les seuls instants réellement lus (0 s et 60 s). <b>2.</b> Pour une mesure toutes les 10 secondes, relève la vitesse aux sept instants indiqués ; arrondis au km/h près. Dans la dernière colonne, écris oui ou non pour le déclenchement à chaque mesure. Recopie le tableau.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Mes mesures de 10 h 00 min 00 s à 10 h 01 min 00 s</caption><thead><tr><th scope="col">Temps</th><th scope="col">Mesuré à intervalle de 60 s ?</th><th scope="col">Vitesse à intervalle de 10 s (km/h)</th><th scope="col">Sirène à intervalle de 10 s ?</th></tr></thead><tbody>
+      <tr><th scope="row">0 s</th><td>……</td><td>……</td><td>……</td></tr>
+      <tr><th scope="row">10 s</th><td>……</td><td>……</td><td>……</td></tr>
+      <tr><th scope="row">20 s</th><td>……</td><td>……</td><td>……</td></tr>
+      <tr><th scope="row">30 s</th><td>……</td><td>……</td><td>……</td></tr>
+      <tr><th scope="row">40 s</th><td>……</td><td>……</td><td>……</td></tr>
+      <tr><th scope="row">50 s</th><td>……</td><td>……</td><td>……</td></tr>
+      <tr><th scope="row">60 s</th><td>……</td><td>……</td><td>……</td></tr>
+      </tbody></table></div>
+      <p><b>3. Explique :</b> pourquoi le programme peut-il fonctionner conformément à ses instructions sans détecter un dépassement ? Combien de mesures dépassent le seuil à chaque fréquence ? Même en mesurant toutes les 10 s, peut-on être certain de détecter toute rafale ?</p>
+      <details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>Pas de 60 s : 0 et 60 s, 40 km/h aux deux instants, donc aucun dépassement. Pas de 10 s : 0 et 10 s = 40 km/h, 20 s = environ 63 km/h, 30 s : 110 km/h, 40 s = environ 63 km/h, 50 et 60 s = 40 km/h. Un seul dépassement, à 30 s. La première cadence manque la rafale qui se produit entre deux mesures ; le programme respecte pourtant ses instructions. Une rafale plus brève pourrait encore passer entre deux mesures même avec un pas de 10 s.</p></details>
+    </div>
     <input type="text" hidden id="ep-dnb-rafale-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
