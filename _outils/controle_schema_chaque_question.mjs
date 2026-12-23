@@ -13,6 +13,8 @@
  *      question), et l'écran de la question ne la montre pas. Refus.
  *   N  schéma NOMMÉ — la question, ou le titre de sa partie, nomme un schéma, un plan, un graphique… et l'écran ne
  *      montre rien. Refus, sauf écran jugé (JUGES : la page, le début de la question, la raison).
+ *   C  CÔTE À CÔTE qui se défait — le schéma à gauche et la question à droite se recouvrent, ou une case à remplir est
+ *      sortie du dessin où elle est posée (23/12/2026 : les bêtes à cornes, abîmées par la première version). Refus.
  *   A  AUTRE figure — une figure est à l'écran, mais pas la dernière montrée avant la question. Compté, à juger à l'œil
  *      (`--detail`) : souvent la figure d'une partie précédente, sans rapport.
  * CE QU'IL NE SAIT PAS : si la figure visible est celle dont parle la question. À juger à l'œil.
@@ -91,8 +93,16 @@ function lire() {
       avantVu: !!av && av.getClientRects().length > 0, sienne: !!f.querySelector(FIG),
       avant: av ? ((im && im.getAttribute('src') || '').split('/').pop().slice(0, 60) || net((av.querySelector('figcaption') || av).textContent || av.getAttribute('aria-label') || '').slice(0, 60) || av.tagName) : null };
   });
+  // C : la mise en page côte à côte tient-elle, et chaque case reste-t-elle sur son dessin ?
+  const casse = [], R = (x) => x.getBoundingClientRect(), nom = (x) => (x.id ? '#' + x.id : '.' + String(x.className.baseVal ?? x.className).trim().split(/\s+/)[0]);
+  zone.querySelectorAll('.ms-cote').forEach((c) => { const e = [...c.children].filter((x) => vu(x) && R(x).height > 2);
+    for (let i = 0; i < e.length; i++) for (let j = i + 1; j < e.length; j++) { const a = R(e[i]), z = R(e[j]);
+      if (Math.min(a.right, z.right) - Math.max(a.left, z.left) > 4 && Math.min(a.bottom, z.bottom) - Math.max(a.top, z.top) > 4) casse.push(`${nom(e[i])} et ${nom(e[j])} se recouvrent`); } });
+  zone.querySelectorAll('.ms-dessin').forEach((d) => { const v = d.querySelector('svg, img'); if (!v || !vu(v)) return; const a = R(v);
+    [...d.children].filter((x) => x !== v && vu(x) && getComputedStyle(x).position === 'absolute').forEach((x) => { const z = R(x), cx = (z.left + z.right) / 2, cy = (z.top + z.bottom) / 2;
+      if (z.width && (cx < a.left || cx > a.right || cy < a.top || cy > a.bottom)) casse.push(`une case est hors du dessin ${nom(v)}`); }); });
   const rail = [...document.querySelectorAll('#msRail [data-k]')], suiv = document.getElementById('msSuiv');
-  return { k: rail.findIndex((x) => x.getAttribute('aria-current')), n: rail.length, titre: net((document.getElementById('msOu').childNodes[0] || {}).textContent || ''), figs: figs.length,
+  return { casse: [...new Set(casse)], k: rail.findIndex((x) => x.getAttribute('aria-current')), n: rail.length, titre: net((document.getElementById('msOu').childNodes[0] || {}).textContent || ''), figs: figs.length,
     texte: [...zone.querySelectorAll('table, pre')].filter((x) => vu(x) && grande(x)).length, qs, fin: suiv.hidden || /Séance suivante|Exercice suivant/.test(suiv.textContent) };
 }
 const NOMME = /\b(sch[ée]mas?|diagrammes?|algorigrammes?|organigrammes?|graphiques?|courbes?|plan (?:du|de la|de l)|sur le plan|sur la photo|sur l['’]image|sur la carte|la figure|fig\. ?\d|cha[îi]ne d['’](?:[ée]nergie|information)|b[êe]te [àa] cornes|pieuvre)\b/i;
@@ -115,6 +125,7 @@ async function une(f) {
       await p.evaluate(() => { const x = document.querySelector('#msRail [data-k="0"]'); if (x && x.click) x.click(); }); await p.waitForTimeout(60);
       for (let g = 0; g < 160; g++) {
         const e = await p.evaluate(lire); r.ecrans++;
+        for (const c of e.casse) r.refus.push({ type: 'C', seance: id, ecran: `${e.k + 1}/${e.n}`, titre: e.titre, question: c, figure: null, id: '' });
         for (const q of e.qs) {
           const cle = q.id + '|' + q.q; if (vues.has(cle)) continue; vues.add(cle); if (q.memoire) continue; r.questions++;
           if (e.figs) { r.avecFigure++; if (q.avant && !q.avantVu && !q.sienne) r.autres.push({ seance: id, ecran: `${e.k + 1}/${e.n}`, question: q.q, partie: q.titre, figure: q.avant, id: q.id }); continue; }
@@ -132,15 +143,15 @@ async function une(f) {
 }
 for (let i = 0; i < pages.length; i += 6) await Promise.all(pages.slice(i, i + 6).map(une));
 await b.close(); sorties.sort((x, y) => x.page.localeCompare(y.page, 'fr'));
-let nr = 0, nq = 0, nf = 0, np = 0, nj = 0, na = 0; const par = { P: 0, N: 0 };
+let nr = 0, nq = 0, nf = 0, np = 0, nj = 0, na = 0; const par = { P: 0, N: 0, C: 0 };
 for (const r of sorties) {
   nq += r.questions; nf += r.avecFigure; nj += r.juges.length;
   if (r.panne) { console.log(`⛔ ${r.page} : ${r.panne}`); continue; }
   na += r.autres.length; if (detail) for (const x of r.autres) console.log(`   A ${r.page.split('/').pop()} ${x.seance} ${x.ecran} · « ${x.question.slice(0, 90)} » — avant : ${x.figure}`);
-  if (!r.refus.length) continue; np++; nr += r.refus.length; console.log(`\n✘ ${r.page} — ${r.refus.length} question(s) sans leur schéma`);
+  if (!r.refus.length) continue; np++; nr += r.refus.length; console.log(`\n✘ ${r.page} — ${r.refus.length} question(s) sans leur schéma, ou mise en page défaite`);
   for (const x of r.refus) { par[x.type]++; if (detail) console.log(`   ${x.type} ${x.seance} écran ${x.ecran} · « ${x.question.slice(0, 90)} »${x.figure ? ' — figure : ' + x.figure : ''}`); }
 }
 if (JSON_OUT) fs.writeFileSync(JSON_OUT, JSON.stringify(sorties, null, 1));
-console.log(`\nn°331, à chaque question : ${sorties.length - pannes} page(s) jouées en mode mission · ${nq} question(s), ${nf} avec une figure à l'écran · ${nr} refus dans ${np} page(s) (P figure perdue ${par.P}, N schéma nommé absent ${par.N}) · ${nj} jugée(s) · ${na} avec une autre figure (A, à l'œil)`);
+console.log(`\nn°331, à chaque question : ${sorties.length - pannes} page(s) jouées en mode mission · ${nq} question(s), ${nf} avec une figure à l'écran · ${nr} refus dans ${np} page(s) (P figure perdue ${par.P}, N schéma nommé absent ${par.N}, C mise en page défaite ${par.C}) · ${nj} jugée(s) · ${na} avec une autre figure (A, à l'œil)`);
 if (!sorties.length || pannes) { console.log('⛔ EN PANNE (n°299)'); process.exit(2); }
 process.exit(nr ? 1 : 0);
