@@ -47939,3 +47939,42 @@ Suite de #1539 : 7 billets d'entrée du thème 2 (énergie station, station cycl
 ### 23/12/2026 — Sentinelle : généralisation du diagnostic complet, lot Thème 1
 
 Dernier billet du modèle commun, 5e C1.5–C1.6 « Le compte du club » : ne pas confondre absence de réponse et échec. Même correction que #1539 et #1540, aucun bilan incomplet, réponse « je ne sais pas » explicitement choisie recevable, bilan périmé effacé lors d’un changement. Aucun changement de clé, de note, de correction, de progression ou du moteur Mission. QCM du club réservé à Claude non touché. 24 pages (16 T3, 7 T2, 1 T1) contrôlées dans le candidat par 630 combinaisons Node ; vérification Pages et Chrome à réaliser après cette dernière fusion. Cette campagne ne prétend pas couvrir les variantes des autres moteurs de diagnostic.
+
+
+## 2026-12-23 (suite) — Règle d'or n°322, point 5 : « 🗑 Tout effacer », ce nom-là, à portée sur chaque séquence et chaque TP (Claude, branche `fable/tout-effacer`)
+
+**La demande.** Pascal, le 23/12/2026 : « Il faudrait aussi vérifier que dans toutes les séquences et TP que le bouton "Tout
+effacer" est présent. »
+
+**Mesuré au navigateur** sur `main` (f0a9675ed), les 60 séquences et les 13 pages de TP, en page complète puis en mission — ce que
+l'élève voit en arrivant —, sur un ordinateur et sur un téléphone :
+- **60 séquences sur 60** ont le bouton, mais **54 l'appellent « Effacer ma sauvegarde »** et 1 « Effacer mes réponses locales ».
+  L'une d'elles (`5e_C1.3`, l'organisation des données) ne l'a qu'au bas de sa page complète : **en mission, aucun écran ne le montre**.
+- **9 TP sur 13 ne l'ont pas** : les trois TP d'Onshape sans essai prédit et les six pages de passage. Un dixième (les algorigrammes de
+  domotique) le cache à la fin de son bilan. Les trois autres le portent sous deux noms, et le perdent de vue en mission.
+- **Une séquence n'efface pas tout** (`5e_C4.1`, le lampadaire) : les adresses tapées par l'élève dans le simulateur de réseau, et son
+  journal, restaient après l'effacement (clé `smartcity-network-v1`). Ce simulateur est arrivé après la mesure du 20/11.
+
+> **Règle d'or n°322, complétée — (5) le bouton qui efface tout s'appelle « 🗑 Tout effacer » sur toutes les pages, et chaque
+> séquence et chaque TP le garde à portée, à chaque écran de la mission comme en page complète. Un bouton qui n'efface qu'un
+> morceau porte un autre nom.**
+
+**Pourquoi ce nom.** C'est celui que Pascal emploie, et « sauvegarde » est un mot de l'ordinateur, pas de l'élève. Le titre du bouton
+dit ce qui part, et un second clic est demandé. **Pourquoi les TP aussi** : un TP n'a pas de champ à remplir, mais la mission y mène
+l'élève écran par écran. Sans bouton, elle ne retenait rien d'une visite à l'autre (point 1 de la règle) ; avec lui, **l'élève qui
+rouvre un TP de deux séances retrouve l'écran où il en était**, et l'efface s'il partage l'ordinateur.
+
+**Ce qui change**
+- **Un nom** : 178 fichiers — séquences, QCM, ateliers, cahiers, planification, et leurs générateurs. Les croquis, qui portaient déjà
+  « Tout effacer » pour leur seul dessin, disent maintenant « 🗑 Effacer le dessin ».
+- **Les TP** : la barre commune (`barre_tp`, dans `controle_sauvegarde_locale.py`) est posée **sous la navigation du site**, hors des
+  cartes. Posée d'abord sous le titre, elle ne se voyait qu'au premier écran de la mission : le banc l'a dit. `build_tp.py` la pose dans
+  les quatre TP d'Onshape ; une page de passage efface aussi ce que garde son TP. Les algorigrammes et le mBot2 l'ont dans leur en-tête.
+- **`5e_C1.3`** : le bouton monte dans la barre d'outils. **`5e_C4.1`** : les deux simulateurs s'effacent avec le reste.
+
+**Ce qui empêche le retour en arrière** : `controle_sauvegarde_locale.py` refuse une séquence ou un TP sans ce bouton, un autre nom,
+une note absente (22 épreuves sur 22) ; `banc_tout_effacer.mjs` (nouveau) ouvre chaque séquence et chaque TP et cherche le bouton là où
+l'élève travaille ; `banc_effacement.mjs` joue toujours l'effacement lui-même.
+
+**Ce que le banc ne dit pas** : si l'élève pense à cliquer dessus avant de quitter la salle. La note « ordinateur partagé » le lui
+rappelle ; cela se regarde en classe.

@@ -2366,11 +2366,12 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
       <button id="btnP5" aria-controls="phase5" onclick="showPhase(5)">Bilan</button>
       <button id="fullscreenBtn" class="secondary" onclick="toggleFullscreen()">⛶ Plein écran</button>
       <button class="secondary" onclick="toggleTheme()">☀️/🌙 Thème</button>
+      <button class="danger" id="btnReset" onclick="resetAll()" title="Effacer de ce navigateur ton nom et tes réponses. Un second clic te sera demandé.">🗑 Tout effacer</button>
     </nav>
   </header>
 
   <main>
-    <p class="saved-note" data-note="poste-partage" style="font-size:.9em;margin:10px 0 14px;line-height:1.5">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra ton nom et tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer toute ma progression&nbsp;», en bas du bilan final.</p><style>@media print{[data-note="poste-partage"]{display:none}}</style>
+    <p class="saved-note" data-note="poste-partage" style="font-size:.9em;margin:10px 0 14px;line-height:1.5">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra ton nom et tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;», en haut de la page.</p><style>@media print{[data-note="poste-partage"]{display:none}}</style>
 <section class="card trois-lignes" id="trois-lignes">
   <h2>🎯 Avant de commencer&nbsp;: trois choses à lire</h2>
   <ul class="trois-lignes-liste">
@@ -2825,7 +2826,7 @@ FIN RÉPÉTER</pre><fieldset class="choix"><legend>Coche les deux erreurs princi
       </section>
     </section>
 
-    <section id="phase5" class="phase hidden"><h2>Bilan final et export</h2><div id="scoreBig" class="score-big">0 / 20</div><div id="report" class="card"><p>Complète les phases pour obtenir ton bilan.</p></div><div id="validationCode" class="code-box">Code de validation : en attente</div><button onclick="finalReport()">Générer le bilan</button><button class="secondary" onclick="window.print()">Imprimer / PDF</button><button class="danger" id="btnReset" onclick="resetAll()">🗑 Effacer toute ma progression</button>
+    <section id="phase5" class="phase hidden"><h2>Bilan final et export</h2><div id="scoreBig" class="score-big">0 / 20</div><div id="report" class="card"><p>Complète les phases pour obtenir ton bilan.</p></div><div id="validationCode" class="code-box">Code de validation : en attente</div><button onclick="finalReport()">Générer le bilan</button><button class="secondary" onclick="window.print()">Imprimer / PDF</button><button class="danger" onclick="document.getElementById('btnReset').click()">🗑 Tout effacer</button>
 
       <section class="card" id="pret-a-s-entrainer" style="text-align:center">
         <h2>🧠 Prêt·e à t'entraîner&nbsp;?</h2>
@@ -2836,7 +2837,7 @@ FIN RÉPÉTER</pre><fieldset class="choix"><legend>Coche les deux erreurs princi
       <script>
       (function(){
         "use strict";
-        var CLE = "algoDomotiqueV12Bonus";   /* préfixe algoDomotiqueV12 : « Effacer toute ma progression » l'efface aussi */
+        var CLE = "algoDomotiqueV12Bonus";   /* préfixe algoDomotiqueV12 : « Tout effacer » l'efface aussi */
         var champs = ["bonusOrdre", "bonusCas", "bonusPourquoi"];
         var $ = function(id){ return document.getElementById(id); };
         /* ① et ② sont des groupes de boutons radio (n°300, 28/11/2026 : c'étaient des listes déroulantes) ; ③ un champ texte */
