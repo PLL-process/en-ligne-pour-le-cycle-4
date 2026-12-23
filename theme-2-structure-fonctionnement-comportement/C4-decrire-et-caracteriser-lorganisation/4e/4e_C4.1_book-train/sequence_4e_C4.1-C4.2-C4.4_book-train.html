@@ -6567,5 +6567,45 @@ function btEvaluer(vacance, arrivee, scenario) {
   box.addEventListener('toggle',()=>{if(!box.open)stop();});
 })();
 </script>
+<script>
+/* Les renvois aux méthodes de ce logiciel sont locaux à cette page.
+   Mission choisit déjà l'écran ; le navigateur peut encore recaler le fragment
+   au chargement sous le rail. Ne pas reprendre la main après un geste élève. */
+(function(){
+  const ids = ["methode-drawio-chaine", "methode-drawio-algorigramme", "methode-drawio-exporter"];
+  let generation = 0;
+  let interaction = false;
+  const gestes = ["wheel","touchstart","pointerdown","keydown"];
+  const noteGeste = ()=>{ interaction = true; };
+  gestes.forEach(n=>window.addEventListener(n,noteGeste,{capture:true,passive:true}));
+  function recadrer(ancre, g){
+    if(interaction || g !== generation || location.hash !== ancre) return;
+    const cible = document.getElementById(ancre.slice(1));
+    if(!cible || !cible.getClientRects().length) return;
+    const nav = document.getElementById("navharm");
+    const rail = document.body.classList.contains("ms") && document.querySelector(".ms-tete");
+    const hauteur = e => e && e.getClientRects().length
+      ? (parseFloat(getComputedStyle(e).top) || 0) + e.offsetHeight : 0;
+    const marge = Math.max(hauteur(nav), hauteur(rail)) + 10;
+    const y = Math.max(0, window.scrollY + cible.getBoundingClientRect().top - marge);
+    try { window.scrollTo({top:y, behavior:"instant"}); } catch(e) { window.scrollTo(0,y); }
+  }
+  function cibler(){
+    const ancre = location.hash, g = ++generation;
+    if(!ids.includes(ancre.slice(1))) return;
+    requestAnimationFrame(()=>recadrer(ancre,g));
+  }
+  window.addEventListener("hashchange",()=>{interaction=false;cibler();});
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded",cibler,{once:true});
+  else cibler();
+  const ancreInitiale=location.hash;
+  const finale=()=>{
+    if(!interaction && generation === 1 && location.hash === ancreInitiale && ids.includes(ancreInitiale.slice(1)))
+      requestAnimationFrame(()=>recadrer(ancreInitiale,1));
+  };
+  if(document.readyState === "complete") finale();
+  else window.addEventListener("load",finale,{once:true});
+})();
+</script>
 </body>
 </html>
