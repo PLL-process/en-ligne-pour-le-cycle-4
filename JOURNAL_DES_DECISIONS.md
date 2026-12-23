@@ -48141,3 +48141,11 @@ qui le lance ensemble demande un réseau correct.
 **Après.** Pont : le plan et ses tables restent visibles ; états finaux et résultat du paquet masqués au seul repli. L'élève trace séparément l'aller et le retour, applique la règle du routeur, explique le délai dépassé avec la mesure au serveur ou l'Event List. Trou : deux planches vectorielles originales et accessibles représentent début, mi-parcours et fin, y compris quatre puis huit couches ; l'élève classe le procédé à partir des indices, choisit une preuve. Dans les deux cas, tableau vierge, correction repliée, accès natif directement au repli et question interactive masquée seulement quand le repli est visible. Les scènes interactives, voix, films réservés, questions et autres blocs restent inchangés.
 
 **Contrôle.** 7/30 assertions statiques avant, 30/30 sources et 30/30 HTML après ; tous les scripts sont intacts. Nouveau banc enseignant sandbox sur les deux pages réelles, à vérifier après publication. Aucun média, bloc Mission, moteur commun, QCM ou autre séquence modifié.
+
+### 23/12/2026 — Sentinelle : comparer les attentes de Hangzhou sans script (T1, n°177 / n°394)
+
+**Avant.** L'écran statique présentait les deux vélos retirés, les chronomètres et le résultat de comparaison ; la consigne de repli livrait intégralement la conclusion.
+
+**Après.** Le repli est un relevé fictif, clairement distingué de l'expérience réelle en temps mesuré : six observations (trois par borne), deux durées à calculer, tableau de comparaison des informations, verbatim V12 de Feng au point d'usage et proposition d'exigence argumentée. La correction est repliée ; la scène et l'écrit normal sont masqués uniquement lors du repli, accessible directement sans JS. Le chronomètre réel et ses refus de retrait anticipé, les questions, aides, voix validée #1548 et le film Claude #1554 restent inchangés.
+
+**Contrôle.** 3/15 assertions statiques avant, 15/15 source et 15/15 HTML après ; tous les scripts, voix et blocs hors repli à l'identique, sauf lien natif sans JS. Banc sandbox pour vérification réelle après déploiement. Aucun média, composant commun ou bloc Mission modifié.
