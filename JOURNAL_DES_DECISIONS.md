@@ -47740,3 +47740,18 @@ a changé de texte : sa voix est refaite (Piper), **à écouter par Pascal**.
 **Vérifié.** 17 suites des dossiers touchés vertes ; mode mission sans refus sur les 7 pages ; 74 contrôles au même résultat que `main`
 (`reseau_packet` non rejoué) ; tests du contrôle 34/34 ; contraste : aucune page sous 4,5 ; rendus regardés à 1 280 et 390 px. Pas vérifié :
 en classe ; draw.io et Filius dans la version installée au collège.
+
+## 2026-12-23 — N°394 : le film « une adresse IP, puis un ping » est publié (Claude, branche `fable/film-adresse-ping`)
+
+Pascal a écouté les deux voix et écrit : « Je valide ».
+
+**Le film** (1 min, sept écrans, sous-titres) est dans la méthode « adresse IP » de 5e C4.7 et dans la méthode « adresse fixe » de 4e C4.7. Il est
+monté sur les vraies captures de Packet Tracer déjà dans la séquence ; rien n'est redessiné. La 4e lit le même fichier : la page lui dit de garder
+les adresses de son tableau et de remplir aussi la passerelle, que le film ne montre pas.
+
+**La voix de la consigne d'export** du Book Train passe à « validée à l'oreille ». Une autre consigne de cette page (`c0f46f67408`, la chaîne
+d'énergie à compléter) reste « à écouter » : elle n'était pas dans l'envoi.
+
+**Vérifié.** Film lancé dans Chromium à 1 280 et 390 px dans les deux pages, sept sous-titres chargés ; 6 suites vertes ; mode mission sans refus
+sur les 2 pages ; contrôles au même résultat que `main` (`reseau_packet` non rejoué). `controle_film_reperes.py` garde le refus qu'il a déjà sur
+`main` (QCM 5e C1.2). Pas vérifié : en classe, sur les postes du collège.

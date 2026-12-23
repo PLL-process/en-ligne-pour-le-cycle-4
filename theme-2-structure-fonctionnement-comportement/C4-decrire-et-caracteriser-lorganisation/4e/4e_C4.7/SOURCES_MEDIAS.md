@@ -192,3 +192,7 @@ Points de cours relus sur whatismypublicip.com (pages « IP address checker » e
 Prises du 04/12/2026, **écoutées et validées par Pascal le 05/12/2026** (`voix.json`, « prises »). Avant la
 prise, la prononciation de chaque étape a été relue en phonèmes (`voix.py --phonemes`) : les adresses, « millisecondes »
 et les mots anglais sont écrits pour la voix comme ils se disent.
+
+## Film « une adresse IP, puis un ping » (23/12/2026)
+
+La méthode « adresse fixe » lit le film de la 5e, `../../5e/5e_C4.7/Films/adresse_ip_puis_ping.*` : origine, licence et voix dans `5e_C4.7/SOURCES_MEDIAS.md`.

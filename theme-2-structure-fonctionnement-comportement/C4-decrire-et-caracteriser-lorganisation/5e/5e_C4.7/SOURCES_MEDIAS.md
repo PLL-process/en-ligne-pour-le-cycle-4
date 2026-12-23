@@ -72,6 +72,15 @@ Prises du 20/12/2026, **écoutées et validées par Pascal le 20/12/2026** (`voi
 
 Les mêmes captures ont été remontées avec une narration française, à l’aide du modèle Piper SIWIS déjà crédité ci-dessus. Les commandes anglaises restent écrites à l’écran ; leurs équivalents français sont parlés. Le nom du logiciel est prononcé avec des phonèmes explicités dans `_generation/film_gestes_pt/nouvelle_narration.py`. Transcription française synchronisée dans les trois lecteurs.
 
+## Film « une adresse IP, puis un ping » (23/12/2026, règle n°394)
+
+| Fichier | Ce qu'il montre | Origine | Licence | Où |
+|---|---|---|---|---|
+| `Films/adresse_ip_puis_ping.mp4`, `.webm`, `.jpg`, `.fr.vtt` | Sept écrans, 1 min : PC0, l'onglet Desktop, IP Configuration, Static et l'adresse, le masque, la commande ping, la réponse, et quoi relire si rien ne répond. | **Vraies captures** de Cisco Packet Tracer 8.2 déjà employées par la séquence (`Images/reseau_salle_techno_packet_tracer.png`, `pt_onglets_appareil_…`, `pt_ip_configuration_pc0_…`, `pt_ping_pc1_cable_…`), encadrées en jaune ; rien n'est redessiné. Assemblé par `_generation/film_adresse_ping/construire.py`. | Captures d'écran d'un logiciel employé en classe, à fin d'enseignement ; plan de la salle : illustration générée avec Canva ; encadrés et montage : CC0. | méthode « adresse IP » de 5e_C4.7 ; méthode « adresse fixe » de 4e_C4.7 (même fichier) |
+| la voix du film | Une phrase par écran ; les sous-titres reprennent le texte écrit à l'écran. | **Voix de synthèse** Piper « fr_FR-siwis-medium ». | Base SIWIS (Université d'Édimbourg), **CC BY 4.0** ; crédit sous le film. | le film |
+
+Prise du 23/12/2026, **écoutée et validée par Pascal le 23/12/2026**.
+
 ## Recadrages pour les méthodes et les démonstrations (22/12/2026, règle n°394)
 
 Le **cadre jaune** visible sur les captures n'est pas dans le fichier : c'est la page qui le pose. Aucune capture n'est retouchée.
