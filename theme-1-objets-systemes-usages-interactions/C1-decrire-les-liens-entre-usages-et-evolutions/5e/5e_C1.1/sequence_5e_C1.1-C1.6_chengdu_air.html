@@ -4370,6 +4370,8 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <textarea hidden id="ep-chengdu-tri-memoire" data-ep-memoire aria-hidden="true" aria-label="Mémoire des essais (champ technique, caché)"></textarea>
     <div class="ep-panneau"></div>
   </figure>
+  <p id="ep-chengdu-tri-attente" hidden role="status" style="margin:12px 0">🔎 Termine tous les essais pour découvrir la question écrite.</p>
+  <style>#ep-chengdu-tri-attente[hidden],.ep-question-ecrite[data-ep="ep-chengdu-tri"][hidden]{display:none!important}</style>
   <div class="ep-question-ecrite" data-ep="ep-chengdu-tri">
     <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ca7658aadd8" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel : le pic, 68 µg/m³, a eu lieu le mercredi à 11 h. Trié par la colonne C toute seule, le tableau l'écrit à côté du vendredi à 16 h.
     <br><b>Le capteur a-t-il changé sa mesure&nbsp;? Alors pourquoi un compte rendu écrit d'après ce tableau donnerait-il le mauvais jour&nbsp;?</b></p>
@@ -4410,9 +4412,11 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   // la place de chaque ligne de départ : 0 lundi (22), 1 mercredi (68), 2 vendredi (31)
   var ORDRES = {depart: [0, 1, 2], trie: [0, 2, 1]};
   EssaiPredit(f, {
-    depart: {ordre: "depart", mode: "valeurs", sel: "", texte: ""},
-    imprimer: {ordre: "trie", mode: "valeurs", sel: "", texte: "Trié par la colonne C seule : 68 se retrouve à côté du vendredi à 16 h."},
+    depart: {reponseEcrite: false, ordre: "depart", mode: "valeurs", sel: "", texte: ""},
+    imprimer: {reponseEcrite: true, ordre: "trie", mode: "valeurs", sel: "", texte: "Trié par la colonne C seule : 68 se retrouve à côté du vendredi à 16 h."},
     appliquer: function (s) {
+      document.querySelector('.ep-question-ecrite[data-ep="ep-chengdu-tri"]').hidden = !s.reponseEcrite;
+      document.getElementById("ep-chengdu-tri-attente").hidden = !!s.reponseEcrite;
       cel.forEach(function (c) {
         var r = +c.getAttribute("data-r"), col = +c.getAttribute("data-c");
         // trier « les valeurs seules » ne déplace que la colonne C ; « les lignes entières » déplace toute la ligne
@@ -4440,6 +4444,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
          {etat: {sel: "tout", texte: "Les colonnes A, B et C sont sélectionnées."}, texte: "« Étendre la sélection » : Calc prend les trois colonnes, A, B et C."},
          {etat: {ordre: "trie", texte: "Les lignes entières sont rangées."}, texte: "Calc range les lignes entières d'après la colonne C : chaque valeur emporte son jour et son heure."},
          {etat: {sel: "", texte: "Le tableau trié, les lignes entières : le pic reste avec le mercredi à 11 h."}, texte: "Lis la ligne du pic : 68, mercredi, 11 h. Le tableau est trié, et il dit vrai."}],
+       final: {reponseEcrite: true},
        constat: "Les valeurs sont dans le même ordre qu'à l'essai 1, mais chacune a gardé son jour et son heure."}
     ]
   });
