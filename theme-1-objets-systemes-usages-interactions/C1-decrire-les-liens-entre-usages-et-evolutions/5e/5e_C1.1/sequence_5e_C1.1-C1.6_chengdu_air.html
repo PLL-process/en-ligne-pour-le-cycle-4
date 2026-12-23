@@ -3370,6 +3370,7 @@ body.ms .publications-rappel{display:block; padding:.75rem .9rem; margin:.65rem 
 </style>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="lexique_5e_C1.1.html">📖 Lexique</a></nav>
 <main>
+<noscript><p class="card">JavaScript est désactivé : <a href="#epch-repli">faire les deux tris sur papier</a>.</p></noscript>
 <div class="page">
 <h1>🌫️ Chengdu — le collège qui mesure son air</h1>
 <p class="sous">Une donnée naît, se range, se partage, se protège — et finit par désigner quelqu'un.</p>
@@ -4366,7 +4367,34 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
         @media print{#ep-chengdu-tri .epch-c.sel{background:#e6f2ff}}
       </style>
     </div>
-    <p class="ep-sansjs">Sans le script, les tris ne se jouent pas. Sur une feuille de brouillon, recopie le tableau, puis trie la colonne C toute seule : à côté de quel jour se retrouve 68 ? Recommence en déplaçant les lignes entières.</p>
+    <style>
+      #ep-chengdu-tri .ep-sansjs[hidden]{display:none!important}
+      #ep-chengdu-tri .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+      #ep-chengdu-tri .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+      #ep-chengdu-tri .repli-defile{overflow-x:auto;margin:8px 0}
+      #ep-chengdu-tri .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+      #ep-chengdu-tri .repli-table th,#ep-chengdu-tri .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+      #ep-chengdu-tri .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+      #ep-chengdu-tri .repli-correction summary{cursor:pointer;font-weight:700}
+      #tri-essai:has(#ep-chengdu-tri .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-chengdu-tri"]{display:none!important}
+      #ep-chengdu-tri:has(.ep-sansjs:not([hidden])) .ep-scene{display:none!important}
+      @media print{#ep-chengdu-tri .ep-sansjs h4{color:#000}#ep-chengdu-tri .repli-table th,#ep-chengdu-tri .repli-table td{border-color:#777}}
+    </style>
+    <noscript><style>#s2.seance-panel{display:block!important}#tri-essai > .ep-question-ecrite[data-ep="ep-chengdu-tri"]{display:none!important}#ep-chengdu-tri .ep-scene{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epch-repli">
+      <h4>📝 Version papier — comparer deux tris</h4>
+      <p>Sans le script, tu peux reproduire les deux opérations sur papier. Voici les trois relevés fictifs au départ, dans leur ordre d'origine.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Tableau initial (non trié)</caption><thead><tr><th scope="col">A · Jour</th><th scope="col">B · Heure</th><th scope="col">C · Poussières (µg/m³)</th></tr></thead><tbody>
+      <tr><th scope="row">Lundi</th><td>9 h</td><td>22</td></tr>
+      <tr><th scope="row">Mercredi</th><td>11 h</td><td>68</td></tr>
+      <tr><th scope="row">Vendredi</th><td>16 h</td><td>31</td></tr></tbody></table></div>
+      <p><b>1.</b> Recopie ce tableau. Range uniquement les valeurs de C de la plus petite à la plus grande. Garde A et B immobiles. <b>2.</b> Repars du tableau initial ; cette fois, déplace les lignes entières en rangeant C par ordre croissant.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Mes résultats (après chaque tri)</caption><thead><tr><th scope="col">Essai</th><th scope="col">Ordre des valeurs de C</th><th scope="col">Jour et heure associés à 68</th></tr></thead><tbody>
+      <tr><th scope="row">Colonne C seule</th><td>……</td><td>……</td></tr>
+      <tr><th scope="row">Lignes entières</th><td>……</td><td>……</td></tr></tbody></table></div>
+      <p><b>3. Explique :</b> le capteur a-t-il changé sa mesure ? Pourquoi l'un des tableaux donne-t-il une fausse information ? Quel choix de Calc permet de conserver chaque relevé ?</p>
+      <details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>Dans les deux essais, les valeurs sont 22, 31, 68 µg/m³. Mais dans le premier, 68 est écrit à côté du vendredi à 16 h. Dans le second, 68 garde son vrai jour et son heure, mercredi à 11 h. Le capteur n'a pas changé sa mesure : le mauvais tri a séparé les valeurs de leurs circonstances. Dans Calc, choisis « Étendre la sélection » pour déplacer les lignes entières.</p></details>
+    </div>
     <textarea hidden id="ep-chengdu-tri-memoire" data-ep-memoire aria-hidden="true" aria-label="Mémoire des essais (champ technique, caché)"></textarea>
     <div class="ep-panneau"></div>
   </figure>
