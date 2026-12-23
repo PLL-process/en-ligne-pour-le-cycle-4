@@ -6,6 +6,9 @@
   function activer(racine, controle, avant, titre, colonne, legende, cadreSelecteur = '.menu-case') {
     const champs = [...racine.querySelectorAll(controle)].filter(s => (s.id || (legende && s.dataset.reserveCle)) && s.closest(cadreSelecteur));
     if (!champs.length || !avant || racine.querySelector('.re-reserve')) return;
+    // Seulement les BAC guidées ; les CdC validés et le rappel de la station gardent leur fonctionnement.
+    const fondu = racine.matches('[data-reserve-bac-menu], #bac_a.bac, #bac_m.bac, #bac_c.bac');
+    if (fondu) racine.classList.add('re-bac-mode');
     const bouton = (texte, classe) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = classe; b.textContent = texte; return b;
@@ -24,6 +27,17 @@
     message.className = 're-annonce'; message.setAttribute('role','status');
     const effacer = bouton('Vider la case', 're-effacer'); effacer.hidden = true;
     reserve.append(indication, groupes, banque, effacer, message);
+    let ouverte = !fondu, manuelle = false;
+    const volet = fondu ? bouton('Voir les propositions','re-bac-volet') : null;
+    const compteur = fondu ? document.createElement('span') : null;
+    if (fondu) {
+      reserve.classList.add('re-bac-fondu');
+      const entete = document.createElement('div'); entete.className='re-bac-entete';
+      compteur.className='re-bac-compteur'; entete.append(compteur,volet); reserve.prepend(entete);
+      volet.addEventListener('click',()=> {
+        ouverte=!ouverte; manuelle=ouverte; cible=null; pris=null; peindre();
+      });
+    }
     avant.parentNode.insertBefore(reserve, avant.nextSibling);
     const cases = new Map(), boutons = new Map(), onglets = new Map();
     const texte = o => o.textContent.replace(/\s+/g,' ').trim();
@@ -49,7 +63,7 @@
           if (!o) { message.textContent = 'Cette étiquette ne va pas dans cette case. Choisis-en une de cette case.'; cible = s; pris = null; peindre(); return; }
           poser(s,o.value); return;
         }
-        famille = g; cible = s; pris = null; peindre();
+        famille = g; cible = s; pris = null; if (fondu) ouverte=true; peindre();
         message.textContent = nom(s) + ' : choisis une étiquette dans la réserve.';
       });
     }
@@ -88,6 +102,7 @@
       for (const [s,b] of cases){
         const o=s.selectedOptions[0], t=s.value && o ? texte(o) : 'Case vide';
         b.textContent = t;
+        if (fondu) { b.classList.toggle('re-inscrit',!!s.value); b.parentElement.classList.toggle('re-inscrit',!!s.value); }
         b.setAttribute('aria-label',nom(s) + ' — ' + t);
         b.setAttribute('aria-pressed',String(s===cible));
         if (legende) b.setAttribute('aria-invalid',s.getAttribute('aria-invalid') || 'false');
@@ -105,23 +120,32 @@
       }
       onglets.forEach((b,g)=>b.setAttribute('aria-pressed',String(g===famille)));
       effacer.hidden = !cible || !cible.value;
+      if (fondu) {
+        banque.hidden=!ouverte; indication.hidden=!ouverte;
+        volet.textContent=ouverte?'Masquer les propositions':'Voir les propositions';
+        volet.setAttribute('aria-expanded',String(ouverte));
+        compteur.textContent=champs.filter(s=>s.value).length+'/'+champs.length+' cases remplies';
+        reserve.classList.toggle('re-bac-ouvert',ouverte);
+      }
     }
     function poser(s,v) {
       s.value=v;
       if (!legende) s.dispatchEvent(new Event('input',{bubbles:true}));
       s.dispatchEvent(new Event('change',{bubbles:!legende}));
-      cible=null; pris=null; peindre();
-      const b=cases.get(s); b.focus({preventScroll:true});
+      cible=null; pris=null; if (fondu && !manuelle) ouverte=false; peindre();
+      const b=cases.get(s);
+      if (fondu && v) { b.classList.remove('re-bac-apparait'); void b.offsetWidth; b.classList.add('re-bac-apparait'); } b.focus({preventScroll:true});
       message.textContent = b.getAttribute('aria-label');
     }
     effacer.addEventListener('click',()=> { if(cible) poser(cible,''); });
+    if (fondu) racine.addEventListener('keydown',e=>{ if(e.key==='Escape' && ouverte){ e.preventDefault(); const b=cible&&cases.get(cible); ouverte=false; manuelle=false; cible=null; pris=null; peindre(); (b||volet).focus({preventScroll:true}); } });
     racine.addEventListener('focusin',()=>repeindreCases());
     racine.addEventListener('click',e=> { if (e.target.closest('button:not(.re-cible):not(.re-etiquette):not(.re-onglet):not(.re-effacer)')) setTimeout(peindre,0); });
     window.addEventListener('pageshow',peindre);
     peindre();
   }
   function lancer(){
-    for (const id of ['bac_a','bac_c']) {
+    for (const id of ['bac_a','bac_m','bac_c']) {
       const r=document.getElementById(id);
       if (r?.classList.contains('bac')) activer(r,'.bac-ctrl select',r.querySelector('.bac-dessin'),'Étiquettes de la bête à cornes',false);
     }

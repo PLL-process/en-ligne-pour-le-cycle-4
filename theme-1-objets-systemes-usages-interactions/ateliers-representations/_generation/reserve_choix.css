@@ -26,3 +26,42 @@
 [data-reserve-bac-menu] .ms-case.juste .re-cible{border:2px solid var(--ok,#087441)}
 [data-reserve-bac-menu] .ms-case.faux .re-cible{border:2px solid var(--err,#a00)}
 @media print{[data-reserve-rappel-station] .station-rappel-modele{display:none!important}}
+
+/* BAC guidées : choix au pied du dessin, dévoilé seulement sur demande. Les autres réserves restent inchangées. */
+.re-bac-mode .re-bac-fondu{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;box-sizing:border-box;padding:.55rem .65rem;background:var(--panel,#fff);box-shadow:0 6px 18px #06182833}
+body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.re-bac-entete{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.re-bac-compteur{font-size:.875rem;font-weight:650}
+.re-bac-mode .re-banque[hidden],.re-bac-mode .re-guide[hidden]{display:none!important}
+.re-bac-fondu .re-options{max-height:min(28vh,13.75rem);overflow-y:auto;overscroll-behavior:contain}
+.re-bac-ouvert .re-banque{animation:re-bac-fondu 200ms ease-out}
+.re-bac-mode .re-cible.re-bac-apparait{animation:re-bac-fondu 200ms ease-out}
+@keyframes re-bac-fondu{from{opacity:0}to{opacity:1}}
+.re-bac-mode .re-cible{white-space:normal;overflow-wrap:break-word}
+.re-bac-mode .re-cible.re-inscrit:not([aria-pressed="true"]){background:transparent;color:var(--text,#18283c);border-color:transparent;text-align:center}
+[data-reserve-bac-menu] .ms-case.juste .re-cible.re-inscrit:not([aria-pressed="true"]){border-color:var(--ok,#087441)}
+[data-reserve-bac-menu] .ms-case.faux .re-cible.re-inscrit:not([aria-pressed="true"]){border-color:var(--err,#a00)}
+.bac.re-bac-mode .bac-ctrl:not(.juste):not(.faux):not(.vide) .menu-case.re-inscrit{background:transparent;border-color:transparent}
+@container (min-width:620px){
+  [data-reserve-bac-menu].re-bac-mode .re-cible.re-inscrit:not([aria-pressed="true"]){color:#1b2438}
+}
+@container bac (min-width:800px){
+  .bac.re-bac-mode .re-cible.re-inscrit:not([aria-pressed="true"]){color:#1b2438}
+}
+@media(max-width:600px){.re-bac-fondu .re-etiquette{flex:1 1 9rem;text-align:left;overflow-wrap:break-word}}
+@media(max-height:520px){.re-bac-mode .re-bac-fondu{position:static}}
+@media(prefers-reduced-motion:reduce){.re-bac-ouvert .re-banque,.re-bac-mode .re-cible.re-bac-apparait{animation:none}}
+/* Les verdicts sur le papier blanc du diagramme ne doivent pas reprendre le vert clair du fond sombre. */
+@container (min-width:620px){
+  [data-reserve-bac-menu].re-bac-mode .ms-case .ms-marque.juste{color:#166534}
+  [data-reserve-bac-menu].re-bac-mode .ms-case .ms-marque.faux{color:#b91c1c}
+  [data-reserve-bac-menu].re-bac-mode .ms-case .ms-marque.vide{color:#92400e}
+}
+@media(max-width:600px){
+  .re-bac-fondu .re-bac-entete{gap:.3rem;justify-content:space-between}
+  .re-bac-fondu .re-bac-volet{font-size:.82rem;padding:.3rem .44rem;min-height:44px}
+  .re-bac-fondu .re-guide{font-size:.8rem;margin:.2rem 0}
+  .re-bac-fondu .re-annonce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+  .re-bac-fondu .re-options{max-height:min(21vh,10rem);gap:.35rem}
+  .re-bac-fondu .re-options .re-etiquette{flex:1 1 calc(50% - .35rem);width:auto!important;min-width:0;max-width:100%;font-size:.9rem}
+}
