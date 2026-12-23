@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>film 3D</title><style>body{margin:0;background:#000}canvas{display:block}#gl{display:none}</style><canvas id="gl"></canvas><canvas id="film"></canvas>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as K from '/kit.js'; const q = new URLSearchParams(location.search), W = +q.get('w') || 1200, H = +q.get('h') || 844, passes = +q.get('passes') || 6;
+const spec = await (await fetch('/film/film.json')).json(), T = await (await fetch('/temps.json')).json(); await document.fonts.ready;
+const gl = document.getElementById('gl'), cv = document.getElementById('film'); gl.width = cv.width = W; gl.height = cv.height = H; const g = cv.getContext('2d');
+const S = K.scene({ canvas: gl, W, H, passes }), E = K.habillage(g, S, W, H); const { construire } = await import('/film/film.js');
+const film = await construire({ ...K, S, E, W, H, T: T.phrases, DUREE: T.duree, spec }); window.DUREE = T.duree;
+window.image = (t) => { film.maj(t); S.dessiner(); g.clearRect(0, 0, W, H); g.drawImage(gl, 0, 0); film.dessus && film.dessus(t); 
+  const i = T.phrases.findIndex((p) => t >= p.a - 0.25 && t < p.b + 0.35); if (i >= 0) E.bandeau(spec.phrases[i].ecrit, K.pendant(t, T.phrases[i].a - 0.25, T.phrases[i].b + 0.35, 0.25)); return cv.toDataURL('image/jpeg', 0.94).slice(23); };
+window.pret = true;
+</script>
