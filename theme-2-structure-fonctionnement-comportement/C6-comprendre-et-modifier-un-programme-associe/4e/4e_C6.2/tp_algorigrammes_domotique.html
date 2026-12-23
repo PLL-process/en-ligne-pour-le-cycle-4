@@ -2676,6 +2676,7 @@ FIN RÉPÉTER</pre><fieldset class="choix"><legend>Coche les deux erreurs princi
         <svg viewBox="0 0 260 304" role="img" aria-labelledby="epstTB" data-loupe="non" data-prog="B"><title id="epstTB">Programme B : il teste la lumière, puis le vent</title></svg>
       </div>
       <style>
+        #bonus-stores .ep-question-ecrite[hidden],#ep-domotique-stores-attente[hidden]{display:none!important}
         #ep-domotique-stores .ep-scene{max-width:640px}
         #ep-domotique-stores .epst-cond{margin:0 0 8px;text-align:center;font-weight:700;color:var(--yellow,#facc15)}
         #ep-domotique-stores .epst-duo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
@@ -2699,6 +2700,7 @@ FIN RÉPÉTER</pre><fieldset class="choix"><legend>Coche les deux erreurs princi
     <input type="hidden" id="ep-domotique-stores-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
+  <p id="ep-domotique-stores-attente" hidden role="status" style="margin:12px 0">🔎 Termine les trois essais pour découvrir la question écrite.</p>
   <div class="ep-question-ecrite" data-ep="ep-domotique-stores">
     <p><b>✍️ Question :</b>
     <br>📌 Rappel : à 900 lux et 20 km/h, les deux stores descendent ; à 900 lux et 70 km/h, seul le store A remonte.
@@ -2796,9 +2798,12 @@ FIN RÉPÉTER</pre><fieldset class="choix"><legend>Coche les deux erreurs princi
   var VARIANTES = ["corrige", "seuil700", "attente"];
   EssaiPredit(f, {
     cle: "algoDomotiqueV12Stores",
-    depart: {lum: 900, vent: 20, vB: "faux", k: 0, sA: "haut", sB: "haut"},
-    imprimer: {lum: 900, vent: 70, vB: "faux", k: 4, sA: "haut", sB: "bas"},
+    depart: {lum: 900, vent: 20, vB: "faux", k: 0, sA: "haut", sB: "haut", reponseEcrite: false},
+    imprimer: {lum: 900, vent: 70, vB: "faux", k: 4, sA: "haut", sB: "bas", reponseEcrite: true},
     appliquer: function (s) {
+      var montreQuestion = s.reponseEcrite === true;
+      document.querySelector('.ep-question-ecrite[data-ep="ep-domotique-stores"]').hidden = !montreQuestion;
+      document.getElementById("ep-domotique-stores-attente").hidden = montreQuestion;
       document.getElementById("epstCond").textContent = "☀️ Lumière : " + s.lum + " lux · 💨 Vent : " + s.vent + " km/h";
       dessiner("A", PROGS.A, s); dessiner("B", PROGS[s.vB], s);
       parts.B.titre.textContent = "Programme B" + (s.vB === "faux" ? "" : " (modifié)");
@@ -2817,6 +2822,7 @@ FIN RÉPÉTER</pre><fieldset class="choix"><legend>Coche les deux erreurs princi
        question: "que changes-tu dans le programme B pour protéger le store ?", choix: ["Je teste le vent en premier, avant la lumière", "Je remplace 800 lux par 700 lux", "J'ajoute « attendre 30 s » avant la lecture"], juste: 0,
        etapes: function (p) { var v = VARIANTES[p === null ? 0 : p], S = {lum: 900, vent: 70, vB: v}, e = pas(S, act(PROGS.A, S), act(PROGS[v], S), "bas", "bas"); e[0].etat.vB = v; return e; },
        observe: function (p) { return p === 0 ? "Le store B remonte : il est protégé" : "Le store B reste baissé : cette modification ne le protège pas"; },
+       final: {reponseEcrite: true},
        constat: function (p) { return p === 0 ? "Le losange du vent passe en premier : par grand vent, B remonte avant de regarder la lumière." : "Le programme B teste toujours la lumière en premier : par grand vent ensoleillé, il descend encore le store. Pour essayer une autre modification, clique sur « Tout recommencer »."; }}
     ]
   });

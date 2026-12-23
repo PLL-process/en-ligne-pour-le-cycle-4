@@ -7,9 +7,10 @@
     <figcaption class="ep-titre">🔬 Deux pièces percées, vues en coupe (coupées en deux par le milieu)</figcaption>
     <div class="ep-scene">
       <svg viewBox="0 0 400 300" role="img" aria-labelledby="epltT epltD" data-loupe="non">
-        <title id="epltT">Deux pièces percées, vues en coupe, et les machines qui les ont faites</title>
-        <desc id="epltD">À gauche, une pièce posée sur la table d'une perceuse à colonne : une mèche descend dans un bloc plein et fait sortir des copeaux. À droite, une pièce posée sur le plateau d'une imprimante 3D : une buse pose des couches de plastique, à gauche et à droite d'un vide qui devient le trou.</desc>
+        <title id="epltT">Deux pièces percées, vues en coupe</title>
+        <desc id="epltD">Deux pièces finies, chacune traversée par un trou. Les machines sont masquées avant le premier essai.</desc>
         <style>
+        #act3-trou .ep-question-ecrite[hidden],#ep-lampadaire-trou-attente[hidden]{display:none!important}
           #ep-lampadaire-trou .t{fill:#e4eaf5;font:700 17px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
           #ep-lampadaire-trou .p{fill:#9bbefc;font:16px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
           #ep-lampadaire-trou .bloc{fill:#7c8fb0}
@@ -48,6 +49,7 @@
     <input type="hidden" id="ep-lampadaire-trou-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
+  <p id="ep-lampadaire-trou-attente" hidden role="status" style="margin:12px 0">🔎 Termine les deux essais pour découvrir la question écrite.</p>
   <div class="ep-question-ecrite" data-ep="ep-lampadaire-trou">
     <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : la pièce 1 vient de la perceuse à colonne, la pièce 2 de l'imprimante 3D. Les deux pièces finies ont un trou.
     <br>Un camarade affirme : « Les deux pièces ont été percées, puisqu'elles ont toutes les deux un trou. »
@@ -82,10 +84,17 @@
     var r = document.createElementNS(NS, "rect"); r.setAttribute("class", "couche"); r.setAttribute("x", x[0]); r.setAttribute("y", 240 - 10 * c);
     r.setAttribute("width", x[1]); r.setAttribute("height", 10); r.setAttribute("data-c", c); couches.appendChild(r); });
   EssaiPredit(f, {
-    depart: {p: 1, montre: false},
-    imprimer: {p: 0.5, montre: true},
+    depart: {p: 1, montre: false, reponseEcrite: false},
+    imprimer: {p: 0.5, montre: true, reponseEcrite: true},
     appliquer: function (s) {
+      var montreQuestion = s.reponseEcrite === true;
+      document.querySelector('.ep-question-ecrite[data-ep="ep-lampadaire-trou"]').hidden = !montreQuestion;
+      document.getElementById("ep-lampadaire-trou-attente").hidden = montreQuestion;
       var p = s.p, n = Math.round(p * 8), d = p * 80;
+      $("epltD").textContent = !s.montre ? "Deux pièces finies, chacune traversée par un trou. Les machines sont masquées." :
+        (p === 0 ? "À gauche, la perceuse est au-dessus d'un bloc plein. À droite, la buse est au-dessus du plateau vide." :
+          p >= 1 ? "Les deux pièces sont finies. À gauche, la perceuse a retiré des copeaux. À droite, les huit couches entourent le vide." :
+          "À gauche, la perceuse creuse progressivement le bloc : des copeaux apparaissent. À droite, " + n + " couches sur 8 sont placées autour du vide.");
       ["epltM1", "epltM2", "epltMeche", "epltBuse"].forEach(function (id) { $(id).setAttribute("class", $(id).getAttribute("class").replace(/ ?cache/, "") + (s.montre ? "" : " cache")); });
       // le trou creusé : du haut du bloc jusqu'à la pointe ; traversant, il laisse voir la table
       $("epltTrou").setAttribute("height", d > 0 ? d + (p >= 1 ? 2 : 1) : 0);
@@ -115,6 +124,7 @@
          {etat: {p: 0.25}, texte: "Les machines démarrent : la mèche entre dans le bloc et fait ses premiers copeaux ; les premières couches se posent sur le plateau."},
          {etat: {p: 0.5}, texte: "Mi-parcours, on arrête tout. À gauche, un trou à moitié creusé dans un bloc plein, et des copeaux. À droite, une pièce à moitié haute, avec déjà son vide au milieu."},
          {etat: {p: 1}, texte: "On termine : les deux pièces se ressemblent de nouveau. Seule la fabrication dit d'où vient le trou."}],
+       final: {reponseEcrite: true},
        constat: "À mi-parcours, la différence se voit : un bloc qu'on creuse d'un côté, une pièce qu'on monte de l'autre."}
     ]
   });

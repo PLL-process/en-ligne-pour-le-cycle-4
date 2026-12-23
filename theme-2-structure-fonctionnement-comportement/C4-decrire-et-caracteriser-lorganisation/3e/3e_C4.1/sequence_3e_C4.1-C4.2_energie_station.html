@@ -3944,6 +3944,7 @@ body.ms .cac-reserve{--cac-bas:84px}
         <title id="epsnT">La chaîne d'énergie de la station, avec ses deux sources</title>
         <desc id="epsnD">Chaîne horizontale, de gauche à droite. CONVERTIR (panneau solaire), ALIMENTER (régulateur de charge), DISTRIBUER (basculement), ALIMENTER (convertisseur 12 V vers 5 V), puis la carte. Sous le régulateur, STOCKER (batterie 12 V), reliée par une double flèche. Sous le basculement, ALIMENTER (alimentation secteur), qui lui envoie l'énergie du secteur. Les flèches où passe l'énergie sont pleines et orange ; les autres sont en pointillés gris. Unités : V (volts).</desc>
         <style>
+          #act1-nuit .ep-question-ecrite[hidden],#ep-station-nuit-attente[hidden],#epsnRetenir[hidden]{display:none!important}
           #ep-station-nuit .bl{fill:#0f2346;stroke:#f5c451;stroke-width:2}
           #ep-station-nuit .fn{fill:#f5c451;font:700 17px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
           #ep-station-nuit .co{fill:#e4eaf5;font:14px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
@@ -4022,6 +4023,7 @@ body.ms .cac-reserve{--cac-bas:84px}
     <input type="hidden" id="ep-station-nuit-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
+  <p id="ep-station-nuit-attente" hidden role="status" style="margin:12px 0">🔎 Termine les trois essais pour découvrir la question écrite.</p>
   <div class="ep-question-ecrite" data-ep="ep-station-nuit">
     <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cbe9f937125" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel des trois essais : nuit et secteur disponible ; nuit et secteur coupé ; nuit et secteur revenu.
     <br>Il fait nuit dans les trois essais, et la carte reste allumée.
@@ -4046,7 +4048,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       <p><b>Phrase à recopier :</b> « La batterie ne se décharge que lorsque le basculement la choisit : quand le secteur est coupé et que le panneau ne produit pas. »</p>
     </details>
   </div><!-- /ep-question-ecrite -->
-  <div class="retenir"><b>🧠 À retenir :</b> une chaîne d'énergie peut avoir plusieurs sources. Le bloc DISTRIBUER choisit laquelle alimente l'objet. Un appareil peut rester allumé alors que sa source a changé.</div>
+  <div class="retenir" id="epsnRetenir"><b>🧠 À retenir :</b> une chaîne d'énergie peut avoir plusieurs sources. Le bloc DISTRIBUER choisit laquelle alimente l'objet. Un appareil peut rester allumé alors que sa source a changé.</div>
 </div>
 <script>
 (function () {
@@ -4056,9 +4058,13 @@ body.ms .cac-reserve{--cac-bas:84px}
   function fleche(id, on) { var e = $(id); e.setAttribute("class", "f " + (on ? "on" : "off")); }
   var SOURCES = {secteur: "le secteur", panneau: "le panneau solaire", batterie: "la batterie"};
   EssaiPredit(f, {
-    depart: {jour: true, secteur: true, src: "secteur", reserve: 100},
-    imprimer: {jour: false, secteur: false, src: "batterie", trajet: 4, reserve: 97},
+    depart: {jour: true, secteur: true, src: "secteur", reserve: 100, reponseEcrite: false},
+    imprimer: {jour: false, secteur: false, src: "batterie", trajet: 4, reserve: 97, reponseEcrite: true},
     appliquer: function (s) {
+      var montre = s.reponseEcrite === true;
+      document.querySelector('.ep-question-ecrite[data-ep="ep-station-nuit"]').hidden = !montre;
+      $("ep-station-nuit-attente").hidden = montre;
+      $("epsnRetenir").hidden = !montre;
       var t = typeof s.trajet === "number" ? s.trajet : 4, bat = s.src === "batterie";
       $("epsnSoleil").setAttribute("class", s.jour ? "" : "cache");
       $("epsnLune").setAttribute("class", s.jour ? "cache" : "");
@@ -4099,6 +4105,7 @@ body.ms .cac-reserve{--cac-bas:84px}
          {etat: {secteur: true}, voir: [400, 620], texte: "Le secteur revient : son entrée passe en orange."},
          {etat: {src: "secteur"}, voir: [300, 620], texte: "Le basculement repasse sur le secteur. Le chemin qui partait de la batterie s'éteint."},
          {etat: {}, voir: [180, 400], texte: "La réserve s'arrête à 97 % : la batterie ne se décharge plus. La carte, elle, n'a jamais cessé d'être allumée."}],
+       final: {reponseEcrite: true},
        constat: "Le trajet a encore changé, la carte non. La batterie garde ce qui lui reste pour la prochaine coupure.",
        regarde: "Compare la réserve à la fin de l'essai 2 et à la fin de l'essai 3."}
     ]
@@ -4228,9 +4235,10 @@ body.ms .cac-reserve{--cac-bas:84px}
   <figure class="ep" id="ep-station-batteries">
     <figcaption class="ep-titre">🔬 Deux batteries, une horloge accélérée</figcaption>
     <div class="ep-scene">
+      <p class="epsb-convention" style="margin:0 0 8px;font-size:.95em">La puissance affichée est celle de la station à l’instant indiqué, après un éventuel arrêt. L’énergie est le total fourni depuis le départ.</p>
       <p class="epsb-horloge" id="epsbHorloge">⏱ Temps écoulé : 2 h 00</p>
       <div class="epsb-cartes">
-        <p class="epsb-carte epsb-a"><b>🔋 A — station de 6 W</b><br><span id="epsbPA">puissance : 6 W</span><br><span id="epsbEA">énergie fournie : 12 Wh</span></p>
+        <p class="epsb-carte epsb-a"><b>🔋 A — station de 6 W</b><br><span id="epsbPA">puissance : 0 W (fin d’essai)</span><br><span id="epsbEA">énergie fournie : 12 Wh</span></p>
         <p class="epsb-carte epsb-b"><b>🔋 B — station de 12 W</b><br><span id="epsbPB">puissance : 0 W (arrêtée)</span><br><span id="epsbEB">énergie fournie : 12 Wh</span></p>
       </div>
       <svg viewBox="0 0 360 250" role="img" aria-labelledby="epsbT epsbD" data-loupe="non">
@@ -4261,6 +4269,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       </svg>
       <style>
         #ep-station-batteries .ep-scene{max-width:520px}
+        #act2-batteries .ep-question-ecrite[hidden],#epsbAttente[hidden]{display:none!important}
         #ep-station-batteries .epsb-horloge{margin:0 0 6px;text-align:center;font-weight:700;color:var(--hl,#61dafb)}
         #ep-station-batteries .epsb-cartes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
         #ep-station-batteries .epsb-carte{flex:1 1 180px;margin:0;padding:8px 10px;border:1.5px solid #ffb454;border-radius:10px;background:var(--panel,#0d2347)}
@@ -4272,6 +4281,7 @@ body.ms .cac-reserve{--cac-bas:84px}
     <input type="hidden" id="ep-station-batteries-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
+  <p id="epsbAttente" hidden role="status" style="margin:12px 0">🔎 Termine les deux essais pour découvrir la question écrite.</p>
   <div class="ep-question-ecrite" data-ep="ep-station-batteries">
     <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cdc0ee05278" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel : A consomme 6 W pendant 2 h ; B consomme 12 W pendant 1 h, puis s'arrête.
     <br>Au bout de 2 h, les deux batteries ont fourni la même énergie.
@@ -4280,7 +4290,7 @@ body.ms .cac-reserve{--cac-bas:84px}
     <textarea id="ep-station-batteries-rep" rows="4" data-save="1"></textarea>
     <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
       <p>Le niveau attendu est <b>exactement le même</b> : on retire l'obstacle de la rédaction, pas l'exigence.</p>
-      <ul><li>« A a fourni ____ W × ____ h = ____ Wh ; B a fourni ____ W × ____ h = ____ Wh. »</li><li>« La quantité d'énergie est ____. »</li><li>« B se vide ____ fois plus vite, parce que sa puissance est ____. »</li></ul></details>
+      <ul><li>« A a fourni ____ W × ____ h = ____ Wh ; B a fourni ____ W × ____ h = ____ Wh. »</li><li>« La quantité d'énergie est ____. »</li><li>« B fournit de l’énergie ____ fois plus vite que A pendant la première heure, parce que sa puissance est ____. »</li></ul></details>
     <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>Sur le graphique, regarde la pente de chaque courbe pendant la première heure : laquelle monte le plus vite&nbsp;?</p></details>
     <details class="aide aide2"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. Calcule l'énergie de A : puissance × durée = … W × … h = … Wh.
     <br>2. Calcule l'énergie de B de la même façon.
@@ -4290,9 +4300,10 @@ body.ms .cac-reserve{--cac-bas:84px}
       <p>A : 6 W × 2 h = <b>12 Wh</b>.
       <br>B : 12 W × 1 h = <b>12 Wh</b>, puis plus rien.</p>
       <p>La <b>quantité</b> d'énergie est la même : 12 Wh. C'est ce que mesure l'énergie.</p>
-      <p>La <b>vitesse</b> est différente : B tire 12 W, deux fois plus que A. Elle se décharge deux fois plus vite, mais pendant deux fois moins longtemps. C'est ce que mesure la puissance.</p>
+      <p>La <b>vitesse</b> est différente : B tire 12 W, deux fois plus que A. Pendant la première heure, B fournit deux fois plus d’énergie par heure que A. Elle fonctionne deux fois moins longtemps dans cet essai. C'est ce que mesure la puissance.</p>
       <p>Sur le graphique : la courbe de B monte deux fois plus vite, puis devient plate quand la station s'arrête.</p>
-      <p><b>Phrase à recopier :</b> « La puissance (en W) dit à quelle vitesse la batterie se vide ; l'énergie (en Wh) dit combien elle a donné. »</p>
+      <p>On compare l’énergie fournie aux stations, pas la capacité des batteries : rien ne permet de conclure qu’elles sont vides.</p>
+      <p><b>Phrase à recopier :</b> « La puissance (en W) indique à quelle vitesse l’énergie est fournie ; l’énergie (en Wh) indique la quantité fournie. »</p>
     </details>
   </div><!-- /ep-question-ecrite -->
 </div>
@@ -4316,23 +4327,26 @@ body.ms .cac-reserve{--cac-bas:84px}
       $("epsbLB").setAttribute("x", Math.min(X(t) + 6, 340)); $("epsbLB").setAttribute("y", Y(eB(t)) - 8);
       $("epsbLA").style.display = $("epsbLB").style.display = t > 0 ? "" : "none";
       $("epsbHorloge").textContent = "⏱ Temps écoulé : " + hm(t);
-      $("epsbPB").textContent = t > 1 ? "puissance : 0 W (arrêtée)" : "puissance : 12 W";
+      $("epsbPA").textContent = t >= 2 ? "puissance : 0 W (fin d’essai)" : "puissance : 6 W";
+      $("epsbPB").textContent = t >= 1 ? "puissance : 0 W (arrêtée)" : "puissance : 12 W";
       $("epsbEA").textContent = "énergie fournie : " + nb(eA(t)) + " Wh";
       $("epsbEB").textContent = "énergie fournie : " + nb(eB(t)) + " Wh";
+      document.querySelector('.ep-question-ecrite[data-ep="ep-station-batteries"]').hidden = t < 2;
+      $("epsbAttente").hidden = t >= 2;
     },
     essais: [
       {titre: "Essai 1", reglage: "Les deux stations démarrent en même temps. On regarde la première heure.",
        question: "au bout d'1 heure, quelle batterie aura fourni le plus d'énergie ?", choix: ["La batterie A (6 W)", "La batterie B (12 W)", "Les deux autant"], juste: 1,
        etapes: [
          {etat: {t: 0.5}, texte: "30 minutes : A a fourni 3 Wh, B en a fourni 6. La courbe de B monte deux fois plus vite."},
-         {etat: {t: 1}, texte: "1 heure : A a fourni 6 Wh, B en a fourni 12. B a tiré une puissance deux fois plus grande."}],
-       constat: "Pendant la première heure, B se vide deux fois plus vite que A : 12 W contre 6 W."},
+         {etat: {t: 1}, texte: "1 heure : A a fourni 6 Wh, B en a fourni 12. B a tiré une puissance deux fois plus grande pendant cette heure et vient de s’arrêter."}],
+       constat: "Pendant la première heure, B fournit de l’énergie deux fois plus vite que A : 12 W contre 6 W."},
       {titre: "Essai 2", reglage: "La station B s'arrête à 1 heure. A continue jusqu'à 2 heures.",
        question: "au bout de 2 heures, quelle batterie aura fourni le plus d'énergie ?", choix: ["La batterie A (6 W)", "La batterie B (12 W)", "Les deux autant"], juste: 2,
        etapes: [
          {etat: {t: 1.5}, texte: "1 h 30 : B est arrêtée, sa courbe devient plate à 12 Wh. A continue de monter : 9 Wh."},
          {etat: {t: 2}, texte: "2 heures : A a fourni 12 Wh, B aussi. Les deux courbes arrivent à la même hauteur, par deux chemins différents."}],
-       constat: "Même quantité d'énergie, 12 Wh, mais pas à la même vitesse : B a tout donné en 1 heure, A en 2 heures.",
+       constat: "Même quantité d’énergie fournie, 12 Wh : B l’a fournie en 1 heure, A en 2 heures. La capacité totale des batteries et l’énergie qui leur reste ne sont pas indiquées.",
        regarde: "Lis la hauteur des deux courbes tout à droite, à 2 h."}
     ]
   });

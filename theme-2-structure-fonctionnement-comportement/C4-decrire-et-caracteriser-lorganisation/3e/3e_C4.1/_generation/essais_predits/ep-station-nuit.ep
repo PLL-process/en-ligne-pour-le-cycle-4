@@ -11,6 +11,7 @@
         <title id="epsnT">La chaîne d'énergie de la station, avec ses deux sources</title>
         <desc id="epsnD">Chaîne horizontale, de gauche à droite. CONVERTIR (panneau solaire), ALIMENTER (régulateur de charge), DISTRIBUER (basculement), ALIMENTER (convertisseur 12 V vers 5 V), puis la carte. Sous le régulateur, STOCKER (batterie 12 V), reliée par une double flèche. Sous le basculement, ALIMENTER (alimentation secteur), qui lui envoie l'énergie du secteur. Les flèches où passe l'énergie sont pleines et orange ; les autres sont en pointillés gris. Unités : V (volts).</desc>
         <style>
+          #act1-nuit .ep-question-ecrite[hidden],#ep-station-nuit-attente[hidden],#epsnRetenir[hidden]{display:none!important}
           #ep-station-nuit .bl{fill:#0f2346;stroke:#f5c451;stroke-width:2}
           #ep-station-nuit .fn{fill:#f5c451;font:700 17px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
           #ep-station-nuit .co{fill:#e4eaf5;font:14px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
@@ -89,6 +90,7 @@
     <input type="hidden" id="ep-station-nuit-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
+  <p id="ep-station-nuit-attente" hidden role="status" style="margin:12px 0">🔎 Termine les trois essais pour découvrir la question écrite.</p>
   <div class="ep-question-ecrite" data-ep="ep-station-nuit">
     <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel des trois essais : nuit et secteur disponible ; nuit et secteur coupé ; nuit et secteur revenu.
     <br>Il fait nuit dans les trois essais, et la carte reste allumée.
@@ -113,7 +115,7 @@
       <p><b>Phrase à recopier :</b> « La batterie ne se décharge que lorsque le basculement la choisit : quand le secteur est coupé et que le panneau ne produit pas. »</p>
     </details>
   </div><!-- /ep-question-ecrite -->
-  <div class="retenir"><b>🧠 À retenir :</b> une chaîne d'énergie peut avoir plusieurs sources. Le bloc DISTRIBUER choisit laquelle alimente l'objet. Un appareil peut rester allumé alors que sa source a changé.</div>
+  <div class="retenir" id="epsnRetenir"><b>🧠 À retenir :</b> une chaîne d'énergie peut avoir plusieurs sources. Le bloc DISTRIBUER choisit laquelle alimente l'objet. Un appareil peut rester allumé alors que sa source a changé.</div>
 </div>
 <script>
 (function () {
@@ -123,9 +125,13 @@
   function fleche(id, on) { var e = $(id); e.setAttribute("class", "f " + (on ? "on" : "off")); }
   var SOURCES = {secteur: "le secteur", panneau: "le panneau solaire", batterie: "la batterie"};
   EssaiPredit(f, {
-    depart: {jour: true, secteur: true, src: "secteur", reserve: 100},
-    imprimer: {jour: false, secteur: false, src: "batterie", trajet: 4, reserve: 97},
+    depart: {jour: true, secteur: true, src: "secteur", reserve: 100, reponseEcrite: false},
+    imprimer: {jour: false, secteur: false, src: "batterie", trajet: 4, reserve: 97, reponseEcrite: true},
     appliquer: function (s) {
+      var montre = s.reponseEcrite === true;
+      document.querySelector('.ep-question-ecrite[data-ep="ep-station-nuit"]').hidden = !montre;
+      $("ep-station-nuit-attente").hidden = montre;
+      $("epsnRetenir").hidden = !montre;
       var t = typeof s.trajet === "number" ? s.trajet : 4, bat = s.src === "batterie";
       $("epsnSoleil").setAttribute("class", s.jour ? "" : "cache");
       $("epsnLune").setAttribute("class", s.jour ? "cache" : "");
@@ -166,6 +172,7 @@
          {etat: {secteur: true}, voir: [400, 620], texte: "Le secteur revient : son entrée passe en orange."},
          {etat: {src: "secteur"}, voir: [300, 620], texte: "Le basculement repasse sur le secteur. Le chemin qui partait de la batterie s'éteint."},
          {etat: {}, voir: [180, 400], texte: "La réserve s'arrête à 97 % : la batterie ne se décharge plus. La carte, elle, n'a jamais cessé d'être allumée."}],
+       final: {reponseEcrite: true},
        constat: "Le trajet a encore changé, la carte non. La batterie garde ce qui lui reste pour la prochaine coupure.",
        regarde: "Compare la réserve à la fin de l'essai 2 et à la fin de l'essai 3."}
     ]
