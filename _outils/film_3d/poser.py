@@ -152,10 +152,14 @@ def medias(dossier, s, R):
     shutil.rmtree(lot / "_generation" / ("voix_objet3d_" + s["objet"]), ignore_errors=True); credit(lot, N, s)
 
 
+def ligne(s):
+    """ce que SOURCES_MEDIAS.md dit du film (cinq colonnes)"""
+    N = noms(s)[1]; return "| `%s` · `.mp4` · `.fr.vtt` ; `%s` (affiche = dernière image, n°176) ; `%s` (la bande d'images) | Le film « Comment ça marche ? » : %s. Voix, bruits de l'objet, mots sous le film, arrêt « Que va-t-il se passer ? » ; numéros touchables (n°392) | Création originale de ce dépôt : modèle, mouvements et caméra écrits en code (`_outils/film_3d/films/%s/`), mis en scène avec three.js 0.180.0 (licence MIT, absent de la page), images calculées avec Blender Cycles ; %s (liens et auteurs : `_outils/film_3d/SOURCES_MEDIAS.md`) ; bruits calculés (`_outils/film_3d/bruitage.py`), aucun son emprunté ; voix de synthèse « %s » (ElevenLabs, par vidIQ), choisie par Pascal le 23/12/2026 | Images et bruits : CC0, comme les images du dépôt ; voix : fabriquée pour ce site avec le compte vidIQ de Pascal, dont les conditions en permettent la publication sans crédit obligatoire |" % (N["webm"], N["affiche"], N["bande"], s["resume"], s["objet"], emprunts(REPERTOIRE(s)), json.loads((REPERTOIRE(s) / "temps.json").read_text(encoding="utf-8")).get("narrateur", "?"))
+
+
 def credit(lot, N, s):
     """la ligne du film dans SOURCES_MEDIAS.md, à la place de celle de l'ancien film (ou de la sienne, si elle existe déjà)"""
-    p = lot / "SOURCES_MEDIAS.md"; t = p.read_text(encoding="utf-8"); n = s["objet"] + "_fonctionnement"
-    neuf = "| `%s` · `.mp4` · `.fr.vtt` ; `%s` (affiche = dernière image, n°176) ; `%s` (la bande d'images) | Le film « Comment ça marche ? » : %s. Voix, bruits de l'objet, mots sous le film, arrêt « Que va-t-il se passer ? » ; numéros touchables (n°392) | Création originale de ce dépôt : modèle, mouvements et caméra écrits en code (`_outils/film_3d/films/%s/`), mis en scène avec three.js 0.180.0 (licence MIT, absent de la page), images calculées avec Blender Cycles ; %s (liens et auteurs : `_outils/film_3d/SOURCES_MEDIAS.md`) ; bruits calculés (`_outils/film_3d/bruitage.py`), aucun son emprunté ; voix de synthèse « %s » (ElevenLabs, par vidIQ), choisie par Pascal le 23/12/2026 | Images et bruits : CC0, comme les images du dépôt ; voix : fabriquée pour ce site avec le compte vidIQ de Pascal, dont les conditions en permettent la publication sans crédit obligatoire |" % (N["webm"], N["affiche"], N["bande"], s["resume"], s["objet"], emprunts(REPERTOIRE(s)), json.loads((REPERTOIRE(s) / "temps.json").read_text(encoding="utf-8")).get("narrateur", "?"))
+    p = lot / "SOURCES_MEDIAS.md"; t = p.read_text(encoding="utf-8"); n = s["objet"] + "_fonctionnement"; neuf = ligne(s)
     r = re.compile(r"^\| `Films/(?:%s_pieces\.mp4|%s\.webm)`.*$" % (re.escape(s["objet"]), re.escape(n)), re.M)
     if r.search(t): p.write_text(r.sub(lambda _: neuf, t, count=1), encoding="utf-8"); return
     m = re.search(r"^\| `Films/%s_fonctionnement\.webm`.*\n" % re.escape(s.get("images_de", "?")), t, re.M)            # le même film sans numéros : à la suite de l'autre
