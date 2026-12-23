@@ -47661,6 +47661,12 @@ Reste : 0 correction sans raison, 4 logiciels non guidés (captures à prendre s
 1 000 px, sans débordement à 390 px. Pas vérifié : en classe, avec des élèves.
 
 
+### 23/12/2026 — Sentinelle : accès directs aux nouvelles méthodes Filius et draw.io, suite #1517
+
+Contrôle indépendant de #1517 : sept HTML, deux montages Filius et les ressources pertinentes téléchargées concordent octet pour octet avec Pages (44/44 fichiers présents ; deux anciens audios retirés à la source). Chrome a reproduit cinq nouveaux titres recouverts par le rail Mission : Filius ping 62,0/99,6 px, deux réseaux 57,8/99,6 ; draw.io chaîne 79,0/158,0, algorigramme 56,2/140,1, export 55,8/102,0. Correction ciblée : ajouter les deux identifiants Filius à la liste locale déjà éprouvée (Packet Tracer conservé) ; sur Book Train, rattrapage limité aux trois identifiants draw.io après chargement, en mesurant le bandeau, sans reprendre la main après geste élève. Aucune modification de question, capture, fichier logiciel, voix ou moteur partagé.
+
+Recette : Chrome prévisualisation exacte nouveau code : Filius 139,0/99,6 et 152,1/99,6, Packet Tracer 144,3/99,6 ; draw.io 211,8/158,0, 194,2/140,1 et 152,8/102,0. 37 instances d'images chargées dans les méthodes (dont deux à la demande après défilement, et quatre de la méthode Packet Tracer préservée), 42 scénarios VM, égalité octet à octet hors liste et script ajoutés. Pas d'essai natif supplémentaire des logiciels ni de test tablette physique. 
+
 ### 22/12/2026 — Sentinelle : accès direct aux méthodes réseau, sans titre masqué
 
 Après la recette du lien IP de la Salle techno (#1511), les 12 autres ancres de méthode des six séquences réseau C4 ont été examinées sur le site en Chrome. Plusieurs titres et premiers gestes étaient recouverts par le rail Mission, notamment la méthode d'adresse fixe SOS serre (haut à 63,9 px), le ping du jardin, du lampadaire, de Sainte-Luce, et le routage du Pont numérique. Le ping Salle techno était partiellement visible sur les côtés mais son titre et sa première étape étaient effectivement coupés. La méthode ping de la serre pouvait déjà être visible selon le chargement. Les 13 ancres explicites (dont IP déjà corrigée) bénéficient maintenant de la même mesure des en-têtes visibles, avec rattrapage unique après chargement et annulation si l'élève a interagi. Aucune modification du moteur commun, du dessin, des captures, des consignes, des réponses ni des barèmes. Aucun autre lien n'est volontairement recadré.
@@ -47685,6 +47691,10 @@ Recette Chrome : ancienne réponse B sélectionnée et 3 étoiles retrouvées av
 Avant : les liens directs ouvrir CSV et trier-filtrer choisissaient les bons écrans (3/8 et 4/8), mais leurs titres se plaçaient à 64,4 et 64,0 px sous le rail qui se terminait à 100,6 px. Après : un rattrapage local unique, après Mission et le chargement, mesure le bandeau et s'arrête si l'élève a déjà interagi ; une nouvelle ancre invalide le déplacement ancien. Aucune modification du bloc généré Mission, des consignes, données, captures, formules ni réponses.
 
 Recette Chrome avant/après : 111,4 et 111,0 px sous rail 100,6 px ; les quatre instances de captures chargées. À 390 px en iframe de test uniquement, titre ouvrir CSV à 154,7 sous rail 144,6, contenu 375 px sans défilement horizontal. Page complète, changement d'ancre vers trier-filtrer, titre à 38,9 px et navigation non fixe. 14 scénarios VM, syntaxe JS et égalité stricte du HTML hors bloc ajouté. Les captures déjà existantes montrent d'autres fichiers de classe, identifiés dans leurs légendes ; pas de prétention à une nouvelle prise de Calc, absent ici. Pas de test tablette physique ou impression.
+
+### 23/12/2026 — Sentinelle : accès direct Vittascience, station C9.2 page 3, suite #1517
+
+Avant : sur le site, le lien direct ouvre le bon écran, mais place la méthode au-dessus du bas du rail Mission (63,7/99,6 px). Après : rattrapage local unique au chargement, limité à l'identifiant méthode, sans reprendre le contrôle après un geste de l'élève. Chrome prévisualisation exacte : cible 154,7/99,6 px, 7/7 captures chargées. Sept scénarios VM ; HTML identique hors ajout du script local. Aucun changement de programme, question, correction, fichier logiciel, voix ni moteur commun. Pas de test natif Vittascience supplémentaire ni de tablette physique.
 
 ### 22/12/2026 — Sentinelle : méthode MIN/MAX, station d'alerte 3e C4.3
 
