@@ -75,7 +75,7 @@ entoure souligne écris ecris note rédige redige explique justifie décris decr
 calcule mesure relève releve vérifie verifie teste essaie lance ouvre clique touche glisse place déplace deplace
 dessine trace schématise schematise construis modifie corrige ajoute supprime remplace enregistre télécharge telecharge
 imprime prévois prevois prédis predis réponds reponds présente presente propose recopie reformule résume resume
-branche câble cable programme simule démarre demarre appuie sélectionne selectionne saisis tape copie colle
+branche câble cable simule démarre demarre appuie sélectionne selectionne saisis tape copie colle
 trouve cherche exécute execute reporte tranche prouve indique donne retrouve remets remplis entre""".split())
 CONNECTEURS = ["donc", "car", "parce que", "parce qu", "alors", "sinon", "mais", "pourtant", "c'est pourquoi",
                "c’est pourquoi", "puisque", "puisqu", "si"]

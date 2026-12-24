@@ -48338,3 +48338,42 @@ fonction retirés ; 0,7 % du texte en relief codé ; 0 écart au contrôle ; 22 
 ### 24/12/2026 — Sentinelle : alignement des exports 5e de Chengdu après #1573 (transversal, n°5)
 
 Les deux outils existants `_outils/export_moodle_xml.mjs` et `_outils/catalogue/banque_parcours.mjs` ont été exécutés sur une arborescence isolée contenant exactement le QCM Chengdu mis à jour, les quatre SVG requis et le catalogue existant. Les 30 questions de Chengdu ont été régénérées ; comparaison par identifiant stable avec chaque banque 5e complète : seules q01 et q27–q30 diffèrent (énoncé/explications, alt et SVG embarqué), les 575 autres sur 580 restent octet pour octet identiques. Pour la banque de révision, l'index du QCM et les 30 rangs d'origine sont conservés ; la clé locale, les propositions, les bonnes réponses et les catégories ne changent pas. XML relu par ElementTree, JS exécuté dans un contexte isolé et comparé structurellement. Aucun import Éléa réel effectué et aucun moteur commun modifié ; publication après fusion manuelle selon règle d'or n°5.
+
+### 24/12/2026 — Claude : mots en relief, les trois séquences pilotes (n°398, en essai)
+
+**La demande.** Pascal, 24/12 : « une revue et un audit générale des séquences des trois thèmes », carte blanche, fusions comprises. L'audit est fusionné (#1571).
+La revue commence par une séquence de 3e par thème, celles qui ont le plus de vocabulaire.
+
+| Séquence | PR | Notions | Liens logiques | Vigilances | Verbes de consigne | « À retenir » à mots cachés | Gras retirés |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `3e_C9.1` Variables et types (thème 3) | #1572 | 18 | 0 | 6 | 19 | 5 | 6 |
+| `3e_C6.1` Programmer l'alerte (thème 2) | #1574 | 12 | 0 | 6 | 17 | 5 | 6 |
+| `3e_C1.1` Robots et drones face aux feux (thème 1) | #1576 | 8 | 1 | 7 | 8 | 5 | 6 |
+
+**Ce qui est pareil dans les trois.** Aucun mot du texte ne change (l'outil compare et refuse d'écrire sinon). Chaque notion s'ouvre sur la définition du
+vocabulaire du lot. Le contrôle ne relève aucun écart. Les contrôles, les poseurs et les bancs du lot, rejoués avant et après sur la page (48 par séquence),
+donnent les mêmes résultats. Au doigt, à 390 px : la définition s'ouvre près du mot, passe au-dessus des barres du mode mission, se ferme par « Suivant ».
+
+**Ce que les pilotes ont appris** (écrit dans le skill)
+- La carte « Avant de commencer » est posée par un outil d'après ses données : la coder à la main la rendait « à reposer ». L'outil l'écarte désormais.
+- Quand la première rencontre d'une notion et son « À retenir » sont dans le même écran, c'est l'encadré qui reçoit le code : il porte les mots cachés.
+- Une notion sans définition propre reste en gras, sans code. Dans `3e_C6.1`, huit sont dans ce cas ; deux (« valeurs frontières », « non-régression ») sont des
+  notions du QCM dont le lexique ne donne que l'« à retenir », qui n'est pas une définition.
+- Les liens logiques sont presque absents des « À retenir » : un seul sur trois séquences. Le raisonnement est dans les corrections, que des outils posent.
+- Les consignes de `3e_C1.1` ne portent pas la classe `consigne` : seules ses quatre reprises ont reçu leurs verbes.
+
+**Décisions prises sur la carte blanche du 05/12/2026**
+1. **Les vagues attendent un passage en classe.** Le skill le prévoit (« pilote, essai en classe, puis les vagues »), et la règle est en essai. Les trois pilotes sont
+   en ligne pour la rentrée ; 57 séquences restent, dans l'ordre du suivi. Se défait en lançant la vague suivante.
+2. **Un groupe « Mots en relief : les trois séquences pilotes » dans l'accès rapide de l'index**, pour les trouver d'un geste.
+3. **Une entrée ajoutée au vocabulaire de `3e_C6.1`** : « constante nommée », tirée de l'« À retenir » de l'activité 3 ; lexique régénéré.
+
+**Ce qui attend, et pourquoi** (`docs/chantiers/SUIVI_RELIEF.md`)
+- 25 séquences sans vocabulaire : `lexique-sequence` d'abord.
+- L'« à retenir » d'une notion de QCM sert de définition dans le lexique : à trancher par Pascal (écrire une vraie définition change la règle « un mot, une seule définition »
+  pour ces mots, ou bien on réécrit l'« à retenir »).
+- Les liens logiques des corrections : dans les sources des blocs de la n°394, un chantier à part.
+- L'essai voisin de l'autre session (PR #1563, classes `mr-`, « Je me teste ») : à fermer ou à convertir, par elle ou par Pascal.
+
+**Pas vérifié** : l'effet sur des élèves ; Safari ; un vrai téléphone ; un lecteur d'écran.
+

@@ -197,3 +197,9 @@ Le suivi, séquence par séquence : `docs/chantiers/SUIVI_RELIEF.md`.
 - **Le texte fabriqué par un script** (corrections écrites par `const QUESTIONS`, QCM) n'est pas lu.
 - **Les capitales** : compte approché (mots de quatre lettres et plus, tout en capitales, hors une liste de sigles).
 - **L'effet sur l'apprentissage.** Ce que la recherche établit et n'établit pas : `.claude/skills/mots-en-relief/references/recherche.md`.
+
+## Depuis l'audit (24/12/2026, soir)
+
+Trois séquences pilotes sont en ligne, une par thème : `3e_C9.1` (#1572), `3e_C6.1` (#1574), `3e_C1.1` (#1576). Leurs chiffres et
+ce qu'elles ont appris sont au journal du 24/12/2026 et dans le skill. Les 57 autres attendent un passage en classe.
+

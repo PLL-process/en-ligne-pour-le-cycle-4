@@ -151,6 +151,12 @@ def verbe_de_consigne_et_mot_ordinaire():
 
 
 @cas
+def un_nom_qui_ressemble_a_un_verbe_n_est_pas_une_consigne():
+    # 24/12/2026, 3e_C6.1 : « tout se joue dans le programme » sortait en consigne
+    assert fil('<div class="consigne">Ici, tout se joue dans le <b>programme</b> de la station.</div>') == [("programme", "?")]
+
+
+@cas
 def libelle_de_logiciel_et_citation_restent():
     r = fil("<p>Dans le menu du haut, clique <b>Fichier</b> puis <b>« ▶ Étape suivante »</b> et <b>▶ Exécuter</b>.</p>")
     assert [p for _, p in r] == ["=", "=", "="], r

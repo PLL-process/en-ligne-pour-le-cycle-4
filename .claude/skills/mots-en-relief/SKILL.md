@@ -115,7 +115,7 @@ qu'il faut trier (`references/cas-par-page.md`, section 8).
 - **Relief éteint.** `data-relief-zone="aucun"` sur une zone (évaluation, sujet blanc) : même texte, aucun relief.
   `data-relief-zone="allege"` retire seulement les liens logiques.
 
-Exemple à ouvrir : la séquence pilote `3e_C9.1` (thème 3), reprise le 24/12/2026.
+Exemples à ouvrir : les trois séquences pilotes, reprises le 24/12/2026 — `3e_C9.1` (thème 3), `3e_C6.1` (thème 2), `3e_C1.1` (thème 1).
 
 Cas particuliers — QCM, correction, synthèse, bête à cornes, cahier des charges, code, schémas, reprise d'une
 page qui a déjà beaucoup de gras : `references/cas-par-page.md`.
@@ -143,10 +143,30 @@ python3 _outils/relief/controle_relief.py <page.html> --strict --detail
   `python3 _outils/voix_consignes/poser.py --verifier <page>` le confirme.
 - Garder la ligne de commande dans la description de la PR : elle dit chaque décision, et se rejoue.
 
+### Ce que les trois pilotes ont appris (24/12/2026 : `3e_C9.1`, `3e_C6.1`, `3e_C1.1`)
+
+- **La carte « Avant de commencer » ne se touche pas.** Elle est posée par `trois_lignes.py` d'après ses données, sans
+  marqueurs ; son `--verifier` compare la page à l'octet. L'outil l'écarte. Tout bloc écrit par un outil d'après un
+  fichier de données est dans ce cas : rejouer le `--verifier` de chaque poseur avant et après.
+- **Première rencontre et « À retenir » dans le même écran** : le contrôle refuse la même notion deux fois (R5). Coder
+  alors l'encadré « À retenir » — c'est lui qui porte les mots cachés — et laisser la première ligne en gras.
+- **Une notion sans définition propre reste en gras, sans code**, et se note dans le rapport de tests du lot : on ne
+  retire pas le signal sans rien donner à la place. Cas vu : une notion du QCM (« valeur frontière ») dont le lexique ne
+  donne que l'« à retenir », qui n'est pas une définition. `lexique-sequence` d'abord, le relief ensuite.
+- **Le mot écrit n'est pas toujours le mot du lexique** (« rupture » pour « Innovation de rupture ») : ajouter
+  `data-terme="Innovation de rupture"` sur le relief, puis `poser_relief.py --definitions`.
+- **Les liens logiques sont rares dans les « À retenir »** (un seul dans les trois pilotes). Le raisonnement vit dans
+  les corrections, que des outils posent : les coder dans leurs sources est un chantier à part.
+- **Un relief d'une ligne de la source** : un groupe de mots à cheval sur deux lignes ne s'enveloppe pas par l'outil.
+- **Les bancs du lot se jouent depuis son dossier**, les `.py` comme les `.mjs` ; un banc lancé d'ailleurs tombe en
+  panne sans rien dire de la page.
+- **Les gras qu'on garde** : la réponse d'une correction, une aide, un libellé de logiciel ou de fichier, un sigle
+  expliqué dans sa phrase, une question en gras. Ceux qu'on retire : un mot souligné « pour insister » dans un récit.
+
 ## Dans le dépôt
 
 - Outils : `_outils/relief/` — `relief.css`, `relief.js`, `poser_relief.py`, `controle_relief.py`, `proposer_relief.py`,
-  bancs `tests_controle_relief.py` (35 cas) et `tests_proposer_relief.py` (32 cas).
+  bancs `tests_controle_relief.py` (35 cas) et `tests_proposer_relief.py` (34 cas).
 - Règle d'or **n°398, en essai** (journal, 24/12/2026). Audit des 60 séquences : `docs/audits/audit_relief_2026-12-24.md`.
   Suivi, séquence par séquence : `docs/chantiers/SUIVI_RELIEF.md` (engendré par `proposer_relief.py audit … --suivi`).
 - Une séquence par PR (`fable/theme-N/relief-<lot>`), qui ne contient que la page, et le vocabulaire du lot s'il change.
