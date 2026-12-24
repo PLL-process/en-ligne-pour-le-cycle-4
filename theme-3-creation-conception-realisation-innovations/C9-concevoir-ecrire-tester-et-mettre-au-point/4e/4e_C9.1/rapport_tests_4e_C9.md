@@ -386,3 +386,18 @@ Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en cl
 **Un geste à la main, en plus de la vague** : dans la consigne de l'activité 3, « <u>avant</u> de toucher au banc » était
 souligné — la seule mise en relief par soulignement du site, que le contrôle refusait (R11). Le mot dit le piège (écrire
 l'attendu après avoir vu le résultat) : il est codé en vigilance, `<strong data-relief="v">avant</strong>`. Le texte ne change pas.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **368 gras dans le fil du texte.** 341 gardés, dont 157 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **25 retirés** (le mot reste, la balise part) : « écris », « Elles ne comptent pas dans ta progression… », « Le jardin du collège a soif —… », « quelqu'un doit décider », « Ce jardin pourrait être celui de ton… », « valeurs de départ », « mêmes », « mêmes », « hors connexion », « toutes tes manipulations sont tracées », « ton », « compare », « ET vit à l'intérieur du losange », « rien à réécrire », « dessin qui montre l'ordre des étapes d'un… », « est », « son écran affiche », « et », « dans l'atelier », « interrupteur que la carte actionne toute seule », « re-tester dans les mêmes conditions », « en vrai », « en dessin », « re-tester dans les mêmes conditions », « réfutation de chaque mauvaise réponse ».
+- **2 relief(s) codé(s)**, à leur place ou à la place d'une phrase en gras : 2 vigilances (« aucun bloc FIN », « deux sorties »).
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
