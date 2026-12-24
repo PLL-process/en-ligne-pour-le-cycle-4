@@ -212,42 +212,23 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
   .ressource-repli{border-top-color:#666}
 }
 </style>
-<style id="f3d-css">
-/* Les trois freins en 3D (27/11/2026) : films du lot, engendrés par _generation/films_trois_freins/ (Blender).
-   Ils se jouent une fois, quand l'élève le demande (n°175) ; l'affiche est leur dernière image (n°176). */
-.f3d{background:#0a1b3d;border:1px solid #274a8a;border-left:4px solid #61dafb;border-radius:12px;
-  padding:14px 18px;margin:18px 0}
-.f3d-quel{margin:12px 0 0}
-.f3d-choix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 10px;max-width:720px}
-.f3d-choix button{background:#0b1b39;color:#e4eaf5;border:1px solid #2f5695;border-radius:9px;
-  padding:9px 4px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}
-.f3d-choix button[aria-pressed="true"]{background:#1d4e89;border-color:#9bbefc;color:#fff}
-.f3d-choix button[aria-pressed="true"]::before{content:"✓ "}
-.f3d-choix button:focus-visible{outline:3px solid #61dafb;outline-offset:2px}
-.f3d-ecran{margin:0;max-width:720px;background:#071633;border:1px solid #274a8a;border-radius:10px;overflow:hidden}
-.f3d-ecran video{display:block;width:100%;height:auto;aspect-ratio:960/676;cursor:pointer}
-.f3d-outils{margin:10px 0 0}
-.f3d-outils .btn{min-height:44px}
-.f3d-dit{margin:6px 0 0;min-height:1.4em;font-weight:600}
-.f3d-legende{margin-top:12px}
-.f3d-liste{margin:4px 0 0;padding-left:1.7em}
-.f3d-liste li{margin:3px 0}
-.f3d-coupe{margin:8px 0 0}
-.f3d-note{margin:8px 0 0;font-size:.9em;color:#9bbefc}
-.f3d-regarder{margin-top:4px}
-.f3d-regarder ul{margin:4px 0 0;padding-left:1.3em}
-.f3d-regarder li{margin:4px 0}
-.f3d-papier{display:none}
-@media (max-width:520px){.f3d{padding:12px 10px}.f3d-choix button{font-size:.94em}}
+<style id="freins3d-css">
+/* Les trois freins (films réalistes, 24/12/2026) : trois volets engendrés par _outils/film_3d/poser.py ; ici, seulement le cadre du bloc et sa bande imprimée. */
+.freins3d{background:#0a1b3d;border:1px solid #274a8a;border-left:4px solid #61dafb;border-radius:12px;padding:14px 18px;margin:18px 0}
+.freins3d-regarder{margin-top:4px}
+.freins3d-regarder ul{margin:4px 0 0;padding-left:1.3em}
+.freins3d-regarder li{margin:4px 0}
+.freins3d-papier{display:none}
+@media (max-width:520px){.freins3d{padding:12px 10px}}
 @media print{
-  .f3d{background:#fff;border:1px solid #666;border-left:4px solid #111;color:#111;break-inside:avoid;padding:2mm 3mm}
-  .f3d-quel,.f3d-choix,.f3d-ecran,.f3d-outils,.f3d-dit,.f3d-legende,.f3d-regarder,.f3d .ressource-tete,.f3d .ressource-source{display:none!important}
-  .f3d .ressource-titre{color:#111;margin:0 0 1.5mm}
-  .f3d .ressource-titre::after{content:" — en 3D (modèles simplifiés : l'écart entre les pièces est grossi)";font-weight:400}
-  .f3d-papier{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
-  .f3d-papier img{display:block;width:100%;height:auto;border:.3mm solid #999}
-  .f3d-papier p{margin:1mm 0 0;font-size:8pt;line-height:1.3;color:#111}
-  .f3d-mini{margin:0;padding-left:4.5mm;font-size:8pt;line-height:1.25;color:#111;columns:2;column-gap:2mm}
+  .freins3d{background:#fff;border:1px solid #666;border-left:4px solid #111;color:#111;break-inside:avoid;padding:2mm 3mm}
+  .freins3d .f3d-volet,.freins3d-regarder,.freins3d .ressource-tete,.freins3d .ressource-source{display:none!important}
+  .freins3d .ressource-titre{color:#111;margin:0 0 1.5mm}
+  .freins3d .ressource-titre::after{content:" (modèles simplifiés : l'écart entre les pièces est grossi)";font-weight:400}
+  .freins3d-papier{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
+  .freins3d-papier img{display:block;width:100%;height:auto;border:.3mm solid #999}
+  .freins3d-papier p{margin:1mm 0 0;font-size:8pt;line-height:1.3;color:#111}
+  .freins3d-mini{margin:0;padding-left:4.5mm;font-size:8pt;line-height:1.25;color:#111;columns:2;column-gap:2mm}
 }
 </style>
 <!-- fiche-papier v1 : début — la séquence imprimée en fiche d'élève ; source unique : _outils/impression_papier/ (poser.py). Ne pas le modifier dans la page. -->
@@ -2945,182 +2926,201 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   </div>
   <div class="ressource-repli">
     <p class="ressource-etiq">Si la vidéo ne s'ouvre pas</p>
-    <p>Tu peux faire l'activité entière sans elle. <br>Sur un vélo, le tambour est fermé&nbsp;: on ne voit pas l'intérieur. <br>Regarde le film en 3D «&nbsp;Les trois freins, sur la même roue&nbsp;», juste en dessous, et choisis «&nbsp;à tambour&nbsp;».</p>
+    <p>Tu peux faire l'activité entière sans elle. <br>Sur un vélo, le tambour est fermé&nbsp;: on ne voit pas l'intérieur. <br>Juste en dessous, dans «&nbsp;Les trois freins, sur le même vélo&nbsp;», ouvre le film «&nbsp;Le frein à tambour&nbsp;».</p>
   </div>
 </section>
 <!-- /ressource: res-5e-C1-2-tambour -->
-<!-- trois freins en 3D : films du lot (_generation/films_trois_freins/), lisibles sans Internet (n°305) -->
-<section class="f3d" id="freins-3d" aria-labelledby="f3dTitre">
+<!-- trois freins : films réalistes (_outils/film_3d/, freins.js), lisibles sans Internet (n°305) -->
+<section class="freins3d" id="freins-3d" aria-labelledby="freins3dTitre">
   <header class="ressource-tete">
-    <span class="ressource-genre">🎥 Film en 3D</span>
+    <span class="ressource-genre">🎥 Trois films</span>
     <span class="ressource-chip">sans Internet</span>
   </header>
-  <h4 aria-level="3" class="ressource-titre" id="f3dTitre">Les trois freins, sur la même roue</h4>
-  <p class="ressource-source">Un modèle en 3D, écrit pour cette séquence. <br>Il montre la même chose que les trois vidéos, même quand Internet manque.</p>
-  <div class="f3d-regarder">
+  <h4 aria-level="3" class="ressource-titre" id="freins3dTitre">Les trois freins, sur le même vélo</h4>
+  <p class="ressource-source">Trois films, faits pour cette séquence. <br>Ils montrent la même chose que les trois vidéos, même quand Internet manque.</p>
+  <div class="freins3d-regarder">
     <p class="ressource-etiq">Ce qu'il faut regarder</p>
     <ul>
-      <li><b>Dans le rond</b> : cherche <strong>les deux surfaces qui viennent se toucher</strong>.</li>
-      <li><b>Sur la roue entière</b> : à quelle distance de l'axe de la roue le frottement a-t-il lieu&nbsp;?</li>
+      <li><b>Au premier contact</b>, le film s'arrête&nbsp;: cherche <strong>les deux surfaces qui viennent de se toucher</strong>.</li>
+      <li><b>À la fin</b>, sur le vélo entier&nbsp;: à quelle distance de l'axe de la roue le frottement a-t-il lieu&nbsp;?</li>
       <li>Regarde les trois films. <br>Puis range les trois freins, du plus loin de l'axe au plus près.</li>
     </ul>
   </div>
-  <p class="ressource-etiq f3d-quel" id="f3dQuel">Choisis le frein</p>
-  <div class="f3d-choix" role="group" aria-labelledby="f3dQuel">
-    <button type="button" data-frein="patins" aria-pressed="true">à patins</button>
-    <button type="button" data-frein="disque" aria-pressed="false">à disque</button>
-    <button type="button" data-frein="tambour" aria-pressed="false">à tambour</button>
-  </div>
-  <figure class="f3d-ecran">
-    <video id="f3dFilm" controls playsinline preload="none" width="960" height="676"
-      poster="Images/trois-freins_patins_3d.jpg"
-      aria-label="Film de 15 secondes, en 3D, avec la voix et les sous-titres : le frein à patins. La roue avant tourne dans sa fourche. On serre le levier : le câble tire les deux bras du frein, et les deux patins pincent la jante. La roue ralentit, puis s'arrête. La jante devient orange là où les patins ont frotté : tout au bord de la roue, loin de l'axe.">
-      <source src="Films/trois-freins_patins_narre.mp4" type="video/mp4">
-      <source src="Films/trois-freins_patins_narre.webm" type="video/webm">
-      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMzAwIC0tPiAwMDowMDowMy4yOTQKTGEgcm91ZSB0b3VybmUuIE9uIHNlcnJlIGxlIGxldmllciBkZSBmcmVpbi4KCjAwOjAwOjAzLjUwMCAtLT4gMDA6MDA6MDUuMTU3ClJlZ2FyZGUgZGFucyBsZSByb25kLgoKMDA6MDA6MDUuNjAwIC0tPiAwMDowMDowOS43MjIKUXVlbGxlcyBwacOoY2VzIHNlIHRvdWNoZW50ID8gTGEgcm91ZSByYWxlbnRpdCwgcHVpcyBzJ2FycsOqdGUuCgowMDowMDoxMC40MDAgLS0+IDAwOjAwOjEzLjExMQpSZWdhcmRlIG/DuSBsYSByb3VlIGEgY2hhdWZmw6kuCg==" srclang="fr" label="Français" default>
+<!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<link rel="stylesheet" href="../../../../_ressources-communes/film3d/film3d.css">
+<details class="o3d-film f3d-volet" id="frein3d_patins-film-volet" name="freins-3d">
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/frein_patins_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><span>🎬 Le frein à patins <small>Film en 3D, 43 secondes, avec la voix.</small></span></summary>
+  <div class="f3d"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="frein3d_patins-film" controls playsinline preload="none" width="1200" height="844" poster="Images/frein_patins_fonctionnement.jpg"
+      aria-label="Film en 3D de 43 secondes, avec la voix : une cycliste roule ; sa main serre le levier ; le câble glisse dans sa gaine et rapproche les deux bras ; les patins pincent la jante ; la jante chauffe, la roue ralentit et s&#x27;arrête. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/frein_patins_fonctionnement.webm" type="video/webm">
+      <source src="Films/frein_patins_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNTE2IC0tPiAwMDowMDowNS41NTMKVW4gdsOpbG8gbGFuY8OpLCBldCBkZXV4IHBldGl0cyBwYXRpbnMgcG91ciBsJ2FycsOqdGVyLiBDb21tZW50IGZvbnQtaWxzID8KCjAwOjAwOjA2Ljk2OSAtLT4gMDA6MDA6MDkuNjIwClR1IHJvdWxlcy4gVHUgZG9pcyB0J2FycsOqdGVyLgoKMDA6MDA6MTAuNzc5IC0tPiAwMDowMDoxMi4yOTcKVGEgbWFpbiBzZXJyZSBsZSBsZXZpZXIuCgowMDowMDoxMy45NTcgLS0+IDAwOjAwOjE5LjU2MgpMZSBsZXZpZXIgdGlyZSB1biBjw6JibGUgZCdhY2llci4gSWwgZ2xpc3NlIGRhbnMgc2EgZ2FpbmUsIGp1c3F1J8OgIGxhIHJvdWUuCgowMDowMDoyMC44ODMgLS0+IDAwOjAwOjIzLjM0NgpMZSBjw6JibGUgcmFwcHJvY2hlIGxlcyBkZXV4IGJyYXMgZHUgZnJlaW4uCgowMDowMDoyNC44MDUgLS0+IDAwOjAwOjI3LjA2NApSZWdhcmRlIGJpZW4gOiBxdWVsbGVzIHBpw6hjZXMgc2UgdG91Y2hlbnQgPwoKMDA6MDA6MzAuMTI0IC0tPiAwMDowMDozNC40NzIKw4dhIGZyb3R0ZSwgw6dhIGNoYXVmZmUgOiBsYSByb3VlIHJhbGVudGl0LCBwdWlzIHMnYXJyw6p0ZS4KCjAwOjAwOjM2LjAzMiAtLT4gMDA6MDA6MzkuNzU5Ck/DuSBsYSByb3VlIGEtdC1lbGxlIGNoYXVmZsOpIDogbG9pbiBkZSBsJ2F4ZSwgb3UgcHLDqHMgZGUgbCdheGUgPwo=" srclang="fr" label="Français" default>
     </video>
   </figure>
-  <p class="f3d-outils"><button type="button" class="btn" id="f3dJouer">▶ Lancer avec le son (15 secondes)</button>
-    <button type="button" class="btn" id="f3dContact">⏸ Arrêt au premier contact</button></p>
-  <p class="f3d-dit" id="f3dDit" role="status" aria-live="polite"></p>
-  <div class="f3d-legende">
-    <p class="ressource-etiq" id="f3dNom">Frein à patins — les numéros de l'image</p>
-    <ol class="f3d-liste" id="f3dListe">
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="10.48" data-a="13.61"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_patins_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>La main serre</b></button></li>
+      <li><button type="button" data-de="13.66" data-a="20.53"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_patins_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-16.6667%)"></span><b>Le câble tire</b></button></li>
+      <li><button type="button" data-de="20.58" data-a="24.45"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_patins_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><b>Les bras se rapprochent</b></button></li>
+      <li><button type="button" data-de="24.5" data-a="29.77"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_patins_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>Premier contact</b></button></li>
+      <li><button type="button" data-de="29.82" data-a="35.68"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_patins_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-66.6667%)"></span><b>Ça chauffe</b></button></li>
+      <li><button type="button" data-de="35.73" data-a="42.72"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_patins_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-83.3333%)"></span><b>Où a-t-elle chauffé ?</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">ℹ️ L&#x27;écart entre les pièces est grossi, pour qu&#x27;on le voie. L&#x27;énergie du mouvement devient de la chaleur, là où ça frotte. L&#x27;orange montre cet endroit : une vraie jante ne change pas de couleur.</p>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <script type="application/json" class="f3d-donnees">{"voix":[[0.516,5.553,[["Un",0.52],["vélo",0.58],["lancé,",1.06],["et",1.7],["deux",1.94],["petits",2.1],["patins",2.5],["pour",3.06],["l'arrêter.",3.14],["Comment",4.52],["font-ils ?",5.0]]],[6.969,9.62,[["Tu",6.97],["roules.",7.11],["Tu",8.47],["dois",8.71],["t'arrêter.",9.03]]],[10.779,12.297,[["Ta",10.78],["main",10.92],["serre",11.24],["le",11.64],["levier.",11.88]]],[13.957,19.562,[["Le",13.96],["levier",14.02],["tire",14.58],["un",14.9],["câble",15.06],["d'acier.",15.54],["Il",16.97],["glisse",17.21],["dans",17.69],["sa",17.85],["gaine,",18.01],["jusqu'à",18.65],["la",19.21],["roue.",19.37]]],[20.883,23.346,[["Le",20.88],["câble",20.88],["rapproche",21.5],["les",22.14],["deux",22.3],["bras",22.54],["du",22.86],["frein.",23.02]]],[24.805,27.064,[["Regarde",24.8],["bien :",25.18],["quelles",25.59],["pièces",26.06],["se",26.54],["touchent ?",26.71]]],[30.124,34.472,[["Ça",30.12],["frotte,",30.34],["ça",31.14],["chauffe :",31.38],["la",32.1],["roue",32.34],["ralentit,",32.74],["puis",33.54],["s'arrête.",33.86]]],[36.032,39.759,[["Où",36.03],["la",36.03],["roue",36.09],["a-t-elle",36.41],["chauffé :",36.97],["loin",37.69],["de",37.93],["l'axe,",38.01],["ou",38.73],["près",38.89],["de",39.21],["l'axe ?",39.29]]]],"question":{"t":27.57,"titre":"Arrêt au premier contact.","q":"Quelles deux pièces se touchent ? Laquelle tourne avec la roue, laquelle frotte sans tourner ?","c":[]}}</script>
+  </div>
+  <div class="f3d-nums">
+    <p><b>Les numéros de l'image</b></p>
+    <ol class="f3d-liste">
       <li>le levier de frein</li>
       <li>le câble, dans sa gaine (le tube qui le guide)</li>
       <li>les deux bras du frein</li>
       <li>les patins (deux blocs de caoutchouc)</li>
       <li>la jante (le bord de la roue, en métal)</li>
     </ol>
-    <p class="f3d-coupe">🔎 <b>Dans le rond</b>, le frein est vu de près. <br><span id="f3dCoupe">La roue est coupée juste devant les patins, comme une tranche.</span></p>
-    <p class="f3d-note">🔍 <b>Modèle simplifié, en 3D</b> : l'écart entre les pièces est grossi pour qu'on le voie. <br>La roue a moins de rayons qu'une vraie. <br>L'orange montre l'endroit qui chauffe. <br>Pour le frein à disque, ici, un liquide pousse les plaquettes. Le frein à disque du tableau de la séance 2 est mécanique&nbsp;: un câble les serre. Le principe est le même&nbsp;: frotter un disque.</p>
+    <p>🔎 <b>Dans le rond</b> : la roue est coupée juste devant les patins, comme une tranche.</p>
   </div>
-  <!-- les mêmes freins en 2D, dessinés avec Manim (_generation/films_freins_2d/) — chantier « animations uniformes », 20/12/2026 -->
-  <details class="f3d-legende" id="freins-2d">
+  <details class="f3d-jumeau">
     <summary>🎬 Le même frein en 2D, en schéma (15 secondes, avec la voix)</summary>
-    <p>Le frein choisi plus haut, dessiné à plat, avec les mêmes numéros que la légende.</p>
-    <figure class="f3d-ecran">
-      <video id="f2dFilm" controls playsinline preload="none" width="960" height="676"
-        poster="Images/trois-freins_patins_2d.jpg"
-        aria-label="Film de 15 secondes, en 2D, avec la voix et les sous-titres : le frein à patins, dessiné à plat. On serre le levier ; les pièces viennent se toucher ; la roue ralentit puis s'arrête ; l'endroit qui a frotté devient orange. À la fin, les cinq pièces portent leur numéro.">
-        <source src="Films/trois-freins_patins_2d_narre.mp4" type="video/mp4">
+    <figure class="f3d-plat">
+      <video id="frein3d_patins-2d" controls playsinline preload="none" width="960" height="676" poster="Images/trois-freins_patins_2d.jpg"
+        aria-label="Film de 15 secondes, en 2D, avec la voix et les sous-titres : le frein à patins, dessiné à plat. On serre le levier ; les pièces viennent se toucher ; la roue ralentit puis s&#x27;arrête ; l&#x27;endroit qui a frotté devient orange. À la fin, les cinq pièces portent leur numéro.">
         <source src="Films/trois-freins_patins_2d_narre.webm" type="video/webm">
+        <source src="Films/trois-freins_patins_2d_narre.mp4" type="video/mp4">
         <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMzAwIC0tPiAwMDowMDowMy4yOTQKTGEgcm91ZSB0b3VybmUuIE9uIHNlcnJlIGxlIGxldmllciBkZSBmcmVpbi4KCjAwOjAwOjAzLjUwMCAtLT4gMDA6MDA6MDUuMTU3ClJlZ2FyZGUgZGFucyBsZSByb25kLgoKMDA6MDA6MDUuNjAwIC0tPiAwMDowMDowOS43MjIKUXVlbGxlcyBwacOoY2VzIHNlIHRvdWNoZW50ID8gTGEgcm91ZSByYWxlbnRpdCwgcHVpcyBzJ2FycsOqdGUuCgowMDowMDoxMC40MDAgLS0+IDAwOjAwOjEzLjExMQpSZWdhcmRlIG/DuSBsYSByb3VlIGEgY2hhdWZmw6kuCg==" srclang="fr" label="Français" default>
       </video>
     </figure>
   </details>
-  <div class="f3d-papier">
-    <div><img src="Images/trois-freins_patins_3d_impression.jpg" width="720" height="507" data-loupe="non" alt="Le frein à patins en 3D : la roue entière dans sa fourche, et dans un rond le frein vu de près. Les deux patins pincent la jante, tout au bord de la roue."><p><b>Frein à patins</b></p><ol class="f3d-mini"><li>levier</li><li>câble dans sa gaine</li><li>bras du frein</li><li>patins</li><li>jante</li></ol></div>
-    <div><img src="Images/trois-freins_disque_3d_impression.jpg" width="720" height="507" data-loupe="non" alt="Le frein à disque en 3D : la roue entière dans sa fourche, et dans un rond le frein vu de près. Les deux plaquettes de l'étrier pincent le disque, près du centre de la roue."><p><b>Frein à disque</b></p><ol class="f3d-mini"><li>levier</li><li>durite</li><li>étrier</li><li>plaquettes</li><li>disque</li></ol></div>
-    <div><img src="Images/trois-freins_tambour_3d_impression.jpg" width="720" height="507" data-loupe="non" alt="Le frein à tambour en 3D : la roue entière dans sa fourche, et dans un rond le tambour ouvert. Les deux mâchoires s'écartent et frottent dans le tambour, tout près de l'axe de la roue."><p><b>Frein à tambour</b></p><ol class="f3d-mini"><li>levier</li><li>câble dans sa gaine</li><li>came</li><li>mâchoires</li><li>tambour</li></ol></div>
   </div>
-  <script>
-  /* Les trois freins en 3D : un seul lecteur, trois films. Rien n'est demandé au réseau avant le premier « Lancer »
-     (preload="none") ; le film se joue une fois, quand l'élève le demande, et s'arrête sur son image complète. */
-  (function () {
-    var FREINS_3D = {
-      patins: {nom: "Frein à patins",
-        mp4: "Films/trois-freins_patins_narre.mp4", webm: "Films/trois-freins_patins_narre.webm", mp4d: "Films/trois-freins_patins_2d_narre.mp4", webmd: "Films/trois-freins_patins_2d_narre.webm", affiche2d: "Images/trois-freins_patins_2d.jpg",
-        affiche: "Images/trois-freins_patins_3d.jpg",
-        l: ["le levier de frein", "le câble, dans sa gaine (le tube qui le guide)", "les deux bras du frein",
-            "les patins (deux blocs de caoutchouc)", "la jante (le bord de la roue, en métal)"],
-        coupe: "La roue est coupée juste devant les patins, comme une tranche.",
-        d: "La roue avant tourne dans sa fourche. On serre le levier : le câble tire les deux bras du frein, et les deux patins pincent la jante. La roue ralentit, puis s'arrête. La jante devient orange là où les patins ont frotté : tout au bord de la roue, loin de l'axe."},
-      disque: {nom: "Frein à disque",
-        mp4: "Films/trois-freins_disque_narre.mp4", webm: "Films/trois-freins_disque_narre.webm", mp4d: "Films/trois-freins_disque_2d_narre.mp4", webmd: "Films/trois-freins_disque_2d_narre.webm", affiche2d: "Images/trois-freins_disque_2d.jpg",
-        affiche: "Images/trois-freins_disque_3d.jpg",
-        l: ["le levier de frein", "la durite (un tuyau rempli de liquide de frein)", "l'étrier (une pince fixée à la fourche)",
-            "les plaquettes (deux pastilles qui frottent), dans l'étrier", "le disque, fixé au moyeu (le centre de la roue)"],
-        coupe: "L'étrier est vu du dessus, ouvert : le disque passe au milieu.",
-        d: "La roue avant tourne dans sa fourche. On serre le levier : le liquide de la durite pousse les deux plaquettes de l'étrier, et elles pincent le disque. La roue ralentit, puis s'arrête. Le disque devient orange : le frottement a lieu près du centre de la roue."},
-      tambour: {nom: "Frein à tambour",
-        mp4: "Films/trois-freins_tambour_narre.mp4", webm: "Films/trois-freins_tambour_narre.webm", mp4d: "Films/trois-freins_tambour_2d_narre.mp4", webmd: "Films/trois-freins_tambour_2d_narre.webm", affiche2d: "Images/trois-freins_tambour_2d.jpg",
-        affiche: "Images/trois-freins_tambour_3d.jpg",
-        l: ["le levier de frein", "le câble, dans sa gaine (le tube qui le guide)", "la came (une pièce qui tourne et écarte les mâchoires)",
-            "les mâchoires (deux pièces en arc, garnies)", "le tambour, dans le moyeu (le centre de la roue)"],
-        coupe: "Le tambour est ouvert : son couvercle est ôté.",
-        d: "La roue avant tourne dans sa fourche. On serre le levier : le câble tire le levier de came, la came tourne et écarte les deux mâchoires. Elles frottent à l'intérieur du tambour. La roue ralentit, puis s'arrête. Le tambour devient orange : le frottement a lieu tout près de l'axe de la roue."}
-    };
-    var bloc = document.getElementById("freins-3d");
-    if (!bloc) return;
-    /* les sous-titres des films narrés (chantier « animations uniformes », 20/12/2026) : les mêmes quatre phrases pour
-       les trois freins, en 3D comme en 2D ; écrits dans la page pour s'afficher aussi en file:// (copie exacte de
-       Films/trois-freins_narre.fr.vtt) */
-    var PISTE = '<track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMzAwIC0tPiAwMDowMDowMy4yOTQKTGEgcm91ZSB0b3VybmUuIE9uIHNlcnJlIGxlIGxldmllciBkZSBmcmVpbi4KCjAwOjAwOjAzLjUwMCAtLT4gMDA6MDA6MDUuMTU3ClJlZ2FyZGUgZGFucyBsZSByb25kLgoKMDA6MDA6MDUuNjAwIC0tPiAwMDowMDowOS43MjIKUXVlbGxlcyBwacOoY2VzIHNlIHRvdWNoZW50ID8gTGEgcm91ZSByYWxlbnRpdCwgcHVpcyBzJ2FycsOqdGUuCgowMDowMDoxMC40MDAgLS0+IDAwOjAwOjEzLjExMQpSZWdhcmRlIG/DuSBsYSByb3VlIGEgY2hhdWZmw6kuCg==" srclang="fr" label="Français" default>';
-    var film = document.getElementById("f3dFilm"), bouton = document.getElementById("f3dJouer"),
-        liste = document.getElementById("f3dListe"), nom = document.getElementById("f3dNom"),
-        coupe = document.getElementById("f3dCoupe"), choix = bloc.querySelectorAll(".f3d-choix button");
-    function brancher(v) {
-      v.addEventListener("ended", function () { bouton.textContent = "↻ Revoir le film"; });
-    }
-    function montrer(cle) {
-      var f = FREINS_3D[cle];
-      if (!f) return;
-      [].forEach.call(choix, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-frein") === cle ? "true" : "false"); });
-      /* Un lecteur neuf plutôt que load() : Chromium télécharge le film dès load(), même avec preload="none". */
-      film.pause();
-      var neuf = film.cloneNode(false);
-      neuf.setAttribute("poster", f.affiche);
-      neuf.innerHTML = '<source src="' + f.mp4 + '" type="video/mp4"><source src="' + f.webm + '" type="video/webm">' + PISTE;
-      neuf.setAttribute("aria-label", "Film de 15 secondes, en 3D, avec la voix et les sous-titres : le " + f.nom.toLowerCase() + ". " + f.d);
-      /* le même frein en 2D (Manim) suit le choix : un lecteur neuf, rien n'est téléchargé avant « Lancer » */
-      var v2 = document.getElementById("f2dFilm");
-      if (v2) {
-        v2.pause();
-        var n2 = v2.cloneNode(false);
-        n2.setAttribute("poster", f.affiche2d);
-        n2.innerHTML = '<source src="' + f.mp4d + '" type="video/mp4"><source src="' + f.webmd + '" type="video/webm">' + PISTE;
-        n2.setAttribute("aria-label", "Film de 15 secondes, en 2D, avec la voix et les sous-titres : le " + f.nom.toLowerCase() + ", dessiné à plat. On serre le levier ; les pièces viennent se toucher ; la roue ralentit puis s'arrête ; l'endroit qui a frotté devient orange. À la fin, les cinq pièces portent leur numéro.");
-        v2.parentNode.replaceChild(n2, v2);
-      }
-      film.parentNode.replaceChild(neuf, film);
-      film = neuf;
-      brancher(film);
-      nom.textContent = f.nom + " — les numéros de l'image";
-      liste.innerHTML = f.l.map(function (t) { return "<li>" + t + "</li>"; }).join("");
-      coupe.textContent = f.coupe;
-      bouton.textContent = "▶ Lancer avec le son (15 secondes)";
-      arret = false; if (dit) dit.textContent = "";
-    }
-    function lancer() {
-      arret = false; dit.textContent = "";
-      try { film.currentTime = 0; } catch (e) {}
-      var essai = film.play();
-      if (essai && essai.catch) essai.catch(function () {});
-    }
-    /* « Arrêt au premier contact » (audit ChatGPT du 04/12/2026, relu le 05/12) : le film s'arrête à l'image où les
-       pièces se touchent (image 36 sur 108 du rendu, T_CONTACT de _generation/films_trois_freins/generer.py), pour
-       regarder dans le rond, avant que la roue ralentisse. Le bouton dit ce qu'il faut regarder, pas la réponse (n°177). */
-    /* 20/12/2026 : les films narrés sont le rendu ralenti ×3 ; l'image 36 du rendu tombe donc à 35 × 3 / 24 s. */
-    var CONTACT = 35 * 3 / 24, arret = false, dit = document.getElementById("f3dDit"), bContact = document.getElementById("f3dContact");
-    function guetter() {
-      if (!arret) return;
-      if (film.currentTime >= CONTACT || film.ended) {
-        film.pause(); try { film.currentTime = CONTACT; } catch (e) {}
-        arret = false; bouton.textContent = "▶ Reprendre le film";
-        dit.textContent = "Arrêt au premier contact. Regarde dans le rond : quelles deux pièces se touchent ? Laquelle tourne avec la roue, laquelle frotte sans tourner ?";
-        return;
-      }
-      requestAnimationFrame(guetter);
-    }
-    function auContact() {
-      arret = true; dit.textContent = "Le film avance jusqu'au premier contact…";
-      try { film.currentTime = 0; } catch (e) {}
-      var essai = film.play();
-      if (essai && essai.catch) essai.catch(function () { arret = false; dit.textContent = ""; });
-      requestAnimationFrame(guetter);
-    }
-    bContact.addEventListener("click", auContact);
-    [].forEach.call(choix, function (b) { b.addEventListener("click", function () { montrer(b.getAttribute("data-frein")); }); });
-    bouton.addEventListener("click", function () {
-      if (film.paused && film.currentTime > 0 && !film.ended && bouton.textContent.indexOf("Reprendre") >= 0) {
-        dit.textContent = ""; var e = film.play(); if (e && e.catch) e.catch(function () {}); return;
-      }
-      lancer();
-    });
-    brancher(film);
-  })();
-  </script>
+</details>
+<script src="../../../../_ressources-communes/film3d/film3d.js" defer></script>
+<!-- film-3d v1 : fin -->
+<!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<details class="o3d-film f3d-volet" id="frein3d_disque-film-volet" name="freins-3d">
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/frein_disque_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><span>🎬 Le frein à disque <small>Film en 3D, 44 secondes, avec la voix.</small></span></summary>
+  <div class="f3d"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="frein3d_disque-film" controls playsinline preload="none" width="1200" height="844" poster="Images/frein_disque_fonctionnement.jpg"
+      aria-label="Film en 3D de 44 secondes, avec la voix : une cycliste roule ; sa main serre le levier ; un liquide transmet la poussée jusqu&#x27;à l&#x27;étrier ; deux pistons serrent les plaquettes sur le disque ; le disque chauffe, la roue ralentit et s&#x27;arrête. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/frein_disque_fonctionnement.webm" type="video/webm">
+      <source src="Films/frein_disque_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNDgxIC0tPiAwMDowMDowNC45NzEKRGFucyBjZSBmcmVpbiwgcGFzIGRlIGPDomJsZS4gQWxvcnMsIHF1J2VzdC1jZSBxdWkgcG91c3NlID8KCjAwOjAwOjA2LjM1MiAtLT4gMDA6MDA6MDkuMDE2ClR1IHJvdWxlcy4gVHUgZG9pcyB0J2FycsOqdGVyLgoKMDA6MDA6MTAuMjExIC0tPiAwMDowMDoxMS43MzQKVGEgbWFpbiBzZXJyZSBsZSBsZXZpZXIuCgowMDowMDoxMy4zOTUgLS0+IDAwOjAwOjIwLjE3NQpMZSBsZXZpZXIgcG91c3NlIHVuIGxpcXVpZGUsIGRhbnMgdW4gdHV5YXUgOiBsYSBkdXJpdGUuIExhIHBvdXNzw6llIGZpbGUganVzcXUnw6AgbGEgcm91ZS4KCjAwOjAwOjIxLjQ2OCAtLT4gMDA6MDA6MjMuOTU3CkRhbnMgbCfDqXRyaWVyLCBkZXV4IHBpc3RvbnMgYXZhbmNlbnQuCgowMDowMDoyNS40MTggLS0+IDAwOjAwOjI3LjkxMgpSZWdhcmRlIGJpZW4gOiBxdWVsbGVzIHBpw6hjZXMgc2UgdG91Y2hlbnQgPwoKMDA6MDA6MzAuOTcyIC0tPiAwMDowMDozNS4zODgKw4dhIGZyb3R0ZSwgw6dhIGNoYXVmZmUgOiBsYSByb3VlIHJhbGVudGl0LCBwdWlzIHMnYXJyw6p0ZS4KCjAwOjAwOjM2Ljk0NyAtLT4gMDA6MDA6NDAuNzQ4Ck/DuSBsYSByb3VlIGEtdC1lbGxlIGNoYXVmZsOpIDogbG9pbiBkZSBsJ2F4ZSwgb3UgcHLDqHMgZGUgbCdheGUgPwo=" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="9.91" data-a="13.04"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_disque_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>La main serre</b></button></li>
+      <li><button type="button" data-de="13.09" data-a="21.12"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_disque_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-16.6667%)"></span><b>Le liquide pousse</b></button></li>
+      <li><button type="button" data-de="21.17" data-a="25.07"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_disque_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><b>Les pistons avancent</b></button></li>
+      <li><button type="button" data-de="25.12" data-a="30.62"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_disque_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>Premier contact</b></button></li>
+      <li><button type="button" data-de="30.67" data-a="36.6"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_disque_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-66.6667%)"></span><b>Ça chauffe</b></button></li>
+      <li><button type="button" data-de="36.65" data-a="43.71"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_disque_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-83.3333%)"></span><b>Où a-t-elle chauffé ?</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">ℹ️ L&#x27;écart entre les pièces est grossi, pour qu&#x27;on le voie. L&#x27;énergie du mouvement devient de la chaleur, là où ça frotte. L&#x27;orange montre cet endroit : un vrai disque ne change pas de couleur. Ici, un liquide pousse les plaquettes. Le frein à disque du tableau de la séance 2 est mécanique : un câble les serre. Le principe est le même : frotter un disque.</p>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <script type="application/json" class="f3d-donnees">{"voix":[[0.481,4.971,[["Dans",0.48],["ce",0.7],["frein,",0.86],["pas",1.42],["de",1.66],["câble.",1.82],["Alors,",3.12],["qu'est-ce",3.68],["qui",4.32],["pousse ?",4.48]]],[6.352,9.016,[["Tu",6.35],["roules.",6.49],["Tu",7.82],["dois",8.14],["t'arrêter.",8.46]]],[10.211,11.734,[["Ta",10.21],["main",10.35],["serre",10.67],["le",11.15],["levier.",11.31]]],[13.395,20.175,[["Le",13.39],["levier",13.45],["pousse",13.85],["un",14.42],["liquide,",14.49],["dans",15.21],["un",15.37],["tuyau :",15.54],["la",16.17],["durite.",16.49],["La",18.03],["poussée",18.27],["file",18.91],["jusqu'à",19.31],["la",19.79],["roue.",19.95]]],[21.468,23.957,[["Dans",21.47],["l'étrier,",21.53],["deux",22.49],["pistons",22.81],["avancent.",23.53]]],[25.418,27.912,[["Regarde",25.42],["bien :",25.88],["quelles",26.36],["pièces",26.92],["se",27.4],["touchent ?",27.56]]],[30.972,35.388,[["Ça",30.97],["frotte,",31.19],["ça",31.99],["chauffe :",32.23],["la",33.03],["roue",33.35],["ralentit,",33.67],["puis",34.47],["s'arrête.",34.79]]],[36.947,40.748,[["Où",36.95],["la",36.95],["roue",37.09],["a-t-elle",37.33],["chauffé :",37.89],["loin",38.61],["de",38.93],["l'axe,",39.01],["ou",39.73],["près",39.89],["de",40.13],["l'axe ?",40.21]]]],"question":{"t":28.42,"titre":"Arrêt au premier contact.","q":"Quelles deux pièces se touchent ? Laquelle tourne avec la roue, laquelle frotte sans tourner ?","c":[]}}</script>
+  </div>
+  <div class="f3d-nums">
+    <p><b>Les numéros de l'image</b></p>
+    <ol class="f3d-liste">
+      <li>le levier de frein</li>
+      <li>la durite (un tuyau rempli de liquide de frein)</li>
+      <li>l&#x27;étrier (une pince fixée à la fourche)</li>
+      <li>les plaquettes (deux pastilles qui frottent), dans l&#x27;étrier</li>
+      <li>le disque, fixé au moyeu (le centre de la roue)</li>
+    </ol>
+    <p>🔎 <b>Dans le rond</b> : l&#x27;étrier est vu du dessus, ouvert : le disque passe au milieu.</p>
+  </div>
+  <details class="f3d-jumeau">
+    <summary>🎬 Le même frein en 2D, en schéma (15 secondes, avec la voix)</summary>
+    <figure class="f3d-plat">
+      <video id="frein3d_disque-2d" controls playsinline preload="none" width="960" height="676" poster="Images/trois-freins_disque_2d.jpg"
+        aria-label="Film de 15 secondes, en 2D, avec la voix et les sous-titres : le frein à disque, dessiné à plat. On serre le levier ; les pièces viennent se toucher ; la roue ralentit puis s&#x27;arrête ; l&#x27;endroit qui a frotté devient orange. À la fin, les cinq pièces portent leur numéro.">
+        <source src="Films/trois-freins_disque_2d_narre.webm" type="video/webm">
+        <source src="Films/trois-freins_disque_2d_narre.mp4" type="video/mp4">
+        <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMzAwIC0tPiAwMDowMDowMy4yOTQKTGEgcm91ZSB0b3VybmUuIE9uIHNlcnJlIGxlIGxldmllciBkZSBmcmVpbi4KCjAwOjAwOjAzLjUwMCAtLT4gMDA6MDA6MDUuMTU3ClJlZ2FyZGUgZGFucyBsZSByb25kLgoKMDA6MDA6MDUuNjAwIC0tPiAwMDowMDowOS43MjIKUXVlbGxlcyBwacOoY2VzIHNlIHRvdWNoZW50ID8gTGEgcm91ZSByYWxlbnRpdCwgcHVpcyBzJ2FycsOqdGUuCgowMDowMDoxMC40MDAgLS0+IDAwOjAwOjEzLjExMQpSZWdhcmRlIG/DuSBsYSByb3VlIGEgY2hhdWZmw6kuCg==" srclang="fr" label="Français" default>
+      </video>
+    </figure>
+  </details>
+  </div>
+</details>
+<!-- film-3d v1 : fin -->
+<!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<details class="o3d-film f3d-volet" id="frein3d_tambour-film-volet" name="freins-3d">
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/frein_tambour_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><span>🎬 Le frein à tambour <small>Film en 3D, 44 secondes, avec la voix.</small></span></summary>
+  <div class="f3d"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="frein3d_tambour-film" controls playsinline preload="none" width="1200" height="844" poster="Images/frein_tambour_fonctionnement.jpg"
+      aria-label="Film en 3D de 44 secondes, avec la voix : une cycliste roule ; sa main serre le levier ; le câble fait tourner la came, qui écarte deux mâchoires ; elles frottent dans le tambour ; le tambour chauffe, la roue ralentit et s&#x27;arrête. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/frein_tambour_fonctionnement.webm" type="video/webm">
+      <source src="Films/frein_tambour_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNDM1IC0tPiAwMDowMDowNC43NDkKQ2UgZnJlaW4gZXN0IGZlcm3DqSA6IG9uIG5lIHZvaXQgcmllbi4gRXQgc2kgb24gbCdvdXZyYWl0ID8KCjAwOjAwOjA2LjA4NCAtLT4gMDA6MDA6MDguNzE2ClR1IHJvdWxlcy4gVHUgZG9pcyB0J2FycsOqdGVyLgoKMDA6MDA6MDkuOTMwIC0tPiAwMDowMDoxMS41MjUKVGEgbWFpbiBzZXJyZSBsZSBsZXZpZXIuCgowMDowMDoxMy4xODUgLS0+IDAwOjAwOjE4LjczMgpMZSBsZXZpZXIgdGlyZSB1biBjw6JibGUgZCdhY2llci4gSWwgZ2xpc3NlIGRhbnMgc2EgZ2FpbmUsIGp1c3F1J8OgIGxhIHJvdWUuCgowMDowMDoyMC4wNDAgLS0+IDAwOjAwOjI0LjUyNwpMZSBjw6JibGUgZmFpdCB0b3VybmVyIGxhIGNhbWUuIEVsbGUgw6ljYXJ0ZSBsZXMgZGV1eCBtw6JjaG9pcmVzLgoKMDA6MDA6MjUuOTY3IC0tPiAwMDowMDoyOC4yNzAKUmVnYXJkZSBiaWVuIDogcXVlbGxlcyBwacOoY2VzIHNlIHRvdWNoZW50ID8KCjAwOjAwOjMxLjMzMCAtLT4gMDA6MDA6MzUuNzI2CsOHYSBmcm90dGUsIMOnYSBjaGF1ZmZlIDogbGEgcm91ZSByYWxlbnRpdCwgcHVpcyBzJ2FycsOqdGUuCgowMDowMDozNy4yODUgLS0+IDAwOjAwOjQwLjk4NApPw7kgbGEgcm91ZSBhLXQtZWxsZSBjaGF1ZmbDqSA6IGxvaW4gZGUgbCdheGUsIG91IHByw6hzIGRlIGwnYXhlID8K" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="9.63" data-a="12.83"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_tambour_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>La main serre</b></button></li>
+      <li><button type="button" data-de="12.88" data-a="19.69"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_tambour_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-16.6667%)"></span><b>Le câble tire</b></button></li>
+      <li><button type="button" data-de="19.74" data-a="25.62"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_tambour_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><b>La came tourne</b></button></li>
+      <li><button type="button" data-de="25.67" data-a="30.98"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_tambour_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>Premier contact</b></button></li>
+      <li><button type="button" data-de="31.03" data-a="36.93"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_tambour_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-66.6667%)"></span><b>Ça chauffe</b></button></li>
+      <li><button type="button" data-de="36.98" data-a="43.94"><span class="f3d-vue"><img data-loupe="non" src="Images/frein_tambour_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-83.3333%)"></span><b>Où a-t-elle chauffé ?</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">ℹ️ L&#x27;écart entre les pièces est grossi, pour qu&#x27;on le voie. L&#x27;énergie du mouvement devient de la chaleur, là où ça frotte. L&#x27;orange montre cet endroit : un vrai tambour ne change pas de couleur.</p>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <script type="application/json" class="f3d-donnees">{"voix":[[0.435,4.749,[["Ce",0.44],["frein",0.5],["est",0.98],["fermé :",1.14],["on",1.86],["ne",1.94],["voit",2.1],["rien.",2.42],["Et",3.48],["si",3.8],["on",4.12],["l'ouvrait ?",4.2]]],[6.084,8.716,[["Tu",6.08],["roules.",6.22],["Tu",7.53],["dois",7.77],["t'arrêter.",8.09]]],[9.93,11.525,[["Ta",9.93],["main",10.07],["serre",10.39],["le",10.87],["levier.",11.03]]],[13.185,18.732,[["Le",13.18],["levier",13.24],["tire",13.8],["un",14.21],["câble",14.28],["d'acier.",14.76],["Il",16.21],["glisse",16.45],["dans",16.93],["sa",17.09],["gaine,",17.17],["jusqu'à",17.81],["la",18.37],["roue.",18.53]]],[20.04,24.527,[["Le",20.04],["câble",20.1],["fait",20.58],["tourner",20.9],["la",21.3],["came.",21.46],["Elle",22.71],["écarte",23.03],["les",23.51],["deux",23.67],["mâchoires.",23.91]]],[25.967,28.27,[["Regarde",25.97],["bien :",26.35],["quelles",26.75],["pièces",27.31],["se",27.79],["touchent ?",27.87]]],[31.33,35.726,[["Ça",31.33],["frotte,",31.47],["ça",32.35],["chauffe :",32.59],["la",33.31],["roue",33.55],["ralentit,",34.03],["puis",34.75],["s'arrête.",35.07]]],[37.285,40.984,[["Où",37.28],["la",37.28],["roue",37.34],["a-t-elle",37.66],["chauffé :",38.22],["loin",38.94],["de",39.19],["l'axe,",39.26],["ou",39.98],["près",40.14],["de",40.38],["l'axe ?",40.46]]]],"question":{"t":28.78,"titre":"Arrêt au premier contact.","q":"Quelles deux pièces se touchent ? Laquelle tourne avec la roue, laquelle frotte sans tourner ?","c":[]}}</script>
+  </div>
+  <div class="f3d-nums">
+    <p><b>Les numéros de l'image</b></p>
+    <ol class="f3d-liste">
+      <li>le levier de frein</li>
+      <li>le câble, dans sa gaine (le tube qui le guide)</li>
+      <li>la came (une pièce qui tourne et écarte les mâchoires)</li>
+      <li>les mâchoires (deux pièces en arc, garnies)</li>
+      <li>le tambour, dans le moyeu (le centre de la roue)</li>
+    </ol>
+    <p>🔎 <b>Dans le rond</b> : le tambour est ouvert : son couvercle est ôté.</p>
+  </div>
+  <details class="f3d-jumeau">
+    <summary>🎬 Le même frein en 2D, en schéma (15 secondes, avec la voix)</summary>
+    <figure class="f3d-plat">
+      <video id="frein3d_tambour-2d" controls playsinline preload="none" width="960" height="676" poster="Images/trois-freins_tambour_2d.jpg"
+        aria-label="Film de 15 secondes, en 2D, avec la voix et les sous-titres : le frein à tambour, dessiné à plat. On serre le levier ; les pièces viennent se toucher ; la roue ralentit puis s&#x27;arrête ; l&#x27;endroit qui a frotté devient orange. À la fin, les cinq pièces portent leur numéro.">
+        <source src="Films/trois-freins_tambour_2d_narre.webm" type="video/webm">
+        <source src="Films/trois-freins_tambour_2d_narre.mp4" type="video/mp4">
+        <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMzAwIC0tPiAwMDowMDowMy4yOTQKTGEgcm91ZSB0b3VybmUuIE9uIHNlcnJlIGxlIGxldmllciBkZSBmcmVpbi4KCjAwOjAwOjAzLjUwMCAtLT4gMDA6MDA6MDUuMTU3ClJlZ2FyZGUgZGFucyBsZSByb25kLgoKMDA6MDA6MDUuNjAwIC0tPiAwMDowMDowOS43MjIKUXVlbGxlcyBwacOoY2VzIHNlIHRvdWNoZW50ID8gTGEgcm91ZSByYWxlbnRpdCwgcHVpcyBzJ2FycsOqdGUuCgowMDowMDoxMC40MDAgLS0+IDAwOjAwOjEzLjExMQpSZWdhcmRlIG/DuSBsYSByb3VlIGEgY2hhdWZmw6kuCg==" srclang="fr" label="Français" default>
+      </video>
+    </figure>
+  </details>
+  </div>
+</details>
+<!-- film-3d v1 : fin -->
+  <div class="freins3d-papier">
+    <div><img src="Images/trois-freins_patins_3d_impression.jpg" width="720" height="507" data-loupe="non" alt="Le frein à patins en 3D : la roue entière dans sa fourche, et dans un rond le frein vu de près. Les deux patins pincent la jante, tout au bord de la roue."><p><b>Frein à patins</b></p><ol class="freins3d-mini"><li>levier</li><li>câble dans sa gaine</li><li>bras du frein</li><li>patins</li><li>jante</li></ol></div>
+    <div><img src="Images/trois-freins_disque_3d_impression.jpg" width="720" height="507" data-loupe="non" alt="Le frein à disque en 3D : la roue entière dans sa fourche, et dans un rond le frein vu de près. Les deux plaquettes de l'étrier pincent le disque, près du centre de la roue."><p><b>Frein à disque</b></p><ol class="freins3d-mini"><li>levier</li><li>durite</li><li>étrier</li><li>plaquettes</li><li>disque</li></ol></div>
+    <div><img src="Images/trois-freins_tambour_3d_impression.jpg" width="720" height="507" data-loupe="non" alt="Le frein à tambour en 3D : la roue entière dans sa fourche, et dans un rond le tambour ouvert. Les deux mâchoires s'écartent et frottent dans le tambour, tout près de l'axe de la roue."><p><b>Frein à tambour</b></p><ol class="freins3d-mini"><li>levier</li><li>câble dans sa gaine</li><li>came</li><li>mâchoires</li><li>tambour</li></ol></div>
+  </div>
 </section>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta"><b>Objectif</b> distinguer la fonction, le principe et la solution — et voir de
   ses yeux ce qui serre quoi. · <b>Compétence</b> 5e_C1.2 · <b>Production</b> un relevé
@@ -6257,7 +6257,7 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"trois-freins_disque_2d.jpg":{"reperes":[[1,935,151],[2,577,149],[3,505,272],[4,383,280],[5,458,434]]},"trois-freins_disque_3d.jpg":{"reperes":[[1,185,65],[2,162,267],[3,858,253],[4,646,521],[5,699,184]]},"trois-freins_patins_2d.jpg":{"reperes":[[1,935,151],[2,606,65],[3,348,94],[4,500,183],[5,492,529]]},"trois-freins_patins_3d.jpg":{"reperes":[[1,185,65],[2,335,156],[3,578,235],[4,577,478],[5,783,478]]},"trois-freins_tambour_2d.jpg":{"reperes":[[1,935,151],[2,597,134],[3,526,333],[4,297,362],[5,454,468]]},"trois-freins_tambour_3d.jpg":{"reperes":[[1,185,65],[2,314,264],[3,863,210],[4,762,542],[5,544,393]]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"frein_disque_fonctionnement.jpg":{"reperes":[[1,189,114],[2,130,274],[3,412,176],[4,470,530],[5,827,530]]},"frein_patins_fonctionnement.jpg":{"reperes":[[1,194,110],[2,26,216],[3,630,101],[4,842,526],[5,489,526]]},"frein_tambour_fonctionnement.jpg":{"reperes":[[1,194,110],[2,26,239],[3,803,97],[4,393,478],[5,826,530]]},"trois-freins_disque_2d.jpg":{"reperes":[[1,935,151],[2,577,149],[3,505,272],[4,383,280],[5,458,434]]},"trois-freins_patins_2d.jpg":{"reperes":[[1,935,151],[2,606,65],[3,348,94],[4,500,183],[5,492,529]]},"trois-freins_tambour_2d.jpg":{"reperes":[[1,935,151],[2,597,134],[3,526,333],[4,297,362],[5,454,468]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.

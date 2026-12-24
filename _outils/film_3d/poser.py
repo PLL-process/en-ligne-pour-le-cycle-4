@@ -8,7 +8,8 @@
 `film.json` dit où va le film (`page`, `id`), ses moments (`etapes`), sa question ; `temps.json` (copié ici à la pose) dit quand chaque mot est prononcé :
 un film sans `temps.json` n'est pas encore posé. Facultatifs dans `film.json` :
 - `"page"` peut être une liste (le même film dans plusieurs pages) ; `"lot"` dit alors dans quel dossier vivent ses fichiers ;
-- `"titre_volet"`, `"ouvert"`, `"groupe"` (plusieurs films dans une page : un seul volet ouvert à la fois), `"suite"` (pas le premier de la page) ;
+- `"titre_volet"`, `"vignette"` (le moment, compté depuis 0, dont l'image illustre le volet : plusieurs films d'une page doivent se distinguer), `"ouvert"`,
+  `"groupe"` (plusieurs films dans une page : un seul volet ouvert à la fois), `"suite"` (pas le premier de la page) ;
 - `"legende"`, `"rond"`, `"jumeau"` : la liste des numéros, ce que montre la loupe, le même film en 2D, quand la page ne les porte pas déjà ;
 - `"chaine"` : un schéma qui se construit avec le film : `"svg"` (dessiné par un générateur, chaque morceau porte `data-id`), `"nom"`, `"legende"`, `"scenes"` = [[phrase, secondes après son début, [morceaux]], …] ;
 - dans `question` : `"arret": [phrase, "a" ou "b", secondes]` cale l'arrêt sur un geste ; sans `"c"` (les réponses), l'élève répond dans son cahier.

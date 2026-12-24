@@ -48215,3 +48215,21 @@ La vérification réelle du repli CAO a montré une seule pointe de flèche à l
 **Bancs.** `banc_page.py`, neuf, dit ce qu'une page doit à son film (place, silence à l'ouverture, impression, mode mission) ; les trois bancs du lampadaire s'en servent. `tests_controle_animations_son.py` était rouge depuis le 20/12 (il prenait pour neufs deux films déjà classés) : il lit maintenant un film vraiment inconnu.
 
 **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.
+
+### 24/12/2026 — Claude : les trois freins refaits en films réalistes (5e C1.2, n°397)
+
+**La demande.** Pascal, 23/12 : « les animations de freins devraient être réalisées de nouveau ». Les trois films du 28/11 duraient 4,5 s, muets, puis ralentis pour laisser parler une voix : on y voyait les pièces, pas la main qui serre, ni ce qui transmet, ni la chaleur.
+
+**Ce qu'ils montrent.** Trois films de 43 à 44 secondes, bâtis de la même façon pour pouvoir les comparer (voix de Nicolas pour les patins et le tambour, de Victoria pour le disque) : le vélo roule, la main serre le levier, le câble ou le liquide transmet, les deux surfaces se touchent, ça chauffe, la roue s'arrête ; puis le vélo entier, pour voir à quelle distance de l'axe elle a chauffé.
+
+**Ce que le film ne dit pas.** Au premier contact, il s'arrête et demande quelles pièces se touchent : aucune réponse proposée, l'élève l'écrit. À la fin, il demande où la roue a chauffé. Ce sont les deux questions de l'activité : il montre, il ne répond pas (n°177).
+
+**Dans la page.** Trois volets, un seul ouvert à la fois ; dans chacun, le même frein dessiné en 2D, avec les cinq mêmes numéros. À l'impression, la bande des trois images et de leurs mots, comme avant ; la séance 1 tient toujours sur cinq pages.
+
+**Ce qui a été relu.** Deux passages d'un relecteur qui n'avait pas fait les films : dans le frein à disque, les rayons traversaient l'étrier (la roue aurait été bloquée) ; dans le tambour, la came disparaissait derrière son bras ; dans les patins, une semelle orange se voyait entre les patins. Corrigé avant tout calcul.
+
+**Retiré.** Les six anciens films en 3D et deux affiches (celle des patins sert au QCM et au Mode parcours). Le banc du lot est réécrit sur `banc_page.py`.
+
+**Et le robot mBot2** (3e C9.1) : une image illisible, à la coupe de la sixième seconde, est remplacée par la suivante. Même durée, même voix.
+
+**Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.

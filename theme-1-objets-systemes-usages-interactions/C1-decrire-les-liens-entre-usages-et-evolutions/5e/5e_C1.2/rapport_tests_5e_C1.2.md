@@ -213,3 +213,11 @@ page, ni avant ni après (« aucune page élève lue ») : le mode mission n'est
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — Les trois freins en films réalistes (n°397)
+
+- `python3 tests_trois_freins_3d.py` (réécrit) : **28 / 28**, dont le banc commun des films **99 / 99** (trois films, à 1 366 et 390 px).
+- `python3 tests_5e_C1.2_sainte_luce.py` : **51 / 51** ; `node tests_regle_311_5e_C1.2.mjs` : **34 / 34**.
+- Séance 1 imprimée : toujours cinq pages A4, avec la bande des trois freins.
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.

@@ -226,3 +226,10 @@ station trop serré (focale 45 mm).
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ | S5:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — « Comment la station mesure le vent », film réaliste (n°397)
+
+- Banc commun des films : **35 / 35**, à 1 366 et 390 px (question, bande d'images, mots, dernière image = affiche).
+- Séquence 29 / 29, règle 311 34 / 34, vue 3D 35 / 35, film de la station entière 29 / 29.
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.

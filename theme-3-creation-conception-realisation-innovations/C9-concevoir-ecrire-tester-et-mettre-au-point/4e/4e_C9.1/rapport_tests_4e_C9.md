@@ -362,3 +362,11 @@ Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — « Comment le jardin s'arrose tout seul », film réaliste (n°397)
+
+- Banc commun des films : **35 / 35**, à 1 366 et 390 px (question, bande d'images, mots, dernière image = affiche).
+- `node tests_4e_C9.mjs` : **170 / 170** (il était rouge depuis le 22/12 : il touchait l'étiquette avant la case ; il suit
+  maintenant le geste de l'élève). Règle 311 34 / 34, vue 3D 35 / 35.
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.

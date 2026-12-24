@@ -14,9 +14,9 @@ Demande de Pascal (10/12/2026) : toutes les animations doivent avoir une bande s
 | … sur une page dont la voix est complète | 20 |
 | Pages muettes (aucune voix) | 1 |
 | Pages à voix partielle | 0 |
-| Films dans `Films/` | 59 |
+| Films dans `Films/` | 56 |
 | … sans piste son, à voiser | 0 |
-| … sans piste son, muets voulus (raison au tableau) | 8 |
+| … sans piste son, muets voulus (raison au tableau) | 5 |
 | La voix suit le geste (source du lecteur) | oui |
 | Pages qui parlent mais pas au geste | 0 |
 
@@ -51,21 +51,18 @@ Demande de Pascal (10/12/2026) : toutes les animations doivent avoir une bande s
 | `trois-principes_p3_rayonnement.mp4` | muet voulu : film source, plus montré : la page montre `trois-principes_p3_rayonnement_narre` (20/12/2026) |
 | `trois-principes_p3_rayonnement_narre.mp4` | oui |
 | `trois-principes_p3_rayonnement_narre.webm` | oui |
-| `trois-freins_disque.mp4` | muet voulu : film source, plus montré : la page montre `trois-freins_disque_narre` (20/12/2026) |
+| `frein_disque_fonctionnement.mp4` | oui |
+| `frein_disque_fonctionnement.webm` | oui |
+| `frein_patins_fonctionnement.mp4` | oui |
+| `frein_patins_fonctionnement.webm` | oui |
+| `frein_tambour_fonctionnement.mp4` | oui |
+| `frein_tambour_fonctionnement.webm` | oui |
 | `trois-freins_disque_2d_narre.mp4` | oui |
 | `trois-freins_disque_2d_narre.webm` | oui |
-| `trois-freins_disque_narre.mp4` | oui |
-| `trois-freins_disque_narre.webm` | oui |
-| `trois-freins_patins.mp4` | muet voulu : film source, plus montré : la page montre `trois-freins_patins_narre` (20/12/2026) |
 | `trois-freins_patins_2d_narre.mp4` | oui |
 | `trois-freins_patins_2d_narre.webm` | oui |
-| `trois-freins_patins_narre.mp4` | oui |
-| `trois-freins_patins_narre.webm` | oui |
-| `trois-freins_tambour.mp4` | muet voulu : film source, plus montré : la page montre `trois-freins_tambour_narre` (20/12/2026) |
 | `trois-freins_tambour_2d_narre.mp4` | oui |
 | `trois-freins_tambour_2d_narre.webm` | oui |
-| `trois-freins_tambour_narre.mp4` | oui |
-| `trois-freins_tambour_narre.webm` | oui |
 | `pekin_fonctionnement.mp4` | oui |
 | `pekin_fonctionnement.webm` | oui |
 | `hangzhou_fonctionnement.mp4` | oui |
