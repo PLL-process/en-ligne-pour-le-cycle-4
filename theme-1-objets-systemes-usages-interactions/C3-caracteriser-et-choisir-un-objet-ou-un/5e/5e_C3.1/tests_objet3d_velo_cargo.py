@@ -70,7 +70,7 @@ svg = (ICI / "Images" / "chaine_energie_velo_cargo.svg").read_text(encoding="utf
 textes = " ".join(re.findall(r">([^<>]+)</text>", svg))
 legende = s[i_3d:s.find("</ol>", i_3d)]
 mots = ["ALIMENTER", "DISTRIBUER", "CONVERTIR", "Contrôleur", "de puissance", "Moteur dans", "le moyeu arrière",
-        "Énergie", "chimique", "électrique", "mécanique"]
+        "Énergie", "chimique", "électrique", "cinétique"]
 t("les mots de la légende sont ceux du schéma de la chaîne (n°120)",
   all(w in textes for w in mots) and all(w.lower() in legende.lower() for w in mots),
   str([w for w in mots if w.lower() not in legende.lower() or w not in textes]))

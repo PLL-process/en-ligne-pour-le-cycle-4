@@ -1665,20 +1665,41 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <li><strong>Photorésistance.</strong> C’est un exemple de capteur de luminosité. Sur la face exposée à la lumière, la piste sensible change de résistance selon l’éclairement. Ce modèle ne représente pas tous les capteurs de luminosité.</li>
     <li><strong>Carte électronique.</strong> Les pistes conductrices relient les composants. Le support isolant les maintient sans les relier électriquement ; ce n’est pas une plaque entièrement métallique.</li>
   </ol>
-<!-- film-pieces v1 : début — chantier « animations uniformes » ; engendré par _outils/film_2d/objets.py -->
-<details class="o3d-film" id="vue-composants-3d-film-volet">
-  <summary>🎬 Les pièces, une à une (film en 2D, 14 secondes, avec la voix)</summary>
-  <figure class="o3d-film-ecran" style="margin:6px 0">
-    <video id="vue-composants-3d-film" controls playsinline preload="none" width="960" height="676" style="width:100%;height:auto;border-radius:10px"
-      poster="Images/composants_pieces.jpg"
-      aria-label="Film de 14 secondes, avec la voix et les sous-titres : l'image de l'objet ; un anneau entoure chaque pièce à son tour, et le bandeau dit son numéro et son nom. À la fin, toutes les pièces sont entourées.">
-      <source src="Films/composants_pieces.mp4" type="video/mp4">
-      <source src="Films/composants_pieces.webm" type="video/webm">
-      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNTAwIC0tPiAwMDowMDowMy4yNDcKTnVtw6lybyAxIDogREVMIChkaW9kZSDDqWxlY3Ryb2x1bWluZXNjZW50ZSkuCgowMDowMDowMy43MDAgLS0+IDAwOjAwOjA2LjA3MgpOdW3DqXJvIDIgOiByw6lzaXN0YW5jZSDDoCBjb3VjaGUuCgowMDowMDowNi41MjAgLS0+IDAwOjAwOjA4Ljg2NwpOdW3DqXJvIDMgOiBwaG90b3LDqXNpc3RhbmNlLgoKMDA6MDA6MDkuMzIwIC0tPiAwMDowMDoxMS43NjIKTnVtw6lybyA0IDogY2FydGUgw6lsZWN0cm9uaXF1ZS4K" srclang="fr" label="Français" default>
+<!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<link rel="stylesheet" href="../../../../_ressources-communes/film3d/film3d.css">
+<details class="o3d-film f3d-volet" id="vue-composants-3d-film-volet">
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/composants_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><span>🎬 Comment ça marche ? <small>Film en 3D, 44 secondes, avec la voix.</small></span></summary>
+  <div class="f3d"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="vue-composants-3d-film" controls playsinline preload="none" width="1200" height="844" poster="Images/composants_fonctionnement.jpg"
+      aria-label="Film en 3D de 44 secondes, avec la voix : le soir tombe sur une maquette de rue ; la photorésistance laisse passer moins de courant, la carte électronique le sait, envoie du courant, la résistance le limite, et la LED s&#x27;allume. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/composants_fonctionnement.webm" type="video/webm">
+      <source src="Films/composants_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuODE0IC0tPiAwMDowMDowMy44MjMKTGUgc29pciB0b21iZS4gUXVpIHZhIGFsbHVtZXIgbGEgbGFtcGUgPwoKMDA6MDA6MDUuNjk4IC0tPiAwMDowMDowOS42MTcKTW9pbnMgZGUgbHVtacOocmUgc3VyIGxhIHBob3RvcsOpc2lzdGFuY2UgOiBtb2lucyBkZSBjb3VyYW50IHBhc3NlLgoKMDA6MDA6MTMuMjU2IC0tPiAwMDowMDoxNi41MjEKTGEgY2FydGUgw6lsZWN0cm9uaXF1ZSByZcOnb2l0IGwnaW5mb3JtYXRpb24gOiBpbCBmYWl0IG51aXQgIQoKMDA6MDA6MTkuMDUwIC0tPiAwMDowMDoyMS4zNzEKQWxvcnMsIGVsbGUgZW52b2llIGR1IGNvdXJhbnQgdmVycyBsYSBsYW1wZS4KCjAwOjAwOjI0LjEyNiAtLT4gMDA6MDA6MjguNzEyCkxhIHLDqXNpc3RhbmNlIGxpbWl0ZSBsZSBjb3VyYW50LiBTaW5vbiwgbGEgTEVEIGdyaWxsZXJhaXQuCgowMDowMDozMS4wOTUgLS0+IDAwOjAwOjM0LjkyNwpEYW5zIGxhIExFRCwgdW4gcG9pbnQgbWludXNjdWxlIHMnYWxsdW1lLCBldCDDqWNsYWlyZSBsYSBydWUuCgowMDowMDozNi45NDggLS0+IDAwOjAwOjM5LjczOQpQZXJzb25uZSBuJ2EgdG91Y2jDqSB1biBib3V0b24gOiBjJ2VzdCBhdXRvbWF0aXF1ZS4K" srclang="fr" label="Français" default>
     </video>
   </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="0.51" data-a="4.37"><span class="f3d-vue"><img data-loupe="non" src="Images/composants_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>Le soir tombe</b></button></li>
+      <li><button type="button" data-de="4.42" data-a="11.78"><span class="f3d-vue"><img data-loupe="non" src="Images/composants_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-16.6667%)"></span><b>Moins de courant</b></button></li>
+      <li><button type="button" data-de="11.83" data-a="18.7"><span class="f3d-vue"><img data-loupe="non" src="Images/composants_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><b>La carte le sait</b></button></li>
+      <li><button type="button" data-de="18.75" data-a="22.61"><span class="f3d-vue"><img data-loupe="non" src="Images/composants_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>Le courant part</b></button></li>
+      <li><button type="button" data-de="22.66" data-a="29.85"><span class="f3d-vue"><img data-loupe="non" src="Images/composants_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-66.6667%)"></span><b>Il est limité</b></button></li>
+      <li><button type="button" data-de="29.9" data-a="36.6"><span class="f3d-vue"><img data-loupe="non" src="Images/composants_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-83.3333%)"></span><b>D&#x27;où vient la lumière</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">ℹ️ Modèle simplifié. En bleu, un petit courant qui informe la carte. En orange, le courant qui allume la LED : il vient de l&#x27;alimentation, et la carte le laisse passer. La pièce noire, sur la carte, est le microcontrôleur : il compare la lumière à 30 lux et décide qu&#x27;il fait nuit.</p>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <script type="application/json" class="f3d-donnees">{"voix":[[0.814,3.823,[["Le",0.81],["soir",0.81],["tombe.",1.11],["Qui",2.22],["va",2.54],["allumer",2.94],["la",3.42],["lampe ?",3.66]]],[5.698,9.617,[["Moins",5.7],["de",6.0],["lumière",6.08],["sur",6.56],["la",6.72],["photorésistance :",6.8],["moins",8.16],["de",8.64],["courant",8.72],["passe.",9.2]]],[13.256,16.521,[["La",13.26],["carte",13.26],["électronique",13.56],["reçoit",14.36],["l'information :",14.76],["il",15.64],["fait",15.96],["nuit !",16.2]]],[19.05,21.371,[["Alors,",19.05],["elle",19.43],["envoie",19.59],["du",20.15],["courant",20.23],["vers",20.55],["la",20.87],["lampe.",21.11]]],[24.126,28.712,[["La",24.13],["résistance",24.19],["limite",24.83],["le",25.39],["courant.",25.55],["Sinon,",26.85],["la",27.33],["LED",27.57],["grillerait.",28.13]]],[31.095,34.927,[["Dans",31.1],["la",31.1],["LED,",31.4],["un",31.96],["point",32.04],["minuscule",32.44],["s'allume,",33.16],["et",33.88],["éclaire",34.12],["la",34.68],["rue.",34.76]]],[36.948,39.739,[["Personne",36.95],["n'a",37.17],["touché",37.57],["un",37.97],["bouton :",38.05],["c'est",38.69],["automatique.",39.01]]]],"question":{"t":18.75,"titre":"Que va-t-il se passer ?","q":"La carte sait qu'il fait nuit.","c":["Elle attend un bouton","Elle s'éteint","Elle envoie du courant"],"bon":2,"fin":22.39,"dit":"Il fait nuit : la carte envoie du courant vers la lampe."}}</script>
+  </div></div>
 </details>
-<!-- film-pieces v1 : fin -->
+<script src="../../../../_ressources-communes/film3d/film3d.js" defer></script>
+<!-- film-3d v1 : fin -->
   <p>Maquettes de principe, agrandies et sans échelle commune. Les couleurs distinguent les matériaux ; elles ne reproduisent pas une référence commerciale.</p>
 </section>
 <section class="cartouche" aria-labelledby="preuve">
@@ -1955,7 +1976,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"composants_3d_affiche.png":{"reperes":[[1,164,495],[2,620,523],[3,1008,483],[4,1366,456]],"taille":[1600,1200]},"composants_3d_affiche_etroite.png":{"reperes":[[1,99,197],[2,304,210],[3,478,192],[4,640,179]],"taille":[720,540]},"composants_pieces.jpg":{"reperes":[[1,198,245],[2,400,257],[3,572,240],[4,731,228]]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"composants_3d_affiche.png":{"reperes":[[1,164,495],[2,620,523],[3,1008,483],[4,1366,456]],"taille":[1600,1200]},"composants_3d_affiche_etroite.png":{"reperes":[[1,99,197],[2,304,210],[3,478,192],[4,640,179]],"taille":[720,540]},"composants_fonctionnement.jpg":{"reperes":[[3,26,140],[4,47,539],[2,645,496],[1,519,137]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.

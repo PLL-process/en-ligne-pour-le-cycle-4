@@ -154,46 +154,27 @@ quand on serre le levier, ce qui vient toucher quoi, à quelle distance de l'axe
 Aucune modification d'une image tierce : tout est dessiné. Pour la refaire : `node _generation/freins_iso/build.mjs`
 (le kit Anatomy, épinglé sur son commit audité, n'est pas versé dans le dépôt ; voir l'en-tête du générateur).
 
-## Les trois freins en 3D (activité 1, ajoutés le 28/11/2026)
+## Les trois freins en 3D (activité 1 ; refaits le 24/12/2026)
 
-Demande de Pascal du 26/11/2026 (« lancer les trois freins ») : après les appareils de Chengdu (5e_C1.1), la même roue
-avec ses trois freins, en film. **Créations originales**, engendrées par script : `_generation/films_trois_freins/generer.py`
-construit les trois scènes de zéro dans **Blender 5.1.1** (moteur EEVEE), sur le poste de Pascal, par son connecteur, avec
-l'outillage commun `_ressources-communes/blender-atelier/atelier.py`. Aucun fichier `.blend`, aucun modèle, aucune texture
-ni image venus d'ailleurs ; aucun son. `habiller.py` (Pillow, ffmpeg) pose la loupe et les pastilles numérotées ;
-`assembler.sh` (ffmpeg) tire les fichiers légers ci-dessous. Auteur : écosystème Pascal/Claude (Fable), licence du dépôt
-**CC BY-NC-SA 4.0** (règle d'or n°321). Blender (GPL) n'est pas dans le dépôt : ses images ne portent pas sa licence.
+Demande de Pascal du 26/11/2026 (« lancer les trois freins »), puis du 23/12/2026 (« les animations de freins devraient être réalisées de
+nouveau »). Trois films réalistes « Comment ça marche ? » remplacent les trois films muets de 4,5 s du 28/11/2026 : on y voit la main serrer le
+levier, le câble ou l'huile transmettre, les deux surfaces se toucher, la chaleur, puis le frein entier sur le vélo. Mêmes numéros qu'avant, les
+mêmes pour les trois freins : ① le levier, ② ce qui transmet, ③ ce qui pousse, ④ ce qui frotte sans tourner, ⑤ ce qui tourne et frotte. Ce sont des
+**modèles simplifiés, pas des photos** : l'écart entre les pièces au repos est grossi ; la page l'écrit sous chaque film.
 
-Chaque frein est rendu **deux fois** dans la même scène : la roue entière (pour voir à quelle distance de l'axe ça frotte) et,
-dans un rond, le frein de près, **en coupe** (pour voir quelles deux surfaces se touchent). Ce sont des **modèles simplifiés,
-pas des photos** : l'écart entre les pièces au repos est grossi (6 mm pour les patins, 4 mm pour les plaquettes), la roue a
-seize rayons, l'orange montre l'endroit qui chauffe. La page l'écrit sous le film. Les mots de la légende sont ceux de la
-figure « Trois freins, la même roue » (16/11/2026), plus « la came », que le film montre (la figure ne nomme que son
-levier) ; mêmes numéros pour les trois freins : ① le levier, ② ce qui transmet,
-③ ce qui pousse, ④ ce qui frotte sans tourner, ⑤ ce qui tourne et frotte.
-
-| Fichier | Ce que c'est |
-|---|---|
-| `Films/trois-freins_patins.mp4` · `.webm` | frein à patins : film muet de 5,75 s (ralenti ×1,3 le 20/12/2026), 960 × 676, 24 images/s ; H.264 (325,8 Ko) et VP9 de secours (343,3 Ko) |
-| `Films/trois-freins_disque.mp4` · `.webm` | frein à disque : film muet de 5,75 s (ralenti ×1,3 le 20/12/2026), 960 × 676, 24 images/s ; H.264 (393,0 Ko) et VP9 de secours (424,2 Ko) |
-| `Films/trois-freins_tambour.mp4` · `.webm` | frein à tambour : film muet de 5,75 s (ralenti ×1,3 le 20/12/2026), 960 × 676, 24 images/s ; H.264 (530,3 Ko) et VP9 de secours (529,3 Ko) |
-| `Films/trois-freins_patins_narre.mp4` · `_disque_narre` · `_tambour_narre` (`.mp4`, `.webm`) ; `Films/trois-freins_narre.fr.vtt` | Les trois films en 3D qui parlent : le rendu Blender d'origine (4,5 s) ralenti ×3 avec interpolation, dernière image d'origine tenue 1,5 s ; 14,8 s ; quatre phrases communes qui disent où regarder sans nommer la réponse (n°177) ; sous-titres écrits aussi dans la page | Image : rendus Blender originaux de ce dépôt. Voix : Piper « fr_FR-siwis-medium », `_generation/voix_films_freins/` (`Audio/film_freins_phrase1..4`), posée par `_outils/film_narre/narrer.py` | Image CC0 de ce dépôt ; voix entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0. Prises du 20/12/2026, validées par Pascal (consigne du 20/12/2026, 10 h 16). |
+| Fichier | Ce que c'est | Provenance | Droits |
+|---|---|---|---|
+| `Films/frein_patins_fonctionnement.webm` · `.mp4` · `.fr.vtt` ; `Images/frein_patins_fonctionnement.jpg` (affiche = dernière image, n°176) ; `Images/frein_patins_fonctionnement_bande.jpg` (la bande d'images) | Le film « Comment ça marche ? » : une cycliste roule ; sa main serre le levier ; le câble glisse dans sa gaine et rapproche les deux bras ; les patins pincent la jante ; la jante chauffe, la roue ralentit et s'arrête. Voix, bruits de l'objet, mots sous le film, arrêt « Que va-t-il se passer ? » ; numéros touchables (n°392) | Création originale de ce dépôt : modèle, mouvements et caméra écrits en code (`_outils/film_3d/films/frein_patins/`), mis en scène avec three.js 0.180.0 (licence MIT, absent de la page), images calculées avec Blender Cycles ; photographiés, CC0 (Poly Haven, ambientCG) : lieu « Abandoned Tank Farm 02 », herbe « Grass 004 » ; personne MakeHuman (CC0), gestes captés par l'université Carnegie-Mellon (CMU) (liens et auteurs : `_outils/film_3d/SOURCES_MEDIAS.md`) ; bruits calculés (`_outils/film_3d/bruitage.py`), aucun son emprunté ; voix de synthèse « Nicolas » (ElevenLabs, par vidIQ), choisie par Pascal le 23/12/2026 | Images et bruits : CC0, comme les images du dépôt ; voix : fabriquée pour ce site avec le compte vidIQ de Pascal, dont les conditions en permettent la publication sans crédit obligatoire |
+| `Films/frein_disque_fonctionnement.webm` · `.mp4` · `.fr.vtt` ; `Images/frein_disque_fonctionnement.jpg` (affiche = dernière image, n°176) ; `Images/frein_disque_fonctionnement_bande.jpg` (la bande d'images) | Le film « Comment ça marche ? » : une cycliste roule ; sa main serre le levier ; un liquide transmet la poussée jusqu'à l'étrier ; deux pistons serrent les plaquettes sur le disque ; le disque chauffe, la roue ralentit et s'arrête. Voix, bruits de l'objet, mots sous le film, arrêt « Que va-t-il se passer ? » ; numéros touchables (n°392) | Création originale de ce dépôt : modèle, mouvements et caméra écrits en code (`_outils/film_3d/films/frein_disque/`), mis en scène avec three.js 0.180.0 (licence MIT, absent de la page), images calculées avec Blender Cycles ; photographiés, CC0 (Poly Haven, ambientCG) : lieu « Abandoned Tank Farm 02 », herbe « Grass 004 » ; personne MakeHuman (CC0), gestes captés par l'université Carnegie-Mellon (CMU) (liens et auteurs : `_outils/film_3d/SOURCES_MEDIAS.md`) ; bruits calculés (`_outils/film_3d/bruitage.py`), aucun son emprunté ; voix de synthèse « Victoria » (ElevenLabs, par vidIQ), choisie par Pascal le 23/12/2026 | Images et bruits : CC0, comme les images du dépôt ; voix : fabriquée pour ce site avec le compte vidIQ de Pascal, dont les conditions en permettent la publication sans crédit obligatoire |
+| `Films/frein_tambour_fonctionnement.webm` · `.mp4` · `.fr.vtt` ; `Images/frein_tambour_fonctionnement.jpg` (affiche = dernière image, n°176) ; `Images/frein_tambour_fonctionnement_bande.jpg` (la bande d'images) | Le film « Comment ça marche ? » : une cycliste roule ; sa main serre le levier ; le câble fait tourner la came, qui écarte deux mâchoires ; elles frottent dans le tambour ; le tambour chauffe, la roue ralentit et s'arrête. Voix, bruits de l'objet, mots sous le film, arrêt « Que va-t-il se passer ? » ; numéros touchables (n°392) | Création originale de ce dépôt : modèle, mouvements et caméra écrits en code (`_outils/film_3d/films/frein_tambour/`), mis en scène avec three.js 0.180.0 (licence MIT, absent de la page), images calculées avec Blender Cycles ; photographiés, CC0 (Poly Haven, ambientCG) : lieu « Abandoned Tank Farm 02 », herbe « Grass 004 » ; personne MakeHuman (CC0), gestes captés par l'université Carnegie-Mellon (CMU) (liens et auteurs : `_outils/film_3d/SOURCES_MEDIAS.md`) ; bruits calculés (`_outils/film_3d/bruitage.py`), aucun son emprunté ; voix de synthèse « Nicolas » (ElevenLabs, par vidIQ), choisie par Pascal le 23/12/2026 | Images et bruits : CC0, comme les images du dépôt ; voix : fabriquée pour ce site avec le compte vidIQ de Pascal, dont les conditions en permettent la publication sans crédit obligatoire |
 | `Films/trois-freins_patins_2d_narre` · `_disque_2d_narre` · `_tambour_2d_narre` (`.mp4`, `.webm`) ; `Images/trois-freins_patins_2d.jpg` · `_disque_2d` · `_tambour_2d` (affiches = dernière image, n°176) | Les trois mêmes freins dessinés en 2D, 15 s, 960 × 676, 30 images/s, la même voix ; numéros touchables (n°392) | Dessin original de ce dépôt avec Manim Community (licence MIT), `_generation/films_freins_2d/freins_manim.py` | Image CC0 de ce dépôt ; voix CC BY 4.0 (SIWIS). |
-| `Images/trois-freins_patins_3d.jpg` | la dernière image du film (l'image complète, n°176), JPEG, 82,2 Ko : son affiche |
-| `Images/trois-freins_disque_3d.jpg` | la dernière image du film (l'image complète, n°176), JPEG, 79,5 Ko : son affiche |
-| `Images/trois-freins_tambour_3d.jpg` | la dernière image du film (l'image complète, n°176), JPEG, 80,5 Ko : son affiche |
-| `Images/trois-freins_patins_3d_impression.jpg` | la même image sur fond clair, 720 × 507, JPEG, 45,6 Ko : la bande imprimée (n°102) |
-| `Images/trois-freins_disque_3d_impression.jpg` | la même image sur fond clair, 720 × 507, JPEG, 44,0 Ko : la bande imprimée (n°102) |
-| `Images/trois-freins_tambour_3d_impression.jpg` | la même image sur fond clair, 720 × 507, JPEG, 44,4 Ko : la bande imprimée (n°102) |
+| `Images/trois-freins_patins_3d.jpg` | Le frein à patins entier, JPEG, 82,2 Ko : l'image d'une question du QCM et du Mode parcours | **Création originale** du 28/11/2026, `_generation/films_trois_freins/` (Blender 5.1.1, moteur EEVEE, sur le poste de Pascal ; aucun modèle ni texture d'ailleurs) | CC BY-NC-SA 4.0 (règle d'or n°321) |
+| `Images/trois-freins_patins_3d_impression.jpg` · `_disque_3d_impression` · `_tambour_3d_impression` | Les trois freins sur fond clair, 720 × 507, 44 à 46 Ko : la bande imprimée (n°102) | Même script, même date | CC BY-NC-SA 4.0 |
 
-- **À l'écran** : un bloc « Les trois freins, sur la même roue », juste après les trois vidéos d'Alain Le Berre et avant la
-  manipulation ; les blocs « ressource » ne sont pas touchés. L'élève choisit le frein, puis lance le film : il se joue une
-  fois et s'arrête sur l'image complète (n°175, n°176). Rien n'est demandé avant le premier « Lancer » (`preload="none"`) ;
-  seul le film choisi se télécharge.
-- **À l'impression** : la bande des trois images sur fond clair, avec leur légende ; la séance 1 s'imprime toujours sur 5 pages A4.
-  Ces trois images (134 Ko à trois) se chargent avec la page : retardées, elles pourraient manquer sur le papier.
-- **Non vérifié** : la lecture des films sur les postes du collège, sous Safari et sur tablette (seul Chromium a tourné) ;
-  la clarté pour un élève.
+- **À l'écran** : après les trois vidéos d'Alain Le Berre et avant la manipulation, trois volets, un seul ouvert à la fois. Rien n'est demandé
+  avant le premier geste (`preload="none"`) ; seul le film ouvert se télécharge.
+- **À l'impression** : la bande des trois images sur fond clair, avec leurs mots ; la séance 1 s'imprime toujours sur 5 pages A4.
+- **Non vérifié** : la lecture des films sur les postes du collège, sous Safari et sur tablette (seul Chromium a tourné) ; la clarté pour un élève.
 
 ## 05/12/2026 — mêmes numéros partout, arrêt au premier contact
 

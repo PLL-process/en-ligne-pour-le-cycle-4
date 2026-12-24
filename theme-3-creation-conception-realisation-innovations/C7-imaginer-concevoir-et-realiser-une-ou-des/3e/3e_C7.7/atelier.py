@@ -160,7 +160,7 @@ function tientTrait(m, t, v){
     case "surplomb":
       if(m.surplomb === null) return null;
       return v <= m.surplomb ? null
-        : "au-delà de " + m.surplomb + "° il faut un support, et le support laisse une surface rugueuse";
+        : "avec ce profil, au-delà de " + m.surplomb + "° il faut un support, qui peut laisser une surface rugueuse";
     case "res_z":
       return v >= m.res_z ? null
         : "il ne tient pas un détail de moins de " + vg(m.res_z, 2) + " mm dans l'épaisseur";

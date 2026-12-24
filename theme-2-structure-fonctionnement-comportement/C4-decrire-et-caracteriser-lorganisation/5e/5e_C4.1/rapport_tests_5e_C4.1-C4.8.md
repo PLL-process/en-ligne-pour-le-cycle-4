@@ -263,3 +263,18 @@ Aucun appareil réel (téléphone, tablette, postes du collège), ni Firefox, ni
 ### 19/12/2026, 17 h — les deux rouges d'accessibilité sont levés
 
 Le bouton « 🐢 Plus lent » porte un nom accessible qui commence par son texte (« Plus lent : la voix lit moins vite ») : `controle_axe.mjs` ne signale plus de recul sur la page. Le fond du bloc « ⚠ Erreurs fréquentes » replié passe de 7 % à 4 % de rouge : le titre y a un contraste de 4,59 (4,42 avant). `controle_page_ouverte.mjs --axe` : « rien à signaler, page ouverte ». Rejoués après ces deux retouches : `tests_5e_C4.1-C4.8_sequence.mjs` 71 / 71, `tests_cle378_5e_C4.1.py` 9 / 9, `tests_smart_city_lab.py` 35 / 35.
+
+## 24/12/2026 — Le lampadaire en film réaliste (n°397)
+
+- `python3 tests_lampadaire_3d.py` (réécrit) : **23 / 23**, dont le banc commun des films **35 / 35**, à 1 366 et 390 px.
+- Séquence 74 / 74, QCM 25 / 25, cle378 9 / 9, règle 311 34 / 34, Smart City Lab 35 / 35, vues 3D 45 / 45 et 47 / 47.
+- Page imprimée : toujours six pages A4.
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — La lampe automatique en film réaliste, atelier des composants (n°397)
+
+- `python3 tests_objet3d_composants.py` : **47 / 47** (le film dans sa page, à 1 366 et 390 px, l'impression, le mode mission).
+- Séquence 74 / 74, QCM 25 / 25, cle378 9 / 9, règle 311 34 / 34, Smart City Lab 35 / 35, vues 3D 23 / 23 et 45 / 45.
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.

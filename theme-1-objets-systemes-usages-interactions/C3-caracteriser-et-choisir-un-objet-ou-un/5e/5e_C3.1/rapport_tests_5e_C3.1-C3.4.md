@@ -112,3 +112,10 @@ revient au professeur.
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — Le vélo-cargo en film réaliste ; « cinétique » dans le dessin et la légende (n°397, n°310)
+
+- `python3 tests_objet3d_velo_cargo.py` : **35 / 35** ; `python3 tests_voix_velo_cargo.py` : **24 / 24**.
+- `python3 tests_5e_C3.1-C3.4_shanghai.py` : **37 / 37** ; `node tests_regle_311_5e_C3.1.mjs` : **27 / 27**.
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.

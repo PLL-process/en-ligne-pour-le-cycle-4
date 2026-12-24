@@ -51,7 +51,7 @@ MOYENS = {
         note="Le seul moyen qui fabrique une forme fermée, un volume creux, une "
              "contre-dépouille. Il paie cette liberté en temps : de loin le plus lent.",
         ne_sait_pas="une paroi étanche de moins de quatre passes de buse, ni un surplomb "
-                    "au-delà de 45° sans support — et un support laisse une surface rugueuse"),
+                    "au-delà de 45° sans support pour le profil retenu — et un support peut laisser une surface rugueuse"),
     "laser": dict(
         nom="Découpe laser CO₂ (plaque à plat)",
         e_min=1.0, e_etanche=1.0, r_int=0.0, surplomb=None, res_z=0.1, tol=0.2,
@@ -165,7 +165,7 @@ PIECES = {
 #: Aucune ne touche au cahier des charges : ni ce que l'objet doit faire, ni son
 #: encombrement, ni sa matière. Et l'une des quatre n'a rien à corriger.
 CORRECTIONS = {
-    "surplomb": (45.0, "ramener la casquette à 45°, l'angle que la buse tient sans support",
+    "surplomb": (45.0, "ramener la casquette à 45°, la limite prudente du profil retenu sans support",
                  "elle écarte toujours l'eau : c'est la pente qui compte, pas l'angle exact"),
     "res_z": (0.6, "creuser la rainure à 0,6 mm, soit trois couches de 0,2 mm",
               "le joint torique se loge mieux, et rien d'autre ne bouge"),
@@ -210,7 +210,7 @@ def tient_trait(cle_moyen, cle, valeur, etanche=False):
         if m["surplomb"] is None:
             return (True, "")
         return (valeur <= m["surplomb"],
-                "au-delà de %d° il faut un support, et le support laisse une surface rugueuse"
+                "avec ce profil, au-delà de %d° il faut un support, qui peut laisser une surface rugueuse"
                 % m["surplomb"])
     if cle == "res_z":
         return (valeur >= m["res_z"],
