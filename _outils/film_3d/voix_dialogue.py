@@ -2,6 +2,7 @@
 """Pose sur les films une voix enregistrée d'un seul tenant (deux narrateurs, un son .mp3), choisie par Pascal le 23/12/2026 : Nicolas et Victoria.
     python3 voix_dialogue.py decouper <son.mp3> <tours.json> <dossier des prises>      coupe le son phrase par phrase
     python3 voix_dialogue.py poser <dossier du film> <dossier des prises> <sortie>     écrit voix.wav, temps.json et film.fr.vtt
+    python3 voix_dialogue.py caler <dossier du film> <dossier des prises> <sortie>     film neuf : écrit dans film.json les créneaux que demande la vraie voix, puis `poser` ; l'image se fait ensuite, sur ces instants
     python3 voix_dialogue.py doubler <dossier du film> <dossier des prises> <film calculé> <sortie>     la voix sur un film déjà calculé : film.mp4, film.webm (l'image ne change pas)
 tours.json : [{"film": "mbot", "i": 0, "voix": "Nicolas", "dit": "le texte de la page", "lu": "le texte donné à la voix"}, …] ; i = -1 : l'accroche.
 Les prises gardées au dépôt : `prises/` (les sons reçus de vidIQ et leur texte). L'image ne change pas : chaque phrase se pose dans le créneau que le film lui donne (temps.json déjà écrit), son mot calé sur le geste.
@@ -121,6 +122,16 @@ def poser(film, prises, out):
     print(nom, "·", f["voix"]); [print("   %6.2f → %6.2f  ×%.2f  créneau %.1f s  %s" % (d, d + L, k, c, t)) for t, d, L, mots, k, c in voix]
 
 
+def caler(film, prises, out):
+    """Un film neuf part de la vraie voix : chaque phrase reçoit la place qu'elle demande, une seconde après chaque point. `avant` et `apres` (film.json, en secondes) laissent du temps à l'image ; `fin` : la dernière image."""
+    F, OUT = pathlib.Path(film), pathlib.Path(out); OUT.mkdir(parents=True, exist_ok=True); S = json.loads((F / "film.json").read_text(encoding="utf-8")); n = len(S["phrases"])
+    if S.get("accroche") or S.get("tempo", 1) != 1 or any("cale" in p for p in S["phrases"]): raise SystemExit("caler : pour un film sans accroche, ni tempo, ni mot calé (l'image se fait sur la voix)")
+    ecrire = lambda c, d: (OUT / "temps.json").write_text(json.dumps({"duree": round(d, 3), "tempo": 1, "video": round(d, 3), "accroche": 0, "phrases": [{"a": round(a, 3), "b": round(b, 3)} for a, b in c], "voix": []}), encoding="utf-8")
+    ecrire([(1 + 30 * i, 26 + 30 * i) for i in range(n)], 30 * n + 5); poser(film, prises, out); V = json.loads((OUT / "temps.json").read_text(encoding="utf-8"))["voix"]; t, C = 0.0, []
+    for i, (p, v) in enumerate(zip(S["phrases"], V)): t += p.get("avant", .9 if i == 0 else 0); L = v["b"] - v["a"]; C.append((t, t + L)); p["creneau"] = [round(t, 3), round(t + L, 3)]; t += L + SILENCE + p.get("apres", 0)
+    S["duree"] = round(t - SILENCE + S.get("fin", 3.0), 3); (F / "film.json").write_text(json.dumps(S, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); ecrire(C, S["duree"]); poser(film, prises, out)
+
+
 def doubler(film, prises, calcule, out):
     """calcule : film.mp4, film.webm, film.jpg, temps.json, sons.json, pastilles.json (ce que rend le calcul). Un bruit de l'accroche calé sur un mot suit la nouvelle voix."""
     C, OUT, S = pathlib.Path(calcule), pathlib.Path(out), json.loads((pathlib.Path(film) / "film.json").read_text(encoding="utf-8")); OUT.mkdir(parents=True, exist_ok=True)
@@ -134,4 +145,4 @@ def doubler(film, prises, calcule, out):
     print("✔ %s : %s" % (OUT, ", ".join("%s %.1f Mo" % (e, (OUT / ("film." + e)).stat().st_size / 1e6) for e in ("mp4", "webm"))))
 
 
-if __name__ == "__main__": {"decouper": decouper, "poser": poser, "doubler": doubler}[sys.argv[1]](*sys.argv[2:6])
+if __name__ == "__main__": {"decouper": decouper, "poser": poser, "caler": caler, "doubler": doubler}[sys.argv[1]](*sys.argv[2:6])

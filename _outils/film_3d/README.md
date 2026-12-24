@@ -22,7 +22,8 @@ l'effet. Le numéro et le nom sont ceux de la légende de la page.
 | 7 | `melange.py`, `assembler.py` | pellicule, halo, grain, calque ; puis `film.mp4`, `film.webm`, la dernière image, une planche de contrôle |
 | 8 | `voix_dialogue.py` | la voix (Nicolas ou Victoria), phrase par phrase, dans les créneaux du film ; une seconde après chaque point ; `prises/` : les sons reçus |
 | 9 | `bruitage.py` | les bruits de l'objet, **tous fabriqués par le calcul**, bas, encore plus bas quand la voix parle |
-| 10 | `poser.py`, `banc_films.mjs` | copie le film, l'affiche, la bande d'images et les repères (n°392), écrit le bloc de la page ; `--bloc`, `--verifier`. Le banc joue le film dans sa page, à 1 366 et 390 px |
+| 10 | `poser.py` | allège le film pour le site (un tiers de moins, à l'œil le même), pose l'affiche, la bande d'images et les repères (n°392), écrit le bloc de la page ; `--bloc`, `--verifier` |
+| 11 | `banc_films.mjs`, `banc_page.py` | le premier joue le film dans sa page, à 1 366 et 390 px (question, bande, mots, schéma) ; le second, appelé par le banc d'une séquence, dit ce que la page lui doit : sa place, le silence à l'ouverture, l'impression, le mode mission |
 
 `voix.py` (Piper SIWIS) sert encore à **écrire les créneaux** d'un film neuf, avant d'avoir la voix définitive : `temps.json` dit quand
 chaque phrase commence et finit.

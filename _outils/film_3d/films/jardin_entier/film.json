@@ -1,0 +1,156 @@
+{
+ "objet": "jardin_entier",
+ "titre": "Comment le jardin arrose le bon bac",
+ "page": "theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/4e/4e_C4.1/sequence_4e_C4.1-C4.9_jardin_connecte.html",
+ "id": "vue-jardin-entier",
+ "decor": {
+  "env": "abandoned_tank_farm_02_2k.hdr",
+  "tourne": 40,
+  "force": 1.0,
+  "plafond": 3.0,
+  "soleil": {
+   "film": true,
+   "gain": 1.8,
+   "angle": 0.9
+  },
+  "sol": {
+   "tex": "ambientcg512",
+   "nom": "grass",
+   "taille": 5.0,
+   "rug": [
+    0.6,
+    1.0
+   ],
+   "relief": 1.0,
+   "plan": 160
+  },
+  "echelle": 0.5,
+  "diaph": 0.03,
+  "expo": 1.12,
+  "contraste": 1.2,
+  "sature": 1.25
+ },
+ "resume": "dans trois bacs, un capteur mesure l'humidité de la terre ; seul le bac C est sous le seuil ; un relais claque et l'électrovanne de C s'ouvre, un autre relais lance la pompe ; l'eau bute devant A et devant B, elle passe vers C, et les plants se redressent ; puis la pompe s'arrête et l'électrovanne se referme ; au-dessus, le panneau solaire charge la batterie",
+ "etapes": [
+  {
+   "titre": "Trois bacs, une pompe",
+   "phrases": [
+    0,
+    0
+   ],
+   "image": 2.6
+  },
+  {
+   "titre": "Trois capteurs mesurent",
+   "phrases": [
+    1,
+    1
+   ],
+   "image": 10.2
+  },
+  {
+   "titre": "La carte compare",
+   "phrases": [
+    2,
+    2
+   ],
+   "image": 15.5
+  },
+  {
+   "titre": "Un relais claque",
+   "phrases": [
+    3,
+    3
+   ],
+   "image": 19.75
+  },
+  {
+   "titre": "L'eau avance, puis s'arrête",
+   "phrases": [
+    4,
+    5
+   ],
+   "image": 27.0
+  },
+  {
+   "titre": "Le soleil charge",
+   "phrases": [
+    6,
+    6
+   ],
+   "image": 40.4
+  }
+ ],
+ "question": {
+  "apres": 3,
+  "q": "L'électrovanne du bac C est ouverte, les deux autres sont fermées. La pompe va démarrer : où ira l'eau ?",
+  "c": [
+   "Dans les trois bacs",
+   "Dans le bac C seulement",
+   "Elle restera dans le réservoir"
+  ],
+  "bon": 1,
+  "fin": [
+   4,
+   "a",
+   -0.2
+  ],
+  "dit": "L'eau passe seulement là où une électrovanne est ouverte : dans le bac C."
+ },
+ "phrases": [
+  {
+   "dit": "Trois bacs, une seule pompe. Comment arroser seulement celui qui a soif ?",
+   "creneau": [
+    0.9,
+    6.186
+   ]
+  },
+  {
+   "dit": "Dans chaque bac, un capteur mesure l'humidité de la terre.",
+   "creneau": [
+    7.186,
+    10.713
+   ]
+  },
+  {
+   "dit": "La carte envoie les mesures par Wi-Fi, et les compare au seuil.",
+   "creneau": [
+    11.713,
+    15.331
+   ]
+  },
+  {
+   "dit": "Le bac C est trop sec ! Un relais claque : son électrovanne s'ouvre.",
+   "creneau": [
+    16.331,
+    21.674
+   ],
+   "apres": 0.9
+  },
+  {
+   "dit": "La pompe pousse l'eau. Un seul chemin est ouvert : celui du bac C.",
+   "creneau": [
+    23.574,
+    28.59
+   ],
+   "apres": 1.2
+  },
+  {
+   "dit": "Assez humide ! La pompe s'arrête, l'électrovanne se referme.",
+   "creneau": [
+    30.79,
+    35.695
+   ]
+  },
+  {
+   "dit": "Aucune prise de courant ici : le soleil charge la batterie, qui fait tout marcher.",
+   "creneau": [
+    36.695,
+    41.319
+   ]
+  }
+ ],
+ "note": "Modèle simplifié : quelques minutes d'arrosage passent en quelques secondes. Le courant fait une boucle : il part par le fil orange, il revient par le fil noir, et il en revient autant qu'il en part. La carte coupe l'eau à 55 %, nettement au-dessus du seuil : sinon, l'arrosage s'arrêterait et repartirait sans cesse.",
+ "fin": 3.6,
+ "duree": 44.919
+}

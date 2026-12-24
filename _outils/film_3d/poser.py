@@ -1,13 +1,15 @@
 # -*- coding: utf-8 -*-
 """Pose un film 3D « Comment ça marche ? » dans sa page.
-    python3 _outils/film_3d/poser.py <dossier des rendus> [objet…]     copie film, affiche, bande d'images, repères ; écrit le bloc de la page
+    python3 _outils/film_3d/poser.py <dossier des rendus> [objet…]     allège le film pour le site, copie affiche, bande d'images, repères ; écrit le bloc de la page
+                                                                       (--tel-quel : sans l'alléger, pour une répétition)
     python3 _outils/film_3d/poser.py --bloc [objet…]                   réécrit seulement le bloc (texte, moments, question), sans toucher aux médias
     python3 _outils/film_3d/poser.py --verifier                        rien n'est écrit ; sortie 1 si un film posé n'a plus son bloc à jour, ou si un fichier manque
 
 `film.json` dit où va le film (`page`, `id`), ses moments (`etapes`), sa question ; `temps.json` (copié ici à la pose) dit quand chaque mot est prononcé :
 un film sans `temps.json` n'est pas encore posé. Facultatifs dans `film.json` :
 - `"page"` peut être une liste (le même film dans plusieurs pages) ; `"lot"` dit alors dans quel dossier vivent ses fichiers ;
-- `"titre_volet"`, `"ouvert"`, `"groupe"` (plusieurs films dans une page : un seul volet ouvert à la fois), `"suite"` (pas le premier de la page) ;
+- `"titre_volet"`, `"vignette"` (le moment, compté depuis 0, dont l'image illustre le volet : plusieurs films d'une page doivent se distinguer), `"ouvert"`,
+  `"groupe"` (plusieurs films dans une page : un seul volet ouvert à la fois), `"suite"` (pas le premier de la page) ;
 - `"legende"`, `"rond"`, `"jumeau"` : la liste des numéros, ce que montre la loupe, le même film en 2D, quand la page ne les porte pas déjà ;
 - `"chaine"` : un schéma qui se construit avec le film : `"svg"` (dessiné par un générateur, chaque morceau porte `data-id`), `"nom"`, `"legende"`, `"scenes"` = [[phrase, secondes après son début, [morceaux]], …] ;
 - dans `question` : `"arret": [phrase, "a" ou "b", secondes]` cale l'arrêt sur un geste ; sans `"c"` (les réponses), l'élève répond dans son cahier.
@@ -154,7 +156,11 @@ def ecrire(dossier, s):
 def medias(dossier, s, R):
     """film, affiche, bande d'images, sous-titres, repères à toucher ; les fichiers de l'ancien « pièce par pièce » s'en vont."""
     lot, N = noms(s); T = json.loads((R / "temps.json").read_text(encoding="utf-8")); shutil.copy(R / "temps.json", dossier / "temps.json"); (lot / "Films").mkdir(exist_ok=True); (lot / "Images").mkdir(exist_ok=True)
-    shutil.copy(R / "film.mp4", lot / N["mp4"]); shutil.copy(R / "film.webm", lot / N["webm"]); (lot / N["vtt"]).write_text(vtt(T), encoding="utf-8"); ff = lambda *x: subprocess.run(["ffmpeg", "-v", "error", "-y", *map(str, x)], check=True)
+    (lot / N["vtt"]).write_text(vtt(T), encoding="utf-8"); ff = lambda *x: subprocess.run(["ffmpeg", "-v", "error", "-y", *map(str, x)], check=True)
+    if "--tel-quel" in sys.argv: shutil.copy(R / "film.mp4", lot / N["mp4"]); shutil.copy(R / "film.webm", lot / N["webm"])
+    else:      # le film calculé est presque sans perte ; celui du site pèse un tiers de moins, à l'œil le même (comparé image à image, 24/12/2026)
+        ff("-i", R / "film.mp4", "-c:v", "libx264", "-preset", "slow", "-crf", "28", "-g", "50", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-c:a", "copy", lot / N["mp4"])
+        ff("-i", R / "film.mp4", "-i", R / "film.webm", "-map", "0:v", "-map", "1:a", "-c:v", "libvpx-vp9", "-crf", "38", "-b:v", "0", "-g", "50", "-row-mt", "1", "-cpu-used", "2", "-pix_fmt", "yuv420p", "-c:a", "copy", lot / N["webm"])
     ff("-i", R / "film.jpg", "-vf", "scale=960:676:flags=lanczos", "-q:v", "3", lot / N["affiche"]); im = [R / ("_b%d.jpg" % k) for k in range(len(s["etapes"]))]
     for f, x in zip(im, s["etapes"]): ff("-ss", "%.3f" % video(T, x["image"]), "-i", R / "film.mp4", "-frames:v", "1", "-vf", "scale=300:211:flags=lanczos", "-q:v", "2", f)
     ff(*sum((["-i", f] for f in im), []), "-filter_complex", "hstack=inputs=%d" % len(im), "-q:v", "4", lot / N["bande"]); [f.unlink() for f in im]
