@@ -13,14 +13,16 @@ l'effet. Le numéro et le nom sont ceux de la légende de la page.
 | 1 | `films/<objet>/film.json` | où va le film (`page`, `id`), les phrases, l'accroche, le décor photographié, les moments de la bande d'images, la question |
 | 2 | `films/<objet>/film.js` | `construire(K)` : le modèle, le mouvement `maj(t)`, les étiquettes `dessus(t)`, les bruits `sons` (`freins.js` : les trois freins d'un coup) |
 | | `kit.js` | l'atelier : matières, formes, câbles, flux, mains qui serrent, personnes, caméra, loupe, étiquettes |
+| | `films/<objet>/preuves.md` | le registre : ce que le film affirme, ce qui le prouve, ce qu'il simplifie, ce qui doit rester vrai dans chaque plan, la relecture indépendante |
 | 3 | `rendre.mjs --planche`, `--image` | l'aperçu rapide (three.js) : regarder, corriger, recommencer |
+| | `controle_etiquettes.mjs` | aucune étiquette n'en recouvre une autre ni ne sort de l'image ; les numéros de la dernière image |
 | 4 | `actifs.py`, `personnes.mjs`, `textures_maison.py` | rassemblent les lieux, matières et personnes photographiés, tous CC0 (`SOURCES_MEDIAS.md`) ; rien n'est copié au dépôt |
 | 5 | `pont.mjs` (`pont.js`) | écrit le film « en nombres » (formes, matières, place de chaque pièce, image par image) et le calque des étiquettes |
 | 6 | `realiste.py` | Cycles, le moteur de Blender, suit chaque rayon de lumière : ombres, reflets, verre, peau. 1 à 4 min par image |
 | 7 | `melange.py`, `assembler.py` | pellicule, halo, grain, calque ; puis `film.mp4`, `film.webm`, la dernière image, une planche de contrôle |
 | 8 | `voix_dialogue.py` | la voix (Nicolas ou Victoria), phrase par phrase, dans les créneaux du film ; une seconde après chaque point ; `prises/` : les sons reçus |
 | 9 | `bruitage.py` | les bruits de l'objet, **tous fabriqués par le calcul**, bas, encore plus bas quand la voix parle |
-| 10 | `poser.py` | copie le film, l'affiche, la bande d'images et les repères (n°392), écrit le bloc de la page ; `--bloc`, `--verifier` |
+| 10 | `poser.py`, `banc_films.mjs` | copie le film, l'affiche, la bande d'images et les repères (n°392), écrit le bloc de la page ; `--bloc`, `--verifier`. Le banc joue le film dans sa page, à 1 366 et 390 px |
 
 `voix.py` (Piper SIWIS) sert encore à **écrire les créneaux** d'un film neuf, avant d'avoir la voix définitive : `temps.json` dit quand
 chaque phrase commence et finit.
@@ -47,6 +49,17 @@ calcul automatique, `.github/workflows/films-realistes.yml`, **sur la branche `f
 3. Le film revient dans `rendu/<film>/` (`film.mp4`, `film.webm`, `film.jpg`, `sons.json`, `pastilles.json`, `planche.jpg`).
 
 Un seul calcul attend à la fois : une nouvelle poussée remplace celui qui attendait. Changer la voix ne demande **aucun** nouveau calcul (`doubler`).
+
+**Corriger une étiquette, une coupe, un mot du calque** ne recalcule pas les images : `"reprise": {"<film>": {"run": <numéro>, "faits": "tous"}}` dans
+`commande.json`, et `[assembler]` dans le message du commit (ce travail-là ne passe pas dans la file). `"faits": [0, 60]` reprend ces lots et calcule les autres.
+
+**Trois garde-fous**, nés de films ratés : le calque est redessiné et comparé (`pont.mjs`), une pièce répétée sans ses positions est refusée
+(`realiste.py`), et le flou de bougé ne traverse plus une coupe (`pont.js` ; `assembler.py` répare un film déjà calculé).
+
+## Un schéma qui se construit avec le film
+
+`film.json` › `chaine` : le SVG (`_outils/regenerer_chaines_energie.py`), son nom, sa légende, et les `scenes` `[phrase, secondes après son début, [blocs]]`.
+Modèle : `films/borne_velo/`. Le lecteur de la page fait le reste (`_ressources-communes/film3d/LISEZMOI.md`).
 
 ## Ce qui fait un bon film
 
