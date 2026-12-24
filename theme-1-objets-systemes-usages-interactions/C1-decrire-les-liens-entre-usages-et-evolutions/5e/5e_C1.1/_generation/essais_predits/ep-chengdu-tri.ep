@@ -36,10 +36,39 @@
         @media print{#ep-chengdu-tri .epch-c.sel{background:#e6f2ff}}
       </style>
     </div>
-    <p class="ep-sansjs">Sans le script, les tris ne se jouent pas. Sur une feuille de brouillon, recopie le tableau, puis trie la colonne C toute seule : à côté de quel jour se retrouve 68 ? Recommence en déplaçant les lignes entières.</p>
+    <style>
+      #ep-chengdu-tri .ep-sansjs[hidden]{display:none!important}
+      #ep-chengdu-tri .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+      #ep-chengdu-tri .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+      #ep-chengdu-tri .repli-defile{overflow-x:auto;margin:8px 0}
+      #ep-chengdu-tri .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+      #ep-chengdu-tri .repli-table th,#ep-chengdu-tri .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+      #ep-chengdu-tri .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+      #ep-chengdu-tri .repli-correction summary{cursor:pointer;font-weight:700}
+      #tri-essai:has(#ep-chengdu-tri .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-chengdu-tri"]{display:none!important}
+      #ep-chengdu-tri:has(.ep-sansjs:not([hidden])) .ep-scene{display:none!important}
+      @media print{#ep-chengdu-tri .ep-sansjs h4{color:#000}#ep-chengdu-tri .repli-table th,#ep-chengdu-tri .repli-table td{border-color:#777}}
+    </style>
+    <noscript><style>#s2.seance-panel{display:block!important}#tri-essai > .ep-question-ecrite[data-ep="ep-chengdu-tri"]{display:none!important}#ep-chengdu-tri .ep-scene{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epch-repli">
+      <h4>📝 Version papier — comparer deux tris</h4>
+      <p>Sans le script, tu peux reproduire les deux opérations sur papier. Voici les trois relevés fictifs au départ, dans leur ordre d'origine.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Tableau initial (non trié)</caption><thead><tr><th scope="col">A · Jour</th><th scope="col">B · Heure</th><th scope="col">C · Poussières (µg/m³)</th></tr></thead><tbody>
+      <tr><th scope="row">Lundi</th><td>9 h</td><td>22</td></tr>
+      <tr><th scope="row">Mercredi</th><td>11 h</td><td>68</td></tr>
+      <tr><th scope="row">Vendredi</th><td>16 h</td><td>31</td></tr></tbody></table></div>
+      <p><b>1.</b> Recopie ce tableau. Range uniquement les valeurs de C de la plus petite à la plus grande. Garde A et B immobiles. <b>2.</b> Repars du tableau initial ; cette fois, déplace les lignes entières en rangeant C par ordre croissant.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Mes résultats (après chaque tri)</caption><thead><tr><th scope="col">Essai</th><th scope="col">Ordre des valeurs de C</th><th scope="col">Jour et heure associés à 68</th></tr></thead><tbody>
+      <tr><th scope="row">Colonne C seule</th><td>……</td><td>……</td></tr>
+      <tr><th scope="row">Lignes entières</th><td>……</td><td>……</td></tr></tbody></table></div>
+      <p><b>3. Explique :</b> le capteur a-t-il changé sa mesure ? Pourquoi l'un des tableaux donne-t-il une fausse information ? Quel choix de Calc permet de conserver chaque relevé ?</p>
+      <details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>Dans les deux essais, les valeurs sont 22, 31, 68 µg/m³. Mais dans le premier, 68 est écrit à côté du vendredi à 16 h. Dans le second, 68 garde son vrai jour et son heure, mercredi à 11 h. Le capteur n'a pas changé sa mesure : le mauvais tri a séparé les valeurs de leurs circonstances. Dans Calc, choisis « Étendre la sélection » pour déplacer les lignes entières.</p></details>
+    </div>
     <textarea hidden id="ep-chengdu-tri-memoire" data-ep-memoire aria-hidden="true" aria-label="Mémoire des essais (champ technique, caché)"></textarea>
     <div class="ep-panneau"></div>
   </figure>
+  <p id="ep-chengdu-tri-attente" hidden role="status" style="margin:12px 0">🔎 Termine tous les essais pour découvrir la question écrite.</p>
+  <style>#ep-chengdu-tri-attente[hidden],.ep-question-ecrite[data-ep="ep-chengdu-tri"][hidden]{display:none!important}</style>
   <div class="ep-question-ecrite" data-ep="ep-chengdu-tri">
     <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : le pic, 68 µg/m³, a eu lieu le mercredi à 11 h. Trié par la colonne C toute seule, le tableau l'écrit à côté du vendredi à 16 h.
     <br><b>Le capteur a-t-il changé sa mesure&nbsp;? Alors pourquoi un compte rendu écrit d'après ce tableau donnerait-il le mauvais jour&nbsp;?</b></p>
@@ -70,9 +99,11 @@
   // la place de chaque ligne de départ : 0 lundi (22), 1 mercredi (68), 2 vendredi (31)
   var ORDRES = {depart: [0, 1, 2], trie: [0, 2, 1]};
   EssaiPredit(f, {
-    depart: {ordre: "depart", mode: "valeurs", sel: "", texte: ""},
-    imprimer: {ordre: "trie", mode: "valeurs", sel: "", texte: "Trié par la colonne C seule : 68 se retrouve à côté du vendredi à 16 h."},
+    depart: {reponseEcrite: false, ordre: "depart", mode: "valeurs", sel: "", texte: ""},
+    imprimer: {reponseEcrite: true, ordre: "trie", mode: "valeurs", sel: "", texte: "Trié par la colonne C seule : 68 se retrouve à côté du vendredi à 16 h."},
     appliquer: function (s) {
+      document.querySelector('.ep-question-ecrite[data-ep="ep-chengdu-tri"]').hidden = !s.reponseEcrite;
+      document.getElementById("ep-chengdu-tri-attente").hidden = !!s.reponseEcrite;
       cel.forEach(function (c) {
         var r = +c.getAttribute("data-r"), col = +c.getAttribute("data-c");
         // trier « les valeurs seules » ne déplace que la colonne C ; « les lignes entières » déplace toute la ligne
@@ -100,6 +131,7 @@
          {etat: {sel: "tout", texte: "Les colonnes A, B et C sont sélectionnées."}, texte: "« Étendre la sélection » : Calc prend les trois colonnes, A, B et C."},
          {etat: {ordre: "trie", texte: "Les lignes entières sont rangées."}, texte: "Calc range les lignes entières d'après la colonne C : chaque valeur emporte son jour et son heure."},
          {etat: {sel: "", texte: "Le tableau trié, les lignes entières : le pic reste avec le mercredi à 11 h."}, texte: "Lis la ligne du pic : 68, mercredi, 11 h. Le tableau est trié, et il dit vrai."}],
+       final: {reponseEcrite: true},
        constat: "Les valeurs sont dans le même ordre qu'à l'essai 1, mais chacune a gardé son jour et son heure."}
     ]
   });

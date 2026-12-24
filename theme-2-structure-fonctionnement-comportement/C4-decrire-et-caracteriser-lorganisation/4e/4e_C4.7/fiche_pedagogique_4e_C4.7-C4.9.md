@@ -9,7 +9,7 @@
 | Thème | Thème 2 — Structure, fonctionnement, comportement |
 | Compétence parente | C4 — Décrire et caractériser l'organisation d'un OST |
 | Référentiel | BO n°9 du 29/02/2024 · codes arbitrés par `_outils/data_competences.py` (règle n°21) |
-| Domaines du socle | D1 « Les langages pour penser et communiquer » (lire un plan d'adressage comme un document technique, rédiger un diagnostic en 6 lignes) · D2 « Les méthodes et outils pour apprendre » (coopération pilote/copilote, revue de plan croisée, fichier .pkt nommé et rangé) · D4 « Les systèmes naturels et les systèmes techniques » (conception du plan d'adressage, démarche de diagnostic) — détail par activité dans la séquence |
+| Domaines du socle | D1 « Les langages pour penser et communiquer » (lire un plan d'adressage comme un document technique, rédiger un diagnostic en 6 lignes) · D2 « Les méthodes et outils pour apprendre » (coopération si travail à plusieurs, revue de plan croisée, fichier .pkt nommé et rangé) · D4 « Les systèmes naturels et les systèmes techniques » (conception du plan d'adressage, démarche de diagnostic) — détail par activité dans la séquence |
 | CRCN | **2.3 Collaborer** et **5.2 Évoluer dans un environnement numérique** : compétences explicitement citées par le programme 2024 pour ces codes. **5.1 Résoudre des problèmes techniques** travaillée en complément — repère verbatim « Identifier des problèmes techniques liés à un environnement informatique. » (niv. 2 consolidé, niv. 3 visé : l'élève élabore SA démarche ; cartouche règle n°7 en act. 4 et défi sans procédure en séance 4) |
 | Logiciel embarqué | Cisco Packet Tracer **8.2** (vérifié en conditions réelles) — doctrine « obligatoire sur classique » |
 | Durée | 4 séances de 55 min |
@@ -77,7 +77,7 @@ n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaç
 | Séance | Rôle de l'enseignant | Trace écrite attendue |
 |---|---|---|
 | S1 | Faire passer le passeport réseau sans note et orienter vers la capsule 5e ; faire concevoir SON plan d'adressage avant la référence ; organiser la revue croisée des plans. | Le plan d'adressage conçu, annoté en revue croisée, puis corrigé. |
-| S2 | Avoir préparé les comptes Cisco AVANT la séance ; circuler pendant la recette A→G (ou le départ .pkt) ; valider l'adressage binôme par binôme sur LA preuve n°1 (ping vers le capteur). | La table d'adressage des 4 terminaux (IP, masque, passerelle) et le résultat du ping de preuve. |
+| S2 | Avoir préparé les comptes Cisco AVANT la séance ; circuler pendant la recette A→G (ou le départ .pkt) ; valider l'adressage pour chaque élève ou groupe sur LA preuve n°1 (ping vers le capteur). | La table d'adressage des 4 terminaux (IP, masque, passerelle) et le résultat du ping de preuve. |
 | S3 | Lancer la clinique et imposer la boucle du dépanneur (« J'observe / Je pense / Le test montre ») ; distribuer les trois fichiers PANNE ; ramasser les fiches d'intervention. | La fiche d'intervention en 6 lignes — la production maîtresse du lot. |
 | S4 | Cadrer le défi SANS tutoriel : n'aider que sur la rigueur du raisonnement, jamais sur la procédure ; traiter la panne « doublon d'adresse » à l'oral (Packet Tracer la refuse) ; animer le bilan et lancer le QCM. | La justification écrite du test choisi au défi. |
 
@@ -106,8 +106,7 @@ couches, VLAN, Zigbee, NFC. Une phrase le dit en tête de chacun (22/12/2026). L
 ## Différenciation, inclusion, accessibilité
 
 Règle « concevoir guidé, comme une recette » : l'élève conçoit SON plan avant de voir la référence, chaque
-étape essentielle est illustrée par une figure fidèle au logiciel avec explication exhaustive. Binômes à
-rôles tournants ; aides ×2 par activité ; corrections exhaustives ; exercices à choix
+étape essentielle est illustrée par une figure fidèle au logiciel avec explication exhaustive. Travail seul ou à plusieurs, organisation libre ; aides ×2 par activité ; corrections exhaustives ; exercices à choix
 exclusivement (DYS), en boutons radio depuis la révision du 14/11/2026 (chaque question fausse est marquée « à revoir ») ; navigation clavier + skip-link ; reduced-motion respecté (clinique comprise) ;
 impression A4 ; minuteur QCM désactivable ; vocabulaire FR/EN ; langue calibrée 13 ans.
 
@@ -145,7 +144,7 @@ adressés, pings validés), `4e_serre_PANNE_A.pkt` (mauvaise rue, 100% loss vér
 - En tête des séances 2, 3 et 4 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
   précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
   renvoie à l'activité à relire. La reprise ne valide rien.
-- Séance 2 : l'activité 3 passe de 25 à 22 minutes ; l'activité 2 passe de 30 à 25 minutes le 22/12/2026, pour laisser 5 minutes à l'échauffement « les quatre gestes » (3 + 5 + 25 + 22 = 55 ; durées estimées, le fichier `4e_serre_DEPART.pkt` aide les binômes lents) ; séance 3 : l'activité 4 passe de 35 à 32 minutes ; la séance 4 (50 minutes) garde la place des 3 minutes.
+- Séance 2 : l'activité 3 passe de 25 à 22 minutes ; l'activité 2 passe de 30 à 25 minutes le 22/12/2026, pour laisser 5 minutes à l'échauffement « les quatre gestes » (3 + 5 + 25 + 22 = 55 ; durées estimées, le fichier `4e_serre_DEPART.pkt` aide les élèves qui ont besoin de davantage de temps) ; séance 3 : l'activité 4 passe de 35 à 32 minutes ; la séance 4 (50 minutes) garde la place des 3 minutes.
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
 
 <!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
@@ -163,7 +162,7 @@ Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la pr
 Cette séquence est un atelier : ses activités ne portent pas de numéro dans la page. Ses critères de réussite, dans l'ordre de la page (la maîtrise attendue pour les repères ci-dessus) :
 
 - **🎫 Passeport réseau — je vérifie mes bagages de 5e (5 min, sans note)** — au moins 4 réponses justes sur 5.
-- **② COMPARER — le plan de référence de M. Firmin** — 9 bonnes réponses + TON plan rédigé et relu par le binôme voisin.
+- **② COMPARER — le plan de référence de M. Firmin** — 9 bonnes réponses + TON plan rédigé et relu avec les critères donnés, et par un camarade si possible.
 - **🔎 Tes relevés de chantier (à lire sur TON écran)** — 5 bons relevés + le fichier .pkt nommé et sauvegardé.
 - **🧪 Preuves n°2 et 3 — la validation du reste du quartier** — 5 bonnes réponses + TON ping vers le capteur (192.168.20.50) réussi dans TON fichier, puis les deux pings de validation.
 - **🏥 La clinique du réseau — tes deux consultations (obligatoires)** — 5 bonnes réponses + les DEUX consultations de la clinique réellement jouées + ton diagnostic rédigé.

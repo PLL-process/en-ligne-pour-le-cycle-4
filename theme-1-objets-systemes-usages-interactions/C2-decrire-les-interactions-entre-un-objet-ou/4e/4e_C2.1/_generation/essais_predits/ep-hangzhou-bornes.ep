@@ -1,6 +1,6 @@
 <div class="ep-bloc" id="essai-deux-bornes">
-  <h3>🔬 Avant les exigences : deux bornes, la même attente</h3>
-  <p class="consigne"><b>Consigne :</b><br>Deux bornes de Hangzhou, imaginées pour l'essai. Elles libèrent le vélo au bout du même temps : 8 secondes (au relevé, déverrouiller dure 29 s en moyenne ; ici, l'attente est raccourcie).
+  <h3>🔬 Avant les exigences : deux bornes, quelle attente ?</h3>
+  <p class="consigne"><b>Consigne :</b><br>Deux bornes de Hangzhou, imaginées pour l'essai. Le temps de déverrouillage est raccourci pour l’essai (au relevé, cette opération dure 29 s en moyenne).
   <br>1. Essaie la borne A, puis la borne B.
   <br>2. À chaque borne, demande le vélo.
   <br>3. Retire-le quand tu penses qu'il est libre.
@@ -27,10 +27,43 @@
         @media print{#ep-hangzhou-bornes .epbo-ecran{background:#fff;color:#000;border:1px solid #999}}
       </style>
     </div>
-    <p class="ep-sansjs">Sans le script, les bornes ne fonctionnent pas. La borne A reste muette pendant 8 secondes ; la borne B confirme tout de suite, compte les secondes, puis dit « retire ton vélo ». Les deux mettent 8 secondes.</p>
+    <style>
+      #ep-hangzhou-bornes .ep-sansjs[hidden]{display:none!important}
+      #ep-hangzhou-bornes .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+      #ep-hangzhou-bornes .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+      #ep-hangzhou-bornes .repli-defile{overflow-x:auto;margin:8px 0}
+      #ep-hangzhou-bornes .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+      #ep-hangzhou-bornes .repli-table th,#ep-hangzhou-bornes .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+      #ep-hangzhou-bornes .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+      #ep-hangzhou-bornes .repli-correction summary{cursor:pointer;font-weight:700}
+      #essai-deux-bornes:has(#ep-hangzhou-bornes .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-hangzhou-bornes"]{display:none!important}
+      #ep-hangzhou-bornes:has(.ep-sansjs:not([hidden])) .ep-scene{display:none!important}
+      @media print{#ep-hangzhou-bornes .ep-sansjs h4{color:#000}#ep-hangzhou-bornes .repli-table th,#ep-hangzhou-bornes .repli-table td{border-color:#777}}
+    </style>
+    <noscript><style>#s3.seance-panel{display:block!important}#essai-deux-bornes > .ep-question-ecrite[data-ep="ep-hangzhou-bornes"]{display:none!important}#ep-hangzhou-bornes .ep-scene{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epbo-repli">
+      <h4>📝 Version papier — comparer deux attentes</h4>
+      <p>Sans le script, les bornes ne répondent pas : voici un relevé fictif d'observations du même scénario. Les deux demandes sont effectuées à des heures différentes. Ce n'est pas une mesure en temps réel.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Journal d'observations (heure du chronomètre)</caption><thead><tr><th scope="col">Borne</th><th scope="col">Heure</th><th scope="col">Écran observé</th><th scope="col">Vélo</th></tr></thead><tbody>
+      <tr><th scope="row">A · demande</th><td>10:00:00</td><td>…</td><td>Verrouillé</td></tr>
+      <tr><th scope="row">A · attente</th><td>10:00:03</td><td>…</td><td>Verrouillé</td></tr>
+      <tr><th scope="row">A · libération</th><td>10:00:08</td><td>…</td><td>Libre</td></tr>
+      <tr><th scope="row">B · demande</th><td>10:01:00</td><td>Demande reçue</td><td>Verrouillé</td></tr>
+      <tr><th scope="row">B · attente</th><td>10:01:03</td><td>Déverrouillage dans 5 s</td><td>Verrouillé</td></tr>
+      <tr><th scope="row">B · libération</th><td>10:01:08</td><td>Retire ton vélo</td><td>Libre</td></tr>
+      </tbody></table></div>
+      <p><b>1.</b> Calcule l'attente de chaque borne : heure de libération moins heure de demande. <b>2.</b> Note ce que l'usager sait pendant l'attente et quand il peut retirer le vélo. Recopie le tableau.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Mes deux comparaisons</caption><thead><tr><th scope="col">Borne</th><th scope="col">Durée (s)</th><th scope="col">Informations reçues pendant l'attente</th><th scope="col">Indice pour retirer le vélo</th></tr></thead><tbody>
+      <tr><th scope="row">A</th><td>……</td><td>……</td><td>……</td></tr>
+      <tr><th scope="row">B</th><td>……</td><td>……</td><td>……</td></tr></tbody></table></div>
+      <p><b>3. Explique :</b> pourquoi une attente peut-elle paraître plus longue que l’autre ? Appuie-toi sur tes calculs et les informations reçues. Relis ce verbatim de Feng (V12) : « Ce qui m'énerve, ce n'est pas que ce soit long, c'est de ne pas savoir combien de temps ça va durer. » Quelle exigence de conception en tires-tu ?</p>
+      <details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>A et B durent chacune 8 s. A laisse l'usager sans information : il ignore si la demande a été reçue et s'il peut retirer le vélo. B confirme la demande, indique le temps restant, puis signale la libération. B réduit l'incertitude, pas la durée : c'est le besoin exprimé par Feng. Exigence possible : afficher la confirmation dès la demande et une indication du temps restant, puis signaler clairement le déverrouillage.</p></details>
+    </div>
     <textarea hidden id="ep-hangzhou-bornes-memoire" data-ep-memoire aria-hidden="true" aria-label="Mémoire des essais (champ technique, caché)"></textarea>
     <div class="ep-panneau"></div>
   </figure>
+  <p id="ep-hangzhou-bornes-attente" hidden role="status" style="margin:12px 0">🔎 Termine tous les essais pour découvrir la question écrite.</p>
+  <style>#ep-hangzhou-bornes-attente[hidden],.ep-question-ecrite[data-ep="ep-hangzhou-bornes"][hidden]{display:none!important}</style>
   <div class="ep-question-ecrite" data-ep="ep-hangzhou-bornes">
     <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : la borne A reste muette ; la borne B confirme la demande, affiche le temps restant, puis dit quand retirer le vélo. Les deux mettent exactement 8 secondes.
     <br><b>Qu'est-ce que la borne B change pour l'usager, si ce n'est pas la durée&nbsp;? Quel usager de la séquence cela rejoint-il&nbsp;?</b></p>
@@ -95,9 +128,11 @@
     };
   }
   EssaiPredit(f, {
-    depart: {a: "repos", b: "repos", chrono: false},
-    imprimer: {a: "libre", b: "libre", chrono: true},
+    depart: {reponseEcrite: false, a: "repos", b: "repos", chrono: false},
+    imprimer: {reponseEcrite: true, a: "libre", b: "libre", chrono: true},
     appliquer: function (s) {
+      document.querySelector('.ep-question-ecrite[data-ep="ep-hangzhou-bornes"]').hidden = !s.reponseEcrite;
+      document.getElementById("ep-hangzhou-bornes-attente").hidden = !!s.reponseEcrite;
       borne("A", s.a); borne("B", s.b);
       $("epboChrono").textContent = s.chrono ? "⏱ Chronomètre : borne A, 8,0 s · borne B, 8,0 s." + (tot.A + tot.B ? " Essais trop tôt : " + tot.A + " devant A, " + tot.B + " devant B." : "") : "⏱ Chronomètre : caché pour l'instant.";
     },
@@ -113,6 +148,7 @@
       {titre: "Essai 3", reglage: "Le chronomètre a mesuré les deux attentes.",
        question: "laquelle des deux bornes a mis le plus de temps à libérer le vélo ?", choix: ["La borne A, la muette", "La borne B, celle qui parle", "Les deux, autant"], juste: 2,
        etapes: [{etat: {chrono: true}, texte: "Le chronomètre : borne A, 8,0 s ; borne B, 8,0 s. Exactement la même durée."}],
+       final: {reponseEcrite: true},
        constat: "Même durée. Si l'une t'a paru plus longue, ce n'est pas le temps qui a changé : c'est ce que tu savais pendant l'attente.",
        regarde: "Lis le chronomètre sous les deux bornes."}
     ]

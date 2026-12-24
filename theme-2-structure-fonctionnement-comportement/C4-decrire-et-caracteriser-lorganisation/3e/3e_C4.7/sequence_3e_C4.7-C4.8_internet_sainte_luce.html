@@ -3194,6 +3194,402 @@ body.ms details.epingle{display:none!important}
 }
 @media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
+<!-- relief v3 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
+<style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,#050f24) !important;background: var(--text,#e4eaf5) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,#0a1b3d);color: var(--text,#e4eaf5);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,#173666);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
+<script>
+/*! relief.js — les mots en relief (skill mots-en-relief). SOURCE UNIQUE : posée dans les pages par
+   poser_relief.py, entre deux marqueurs. Ne pas la modifier dans une page.
+
+   Ce que fait ce script, et rien d'autre :
+     1. une notion (data-relief="n" avec data-def) se touche, se survole à la souris ou s'ouvre au clavier : sa
+        définition s'affiche près du mot ; une notion marquée data-relief-renvoi prend la définition de la même notion
+        ailleurs dans la page (un bloc écrit par un outil ne porte pas la définition : il renvoie) ;
+     2. un emplacement [data-relief-legende] reçoit la légende des formes que la page emploie ;
+     3. une zone [data-relief-cache] reçoit le bouton « Cacher les mots à retenir » (les notions deviennent des trous
+        que l'élève retrouve, puis touche pour vérifier).
+   Sans ce script, la page reste entière : les formes sont posées par la feuille de style seule.
+   Aucun réseau, aucun stockage, aucune dépendance ; fonctionne hors ligne et en file://. */
+(function () {
+  "use strict";
+  if (window.Relief) return;
+
+  var doc = document;
+  var NOTION = '[data-relief="n"]';
+  var NOTION_DEFINIE = '[data-relief="n"][data-def]';
+  var NOTION_OUVRABLE = NOTION_DEFINIE + ',[data-relief="n"][data-relief-renvoi]';
+  var SURVOL = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+  var COMMANDES = "a[href],button,label,summary,select,option,textarea,input";
+  var LEGENDE = [
+    ["n", "mot à retenir", "touche-le ou survole-le : sa définition s’ouvre"],
+    ["l", "donc", "un mot qui relie deux idées"],
+    ["v", "n’est pas", "attention, piège"],
+    ["c", "Compare", "ce que tu dois faire"]
+  ];
+  var fiche = null, parties = null, ouvertPar = null, popover = false, audio = null, attente = 0;
+  var parSurvol = false, minuterie = 0;
+
+  function cleDe(el) {
+    return (el.getAttribute("data-terme") || el.textContent).replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  /* la notion qui porte la définition : elle-même, ou la même notion ailleurs dans la page */
+  function sourceDe(el) {
+    if (el.hasAttribute("data-def")) return el;
+    if (!el.hasAttribute("data-relief-renvoi")) return null;
+    var cle = cleDe(el), liste = doc.querySelectorAll(NOTION_DEFINIE);
+    for (var i = 0; i < liste.length; i++) if (cleDe(liste[i]) === cle) return liste[i];
+    return null;
+  }
+  function annulerMinuterie() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = 0; }
+  }
+
+  function zoneEteinte(el) {
+    var z = el.closest("[data-relief-zone]");
+    return !!z && z.getAttribute("data-relief-zone") === "aucun";
+  }
+  function dansUneCommande(el) {
+    var c = el.parentElement && el.parentElement.closest(COMMANDES);
+    return !!c;
+  }
+  function estNatif(el) {
+    return el.tagName === "A" || el.tagName === "BUTTON";
+  }
+  function rendreTouchable(el) {
+    if (el.hasAttribute("data-relief-pret")) return;
+    el.setAttribute("data-relief-pret", "");
+    if (estNatif(el)) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+  }
+
+  /* ---------- 1. La définition au toucher ---------- */
+
+  function preparer(racine) {
+    var liste = racine.querySelectorAll ? racine.querySelectorAll(NOTION_OUVRABLE) : [];
+    for (var i = 0; i < liste.length; i++) {
+      var el = liste[i];
+      if (el.hasAttribute("data-relief-pret") || zoneEteinte(el) || dansUneCommande(el) || !sourceDe(el)) continue;
+      rendreTouchable(el);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function creer(nom, classe, texte) {
+    var el = doc.createElement(nom);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    return el;
+  }
+
+  function creerFiche() {
+    fiche = creer("div", "relief-fiche");
+    fiche.id = "relief-fiche";
+    fiche.setAttribute("role", "dialog");
+    fiche.setAttribute("tabindex", "-1");
+    parties = {
+      mot: creer("strong", "relief-fiche-mot"),
+      def: creer("p", "relief-fiche-def"),
+      ex: creer("p", "relief-fiche-ex"),
+      ecouter: creer("button", "relief-fiche-ecouter", "🔊 Écouter"),
+      fermer: creer("button", "relief-fiche-fermer", "✕")
+    };
+    parties.ecouter.type = "button";
+    parties.fermer.type = "button";
+    parties.fermer.setAttribute("aria-label", "Fermer la définition");
+    fiche.appendChild(parties.mot);
+    fiche.appendChild(parties.def);
+    fiche.appendChild(parties.ex);
+    fiche.appendChild(parties.ecouter);
+    fiche.appendChild(parties.fermer);
+    /* popover « manual » : la fiche passe au-dessus des barres fixes (mode mission), et c'est ce script qui décide
+       quand elle se ferme — un second toucher sur le même mot la referme au lieu de la rouvrir. */
+    popover = typeof fiche.showPopover === "function";
+    if (popover) fiche.setAttribute("popover", "manual");
+    parties.ecouter.addEventListener("click", ecouter);
+  }
+
+  function remplir(el) {
+    var source = sourceDe(el) || el;
+    var mot = el.getAttribute("data-terme") || source.getAttribute("data-terme") || el.textContent.replace(/\s+/g, " ").trim();
+    var ex = source.getAttribute("data-ex");
+    var son = source.getAttribute("data-audio");
+    parties.mot.textContent = mot;
+    parties.def.textContent = source.getAttribute("data-def");
+    parties.ex.textContent = "";
+    parties.ex.hidden = !ex;
+    if (ex) {
+      parties.ex.appendChild(creer("b", "", "Exemple : "));
+      parties.ex.appendChild(doc.createTextNode(ex));
+    }
+    parties.ecouter.hidden = !son;
+    parties.ecouter.setAttribute("data-src", son || "");
+    fiche.setAttribute("aria-label", "Définition : " + mot);
+  }
+
+  function ecouter() {
+    var src = parties.ecouter.getAttribute("data-src");
+    if (!src) return;
+    if (audio) { audio.pause(); audio = null; }
+    try {
+      audio = new Audio(src);
+      audio.addEventListener("error", function () { parties.ecouter.hidden = true; });
+      var lecture = audio.play();
+      if (lecture && lecture.catch) lecture.catch(function () { parties.ecouter.hidden = true; });
+    } catch (e) { parties.ecouter.hidden = true; }
+  }
+
+  function placer() {
+    attente = 0;
+    if (!ouvertPar || !fiche) return;
+    var r = ouvertPar.getBoundingClientRect();
+    var largeur = doc.documentElement.clientWidth, hauteur = window.innerHeight, marge = 8;
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > hauteur) { fermer(false); return; }
+    var fw = fiche.offsetWidth, fh = fiche.offsetHeight;
+    var x = Math.max(marge, Math.min(r.left, largeur - fw - marge));
+    var dessous = r.bottom + marge, dessus = r.top - fh - marge;
+    var y = (dessous + fh <= hauteur - marge || dessus < marge) ? dessous : dessus;
+    y = Math.max(marge, Math.min(y, hauteur - fh - marge));
+    fiche.style.left = Math.round(x) + "px";
+    fiche.style.top = Math.round(y) + "px";
+  }
+  function replacer() {
+    if (ouvertPar && !attente) attente = window.requestAnimationFrame(placer);
+  }
+
+  function ouvrir(el, auClavier) {
+    if (!fiche) creerFiche();
+    if (ouvertPar) fermer(false);
+    remplir(el);
+    /* dans un <dialog> ouvert en modal, le reste de la page est inerte : la fiche loge dans le dialogue */
+    var hote = el.closest("dialog[open]") || doc.body;
+    if (fiche.parentNode !== hote) hote.appendChild(fiche);
+    ouvertPar = el;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "true");
+    el.setAttribute("aria-controls", fiche.id);
+    fiche.classList.add("relief-ouverte");
+    if (popover) {
+      try { fiche.showPopover(); } catch (e) { popover = false; fiche.removeAttribute("popover"); }
+    }
+    placer();
+    if (auClavier) fiche.focus({ preventScroll: true });
+  }
+
+  function fermer(rendreLeFocus) {
+    annulerMinuterie();
+    if (!ouvertPar) return;
+    var el = ouvertPar;
+    ouvertPar = null;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "false");
+    if (audio) { audio.pause(); audio = null; }
+    fiche.classList.remove("relief-ouverte");
+    if (popover) { try { fiche.hidePopover(); } catch (e) { /* déjà fermée */ } }
+    if (rendreLeFocus && el.focus) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- 2. La légende ---------- */
+
+  function poserLegendes(racine) {
+    var places = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-legende]:not([data-relief-pret])") : [];
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      place.setAttribute("data-relief-pret", "");
+      var volet = creer("details", "relief-legende");
+      if (place.getAttribute("data-relief-legende") === "ouverte") volet.open = true;
+      volet.appendChild(creer("summary", "", "🔎 Les mots en relief"));
+      var liste = creer("ul");
+      for (var j = 0; j < LEGENDE.length; j++) {
+        var code = LEGENDE[j][0];
+        if (!doc.querySelector('[data-relief="' + code + '"]')) continue;
+        var ligne = creer("li");
+        var exemple = creer("span", "", LEGENDE[j][1]);
+        exemple.setAttribute("data-relief", code);
+        ligne.appendChild(exemple);
+        ligne.appendChild(creer("span", "", LEGENDE[j][2]));
+        liste.appendChild(ligne);
+      }
+      if (!liste.children.length) continue;
+      volet.appendChild(liste);
+      place.appendChild(volet);
+    }
+  }
+
+  /* ---------- 3. Les mots cachés ---------- */
+
+  function notionsDe(zone) {
+    return zone.querySelectorAll(NOTION);
+  }
+  function estCachee(el) {
+    return !!el.closest(".relief-masque") && !el.classList.contains("relief-revele");
+  }
+  function compter(zone) {
+    var mots = notionsDe(zone), trouves = 0;
+    for (var i = 0; i < mots.length; i++) if (mots[i].classList.contains("relief-revele")) trouves++;
+    var compte = zone.reliefBarre.querySelector(".relief-cache-compte");
+    if (!zone.classList.contains("relief-masque")) compte.textContent = "";
+    else if (trouves === mots.length) compte.textContent = "Tous les mots sont retrouvés : " + trouves + " sur " + mots.length + ".";
+    else compte.textContent = trouves + (trouves > 1 ? " mots retrouvés" : " mot retrouvé") + " sur " + mots.length;
+  }
+  function liberer(el) {
+    el.removeAttribute("aria-label");
+    if (el.hasAttribute("data-relief-prete")) {
+      el.removeAttribute("data-relief-prete");
+      el.removeAttribute("data-relief-pret");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("role");
+      if (el.hasAttribute("data-def") && el.parentNode) preparer(el.parentNode);
+    }
+  }
+  function basculer(zone) {
+    var cacher = !zone.classList.contains("relief-masque");
+    var mots = notionsDe(zone), barre = zone.reliefBarre;
+    if (ouvertPar) fermer(false);
+    zone.classList.toggle("relief-masque", cacher);
+    for (var i = 0; i < mots.length; i++) {
+      var el = mots[i];
+      el.classList.remove("relief-revele");
+      if (cacher) {
+        if (!el.hasAttribute("data-relief-pret") && !dansUneCommande(el)) {
+          rendreTouchable(el);
+          el.setAttribute("data-relief-prete", "");
+        }
+        el.setAttribute("aria-label", "mot caché");
+      } else liberer(el);
+    }
+    var bouton = barre.querySelector(".relief-cache-bouton");
+    bouton.textContent = cacher ? "👁 Montrer tous les mots" : "🙈 Cacher les mots à retenir";
+    bouton.setAttribute("aria-pressed", cacher ? "true" : "false");
+    barre.querySelector(".relief-cache-aide").hidden = !cacher;
+    compter(zone);
+  }
+  function reveler(el) {
+    var zone = el.closest(".relief-masque");
+    el.classList.add("relief-revele");
+    liberer(el);
+    if (zone && zone.reliefBarre) compter(zone);
+  }
+  function poserCaches(racine) {
+    var zones = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-cache]:not([data-relief-pret])") : [];
+    for (var i = 0; i < zones.length; i++) {
+      var zone = zones[i];
+      if (!notionsDe(zone).length || zoneEteinte(zone) || !zone.parentNode) continue;
+      zone.setAttribute("data-relief-pret", "");
+      var barre = creer("div", "relief-cache-barre");
+      var bouton = creer("button", "relief-cache-bouton", "🙈 Cacher les mots à retenir");
+      bouton.type = "button";
+      bouton.setAttribute("aria-pressed", "false");
+      var compte = creer("span", "relief-cache-compte");
+      compte.setAttribute("aria-live", "polite");
+      var aide = creer("p", "relief-cache-aide",
+        "Retrouve chaque mot dans ta tête, ou écris-le sur une feuille de brouillon. Puis touche le trou pour vérifier.");
+      aide.hidden = true;
+      barre.appendChild(bouton);
+      barre.appendChild(compte);
+      barre.appendChild(aide);
+      zone.parentNode.insertBefore(barre, zone);
+      zone.reliefBarre = barre;
+      bouton.addEventListener("click", basculer.bind(null, zone));
+    }
+  }
+
+  /* ---------- Écoutes : une seule de chaque, pour toute la page (un écran recopié par le mode mission marche aussi) ---------- */
+
+  doc.addEventListener("click", function (e) {
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    var notion = cible.closest(NOTION);
+    if (notion && estCachee(notion)) { e.preventDefault(); reveler(notion); return; }
+    if (fiche && fiche.contains(cible)) {
+      if (cible.closest(".relief-fiche-fermer")) fermer(true);
+      return;
+    }
+    if (notion && notion.hasAttribute("data-relief-pret") && !zoneEteinte(notion) && sourceDe(notion)) {
+      e.preventDefault(); /* un lien vers le lexique reste le repli sans script ; avec le script, la fiche suffit */
+      annulerMinuterie();
+      /* ouverte par le survol : le clic la garde ouverte (elle ne se fermera plus quand la souris s'éloigne) */
+      if (ouvertPar === notion && parSurvol) { parSurvol = false; return; }
+      if (ouvertPar === notion) fermer(false); else ouvrir(notion, false);
+      return;
+    }
+    if (ouvertPar) fermer(false);
+  });
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ouvertPar) { fermer(true); return; }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var cible = e.target;
+    if (!cible || !cible.matches || !cible.matches(NOTION) || estNatif(cible)) return;
+    if (estCachee(cible)) { e.preventDefault(); reveler(cible); return; }
+    if (!cible.hasAttribute("data-relief-pret") || !sourceDe(cible)) return;
+    e.preventDefault();
+    annulerMinuterie();
+    if (ouvertPar === cible && !parSurvol) fermer(true); else { ouvrir(cible, true); parSurvol = false; }
+  });
+
+  /* À la souris seulement (un écran tactile n'a pas de survol) : la définition s'ouvre quand le pointeur s'arrête sur
+     le mot, et se referme quand il le quitte — sauf s'il passe sur la fiche, ou si un clic l'a gardée ouverte. */
+  doc.addEventListener("mouseover", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    if (fiche && fiche.contains(cible)) { annulerMinuterie(); return; }
+    var notion = cible.closest(NOTION);
+    if (!notion || !notion.hasAttribute("data-relief-pret") || zoneEteinte(notion) || estCachee(notion) || !sourceDe(notion)) return;
+    annulerMinuterie();
+    if (ouvertPar === notion) return;
+    if (ouvertPar && !parSurvol) return; /* une fiche gardée ouverte par un clic ne se remplace pas au passage */
+    minuterie = setTimeout(function () {
+      minuterie = 0;
+      if (ouvertPar && !parSurvol) return;
+      ouvrir(notion, false);
+      parSurvol = true;
+    }, 180);
+  });
+  doc.addEventListener("mouseout", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target, vers = e.relatedTarget;
+    if (!cible || !cible.closest) return;
+    if (!cible.closest(NOTION) && !(fiche && fiche.contains(cible))) return;
+    if (vers && ((fiche && fiche.contains(vers)) || (ouvertPar && ouvertPar.contains(vers)))) return;
+    annulerMinuterie();
+    if (ouvertPar && parSurvol) minuterie = setTimeout(function () { minuterie = 0; if (parSurvol) fermer(false); }, 260);
+  });
+
+  window.addEventListener("scroll", replacer, true);
+  window.addEventListener("resize", replacer);
+
+  function appliquer(racine) {
+    racine = racine || doc;
+    preparer(racine);
+    poserLegendes(racine);
+    poserCaches(racine);
+  }
+
+  function demarrer() {
+    appliquer(doc);
+    /* ce qu'un autre script ajoute plus tard (écran de mission recopié, correction dépliée) est préparé à son tour */
+    if (window.MutationObserver && doc.body) {
+      new MutationObserver(function (lots) {
+        for (var i = 0; i < lots.length; i++) {
+          var ajouts = lots[i].addedNodes;
+          for (var j = 0; j < ajouts.length; j++) {
+            var noeud = ajouts[j];
+            if (noeud.nodeType !== 1 || noeud === fiche || (fiche && fiche.contains(noeud))) continue;
+            if (noeud.matches && noeud.matches(NOTION_DEFINIE)) preparer(noeud.parentNode || doc);
+            appliquer(noeud);
+          }
+        }
+      }).observe(doc.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.Relief = { version: "2", appliquer: appliquer, fermer: function () { fermer(false); } };
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+})();
+</script>
+<!-- relief : fin -->
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -3233,10 +3629,10 @@ body.ms details.epingle{display:none!important}
 <div class="toolbar">
   <button class="btn" id="btnSave">💾 Sauvegarder mon travail</button>
   <button class="btn ghost" id="btnPrint">🖨 Imprimer / PDF</button>
-  <button class="btn ghost" id="btnReset">🗑 Effacer ma sauvegarde</button>
+  <button class="btn ghost" id="btnReset">🗑 Tout effacer</button>
   <button class="btn ghost" id="btnEssentiel" aria-pressed="false">🎯 Mode essentiel : OFF</button>
 </div>
-<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>
+<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>
 <p class="saved-note" id="savedNote" role="status" aria-live="polite"></p>
 <details class="rappel-ouverture" id="ouverture" open>
 <summary>📖 Rappel : la situation et ton hypothèse</summary>
@@ -3264,6 +3660,7 @@ body.ms details.epingle{display:none!important}
     <br>Après chaque exercice, compare avec la correction.</li>
   </ul>
 </section>
+<div data-relief-legende></div>
 <section class="card rappel-spiralaire" aria-labelledby="rap-spi">
   <h2 id="rap-spi">&#128260; Avant de commencer : ce que je vérifie</h2>
   <p class="verif-consigne"><button type="button" class="voix-consigne" data-voix="voix/cd676a0201c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
@@ -3281,7 +3678,7 @@ body.ms details.epingle{display:none!important}
       <p class="rattrapage">→ pas encore sûr·e ? <a href="../../4e/4e_C4.7/Synthèses/synthese_eleve_4e_C4.7-C4.9.html#partie-4">relis la partie 4 de la synthèse 4e_C4.7 à C4.9, « Comment trouver une panne sans tout débrancher ? »</a></p>
     </li>
   </ul>
-  <p class="change"><b>Dans cette séquence&nbsp;:</b> on sort du collège. <br>Tu vas suivre le chemin réel d'une donnée depuis <b>Sainte-Luce</b> jusqu'à l'autre bout du monde. <br>Tu découvriras par où elle passe et qui choisit sa route.</p>
+  <p class="change"><b>Dans cette séquence&nbsp;:</b> on sort du collège. <br>Tu vas suivre le chemin réel d'une donnée depuis Sainte-Luce jusqu'à l'autre bout du monde. <br>Tu découvriras par où elle passe et qui choisit sa route.</p>
 </section>
 
 <!-- n°298 amendée (07/11/2026) : le référentiel revient, replié, copie du bloc referentiel-eleve de la synthèse professeur -->
@@ -3314,7 +3711,7 @@ body.ms details.epingle{display:none!important}
     <p><b>Suite de notre projet.</b><br>La station d'alerte cyclonique du collège fonctionne : elle mesure, décide, et sait
     déclencher sa sirène. <br>Mais lors de l'exercice d'évacuation de septembre, un problème est apparu : la sirène ne couvre
     que le quartier du collège. <br>Les familles de Rivière-Pilote, de Fort-de-France — et même la tante de Maëlle qui vit à
-    Paris — doivent recevoir l'alerte <b>sur leur téléphone, en quelques secondes</b>.</p>
+    Paris — doivent recevoir l'alerte sur leur téléphone, en quelques secondes.</p>
     <p>Le message d'alerte doit donc quitter le réseau du collège, traverser la Martinique, peut-être l'océan… et arriver
     à bon port sans se perdre. <br>Par où passe-t-il exactement ? Qui décide de son chemin ? Et que se passe-t-il si un
     cyclone coupe un câble en route ?</p>
@@ -3378,7 +3775,7 @@ body.ms details.epingle{display:none!important}
     <div class="version vb"><h4 aria-level="3">🅱 Simulation dans Packet Tracer</h4>
       <p><b>Packet Tracer</b> : ouvrir le fichier du réseau du collège, régler deux adresses, vérifier un <i>ping</i> (activité 1 bis, question 6). <br>S'il n'est pas disponible : Filius, ou la version 🅲.</p></div>
     <div class="version vc"><h4 aria-level="3">🅲 Sans matériel</h4>
-      <p>Tout est dans cette page : simulateur de découpage en paquets (activité 3), jeu du routeur (activité 4) et simulateur de panne (activité 5). <br>Une version imprimable du jeu du routeur permet même de jouer <b>débranché</b>, par équipes.</p></div>
+      <p>Tout est dans cette page : simulateur de découpage en paquets (activité 3), jeu du routeur (activité 4) et simulateur de panne (activité 5). <br>Une version imprimable du jeu du routeur permet même de jouer débranché, par équipes.</p></div>
   </div>
 </section>
 </details>
@@ -3401,7 +3798,7 @@ body.ms details.epingle{display:none!important}
      « Avant de commencer » ; « Voir où j'en suis » renvoie aux rattrapages de ces lignes. -->
 <section class="card" id="billet" aria-labelledby="billet-t">
   <h2 id="billet-t">🎫 Billet d'entrée — trois questions, sans note</h2>
-  <p class="billet-intro">Une question par ligne du bloc « Avant de commencer ». <br><b>Elles ne sont pas notées et ne comptent pas dans ta progression</b> : elles te disent quoi relire avant de te lancer. <br>« Je ne sais pas encore » est une réponse utile.</p>
+  <p class="billet-intro">Une question par ligne du bloc « Avant de commencer ». <br>Elles ne sont pas notées et ne comptent pas dans ta progression : elles te disent quoi relire avant de te lancer. <br>« Je ne sais pas encore » est une réponse utile.</p>
   <fieldset class="qcm-groupe" id="be_1" data-melange="1">
       <legend>Dans un réseau qui utilise le masque 255.255.255.0, que peut-on dire des machines 192.168.20.12 et 192.168.20.40 ?</legend>
       <div class="qcm-option"><input type="radio" name="be_1" id="be_1__1" value="sont sur deux réseaux, car leur fin diffère" data-pourquoi="Avec ce masque, seule la dernière partie de l'adresse désigne la machine. Les trois premières parties sont la « rue » : compare-les."><label for="be_1__1">sont sur deux réseaux, car leur fin diffère</label></div>
@@ -3477,12 +3874,18 @@ body.ms details.epingle{display:none!important}
     return li ? li.querySelector(".rattrapage a") : null;
   }
   function bilan(){
-    var fb = document.getElementById("fbBillet"), ok = 0, manque = [];
+    var fb = document.getElementById("fbBillet"), ok = 0, manque = [], repondu = 0;
     for(var i = 1; i <= BONNES.length; i++){
       var r = document.querySelector('#billet input[name="be_' + i + '"]:checked');
+      if(r) repondu++;
       if(r && r.value === BONNES[i - 1]) ok++; else manque.push(i);
     }
     fb.textContent = "";
+    if(repondu !== BONNES.length){
+      fb.className = "billet-retour warn";
+      fb.textContent = repondu + " / " + BONNES.length + " questions répondues. Réponds à tout avant de consulter ton bilan. Aucun diagnostic pour l'instant.";
+      return;
+    }
     var tete = document.createElement("p");
     var n = BONNES.length;
     tete.innerHTML = "<b>" + ok + " / " + n + "</b> — " + (ok === n
@@ -3506,6 +3909,11 @@ body.ms details.epingle{display:none!important}
     fb.className = "billet-retour " + (ok === n ? "ok" : ok ? "warn" : "ko");
   }
   document.getElementById("btnBillet").addEventListener("click", bilan);
+  document.getElementById("billet").addEventListener("change", function(e){
+    if(!e.target.matches('input[type="radio"]')) return;
+    var fb = document.getElementById("fbBillet");
+    fb.textContent = ""; fb.className = "billet-retour";
+  });
   window.addEventListener("load", function(){
     if(document.querySelectorAll("#billet input[type=radio]:checked").length === BONNES.length) bilan();
   });
@@ -3530,7 +3938,7 @@ body.ms details.epingle{display:none!important}
       <p class="agrandir"><a href="Images/reseau_college_internet_packet_tracer.png" target="_blank" rel="noopener">🔍 Ouvrir le plan en grand</a> · <a href="3e_internet_sainte_luce_TECHNO-C4.pkt" download>📥 Le fichier Packet Tracer (.pkt), si ta salle a le logiciel</a></p>
       <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva</p>
     </figure>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c6069b82bbd" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Observe la capture.<br>② Attribue son rôle à chaque équipement.<br>③ Réponds aux vrai/faux.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c6069b82bbd" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① <b data-relief="c">Observe</b> la capture.<br>② Attribue son rôle à chaque équipement.<br>③ <b data-relief="c">Réponds</b> aux vrai/faux.</div>
     <div class="exo">
       <fieldset class="qcm-groupe" id="b1_1" data-melange="1">
   <legend>Que sont les ordinateurs et la station d'alerte ?</legend>
@@ -3600,7 +4008,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 6 réponses, dont une prédiction vérifiée dans Filius (version 🅰) ou dans Packet Tracer (version 🅱).</div>
       <div><b>Ressources :</b> le plan d'adressage ci-dessous, la capture de l'activité 1 ; le fichier Packet Tracer (facultatif).</div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c8fb53b46be" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> lis l'encadré et le plan d'adressage, puis réponds. <br>Questions 1 à 5 : sans logiciel. <br>Question 6 : prédis d'abord, puis vérifie dans Packet Tracer ou Filius si ta salle l'a.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c8fb53b46be" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> <b data-relief="c">lis</b> l'encadré et le plan d'adressage, puis réponds. <br>Questions 1 à 5 : sans logiciel. <br>Question 6 : prédis d'abord, puis vérifie dans Packet Tracer ou Filius si ta salle l'a.</div>
     <div class="rappel-ip"><b>🔢 Une adresse IP a deux parties.</b> <br>Avec le masque <b>255.255.255.0</b>, dans 192.168.20.40 : <br>· <b>192.168.20</b> = la partie <b>réseau</b>, la « rue » du collège ; <br>· <b>40</b> = la partie <b>machine</b>, son numéro dans la rue. <br>Même rue : le commutateur suffit. <br>Autre rue : le paquet sort par la <b>passerelle</b>, le routeur.</div>
     <table class="plan-ip">
       <caption>📋 Le plan d'adressage (les adresses ne sont pas écrites sur la capture) — masque 255.255.255.0 partout</caption>
@@ -3695,7 +4103,7 @@ body.ms details.epingle{display:none!important}
       <div class="feedback" id="fb7" role="status"></div>
     </div>
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Relis l'encadré : avec 255.255.255.0, la rue, ce sont les <b>trois premiers nombres</b>. <br>Au collège, la rue est <b>192.168.20</b>.</p></details>
-    <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Pour savoir si deux machines sont dans le même réseau, compare les trois premiers nombres, <b>pas la fin</b>. <br>La passerelle ne sert qu'à <b>sortir</b> du réseau. <br>« Reply from » = « réponse de » ; « Request timed out » = « personne n'a répondu à temps ».</p></details>
+    <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Pour savoir si deux machines sont dans le même réseau, compare les trois premiers nombres, <b>pas la fin</b>. <br>La passerelle <strong data-relief="v">ne sert qu'à</strong> sortir du réseau. <br>« Reply from » = « réponse de » ; « Request timed out » = « personne n'a répondu à temps ».</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
 <!-- questions-394 « b7_2 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-b7_2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
@@ -3860,7 +4268,7 @@ body.ms details.epingle{display:none!important}
       <p><b>Contre-exemple (idée reçue) :</b> le satellite existe, mais il est minoritaire : plus lent (latence) et plus cher. Il sert surtout de secours ou pour les zones sans câble.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> penser que tout passe par satellite ; oublier que le message change PLUSIEURS fois de réseau ; inverser point d'atterrissage (4) et routeurs nationaux (5).</div>
-    <div class="retenir"><b>📌 À retenir :</b> une information traverse une <b>succession de réseaux</b> reliés par des <b>routeurs</b> : local → opérateur → câbles sous-marins/dorsales → opérateur du destinataire → terminal. On sait <b>représenter ce trajet</b> par un schéma fléché légendé.</div>
+    <div class="retenir"><b>📌 À retenir :</b> une information traverse une <b>succession de réseaux</b> reliés par des <b>routeurs</b> : local → opérateur → câbles sous-marins/dorsales → opérateur du destinataire → terminal. On sait représenter ce trajet par un schéma fléché légendé.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> les 6 étapes bien ordonnées, la bonne réponse « câbles sous-marins », et un schéma légendé sur une feuille de brouillon.</div>
   </div>
 </section>
@@ -3870,89 +4278,149 @@ body.ms details.epingle{display:none!important}
 <!-- animation-scenes « aller-retour-pas-a-pas » : début — pourquoi ça lague : l'aller-retour d'un message entre la Martinique et Paris, comparé à d'autres pays, animé pas à pas (04/12/2026). Fiche et dessin : theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.7/_generation/aller_retour/ ; moteur : _outils/animation_scenes/ ; lecteur : _outils/lecteur_pas_a_pas/. Ne pas modifier dans la page : modifier la fiche, puis relancer poser.py. -->
 <div class="asc" id="aller-retour-pas-a-pas" data-lpp-racine>
   <p class="asc-intro">🎬 <b>Pourquoi ça «&nbsp;lague&nbsp;»&nbsp;? L'aller-retour d'un message.</b> <br>Avance avec «&nbsp;Suivant&nbsp;▶&nbsp;», ou laisse l'animation se dérouler avec «&nbsp;▶&nbsp;Regarder&nbsp;». <br>À l'étape 3, une question t'attend.</p>
-  <svg class="asc-dessin" data-lpp="dessin" viewBox="0 0 400 370" role="img" aria-label="En haut, Maëlle, à Sainte-Luce, en Martinique. Au milieu, l&#x27;océan Atlantique, environ 6 900 kilomètres, traversé par un câble. En bas, un serveur à Paris, en France." data-loupe="non" font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">
-<!-- Étapes 1 à 5 : Maëlle à Sainte-Luce, l'océan, le serveur à Paris -->
+  <svg class="asc-dessin" data-lpp="dessin" viewBox="0 0 400 370" role="img" aria-label="Le globe terrestre, l&#x27;océan Atlantique au centre. À gauche, Maëlle, à Sainte-Luce, en Martinique. À droite, un serveur à Paris, en France. Environ 6 900 kilomètres les séparent. Un point de lumière part vers Paris, puis un autre revient." data-loupe="non" font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">
+<style>
+#aller-retour-pas-a-pas .arPouls{fill:none;stroke-width:6.5;stroke-linecap:round;stroke-dasharray:6 300;stroke-dashoffset:6;opacity:0;filter:drop-shadow(0 0 4px #fff)}
+#aller-retour-pas-a-pas .arDist{fill:#e3f1ff;font-size:13.5px;stroke:#0c3a70;stroke-width:3px;stroke-linejoin:round;paint-order:stroke}
+#aller-retour-pas-a-pas .arLampe{fill:#ffd66b}
+@media (prefers-reduced-motion:no-preference){
+#aller-retour-pas-a-pas[data-scene="1"] #arA1{animation:arFile 1.6s linear .9s both}
+#aller-retour-pas-a-pas[data-scene="1"] #arR1{animation:arFile 1.6s linear 2.8s both}
+#aller-retour-pas-a-pas[data-scene="1"] .arClic{animation:arOnde .7s ease-out .3s both}
+#aller-retour-pas-a-pas[data-scene="1"] .arServi{animation:arOnde .7s ease-out 2.4s both}
+#aller-retour-pas-a-pas[data-scene="1"] .arRecu{animation:arOnde .7s ease-out 4.4s both}
+#aller-retour-pas-a-pas[data-scene="2"] #arRayon{animation:arFile 1.5s linear .9s 3 both}
+#aller-retour-pas-a-pas[data-scene="2"] #arA2{animation:arFile 1.6s linear .2s both}
+#aller-retour-pas-a-pas[data-scene="4"] #arA4{animation:arFile 2.2s linear .4s both}
+#aller-retour-pas-a-pas[data-scene="4"] #arR4{animation:arFile 2.2s linear 2.6s both}
+#aller-retour-pas-a-pas[data-scene="4"] .arServi4{animation:arOnde .7s ease-out 2.5s both}
+#aller-retour-pas-a-pas[data-scene="5"] #arD5{animation:arFile 4.2s linear 1.3s both}
+#aller-retour-pas-a-pas[data-scene="5"] #arDet{animation:arTrait 1.4s ease-out both}
+#aller-retour-pas-a-pas[data-scene="5"] #arRt0{animation:arOnde .8s ease-out 1.51s both}
+#aller-retour-pas-a-pas[data-scene="5"] #arRt1{animation:arOnde .8s ease-out 2.43s both}
+#aller-retour-pas-a-pas[data-scene="5"] #arRt2{animation:arOnde .8s ease-out 3.19s both}
+#aller-retour-pas-a-pas[data-scene="5"] #arRt3{animation:arOnde .8s ease-out 5.21s both}
+#aller-retour-pas-a-pas[data-scene="6"] .arB6_0{animation:arCourse 0.08s linear .5s both}#aller-retour-pas-a-pas[data-scene="6"] .arV6_0{animation:arVu .2s linear 0.58s both}
+#aller-retour-pas-a-pas[data-scene="6"] .arB6_1{animation:arCourse 0.84s linear .5s both}#aller-retour-pas-a-pas[data-scene="6"] .arV6_1{animation:arVu .2s linear 1.34s both}
+#aller-retour-pas-a-pas[data-scene="6"] .arB6_2{animation:arCourse 1.10s linear .5s both}#aller-retour-pas-a-pas[data-scene="6"] .arV6_2{animation:arVu .2s linear 1.60s both}
+#aller-retour-pas-a-pas[data-scene="6"] .arB6_3{animation:arCourse 1.38s linear .5s both}#aller-retour-pas-a-pas[data-scene="6"] .arV6_3{animation:arVu .2s linear 1.88s both}
+#aller-retour-pas-a-pas[data-scene="6"] .arB6_4{animation:arCourse 1.94s linear .5s both}#aller-retour-pas-a-pas[data-scene="6"] .arV6_4{animation:arVu .2s linear 2.44s both}
+#aller-retour-pas-a-pas[data-scene="6"] .arB6_5{animation:arCourse 3.40s linear .5s both}#aller-retour-pas-a-pas[data-scene="6"] .arV6_5{animation:arVu .2s linear 3.90s both}
+#aller-retour-pas-a-pas[data-scene="7"] .arB7_0{animation:arCourse 0.04s linear .5s both}#aller-retour-pas-a-pas[data-scene="7"] .arV7_0{animation:arVu .2s linear 0.54s both}
+#aller-retour-pas-a-pas[data-scene="7"] .arB7_1{animation:arCourse 0.46s linear .5s both}#aller-retour-pas-a-pas[data-scene="7"] .arV7_1{animation:arVu .2s linear 0.96s both}
+#aller-retour-pas-a-pas[data-scene="7"] .arB7_2{animation:arCourse 0.64s linear .5s both}#aller-retour-pas-a-pas[data-scene="7"] .arV7_2{animation:arVu .2s linear 1.14s both}
+#aller-retour-pas-a-pas[data-scene="7"] .arB7_3{animation:arCourse 1.38s linear .5s both}#aller-retour-pas-a-pas[data-scene="7"] .arV7_3{animation:arVu .2s linear 1.88s both}
+#aller-retour-pas-a-pas[data-scene="7"] .arB7_4{animation:arCourse 2.80s linear .5s both}#aller-retour-pas-a-pas[data-scene="7"] .arV7_4{animation:arVu .2s linear 3.30s both}
+#aller-retour-pas-a-pas[data-scene="8"] #arQ0{animation:arQ0 2s linear .6s 5 both}
+#aller-retour-pas-a-pas[data-scene="8"] #arQ1{animation:arQ1 2s linear .6s 5 both}
+#aller-retour-pas-a-pas[data-scene="8"] #arQ2{animation:arQ2 2s linear .6s 5 both}
+#aller-retour-pas-a-pas[data-scene="8"] .arDoigt{animation:arAppui 2s linear .6s 5 both}
+#aller-retour-pas-a-pas[data-scene="9"] #arN1{animation:arFile 1s linear .6s 2 both}
+#aller-retour-pas-a-pas[data-scene="9"] #arN2{animation:arFile 1s linear 1.6s 2 both}
+#aller-retour-pas-a-pas[data-scene="9"] .arFlot{animation:arFlot 2.4s linear 1.4s 3 both}
+}
+@keyframes arFile{0%{stroke-dashoffset:6;opacity:0}3%{opacity:1}97%{opacity:1}to{stroke-dashoffset:-100;opacity:0}}
+@keyframes arOnde{0%{opacity:0;transform:scale(.3)}30%{opacity:1}to{opacity:0;transform:scale(1.9)}}
+@keyframes arTrait{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes arCourse{from{transform:scaleX(0)}to{transform:none}}
+@keyframes arVu{from{opacity:0}to{opacity:1}}
+@keyframes arAppui{0%,8%{transform:scale(.82)}14%,to{transform:none}}
+@keyframes arFlot{from{transform:translateX(-44px)}to{transform:none}}
+@keyframes arQ0{0%,1.00%{opacity:0}1.05%,55%{opacity:1}60%,to{opacity:0}}
+@keyframes arQ1{0%,5.00%{opacity:0}5.05%,55%{opacity:1}60%,to{opacity:0}}
+@keyframes arQ2{0%,20.00%{opacity:0}20.05%,55%{opacity:1}60%,to{opacity:0}}
+@media print{#aller-retour-pas-a-pas .arNuit{fill:#fff}#aller-retour-pas-a-pas .arMer{fill:#e8f1fb}#aller-retour-pas-a-pas .arTerre{fill:#c9d3c2}#aller-retour-pas-a-pas .arBoite{fill:#fff;stroke:#333}#aller-retour-pas-a-pas .arDist{stroke:#fff}}
+</style>
+<defs><radialGradient id="arMerG" cx=".42" cy=".38" r=".72"><stop offset="0" stop-color="#1b6bb0"/><stop offset=".55" stop-color="#0e3f78"/><stop offset="1" stop-color="#061a3a"/></radialGradient>
+<radialGradient id="arTerreG" gradientUnits="userSpaceOnUse" cx="170" cy="150" r="230"><stop offset="0" stop-color="#6f9a6a"/><stop offset=".6" stop-color="#476b52"/><stop offset="1" stop-color="#22383a"/></radialGradient>
+<radialGradient id="arAir" gradientUnits="userSpaceOnUse" cx="200" cy="185" r="236"><stop offset=".90" stop-color="#61dafb" stop-opacity=".55"/><stop offset="1" stop-color="#61dafb" stop-opacity="0"/></radialGradient>
+<linearGradient id="arVerre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff" stop-opacity=".55"/><stop offset=".5" stop-color="#d8f1ff" stop-opacity=".16"/><stop offset="1" stop-color="#8fd3ff" stop-opacity=".55"/></linearGradient>
+<clipPath id="arLoupe"><circle cx="286" cy="256" r="72"/></clipPath></defs>
 <g data-de="1" data-a="5">
-  <rect class="asc-boite cyan" x="20" y="30" width="200" height="54" rx="8"/>
-  <text class="asc-c" x="120" y="52">Maëlle, à Sainte-Luce</text>
-  <text class="asc-sm asc-c" x="120" y="73">Martinique</text>
-  <path class="asc-trait" d="M120 84 V112"/>
-  <rect class="asc-mer" x="12" y="112" width="376" height="92" rx="8"/>
-  <path class="asc-trait pt jaune" d="M120 120 V196"/>
-  <text class="asc-sm" x="150" y="152">océan Atlantique</text>
-  <text class="asc-sm" x="150" y="172">environ 6 900 kilomètres</text>
-  <path class="asc-trait" d="M120 204 V232"/>
-  <rect class="asc-boite violet" x="20" y="232" width="200" height="54" rx="8"/>
-  <text class="asc-c" x="120" y="254">Serveur à Paris</text>
-  <text class="asc-sm asc-c" x="120" y="275">France</text>
+<rect class="arNuit" width="400" height="370" fill="#030a1a"/>
+<circle cx="14" cy="14" r="1.1" fill="#fff" opacity="0.8"/><circle cx="38" cy="30" r="0.8" fill="#fff" opacity="0.6"/><circle cx="22" cy="52" r="0.7" fill="#fff" opacity="0.5"/><circle cx="61" cy="9" r="0.8" fill="#fff" opacity="0.7"/><circle cx="372" cy="18" r="1.2" fill="#fff" opacity="0.8"/><circle cx="388" cy="44" r="0.8" fill="#fff" opacity="0.6"/><circle cx="351" cy="8" r="0.8" fill="#fff" opacity="0.7"/><circle cx="16" cy="340" r="0.9" fill="#fff" opacity="0.6"/><circle cx="34" cy="360" r="1.1" fill="#fff" opacity="0.8"/><circle cx="384" cy="338" r="1" fill="#fff" opacity="0.7"/><circle cx="366" cy="358" r="0.8" fill="#fff" opacity="0.6"/>
+<circle cx="200" cy="185" r="236" fill="url(#arAir)"/><circle class="arMer" cx="200" cy="185" r="215" fill="url(#arMerG)"/><path d="M187,-6L200,5M83,5L107,-6M169,-6L200,5M21,66L36,48L53,32L73,20L96,10L120,4L146,1L173,1L200,5M-6,136L1,116L21,85L48,57L81,35L118,18L158,8L200,5M21,304L4,267L-2,225L2,189L13,153L32,118L57,86L88,57L123,34L161,16L200,5M83,365L63,347L48,323L38,294L35,260L38,224L48,186L63,147L84,111L108,77L137,47L168,23L200,5M116,376L104,356L95,325L93,286L95,249L101,210L111,169L124,129L140,91L159,57L179,28L200,5M168,376L167,372L163,300L166,223L174,139L186,63L200,5M232,376L233,372L237,300L234,223L226,139L214,63L200,5M284,376L296,356L305,325L307,286L305,249L299,210L289,169L276,129L260,91L241,57L221,28L200,5M317,365L337,347L352,323L362,294L365,260L362,224L352,186L337,147L316,111L292,77L263,47L232,23L200,5M379,304L396,267L402,225L398,189L387,153L368,118L343,86L312,57L277,34L239,16L200,5M406,136L399,116L379,85L352,57L319,35L282,18L242,8L200,5M379,66L364,48L347,32L327,20L304,10L280,4L254,1L227,1L200,5M317,5L293,-6M231,-6L200,5M213,-6L200,5M204,-6L200,5M196,-6L200,5M62,350L65,352L69,356L74,359L79,362L84,364L89,367L94,370L100,372L106,374L110,376M290,376L294,374L300,372L306,370L311,367L316,364L321,362L326,359L331,356L335,352L338,350M4,273L5,275L7,280L10,284L13,289L17,293L21,297L25,302L30,306L35,310L40,314L45,317L51,321L57,324L64,328L70,331L77,334L84,337L91,339L99,342L107,344L115,346L123,348L131,350L139,352L148,353L156,354L165,355L174,356L182,356L191,357L200,357L209,357L218,356L226,356L235,355L244,354L252,353L261,352L269,350L277,348L285,346L293,344L301,342L309,339L316,337L323,334L330,331L336,328L343,324L349,321L355,317L360,314L365,310L370,306L375,302L379,297L383,293L387,289L390,284L393,280L395,275L396,273M-6,218L-5,220L-2,225L1,230L5,234L9,239L14,244L19,248L24,252L29,256L35,260L41,264L48,268L55,271L62,275L69,278L77,281L84,284L93,286L101,289L109,291L118,293L126,295L135,297L144,298L153,299L163,300L172,301L181,302L191,302L200,302L209,302L219,302L228,301L237,300L247,299L256,298L265,297L274,295L282,293L291,291L299,289L308,286L316,284L323,281L331,278L338,275L345,271L352,268L359,264L365,260L371,256L376,252L381,248L386,244L391,239L395,234L399,230L402,225L405,220L406,218M4,97L3,100L1,104L0,109L-1,114L-2,119L-2,123L-2,128L-1,133L0,138L1,142L3,147L5,152L7,156L10,161L13,165L17,170L21,174L25,178L30,182L35,186L40,190L45,194L51,198L57,201L64,204L70,208L77,211L84,213L91,216L99,219L107,221L115,223L123,225L131,227L139,228L148,230L156,231L165,232L174,232L182,233L191,233L200,233L209,233L218,233L226,232L235,232L244,231L252,230L261,228L269,227L277,225L285,223L293,221L301,219L309,216L316,213L323,211L330,208L336,204L343,201L349,198L355,194L360,190L365,186L370,182L375,178L379,174L383,170L387,165L390,161L393,156L395,152L397,147L399,142L400,138L401,133L402,128L402,123L402,119L401,114L400,109L399,104L397,100L396,97M62,20L61,21L57,24L54,28L51,31L48,35L45,38L43,42L41,46L39,50L38,54L37,57L36,61L35,65L35,69L35,73L36,77L37,81L38,85L39,89L41,92L43,96L45,100L48,103L51,107L54,111L57,114L61,117L65,121L69,124L74,127L79,130L84,133L89,135L94,138L100,140L106,143L112,145L118,147L124,149L130,150L137,152L144,153L150,155L157,156L164,157L171,157L179,158L186,158L193,159L200,159L207,159L214,158L221,158L229,157L236,157L243,156L250,155L256,153L263,152L270,150L276,149L282,147L288,145L294,143L300,140L306,138L311,135L316,133L321,130L326,127L331,124L335,121L339,117L343,114L346,111L349,107L352,103L355,100L357,96L359,92L361,89L362,85L363,81L364,77L365,73L365,69L365,65L364,61L363,57L362,54L361,50L359,46L357,42L355,38L352,35L349,31L346,28L343,24L339,21L338,20M114,-6L112,-5L109,-3L107,0L105,2L103,4L101,6L99,9L97,11L96,14L95,16L94,19L93,21L93,24L93,26L93,29L93,31L93,34L93,36L94,39L95,42L96,44L97,46L99,49L101,51L103,54L105,56L107,58L109,60L112,62L115,64L118,66L121,68L124,70L127,72L131,74L135,75L138,77L142,78L146,80L150,81L155,82L159,83L163,84L168,85L172,85L177,86L181,87L186,87L191,87L195,87L200,87L205,87L209,87L214,87L219,87L223,86L228,85L232,85L237,84L241,83L245,82L250,81L254,80L258,78L262,77L265,75L269,74L273,72L276,70L279,68L282,66L285,64L288,62L291,60L293,58L295,56L297,54L299,51L301,49L303,46L304,44L305,42L306,39L307,36L307,34L307,31L308,29L307,26L307,24L307,21L306,19L305,16L304,14L303,11L301,9L299,6L297,4L295,2L293,0L291,-3L288,-5L286,-6M172,-6L171,-6L170,-5L169,-4L169,-4L168,-3L167,-2L166,-1L166,0L165,0L164,1L164,2L164,3L163,4L163,5L163,6L163,7L163,7L163,8L163,9L163,10L163,11L164,12L164,13L164,14L165,14L166,15L166,16L167,17L168,18L169,18L169,19L170,20L171,20L172,21L174,22L175,22L176,23L177,24L179,24L180,25L181,25L183,25L184,26L186,26L187,27L189,27L190,27L192,27L194,27L195,28L197,28L198,28L200,28L202,28L203,28L205,28L206,27L208,27L210,27L211,27L213,27L214,26L216,26L217,25L219,25L220,25L221,24L223,24L224,23L225,22L226,22L228,21L229,20L230,20L231,19L231,18L232,18L233,17L234,16L234,15L235,14L236,14L236,13L236,12L237,11L237,10L237,9L237,8L237,7L237,7L237,6L237,5L237,4L236,3L236,2L236,1L235,0L234,0L234,-1L233,-2L232,-3L231,-4L231,-4L230,-5L229,-6L228,-6" fill="none" stroke="#5fa3dd" stroke-width=".6" opacity=".28"/>
+<path class="arTerre" d="M406,246L406,247L406,247L405,249L405,249L403,256L400,264L397,270L394,277L391,284L389,287L389,287L391,284L394,277L397,270L399,266L401,261L403,255L406,246L406,246ZM81,219L76,218L77,216ZM51,206L47,203L51,204ZM63,205L68,207L74,215L64,212L58,207L63,209ZM49,185L52,188L55,195L59,201L55,201L50,198L52,197L50,194L50,190L44,184L42,181L39,181L39,179L44,180ZM55,185L54,181L56,179ZM358,121L358,126L356,126ZM341,136L346,134L344,137ZM321,138L322,144L315,143L314,142ZM302,134L305,136L306,141L304,142L300,136ZM302,131L302,134L299,132L300,128ZM118,121L121,123L119,124ZM126,114L121,109L125,111ZM58,45L59,42L62,38L63,36L65,35L63,39ZM140,112L139,116L144,119L144,125L142,128L140,127L141,123L129,121L130,118L133,116L140,110L143,109ZM77,24L77,25L73,26L75,24ZM252,108L249,111L246,111L246,107L244,104L247,99L251,100L252,105ZM282,85L283,88L279,86L281,84ZM102,-1L102,-2L105,-3L105,-2L102,-1ZM251,85L250,89L254,88L254,94L256,94L260,97L262,97L266,102L268,102L269,109L266,110L261,114L257,115L258,111L255,108L257,107L255,103L258,102L255,99L251,97L248,93L247,86ZM122,58L120,58L122,56ZM127,48L127,54L127,57L125,57L125,53L120,54L122,51L127,48ZM223,65L223,67L226,69L224,71L219,75L212,74L213,72L210,71L212,69L209,69L210,67L212,66L214,68L216,66L218,67L220,65ZM140,51L139,50L142,47L143,49ZM359,83L361,84L364,90L367,92L370,92L371,87L366,81L363,80L361,78L362,75L359,74L359,75L356,74L355,75L351,72L352,71L350,69L350,67L346,63L345,65L347,74L349,78L352,79L354,81ZM299,-6L304,-3L310,0L317,4L323,9L329,13L335,18L341,22L346,27L352,33L357,38L362,44L367,49L371,55L376,61L380,67L384,74L388,80L391,87L395,94L398,100L398,102L398,101L395,95L398,101L397,100L396,98L395,98L393,96L395,106L393,111L391,109L392,114L388,116L383,112L382,116L387,121L389,122L392,124L391,122L394,127L395,122L392,111L395,116L396,117L397,115L399,117L403,130L403,134L405,141L404,149L405,152L405,160L405,164L403,172L403,175L401,178L396,166L392,161L387,158L385,154L372,144L370,140L371,147L368,145L374,151L379,156L380,159L383,160L388,170L390,170L393,175L397,176L401,179L401,182L403,184L405,178L406,175L406,217L406,217L406,218L404,227L402,233L400,241L399,247L400,247L399,253L399,257L396,268L393,276L389,282L383,293L382,295L381,298L379,302L377,305L373,310L368,318L359,328L354,334L347,340L342,345L334,350L333,350L336,346L337,342L336,341L338,334L339,331L338,329L338,325L336,324L337,321L342,310L345,305L346,302L344,298L346,296L343,288L336,282L335,280L337,272L337,265L333,261L326,266L321,261L310,266L301,273L294,274L288,276L282,279L277,279L262,271L261,268L255,262L249,258L248,253L245,250L248,244L249,237L248,230L245,227L245,224L248,216L250,213L252,206L257,199L260,198L265,190L263,186L265,177L270,173L271,166L275,167L282,166L290,158L301,152L307,150L309,147L313,150L315,155L314,157L318,160L329,158L331,161L340,160L341,157L340,154L340,150L344,147L346,148L353,146L358,144L359,141L365,137L366,135L362,122L359,118L356,117L356,120L354,122L350,123L350,126L346,128L341,124L340,121L338,121L338,116L340,114L339,111L342,109L343,103L345,101L351,99L353,96L353,93L350,90L339,90L338,85L337,84L336,81L335,87L336,91L338,89L338,96L334,95L334,92L329,93L330,101L333,105L334,109L339,112L337,114L337,118L335,117L330,122L333,126L337,127L336,132L338,134L335,135L331,131L325,127L322,122L320,121L312,120L307,116L303,116L302,117L304,121L310,124L316,126L322,128L323,129L319,129L322,132L322,138L317,132L312,130L310,131L302,127L300,124L296,124L293,130L289,131L286,134L287,138L283,143L282,149L284,151L283,156L281,160L275,162L273,165L268,162L262,164L261,159L259,158L259,150L255,142L258,139L268,138L274,136L274,134L272,127L266,122L262,122L261,119L268,118L265,114L268,115L272,111L271,108L274,104L274,99L279,93L275,89L273,83L275,80L278,84L278,88L280,90L283,91L284,88L288,89L291,83L295,82L296,79L292,74L291,71L295,71L292,67L288,66L290,63L293,61L292,59L290,59L288,60L286,65L282,64L277,59L275,55L274,49L271,48L270,50L273,54L273,61L276,65L281,67L282,71L281,72L286,81L284,81L285,84L283,85L273,76L271,75L270,80L268,81L265,81L258,71L258,69L260,65L260,61L257,49L256,42L257,40L258,39L257,37L259,34L263,34L263,35L266,36L265,34L268,35L270,33L276,33L280,34L281,38L276,40L276,40L279,41L284,44L287,43L284,42L283,40L287,40L286,39L284,38L282,34L284,33L282,32L279,31L278,30L275,29L277,28L279,28L279,29L283,30L283,29L280,28L277,21L279,23L279,19L277,18L280,18L277,16L274,15L275,14L279,11L277,10L273,11L269,10L266,8L262,7L262,5L267,6L270,6L275,8L277,7L285,11L285,10L282,8L279,7L274,6L273,6L269,5L267,6L263,4L264,4L262,2L261,1L263,0L260,1L257,0L255,-1L253,-3L252,-2L249,-3L243,-5L243,-6L299,-6ZM130,34L129,34L128,32L129,30L132,30ZM109,-6L109,-6L111,-6L112,-6L140,-6L140,-6L140,-6L138,-4L133,-1L133,-1L129,3L126,5L128,6L127,7L128,9L127,9L129,10L125,12L127,12L125,13L126,14L121,22L119,22L119,23L121,26L119,27L121,27L122,26L125,27L123,30L122,32L124,34L126,33L127,36L131,35L133,31L136,29L139,29L139,31L136,34L134,35L134,36L134,36L131,38L135,38L134,40L131,41L130,43L136,41L139,38L141,41L140,43L137,45L135,47L131,48L129,46L123,49L120,50L119,49L115,50L113,50L106,52L100,56L101,58L97,63L98,64L99,67L99,71L100,75L103,78L101,80L97,87L97,92L102,89L105,84L105,82L108,82L114,79L116,74L117,71L121,69L126,62L127,62L129,64L131,64L131,70L134,71L130,77L131,81L134,80L140,76L139,88L137,90L139,95L143,98L142,101L144,104L143,107L135,109L131,111L127,111L118,107L112,109L103,114L105,114L111,111L116,110L119,111L120,113L117,115L116,122L118,124L122,125L126,122L126,126L122,128L116,128L110,130L109,126L114,125L108,123L108,124L100,125L97,127L97,132L90,131L91,133L87,132L85,134L79,139L78,135L75,147L72,148L66,149L57,153L55,156L53,171L50,176L48,175L49,163L50,161L50,155L47,154L46,150L40,146L38,149L36,147L36,144L31,140L26,140L24,142L22,147L19,151L16,157L15,164L14,172L16,177L21,180L23,179L26,175L32,178L25,193L23,194L32,201L34,206L30,217L30,221L34,230L39,230L45,237L48,236L49,232L55,233L60,231L59,235L59,243L61,241L60,237L68,239L69,242L75,245L79,248L81,247L88,249L87,251L91,255L92,258L96,261L102,270L110,272L117,275L122,281L127,292L125,295L131,297L131,300L134,298L145,303L146,307L150,306L157,309L163,309L173,316L180,318L182,324L181,328L174,334L168,340L168,345L166,354L162,357L162,359L159,361L150,360L144,361L139,364L139,369L135,372L131,373L128,375L126,375L115,372L120,374L122,376L113,376L113,376L110,375L111,376L108,376L108,376L107,376L107,376L101,376L101,376L101,376L98,374L98,374L98,374L94,372L95,372L92,371L95,372L92,370L90,369L92,370L91,370L86,366L86,365L82,362L83,362L80,356L77,353L75,349L75,347L71,334L68,326L64,323L58,317L50,309L46,301L37,283L33,277L33,273L36,269L33,266L35,258L38,258L39,254L43,252L43,243L41,236L39,232L36,233L37,236L30,229L29,225L25,218L26,215L23,206L17,196L15,187L13,183L10,181L6,169L6,164L4,160L4,154L5,149L6,147L8,141L9,130L10,126L11,124L14,112L17,104L18,99L15,104L10,119L7,126L6,133L6,131L7,124L9,120L10,113L12,109L14,104L20,91L22,87L23,82L33,66L37,61L43,56L50,51L58,44L56,47L59,45L64,39L65,36L70,33L72,30L74,29L78,25L81,23L84,21L87,19L90,17L91,14L97,9L101,6L102,5L107,2L107,1L105,1L106,-1L110,-2L109,-4L107,-3L106,-3L107,-4L106,-5L107,-6L109,-6ZM138,16L136,16L138,17L136,19L138,19L134,21L135,21L139,19L139,20L138,22L133,25L131,29L129,29L128,28L126,30L126,27L124,25L122,22L123,21L124,19L126,17L128,20L129,19L128,16L130,16L131,17L132,14L136,14L138,15ZM141,21L138,22L140,20ZM155,36L154,37L152,35L152,33L154,33L155,34ZM148,31L147,33L150,32L152,32L151,35L149,36L153,36L153,40L152,41L154,41L154,43L155,45L154,50L151,50L154,54L154,57L155,58L154,60L149,63L149,57L147,57L145,59L146,64L145,67L143,69L140,64L140,70L137,68L135,63L136,62L135,58L134,58L131,57L131,55L133,54L138,56L140,54L144,52L145,50L143,46L145,45L145,41L142,41L140,39L138,36L139,34L143,31L148,29L150,30ZM144,23L145,24L142,25L141,27L138,28L136,28L138,24L140,24L142,23ZM143,28L140,29L140,28L142,27L146,25L147,25L148,28L144,29ZM131,14L130,13L131,12L133,10L140,10L142,9L142,10L141,13L139,15L135,13ZM150,24L149,25L149,23L152,23ZM154,19L153,20L148,22L148,21L150,20L149,19L152,18ZM150,16L149,16L149,17L146,18L145,16L143,16L144,14L146,15L145,13L145,12L150,12L149,14L147,15L147,16L150,14L152,14ZM271,16L270,19L269,19L268,19L263,17L260,15L260,16L257,13L255,13L251,9L250,8L248,6L251,6L255,10L258,12L265,16L268,17ZM157,20L157,22L155,24L154,25L155,27L157,27L159,28L157,31L155,31L154,30L151,28L150,25L153,23L154,22L155,20L156,19ZM154,11L151,11L148,10L148,9L154,9ZM155,13L154,13L155,12L156,12L156,13ZM237,23L237,24L236,25L234,24L234,22ZM158,12L157,11L159,11ZM159,19L159,18L161,16L161,18ZM159,16L158,17L158,15L161,13L161,16ZM229,22L232,22L232,23L234,26L236,28L235,28L232,28L232,26L231,26L227,25L225,24L226,22L227,23L227,21ZM230,18L231,18L232,20L232,21L230,21L227,21L228,19ZM235,10L236,12L234,11L234,12L233,10ZM233,-6L233,-6L233,-4L231,-3L231,-3L228,-3L226,-4L227,-5L229,-6L230,-6L233,-6ZM168,19L167,20L163,21L161,19L162,18L165,18L164,17L166,15L170,14L171,15L170,16L169,18ZM184,17L185,18L185,19L181,20L182,21L178,22L175,23L173,23L171,23L170,25L167,25L163,26L164,27L160,28L160,26L158,25L157,24L158,23L160,23L162,22L162,23L163,22L163,21L166,21L167,20L169,18L170,19L172,19L170,17L171,16L173,14L176,15L177,15L177,16L179,15L181,15L181,16L183,16ZM201,19L204,21L204,22L199,22L201,22L203,23L204,22L204,23L204,25L205,24L207,22L209,23L210,24L208,27L207,31L208,34L210,35L207,36L209,38L210,40L209,40L211,43L209,43L210,45L207,46L209,49L206,48L209,51L210,53L208,54L205,51L206,53L205,55L210,55L203,60L198,61L194,66L190,68L185,69L183,71L181,75L178,77L178,80L175,85L173,85L171,82L167,82L165,72L166,67L165,64L166,60L169,57L171,56L174,53L170,54L169,53L171,50L174,51L172,48L171,47L173,45L174,36L173,34L168,32L168,29L172,30L170,28L169,26L171,25L177,25L178,25L177,23L179,23L183,22L183,21L187,21L188,21L188,22L190,21L192,23L192,22L192,21L194,19L196,20L196,19L198,19Z" fill="url(#arTerreG)" stroke="#a9cfa0" stroke-width=".6" stroke-opacity=".45"/><path class="arTerre" d="M50.2,203.3L51,204L51.4,204.8L52.2,205.6L52.3,206.6L51.5,206.4L50.8,205.5L50.5,205.8L50.2,205.5L49.9,205.5L49.7,205.9L49.4,205.3L48.5,204.5L48.3,203.9L48.2,203.7L48,203L47.5,202.6L47.6,202.1L47.9,202L48.5,202.2L48.8,202.2ZM79.7,217.7L80.5,218L81.1,218.5L81.1,219L79.9,219.5L78.6,219.1L78.3,218.8L77.6,218.5L77.2,218.5L76.4,218L76.6,217.2L76.4,216.6L76.9,216.3L77.1,216.3L77.8,216.7L79.6,217.5ZM90.3,131.9L90.2,132.1L90.9,132L91.2,132.2L91.7,132.3L90.5,132.4L88.4,132.3L88.2,132.2L86.8,131.8L86.9,131.6L86.5,131.7L86.6,131.4L87.2,131.1L88,131L88.6,131.3L89,131.4L90.1,131.8L91.1,131.6ZM65.3,233.8L64.9,233.3L65,233.1ZM78.3,244.8L77.7,244.5L78,244.5ZM61.7,208.3L61.6,208.5L61,207.9L60.5,207.3L60.9,207.2L61.5,207.9ZM214.9,169.8L214.5,169.9L214.7,169.6ZM81.5,219.7L81.4,219.4L81.9,219.7ZM83.3,221.5L83.4,221.9L82.8,221.7L82.9,221.4ZM56.7,180.6L56.3,180.4L56.3,180.3L56.8,180.4ZM28.1,196.3L27.8,196.3L27.9,196.1ZM39.7,235.2L39.6,234.6L39.8,234.7ZM250.6,262L250.2,261.8L250.8,261.5ZM247.7,231.3L247.5,231.7L247.3,231.4L247.7,230.7ZM240,183L240.5,183.2L240.9,183L241.6,183.3L241.2,183.7L240.7,183.7L240.2,183.6L239.9,183.3ZM251.4,261.8L251.2,261.9L251.2,261.4ZM244.7,199.4L244.5,200.3L244.2,200.8L243.8,200.9L243.3,200.4L242.9,199.8L244.1,199.4L244.7,198.7L245.3,198.6L245.3,198.8ZM252.8,196.2L252.3,196.4L252.5,195.7L253.2,195.3L253.4,194.9L253.5,195.7ZM251.6,199.2L251.2,199.7L250.7,199.6L251.1,199.4L251.5,199L251.6,198.3L252.1,197L252.4,196.9L252.6,197.5L252.4,198.8ZM247.8,199.9L247.9,200.9L247.4,201.4L247,201.3L246.6,201L246.5,200.6L246.9,200ZM217.3,244.1L216.8,244.1L216.7,243.6L217.5,243.2L218,243.5ZM218.3,244.5L217.9,244.6L217.7,244.3L218.2,244.1ZM242.1,201.1L241.6,200.8L241.8,200.4L242.2,200.6ZM251.3,260.5L250.9,260.5L251.1,260ZM250.9,259.1L250.8,259.5L250.4,259.2ZM239.9,202.1L239.6,202.8L239,202.4ZM225.5,246.1L226.3,246.3L226.2,246.8L225.8,247L225.3,246.9ZM220.6,251.4L220.3,251.5L219.9,251.4L219.9,251L220.5,250.8ZM239.8,199.6L239.2,198.7L239.4,198.3L240,198.5L240,199.3ZM221.2,245L221.2,245.3L220.7,245.1L220.4,245.5L220.2,244.9ZM225.5,244.6L225.4,244.8L225.1,244.1L225.4,244ZM224.6,250.2L224.4,250L224.5,249.5L224.8,249.5L224.9,250ZM223.7,250.7L223.5,251L222.8,250.9L222.5,250.5L222.6,249.6L223.4,250.2ZM196.7,161L196.3,161L196.3,160.7L196.7,160.7ZM208.6,163.7L207.9,163.7L207.6,163.3L208,163.2L208.7,163.4ZM206.5,164.1L206.4,164.2L205.3,163.8L204.9,163.4L206,163.8ZM204,164.3L203.7,164.3L203.4,164L203.8,163.9ZM205.4,164.5L205.7,164.7L205.2,164.8L204.5,164.7L204.3,164.5L204.4,164.2L204.7,164.2ZM212.9,166.6L214.3,166.5L214.1,166.9L213.5,167L212.6,166.9L212.3,166.7L212.5,166.3ZM86.1,131.7L86.2,131.4L86.4,131.6ZM95.2,132.6L94.5,132.5L95,132.2ZM93.8,131.5L93.6,131.5L94.1,131ZM96.2,133.5L95.7,133.2L96.1,133.2ZM79.3,139.2L80.5,138.1L80.2,138.5ZM74.7,147.9L75.3,146.9L74.8,147.8ZM71.7,148.8L72,148.5L72.6,148.2ZM55.9,154.8L55.4,155.6L55.6,155ZM40.2,146.5L39.9,146.4L40.4,146.2ZM55.1,182.9L54.8,183L54.9,183.3L55.2,183L55.2,183.4L55,184.4L54.7,184.7L54.3,184.4L54.4,183.3L54.3,182.5L55.1,182.7ZM52.6,190.7L52.5,190.8L52.1,189.9L52.8,190.4ZM52.1,189.1L51.8,188.7L51.7,188.3L52,188.4ZM51,187.3L51.6,187.8L51.7,188.1L51.1,187.7ZM58,177.8L57.8,177.1L58.3,176.9L58.8,175.8L58.5,174.1L57.9,173.3L58.6,173.9L58.9,175.2L59.2,175.8L59,176.5L58.6,176.7L58.2,177.6ZM62.1,193L61.9,193.1L61.5,192.7L61.6,192.2ZM62.6,187.8L62.2,188L62.4,187.6ZM63.2,199.6L62.7,200.2L61.4,199.7L61.5,199.1L62.2,199.1L62.7,199.5L63.3,199.2ZM61.2,194.5L61.1,194.4L62.2,194L62.3,193.1L62.5,193.3L62.5,193.9L61.9,194.3ZM58.9,180L59.1,180.6L59.4,180.9L59.7,181.9L59,183.5L58.9,182.7L59.1,182.8L59.6,181.9L59.3,180.9L59.1,180.7L58.9,180.2L58.5,180L58.8,179.6ZM58.9,188.3L58.7,188.1L58.3,187.1ZM60.3,191.3L60.2,190.6L59.7,189.9L59.9,189.9L60,189.4L59.9,188.3L60.1,188.6L60.1,189.5L60.1,190.2L60.4,191ZM60.6,186.2L60.6,186.4L60.1,186.2L60.4,185.8L60.3,185.5L60.2,184.4L60.1,184L60.3,184.1L60.3,185.1ZM52.3,189.8L52,189.4L52.2,189.1ZM55.4,181.2L55.2,182L54.3,182.2L54.1,181.4L53.8,180.9L53.8,180.5L54.2,180.7L54.2,180.2L54.9,179.5L54.9,178.9L55.3,179.6L55.3,179.8L55.3,180.7ZM53.2,169L53.2,168.6L53.5,166.7ZM41.2,184.9L40.5,184.9L40.1,184.5L40,183.8L40.2,184.2L40.4,184.2L40.4,183.4L40.8,183L41.3,183.6L41.3,184.1ZM49.5,185.9L49.1,185.5L49.1,185.1ZM56.2,173.2L56.4,173.5L57.4,173.9L57.4,174.2L56.7,173.9L55.5,173.7L55.3,173.5L55.1,172.7L55.3,173.3L55.8,173.3L56.1,172.8ZM50.1,176L49.4,176.3L49.9,175.9L50.6,175.5ZM26.6,188.6L26.5,188.6L26.9,187.9L27,188.1ZM41.5,194.2L42.1,194.6L42.1,194.8L41.4,194.4ZM31,182.3L30.9,182L31.3,181.5L31.6,181.8ZM89.3,225.7L88.7,225.2L88.9,225ZM92.8,239.5L92.6,239.8L92.3,239.5L92.3,239L92.9,238.5ZM93.3,237.2L92.6,237.1L92.8,236.7L92.4,236.4L92.3,235.7L92.6,235.6L93.2,236.3ZM91,252.1L90.4,252.1L88.1,251.3L89.5,251.1L89.7,250.2L89.6,249.8L89.1,249.4L90.1,249.4L91.5,249.8L91.1,250.2L91,250.9L91.2,251.5ZM70,237L69.8,237.3L69.6,236.3L70,236.7ZM92.1,248.8L92.3,248.5L92.9,248.5L92.8,248.7ZM96.9,243.5L96.5,243.3L96.5,242.5L96.7,242.5L97.1,243.3ZM82.5,245.6L82.5,246.1L82.2,246.4L81.8,246.2L81.5,245.8L80.7,245.5L81.4,245.4L81.9,245.9L82.4,245.4ZM88.8,221.9L88.3,221.9L88.7,221.7ZM89.4,244.9L89.2,244.8L89.5,244.3L89.9,244.3L89.7,244.9ZM92.2,225.5L91.9,225.3L91.9,224.9L92.2,225.2ZM92.8,231.9L92.5,231.8L92.8,231.5ZM91.9,227.4L91.5,227.3L91.7,226.8L92.1,227.2ZM92.3,234.1L92,234.1L91.8,233L91.9,232.6L92.3,232.9L92.4,233.7ZM92.7,230.6L92.1,230.4L92.2,229.7L92.4,229.5L92.7,230.1L93.2,230.7ZM91.7,231.2L91.5,231.2L91.2,230.8L91.3,229.9L91.4,229.8L92,230.3ZM91.6,241.5L91.3,241.2L91.4,241L91.8,240.9ZM64.4,195.3L64.7,195.7L64,195.3ZM68.4,236.6L67.7,236L67.4,235.3L67.6,235.3L67.7,235.7L68.2,236.2ZM67.3,199.4L66.9,199.1L66.9,198.9L67.3,199.1ZM63.8,198.7L63.4,198.7L63.6,198.4ZM66.8,198.8L66.5,198.4L66.7,198.4ZM65.6,198.2L65.9,198.7L65.5,198.6ZM90.6,256.4L90.4,256L90.9,255.8L91.1,256.1ZM91.2,255.6L91,255.4L91.5,255.5ZM63.1,204.1L63.1,204.3L62.4,203.6L62.8,203.8Zm0 0" fill="#9cc58f"/>
+<path d="M93 237.2L99.5 232.3L106.3 227.3L113.2 222.2L120.4 217L127.6 211.8L135 206.5L142.6 201.2L150.3 195.8L158 190.4L165.9 185L173.8 179.6L181.8 174.2L189.8 168.9L197.8 163.5L205.8 158.2L213.9 153L221.8 147.8L229.8 142.7L237.7 137.7L245.5 132.8L253.2 128L260.8 123.3L268.3 118.7L275.7 114.3" fill="none" stroke="#04101f" stroke-width="5" opacity=".35"/><path d="M93 237.2L99.5 232.3L106.3 227.3L113.2 222.2L120.4 217L127.6 211.8L135 206.5L142.6 201.2L150.3 195.8L158 190.4L165.9 185L173.8 179.6L181.8 174.2L189.8 168.9L197.8 163.5L205.8 158.2L213.9 153L221.8 147.8L229.8 142.7L237.7 137.7L245.5 132.8L253.2 128L260.8 123.3L268.3 118.7L275.7 114.3" fill="none" stroke="#bfe6ff" stroke-width="1.800" stroke-dasharray="4 4"/></g>
+<g data-de="1" data-a="5">
+<rect class="arBoite" x="8" y="258" width="166" height="44" rx="9" fill="#050f24" fill-opacity=".88" stroke="#3f6bb5" stroke-width="1.200"/>
+<path d="M93 243.2L92 258" stroke="#61dafb" stroke-width="1.500"/><text class="asc-c asc-gras asc-cyan" x="91" y="276" style="font-size:14.500px">Maëlle, à Sainte-Luce</text><text class="asc-sm asc-c" x="91" y="294">Martinique</text>
+<rect class="arBoite" x="226" y="46" width="132" height="44" rx="9" fill="#050f24" fill-opacity=".88" stroke="#3f6bb5" stroke-width="1.200"/>
+<path d="M275.7 108.3L292 90" stroke="#c68ef2" stroke-width="1.500"/><text class="asc-c asc-gras asc-violet" x="292" y="64" style="font-size:14.500px">Serveur à Paris</text><text class="asc-sm asc-c" x="292" y="82">France</text>
+<circle cx="93" cy="237.2" r="7" fill="#04101f" opacity=".55"/><circle cx="93" cy="237.2" r="5" fill="#61dafb" stroke="#fff" stroke-width="1.500"/>
+<circle cx="275.7" cy="114.3" r="7" fill="#04101f" opacity=".55"/><circle cx="275.7" cy="114.3" r="5" fill="#c68ef2" stroke="#fff" stroke-width="1.500"/>
 </g>
-<g data-de="2" data-a="5">
-  <text class="asc-sm asc-jaune" x="234" y="48">dans la fibre de verre :</text>
-  <text class="asc-sm asc-jaune asc-gras" x="234" y="67">200 000 kilomètres</text>
-  <text class="asc-sm asc-jaune asc-gras" x="234" y="86">par seconde</text>
+<g data-de="1" data-a="1"><g transform="translate(184.35 175.75) rotate(-33.9)"><text class="arDist asc-c"><tspan x="0" y="22">océan Atlantique</tspan><tspan x="0" y="39" font-weight="700">environ 6 900 kilomètres</tspan></text></g></g>
+<g data-de="3" data-a="5"><g transform="translate(184.35 175.75) rotate(-33.9)"><text class="arDist asc-c"><tspan x="0" y="22">océan Atlantique</tspan><tspan x="0" y="39" font-weight="700">environ 6 900 kilomètres</tspan></text></g></g>
+<g data-de="1" data-a="1">
+<path id="arA1" class="arPouls" pathLength="100" d="M93 237.2L99.5 232.3L106.3 227.3L113.2 222.2L120.4 217L127.6 211.8L135 206.5L142.6 201.2L150.3 195.8L158 190.4L165.9 185L173.8 179.6L181.8 174.2L189.8 168.9L197.8 163.5L205.8 158.2L213.9 153L221.8 147.8L229.8 142.7L237.7 137.7L245.5 132.8L253.2 128L260.8 123.3L268.3 118.7L275.7 114.3" stroke="#61dafb"/>
+<path id="arR1" class="arPouls" pathLength="100" d="M275.7 114.3L268.3 118.7L260.8 123.3L253.2 128L245.5 132.8L237.7 137.7L229.8 142.7L221.8 147.8L213.9 153L205.8 158.2L197.8 163.5L189.8 168.9L181.8 174.2L173.8 179.6L165.9 185L158 190.4L150.3 195.8L142.6 201.2L135 206.5L127.6 211.8L120.4 217L113.2 222.2L106.3 227.3L99.5 232.3L93 237.2" stroke="#ffd66b"/>
+<g transform="translate(93 237.2)"><circle class="arClic" r="13" fill="none" stroke="#61dafb" stroke-width="2.500" opacity="0"/></g>
+<g transform="translate(275.7 114.3)"><circle class="arServi" r="13" fill="none" stroke="#c68ef2" stroke-width="2.500" opacity="0"/></g>
+<g transform="translate(93 237.2)"><circle class="arRecu" r="13" fill="none" stroke="#ffd66b" stroke-width="2.500" opacity="0"/></g>
 </g>
+<g data-de="2" data-a="2">
+<path id="arA2" class="arPouls" pathLength="100" d="M93 237.2L99.5 232.3L106.3 227.3L113.2 222.2L120.4 217L127.6 211.8L135 206.5L142.6 201.2L150.3 195.8L158 190.4L165.9 185L173.8 179.6L181.8 174.2L189.8 168.9L197.8 163.5L205.8 158.2L213.9 153L221.8 147.8L229.8 142.7L237.7 137.7L245.5 132.8L253.2 128L260.8 123.3L268.3 118.7L275.7 114.3" stroke="#61dafb"/>
+<path d="M197.7 170.3L252 192M189.7 174.3L224 220" stroke="#ffd66b" stroke-width="1.500"/><circle cx="191.7" cy="167.3" r="9" fill="none" stroke="#ffd66b" stroke-width="2"/>
+<circle class="arBoite" cx="286" cy="256" r="72" fill="#050f24"/><g clip-path="url(#arLoupe)"><rect x="206" y="222" width="160" height="68" fill="#20344f"/><rect x="206" y="238" width="160" height="36" fill="#0a2340"/><rect x="206" y="238" width="160" height="36" fill="url(#arVerre)"/><path d="M206 238H366M206 274H366" stroke="#d8f1ff" stroke-width="1.200" opacity=".8"/>
+<path d="M208 269L234 243L260 269L286 243L312 269L338 243L364 269" fill="none" stroke="#ffd66b" stroke-width="1.300" opacity=".55"/><path id="arRayon" class="arPouls" pathLength="100" d="M208 269L234 243L260 269L286 243L312 269L338 243L364 269" stroke="#fff3c4" style="stroke-width:6;stroke-dasharray:9 300;stroke-dashoffset:10"/></g><circle cx="286" cy="256" r="72" fill="none" stroke="#ffd66b" stroke-width="3"/><text class="asc-sm asc-c" x="286" y="212">verre</text>
+<rect class="arBoite" x="74" y="322" width="252" height="44" rx="9" fill="#050f24" fill-opacity=".88" stroke="#3f6bb5" stroke-width="1.200"/>
+<text class="asc-sm asc-c asc-jaune" x="200" y="340">dans la fibre de verre :</text><text class="asc-sm asc-c asc-jaune asc-gras" x="200" y="358">200 000 kilomètres par seconde</text></g>
 <g data-de="4" data-a="5">
-  <text class="asc-sm" x="234" y="250">aller-retour :</text>
-  <text class="asc-gd asc-jaune" x="234" y="273" id="arMs">0</text>
-  <text class="asc-sm" x="234" y="292">millisecondes</text>
+<rect class="arBoite" x="262" y="206" width="130" height="94" rx="9" fill="#050f24" fill-opacity=".88" stroke="#3f6bb5" stroke-width="1.200"/>
+<text class="asc-sm asc-c" x="327" y="226">aller-retour :</text><text class="asc-c asc-jaune asc-gras" x="327" y="255" id="arMs" style="font-size:27px">0</text><text class="asc-sm asc-c" x="327" y="274">millisecondes</text><text class="asc-sm asc-c" x="327" y="291">au minimum</text></g>
+<g data-de="4" data-a="4">
+<path id="arA4" class="arPouls" pathLength="100" d="M93 237.2L99.5 232.3L106.3 227.3L113.2 222.2L120.4 217L127.6 211.8L135 206.5L142.6 201.2L150.3 195.8L158 190.4L165.9 185L173.8 179.6L181.8 174.2L189.8 168.9L197.8 163.5L205.8 158.2L213.9 153L221.8 147.8L229.8 142.7L237.7 137.7L245.5 132.8L253.2 128L260.8 123.3L268.3 118.7L275.7 114.3" stroke="#61dafb"/>
+<path id="arR4" class="arPouls" pathLength="100" d="M275.7 114.3L268.3 118.7L260.8 123.3L253.2 128L245.5 132.8L237.7 137.7L229.8 142.7L221.8 147.8L213.9 153L205.8 158.2L197.8 163.5L189.8 168.9L181.8 174.2L173.8 179.6L165.9 185L158 190.4L150.3 195.8L142.6 201.2L135 206.5L127.6 211.8L120.4 217L113.2 222.2L106.3 227.3L99.5 232.3L93 237.2" stroke="#ffd66b"/>
+<g transform="translate(275.7 114.3)"><circle class="arServi4" r="13" fill="none" stroke="#c68ef2" stroke-width="2.500" opacity="0"/></g>
 </g>
-<g data-de="5" data-a="5">
-  <text class="asc-sm asc-orange" x="20" y="322">En vrai : le câble fait des détours,</text>
-  <text class="asc-sm asc-orange" x="20" y="342">et chaque routeur fait attendre un peu.</text>
+<g data-de="5" data-a="5"><path id="arDet" pathLength="100" stroke-dasharray="100" d="M93 237.2L92.8 235.9L92.5 234.5L92.3 233.2L92 231.8L91.8 230.5L90.1 228.7L88.3 226.9L86.6 225.1L84.9 223.2L83.2 221.4L82.5 220.6L81.8 219.7L81 218.8L80.3 217.9L79.7 217L77.3 211.9L75 206.7L72.7 201.6L70.6 196.4L68.6 191.2L65.4 187.2L62.4 183.3L59.5 179.3L56.6 175.4L53.9 171.4L56 169.3L58.3 167.1L60.6 164.9L62.9 162.7L65.2 160.6L69.2 155.1L73.4 149.6L77.7 144.1L82.2 138.7L86.8 133.4L93.4 133.8L100.2 134.3L107.1 134.9L114.2 135.5L121.4 136.2L131.7 135L142.2 134L152.9 133.1L163.7 132.4L174.5 131.8L186.8 129.2L199.2 126.9L211.5 124.7L223.8 122.7L236.1 121L240.5 119.8L244.9 118.7L249.3 117.6L253.7 116.6L258.1 115.5L259.7 115.5L261.3 115.4L262.9 115.4L264.5 115.3L266.1 115.3L268 115L270 114.8L271.9 114.7L273.8 114.5L275.7 114.3" fill="none" stroke="#ffb454" stroke-width="2.600" stroke-linejoin="round"/>
+<path id="arD5" class="arPouls" pathLength="100" d="M93 237.2L92.8 235.9L92.5 234.5L92.3 233.2L92 231.8L91.8 230.5L90.1 228.7L88.3 226.9L86.6 225.1L84.9 223.2L83.2 221.4L82.5 220.6L81.8 219.7L81 218.8L80.3 217.9L79.7 217L77.3 211.9L75 206.7L72.7 201.6L70.6 196.4L68.6 191.2L65.4 187.2L62.4 183.3L59.5 179.3L56.6 175.4L53.9 171.4L56 169.3L58.3 167.1L60.6 164.9L62.9 162.7L65.2 160.6L69.2 155.1L73.4 149.6L77.7 144.1L82.2 138.7L86.8 133.4L93.4 133.8L100.2 134.3L107.1 134.9L114.2 135.5L121.4 136.2L131.7 135L142.2 134L152.9 133.1L163.7 132.4L174.5 131.8L186.8 129.2L199.2 126.9L211.5 124.7L223.8 122.7L236.1 121L240.5 119.8L244.9 118.7L249.3 117.6L253.7 116.6L258.1 115.5L259.7 115.5L261.3 115.4L262.9 115.4L264.5 115.3L266.1 115.3L268 115L270 114.8L271.9 114.7L273.8 114.5L275.7 114.3" stroke="#fff3c4"/>
+<text class="asc-sm asc-orange asc-gras" x="98" y="152">routeurs</text>
+<rect x="78.2" y="216.4" width="10" height="10" rx="2" fill="#ffb454" stroke="#3a1f00" stroke-width="1"/>
+<g transform="translate(83.2 221.4)"><circle id="arRt0" r="11" fill="none" stroke="#ffb454" stroke-width="2.500" opacity="0"/></g>
+<rect x="48.9" y="166.4" width="10" height="10" rx="2" fill="#ffb454" stroke="#3a1f00" stroke-width="1"/>
+<g transform="translate(53.9 171.4)"><circle id="arRt1" r="11" fill="none" stroke="#ffb454" stroke-width="2.500" opacity="0"/></g>
+<rect x="81.8" y="128.4" width="10" height="10" rx="2" fill="#ffb454" stroke="#3a1f00" stroke-width="1"/>
+<g transform="translate(86.8 133.4)"><circle id="arRt2" r="11" fill="none" stroke="#ffb454" stroke-width="2.500" opacity="0"/></g>
+<rect x="253.1" y="110.5" width="10" height="10" rx="2" fill="#ffb454" stroke="#3a1f00" stroke-width="1"/>
+<g transform="translate(258.1 115.5)"><circle id="arRt3" r="11" fill="none" stroke="#ffb454" stroke-width="2.500" opacity="0"/></g>
+<rect class="arBoite" x="20" y="318" width="360" height="46" rx="9" fill="#050f24" fill-opacity=".88" stroke="#3f6bb5" stroke-width="1.200"/>
+<text class="asc-sm asc-c asc-orange" x="200" y="337">En vrai : le câble fait des détours,</text><text class="asc-sm asc-c asc-orange" x="200" y="355">et chaque routeur fait attendre un peu.</text></g>
+<g data-de="6" data-a="6"><text class="asc-gras" x="14" y="26">Aller-retour vers Paris, au minimum</text><text class="asc-sm" x="14" y="46">en millisecondes, depuis…</text><path d="M124 60V342" stroke="#3f6bb5" stroke-width="1"/><text class="asc-sm asc-f" x="390" y="366">course ralentie 20 fois</text></g>
+<g data-de="6" data-a="6"><text x="14" y="82">France</text><text class="asc-sm" x="14" y="99">Lyon</text><g transform="translate(124 72)"><g class="arB6_0"><rect class="asc-barre" width="4.7" height="18" rx="1.4"/></g></g><text class="asc-sm arV6_0" x="136.7" y="86">4</text></g>
+<g data-de="6" data-a="6"><text x="14" y="130">Sénégal</text><text class="asc-sm" x="14" y="147">Dakar</text><g transform="translate(124 120)"><g class="arB6_1"><rect class="asc-barre" width="49.4" height="18" rx="3"/></g></g><text class="asc-sm arV6_1" x="181.4" y="134">42</text></g>
+<g data-de="6" data-a="6"><text x="14" y="178">Canada</text><text class="asc-sm" x="14" y="195">Montréal</text><g transform="translate(124 168)"><g class="arB6_2"><rect class="asc-barre" width="64.7" height="18" rx="3"/></g></g><text class="asc-sm arV6_2" x="196.7" y="182">55</text></g>
+<g data-de="6" data-a="6"><text class="asc-jaune asc-gras" x="14" y="226">Martinique</text><text class="asc-sm asc-jaune" x="14" y="243">Sainte-Luce</text><g transform="translate(124 216)"><g class="arB6_3"><rect class="asc-barre ici" width="81.2" height="18" rx="3"/></g></g><text class="asc-sm asc-jaune asc-gras arV6_3" x="213.2" y="230">69</text></g>
+<g data-de="6" data-a="6"><text x="14" y="274">Japon</text><text class="asc-sm" x="14" y="291">Tokyo</text><g transform="translate(124 264)"><g class="arB6_4"><rect class="asc-barre" width="114.1" height="18" rx="3"/></g></g><text class="asc-sm arV6_4" x="246.1" y="278">97</text></g>
+<g data-de="6" data-a="6"><text x="14" y="322">Australie</text><text class="asc-sm" x="14" y="339">Sydney</text><g transform="translate(124 312)"><g class="arB6_5"><rect class="asc-barre" width="200.0" height="18" rx="3"/></g></g><text class="asc-sm arV6_5" x="332.0" y="326">170</text></g>
+<g data-de="7" data-a="7"><text class="asc-gras" x="14" y="26">Depuis la Martinique, vers…</text><text class="asc-sm" x="14" y="46">aller-retour au minimum, en millisecondes</text><path d="M130 60V324" stroke="#3f6bb5" stroke-width="1"/><text class="asc-sm asc-f" x="390" y="346">course ralentie 20 fois</text></g>
+<g data-de="7" data-a="7"><text x="14" y="88">Guadeloupe</text><text class="asc-sm" x="14" y="105">Pointe-à-Pitre</text><g transform="translate(130 78)"><g class="arB7_0"><rect class="asc-barre" width="2.9" height="18" rx="1.4"/></g></g><text class="asc-sm arV7_0" x="140.9" y="92">2</text></g>
+<g data-de="7" data-a="7"><text x="14" y="142">États-Unis</text><text class="asc-sm" x="14" y="159">Miami</text><g transform="translate(130 132)"><g class="arB7_1"><rect class="asc-barre" width="32.9" height="18" rx="3"/></g></g><text class="asc-sm arV7_1" x="170.9" y="146">23</text></g>
+<g data-de="7" data-a="7"><text x="14" y="196">États-Unis</text><text class="asc-sm" x="14" y="213">New York</text><g transform="translate(130 186)"><g class="arB7_2"><rect class="asc-barre" width="45.7" height="18" rx="3"/></g></g><text class="asc-sm arV7_2" x="183.7" y="200">32</text></g>
+<g data-de="7" data-a="7"><text class="asc-jaune asc-gras" x="14" y="250">France</text><text class="asc-sm asc-jaune" x="14" y="267">Paris</text><g transform="translate(130 240)"><g class="arB7_3"><rect class="asc-barre ici" width="98.6" height="18" rx="3"/></g></g><text class="asc-sm asc-jaune asc-gras arV7_3" x="236.6" y="254">69</text></g>
+<g data-de="7" data-a="7"><text x="14" y="304">Japon</text><text class="asc-sm" x="14" y="321">Tokyo</text><g transform="translate(130 294)"><g class="arB7_4"><rect class="asc-barre" width="200.0" height="18" rx="3"/></g></g><text class="asc-sm arV7_4" x="338.0" y="308">140</text></g>
+<g data-de="8" data-a="8" style="--i:0"><rect class="asc-boite vert" x="14" y="20" width="372" height="78" rx="10"/><text class="asc-gras" x="28" y="54">Moins de 30 millisecondes</text><text class="asc-sm" x="28" y="78">on ne sent rien</text>
+<g transform="translate(296 54)"><g class="arDoigt"><rect x="-19" y="-15" width="38" height="30" rx="8" fill="#1d4e89" stroke="#61dafb" stroke-width="2"/></g></g><text class="asc-sm asc-c" x="296" y="88">clic</text>
+<circle cx="354" cy="54" r="16" fill="#0a1830" stroke="#7d9bd6" stroke-width="2"/><g id="arQ0"><circle cx="354" cy="54" r="24" fill="#ffd66b" opacity=".22"/><circle class="arLampe" cx="354" cy="54" r="14"/></g><text class="asc-sm asc-c" x="354" y="88">réponse</text></g>
+<g data-de="8" data-a="8" style="--i:1"><rect class="asc-boite jaune" x="14" y="112" width="372" height="78" rx="10"/><text class="asc-gras" x="28" y="146">De 30 à 150 millisecondes</text><text class="asc-sm" x="28" y="170">un léger retard : ça passe</text>
+<g transform="translate(296 146)"><g class="arDoigt"><rect x="-19" y="-15" width="38" height="30" rx="8" fill="#1d4e89" stroke="#61dafb" stroke-width="2"/></g></g><text class="asc-sm asc-c" x="296" y="180">clic</text>
+<circle cx="354" cy="146" r="16" fill="#0a1830" stroke="#7d9bd6" stroke-width="2"/><g id="arQ1"><circle cx="354" cy="146" r="24" fill="#ffd66b" opacity=".22"/><circle class="arLampe" cx="354" cy="146" r="14"/></g><text class="asc-sm asc-c" x="354" y="180">réponse</text></g>
+<g data-de="8" data-a="8" style="--i:2"><rect class="asc-boite rouge" x="14" y="204" width="372" height="78" rx="10"/><text class="asc-gras" x="28" y="238">Plus de 150 millisecondes</text><text class="asc-sm" x="28" y="262">jeu, vidéo : c'est en retard</text>
+<g transform="translate(296 238)"><g class="arDoigt"><rect x="-19" y="-15" width="38" height="30" rx="8" fill="#1d4e89" stroke="#61dafb" stroke-width="2"/></g></g><text class="asc-sm asc-c" x="296" y="272">clic</text>
+<circle cx="354" cy="238" r="16" fill="#0a1830" stroke="#7d9bd6" stroke-width="2"/><g id="arQ2"><circle cx="354" cy="238" r="24" fill="#ffd66b" opacity=".22"/><circle class="arLampe" cx="354" cy="238" r="14"/></g><text class="asc-sm asc-c" x="354" y="272">réponse</text></g>
+<g data-de="8" data-a="8" style="--i:3"><text class="asc-sm asc-c" x="200" y="318">Regarde les lampes après le clic, en vraie durée :</text><text class="asc-sm asc-c asc-jaune asc-gras" x="200" y="340">20, 100 et 400 millisecondes</text></g>
+<g data-de="9" data-a="9" style="--i:0"><rect class="asc-boite cyan" x="14" y="14" width="372" height="98" rx="10"/><text class="asc-gras" x="28" y="42">La latence</text><text class="asc-sm" x="28" y="64">le temps d'un aller-retour</text>
+<path d="M284 88H366" stroke="#7d9bd6" stroke-width="2"/><circle cx="284" cy="88" r="5" fill="#61dafb"/><circle cx="366" cy="88" r="5" fill="#c68ef2"/>
+<path id="arN1" class="arPouls" pathLength="100" d="M290 80H360" stroke="#61dafb"/>
+<path id="arN2" class="arPouls" pathLength="100" d="M360 96H290" stroke="#ffd66b"/>
+<path d="M296 80H352l-6 -4m6 4l-6 4" fill="none" stroke="#61dafb" stroke-width="1.600"/><path d="M354 96H298l6 -4m-6 4l6 4" fill="none" stroke="#ffd66b" stroke-width="1.600"/>
 </g>
-<g class="asc-paquet" id="arP" data-de="4" data-a="4" transform="translate(120 96)"><rect x="-13" y="-9" width="26" height="18" rx="3"/><path d="M-13 -9 L0 2 L13 -9"/></g>
-<!-- Étape 6 : le même serveur, vu d'autres pays -->
-<g data-de="6" data-a="6">
-  <text class="asc-gras" x="14" y="26">Aller-retour vers Paris, au minimum</text>
-  <text class="asc-sm" x="14" y="46">en millisecondes, depuis…</text>
+<g data-de="9" data-a="9" style="--i:2"><rect class="asc-boite jaune" x="14" y="128" width="372" height="98" rx="10"/><text class="asc-gras" x="28" y="156">Elle grandit avec la distance</text><text class="asc-sm" x="28" y="178">Martinique → Paris : 69 au minimum</text>
+<path d="M28 206h26" stroke="#ffd66b" stroke-width="5" stroke-linecap="round"/><text class="asc-sm" x="64" y="211">près</text><path d="M122 206H318" stroke="#ffd66b" stroke-width="5" stroke-linecap="round"/><text class="asc-sm" x="328" y="211">loin</text>
 </g>
-<g data-de="6" data-a="6"><text x="14" y="82">France</text><text class="asc-sm" x="14" y="99">Lyon</text><rect class="asc-barre" x="124" y="72" width="4.7" height="18" rx="2"/><text class="asc-sm" x="136.7" y="86">4</text></g>
-<g data-de="6" data-a="6" style="--i:1"><text x="14" y="130">Sénégal</text><text class="asc-sm" x="14" y="147">Dakar</text><rect class="asc-barre" x="124" y="120" width="49.4" height="18" rx="3"/><text class="asc-sm" x="181.4" y="134">42</text></g>
-<g data-de="6" data-a="6" style="--i:2"><text x="14" y="178">Canada</text><text class="asc-sm" x="14" y="195">Montréal</text><rect class="asc-barre" x="124" y="168" width="64.7" height="18" rx="3"/><text class="asc-sm" x="196.7" y="182">55</text></g>
-<g data-de="6" data-a="6" style="--i:3"><text class="asc-jaune asc-gras" x="14" y="226">Martinique</text><text class="asc-sm asc-jaune" x="14" y="243">Sainte-Luce</text><rect class="asc-barre ici" x="124" y="216" width="81.2" height="18" rx="3"/><text class="asc-sm asc-jaune asc-gras" x="213.2" y="230">69</text></g>
-<g data-de="6" data-a="6" style="--i:4"><text x="14" y="274">Japon</text><text class="asc-sm" x="14" y="291">Tokyo</text><rect class="asc-barre" x="124" y="264" width="114.1" height="18" rx="3"/><text class="asc-sm" x="246.1" y="278">97</text></g>
-<g data-de="6" data-a="6" style="--i:5"><text x="14" y="322">Australie</text><text class="asc-sm" x="14" y="339">Sydney</text><rect class="asc-barre" x="124" y="312" width="200" height="18" rx="3"/><text class="asc-sm" x="332" y="326">170</text></g>
-<!-- Étape 7 : depuis la Martinique, vers d'autres pays -->
-<g data-de="7" data-a="7">
-  <text class="asc-gras" x="14" y="26">Depuis la Martinique, vers…</text>
-  <text class="asc-sm" x="14" y="46">aller-retour au minimum, en millisecondes</text>
-</g>
-<g data-de="7" data-a="7"><text x="14" y="88">Guadeloupe</text><text class="asc-sm" x="14" y="105">Pointe-à-Pitre</text><rect class="asc-barre" x="130" y="78" width="2.9" height="18" rx="1"/><text class="asc-sm" x="140.9" y="92">2</text></g>
-<g data-de="7" data-a="7" style="--i:1"><text x="14" y="142">États-Unis</text><text class="asc-sm" x="14" y="159">Miami</text><rect class="asc-barre" x="130" y="132" width="32.9" height="18" rx="3"/><text class="asc-sm" x="170.9" y="146">23</text></g>
-<g data-de="7" data-a="7" style="--i:2"><text x="14" y="196">États-Unis</text><text class="asc-sm" x="14" y="213">New York</text><rect class="asc-barre" x="130" y="186" width="45.7" height="18" rx="3"/><text class="asc-sm" x="183.7" y="200">32</text></g>
-<g data-de="7" data-a="7" style="--i:3"><text x="14" y="250">France</text><text class="asc-sm" x="14" y="267">Paris</text><rect class="asc-barre ici" x="130" y="240" width="98.6" height="18" rx="3"/><text class="asc-sm asc-jaune asc-gras" x="236.6" y="254">69</text></g>
-<g data-de="7" data-a="7" style="--i:4"><text x="14" y="304">Japon</text><text class="asc-sm" x="14" y="321">Tokyo</text><rect class="asc-barre" x="130" y="294" width="200" height="18" rx="3"/><text class="asc-sm" x="338" y="308">140</text></g>
-<!-- Étape 8 : les repères -->
-<g data-de="8" data-a="8">
-  <rect class="asc-boite vert" x="20" y="34" width="360" height="72" rx="10"/>
-  <text class="asc-gras" x="36" y="62">Moins de 30 millisecondes</text>
-  <text class="asc-sm" x="36" y="88">on ne sent rien</text>
-</g>
-<g data-de="8" data-a="8" style="--i:2">
-  <rect class="asc-boite jaune" x="20" y="132" width="360" height="72" rx="10"/>
-  <text class="asc-gras" x="36" y="160">De 30 à 150 millisecondes</text>
-  <text class="asc-sm" x="36" y="186">un léger retard : ça passe</text>
-</g>
-<g data-de="8" data-a="8" style="--i:4">
-  <rect class="asc-boite rouge" x="20" y="230" width="360" height="72" rx="10"/>
-  <text class="asc-gras" x="36" y="258">Plus de 150 millisecondes</text>
-  <text class="asc-sm" x="36" y="284">jeu, appel vidéo : la réponse arrive en retard</text>
-</g>
-<!-- Étape 9 : à retenir -->
-<g data-de="9" data-a="9">
-  <rect class="asc-boite cyan" x="20" y="34" width="360" height="72" rx="10"/>
-  <text class="asc-gras" x="36" y="62">La latence</text>
-  <text class="asc-sm" x="36" y="88">le temps d'un aller-retour, en millisecondes</text>
-</g>
-<g data-de="9" data-a="9" style="--i:2">
-  <rect class="asc-boite jaune" x="20" y="132" width="360" height="72" rx="10"/>
-  <text class="asc-gras" x="36" y="160">Elle grandit avec la distance</text>
-  <text class="asc-sm" x="36" y="186">Martinique → Paris : 69 au minimum</text>
-</g>
-<g data-de="9" data-a="9" style="--i:4">
-  <rect class="asc-boite violet" x="20" y="230" width="360" height="72" rx="10"/>
-  <text class="asc-gras" x="36" y="258">Ce n'est pas le débit</text>
-  <text class="asc-sm" x="36" y="284">débit : quantité de données par seconde</text>
+<g data-de="9" data-a="9" style="--i:4"><rect class="asc-boite violet" x="14" y="242" width="372" height="98" rx="10"/><text class="asc-gras" x="28" y="270">Ce n'est pas le débit</text><text class="asc-sm" x="28" y="292">débit : la quantité par seconde</text>
+<svg x="28" y="306" width="344" height="26" viewBox="0 0 344 26"><rect x="1" y="1" width="342" height="24" rx="12" fill="#0a1830" stroke="#c68ef2" stroke-width="2"/><g class="arFlot"><rect x="-8" y="5" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="-8" y="14" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="14" y="5" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="14" y="14" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="36" y="5" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="36" y="14" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="58" y="5" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="58" y="14" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="80" y="5" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="80" y="14" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="102" y="5" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="102" y="14" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="124" y="5" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="124" y="14" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="146" y="5" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="146" y="14" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="168" y="5" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="168" y="14" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="190" y="5" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="190" y="14" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="212" y="5" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="212" y="14" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="234" y="5" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="234" y="14" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="256" y="5" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="256" y="14" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="278" y="5" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="278" y="14" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="300" y="5" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="300" y="14" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="322" y="5" width="9" height="6" rx="1.500" fill="#c68ef2"/><rect x="322" y="14" width="9" height="6" rx="1.500" fill="#c68ef2"/></g></svg>
 </g>
   </svg>
   <p class="asc-titre" data-lpp="titre"></p>
@@ -3980,7 +4448,7 @@ body.ms details.epingle{display:none!important}
   <p class="asc-sansvoix" data-lpp="sansvoix" hidden>Pas de voix française installée sur cet appareil&nbsp;: lis les phrases. «&nbsp;▶&nbsp;Regarder&nbsp;» les enchaîne au rythme de la lecture.</p>
   <p class="asc-credit">Voix de synthèse&nbsp;: SIWIS (CC BY 4.0)</p>
   <details class="asc-source"><summary>ℹ D'où viennent les nombres&nbsp;?</summary><p>Durées calculées&nbsp;: distance à vol d'oiseau entre les deux villes, aller et retour, divisée par 200&nbsp;000 kilomètres par seconde (vitesse de la lumière dans une fibre de verre, valeur arrondie). <br>Ce sont des minimums&nbsp;: une mesure réelle donne toujours plus. <br>Les repères de l'étape 8 sont des ordres de grandeur d'usage courant.</p></details>
-  <script type="application/json" data-asc="fiche">{"scenes":[{"t":"Un clic, un aller-retour","p":"À Sainte-Luce, Maëlle clique sur un lien. Son message part vers un serveur, à Paris. La réponse revient jusqu'à elle. C'est un <b>aller-retour<\/b>.","d":"En haut, Maëlle, à Sainte-Luce, en Martinique. Au milieu, l'océan Atlantique, environ 6 900 kilomètres, traversé par un câble. En bas, un serveur à Paris, en France."},{"t":"De la lumière dans du verre","p":"Dans le câble sous-marin, le message est de la <b>lumière<\/b> qui court dans une fibre de verre. Elle parcourt environ 200 000 kilomètres par seconde.","d":"À côté de Maëlle, une étiquette : dans la fibre de verre, 200 000 kilomètres par seconde."},{"t":"À ton avis ?","p":"Paris est à environ 6 900 kilomètres. <b>Combien de temps dure l'aller-retour, au minimum ?<\/b> Choisis ta réponse avant de continuer.","d":"Le même dessin : Maëlle à Sainte-Luce, l'océan, le serveur à Paris. Une question est posée sous le dessin."},{"t":"Le calcul","p":"Aller-retour : 2 × 6 900 = 13 800 kilomètres. 13 800 ÷ 200 000 = 0,069 seconde. Soit <b>69 millisecondes<\/b> : 69 millièmes de seconde.","d":"Une enveloppe descend de Sainte-Luce à Paris, puis remonte. Un compteur monte jusqu'à 69 millisecondes : c'est la durée de l'aller-retour."},{"t":"En vrai, c'est plus long","p":"Le câble ne va pas tout droit, et chaque routeur traversé fait attendre un peu. Le temps mesuré est donc plus grand que 69 millisecondes. Ce temps s'appelle la <b>latence<\/b>.","d":"Sous le dessin, une note : en vrai, le câble fait des détours, et chaque routeur fait attendre un peu. Le compteur reste à 69 millisecondes, le minimum."},{"t":"Le même serveur, vu d'ailleurs","p":"Plus on est loin du serveur, plus l'aller-retour est long. Depuis Lyon, en France : 4 millisecondes. Depuis la Martinique : 69. Depuis Sydney, en Australie : 170.","d":"Un diagramme en barres : aller-retour vers Paris, au minimum, en millisecondes. Depuis Lyon, en France : 4. Dakar, au Sénégal : 42. Montréal, au Canada : 55. Sainte-Luce, en Martinique : 69. Tokyo, au Japon : 97. Sydney, en Australie : 170."},{"t":"Un serveur plus près","p":"Depuis la Martinique, un serveur à Miami, aux États-Unis, répond en 23 millisecondes au minimum. À Paris : 69. À Tokyo : 140. Les services en ligne installent donc des serveurs sur plusieurs continents.","d":"Un diagramme en barres : depuis la Martinique, aller-retour au minimum, en millisecondes. Vers Pointe-à-Pitre, en Guadeloupe : 2. Miami, aux États-Unis : 23. New York, aux États-Unis : 32. Paris, en France : 69. Tokyo, au Japon : 140."},{"t":"Lag ou pas lag ?","p":"Des repères. Moins de 30 millisecondes : on ne sent rien. De 30 à 150 : un léger retard. Plus de 150 : dans un jeu ou un appel vidéo, la réponse arrive en retard. On dit que ça « lague ».","d":"Trois cadres. Moins de 30 millisecondes : on ne sent rien. De 30 à 150 millisecondes : un léger retard, ça passe. Plus de 150 millisecondes : jeu, appel vidéo, la réponse arrive en retard."},{"t":"À retenir","p":"La <b>latence<\/b> est le temps d'un aller-retour, en millisecondes. Elle grandit avec la distance. Ce n'est pas le <b>débit<\/b> : le débit, c'est la quantité de données qui passe chaque seconde.","d":"Trois cadres. La latence : le temps d'un aller-retour, en millisecondes. Elle grandit avec la distance : de la Martinique à Paris, 69 au minimum. Ce n'est pas le débit : le débit est la quantité de données par seconde."}],"trajets":[{"etape":4,"el":"#arP","points":[[120,96],[120,222],[120,96]],"depart":0.4,"duree":4.4,"fixe":0.5}],"textes":[{"etape":4,"el":"#arMs","depart":0.4,"duree":4.4,"compte":{"de":0,"a":69}},{"etape":5,"el":"#arMs","valeurs":[[0,"69",null]]}],"voix":"Audio/aller_retour_etape","prediction":{"etape":3,"choix":{"instant":{"juste":false,"retour":"Tu avais prédit « instantané ». <br>Même la lumière met du temps : environ 69 millièmes de seconde pour cet aller-retour."},"sept":{"juste":false,"retour":"Tu avais prédit 7 secondes. <br>C'est cent fois trop : la lumière parcourt 200 000 kilomètres chaque seconde."},"millis":{"juste":true,"retour":"Tu avais prédit juste. <br>Le calcul donne 69 millièmes de seconde : 69 millisecondes."}}}}</script>
+  <script type="application/json" data-asc="fiche">{"scenes":[{"t":"Un clic, un aller-retour","p":"À Sainte-Luce, Maëlle clique sur un lien. Son message part vers un serveur, à Paris. La réponse revient jusqu'à elle. C'est un <b>aller-retour<\/b>.","d":"Le globe terrestre, l'océan Atlantique au centre. À gauche, Maëlle, à Sainte-Luce, en Martinique. À droite, un serveur à Paris, en France. Environ 6 900 kilomètres les séparent. Un point de lumière part vers Paris, puis un autre revient."},{"t":"De la lumière dans du verre","p":"Dans le câble sous-marin, le message est de la <b>lumière<\/b> qui court dans une fibre de verre. Elle parcourt environ 200 000 kilomètres par seconde.","d":"Une loupe montre l'intérieur du câble : la lumière avance en zigzag dans le verre. Dans la fibre de verre : 200 000 kilomètres par seconde."},{"t":"À ton avis ?","p":"Paris est à environ 6 900 kilomètres. <b>Combien de temps dure l'aller-retour, au minimum ?<\/b> Choisis ta réponse avant de continuer.","d":"Le globe : Maëlle à Sainte-Luce, l'océan, le serveur à Paris. Une question est posée sous le dessin."},{"t":"Le calcul","p":"Aller-retour : 2 × 6 900 = 13 800 kilomètres. 13 800 ÷ 200 000 = 0,069 seconde. Soit <b>69 millisecondes<\/b> : 69 millièmes de seconde.","d":"La lumière va de Sainte-Luce à Paris, puis revient. Un compteur monte jusqu'à 69 millisecondes : c'est la durée de l'aller-retour, au minimum."},{"t":"En vrai, c'est plus long","p":"Le câble ne va pas tout droit, et chaque routeur traversé fait attendre un peu. Le temps mesuré est donc plus grand que 69 millisecondes. Ce temps s'appelle la <b>latence<\/b>.","d":"Un trajet possible du câble, en orange : il remonte vers les États-Unis, puis traverse l'océan. Quatre routeurs sont posés dessus. Une note : en vrai, le câble fait des détours, et chaque routeur fait attendre un peu. Le compteur reste à 69 millisecondes, le minimum."},{"t":"Le même serveur, vu d'ailleurs","p":"Plus on est loin du serveur, plus l'aller-retour est long. Depuis Lyon, en France : 4 millisecondes. Depuis la Martinique : 69. Depuis Sydney, en Australie : 170.","d":"Un diagramme en barres : aller-retour vers Paris, au minimum, en millisecondes. Depuis Lyon, en France : 4. Dakar, au Sénégal : 42. Montréal, au Canada : 55. Sainte-Luce, en Martinique : 69. Tokyo, au Japon : 97. Sydney, en Australie : 170."},{"t":"Un serveur plus près","p":"Depuis la Martinique, un serveur à Miami, aux États-Unis, répond en 23 millisecondes au minimum. À Paris : 69. À Tokyo : 140. Les services en ligne installent donc des serveurs sur plusieurs continents.","d":"Un diagramme en barres : depuis la Martinique, aller-retour au minimum, en millisecondes. Vers Pointe-à-Pitre, en Guadeloupe : 2. Miami, aux États-Unis : 23. New York, aux États-Unis : 32. Paris, en France : 69. Tokyo, au Japon : 140."},{"t":"Lag ou pas lag ?","p":"Des repères. Moins de 30 millisecondes : on ne sent rien. De 30 à 150 : un léger retard. Plus de 150 : dans un jeu ou un appel vidéo, la réponse arrive en retard. On dit que ça « lague ».","d":"Trois cadres. Moins de 30 millisecondes : on ne sent rien. De 30 à 150 millisecondes : un léger retard, ça passe. Plus de 150 millisecondes : jeu, appel vidéo, la réponse arrive en retard. À droite de chaque cadre, un bouton et une lampe : après le clic, la lampe s'allume au bout de 20, de 100, puis de 400 millisecondes."},{"t":"À retenir","p":"La <b>latence<\/b> est le temps d'un aller-retour, en millisecondes. Elle grandit avec la distance. Ce n'est pas le <b>débit<\/b> : le débit, c'est la quantité de données qui passe chaque seconde.","d":"Trois cadres. La latence : le temps d'un aller-retour, en millisecondes. Elle grandit avec la distance : de la Martinique à Paris, 69 au minimum. Ce n'est pas le débit : le débit est la quantité de données par seconde."}],"textes":[{"etape":4,"el":"#arMs","depart":0.4,"duree":4.4,"compte":{"de":0,"a":69}},{"etape":5,"el":"#arMs","valeurs":[[0,"69",null]]}],"voix":"Audio/aller_retour_etape","prediction":{"etape":3,"choix":{"instant":{"juste":false,"retour":"Tu avais prédit « instantané ». <br>Même la lumière met du temps : environ 69 millièmes de seconde pour cet aller-retour."},"sept":{"juste":false,"retour":"Tu avais prédit 7 secondes. <br>C'est cent fois trop : la lumière parcourt 200 000 kilomètres chaque seconde."},"millis":{"juste":true,"retour":"Tu avais prédit juste. <br>Le calcul donne 69 millièmes de seconde : 69 millisecondes."}}}}</script>
 </div>
 <script>AnimationScenes(document.getElementById("aller-retour-pas-a-pas"));</script>
 <!-- animation-scenes « aller-retour-pas-a-pas » : fin -->
@@ -4131,7 +4599,7 @@ body.ms details.epingle{display:none!important}
 <div class="seance-panel" id="s2" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Le réseau du collège est relié à Internet.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -4166,7 +4634,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> un message réassemblé dans le simulateur + 3 questions justifiées.</div>
       <div><b>Ressources :</b> simulateur ci-dessous.</div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ce7af851fc1" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Découpe, expédie, réassemble :<br>① Écris un court message d'alerte (au moins 12 caractères).<br>② Clique sur « Découper et expédier » : les paquets arrivent dans le désordre !<br>③ Remets-les dans l'ordre grâce à leur numéro.<br>④ Clique sur « Réassembler ».<br>b) Réponds ensuite aux questions.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ce7af851fc1" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Découpe, expédie, réassemble :<br>① <b data-relief="c">Écris</b> un court message d'alerte (au moins 12 caractères).<br>② <b data-relief="c">Clique</b> sur « Découper et expédier » : les paquets arrivent dans le désordre !<br>③ <b data-relief="c">Remets</b>-les dans l'ordre grâce à leur numéro.<br>④ <b data-relief="c">Clique</b> sur « Réassembler ».<br>b) Réponds ensuite aux questions.</div>
     <div class="exo">
       <label for="simMsg"><b>Ton message d'alerte :</b></label>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -4218,41 +4686,30 @@ body.ms details.epingle{display:none!important}
       <p><b>Limite :</b> pour certains usages en direct (visio, jeux), redemander un paquet perdu prendrait trop de temps : on préfère parfois l'ignorer (petite coupure d'image) plutôt qu'attendre.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> croire que les paquets suivent tous LE MÊME chemin ; croire qu'une perte oblige à tout renvoyer ; oublier que l'en-tête contient l'adresse de destination lue par CHAQUE routeur.</div>
-    <div class="retenir"><b>📌 À retenir :</b> les paquets IP portent des adresses source et destination. Notre jeu ajoute des numéros pour remettre les morceaux en ordre et demander celui qui manque. Un transfert fiable peut retransmettre des données manquantes ; IP seul ne le garantit pas.</div>
+    <div class="retenir"><b>📌 À retenir :</b> les paquets IP portent des adresses source et destination. Notre jeu ajoute des numéros pour remettre les morceaux en ordre et demander celui qui manque. Un transfert fiable peut retransmettre des données manquantes ; IP seul <strong data-relief="v">ne le garantit pas</strong>.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> message réassemblé au simulateur + 3 bonnes réponses.</div>
   </div>
 
   <div class="activite" id="act4">
     <header><span class="num">Activité 4</span><h3>Le jeu du routeur (débranché possible)</h3>
 <!-- roles: 3e_C4-7 -->
-<section class="roles" id="roles-3e_C4-7" aria-label="Répartition des rôles dans le groupe">
-  <p class="roles-etiq">👥 Qui fait quoi — et quand on échange</p>
-  <p class="roles-intro">Deux rôles seulement, et <strong>on échange à la moitié du
-  temps</strong>. Un rôle est un tour, pas une étiquette.</p>
-  <ul>
-    <li><b>Le pilote</b> tient l'outil&nbsp;: le clavier et la souris, ou le matériel. Il exécute&nbsp;;
-      il ne décide pas seul.</li>
-    <li><b>Le vérificateur</b> relit tout avant qu'on le garde&nbsp;: les nombres, les unités, les symboles, les étiquettes.
-      <em>Il a le droit d'arrêter le groupe.</em></li>
-  </ul>
+<section class="roles" id="roles-3e_C4-7" aria-label="Organisation du travail, seul ou à plusieurs">
+  <p class="roles-etiq">👥 Seul ou à plusieurs : comment s'organiser</p>
+  <p class="roles-intro"><strong>Si tu travailles seul</strong>, lis chaque étape, réalise-la,
+  vérifie le résultat et garde une trace.</p>
+  <p class="roles-intro"><strong>Si tu travailles à plusieurs</strong>, organisez-vous librement
+  pour que chacun participe, manipule, comprenne et puisse expliquer le résultat.</p>
   <details>
-    <summary>Si tu travailles à trois ou à quatre</summary>
+    <summary>Exemple facultatif : répartir les tâches</summary>
     <ul>
-      <li><b>Le scribe</b> écrit la trace commune — et note aussi ce que le groupe n'a pas su faire.</li>
-      <li><b>Le porte-parole</b> explique à la classe. Il ne parle qu'avec ce que le scribe a écrit&nbsp;:
-        si la trace ne suffit pas, c'est la trace qu'il faut reprendre.</li>
+      <li><b>Manipuler</b> : réaliser les gestes sur le clavier, la souris ou le matériel.</li>
+      <li><b>Vérifier</b> : relire les nombres, les unités, les symboles et les étiquettes.</li>
+      <li><b>Garder une trace</b> : noter les résultats et les difficultés.</li>
+      <li><b>Expliquer</b> : justifier les choix et les résultats.</li>
     </ul>
+    <p class="roles-note">Choisissez les tâches et le moment de les partager ou de les échanger.
+    Le but est que chacun apprenne, non de remplir un tableau de rôles.</p>
   </details>
-  <table>
-    <thead><tr><th>Rôle</th><th>1<sup>re</sup> moitié</th><th>2<sup>e</sup> moitié</th></tr></thead>
-    <tbody>
-      <tr><th>Pilote</th><td class="vide"></td><td class="vide"></td></tr>
-      <tr><th>Vérificateur</th><td class="vide"></td><td class="vide"></td></tr>
-    </tbody>
-  </table>
-  <p class="roles-note">À recopier à chaque séance. <br>Si personne ne change de rôle, c'est
-  toujours le même qui apprend à tenir le clavier — et ce n'est pas celui qui en avait le
-  plus besoin.</p>
 </section>
 <!-- /roles: 3e_C4-7 --><span class="duree">⏱ 22 min</span></header>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
@@ -4333,7 +4790,7 @@ body.ms details.epingle{display:none!important}
       <p><b>Exemple :</b> c'est comme le panneau « STOP » : sa forme est la même presque partout. Peu importe la marque de la voiture, chaque conducteur sait quoi faire.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> envoyer C vers R4 « parce qu'il reste de la place » (la règle par défaut existe pour ça) ; oublier que D doit être re-routé ; justifier seulement par « c'est plus pratique » sans expliquer l'interopérabilité.</div>
-    <div class="retenir"><b>📌 À retenir :</b> la table de routage indique la sortie à prendre. Elle peut être configurée ou mise à jour par un protocole de routage. IP permet de lire la destination dans le paquet ; il ne remplace pas la table.</div>
+    <div class="retenir"><b>📌 À retenir :</b> la table de routage indique la sortie à prendre. Elle peut être configurée ou mise à jour par un protocole de routage. IP permet de lire la destination dans le paquet ; il <strong data-relief="v">ne remplace pas</strong> la table.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 4 aiguillages justes et une justification qui mentionne les règles communes ET la mise à jour des routes.</div>
     <details class="prof"><summary>🅰 Version Filius (au labo, avec le professeur)</summary>
 <!-- demonstration-394 « methode-filius-deux-reseaux » : début (poser.py, donnée demonstrations_*.json) -->
@@ -4366,7 +4823,7 @@ body.ms details.epingle{display:none!important}
 <div class="seance-panel" id="s3" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Un message est découpé en 5 paquets. Le paquet n°3 se perd en route.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -4575,7 +5032,7 @@ body.ms details.epingle{display:none!important}
   <h2>📝 Synthèse de la séquence — à retenir</h2>
   <p style="font-size:.88em;color:var(--sub)">Toutes ces notions ont été construites dans les activités 1 à 5 — rien de nouveau ici.</p>
   <h4 aria-level="3">1. Du réseau local à Internet (activités 1-2)</h4>
-  <p>Un réseau local = <b>terminaux</b> + <b>commutateur</b> (relie à l'intérieur) + <b>routeur</b> (porte vers les autres réseaux). <br>Chaque machine à joindre a une <b>adresse IP</b>. <br><b>Internet est un réseau de réseaux</b> : une information traverse une succession de réseaux (local, opérateur, câbles sous-marins, opérateur du destinataire). <br>On sait représenter ce trajet par un schéma fléché. ~99 % du trafic intercontinental passe par les <b>câbles sous-marins</b>.</p>
+  <p>Un réseau local = <b>terminaux</b> + <b>commutateur</b> (relie à l'intérieur) + <b>routeur</b> (porte vers les autres réseaux). <br>Chaque machine à joindre a une <b>adresse IP</b>. <br><b>Internet est un réseau de réseaux</b> : une information traverse une succession de réseaux (local, opérateur, câbles sous-marins, opérateur du destinataire). <br>On sait représenter ce trajet par un schéma fléché. ~99 % du trafic intercontinental passe par les câbles sous-marins.</p>
   <h4 aria-level="3">2. Les paquets (activité 3)</h4>
   <p>IP transporte des paquets portant les adresses source et destination. Dans notre modèle, des numéros permettent de reconstituer le message et de demander le morceau manquant. En pratique, un transport fiable peut retransmettre les données ; IP seul ne le garantit pas.</p>
   <h4 aria-level="3">3. Le routage et sa nécessité (activités 4-5)</h4>
@@ -4586,7 +5043,7 @@ body.ms details.epingle{display:none!important}
 
 <section class="card" id="billetSortie">
   <h2>🎟 Billet de sortie — seul, sans aide <span style="font-size:.8em;opacity:.8">(~5 min)</span></h2>
-  <p>Une situation nouvelle&nbsp;: <b>la classe envoie une photo du jardin du collège à une école de Montréal</b>, au Canada.
+  <p>Une situation nouvelle&nbsp;: la classe envoie une photo du jardin du collège à une école de Montréal, au Canada.
   <br>Seul, sans aide&nbsp;: ce billet dit ce que tu sais faire.</p>
   <p><label for="bs_3e_C4_7_1"><b>1.</b> Décris le voyage de la photo, du poste de la classe jusqu'à l'école de Montréal, en quatre étapes au moins. Puis dis ce qui arrive à la photo avant de partir, et ce qui se passe à l'arrivée.</label></p>
   <textarea id="bs_3e_C4_7_1" data-save rows="5"></textarea>

@@ -27,6 +27,7 @@
                  font-size:.82em;font-weight:600;color:var(--sub)}
   .badges .badge.code{color:var(--hl)}
   footer{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}
+  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;overflow-wrap:anywhere}
   @media print{
     body{background:#fff;color:#000;padding:0}
     section{background:#fff;border:1px solid #666;break-inside:avoid}
@@ -35,6 +36,7 @@
        Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
        les 59 lexiques engendrés, et la première régénération l'a effacée (règle n°283). — */
     .compte,.sub{color:#1a6af8}
+    small.source{color:#444}
   }
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
@@ -1671,10 +1673,167 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence_4e_C4.1-C4.9_jardin_connecte.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 4e_C4.1</h1>
-<p class="sub ms-entete">30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">66 mots de l'ouverture et des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 <div class="badges ms-entete"><span class="badge niveau">Niveau 4e</span> <span title="Programme 2024 — 4e_C4.1 : Identifier les constituants d’une chaîne d’énergie et les associer à leurs fonctions." class="badge code">4e_C4.1</span> <span title="Programme 2024 — 4e_C4.2 : Repérer les transformations d’énergie et les flux d’énergie au sein de l’objet ou du système technique." class="badge code">4e_C4.2</span> <span title="Programme 2024 — 4e_C4.3 : Mettre en relation la forme d’une pièce avec le procédé de réalisation." class="badge code">4e_C4.3</span> <span title="Programme 2024 — 4e_C4.4 : Identifier les constituants de la chaîne d’information d’un objet réel et les associer à leur fonction." class="badge code">4e_C4.4</span> <span title="Programme 2024 — 4e_C4.5 : Décrire et analyser la transformation des données téléversées ou issues d’un objet ou système technique." class="badge code">4e_C4.5</span> <span title="Programme 2024 — 4e_C4.6 : Décrire et analyser la structuration d’une table de données qui permet une exploitation et une interprétation du comportement d’un objet ou système technique." class="badge code">4e_C4.6</span> <span title="Programme 2024 — 4e_C4.7 : Paramétrer une adresse IP fixe pour ajouter un objet connecté à un réseau local." class="badge code">4e_C4.7</span> <span title="Programme 2024 — 4e_C4.8 : Résoudre des problèmes pour assurer la communication entre les différents terminaux dans un réseau informatique (simulation ou réseau local déconnecté du réseau pédagogique)." class="badge code">4e_C4.8</span> <span title="Programme 2024 — 4e_C4.9 : Compléter une simulation fournie pour valider le comportement d’un réseau informatique." class="badge code">4e_C4.9</span> <span title="Programme 2024 — 4e_C2.2 : Repérer et expliquer les contraintes, exigences prises en compte (sécurité, incidences environnementales, formes et fonctions, ergonomie, qualité, fiabilité) pour répondre aux attentes des utilisateurs." class="badge code">4e_C2.2 (rappel, séance 4)</span></div>
 </header>
 <main>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 15 mots</span></h2>
+ <dl>
+  <dt>alimenter</dt>
+  <dd>Dans la chaîne d&#x27;énergie : fournir l&#x27;énergie dont le système a besoin pour fonctionner. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Cours « La chaîne d’information et la chaîne d’énergie », collège de l&#x27;académie de Guyane (clg-leodate-volmar) : « Alimenter : apporter l’énergie nécessaire au système » — https://clg-leodate-volmar.eta.ac-guyane.fr/IMG/pdf/tp1_cours_exercices_chaines_d_e_nergie_et_information.pdf ; Larousse en ligne, « alimenter », sens 2 : « ce qui est nécessaire à son fonctionnement » — https://www.larousse.fr/dictionnaires/francais/alimenter</small></dd>
+  <dt>capteur</dt>
+  <dd>Un composant qui mesure une grandeur physique et la change en un signal, souvent électrique, que la carte peut lire. Ici, le capteur d&#x27;humidité planté dans la terre. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « capteur » : « Organe qui élabore, à partir d&#x27;une grandeur physique, une autre grandeur physique » — https://www.larousse.fr/dictionnaires/francais/capteur</small></dd>
+  <dt>capteur d&#x27;humidité</dt>
+  <dd>Le capteur planté dans la terre : il mesure si le sol est sec ou humide. <small class="source">Source : la séquence, l&#x27;ouverture</small></dd>
+  <dt>carte programmable</dt>
+  <dd>Une petite carte électronique qui suit un programme : elle reçoit des informations et décide quoi faire. Ici, c&#x27;est elle qui décide de mettre la pompe en marche. <small class="source">Source : la séquence, l&#x27;ouverture</small></dd>
+  <dt>chaîne d&#x27;énergie</dt>
+  <dd>La partie d&#x27;un système qui fait l&#x27;action avec de l&#x27;énergie : elle alimente, distribue, convertit et transmet. Ici, elle alimente, distribue, stocke et convertit l&#x27;énergie du jardin, du panneau solaire à la pompe. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Éduscol STI, ressource pédagogique 3759, « CI 2 : Fonctions élémentaires de la logique combinatoire » (P. Gesset, 2009) : « Une chaîne d’énergie qui permet d’alimenter, de distribuer, de convertir et de transmettre. » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/3759/3759-fonctions-elementaires.pdf ; l&#x27;exemple : la séquence, l&#x27;ouverture</small></dd>
+  <dt>chaîne d&#x27;information</dt>
+  <dd>La partie d&#x27;un système qui s&#x27;occupe des informations : elle les acquiert, les traite, puis les communique. Ici : les capteurs acquièrent, la carte traite, le wifi et l&#x27;application communiquent. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Éduscol STI, ressource pédagogique 3759, « CI 2 : Fonctions élémentaires de la logique combinatoire » (P. Gesset, 2009) : « Une chaîne d’information qui permet d’acquérir, de traiter et de communiquer. » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/3759/3759-fonctions-elementaires.pdf ; l&#x27;exemple : la séquence, l&#x27;ouverture</small></dd>
+  <dt>communiquer</dt>
+  <dd>Dans la chaîne d&#x27;information : informer l&#x27;utilisateur de ce qui se passe. Ici, le wifi envoie les mesures et l&#x27;application les affiche. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Académie de Limoges, site Technologie, synthèse « Comment une voiture hybride fonctionne t-elle? » (séquence 21), fonction Communiquer : « informe l’utilisateur sur l’état du système » — https://pedagogie.ac-limoges.fr/techno/IMG/pdf/Synthese_S21_PDF_.pdf ; l&#x27;exemple : la séquence, l&#x27;ouverture</small></dd>
+  <dt>donnée</dt>
+  <dd>Un nombre, un texte ou un état qu&#x27;un programme enregistre ou utilise. Ici, l&#x27;humidité d&#x27;un bac, envoyée avec sa date et son heure. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>électrovanne</dt>
+  <dd>Un robinet électrique : il s&#x27;ouvre ou se ferme quand la carte en donne l&#x27;ordre. Ici, il y en a une par bac. <small class="source">Source : la séquence, l&#x27;ouverture</small></dd>
+  <dt>humidité</dt>
+  <dd>La quantité d&#x27;eau que contient la terre. Ici, elle se note en pourcentage (%) : plus le nombre est grand, plus le sol est mouillé. <small class="source">Source : la séquence, l&#x27;ouverture</small></dd>
+  <dt>hypothèse</dt>
+  <dd>Une idée qu&#x27;on propose avant de savoir si elle est juste, et qu&#x27;on vérifie ensuite par l&#x27;expérience. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se</small></dd>
+  <dt>objet connecté</dt>
+  <dd>Un objet qui envoie ses informations hors de lui, par un réseau, vers un serveur ou une application. <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>panneau solaire</dt>
+  <dd>Il convertit la lumière en électricité. En anglais : solar panel. <small class="source">Source : le vocabulaire de la séquence 5e_C7.4 du site</small></dd>
+  <dt>pompe</dt>
+  <dd>L&#x27;appareil qui met l&#x27;eau en mouvement pour l&#x27;envoyer vers les plantes. <small class="source">Source : la séquence, l&#x27;ouverture</small></dd>
+  <dt>serveur</dt>
+  <dd>Un ordinateur toujours allumé, qui répond aux demandes des autres appareils : il leur envoie des pages, des vidéos, des messages. <small class="source">Source : le vocabulaire de la séquence 5e_C4.7 du site, qui cite : « Le rôle d&#x27;un terminal, d&#x27;une carte réseau, des liaisons, d&#x27;un commutateur, d&#x27;un routeur, d&#x27;un serveur », fiche de connaissances de l&#x27;académie de Bordeaux (programme 2024)</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 21 mots</span></h2>
+ <dl>
+  <dt>acquérir</dt>
+  <dd>Dans la chaîne d&#x27;information : prendre des informations, venues de l&#x27;utilisateur ou des capteurs. Ici, le capteur d&#x27;humidité acquiert l&#x27;humidité du sol. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Académie de Limoges, site Technologie, synthèse « Comment une voiture hybride fonctionne t-elle? » (séquence 21), fonction Acquérir : « prélever des informations issues de l’utilisateur ou des capteurs du système » — https://pedagogie.ac-limoges.fr/techno/IMG/pdf/Synthese_S21_PDF_.pdf</small></dd>
+  <dt>actionneur</dt>
+  <dd>L&#x27;appareil qui agit pour produire l&#x27;effet voulu. Ici, la pompe qui arrose. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « actionneur » : « Appareil ou organe permettant d&#x27;agir sur une machine ou un processus » — https://www.larousse.fr/dictionnaires/francais/actionneur ; l&#x27;exemple : la séquence, séance 1</small></dd>
+  <dt>batterie</dt>
+  <dd>Un réservoir d&#x27;énergie que l&#x27;on peut recharger : elle la garde sous forme chimique et rend de l&#x27;énergie électrique. Ici, une batterie de 12 volts : elle restitue l&#x27;énergie qu&#x27;elle a reçue. <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt>convertir</dt>
+  <dd>Dans la chaîne d&#x27;énergie : transformer une forme d&#x27;énergie en une autre. Ici, la pompe transforme l&#x27;énergie électrique en énergie cinétique : l&#x27;eau est mise en mouvement. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Cours « La chaîne d’information et la chaîne d’énergie », collège de l&#x27;académie de Guyane (clg-leodate-volmar) : « Convertir : transformer une énergie en une autre nécessaire à l’effet attendu » — https://clg-leodate-volmar.eta.ac-guyane.fr/IMG/pdf/tp1_cours_exercices_chaines_d_e_nergie_et_information.pdf ; Larousse en ligne, « convertir », sens 1 : « Changer, transformer une chose en une chose différente » — https://www.larousse.fr/dictionnaires/francais/convertir</small></dd>
+  <dt>critère</dt>
+  <dd>Ce qui sert à juger : un critère de réussite dit à quoi on reconnaît un travail réussi. Dans un cahier des charges, c&#x27;est ce que l&#x27;on mesure ou contrôle pour savoir si la fonction est remplie. <small class="source">Source : le vocabulaire de la séquence 4e_C1.1 du site, qui cite : Larousse en ligne, « critère », sens 1 — https://www.larousse.fr/dictionnaires/francais/crit%C3%A8re/20567 ; l&#x27;exemple : la séquence, séance 1</small></dd>
+  <dt>distribuer</dt>
+  <dd>Dans la chaîne d&#x27;énergie : commander le passage de l&#x27;énergie, c&#x27;est-à-dire la laisser passer ou la couper. Ici, c&#x27;est le rôle du relais. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Cours « La chaîne d’information et la chaîne d’énergie », collège de l&#x27;académie de Guyane (clg-leodate-volmar) : « Distribuer : commander, contrôler et répartir la quantité d’énergie nécessaire » — https://clg-leodate-volmar.eta.ac-guyane.fr/IMG/pdf/tp1_cours_exercices_chaines_d_e_nergie_et_information.pdf</small></dd>
+  <dt>énergie chimique</dt>
+  <dd>Celle qui est gardée en réserve dans une pile ou une batterie. <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt>énergie cinétique</dt>
+  <dd>Celle d&#x27;une chose en mouvement. Ici, l&#x27;eau que la pompe met en mouvement. <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt>énergie électrique</dt>
+  <dd>Celle que le courant transporte dans les fils. <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt>énergie lumineuse</dt>
+  <dd>Celle que porte la lumière. Ici, le soleil en envoie sur le panneau solaire. <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt>énergie thermique</dt>
+  <dd>Celle de la chaleur. <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt>forme d&#x27;énergie</dt>
+  <dd>L&#x27;aspect sous lequel l&#x27;énergie se présente : lumineuse, électrique, chimique, thermique, cinétique. <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>matériau</dt>
+  <dd>Une matière choisie pour fabriquer une pièce, à cause de ses qualités : solide, légère, transparente… <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt>objet technique</dt>
+  <dd>Un objet fabriqué par l&#x27;être humain pour répondre à un besoin. Ici, le jardin connecté du collège. <small class="source">Source : Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10 : « Un objet ou un système technique est un ensemble structuré d&#x27;éléments (composants ou sous-ensembles) qui interagissent entre eux et avec leur environnement pour rendre un service (répondre à un ou à plusieurs besoins) » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/college/cycle-4/17103-guide-daccompagnement-du-programme-de-technologie-c4-mai-2024.pdf ; TLFi (CNRTL), « objet » : « Chose solide, maniable, généralement fabriquée, […] et répond à une certaine destination »</small></dd>
+  <dt>procédé</dt>
+  <dd>La façon de fabriquer une pièce, comme le moulage. En anglais : process. <small class="source">Source : le vocabulaire de la séquence 4e_C7.7 du site</small></dd>
+  <dt>relais</dt>
+  <dd>Un interrupteur commandé électriquement : un petit signal suffit pour laisser passer, ou couper, une grosse énergie. Ici, la carte commande le relais, et le relais commande la pompe. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « relais », sens 7 (cybernétique) : « Organe qui bloque ou libère l&#x27;énergie d&#x27;une source sous l&#x27;effet d&#x27;un signal de commande » — https://www.larousse.fr/dictionnaires/francais/relais ; l&#x27;exemple : la séquence, séance 1</small></dd>
+  <dt>seuil</dt>
+  <dd>Une valeur limite choisie à l&#x27;avance : selon que la mesure est au-dessous ou au-dessus, le programme ne fait pas la même chose. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « seuil », sens 9 (physique) : « Valeur d&#x27;un paramètre dont dépend un phénomène » — https://www.larousse.fr/dictionnaires/francais/seuil</small></dd>
+  <dt>solution technique</dt>
+  <dd>Le moyen concret choisi pour remplir une fonction : elle dit avec quoi, alors que la fonction dit ce que l&#x27;objet doit faire. <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt>stocker</dt>
+  <dd>Garder de l&#x27;énergie en réserve pour s&#x27;en servir plus tard. Ici, c&#x27;est le rôle de la batterie. <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>transformation</dt>
+  <dd>Un changement de nature de l&#x27;énergie. Ici, la pompe change l&#x27;énergie électrique en énergie cinétique : l&#x27;eau est mise en mouvement. <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>transmettre</dt>
+  <dd>Dans la chaîne d&#x27;énergie : faire passer l&#x27;énergie d&#x27;un endroit à un autre, jusqu&#x27;à l&#x27;endroit où elle agit. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Cours « La chaîne d’information et la chaîne d’énergie », collège de l&#x27;académie de Guyane (clg-leodate-volmar) : « Transmettre : transporter l’énergie d’un lieu à un autre » — https://clg-leodate-volmar.eta.ac-guyane.fr/IMG/pdf/tp1_cours_exercices_chaines_d_e_nergie_et_information.pdf ; Larousse en ligne, « transmettre », forme pronominale (se transmettre), sens 1, en parlant d&#x27;une énergie : « se propager ; passer d&#x27;un endroit à un autre » — https://www.larousse.fr/dictionnaires/francais/transmettre</small></dd>
+ </dl>
+</section>
+<section id="seance-s2">
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 5 mots</span></h2>
+ <dl>
+  <dt>horodater</dt>
+  <dd>Noter la date et l&#x27;heure à côté d&#x27;une mesure. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>mesure brute</dt>
+  <dd>Le nombre que donne le capteur avant tout calcul. Ici, 612 : le calcul en fait 60 %, un indice d&#x27;humidité. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>table structurée</dt>
+  <dd>Un tableau où chaque ligne est une mesure et chaque colonne une information : on peut alors trier et filtrer. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>téléverser</dt>
+  <dd>Envoyer une donnée de l&#x27;objet vers un serveur, par le réseau. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>traiter</dt>
+  <dd>Dans la chaîne d&#x27;information : utiliser les informations pour décider, puis envoyer un ordre à la chaîne d&#x27;énergie. Ici, la carte et son programme comparent l&#x27;humidité au seuil. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Éduscol STI, ressource pédagogique 18030, « Synthèse : Fonctions, solutions, constituants de la chaîne d’information et de la chaîne d’énergie » (cycle 4, 5e) : « traiter ces informations pour transmettre des ordres à la chaîne d’énergie » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/18030/18030-constitution-de-la-ci-et-la-ce.pdf</small></dd>
+ </dl>
+</section>
+<section id="seance-s3">
+ <h2>📚 Séance 3 — les mots de la séance <span class="compte">· 9 mots</span></h2>
+ <dl>
+  <dt>adresse <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr></dt>
+  <dd>Le numéro d&#x27;un appareil sur le réseau : quatre nombres de 0 à 255 séparés par des points. Deux appareils du même réseau ne doivent jamais avoir le même. IP vient de l&#x27;anglais Internet Protocol. <small class="source">Source : la séquence, séance 3 (encadré « À retenir »)</small></dd>
+  <dt><abbr class="sigle" title="Dynamic Host Configuration Protocol" tabindex="0">DHCP</abbr></dt>
+  <dd>Le service qui donne automatiquement une adresse IP à un appareil qui se connecte. Ici, la tablette reçoit son adresse par DHCP ; la carte, elle, garde une adresse fixe. <small class="source">Source : la séquence, séance 3 (encadré « À retenir »)</small></dd>
+  <dt>diagnostic</dt>
+  <dd>Trouver ce qui ne va pas, et pourquoi, à partir de ce qu&#x27;on observe. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « diagnostic », sens 2 : « Identification de la nature d&#x27;une situation, d&#x27;un mal, d&#x27;une difficulté » — https://www.larousse.fr/dictionnaires/francais/diagnostic</small></dd>
+  <dt>masque</dt>
+  <dd>Le réglage qui dit quelle partie d&#x27;une adresse IP désigne le réseau. Ici, avec 255.255.255.0, les trois premiers nombres disent le réseau, le dernier dit l&#x27;appareil. <small class="source">Source : la séquence, séance 3 (encadré « À retenir »)</small></dd>
+  <dt>panne</dt>
+  <dd>Un défaut qui empêche un objet de fonctionner. Ici, trois pannes du réseau du jardin sont à trouver et à réparer. <small class="source">Source : la séquence, séance 3 (encadré « À retenir »)</small></dd>
+  <dt>passerelle</dt>
+  <dd>L&#x27;appareil par lequel on sort du réseau local : c&#x27;est la porte de sortie du réseau. <small class="source">Source : la séquence, séance 3 (encadré « À retenir »)</small></dd>
+  <dt>ping</dt>
+  <dd>Un petit message envoyé à un appareil pour vérifier qu&#x27;il répond sur le réseau. <small class="source">Source : la séquence, séance 3 (encadré « À retenir »)</small></dd>
+  <dt>réseau local</dt>
+  <dd>Des appareils reliés entre eux dans un même lieu pour échanger des informations. <small class="source">Source : la séquence, séance 3 (encadré « À retenir »)</small></dd>
+  <dt>symptôme</dt>
+  <dd>Ce qu&#x27;on observe, dit sans interpréter. En anglais : symptom. <small class="source">Source : le vocabulaire de la séquence 4e_C7.5 du site</small></dd>
+ </dl>
+</section>
+<section id="seance-s4">
+ <h2>📚 Séance 4 — les mots de la séance <span class="compte">· 16 mots</span></h2>
+ <dl>
+  <dt>cahier des charges</dt>
+  <dd>Le document qui rassemble ce que le client demande à l&#x27;objet : chaque fonction y reçoit un critère, un niveau et une flexibilité. <small class="source">Source : la séquence, séance 4 (encadré « À retenir »)</small></dd>
+  <dt>découpe laser</dt>
+  <dd>Un procédé qui coupe une plaque avec un rayon de lumière très fin et très chaud. On le reconnaît à ses pièces plates, aux bords brunis. <small class="source">Source : la séquence, séance 4 (encadré « À retenir »)</small></dd>
+  <dt>descripteur</dt>
+  <dd>Le nom d&#x27;une caractéristique que l&#x27;on enregistre : il donne son titre à une colonne de la table. Ici : l&#x27;horodatage, le lieu, la valeur. <small class="source">Source : la séquence, séance 4</small></dd>
+  <dt>désignation</dt>
+  <dd>Dans le cahier des charges, la phrase qui dit la fonction : elle commence par un verbe à l&#x27;infinitif, comme « résister à la pluie ». <small class="source">Source : la séquence, séance 4 (encadré « À retenir »)</small></dd>
+  <dt>flexibilité</dt>
+  <dd>L&#x27;écart accepté par le client, de F0 à F3. En anglais : flexibility. <small class="source">Source : le vocabulaire de la séquence 4e_C8.1 du site</small></dd>
+  <dt>fonction contrainte</dt>
+  <dd>Une condition que l&#x27;objet doit respecter : elle le relie à un seul interacteur. On la note FC. <small class="source">Source : la séquence, séance 4</small></dd>
+  <dt>fonction principale</dt>
+  <dd>Le service que l&#x27;objet rend : elle relie deux interacteurs en passant par l&#x27;objet. On la note FP. <small class="source">Source : la séquence, séance 4</small></dd>
+  <dt>impression 3D</dt>
+  <dd>Un procédé qui fabrique une pièce en ajoutant de la matière, couche après couche. <small class="source">Source : la séquence, séance 4</small></dd>
+  <dt>indice de protection</dt>
+  <dd>Un code fixé par une norme internationale : le chiffre après IPX dit à quelle eau l&#x27;appareil résiste. IPX4 : il résiste aux projections d&#x27;eau de tous côtés. <small class="source">Source : la séquence, séance 4</small></dd>
+  <dt>injection</dt>
+  <dd>Un procédé qui fabrique une pièce dans un moule. On le reconnaît à la ligne de joint que le moule laisse sur la pièce. <small class="source">Source : la séquence, séance 4 (encadré « À retenir »)</small></dd>
+  <dt>interacteur</dt>
+  <dd>Un élément extérieur à l&#x27;objet, qui agit sur lui ou sur lequel il agit : une personne, la pluie, un autre objet. <small class="source">Source : la séquence, séance 4</small></dd>
+  <dt>ligne de joint</dt>
+  <dd>La fine ligne laissée sur une pièce moulée, à l&#x27;endroit où les deux parties du moule se rejoignent. <small class="source">Source : la séquence, séance 4 (encadré « À retenir »)</small></dd>
+  <dt>niveau</dt>
+  <dd>Dans un cahier des charges : la valeur à atteindre pour un critère (au moins…, au plus…), avec son unité. <small class="source">Source : la séquence, séance 4 (encadré « À retenir »)</small></dd>
+  <dt>norme</dt>
+  <dd>Un texte officiel qui fixe la même règle pour tous les fabricants, dans tout un pays ou dans le monde. <small class="source">Source : la séquence, séance 4 (encadré « À retenir »)</small></dd>
+  <dt>perçage</dt>
+  <dd>Un procédé qui fait un trou dans une pièce. On le reconnaît à ses trous cylindriques nets. <small class="source">Source : la séquence, séance 4 (encadré « À retenir »)</small></dd>
+  <dt>tension</dt>
+  <dd>Ce qui pousse le courant électrique dans un circuit. Elle se mesure en volts (V) : à 12 V, l&#x27;énergie arrive ; à 0 V, rien n&#x27;arrive. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « tension », nom féminin, sens 5 (électricité), synonyme : « différence de potentiel » — https://www.larousse.fr/dictionnaires/francais/tension/77330</small></dd>
+ </dl>
+</section>
 <section>
  <h2>EN <span class="compte">· 7 notions</span></h2>
  <dl>
@@ -1733,10 +1892,10 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <section>
  <h2>RES <span class="compte">· 10 notions</span></h2>
  <dl>
-  <dt>Adresse <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr></dt>
+  <dt>Adresse IP</dt>
   <dd>IP = adresse unique d&#x27;un appareil sur le réseau.</dd>
   <dt>Choisir une IP fixe</dt>
-  <dd>IP fixe : libre + hors plage <abbr class="sigle" title="Dynamic Host Configuration Protocol" tabindex="0">DHCP</abbr>.</dd>
+  <dd>IP fixe : libre + hors plage DHCP.</dd>
   <dt>Conflit d&#x27;adresses</dt>
   <dd>Une IP = un seul appareil. Doublon = conflit = communication cassée.</dd>
   <dt>Diagnostiquer avec méthode</dt>
@@ -1757,7 +1916,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </section>
 </main>
 <footer>
-  Chaque ligne provient d'une question de qcm_4e_C4.1-C4.9_jardin_connecte.html. Rien n'a été réécrit ici :
+  Les mots des séances viennent de vocabulaire_4e_C4.1.json : chacun porte sa source, et chacun
+  figure dans le texte de sa séance (ou de l'ouverture, pour les mots de base).
+  Les notions viennent mot pour mot des QCM (qcm_4e_C4.1-C4.9_jardin_connecte.html) : rien n'a été réécrit ici,
   ce lexique rassemble ce que les corrections disaient déjà, une par une.
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>

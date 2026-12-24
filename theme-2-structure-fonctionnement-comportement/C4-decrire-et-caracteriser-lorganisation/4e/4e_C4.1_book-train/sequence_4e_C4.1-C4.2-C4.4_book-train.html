@@ -2877,6 +2877,489 @@ body.ms details.epingle{display:none!important}
 }
 @media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
+<!-- chaine-en-ligne v1 : début — la chaîne se lit de gauche à droite sur tous les écrans (n°376) ; source unique : _outils/chaine_en_ligne/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Chaîne en ligne (règle d'or n°376, 03/12/2026) — source : _outils/chaine_en_ligne/cel.css, posée par poser.py.
+   Une chaîne se lit de gauche à droite sur tous les écrans : quand elle est plus large que l'écran, elle garde sa
+   taille et son cadre (.cel) défile de côté ; la page, elle, ne défile pas (n°370). */
+.cel{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+     scrollbar-width:thin;max-width:100%}
+.cel:focus-visible{outline:3px solid #61dafb;outline-offset:-3px}
+/* ce qui dépasse se devine : le bord du côté où la chaîne continue s'estompe (pas quand le cadre a le focus) */
+.cel.cel-d{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);
+           mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent)}
+.cel.cel-g{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent);
+           mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent)}
+.cel.cel-g.cel-d{-webkit-mask-image:linear-gradient(to right,transparent,#000 30px,#000 calc(100% - 30px),transparent);
+                 mask-image:linear-gradient(to right,transparent,#000 30px,#000 calc(100% - 30px),transparent)}
+.cel:focus-visible{-webkit-mask-image:none;mask-image:none}
+.cel-indice{display:none;margin:4px 0 10px;font-size:.88em;line-height:1.35;color:var(--sub,#9aa5b8)}
+.cel.cel-deborde+.cel-indice{display:block}
+@media print{
+  .cel{overflow:visible;-webkit-mask-image:none!important;mask-image:none!important}
+  .cel>svg,.cel>.cel-contenu{min-width:0!important;width:100%!important}
+  .cel-indice{display:none!important}
+}
+</style>
+<script>
+/* Chaîne en ligne (règle d'or n°376, 03/12/2026) — source : _outils/chaine_en_ligne/cel.js, posée par poser.py.
+   Ne pas la modifier dans une page.
+
+   Pascal, 03/12/2026 : « adopter une seule convention, la chaîne d'énergie doit être horizontale : si on leur montre
+   des chaînes horizontales, verticales, etc., à un moment ils ne sauront plus quoi faire ». Une chaîne se lit donc
+   de gauche à droite partout, comme au brevet et dans les manuels, téléphone compris. Au téléphone, elle garde une
+   taille lisible et son cadre défile de côté.
+
+   Ce script prend chaque cadre `.cel` de la page (ou celui qu'un moteur lui confie) :
+     · il le rend atteignable au clavier (tabindex 0, rôle « region », un nom) : on le fait défiler avec les flèches ;
+     · il pose dessous une phrase, visible seulement quand la chaîne dépasse : « fais-la glisser, ou tourne ton
+       téléphone » ;
+     · il marque le côté où la chaîne continue (classes cel-g, cel-d : le bord s'estompe).
+   API : ChaineEnLigne.suivre(cadre) ; ChaineEnLigne.montrer(cadre, x0, x1) amène la plage [x0, x1] (en px, dans le
+   contenu du cadre) au milieu, en douceur sauf sous « mouvement réduit » ; ChaineEnLigne.tout(racine). */
+(function(){
+  "use strict";
+  if (window.ChaineEnLigne) return;
+  var INDICE = "⟷ La chaîne est plus large que ton écran : fais-la glisser de côté, ou tourne ton téléphone pour la voir en entier.";
+  var calme = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : {matches: false};
+
+  function suivre(f){
+    if (!f || f._cel) return;
+    f._cel = true;
+    f.classList.add("cel");
+    if (!f.hasAttribute("tabindex")) f.tabIndex = 0;
+    if (!f.getAttribute("role")) f.setAttribute("role", "region");
+    if (!f.getAttribute("aria-label") && !f.getAttribute("aria-labelledby"))
+      f.setAttribute("aria-label", f.getAttribute("data-cel-nom") || "Le schéma des chaînes, qui défile de côté");
+    var p = f.nextElementSibling;
+    if (!p || !p.classList.contains("cel-indice")) {
+      p = document.createElement("p"); p.className = "cel-indice"; p.textContent = INDICE;
+      f.parentNode.insertBefore(p, f.nextSibling);
+    }
+    function maj(){
+      var deborde = f.scrollWidth > f.clientWidth + 2;
+      f.classList.toggle("cel-deborde", deborde);
+      f.classList.toggle("cel-g", deborde && f.scrollLeft > 2);
+      f.classList.toggle("cel-d", deborde && f.scrollLeft + f.clientWidth < f.scrollWidth - 2);
+    }
+    f.addEventListener("scroll", maj, {passive: true});
+    if (window.ResizeObserver) { var ro = new ResizeObserver(maj); ro.observe(f); if (f.firstElementChild) ro.observe(f.firstElementChild); }
+    else window.addEventListener("resize", maj);
+    f._celMaj = maj;
+    maj();
+  }
+
+  function montrer(f, x0, x1){
+    if (!f || f.scrollWidth <= f.clientWidth + 2) return;
+    var cible = Math.max(0, Math.min(f.scrollWidth - f.clientWidth, (x0 + x1) / 2 - f.clientWidth / 2));
+    if (Math.abs(cible - f.scrollLeft) < 2) return;
+    if (f.scrollTo) f.scrollTo({left: cible, behavior: calme.matches ? "auto" : "smooth"}); else f.scrollLeft = cible;
+  }
+
+  function tout(racine){ [].forEach.call((racine || document).querySelectorAll(".cel"), suivre); }
+
+  window.ChaineEnLigne = {suivre: suivre, montrer: montrer, tout: tout, indice: INDICE};
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ tout(); });
+  else tout();
+})();
+</script>
+<!-- chaine-en-ligne : fin -->
+<!-- relief v3 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
+<style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,#050f24) !important;background: var(--text,#e4eaf5) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,#0a1b3d);color: var(--text,#e4eaf5);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,#173666);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
+<script>
+/*! relief.js — les mots en relief (skill mots-en-relief). SOURCE UNIQUE : posée dans les pages par
+   poser_relief.py, entre deux marqueurs. Ne pas la modifier dans une page.
+
+   Ce que fait ce script, et rien d'autre :
+     1. une notion (data-relief="n" avec data-def) se touche, se survole à la souris ou s'ouvre au clavier : sa
+        définition s'affiche près du mot ; une notion marquée data-relief-renvoi prend la définition de la même notion
+        ailleurs dans la page (un bloc écrit par un outil ne porte pas la définition : il renvoie) ;
+     2. un emplacement [data-relief-legende] reçoit la légende des formes que la page emploie ;
+     3. une zone [data-relief-cache] reçoit le bouton « Cacher les mots à retenir » (les notions deviennent des trous
+        que l'élève retrouve, puis touche pour vérifier).
+   Sans ce script, la page reste entière : les formes sont posées par la feuille de style seule.
+   Aucun réseau, aucun stockage, aucune dépendance ; fonctionne hors ligne et en file://. */
+(function () {
+  "use strict";
+  if (window.Relief) return;
+
+  var doc = document;
+  var NOTION = '[data-relief="n"]';
+  var NOTION_DEFINIE = '[data-relief="n"][data-def]';
+  var NOTION_OUVRABLE = NOTION_DEFINIE + ',[data-relief="n"][data-relief-renvoi]';
+  var SURVOL = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+  var COMMANDES = "a[href],button,label,summary,select,option,textarea,input";
+  var LEGENDE = [
+    ["n", "mot à retenir", "touche-le ou survole-le : sa définition s’ouvre"],
+    ["l", "donc", "un mot qui relie deux idées"],
+    ["v", "n’est pas", "attention, piège"],
+    ["c", "Compare", "ce que tu dois faire"]
+  ];
+  var fiche = null, parties = null, ouvertPar = null, popover = false, audio = null, attente = 0;
+  var parSurvol = false, minuterie = 0;
+
+  function cleDe(el) {
+    return (el.getAttribute("data-terme") || el.textContent).replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  /* la notion qui porte la définition : elle-même, ou la même notion ailleurs dans la page */
+  function sourceDe(el) {
+    if (el.hasAttribute("data-def")) return el;
+    if (!el.hasAttribute("data-relief-renvoi")) return null;
+    var cle = cleDe(el), liste = doc.querySelectorAll(NOTION_DEFINIE);
+    for (var i = 0; i < liste.length; i++) if (cleDe(liste[i]) === cle) return liste[i];
+    return null;
+  }
+  function annulerMinuterie() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = 0; }
+  }
+
+  function zoneEteinte(el) {
+    var z = el.closest("[data-relief-zone]");
+    return !!z && z.getAttribute("data-relief-zone") === "aucun";
+  }
+  function dansUneCommande(el) {
+    var c = el.parentElement && el.parentElement.closest(COMMANDES);
+    return !!c;
+  }
+  function estNatif(el) {
+    return el.tagName === "A" || el.tagName === "BUTTON";
+  }
+  function rendreTouchable(el) {
+    if (el.hasAttribute("data-relief-pret")) return;
+    el.setAttribute("data-relief-pret", "");
+    if (estNatif(el)) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+  }
+
+  /* ---------- 1. La définition au toucher ---------- */
+
+  function preparer(racine) {
+    var liste = racine.querySelectorAll ? racine.querySelectorAll(NOTION_OUVRABLE) : [];
+    for (var i = 0; i < liste.length; i++) {
+      var el = liste[i];
+      if (el.hasAttribute("data-relief-pret") || zoneEteinte(el) || dansUneCommande(el) || !sourceDe(el)) continue;
+      rendreTouchable(el);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function creer(nom, classe, texte) {
+    var el = doc.createElement(nom);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    return el;
+  }
+
+  function creerFiche() {
+    fiche = creer("div", "relief-fiche");
+    fiche.id = "relief-fiche";
+    fiche.setAttribute("role", "dialog");
+    fiche.setAttribute("tabindex", "-1");
+    parties = {
+      mot: creer("strong", "relief-fiche-mot"),
+      def: creer("p", "relief-fiche-def"),
+      ex: creer("p", "relief-fiche-ex"),
+      ecouter: creer("button", "relief-fiche-ecouter", "🔊 Écouter"),
+      fermer: creer("button", "relief-fiche-fermer", "✕")
+    };
+    parties.ecouter.type = "button";
+    parties.fermer.type = "button";
+    parties.fermer.setAttribute("aria-label", "Fermer la définition");
+    fiche.appendChild(parties.mot);
+    fiche.appendChild(parties.def);
+    fiche.appendChild(parties.ex);
+    fiche.appendChild(parties.ecouter);
+    fiche.appendChild(parties.fermer);
+    /* popover « manual » : la fiche passe au-dessus des barres fixes (mode mission), et c'est ce script qui décide
+       quand elle se ferme — un second toucher sur le même mot la referme au lieu de la rouvrir. */
+    popover = typeof fiche.showPopover === "function";
+    if (popover) fiche.setAttribute("popover", "manual");
+    parties.ecouter.addEventListener("click", ecouter);
+  }
+
+  function remplir(el) {
+    var source = sourceDe(el) || el;
+    var mot = el.getAttribute("data-terme") || source.getAttribute("data-terme") || el.textContent.replace(/\s+/g, " ").trim();
+    var ex = source.getAttribute("data-ex");
+    var son = source.getAttribute("data-audio");
+    parties.mot.textContent = mot;
+    parties.def.textContent = source.getAttribute("data-def");
+    parties.ex.textContent = "";
+    parties.ex.hidden = !ex;
+    if (ex) {
+      parties.ex.appendChild(creer("b", "", "Exemple : "));
+      parties.ex.appendChild(doc.createTextNode(ex));
+    }
+    parties.ecouter.hidden = !son;
+    parties.ecouter.setAttribute("data-src", son || "");
+    fiche.setAttribute("aria-label", "Définition : " + mot);
+  }
+
+  function ecouter() {
+    var src = parties.ecouter.getAttribute("data-src");
+    if (!src) return;
+    if (audio) { audio.pause(); audio = null; }
+    try {
+      audio = new Audio(src);
+      audio.addEventListener("error", function () { parties.ecouter.hidden = true; });
+      var lecture = audio.play();
+      if (lecture && lecture.catch) lecture.catch(function () { parties.ecouter.hidden = true; });
+    } catch (e) { parties.ecouter.hidden = true; }
+  }
+
+  function placer() {
+    attente = 0;
+    if (!ouvertPar || !fiche) return;
+    var r = ouvertPar.getBoundingClientRect();
+    var largeur = doc.documentElement.clientWidth, hauteur = window.innerHeight, marge = 8;
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > hauteur) { fermer(false); return; }
+    var fw = fiche.offsetWidth, fh = fiche.offsetHeight;
+    var x = Math.max(marge, Math.min(r.left, largeur - fw - marge));
+    var dessous = r.bottom + marge, dessus = r.top - fh - marge;
+    var y = (dessous + fh <= hauteur - marge || dessus < marge) ? dessous : dessus;
+    y = Math.max(marge, Math.min(y, hauteur - fh - marge));
+    fiche.style.left = Math.round(x) + "px";
+    fiche.style.top = Math.round(y) + "px";
+  }
+  function replacer() {
+    if (ouvertPar && !attente) attente = window.requestAnimationFrame(placer);
+  }
+
+  function ouvrir(el, auClavier) {
+    if (!fiche) creerFiche();
+    if (ouvertPar) fermer(false);
+    remplir(el);
+    /* dans un <dialog> ouvert en modal, le reste de la page est inerte : la fiche loge dans le dialogue */
+    var hote = el.closest("dialog[open]") || doc.body;
+    if (fiche.parentNode !== hote) hote.appendChild(fiche);
+    ouvertPar = el;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "true");
+    el.setAttribute("aria-controls", fiche.id);
+    fiche.classList.add("relief-ouverte");
+    if (popover) {
+      try { fiche.showPopover(); } catch (e) { popover = false; fiche.removeAttribute("popover"); }
+    }
+    placer();
+    if (auClavier) fiche.focus({ preventScroll: true });
+  }
+
+  function fermer(rendreLeFocus) {
+    annulerMinuterie();
+    if (!ouvertPar) return;
+    var el = ouvertPar;
+    ouvertPar = null;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "false");
+    if (audio) { audio.pause(); audio = null; }
+    fiche.classList.remove("relief-ouverte");
+    if (popover) { try { fiche.hidePopover(); } catch (e) { /* déjà fermée */ } }
+    if (rendreLeFocus && el.focus) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- 2. La légende ---------- */
+
+  function poserLegendes(racine) {
+    var places = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-legende]:not([data-relief-pret])") : [];
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      place.setAttribute("data-relief-pret", "");
+      var volet = creer("details", "relief-legende");
+      if (place.getAttribute("data-relief-legende") === "ouverte") volet.open = true;
+      volet.appendChild(creer("summary", "", "🔎 Les mots en relief"));
+      var liste = creer("ul");
+      for (var j = 0; j < LEGENDE.length; j++) {
+        var code = LEGENDE[j][0];
+        if (!doc.querySelector('[data-relief="' + code + '"]')) continue;
+        var ligne = creer("li");
+        var exemple = creer("span", "", LEGENDE[j][1]);
+        exemple.setAttribute("data-relief", code);
+        ligne.appendChild(exemple);
+        ligne.appendChild(creer("span", "", LEGENDE[j][2]));
+        liste.appendChild(ligne);
+      }
+      if (!liste.children.length) continue;
+      volet.appendChild(liste);
+      place.appendChild(volet);
+    }
+  }
+
+  /* ---------- 3. Les mots cachés ---------- */
+
+  function notionsDe(zone) {
+    return zone.querySelectorAll(NOTION);
+  }
+  function estCachee(el) {
+    return !!el.closest(".relief-masque") && !el.classList.contains("relief-revele");
+  }
+  function compter(zone) {
+    var mots = notionsDe(zone), trouves = 0;
+    for (var i = 0; i < mots.length; i++) if (mots[i].classList.contains("relief-revele")) trouves++;
+    var compte = zone.reliefBarre.querySelector(".relief-cache-compte");
+    if (!zone.classList.contains("relief-masque")) compte.textContent = "";
+    else if (trouves === mots.length) compte.textContent = "Tous les mots sont retrouvés : " + trouves + " sur " + mots.length + ".";
+    else compte.textContent = trouves + (trouves > 1 ? " mots retrouvés" : " mot retrouvé") + " sur " + mots.length;
+  }
+  function liberer(el) {
+    el.removeAttribute("aria-label");
+    if (el.hasAttribute("data-relief-prete")) {
+      el.removeAttribute("data-relief-prete");
+      el.removeAttribute("data-relief-pret");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("role");
+      if (el.hasAttribute("data-def") && el.parentNode) preparer(el.parentNode);
+    }
+  }
+  function basculer(zone) {
+    var cacher = !zone.classList.contains("relief-masque");
+    var mots = notionsDe(zone), barre = zone.reliefBarre;
+    if (ouvertPar) fermer(false);
+    zone.classList.toggle("relief-masque", cacher);
+    for (var i = 0; i < mots.length; i++) {
+      var el = mots[i];
+      el.classList.remove("relief-revele");
+      if (cacher) {
+        if (!el.hasAttribute("data-relief-pret") && !dansUneCommande(el)) {
+          rendreTouchable(el);
+          el.setAttribute("data-relief-prete", "");
+        }
+        el.setAttribute("aria-label", "mot caché");
+      } else liberer(el);
+    }
+    var bouton = barre.querySelector(".relief-cache-bouton");
+    bouton.textContent = cacher ? "👁 Montrer tous les mots" : "🙈 Cacher les mots à retenir";
+    bouton.setAttribute("aria-pressed", cacher ? "true" : "false");
+    barre.querySelector(".relief-cache-aide").hidden = !cacher;
+    compter(zone);
+  }
+  function reveler(el) {
+    var zone = el.closest(".relief-masque");
+    el.classList.add("relief-revele");
+    liberer(el);
+    if (zone && zone.reliefBarre) compter(zone);
+  }
+  function poserCaches(racine) {
+    var zones = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-cache]:not([data-relief-pret])") : [];
+    for (var i = 0; i < zones.length; i++) {
+      var zone = zones[i];
+      if (!notionsDe(zone).length || zoneEteinte(zone) || !zone.parentNode) continue;
+      zone.setAttribute("data-relief-pret", "");
+      var barre = creer("div", "relief-cache-barre");
+      var bouton = creer("button", "relief-cache-bouton", "🙈 Cacher les mots à retenir");
+      bouton.type = "button";
+      bouton.setAttribute("aria-pressed", "false");
+      var compte = creer("span", "relief-cache-compte");
+      compte.setAttribute("aria-live", "polite");
+      var aide = creer("p", "relief-cache-aide",
+        "Retrouve chaque mot dans ta tête, ou écris-le sur une feuille de brouillon. Puis touche le trou pour vérifier.");
+      aide.hidden = true;
+      barre.appendChild(bouton);
+      barre.appendChild(compte);
+      barre.appendChild(aide);
+      zone.parentNode.insertBefore(barre, zone);
+      zone.reliefBarre = barre;
+      bouton.addEventListener("click", basculer.bind(null, zone));
+    }
+  }
+
+  /* ---------- Écoutes : une seule de chaque, pour toute la page (un écran recopié par le mode mission marche aussi) ---------- */
+
+  doc.addEventListener("click", function (e) {
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    var notion = cible.closest(NOTION);
+    if (notion && estCachee(notion)) { e.preventDefault(); reveler(notion); return; }
+    if (fiche && fiche.contains(cible)) {
+      if (cible.closest(".relief-fiche-fermer")) fermer(true);
+      return;
+    }
+    if (notion && notion.hasAttribute("data-relief-pret") && !zoneEteinte(notion) && sourceDe(notion)) {
+      e.preventDefault(); /* un lien vers le lexique reste le repli sans script ; avec le script, la fiche suffit */
+      annulerMinuterie();
+      /* ouverte par le survol : le clic la garde ouverte (elle ne se fermera plus quand la souris s'éloigne) */
+      if (ouvertPar === notion && parSurvol) { parSurvol = false; return; }
+      if (ouvertPar === notion) fermer(false); else ouvrir(notion, false);
+      return;
+    }
+    if (ouvertPar) fermer(false);
+  });
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ouvertPar) { fermer(true); return; }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var cible = e.target;
+    if (!cible || !cible.matches || !cible.matches(NOTION) || estNatif(cible)) return;
+    if (estCachee(cible)) { e.preventDefault(); reveler(cible); return; }
+    if (!cible.hasAttribute("data-relief-pret") || !sourceDe(cible)) return;
+    e.preventDefault();
+    annulerMinuterie();
+    if (ouvertPar === cible && !parSurvol) fermer(true); else { ouvrir(cible, true); parSurvol = false; }
+  });
+
+  /* À la souris seulement (un écran tactile n'a pas de survol) : la définition s'ouvre quand le pointeur s'arrête sur
+     le mot, et se referme quand il le quitte — sauf s'il passe sur la fiche, ou si un clic l'a gardée ouverte. */
+  doc.addEventListener("mouseover", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    if (fiche && fiche.contains(cible)) { annulerMinuterie(); return; }
+    var notion = cible.closest(NOTION);
+    if (!notion || !notion.hasAttribute("data-relief-pret") || zoneEteinte(notion) || estCachee(notion) || !sourceDe(notion)) return;
+    annulerMinuterie();
+    if (ouvertPar === notion) return;
+    if (ouvertPar && !parSurvol) return; /* une fiche gardée ouverte par un clic ne se remplace pas au passage */
+    minuterie = setTimeout(function () {
+      minuterie = 0;
+      if (ouvertPar && !parSurvol) return;
+      ouvrir(notion, false);
+      parSurvol = true;
+    }, 180);
+  });
+  doc.addEventListener("mouseout", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target, vers = e.relatedTarget;
+    if (!cible || !cible.closest) return;
+    if (!cible.closest(NOTION) && !(fiche && fiche.contains(cible))) return;
+    if (vers && ((fiche && fiche.contains(vers)) || (ouvertPar && ouvertPar.contains(vers)))) return;
+    annulerMinuterie();
+    if (ouvertPar && parSurvol) minuterie = setTimeout(function () { minuterie = 0; if (parSurvol) fermer(false); }, 260);
+  });
+
+  window.addEventListener("scroll", replacer, true);
+  window.addEventListener("resize", replacer);
+
+  function appliquer(racine) {
+    racine = racine || doc;
+    preparer(racine);
+    poserLegendes(racine);
+    poserCaches(racine);
+  }
+
+  function demarrer() {
+    appliquer(doc);
+    /* ce qu'un autre script ajoute plus tard (écran de mission recopié, correction dépliée) est préparé à son tour */
+    if (window.MutationObserver && doc.body) {
+      new MutationObserver(function (lots) {
+        for (var i = 0; i < lots.length; i++) {
+          var ajouts = lots[i].addedNodes;
+          for (var j = 0; j < ajouts.length; j++) {
+            var noeud = ajouts[j];
+            if (noeud.nodeType !== 1 || noeud === fiche || (fiche && fiche.contains(noeud))) continue;
+            if (noeud.matches && noeud.matches(NOTION_DEFINIE)) preparer(noeud.parentNode || doc);
+            appliquer(noeud);
+          }
+        }
+      }).observe(doc.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.Relief = { version: "2", appliquer: appliquer, fermer: function () { fermer(false); } };
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+})();
+</script>
+<!-- relief : fin -->
 </head>
 <body>
 <style id="navharm-css">
@@ -3010,6 +3493,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
     <br>Après chaque exercice, compare avec la correction.</li>
   </ul>
 </section>
+<div data-relief-legende></div>
 <section class="card rappel-spiralaire" aria-labelledby="rap-spi">
   <h2 id="rap-spi">&#128260; Avant de commencer : ce que je vérifie</h2>
   <p class="verif-consigne"><button type="button" class="voix-consigne" data-voix="voix/cd676a0201c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
@@ -3027,7 +3511,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
       <p class="rattrapage">→ pas encore sûr·e ? <a href="#capsule-5e">la même capsule, troisième paragraphe</a></p>
     </li>
   </ul>
-  <p class="change"><b>Dans cette séquence&nbsp;:</b> l'objet étudié <b>se déplace</b>. <br>Un objet mobile pose des questions qu'un objet fixe ne pose jamais : d'où vient son énergie quand il roule, et comment sait-il où il est ?</p>
+  <p class="change"><b>Dans cette séquence&nbsp;:</b> l'objet étudié se déplace. <br>Un objet mobile pose des questions qu'un objet fixe ne pose jamais : d'où vient son énergie quand il roule, et comment sait-il où il est ?</p>
   <p class="filet">Tu arrives maintenant ? Retiens la convention : l'information en haut, l'énergie en bas, l'ordre qui descend.</p>
 </section>
 
@@ -3043,10 +3527,10 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 <div class="toolbar">
   <button type="button" class="btn" id="btn-sauver">💾 Sauvegarder mon travail</button>
   <button type="button" class="btn ghost" id="btn-imprimer">🖨 Imprimer / PDF</button>
-  <button type="button" class="btn ghost" id="btn-effacer">🗑 Effacer ma sauvegarde</button>
+  <button type="button" class="btn ghost" id="btn-effacer">🗑 Tout effacer</button>
   <button type="button" class="btn ghost" id="btnEssentiel" aria-pressed="false">🎯 Mode essentiel : OFF</button>
 </div>
-<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>
+<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>
 <p class="saved-note" id="saved-note" role="status"></p>
 <div class="progress-wrap">
   <div class="progress-label">Ma progression : <strong id="prog-texte">0 / 10 activités validées</strong></div>
@@ -3073,12 +3557,12 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 <section class="panneau actif" id="s0" role="tabpanel" aria-labelledby="tab-s0">
   <div class="carte">
     <h2>🗽 La situation déclenchante</h2>
-    <p>À <strong>Fort-de-France</strong>, la <strong>bibliothèque Schœlcher</strong> — joyau de fer et de mosaïques dessiné par Pierre-Henri Picq, présenté à Paris en 1889 puis remonté pièce par pièce en Martinique — conserve des milliers d'ouvrages précieux. <br>Elle est née du don de Victor Schœlcher, dont presque tous les livres ont disparu dans l'incendie de 1890. <br>Mais acheminer ces livres fragiles entre réserves et salles de lecture, dans un monument historique où l'on ne perce pas un mur sans autorisation, reste un casse-tête quotidien.</p>
-    <p><strong>Bonne nouvelle :</strong> des <strong>mécènes</strong> proposent de financer une modernisation. <br>Avant de dessiner quoi que ce soit, la Collectivité charge ton équipe projet d'étudier <em>le meilleur système du monde</em>. <br>Ce système existe. Direction <strong>New York</strong>. 🗽</p>
-    <p><strong>Sous la pelouse de Bryant Park, à New York,</strong> dorment des kilomètres de rayonnages : les <strong>Milstein Stacks</strong>. <br>Quand un lecteur commande un livre depuis la majestueuse <strong>Rose Main Reading Room</strong>, au 3<sup>e</sup> étage du bâtiment principal, l'ouvrage doit traverser un tunnel, grimper le long des murs et franchir les plafonds… en restant parfaitement à plat pour ne pas abîmer les livres rares. <br>Aux deux bouts du voyage, deux personnes se relaient : au sous-sol, le <strong>magasinier</strong> des stacks charge la nacelle ; au 3ᵉ étage, le <strong>bibliothécaire du comptoir</strong> la reçoit.</p>
-    <p>Depuis 2016, ce voyage est assuré par le <strong>« Book Train »</strong> : 24 wagonnets électriques rouges circulant sur 950 pieds de rails — à toi de convertir en mètres ! (réponse : ≈ 290 m), à environ 23 mètres par minute. <br>Le mot « train » est un surnom : <strong>chaque wagonnet roule seul</strong>, avec jusqu'à 13,6 kg de documents, et l'automate les espace pour qu'ils ne se percutent jamais. <br>Grâce à une suspension à cardan, la nacelle reste horizontale à 360°, même quand le rail monte à la verticale.</p>
+    <p>À <strong>Fort-de-France</strong>, la bibliothèque Schœlcher — joyau de fer et de mosaïques dessiné par Pierre-Henri Picq, présenté à Paris en 1889 puis remonté pièce par pièce en Martinique — conserve des milliers d'ouvrages précieux. <br>Elle est née du don de Victor Schœlcher, dont presque tous les livres ont disparu dans l'incendie de 1890. <br>Mais acheminer ces livres fragiles entre réserves et salles de lecture, dans un monument historique où l'on ne perce pas un mur sans autorisation, reste un casse-tête quotidien.</p>
+    <p><strong>Bonne nouvelle :</strong> des mécènes proposent de financer une modernisation. <br>Avant de dessiner quoi que ce soit, la Collectivité charge ton équipe projet d'étudier <em>le meilleur système du monde</em>. <br>Ce système existe. Direction New York. 🗽</p>
+    <p>Sous la pelouse de Bryant Park, à New York, dorment des kilomètres de rayonnages : les <strong>Milstein Stacks</strong>. <br>Quand un lecteur commande un livre depuis la majestueuse <strong>Rose Main Reading Room</strong>, au 3<sup>e</sup> étage du bâtiment principal, l'ouvrage doit traverser un tunnel, grimper le long des murs et franchir les plafonds… en restant parfaitement à plat pour ne pas abîmer les livres rares. <br>Aux deux bouts du voyage, deux personnes se relaient : au sous-sol, le <strong>magasinier</strong> des stacks charge la nacelle ; au 3ᵉ étage, le <strong>bibliothécaire du comptoir</strong> la reçoit.</p>
+    <p>Depuis 2016, ce voyage est assuré par le <strong>« Book Train »</strong> : 24 wagonnets électriques rouges circulant sur 950 pieds de rails — à toi de convertir en mètres ! (réponse : ≈ 290 m), à environ 23 mètres par minute. <br>Le mot « train » est un surnom : <strong data-relief="v">chaque wagonnet roule seul</strong>, avec jusqu'à 13,6 kg de documents, et l'automate les espace pour qu'ils ne se percutent jamais. <br>Grâce à une suspension à cardan, la nacelle reste horizontale à 360°, même quand le rail monte à la verticale.</p>
     <p>💰 <strong>Coût du projet :</strong> <strong>2,6 millions de dollars</strong> (environ 2,3 millions d'euros de 2016) — soit, en arrondissant, <strong>≈ 3 millions de dollars</strong>. <br>Retiens l'ordre de grandeur : arrondir pour comparer, c'est le premier réflexe de l'ingénieur. <br>Oui, tu as bien lu : une équipe d'ingénieurs de haut niveau, des mois d'études et un budget de plus de deux millions… pour livrer des livres. <br>Cher ? Peut-être. <br>Mais compare : transporter à la main des ouvrages rares et fragiles sur 290 mètres de rail et 11 niveaux, chaque jour, pendant des décennies — les ingénieurs, eux, ont fait le calcul. <br>Tu te feras ton avis en fin de séquence.</p>
-    <p><strong>Ta mission d'équipe projet :</strong> <strong>comprendre et expliquer clairement ce système automatisé</strong> — car on ne peut adapter à Fort-de-France que ce qu'on a d'abord compris à New York. <br>Bienvenue dans l'équipe.</p>
+    <p><strong>Ta mission d'équipe projet :</strong> comprendre et expliquer clairement ce système automatisé — car on ne peut adapter à Fort-de-France que ce qu'on a d'abord compris à New York. <br>Bienvenue dans l'équipe.</p>
     <p class="source-chiffres">📎 Les chiffres du Book Train viennent du <a href="https://www.nypl.org/press/press-release/september-21-2016/new-york-public-library-installs-new-state-art-conveyor" target="_blank" rel="noopener noreferrer">communiqué de la New York Public Library du 21 septembre 2016</a> (en anglais).</p>
   </div>
 
@@ -3116,7 +3600,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
     <details class="trad-video" id="video-fr">
       <summary>🇫🇷 Les phrases de la vidéo, traduites en français</summary>
       <div class="contenu">
-        <p>La vidéo dure <strong>1 min 44 s</strong> et <strong>personne n'y parle</strong> : ses phrases sont écrites dans l'image, en anglais. <br>Les sous-titres de YouTube ne peuvent donc pas les traduire. Les voici dans l'ordre, avec le moment (environ) où chacune apparaît.</p>
+        <p>La vidéo dure <strong>1 min 44 s</strong> et personne n'y parle : ses phrases sont écrites dans l'image, en anglais. <br>Les sous-titres de YouTube ne peuvent donc pas les traduire. Les voici dans l'ordre, avec le moment (environ) où chacune apparaît.</p>
         <ol class="trad-liste">
           <li><span class="trad-t">0:09</span><span class="trad-fr">Coup d'œil sur le nouveau système qui livre les livres de la bibliothèque publique de New York.</span><span class="trad-en" lang="en">A look inside New York Public Library's new book delivery system</span></li>
           <li><span class="trad-t">0:18</span><span class="trad-fr">Le bâtiment Stephen A. Schwarzman de la bibliothèque a une nouvelle façon d'aller chercher les livres.</span><span class="trad-en" lang="en">The New York Public Library's Stephen A. Schwarzman Building has a new method for fetching books</span></li>
@@ -3236,7 +3720,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
     <p class="feedback" id="fb-billet" role="status"></p>
 
     <details class="aide1" id="capsule-5e"><summary>🎒 Je révise la 5e en 3 minutes</summary>
-      <p>Une <strong>fonction technique</strong> dit <strong>ce qu'une partie de l'objet doit faire</strong> — et non à quoi l'objet sert pour son usager, qui est une autre notion. <br>On l'écrit avec
+      <p>Une <strong>fonction technique</strong> dit ce qu'une partie de l'objet doit faire — et non à quoi l'objet sert pour son usager, qui est une autre notion. <br>On l'écrit avec
       un verbe : « soutenir la charge », « détecter la présence ». <br>La <strong>solution technique</strong>, elle,
       dit <em>avec quoi on le fait</em> : le rail, le capteur, le moteur.</p>
       <p>Un <strong>capteur</strong> recueille une information — une présence, une distance, une température —
@@ -3356,7 +3840,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 
   <div class="carte">
     <h3>📄 Document d'appui — le schéma d'ensemble du système</h3>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ca6c364b156" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Avant de commencer :</strong><br>① Observe ce schéma d'ensemble du Book Train.<br>② Repère la <strong>chaîne d'information</strong> (en haut : Acquérir → Traiter → Communiquer), les <strong>ordres</strong> qui descendent, et la <strong>chaîne d'énergie</strong> (en bas). Les activités des séances 1 et 2 s'appuient dessus.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ca6c364b156" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Avant de commencer :</strong><br>① <b data-relief="c">Observe</b> ce schéma d'ensemble du Book Train.<br>② <b data-relief="c">Repère</b> la <strong>chaîne d'information</strong> (en haut : Acquérir → Traiter → Communiquer), les ordres qui descendent, et la <strong data-relief="n" data-def="La partie d&#x27;un système qui fait l&#x27;action avec de l&#x27;énergie : elle alimente, distribue, convertit et transmet. Ici, elle exécute : alimenter, distribuer, convertir, transmettre.">chaîne d'énergie</strong> (en bas). Les activités des séances 1 et 2 s'appuient dessus.</div>
     <figure>
       <img src="fichiers_drawio/schema_ensemble_book-train.jpg" alt="Schéma d'ensemble du Book Train de la NYPL : en haut la chaîne d'information (demande du lecteur, acquérir avec identification du livre, localisation, liste de prélèvement et station de départ ; traiter avec contrôle central et microprocesseur embarqué ; communiquer avec échanges et retours d'information), au centre les ordres envoyés à la chaîne d'énergie, en bas la chaîne d'énergie (alimenter, distribuer, convertir, transmettre, agir, action utile) avec la stabilisation pendulaire du chargement." style="max-width:100%;border-radius:12px;border:1px solid var(--border)">
       <figcaption>Schéma d'étude d'ensemble — généré avec une <abbr class="sigle" title="intelligence artificielle" tabindex="0">IA</abbr> à partir des sources officielles, puis <strong>vérifié et corrigé par ton professeur</strong> : l'IA propose, on vérifie !<br>Quatre points restent à préciser, et c'est TOI qui vas les préciser dans les activités : l'énergie qui entre dans ALIMENTER (480 V (volts) ~), le trajet exact des ordres, les retours d'information, et la place des capteurs : le schéma les cite dans COMMUNIQUER, alors qu'un capteur ACQUIERT.</figcaption>
@@ -3586,7 +4070,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
       <p><strong>Information :</strong> le terminal (acquérir la demande), la destination programmée (traiter/mémoriser), les capteurs de station (acquérir la position). Ces éléments manipulent des <em>données</em>, pas de la puissance.</p>
       <p><strong>Énergie :</strong> le moteur électrique (convertir l'énergie électrique en mouvement), le rail alimenté (il porte le wagonnet et lui amène l'énergie électrique ; c'est l'armoire de commande qui DISTRIBUE, sur ordre). <br>C'est la chaîne d'information qui donne l'<em>ordre</em> — la flèche descend vers la chaîne d'énergie, jamais l'inverse.</p>
     </div></details>
-    <div class="a-retenir">💡 <strong>À retenir :</strong> dans un système automatisé, la chaîne d'information <em>décide</em> (acquérir → traiter → communiquer) et la chaîne d'énergie <em>exécute</em> (alimenter → distribuer → convertir → transmettre). Le Book Train combine les deux : la destination programmée commande, le moteur obéit.</div>
+    <div class="a-retenir" data-relief-cache>💡 <strong>À retenir :</strong> dans un <b data-relief="n" data-def="Un système qui fait son travail tout seul : ses capteurs le renseignent, son programme décide, ses actionneurs agissent.">système automatisé</b>, la <b data-relief="n" data-def="La partie d&#x27;un système qui s&#x27;occupe des informations : elle les acquiert, les traite, puis les communique. Ici, elle décide : acquérir, traiter, communiquer.">chaîne d'information</b> <em>décide</em> (acquérir → traiter → communiquer) et la chaîne d'énergie <em>exécute</em> (alimenter → distribuer → convertir → transmettre). Le Book Train combine les deux : la destination programmée commande, le moteur obéit.</div>
     <details class="pieges-replies"><summary>⚠️ Pièges classiques — à ouvrir avant de vérifier</summary><div class="pieges">⚠️ <strong>Pièges classiques :</strong> « le rail transporte le wagonnet donc c'est de l'information » — non : le rail guide et alimente, c'est de l'énergie. « Le capteur fait bouger le wagonnet » — non : le capteur <em>informe</em>, c'est le moteur qui bouge.</div></details>
     <div class="critere">🎯 <strong>Critère de réussite de la séance 1 :</strong> je sais raconter le trajet complet d'un livre dans l'ordre ET dire, pour chaque élément du système, s'il appartient à la chaîne d'information ou d'énergie.</div>
   </div>
@@ -3595,7 +4079,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   <div class="carte cote-a-cote">
     <h3>Activité 1.3 — Le diagramme fonctionnel : quelle solution pour quelle fonction ? <span style="font-size:.7em;font-weight:normal;opacity:.8">(~12 min)</span></h3>
     <p class="competence-visee">🎯 <strong>5e_C4.1 (compétence de 5e, reprise ici)</strong> — Associer des solutions techniques à une ou des fonctions techniques.</p>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2c4a070c27" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong> avant de suivre l'énergie, remplis le <strong>diagramme fonctionnel</strong> du Book Train.<br>Pour chaque <strong>fonction technique</strong>, choisis la <strong>solution technique</strong> que les ingénieurs ont retenue.<br><em>(En 3e, tu ajouteras une colonne « fonction d'usage » à gauche pour bâtir le schéma-bloc complet — compétence 3e_C4.1.)</em></div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2c4a070c27" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong> avant de suivre l'énergie, remplis le diagramme fonctionnel du Book Train.<br>Pour chaque <strong>fonction technique</strong>, choisis la <strong>solution technique</strong> que les ingénieurs ont retenue.<br><em>(En 3e, tu ajouteras une colonne « fonction d'usage » à gauche pour bâtir le schéma-bloc complet — compétence 3e_C4.1.)</em></div>
     <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux" data-chaines="question" data-prefixe="c13">
 <svg xmlns="http://www.w3.org/2000/svg" width="1640" height="834" style="width:100%;height:auto" viewBox="0 0 1640 834" role="img" aria-labelledby="c13t c13d" font-family="Segoe UI, Arial, sans-serif" data-legende-unites="44"><style id="c13flux-anime">.flux{fill:none;stroke:#ffffff;stroke-opacity:.9;stroke-linecap:round;stroke-dasharray:.1 42;animation:flux-avance 1.6s linear infinite;pointer-events:none}.flux.retour{animation-direction:reverse;animation-delay:-.8s}@keyframes flux-avance{from{stroke-dashoffset:42.1}to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.flux{display:none}}@media print{.flux{display:none}}</style>
 <title id="c13t">Book Train : l’information (en haut) commande l’énergie (en bas)</title><desc id="c13d">Convention de la technologie : l’information en haut, l’énergie en bas, l’ordre qui descend. En haut, de gauche à droite, la chaîne d’information : ACQUÉRIR (terminal de commande, capteurs du rail) reçoit la demande du lecteur et la position du wagonnet ; TRAITER (automate et serveur, destination programmée) décide ; COMMUNIQUER (ordres au variateur, écran du comptoir) transmet. L’ordre descend de COMMUNIQUER et arrive sur DISTRIBUER. En bas, de gauche à droite, la chaîne d’énergie : ALIMENTER (convertisseur 480 V ~ / 24 V ⎓, rail qui alimente), DISTRIBUER (armoire : contacteurs, relais, variateur), CONVERTIR (moteur électrique 24 V ⎓), TRANSMETTRE (réducteur et galets), pour déplacer le wagonnet. Les flèches d’énergie portent un point d’interrogation : les énergies sont à trouver. Unités : V (volts).</desc>
@@ -3775,10 +4259,75 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
     <p>En séance 1, tu as rangé chaque élément du Book Train dans sa chaîne et associé chaque solution à sa fonction. <br>Aujourd'hui, tu passes de l'observation à la construction : d'abord l'énergie, bloc par bloc, puis les deux chaînes, que tu dessines toi-même.</p>
   </div>
 
+  <div class="carte" id="exemple-borne">
+    <h3>Un exemple avant de commencer — Voyage dans la borne <span style="font-size:.7em;font-weight:normal;opacity:.8">(~5 min)</span> <span class="badge code" style="font-size:.7em;vertical-align:middle" title="Repérer les transformations d'énergie et les flux d'énergie au sein de l'OST">4e_C4.2</span> <span class="badge code" style="font-size:.7em;vertical-align:middle" title="Identifier les constituants de la chaîne d'information et les associer à leurs fonctions">4e_C4.4</span></h3>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cb35a7c6f8a" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>① <b data-relief="c">Regarde</b> le film : tu entres dans une borne de vélos. L'information est en bleu, l'énergie est en orange.<br>② Sous le film, les deux chaînes se construisent en même temps. Suis-les de gauche à droite.<br>③ Quand le film s'arrête, réponds avant de continuer.</div>
+    <!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<link rel="stylesheet" href="../../../../_ressources-communes/film3d/film3d.css">
+<details class="o3d-film f3d-volet" id="voyage-borne-film-volet" open>
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-0%)"></span><span>🎬 Voyage dans la borne : l&#x27;information et l&#x27;énergie <small>Film en 3D, 68 secondes, avec la voix.</small></span></summary>
+  <div class="f3d f3d-avec-chaine"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="voyage-borne-film" controls playsinline preload="none" width="1200" height="844" poster="Images/borne_velo_fonctionnement.jpg"
+      aria-label="Film en 3D de 68 secondes, avec la voix : une carte sans pile reçoit un peu d&#x27;énergie des ondes d&#x27;un lecteur et répond par un numéro, écrit avec des 0 et des 1 ; la carte de commande le trouve dans sa liste et envoie un ordre jusqu&#x27;à un relais ; l&#x27;énergie du réseau électrique s&#x27;arrête à ce relais ouvert ; la bobine du relais attire une lame, le contact se fait, l&#x27;énergie passe, un moteur tourne, un pignon et une crémaillère font monter le pêne, l&#x27;écran prévient et le vélo sort. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/borne_velo_fonctionnement.webm" type="video/webm">
+      <source src="Films/borne_velo_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNzI0IC0tPiAwMDowMDowNC4zNzYKQ29tbWVudCB1biBzaW1wbGUgbnVtw6lybyBwZXV0LWlsIHNvdWxldmVyIGNldHRlIHRpZ2UgZCdhY2llciA/CgowMDowMDowNi4xMDAgLS0+IDAwOjAwOjEwLjQyNQpUYSBjYXJ0ZSBuJ2EgcGFzIGRlIHBpbGUgOiBsZXMgb25kZXMgZHUgbGVjdGV1ciBsdWkgZG9ubmVudCB1biBwZXUgZCfDqW5lcmdpZS4KCjAwOjAwOjExLjYwMCAtLT4gMDA6MDA6MTUuNDUzClNhIHB1Y2UgcsOpcG9uZCBwYXIgdW4gbnVtw6lybywgZW4gYmxldSA6IGMnZXN0IGwnaW5mb3JtYXRpb24uCgowMDowMDoxNi41MDAgLS0+IDAwOjAwOjIxLjMzNApEYW5zIGxhIGJvcm5lLCBsYSBjYXJ0ZSBkZSBjb21tYW5kZSBjaGVyY2hlIGNlIG51bcOpcm8uIFRyb3V2w6kgIQoKMDA6MDA6MjIuNjAwIC0tPiAwMDowMDoyNS45MzEKRWxsZSBlbnZvaWUgbCdvcmRyZSBkZSBsaWLDqXJlciBsZSB2w6lsbywganVzcXUnYXUgcmVsYWlzLgoKMDA6MDA6MjguNTAwIC0tPiAwMDowMDozMi42NzgKRXQgbCfDqW5lcmdpZSwgZW4gb3JhbmdlID8gRWxsZSB2aWVudCBkdSByw6lzZWF1IMOpbGVjdHJpcXVlLgoKMDA6MDA6MzQuMDAwIC0tPiAwMDowMDozOC44NTQKTCdhbGltZW50YXRpb24gbGEgcHLDqXBhcmUuIE1haXMgYXUgcmVsYWlzLCBsZSBwYXNzYWdlIGVzdCBjb3Vww6kuCgowMDowMDozOS45MDAgLS0+IDAwOjAwOjQyLjgwMApMJ29yZHJlIGFycml2ZSA6IGxhIGJvYmluZSBhdHRpcmUgbGEgbGFtZS4KCjAwOjAwOjQzLjgwMCAtLT4gMDA6MDA6NDUuODAwCkNvbnRhY3QgOiBsJ8OpbmVyZ2llIHBhc3NlICEKCjAwOjAwOjQ2LjgwMCAtLT4gMDA6MDA6NTEuMzAwCkxlIG1vdGV1ciBjb252ZXJ0aXQgbCfDqW5lcmdpZSDDqWxlY3RyaXF1ZSBlbiDDqW5lcmdpZSBjaW7DqXRpcXVlIDogaWwgdG91cm5lLgoKMDA6MDA6NTIuMzAwIC0tPiAwMDowMDo1NS43MTgKTGUgcGlnbm9uIHBvdXNzZSBsYSBjcsOpbWFpbGzDqHJlIDogbGUgcMOqbmUgbW9udGUuCgowMDowMDo1Ni45MDAgLS0+IDAwOjAwOjU5LjY4NgpMJ8OpY3JhbiB0ZSBwcsOpdmllbnQgOiB0b24gdsOpbG8gZXN0IGxpYnJlLgoKMDA6MDE6MDEuMTAwIC0tPiAwMDowMTowMi42MDIKTCdpbmZvcm1hdGlvbiBkw6ljaWRlLgoKMDA6MDE6MDMuNzAwIC0tPiAwMDowMTowNS4yMDAKTCfDqW5lcmdpZSBhZ2l0Lgo=" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="5.8" data-a="11.25"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>La carte se réveille</b></button></li>
+      <li><button type="button" data-de="11.3" data-a="16.15"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-10%)"></span><b>La puce répond</b></button></li>
+      <li><button type="button" data-de="16.2" data-a="22.25"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-20%)"></span><b>La carte de commande cherche</b></button></li>
+      <li><button type="button" data-de="22.3" data-a="28.15"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-30%)"></span><b>L&#x27;ordre file</b></button></li>
+      <li><button type="button" data-de="28.2" data-a="33.65"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-40%)"></span><b>L&#x27;énergie arrive</b></button></li>
+      <li><button type="button" data-de="33.7" data-a="39.55"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>Au relais, c&#x27;est coupé</b></button></li>
+      <li><button type="button" data-de="39.6" data-a="46.45"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-60%)"></span><b>Contact : ça passe</b></button></li>
+      <li><button type="button" data-de="46.5" data-a="51.95"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-70%)"></span><b>Le moteur tourne</b></button></li>
+      <li><button type="button" data-de="52.0" data-a="56.55"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-80%)"></span><b>Le pêne monte</b></button></li>
+      <li><button type="button" data-de="56.6" data-a="68.3"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-90%)"></span><b>Ton vélo est libre</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">ℹ️ Modèle simplifié. Le fil noir est le retour : un circuit a toujours un aller et un retour. Un cran, non dessiné, retient le pêne en haut. En vrai, le numéro est plus long, et protégé ; la liste des abonnés est souvent dans un serveur ; lire et calculer consomme aussi un peu d&#x27;énergie.</p>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <figure class="f3d-chaine">
+    <div class="cel" data-cel-nom="Les deux chaînes de la borne : l&#x27;information en haut, l&#x27;énergie en bas">
+    <svg data-loupe="non" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 420" role="img" aria-labelledby="voyage-borne-ch-t voyage-borne-ch-d" font-family="Segoe UI, Arial, sans-serif"><style id="voyage-borne-ch-flux-anime">.flux{fill:none;stroke:#ffffff;stroke-opacity:.9;stroke-linecap:round;stroke-dasharray:.1 42;animation:flux-avance 1.6s linear infinite;pointer-events:none}.flux.retour{animation-direction:reverse;animation-delay:-.8s}@keyframes flux-avance{from{stroke-dashoffset:42.1}to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.flux{display:none}}@media print{.flux{display:none}}</style> <title id="voyage-borne-ch-t">La borne de vélos : l’information (en haut) commande l’énergie (en bas)</title><desc id="voyage-borne-ch-d">Convention de la technologie : l’information en haut, l’énergie en bas, l’ordre qui descend. En haut, de gauche à droite, la chaîne d’information : la carte de l’élève donne le numéro 27 ; ACQUÉRIR (lecteur de carte) ; TRAITER (carte de commande, avec la liste des abonnés) ; COMMUNIQUER (ordre au relais, écran). L’ordre « libérer le vélo » descend de COMMUNIQUER et arrive sur DISTRIBUER. En bas, de gauche à droite, la chaîne d’énergie : le réseau électrique apporte de l’énergie électrique ; ALIMENTER (alimentation) ; DISTRIBUER (relais) ; CONVERTIR (moteur électrique) change l’énergie électrique en énergie cinétique de rotation ; TRANSMETTRE (pignon et crémaillère) la change en énergie cinétique de translation, pour soulever le pêne : le vélo est libre.</desc> <defs><marker id="voyage-borne-ch-a61dafb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#61dafb"/></marker><marker id="voyage-borne-ch-affd66b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#ffd66b"/></marker><marker id="voyage-borne-ch-ac68ef2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#c68ef2"/></marker><marker id="voyage-borne-ch-a81fba1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#81fba1"/></marker><marker id="voyage-borne-ch-affb454" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#ffb454"/></marker><marker id="voyage-borne-ch-a81aaff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#81aaff"/></marker></defs><style>@media print{.paper{fill:white}rect[fill="#0d2347"]{fill:white}text[fill="#e4eaf5"]{fill:#172a49}}@media print{[fill="#61dafb"]{fill:#006a86}[stroke="#61dafb"]{stroke:#006a86}}@media print{[fill="#ffd66b"]{fill:#805600}[stroke="#ffd66b"]{stroke:#805600}}@media print{[fill="#c68ef2"]{fill:#7836ad}[stroke="#c68ef2"]{stroke:#7836ad}}@media print{[fill="#81fba1"]{fill:#126c2a}[stroke="#81fba1"]{stroke:#126c2a}}@media print{[fill="#ffb454"]{fill:#925000}[stroke="#ffb454"]{stroke:#925000}}@media print{[fill="#81aaff"]{fill:#244e9a}[stroke="#81aaff"]{stroke:#244e9a}}@media print{[fill="#ff8a8a"]{fill:#a01818}[stroke="#ff8a8a"]{stroke:#a01818}}</style><rect class="paper" width="1640" height="420" fill="#050f24"/> <text x="20" y="108" fill="#61dafb" font-size="22" font-weight="700" text-anchor="start">INFORMATION</text> <text x="20" y="136" fill="#61dafb" font-size="20" font-weight="400" text-anchor="start">elle décide</text> <text x="20" y="336" fill="#ffb454" font-size="22" font-weight="700" text-anchor="start">ÉNERGIE</text> <text x="20" y="364" fill="#ffb454" font-size="20" font-weight="400" text-anchor="start">elle agit</text> <g data-id="carte"> <path d="M 20 72 L 220 72" fill="none" stroke="#61dafb" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-a61dafb)"/><path class="flux" d="M 20 72 L 220 72" stroke-width="6" aria-hidden="true"/> <text x="20" y="27" fill="#61dafb" font-size="20" font-weight="400" text-anchor="start" data-role="flow">Ta carte :</text> <text x="20" y="54" fill="#61dafb" font-size="20" font-weight="400" text-anchor="start" data-role="flow">le n° 27</text> </g> <g data-id="acquerir"> <g data-role="function"><rect x="230" y="34" width="230" height="76" rx="12" fill="#0d2347" stroke="#61dafb" stroke-width="3"/> <text x="345.0" y="80" fill="#61dafb" font-size="23" font-weight="700" text-anchor="middle">ACQUÉRIR</text> </g> <text x="345.0" y="144" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">Lecteur de carte</text> </g> <g data-id="numero"> <path d="M 466 72 L 610 72" fill="none" stroke="#61dafb" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-a61dafb)"/><path class="flux" d="M 466 72 L 610 72" stroke-width="6" aria-hidden="true"/> <text x="538" y="27" fill="#61dafb" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">n° 27, écrit</text> <text x="538" y="54" fill="#61dafb" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">avec 0 et 1</text> </g> <g data-id="traiter"> <g data-role="function"><rect x="620" y="34" width="230" height="76" rx="12" fill="#0d2347" stroke="#c68ef2" stroke-width="3"/> <text x="735.0" y="80" fill="#c68ef2" font-size="23" font-weight="700" text-anchor="middle">TRAITER</text> </g> <text x="735.0" y="144" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">Carte de commande</text> <text x="735.0" y="171" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">et liste des abonnés</text> </g> <g data-id="oui"> <path d="M 856 72 L 1000 72" fill="none" stroke="#61dafb" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-a61dafb)"/><path class="flux" d="M 856 72 L 1000 72" stroke-width="6" aria-hidden="true"/> <text x="928" y="27" fill="#61dafb" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">abonné :</text> <text x="928" y="54" fill="#61dafb" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">oui</text> </g> <g data-id="communiquer"> <g data-role="function"><rect x="1010" y="34" width="230" height="76" rx="12" fill="#0d2347" stroke="#81fba1" stroke-width="3"/> <text x="1125.0" y="80" fill="#81fba1" font-size="23" font-weight="700" text-anchor="middle">COMMUNIQUER</text> </g> <text x="1125.0" y="144" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">Ordre au relais</text> <text x="1125.0" y="171" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">Écran de la borne</text> </g> <g data-id="ordre"> <path d="M 1246 72 L 1290 72 L 1290 208 L 670.0 208 L 670.0 252" fill="none" stroke="#81fba1" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-a81fba1)" stroke-dasharray="8 6"/><path class="flux" d="M 1246 72 L 1290 72 L 1290 208 L 670.0 208 L 670.0 252" stroke-width="6" aria-hidden="true"/> <text x="1306" y="112" fill="#81fba1" font-size="20" font-weight="400" text-anchor="start" data-role="flow">Ordre :</text> <text x="1306" y="139" fill="#81fba1" font-size="20" font-weight="400" text-anchor="start" data-role="flow">libérer le vélo</text> </g> <g data-id="reseau"> <path d="M 20 300 L 220 300" fill="none" stroke="#ffb454" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-affb454)"/><path class="flux" d="M 20 300 L 220 300" stroke-width="6" aria-hidden="true"/> <text x="20" y="255" fill="#ffb454" font-size="20" font-weight="400" text-anchor="start" data-role="flow">Réseau électrique :</text> <text x="20" y="282" fill="#ffb454" font-size="20" font-weight="400" text-anchor="start" data-role="flow">énergie électrique</text> </g> <g data-id="alimenter"> <g data-role="function"><rect x="230" y="262" width="200" height="76" rx="12" fill="#0d2347" stroke="#ffd66b" stroke-width="3"/> <text x="330.0" y="308" fill="#ffd66b" font-size="23" font-weight="700" text-anchor="middle">ALIMENTER</text> </g> <text x="330.0" y="372" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">Alimentation</text> </g> <g data-id="distribuer"> <g data-role="function"><rect x="570" y="262" width="200" height="76" rx="12" fill="#0d2347" stroke="#61dafb" stroke-width="3"/> <text x="670.0" y="308" fill="#61dafb" font-size="23" font-weight="700" text-anchor="middle">DISTRIBUER</text> </g> <text x="670.0" y="372" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">Relais</text> </g> <g data-id="convertir"> <g data-role="function"><rect x="910" y="262" width="200" height="76" rx="12" fill="#0d2347" stroke="#c68ef2" stroke-width="3"/> <text x="1010.0" y="308" fill="#c68ef2" font-size="23" font-weight="700" text-anchor="middle">CONVERTIR</text> </g> <text x="1010.0" y="372" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">Moteur électrique</text> </g> <g data-id="transmettre"> <g data-role="function"><rect x="1250" y="262" width="200" height="76" rx="12" fill="#0d2347" stroke="#81fba1" stroke-width="3"/> <text x="1350.0" y="308" fill="#81fba1" font-size="23" font-weight="700" text-anchor="middle">TRANSMETTRE</text> </g> <text x="1350.0" y="372" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">Pignon</text> <text x="1350.0" y="399" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">et crémaillère</text> </g> <g data-id="electrique"> <path d="M 436 300 L 560 300" fill="none" stroke="#ffb454" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-affb454)"/><path class="flux" d="M 436 300 L 560 300" stroke-width="6" aria-hidden="true"/> <text x="498" y="255" fill="#ffb454" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">énergie</text> <text x="498" y="282" fill="#ffb454" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">électrique</text> </g> <g data-id="passe"> <path d="M 776 300 L 900 300" fill="none" stroke="#ffb454" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-affb454)"/><path class="flux" d="M 776 300 L 900 300" stroke-width="6" aria-hidden="true"/> <text x="838" y="255" fill="#ffb454" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">énergie</text> <text x="838" y="282" fill="#ffb454" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">électrique</text> </g> <g data-id="rotation"> <path d="M 1116 300 L 1240 300" fill="none" stroke="#ffb454" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-affb454)"/><path class="flux" d="M 1116 300 L 1240 300" stroke-width="6" aria-hidden="true"/> <text x="1178" y="255" fill="#ffb454" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">énergie cinétique</text> <text x="1178" y="282" fill="#ffb454" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">de rotation</text> </g> <g data-id="action"> <path d="M 1456 300 L 1620 300" fill="none" stroke="#ffb454" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-affb454)"/><path class="flux" d="M 1456 300 L 1620 300" stroke-width="6" aria-hidden="true"/> <text x="1538" y="255" fill="#ffb454" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">énergie cinétique</text> <text x="1538" y="282" fill="#ffb454" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">de translation</text> <text x="1542" y="340" fill="#e4eaf5" font-size="20" font-weight="700" text-anchor="middle">Soulever le pêne :</text> <text x="1542" y="367" fill="#e4eaf5" font-size="20" font-weight="700" text-anchor="middle">le vélo est libre</text> </g> </svg>
+    </div>
+    <figcaption>L&#x27;information en haut, l&#x27;énergie en bas : l&#x27;ordre descend. Touche un bloc : le film rejoue ce moment.</figcaption>
+  </figure>
+  <script type="application/json" class="f3d-donnees">{"voix":[[0.724,4.376,[["Comment",0.72],["un",1.02],["simple",1.18],["numéro",1.66],["peut-il",2.3],["soulever",2.86],["cette",3.34],["tige",3.5],["d'acier ?",3.9]]],[6.1,10.425,[["Ta",6.1],["carte",6.16],["n'a",6.48],["pas",6.88],["de",6.96],["pile :",7.12],["les",7.6],["ondes",7.92],["du",8.32],["lecteur",8.48],["lui",8.96],["donnent",9.04],["un",9.52],["peu",9.6],["d'énergie.",9.84]]],[11.6,15.453,[["Sa",11.6],["puce",11.66],["répond",12.14],["par",12.62],["un",12.7],["numéro,",12.86],["en",13.58],["bleu :",13.82],["c'est",14.3],["l'information.",14.7]]],[16.5,21.334,[["Dans",16.5],["la",16.64],["borne,",16.8],["la",17.44],["carte",17.52],["de",17.92],["commande",18.08],["cherche",18.72],["ce",19.12],["numéro.",19.28],["Trouvé !",20.82]]],[22.6,25.931,[["Elle",22.6],["envoie",22.6],["l'ordre",22.98],["de",23.46],["libérer",23.54],["le",24.18],["vélo,",24.26],["jusqu'au",24.9],["relais.",25.46]]],[28.5,32.678,[["Et",28.5],["l'énergie,",28.5],["en",29.28],["orange ?",29.6],["Elle",30.83],["vient",31.15],["du",31.47],["réseau",31.55],["électrique.",32.11]]],[34.0,38.854,[["L'alimentation",34.0],["la",34.7],["prépare.",35.02],["Mais",36.37],["au",36.77],["relais,",37.01],["le",37.65],["passage",37.81],["est",38.29],["coupé.",38.45]]],[39.9,42.8,[["L'ordre",39.9],["arrive :",40.36],["la",40.92],["bobine",41.08],["attire",41.72],["la",42.28],["lame.",42.52]]],[43.8,45.8,[["Contact :",43.8],["l'énergie",44.5],["passe !",45.38]]],[46.8,51.3,[["Le",46.8],["moteur",46.8],["convertit",47.18],["l'énergie",47.66],["électrique",48.38],["en",49.1],["énergie",49.26],["cinétique :",49.74],["il",50.54],["tourne.",50.86]]],[52.3,55.718,[["Le",52.3],["pignon",52.3],["pousse",52.76],["la",53.32],["crémaillère :",53.4],["le",54.44],["pêne",54.6],["monte.",55.24]]],[56.9,59.686,[["L'écran",56.9],["te",57.36],["prévient :",57.6],["ton",58.24],["vélo",58.48],["est",59.12],["libre.",59.28]]],[61.1,62.602,[["L'information",61.1],["décide.",61.96]]],[63.7,65.2,[["L'énergie",63.7],["agit.",64.64]]]],"chaine":[[8.1,["acquerir"]],[12.0,["carte","acquerir"]],[14.0,["numero"]],[17.0,["traiter"]],[20.5,["oui"]],[22.8,["communiquer","ordre"]],[24.8,["ordre","distribuer"]],[30.7,["reseau"]],[34.1,["alimenter","electrique"]],[36.2,["distribuer"]],[40.0,["ordre","distribuer"]],[43.9,["passe"]],[46.9,["convertir"]],[49.4,["convertir","rotation"]],[52.4,["transmettre"]],[54.2,["action"]],[57.0,["communiquer"]],[61.1,["carte","acquerir","numero","traiter","oui","communiquer","ordre"]],[63.7,["reseau","alimenter","electrique","distribuer","passe","convertir","rotation","transmettre","action"]],[66.1,[]]],"question":{"t":27.75,"titre":"À ton avis ?","q":"L'ordre est arrivé au relais. D'où vient l'énergie qui va soulever la tige ?","c":["De ta carte","De l'ordre lui-même","Du réseau électrique"],"bon":2,"fin":33.0,"dit":"Ta carte donne un numéro, l'ordre commande : ils ne soulèvent rien. L'énergie vient du réseau électrique."}}</script>
+  </div>
+  <div class="f3d-nums">
+    <p><b>Les numéros de l'image</b></p>
+    <ol class="f3d-liste">
+      <li>Lecteur de carte : il acquiert le numéro de ta carte.</li>
+      <li>Carte de commande : elle cherche ce numéro dans sa liste et décide.</li>
+      <li>Écran : il te communique la réponse.</li>
+      <li>Alimentation : elle prépare l&#x27;énergie du réseau électrique.</li>
+      <li>Relais : il laisse passer l&#x27;énergie, ou il la coupe.</li>
+      <li>Moteur : il convertit l&#x27;énergie électrique en énergie cinétique.</li>
+      <li>Pignon et crémaillère : ils transmettent le mouvement ; la rotation devient une montée.</li>
+      <li>Pêne : la tige d&#x27;acier qui retient le vélo.</li>
+    </ol>
+  </div>
+  </div>
+</details>
+<script src="../../../../_ressources-communes/film3d/film3d.js" defer></script>
+<!-- film-3d v1 : fin -->
+    <p>👉 <strong>L'information décide, l'énergie agit.</strong> Le Book Train a les mêmes sept fonctions, avec d'autres composants : à toi de trouver ses énergies.</p>
+  </div>
+
   <div class="carte cote-a-cote">
     <h3>Activité 2.1 — Que devient l'énergie entre les blocs ? <span style="font-size:.7em;font-weight:normal;opacity:.8">(~10 min)</span> <span class="badge code" style="font-size:.7em;vertical-align:middle" title="Repérer les transformations d'énergie et les flux d'énergie au sein de l'OST">4e_C4.2</span></h3>
     <p class="competence-visee">🎯 <strong>4e_C4.2</strong> — Repérer les transformations d'énergie et les flux d'énergie au sein de l'<abbr class="sigle" title="objet ou système technique" tabindex="0">OST</abbr>.</p>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cd486c81eca" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>① Regarde bien les schémas : les blocs fonctionnels ne contiennent QUE la fonction et la solution technique — les énergies, c'est TON travail (c'est la compétence <code>4e_C4.2</code>).<br>② Remplis le tableau : pour chaque bloc, l'énergie qui <strong>entre</strong> et celle qui <strong>sort</strong>.<br>③ Repère où l'énergie <em>change de forme</em> (de l'électrique au cinétique). Ces énergies sont exactement les étiquettes que tu poseras sur les flèches de TON diagramme (activité 2.2).</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cd486c81eca" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>① <b data-relief="c">Regarde</b> bien les schémas : les blocs fonctionnels ne contiennent QUE la fonction et la solution technique — les énergies, c'est TON travail (c'est la compétence <code>4e_C4.2</code>).<br>② <b data-relief="c">Remplis</b> le tableau : pour chaque bloc, l'énergie qui <strong>entre</strong> et celle qui <strong>sort</strong>.<br>③ <b data-relief="c">Repère</b> où l'énergie <em>change de forme</em> (de l'électrique au cinétique). Ces énergies sont exactement les étiquettes que tu poseras sur les flèches de TON diagramme (activité 2.2).</div>
     <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux" data-chaines="question" data-prefixe="c21">
 <svg xmlns="http://www.w3.org/2000/svg" width="1640" height="834" style="width:100%;height:auto" viewBox="0 0 1640 834" role="img" aria-labelledby="c21t c21d" font-family="Segoe UI, Arial, sans-serif" data-legende-unites="44"><style id="c21flux-anime">.flux{fill:none;stroke:#ffffff;stroke-opacity:.9;stroke-linecap:round;stroke-dasharray:.1 42;animation:flux-avance 1.6s linear infinite;pointer-events:none}.flux.retour{animation-direction:reverse;animation-delay:-.8s}@keyframes flux-avance{from{stroke-dashoffset:42.1}to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.flux{display:none}}@media print{.flux{display:none}}</style>
 <title id="c21t">Book Train : l’information (en haut) commande l’énergie (en bas)</title><desc id="c21d">Convention de la technologie : l’information en haut, l’énergie en bas, l’ordre qui descend. En haut, de gauche à droite, la chaîne d’information : ACQUÉRIR (terminal de commande, capteurs du rail) reçoit la demande du lecteur et la position du wagonnet ; TRAITER (automate et serveur, destination programmée) décide ; COMMUNIQUER (ordres au variateur, écran du comptoir) transmet. L’ordre descend de COMMUNIQUER et arrive sur DISTRIBUER. En bas, de gauche à droite, la chaîne d’énergie : ALIMENTER (convertisseur 480 V ~ / 24 V ⎓, rail qui alimente), DISTRIBUER (armoire : contacteurs, relais, variateur), CONVERTIR (moteur électrique 24 V ⎓), TRANSMETTRE (réducteur et galets), pour déplacer le wagonnet. Les flèches d’énergie portent un point d’interrogation : les énergies sont à trouver. Unités : V (volts).</desc>
@@ -4088,14 +4637,14 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
       <p><strong>TRANSMETTRE :</strong> entre de la rotation (rapide, peu de couple), sort de la <em>translation</em> du wagonnet (l'avancée sur le rail). Le réducteur adapte, les galets transmettent : l'énergie reste cinétique, c'est le <em>type de mouvement</em> qui change.</p>
       <p>📐 Sur ton diagramme fonctionnel, écris ces énergies <strong>sur les flèches</strong> entre les blocs : une flèche sans étiquette est une flèche muette.</p>
     </div></details>
-    <div class="a-retenir">💡 <strong>À retenir :</strong> entre les blocs, l'énergie se modifie — le type de courant (AC → DC), le type de mouvement (rotation rapide → avancée lente) — mais elle ne change de <em>forme</em> qu'une seule fois dans le Book Train : au bloc CONVERTIR (électrique → cinétique). Repérer ces transformations, c'est la compétence <code>4e_C4.2</code>.</div>
+    <div class="a-retenir" data-relief-cache>💡 <strong>À retenir :</strong> entre les blocs, l'énergie se modifie — le type de courant (AC → DC), le type de mouvement (rotation rapide → avancée lente) — mais elle ne change de <em>forme</em> qu'une seule fois dans le Book Train : au bloc <b data-relief="n" data-def="Dans la chaîne d&#x27;énergie : transformer une forme d&#x27;énergie en une autre.">CONVERTIR</b> (électrique → cinétique). Repérer ces transformations, c'est la compétence <code>4e_C4.2</code>.</div>
     <details class="pieges-replies"><summary>⚠️ Pièges classiques — à ouvrir avant de vérifier</summary><div class="pieges">⚠️ <strong>Pièges classiques :</strong><ul><li>« le redresseur convertit donc c'est CONVERTIR » — non : AC → DC reste de l'électricité (seul le type de courant change, dans ALIMENTER) ; CONVERTIR est réservé au changement de <em>forme</em> d'énergie (électrique → cinétique).</li><li>« Le variateur transforme l'énergie » — non : il la <em>module (MLI)</em>, sur ordre.</li><li>« Il y a un <em>convertisseur</em> dans ALIMENTER, donc c'est le bloc CONVERTIR » — attention au mot-piège : le convertisseur 480/24 V change le type de courant et la tension (l'énergie reste électrique) ; le bloc CONVERTIR est réservé au changement de <em>forme</em> d'énergie (électrique → cinétique).</li><li>« Le wagonnet tourne » — non : ses <em>galets</em> tournent (rotation), le wagonnet <em>avance</em> (translation).</li><li>« Aux États-Unis, le réseau est en courant continu » — non : le réseau électrique est <em>alternatif</em> partout dans le monde (États-Unis : 120 V · 60 Hz (hertz) ; France : 230 V · 50 Hz).<br><strong>Clin d'œil d'histoire :</strong> Edison défendait le continu, Tesla et Westinghouse ont gagné avec l'alternatif… et New York n'a débranché les derniers vestiges du réseau continu d'Edison qu'en <strong>2007</strong> !</li></ul></div></details>
     <div class="critere">🎯 <strong>Critère de réussite :</strong> je sais étiqueter chaque flèche de la chaîne d'énergie avec l'énergie qu'elle transporte, et pointer le bloc où l'énergie change de forme.</div>
   </div>
 
   <div class="carte" id="rappel-cinq-conversions">
   <details class="rappel-replie"><summary><strong>🔁 Piqûre de rappel (~5 min) — Quel constituant dans CONVERTIR&nbsp;?</strong> Les cinq conversions du programme, juste après l'activité 2.1&nbsp;: ouvre-la.</summary>
-    <p><span title="Programme 2024 — 4e_C4.2 : Repérer les transformations d’énergie et les flux d’énergie au sein de l’objet ou du système technique." class="badge code" style="font-size:.8em">4e_C4.2</span> Dans le Book Train, c'est le <strong>moteur</strong> qui CONVERTIT. <br>Le programme te demande d'en connaître cinq&nbsp;: le moteur électrique, la lampe, le radiateur, la génératrice, le vérin. <br>Pour chaque besoin, choisis celui qui va dans le bloc CONVERTIR.</p>
+    <p><span title="Programme 2024 — 4e_C4.2 : Repérer les transformations d’énergie et les flux d’énergie au sein de l’objet ou du système technique." class="badge code" style="font-size:.8em">4e_C4.2</span> Dans le Book Train, c'est le moteur qui CONVERTIT. <br>Le programme te demande d'en connaître cinq&nbsp;: le moteur électrique, la lampe, le radiateur, la génératrice, le vérin. <br>Pour chaque besoin, choisis celui qui va dans le bloc CONVERTIR.</p>
     <details class="aide1"><summary>🔁 Le tableau des cinq conversions — ouvre-le si tu en as besoin</summary><div class="contenu">
       <figure>
         <object class="figure" data="Images/cinq_conversions.svg" type="image/svg+xml" aria-label="Les cinq conversions : moteur électrique, électrique puis cinétique ; lampe, électrique puis lumineuse ; radiateur, électrique puis thermique ; génératrice, mécanique puis électrique ; vérin, pneumatique ou hydraulique puis mécanique. Tous perdent un peu de chaleur, sauf le radiateur, dont c'est le but."></object>
@@ -4186,7 +4735,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   <div class="carte cote-a-cote">
     <h3>Activité 2.2 — Complète TA chaîne d'énergie <span style="font-size:.7em;font-weight:normal;opacity:.8">(~15 min)</span> <span class="badge code" style="font-size:.7em;vertical-align:middle" title="Identifier les constituants d'une chaîne d'énergie et les associer à leurs fonctions">4e_C4.1</span></h3>
     <p class="competence-visee">🎯 <strong>4e_C4.1</strong> — Identifier les constituants d'une chaîne d'énergie et les associer à leurs fonctions.</p>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c0f46f67408" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong> assez observé — à toi de construire !<br>① Ouvre <code>chaine_energie_a_completer.drawio</code> (bloc 📥 de l'activité 2.3) : quatre blocs vides t'attendent.<br>② Double-clique sur chaque bloc et écris sa <strong>fonction</strong>.<br>③ Écris le <strong>composant</strong> sous chaque bloc (ton diagramme fonctionnel de l'activité 1.3 t'y aide !).<br>④ Écris l'<strong>énergie</strong> sur chaque flèche (ton tableau 2.1 les contient toutes).<br>C'est LE geste de la compétence <code>4e_C4.1</code> : une chaîne d'énergie complétée de ta main.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c0f46f67408" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong> assez observé — à toi de construire !<br>① <b data-relief="c">Ouvre</b> <code>chaine_energie_a_completer.drawio</code> (bloc 📥 de l'activité 2.3) : quatre blocs vides t'attendent.<br>② Double-clique sur chaque bloc et écris sa fonction.<br>③ <b data-relief="c">Écris</b> le <strong>composant</strong> sous chaque bloc (ton diagramme fonctionnel de l'activité 1.3 t'y aide !).<br>④ <b data-relief="c">Écris</b> l'<strong>énergie</strong> sur chaque flèche (ton tableau 2.1 les contient toutes).<br>C'est LE geste de la compétence <code>4e_C4.1</code> : une chaîne d'énergie complétée de ta main.</div>
     <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux" data-chaines="question" data-prefixe="c22">
 <svg xmlns="http://www.w3.org/2000/svg" width="1640" height="834" style="width:100%;height:auto" viewBox="0 0 1640 834" role="img" aria-labelledby="c22t c22d" font-family="Segoe UI, Arial, sans-serif" data-legende-unites="44"><style id="c22flux-anime">.flux{fill:none;stroke:#ffffff;stroke-opacity:.9;stroke-linecap:round;stroke-dasharray:.1 42;animation:flux-avance 1.6s linear infinite;pointer-events:none}.flux.retour{animation-direction:reverse;animation-delay:-.8s}@keyframes flux-avance{from{stroke-dashoffset:42.1}to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.flux{display:none}}@media print{.flux{display:none}}</style>
 <title id="c22t">Book Train : l’information (en haut) commande l’énergie (en bas)</title><desc id="c22d">Convention de la technologie : l’information en haut, l’énergie en bas, l’ordre qui descend. En haut, de gauche à droite, la chaîne d’information : ACQUÉRIR (terminal de commande, capteurs du rail) reçoit la demande du lecteur et la position du wagonnet ; TRAITER (automate et serveur, destination programmée) décide ; COMMUNIQUER (ordres au variateur, écran du comptoir) transmet. L’ordre descend de COMMUNIQUER et arrive sur DISTRIBUER. En bas, de gauche à droite, la chaîne d’énergie : ALIMENTER (convertisseur 480 V ~ / 24 V ⎓, rail qui alimente), DISTRIBUER (armoire : contacteurs, relais, variateur), CONVERTIR (moteur électrique 24 V ⎓), TRANSMETTRE (réducteur et galets), pour déplacer le wagonnet. Les flèches d’énergie portent un point d’interrogation : les énergies sont à trouver. Unités : V (volts).</desc>
@@ -4431,7 +4980,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
       <button type="button" data-fichier="bibliotheque_chaines_book-train.xml">🧩 <strong>bibliotheque_chaines_book-train.xml</strong> — la bibliothèque de formes « chaînes » : NOS blocs dans TA palette (voir Étape H du guide)</button>
       <p style="font-size:.88rem;color:#5a6068;margin:.5rem 0 .2rem">Les fichiers sont vierges de toute numérotation — si des pastilles jaunes apparaissent chez toi, c'est un réglage d'affichage : panneau Diagramme (rien de sélectionné) → décoche <em>Numbered</em>.</p>
     </div>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c69e8991759" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>① Ouvre <code>chaine_information_a_completer.drawio</code> dans draw.io.<br>② Complète la chaîne d'information, étape par étape.<br>③ Coche chaque étape quand elle est faite.<br>④ Vérifie.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c69e8991759" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>① <b data-relief="c">Ouvre</b> <code>chaine_information_a_completer.drawio</code> dans draw.io.<br>② <b data-relief="c">Complète</b> la chaîne d'information, étape par étape.<br>③ <b data-relief="c">Coche</b> chaque étape quand elle est faite.<br>④ <b data-relief="c">Vérifie</b>.</div>
     <div id="exo13">
       <div class="ligne-exo"><input type="checkbox" id="e13a" data-save style="width:1.3rem;height:1.3rem"><label for="e13a"><strong>Étape 1 —</strong> J'ai ouvert le fichier dans draw.io et repéré la <strong>réserve de blocs</strong> en bas de la page ainsi que les trois emplacements en pointillés du bloc ACQUÉRIR.</label></div>
       <div class="ligne-exo"><input type="checkbox" id="e13b" data-save style="width:1.3rem;height:1.3rem"><label for="e13b"><strong>Étape 2 —</strong> J'ai glissé les <strong>3 blocs d'acquisition</strong> (terminal de commande, capteurs de station, capteur « wagonnet vacant ») dans les bons emplacements — en réfléchissant à ce que chacun mesure.</label></div>
@@ -4461,7 +5010,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
     <details class="aide1"><summary>🖐 Aide niveau 1</summary><div class="contenu">Pour savoir où va chaque bloc : demande-toi <em>quelle question</em> il permet de répondre. « Où est le wagonnet ? » · « Que veut le lecteur ? » · « Le poste de chargement est-il libre ? »</div></details>
     <details class="aide2"><summary>✋ Aide niveau 2</summary><div class="contenu">Dans draw.io : on déplace un bloc en le faisant glisser ; on crée une flèche en approchant la souris du <em>bord</em> d'un bloc (des flèches bleues apparaissent) puis en tirant vers le bloc cible. Pour la flèche d'ORDRES : sélectionne-la, puis dans le panneau <em>Style</em> à droite, choisis un trait pointillé et la couleur rouge. Elle doit partir du bloc COMMUNIQUER — jamais d'ACQUÉRIR ni de TRAITER : ce sont les <em>oreilles</em> et le <em>cerveau</em> du système, pas sa <em>voix</em>. Pour l'animation : si la case « Animation de flux » n'apparaît pas, clic droit sur la flèche → <em>Modifier le style</em> → ajoute <code>flowAnimation=1;</code> à la fin. Si les tirets circulent à l'envers, c'est que ta flèche a été tracée dans le mauvais sens : clic droit → <em>Inverser la direction</em>.</div></details>
     <details class="aide2"><summary>✨ Finition premium (facultatif — pour viser le niveau ingénieur)</summary><div class="contenu">
-      <p>Un schéma « premium » ne se reconnaît pas à ses décorations, mais à sa <strong>cohérence</strong>. Quatre gestes draw.io, quatre règles :</p>
+      <p>Un schéma « premium » ne se reconnaît pas à ses décorations, mais à sa cohérence. Quatre gestes draw.io, quatre règles :</p>
       <p><strong>① Un style, puis partout.</strong><br>Soigne UN rectangle (sélection → panneau <em>Style</em> : coins arrondis, épaisseur du trait, couleur de remplissage douce)… puis clic droit → <em>Copier le style</em>, et <em>Coller le style</em> sur tous les blocs de même rôle. <br>Règle : <em>même rôle = même style</em> — tous les blocs d'information se ressemblent, tous les blocs d'énergie se ressemblent.</p>
       <p><strong>② Une palette, pas un arc-en-ciel.</strong><br>Trois couleurs maximum : une pour l'information, une pour l'énergie, une pour les ordres. <br>Le rouge est réservé à l'ORDRE — s'il est partout, il n'alerte plus nulle part.</p>
       <p><strong>③ Aligner, c'est respirer.</strong><br>Sélectionne plusieurs blocs → onglet <em>Organiser</em> (« Arranger » dans certaines versions) → <em>Aligner</em> et <em>Distribuer</em> : des espacements réguliers, et l'œil comprend la structure avant même de lire. <br>Les guides bleus de draw.io t'aident pendant le déplacement.</p>
@@ -4612,7 +5161,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
       <p><strong>Le petit plus (rétroaction) :</strong> la flèche dorée qui remonte de TRAITER vers ACQUÉRIR montre que les capteurs re-mesurent en continu — c'est ce qui permet au wagonnet de s'arrêter pile à la bonne station.</p>
       <p><strong>Et l'animation ?</strong> Regarde les figures 4 et 5 ci-dessus : leurs flèches en pointillés circulent, comme dans ton fichier draw.io. <br>Retiens bien ce détail pour la séance 4 : à l'export, le <strong>SVG conserve l'animation</strong> (c'est du texte qui décrit aussi le mouvement !), alors que le <strong>PNG la fige</strong> — une photo ne bouge pas. <br>Mais attention : le SVG ne bouge que dans un navigateur. <br>Dans un diaporama Impress, il reste fixe, comme le PNG.</p>
     </div></details>
-    <div class="a-retenir">💡 <strong>À retenir :</strong> un capteur n'apparaît jamais « pour décorer » : chacun répond à une question précise du système. Et l'ordre circule toujours dans le même sens : ACQUÉRIR (les oreilles) → TRAITER (le cerveau) → COMMUNIQUER (la voix) → et c'est la voix qui donne l'ORDRE à la chaîne d'énergie. On dit aussi que Communiquer <em>transmet la consigne</em> qui pilote la chaîne d'énergie (ajuster la vitesse, démarrer, stopper) : c'est exactement ce que dessine la flèche ORDRE. Mais attention au vocabulaire : <strong>« transmettre » existe dans les deux chaînes</strong> — transmettre une <em>information</em> (la consigne, côté Communiquer) et transmettre un <em>mouvement</em> (réducteur et galets, côté énergie). Même verbe, deux flux !</div>
+    <div class="a-retenir" data-relief-cache>💡 <strong>À retenir :</strong> un <b data-relief="n" data-def="Un composant qui mesure une grandeur physique et la change en un signal, souvent électrique, que la carte peut lire.">capteur</b> <strong data-relief="v">n'apparaît jamais</strong> « pour décorer » : chacun répond à une question précise du système. Et l'ordre circule toujours dans le même sens : <b data-relief="n" data-def="Dans la chaîne d&#x27;information : prendre des informations, venues de l&#x27;utilisateur ou des capteurs.">ACQUÉRIR</b> (les oreilles) → TRAITER (le cerveau) → COMMUNIQUER (la voix) → et c'est la voix qui donne l'ORDRE à la chaîne d'énergie. On dit aussi que Communiquer <em>transmet la consigne</em> qui pilote la chaîne d'énergie (ajuster la vitesse, démarrer, stopper) : c'est exactement ce que dessine la flèche ORDRE. Mais attention au vocabulaire : <strong>« transmettre » existe dans les deux chaînes</strong> — transmettre une <em>information</em> (la consigne, côté Communiquer) et transmettre un <em>mouvement</em> (réducteur et galets, côté énergie). Même verbe, deux flux !</div>
     <details class="pieges-replies"><summary>⚠️ Pièges classiques — à ouvrir avant de vérifier</summary><div class="pieges">⚠️ <strong>Pièges classiques :</strong> faire partir la flèche d'ORDRES des capteurs (un capteur informe, il ne commande pas !) ; oublier d'étiqueter les flèches ; confondre le signal « wagonnet disponible » (une information) avec l'action de déplacer le wagonnet (de l'énergie) ; confondre les deux « Transmettre » — celui de la chaîne d'énergie transmet un mouvement, celui que cache Communiquer transmet une consigne : demande-toi toujours QUEL flux circule ; animer une flèche qui circule à l'envers — l'animation rend une erreur de sens <em>immédiatement visible</em>, profites-en pour te relire ! Et le piège du logiciel : <strong>un réglage qui « ne marche pas » ?</strong> Vérifie d'abord SI quelque chose est sélectionné et CE QUI est sélectionné. Certains réglages s'appliquent à la forme sélectionnée (comme <em>Enumerate</em>), d'autres à tout le diagramme (comme <em>Numbered</em>) — une case peut donc être décochée sur ta forme pendant que l'affichage vient d'un réglage global. Deux étages, deux interrupteurs !</div></details>
     <div class="critere">🎯 <strong>Critère de réussite de la séance 2 :</strong> mes deux chaînes sont complètes dans draw.io — la chaîne d'énergie avec ses fonctions, ses composants et une énergie sur chaque flèche ; la chaîne d'information avec ses trois constituants d'acquisition et une flèche d'ordres qui part de COMMUNIQUER et descend.</div>
   </div>
@@ -4667,34 +5216,23 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   <div class="carte cote-a-cote">
     <h3>Activité 3.1 — Chaque forme a un métier <span style="font-size:.7em;font-weight:normal;opacity:.8">(~10 min)</span></h3>
 <!-- roles: 4e_C4-1_book-train -->
-<section class="roles" id="roles-4e_C4-1_book-train" aria-label="Répartition des rôles dans le groupe">
-  <p class="roles-etiq">👥 Qui fait quoi — et quand on échange</p>
-  <p class="roles-intro">Deux rôles seulement, et <strong>on échange à la moitié du
-  temps</strong>. Un rôle est un tour, pas une étiquette.</p>
-  <ul>
-    <li><b>Le pilote</b> tient l'outil&nbsp;: le clavier et la souris, ou le matériel. Il exécute&nbsp;;
-      il ne décide pas seul.</li>
-    <li><b>Le vérificateur</b> relit tout avant qu'on le garde&nbsp;: les nombres, les unités, les symboles, les étiquettes.
-      <em>Il a le droit d'arrêter le groupe.</em></li>
-  </ul>
+<section class="roles" id="roles-4e_C4-1_book-train" aria-label="Organisation du travail, seul ou à plusieurs">
+  <p class="roles-etiq">👥 Seul ou à plusieurs : comment s'organiser</p>
+  <p class="roles-intro"><strong>Si tu travailles seul</strong>, lis chaque étape, réalise-la,
+  vérifie le résultat et garde une trace.</p>
+  <p class="roles-intro"><strong>Si tu travailles à plusieurs</strong>, organisez-vous librement
+  pour que chacun participe, manipule, comprenne et puisse expliquer le résultat.</p>
   <details>
-    <summary>Si tu travailles à trois ou à quatre</summary>
+    <summary>Exemple facultatif : répartir les tâches</summary>
     <ul>
-      <li><b>Le scribe</b> écrit la trace commune — et note aussi ce que le groupe n'a pas su faire.</li>
-      <li><b>Le porte-parole</b> explique à la classe. Il ne parle qu'avec ce que le scribe a écrit&nbsp;:
-        si la trace ne suffit pas, c'est la trace qu'il faut reprendre.</li>
+      <li><b>Manipuler</b> : réaliser les gestes sur le clavier, la souris ou le matériel.</li>
+      <li><b>Vérifier</b> : relire les nombres, les unités, les symboles et les étiquettes.</li>
+      <li><b>Garder une trace</b> : noter les résultats et les difficultés.</li>
+      <li><b>Expliquer</b> : justifier les choix et les résultats.</li>
     </ul>
+    <p class="roles-note">Choisissez les tâches et le moment de les partager ou de les échanger.
+    Le but est que chacun apprenne, non de remplir un tableau de rôles.</p>
   </details>
-  <table>
-    <thead><tr><th>Rôle</th><th>1<sup>re</sup> moitié</th><th>2<sup>e</sup> moitié</th></tr></thead>
-    <tbody>
-      <tr><th>Pilote</th><td class="vide"></td><td class="vide"></td></tr>
-      <tr><th>Vérificateur</th><td class="vide"></td><td class="vide"></td></tr>
-    </tbody>
-  </table>
-  <p class="roles-note">À recopier à chaque séance. <br>Si personne ne change de rôle, c'est
-  toujours le même qui apprend à tenir le clavier — et ce n'est pas celui qui en avait le
-  plus besoin.</p>
 </section>
 <!-- /roles: 4e_C4-1_book-train -->
     <p class="competence-visee">🎯 <strong>CRCN 3.4 Programmer</strong> — lire et construire un algorigramme normalisé (niveau 2).</p>
@@ -4838,7 +5376,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
           </div>
         </div>
     </section>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c5e738af053" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>① Ouvre draw.io.<br>② Construis l'algorigramme complet du trajet du livre, du Début à la Fin, avec <strong>au moins les deux tests</strong> (« wagonnet vacant ? » et « arrivé au 3ᵉ étage ? »).<br>③ Enregistre ton fichier sous le nom <code>book-train.drawio</code>.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c5e738af053" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>① <b data-relief="c">Ouvre</b> draw.io.<br>② <b data-relief="c">Construis</b> l'algorigramme complet du trajet du livre, du Début à la Fin, avec <strong>au moins les deux tests</strong> (« wagonnet vacant ? » et « arrivé au 3ᵉ étage ? »).<br>③ <b data-relief="c">Enregistre</b> ton fichier sous le nom <code>book-train.drawio</code>.</div>
     <details class="guide-replie" id="guide-drawio"><summary>🧭 Guide draw.io pas à pas (étapes A à H) — ouvre-le si tu ne sais pas faire : personne ne reste sur le quai !</summary>
 <!-- demonstration-394 « methode-drawio-algorigramme » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="methode" id="methode-drawio-algorigramme" data-logiciel="draw.io" aria-label="La méthode pas à pas : Un petit algorigramme d&#x27;exemple : traverser au feu">
@@ -4993,7 +5531,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
       </div>
       <p><strong>Auto-vérification bloc par bloc :</strong><br>① mes deux ovales existent<br>② ma commande, mes deux ordres au moteur (rouler, repartir) et la remise du livre sont des parallélogrammes ; les gestes du magasinier, des rectangles<br>③ chacun de mes losanges a exactement DEUX sorties étiquetées<br>④ mes flèches NON rebouclent vers l'amont (attente)<br>⑤ toutes mes flèches ont un sens<br>⑥ mes flèches de bouclage rejoignent le TRAIT VERTICAL du flux — jamais le flanc d'un bloc, jamais la pointe d'une autre flèche<br>⑦ chacune de mes actions commence par un VERBE À L'INFINITIF (« chercher », « déposer », « rouler ») — la même grammaire que les fonctions techniques, tu la retrouveras en analyse fonctionnelle.</p>
     </div></details>
-    <div class="a-retenir">💡 <strong>À retenir :</strong> un algorigramme se lit de haut en bas, chaque forme a un métier précis, chaque losange a exactement deux sorties étiquetées OUI et NON, et chaque action s'écrit <em>verbe à l'infinitif + complément</em> (« déposer le livre », « rouler jusqu'au 3ᵉ ») — la même convention que les fonctions techniques : tu retomberas sur tes pattes quand tu relieras fonctions et solutions. Le fichier <code>.drawio</code> est ton fichier de <em>travail</em> : il reste modifiable.</div>
+    <div class="a-retenir" data-relief-cache>💡 <strong>À retenir :</strong> un <b data-relief="n" data-def="Un dessin qui montre, avec des formes et des flèches, l&#x27;ordre des opérations d&#x27;un algorithme.">algorigramme</b> se lit de haut en bas, chaque forme a un métier précis, chaque losange a exactement deux sorties étiquetées OUI et NON, et chaque action s'écrit <em>verbe à l'infinitif + complément</em> (« déposer le livre », « rouler jusqu'au 3ᵉ ») — la même convention que les fonctions techniques : tu retomberas sur tes pattes quand tu relieras fonctions et solutions. Le fichier <code>.drawio</code> est ton fichier de <em>travail</em> : il reste modifiable.</div>
     <details class="pieges-replies"><summary>⚠️ Pièges classiques — à ouvrir avant de vérifier</summary><div class="pieges">⚠️ <strong>Pièges classiques :</strong> oublier d'étiqueter OUI/NON (l'algorigramme devient ambigu) ; mettre une question dans un rectangle ; y mettre un ordre au moteur, qui est une sortie ; oublier la boucle du NON (que fait le système en attendant ?) ; faire pointer une flèche de bouclage sur le côté d'un bloc ou sur une autre flèche — elle doit rejoindre le trait vertical du flux, comme un affluent rejoint la rivière ; croire que le fichier <code>.drawio</code> peut s'insérer tel quel dans un diaporama — c'est justement l'objet de la séance 4 !</div></details>
     <div class="critere">🎯 <strong>Critère de réussite de la séance 3 :</strong> mon fichier <code>book-train.drawio</code> existe, contient les 4 types de symboles bien employés, deux losanges à sorties étiquetées, et se relit sans hésitation du Début à la Fin.</div>
   </div>
@@ -5015,7 +5553,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   <div class="carte">
     <h3>Activité 4.1 — L'expérience du zoom 🔍 <span style="font-size:.7em;font-weight:normal;opacity:.8">(~5 min)</span> <span style="font-size:.8rem;background:var(--laiton);color:#fff;border-radius:999px;padding:.1rem .6rem;vertical-align:middle">manipulation obligatoire</span></h3>
     <p class="competence-visee">🎯 <strong>CRCN 3.3 Adapter les documents à leur finalité</strong> — choisir et justifier un format d'export (niveau 2).</p>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2216f16e14" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>Le même losange a été exporté deux fois : à gauche en image <strong>vectorielle</strong> (comme un SVG), à droite en image <strong>matricielle</strong> (comme un PNG basse résolution).<br>① Pousse le zoom <strong>au maximum</strong>.<br>② Observe la différence.<br>Cette manipulation est exigée par le vérificateur.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2216f16e14" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>Le même losange a été exporté deux fois : à gauche en image <strong>vectorielle</strong> (comme un SVG), à droite en image <strong>matricielle</strong> (comme un PNG basse résolution).<br>① Pousse le zoom au maximum.<br>② <b data-relief="c">Observe</b> la différence.<br>Cette manipulation est exigée par le vérificateur.</div>
     <div class="comparateur">
       <div class="fenetre-zoom"><span class="etiquette">Vectoriel (type SVG)</span>
         <div class="scene scene-zoom">
@@ -5043,7 +5581,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   <div class="carte">
     <h3>Activité 4.2 — Le verdict : SVG ou PNG ? <span style="font-size:.7em;font-weight:normal;opacity:.8">(~10 min)</span></h3>
     <p class="competence-visee">🎯 <strong>CRCN 3.3 Adapter les documents à leur finalité</strong> — choisir et justifier un format d'export (niveau 2).</p>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c6571e6e10f" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>① Complète le tableau comparatif à l'aide de ton expérience.<br>② Rédige ta justification. C'est elle qui compte pour ta certification : un bon choix <em>sans</em> justification ne vaut rien.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c6571e6e10f" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>① <b data-relief="c">Complète</b> le tableau comparatif à l'aide de ton expérience.<br>② <b data-relief="c">Rédige</b> ta justification. C'est elle qui compte pour ta certification : un bon choix <em>sans</em> justification ne vaut rien.</div>
     <table class="comparatif">
       <caption class="visually-hidden">Tableau comparatif des formats SVG et PNG à compléter</caption>
       <thead><tr><th scope="col">Critère</th><th scope="col">SVG (vectoriel)</th><th scope="col">PNG (matriciel)</th></tr></thead>
@@ -5142,7 +5680,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   <div class="carte">
     <h3>Activité 4.3 — Exporter, puis construire le diaporama <span style="font-size:.7em;font-weight:normal;opacity:.8">(~30 min)</span></h3>
     <p class="competence-visee">🎯 <strong>CRCN 3.3 Adapter les documents à leur finalité</strong> — choisir et justifier un format d'export (niveau 2).</p>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2579bbf949" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne A — l'export :</strong><br>① Dans draw.io, choisis <em>Fichier → Exporter en tant que → SVG…</em><br>② Coche « Inclure une copie de mon diagramme » : ton SVG restera modifiable dans draw.io !<br>③ Recommence avec <em>→ PNG…</em> en réglant le zoom d'export à 300 % minimum.<br>Tu obtiens <code>book-train.svg</code> et <code>book-train.png</code>.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2579bbf949" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne A — l'export :</strong><br>① Dans draw.io, choisis <em>Fichier → Exporter en tant que → SVG…</em><br>② <b data-relief="c">Coche</b> « Inclure une copie de mon diagramme » : ton SVG restera modifiable dans draw.io !<br>③ Recommence avec <em>→ PNG…</em> en réglant le zoom d'export à 300 % minimum.<br>Tu obtiens <code>book-train.svg</code> et <code>book-train.png</code>.</div>
     <details class="guide-replie" id="gestes-export"><summary>🖱 L'export, geste par geste, avec captures</summary>
 <!-- demonstration-394 « methode-drawio-exporter » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="methode" id="methode-drawio-exporter" data-logiciel="draw.io" aria-label="La méthode pas à pas : Exporter en SVG, puis en PNG">
@@ -5374,7 +5912,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
       <p>Ton diaporama n'a pas à être identique : tes mots, tes couleurs (trois au plus) et ton accroche peuvent changer. Ce qui compte, c'est le plan, la lisibilité et ta justification.</p>
       <p>📥 <a href="fichiers_modeles/book-train_diaporama_modele.odp" download>book-train_diaporama_modele.odp</a> — le modèle, à ouvrir dans Impress pour voir comment il est construit.</p>
     </div></details>
-    <div class="a-retenir">💡 <strong>À retenir :</strong> un même contenu, trois fichiers, trois métiers : <code>.drawio</code> = mon fichier de travail modifiable · <code>.svg</code> = mon image vectorielle nette et légère pour présenter · <code>.png</code> = mon image de secours comprise partout. <strong>Choisir l'extension, c'est adapter le document à sa destination.</strong></div>
+    <div class="a-retenir" data-relief-cache>💡 <strong>À retenir :</strong> un même contenu, trois fichiers, trois métiers : <code>.drawio</code> = mon fichier de travail modifiable · <code>.svg</code> = mon <b data-relief="n" data-def="Une image décrite par des formes, et non par des points : elle reste nette quand on l&#x27;agrandit.">image vectorielle</b> nette et légère pour présenter · <code>.png</code> = mon image de secours comprise partout. Choisir l'extension, c'est adapter le document à sa destination.</div>
     <details class="pieges-replies"><summary>⚠️ Pièges classiques — à ouvrir avant de vérifier</summary><div class="pieges">⚠️ <strong>Pièges classiques :</strong> exporter un PNG à 100 % et s'étonner qu'il soit flou en plein écran ; envoyer le fichier <code>.drawio</code> au professeur en croyant envoyer une image ; surcharger les diapos de texte — une diapo, une idée, et c'est TOI qui parles.</div></details>
     <div class="critere">🎯 <strong>Critère de réussite de la séance 4 :</strong> mes deux exports existent, mon diaporama suit le plan en 6 diapos, l'algorigramme y est net en plein écran, et je sais justifier oralement mon choix de format en 30 secondes.</div>
   </div>
@@ -5465,7 +6003,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
     <label class="reponse" for="bonus_d4">Mes 3 arguments :</label>
     <textarea id="bonus_d4" data-save placeholder="1. … 2. … 3. …"></textarea>
 
-    <p class="defi"><strong>Défi 5 — L'IA, assistante (jamais pilote) :</strong> demande à une intelligence artificielle de te proposer un brouillon de diaporama sur le Book Train… puis <strong>audite-le</strong> comme un ingénieur : respecte-t-il le plan des 6 diapos ? les règles premium (3 couleurs, mots-clés) ? et surtout, ses <em>informations</em> sont-elles exactes ? Vérifie chaque chiffre contre le <a href="https://www.nypl.org/press/press-release/september-21-2016/new-york-public-library-installs-new-state-art-conveyor" target="_blank" rel="noopener noreferrer">communiqué officiel de la NYPL</a> (en anglais). <br>Indice vécu : pendant la préparation de cette séquence, une IA affirmait que les wagonnets roulaient en 48 V (volts) — la source officielle dit <strong>24 V</strong>. <br>L'IA propose, TOI tu décides et tu vérifies : c'est ça, l'esprit critique numérique.</p>
+    <p class="defi"><strong>Défi 5 — L'IA, assistante (jamais pilote) :</strong> demande à une intelligence artificielle de te proposer un brouillon de diaporama sur le Book Train… puis <strong data-relief="c">audite-le</strong> comme un ingénieur : respecte-t-il le plan des 6 diapos ? les règles premium (3 couleurs, mots-clés) ? et surtout, ses <em>informations</em> sont-elles exactes ? Vérifie chaque chiffre contre le <a href="https://www.nypl.org/press/press-release/september-21-2016/new-york-public-library-installs-new-state-art-conveyor" target="_blank" rel="noopener noreferrer">communiqué officiel de la NYPL</a> (en anglais). <br>Indice vécu : pendant la préparation de cette séquence, une IA affirmait que les wagonnets roulaient en 48 V (volts) — la source officielle dit <strong>24 V</strong>. <br>L'IA propose, TOI tu décides et tu vérifies : c'est ça, l'esprit critique numérique.</p>
     <label class="reponse" for="bonus_d5">Les erreurs que j'ai trouvées, et la phrase du communiqué qui les corrige :</label>
     <textarea id="bonus_d5" data-save placeholder="L'IA a écrit … ; le communiqué dit …"></textarea>
 
@@ -6703,5 +7241,241 @@ function btEvaluer(vacance, arrivee, scenario) {
   else window.addEventListener("load",finale,{once:true});
 })();
 </script>
+<!-- film-reperes v1 : début — les numéros du film se touchent (n°392) ; source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Les numéros d'un film se touchent (clé de voûte n°392) — source unique : _outils/film_reperes/ */
+.fr-cadre{position:relative}
+.fr-reperes{position:absolute;inset:0;pointer-events:none;display:none}
+.fr-cadre.fr-arret>.fr-reperes{display:block}
+.fr-rep{position:absolute;width:7%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;padding:0;
+  background:transparent;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.fr-rep:hover,.fr-rep:focus-visible,.fr-rep[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+/* audit du design du 21/12/2026 (HIG : 44 pt au doigt ; WCAG 2.5.8 : 24 px) : à 7 % d'une affiche de 230 px, le bouton
+   faisait 16 px. Il reste transparent — le numéro dessiné ne change pas — mais touche 28 px au moins, et 44 px au doigt. */
+.fr-rep{min-width:28px;min-height:28px}
+@media (pointer:coarse){.fr-rep{min-width:44px;min-height:44px}}
+.fr-bulle{position:absolute;margin:0;max-width:calc(100% - 8px);background:var(--panel,#0d2347);color:var(--text,#e4eaf5);
+  border:2px solid var(--hl,#61dafb);border-radius:10px;padding:6px 10px;font-size:1rem;line-height:1.3;pointer-events:none;
+  box-shadow:0 6px 18px rgba(0,0,0,.4);text-align:center}
+.fr-bulle[hidden],.fr-aide[hidden]{display:none}
+.fr-aide{margin:6px 0 0;font-size:.92em;color:var(--sub,#9bbefc)}
+/* objets 3D : la couche suit l'image fixe ; dans la vue qu'on tourne, les pastilles du moteur se touchent */
+.o3d.fr-cadre>.fr-reperes{inset:auto}
+.o3d>.fr-bulle{z-index:1000}
+.o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+@media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
+</style>
+<script type="application/json" id="film-reperes-donnees">{"borne_velo_fonctionnement.jpg":{"reperes":[[2,26,120],[1,84,304],[3,639,86],[4,119,574],[5,522,266],[6,488,425],[7,434,574],[8,865,551]]}}</script>
+<script>
+/* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
+   sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.
+
+   Quand le film est arrêté sur une image qui montre ses pastilles numérotées — l'affiche, avant de lancer, ou la
+   dernière image (n°176) —, chaque pastille devient un bouton : le toucher affiche son nom, lu dans la légende
+   numérotée de la page (`ol.s3d-liste`, `ol.f3d-liste`, `ol.tpa-3d-liste`). Les positions viennent de
+   `reperes.json`, par affiche (le nom du fichier de l'affiche) : un film dont l'affiche change (les trois freins, les
+   trois appareils) suit son affiche. Pendant la lecture, rien ne recouvre le film.
+
+   Les objets en 3D aussi (Pascal, 20/12/2026 : « Les numéros des objets en 3D aussi […] Partout ») : sur l'image fixe
+   d'une <figure class="o3d"> (ses deux affiches, étroite et large, dans `reperes.json` avec leur `taille`), et dans la
+   vue qu'on fait tourner, où les pastilles du moteur (`.o3d-pastille`) deviennent elles-mêmes des boutons. Le nom est
+   lu dans la légende numérotée qui suit la figure (le texte en gras de chaque ligne, sinon la ligne entière). */
+(function () {
+  "use strict";
+  var D = document, DONNEES = null;
+  try { DONNEES = JSON.parse(D.getElementById("film-reperes-donnees").textContent); } catch (e) { return; }
+  var LISTES = ["ol.s3d-liste", "ol.f3d-liste", "ol.tpa-3d-liste"];
+  function nomFichier(u) { return String(u || "").split("#")[0].split("?")[0].split("/").pop(); }
+  function legendeO3d(fig) {
+    for (var x = fig; x && x !== D.body; x = x.parentNode) {
+      for (var y = x.nextElementSibling; y; y = y.nextElementSibling) {
+        if (y.tagName === "OL") return y;
+        var o = y.querySelector && y.querySelector("ol"); if (o) return o;
+        if (/^(SECTION|H2|H3)$/.test(y.tagName)) return null;
+      }
+      if (x.tagName === "DETAILS" || x.tagName === "SECTION") return null;
+    }
+    return null;
+  }
+  function legende(v) {
+    var f = v.closest && v.closest("figure.o3d"); if (f) return legendeO3d(f);
+    var fp = v.closest && v.closest("details.o3d-film");            /* le film « pièce par pièce » d'un objet 3D */
+    if (fp && fp.parentNode.querySelector("figure.o3d")) return legendeO3d(fp.parentNode.querySelector("figure.o3d"));
+    for (var p = v.parentNode; p && p !== D.documentElement; p = p.parentNode) {
+      for (var i = 0; i < LISTES.length; i++) { var o = p.querySelector(LISTES[i]); if (o) return o; }
+    }
+    return null;
+  }
+  function nom(v, n) {
+    var o = legende(v); if (!o) return "";
+    var lis = [].slice.call(o.children).filter(function (x) { return x.tagName === "LI"; }), rang = 0;
+    for (var i = 0; i < lis.length; i++) {
+      var a = lis[i].getAttribute("value"); rang = a ? parseInt(a, 10) : rang + 1;
+      if (rang === n) {
+        var g = lis[i].querySelector(":scope > b, :scope > strong");
+        return (g || lis[i]).textContent.replace(/\s+/g, " ").trim().replace(/[.:\u00a0 ]+$/, "");
+      }
+    }
+    return "";
+  }
+  function equiper(v) {
+    var cadre = v.parentNode; if (!cadre || cadre.querySelector(":scope > .fr-reperes")) return;
+    cadre.classList.add("fr-cadre");
+    var couche = D.createElement("div"); couche.className = "fr-reperes"; couche.setAttribute("aria-label", "Les numéros de l'image");
+    var bulle = D.createElement("p"); bulle.className = "fr-bulle"; bulle.setAttribute("role", "status"); bulle.hidden = true;
+    var aide = D.createElement("p"); aide.className = "fr-aide"; aide.hidden = true;
+    aide.textContent = "👆 Film arrêté : touche un numéro de l'image, son nom s'affiche.";
+    cadre.appendChild(couche); cadre.parentNode.insertBefore(aide, cadre.nextSibling);
+    var ouvert = null;
+    function fermer() { if (ouvert) ouvert.setAttribute("aria-expanded", "false"); ouvert = null; bulle.hidden = true; }
+    function construire() {
+      fermer(); couche.innerHTML = ""; couche.appendChild(bulle);
+      var e = DONNEES[nomFichier(v.getAttribute("poster"))];
+      var reperes = (e && e.reperes) || [];
+      aide.hidden = !reperes.length;
+      reperes.forEach(function (r) {
+        var b = D.createElement("button"); b.type = "button"; b.className = "fr-rep";
+        b.style.left = (r[1] / 960 * 100).toFixed(2) + "%"; b.style.top = (r[2] / 676 * 100).toFixed(2) + "%";
+        b.setAttribute("data-n", r[0]); b.setAttribute("aria-expanded", "false");
+        b.setAttribute("aria-label", "Repère " + r[0] + (nom(v, r[0]) ? " : " + nom(v, r[0]) : ""));
+        b.addEventListener("click", function (ev) {
+          ev.stopPropagation(); ev.preventDefault();
+          if (ouvert === b) { fermer(); return; }
+          fermer(); ouvert = b; b.setAttribute("aria-expanded", "true");
+          var t = nom(v, r[0]); bulle.textContent = r[0] + (t ? " — " + t : "");
+          bulle.hidden = false;
+          /* la bulle reste dans l'image : sous le numéro, ou au-dessus quand il est en bas */
+          var W = cadre.clientWidth, H = cadre.clientHeight, cx = b.offsetLeft, cy = b.offsetTop, rr = b.offsetWidth / 2;
+          var w = bulle.offsetWidth, h = bulle.offsetHeight;
+          bulle.style.left = Math.max(4, Math.min(W - w - 4, cx - w / 2)) + "px";
+          bulle.style.top = (cy + rr + 6 + h < H ? cy + rr + 6 : Math.max(4, cy - rr - 6 - h)) + "px";
+        });
+        couche.appendChild(b);
+      });
+      etat();
+    }
+    function etat() {
+      var d = v.duration || 0, t = v.currentTime || 0;
+      var montre = v.paused && (t < 0.05 || v.ended || (d > 0 && t >= d - 1.5));
+      cadre.classList.toggle("fr-arret", !!montre);
+      if (!montre) fermer();
+    }
+    function suivre() {
+      ["play", "playing", "pause", "ended", "seeked", "loadedmetadata", "emptied"].forEach(function (ev) { v.addEventListener(ev, etat); });
+      if (window.MutationObserver) new MutationObserver(construire).observe(v, { attributes: true, attributeFilter: ["poster"] });
+    }
+    suivre();
+    /* une page qui remplace son lecteur par un neuf (les trois freins : un lecteur par frein choisi) : on suit le neuf */
+    if (window.MutationObserver) new MutationObserver(function () {
+      var n = cadre.querySelector(":scope > video");
+      if (n && n !== v) { v = n; suivre(); construire(); }
+    }).observe(cadre, { childList: true });
+    D.addEventListener("click", function (ev) { if (ouvert && !(ev.target.closest && ev.target.closest(".fr-rep"))) fermer(); });
+    D.addEventListener("keydown", function (ev) { if (ev.key === "Escape") fermer(); });
+    construire();
+  }
+  /* La bulle reste dans le cadre : sous le numéro, ou au-dessus quand il est en bas. */
+  function placer(bulle, cadre, cx, cy, rr) {
+    var W = cadre.clientWidth, H = cadre.clientHeight, w = bulle.offsetWidth, h = bulle.offsetHeight;
+    bulle.style.left = Math.max(4, Math.min(W - w - 4, cx - w / 2)) + "px";
+    bulle.style.top = (cy + rr + 6 + h < H ? cy + rr + 6 : Math.max(4, cy - rr - 6 - h)) + "px";
+  }
+  /* L'image fixe d'un objet 3D : la couche se pose sur la partie de la figure où l'image est dessinée (object-fit). */
+  function equiperO3d(fig) {
+    var img = fig.querySelector("img"); if (!img || fig.querySelector(":scope > .fr-reperes")) return;
+    fig.classList.add("fr-cadre");
+    var couche = D.createElement("div"); couche.className = "fr-reperes"; couche.setAttribute("aria-label", "Les numéros de l'image");
+    var bulle = D.createElement("p"); bulle.className = "fr-bulle"; bulle.setAttribute("role", "status"); bulle.hidden = true;
+    fig.appendChild(couche); fig.appendChild(bulle);
+    var aide = D.createElement("p"); aide.className = "fr-aide"; aide.hidden = true;
+    aide.textContent = "👆 Touche un numéro de l'image, son nom s'affiche.";
+    var apres = D.getElementById(fig.getAttribute("data-o3d-aide") || "") || fig;
+    apres.parentNode.insertBefore(aide, apres.nextSibling);
+    var ouvert = null, cle = "";
+    function fermer() { if (ouvert) ouvert.setAttribute("aria-expanded", "false"); ouvert = null; if (!bulle.hidden) bulle.hidden = true; }
+    function montrer(el, n) {
+      if (ouvert === el) { fermer(); return; }
+      fermer(); ouvert = el; el.setAttribute("aria-expanded", "true");
+      var t = nom(fig, n); bulle.textContent = n + (t ? " — " + t : ""); bulle.hidden = false;
+      var F = fig.getBoundingClientRect(), R = el.getBoundingClientRect();
+      placer(bulle, fig, R.left + R.width / 2 - F.left, R.top + R.height / 2 - F.top, R.width / 2);
+    }
+    function caler() {
+      var e = DONNEES[nomFichier(img.currentSrc || img.getAttribute("src"))], t = (e && e.taille) || [960, 676];
+      var W = fig.clientWidth, H = fig.clientHeight, k = Math.min(W / t[0], H / t[1]);
+      couche.style.width = (t[0] * k) + "px"; couche.style.height = (t[1] * k) + "px";
+      couche.style.left = ((W - t[0] * k) / 2) + "px"; couche.style.top = ((H - t[1] * k) / 2) + "px";
+      couche.style.right = couche.style.bottom = "auto";
+    }
+    function construire() {
+      var k = nomFichier(img.currentSrc || img.getAttribute("src"));
+      if (k === cle && couche.childNodes.length) { caler(); return; }
+      cle = k; fermer(); couche.innerHTML = "";
+      var e = DONNEES[k], t = (e && e.taille) || [960, 676];
+      ((e && e.reperes) || []).forEach(function (r) {
+        var b = D.createElement("button"); b.type = "button"; b.className = "fr-rep";
+        b.style.left = (r[1] / t[0] * 100).toFixed(2) + "%"; b.style.top = (r[2] / t[1] * 100).toFixed(2) + "%";
+        b.setAttribute("aria-expanded", "false");
+        b.setAttribute("aria-label", "Repère " + r[0] + (nom(fig, r[0]) ? " : " + nom(fig, r[0]) : ""));
+        b.addEventListener("click", function (ev) { ev.stopPropagation(); ev.preventDefault(); montrer(b, r[0]); });
+        couche.appendChild(b);
+      });
+      caler(); etat();
+    }
+    /* la vue qu'on fait tourner : ses pastilles deviennent des boutons */
+    function vivantes() {
+      [].slice.call(fig.querySelectorAll(".o3d-pastille:not([data-fr])")).forEach(function (p) {
+        var n = parseInt(p.textContent, 10); p.setAttribute("data-fr", "1");
+        p.removeAttribute("aria-hidden"); p.setAttribute("role", "button"); p.tabIndex = 0; p.setAttribute("aria-expanded", "false");
+        p.setAttribute("aria-label", "Repère " + n + (nom(fig, n) ? " : " + nom(fig, n) : ""));
+        p.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ev.stopPropagation(); montrer(p, n); } });
+      });
+    }
+    function etat() {
+      var fixe = !img.hidden; fig.classList.toggle("fr-arret", fixe);
+      aide.hidden = !(fixe ? couche.childNodes.length : fig.querySelector(".o3d-pastille"));
+      if (!fixe) fermer();
+      vivantes();
+    }
+    img.addEventListener("load", construire);
+    /* l'image cachée = la vue 3D ouverte ; des pastilles nouvelles = la vue vient de se monter (la bulle, elle, n'est
+       pas regardée : la regarder relancerait l'état à chaque nom affiché) */
+    if (window.MutationObserver) {
+      new MutationObserver(etat).observe(img, { attributes: true, attributeFilter: ["hidden"] });
+      new MutationObserver(function (ms) {
+        for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) {
+          var a = ms[i].addedNodes[j];
+          if (a.nodeType === 1 && (a.classList.contains("o3d-pastille") || (a.querySelector && a.querySelector(".o3d-pastille")))) { etat(); return; }
+        }
+      }).observe(fig, { childList: true, subtree: true });
+    }
+    /* Dans la vue qu'on tourne, les pastilles laissent passer le doigt (un glisser qui part d'un numéro tourne
+       l'objet) : un toucher sans glisser, lui, se lit ici, sur la pastille sous le doigt. */
+    var depart = null;
+    fig.addEventListener("pointerdown", function (ev) { depart = [ev.clientX, ev.clientY]; });
+    fig.addEventListener("click", function (ev) {
+      if (!img.hidden || (ev.target.closest && ev.target.closest(".fr-rep"))) return;
+      if (!depart || Math.abs(ev.clientX - depart[0]) + Math.abs(ev.clientY - depart[1]) > 8) { fermer(); return; }
+      var vu = null, best = 1e9;   /* la pastille la plus proche du doigt (deux peuvent se chevaucher) */
+      [].slice.call(fig.querySelectorAll(".o3d-pastille[data-fr]")).forEach(function (p) {
+        var R = p.getBoundingClientRect(), dx = ev.clientX - (R.left + R.width / 2), dy = ev.clientY - (R.top + R.height / 2);
+        var d = dx * dx + dy * dy, r = R.width / 2 + 8;
+        if (R.width && d < r * r && d < best) { best = d; vu = p; }
+      });
+      if (vu) { ev.stopPropagation(); montrer(vu, parseInt(vu.textContent, 10)); } else fermer();
+    });
+    D.addEventListener("click", function (ev) { if (ouvert && !fig.contains(ev.target)) fermer(); });
+    D.addEventListener("keydown", function (ev) { if (ev.key === "Escape") fermer(); });
+    window.addEventListener("resize", construire);
+    construire();
+  }
+  function tout() {
+    [].slice.call(D.querySelectorAll("video")).forEach(equiper);
+    [].slice.call(D.querySelectorAll("figure.o3d")).forEach(equiperO3d);
+  }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", tout); else tout();
+})();
+</script>
+<!-- film-reperes v1 : fin -->
 </body>
 </html>

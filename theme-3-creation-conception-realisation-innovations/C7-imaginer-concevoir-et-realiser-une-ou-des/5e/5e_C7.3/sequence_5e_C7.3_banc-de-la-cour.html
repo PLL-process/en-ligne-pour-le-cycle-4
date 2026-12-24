@@ -2774,6 +2774,402 @@ body.ms details.epingle{display:none!important}
 }
 @media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
+<!-- relief v3 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
+<style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,#050f24) !important;background: var(--text,#e4eaf5) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,#0a1b3d);color: var(--text,#e4eaf5);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,#173666);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
+<script>
+/*! relief.js — les mots en relief (skill mots-en-relief). SOURCE UNIQUE : posée dans les pages par
+   poser_relief.py, entre deux marqueurs. Ne pas la modifier dans une page.
+
+   Ce que fait ce script, et rien d'autre :
+     1. une notion (data-relief="n" avec data-def) se touche, se survole à la souris ou s'ouvre au clavier : sa
+        définition s'affiche près du mot ; une notion marquée data-relief-renvoi prend la définition de la même notion
+        ailleurs dans la page (un bloc écrit par un outil ne porte pas la définition : il renvoie) ;
+     2. un emplacement [data-relief-legende] reçoit la légende des formes que la page emploie ;
+     3. une zone [data-relief-cache] reçoit le bouton « Cacher les mots à retenir » (les notions deviennent des trous
+        que l'élève retrouve, puis touche pour vérifier).
+   Sans ce script, la page reste entière : les formes sont posées par la feuille de style seule.
+   Aucun réseau, aucun stockage, aucune dépendance ; fonctionne hors ligne et en file://. */
+(function () {
+  "use strict";
+  if (window.Relief) return;
+
+  var doc = document;
+  var NOTION = '[data-relief="n"]';
+  var NOTION_DEFINIE = '[data-relief="n"][data-def]';
+  var NOTION_OUVRABLE = NOTION_DEFINIE + ',[data-relief="n"][data-relief-renvoi]';
+  var SURVOL = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+  var COMMANDES = "a[href],button,label,summary,select,option,textarea,input";
+  var LEGENDE = [
+    ["n", "mot à retenir", "touche-le ou survole-le : sa définition s’ouvre"],
+    ["l", "donc", "un mot qui relie deux idées"],
+    ["v", "n’est pas", "attention, piège"],
+    ["c", "Compare", "ce que tu dois faire"]
+  ];
+  var fiche = null, parties = null, ouvertPar = null, popover = false, audio = null, attente = 0;
+  var parSurvol = false, minuterie = 0;
+
+  function cleDe(el) {
+    return (el.getAttribute("data-terme") || el.textContent).replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  /* la notion qui porte la définition : elle-même, ou la même notion ailleurs dans la page */
+  function sourceDe(el) {
+    if (el.hasAttribute("data-def")) return el;
+    if (!el.hasAttribute("data-relief-renvoi")) return null;
+    var cle = cleDe(el), liste = doc.querySelectorAll(NOTION_DEFINIE);
+    for (var i = 0; i < liste.length; i++) if (cleDe(liste[i]) === cle) return liste[i];
+    return null;
+  }
+  function annulerMinuterie() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = 0; }
+  }
+
+  function zoneEteinte(el) {
+    var z = el.closest("[data-relief-zone]");
+    return !!z && z.getAttribute("data-relief-zone") === "aucun";
+  }
+  function dansUneCommande(el) {
+    var c = el.parentElement && el.parentElement.closest(COMMANDES);
+    return !!c;
+  }
+  function estNatif(el) {
+    return el.tagName === "A" || el.tagName === "BUTTON";
+  }
+  function rendreTouchable(el) {
+    if (el.hasAttribute("data-relief-pret")) return;
+    el.setAttribute("data-relief-pret", "");
+    if (estNatif(el)) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+  }
+
+  /* ---------- 1. La définition au toucher ---------- */
+
+  function preparer(racine) {
+    var liste = racine.querySelectorAll ? racine.querySelectorAll(NOTION_OUVRABLE) : [];
+    for (var i = 0; i < liste.length; i++) {
+      var el = liste[i];
+      if (el.hasAttribute("data-relief-pret") || zoneEteinte(el) || dansUneCommande(el) || !sourceDe(el)) continue;
+      rendreTouchable(el);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function creer(nom, classe, texte) {
+    var el = doc.createElement(nom);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    return el;
+  }
+
+  function creerFiche() {
+    fiche = creer("div", "relief-fiche");
+    fiche.id = "relief-fiche";
+    fiche.setAttribute("role", "dialog");
+    fiche.setAttribute("tabindex", "-1");
+    parties = {
+      mot: creer("strong", "relief-fiche-mot"),
+      def: creer("p", "relief-fiche-def"),
+      ex: creer("p", "relief-fiche-ex"),
+      ecouter: creer("button", "relief-fiche-ecouter", "🔊 Écouter"),
+      fermer: creer("button", "relief-fiche-fermer", "✕")
+    };
+    parties.ecouter.type = "button";
+    parties.fermer.type = "button";
+    parties.fermer.setAttribute("aria-label", "Fermer la définition");
+    fiche.appendChild(parties.mot);
+    fiche.appendChild(parties.def);
+    fiche.appendChild(parties.ex);
+    fiche.appendChild(parties.ecouter);
+    fiche.appendChild(parties.fermer);
+    /* popover « manual » : la fiche passe au-dessus des barres fixes (mode mission), et c'est ce script qui décide
+       quand elle se ferme — un second toucher sur le même mot la referme au lieu de la rouvrir. */
+    popover = typeof fiche.showPopover === "function";
+    if (popover) fiche.setAttribute("popover", "manual");
+    parties.ecouter.addEventListener("click", ecouter);
+  }
+
+  function remplir(el) {
+    var source = sourceDe(el) || el;
+    var mot = el.getAttribute("data-terme") || source.getAttribute("data-terme") || el.textContent.replace(/\s+/g, " ").trim();
+    var ex = source.getAttribute("data-ex");
+    var son = source.getAttribute("data-audio");
+    parties.mot.textContent = mot;
+    parties.def.textContent = source.getAttribute("data-def");
+    parties.ex.textContent = "";
+    parties.ex.hidden = !ex;
+    if (ex) {
+      parties.ex.appendChild(creer("b", "", "Exemple : "));
+      parties.ex.appendChild(doc.createTextNode(ex));
+    }
+    parties.ecouter.hidden = !son;
+    parties.ecouter.setAttribute("data-src", son || "");
+    fiche.setAttribute("aria-label", "Définition : " + mot);
+  }
+
+  function ecouter() {
+    var src = parties.ecouter.getAttribute("data-src");
+    if (!src) return;
+    if (audio) { audio.pause(); audio = null; }
+    try {
+      audio = new Audio(src);
+      audio.addEventListener("error", function () { parties.ecouter.hidden = true; });
+      var lecture = audio.play();
+      if (lecture && lecture.catch) lecture.catch(function () { parties.ecouter.hidden = true; });
+    } catch (e) { parties.ecouter.hidden = true; }
+  }
+
+  function placer() {
+    attente = 0;
+    if (!ouvertPar || !fiche) return;
+    var r = ouvertPar.getBoundingClientRect();
+    var largeur = doc.documentElement.clientWidth, hauteur = window.innerHeight, marge = 8;
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > hauteur) { fermer(false); return; }
+    var fw = fiche.offsetWidth, fh = fiche.offsetHeight;
+    var x = Math.max(marge, Math.min(r.left, largeur - fw - marge));
+    var dessous = r.bottom + marge, dessus = r.top - fh - marge;
+    var y = (dessous + fh <= hauteur - marge || dessus < marge) ? dessous : dessus;
+    y = Math.max(marge, Math.min(y, hauteur - fh - marge));
+    fiche.style.left = Math.round(x) + "px";
+    fiche.style.top = Math.round(y) + "px";
+  }
+  function replacer() {
+    if (ouvertPar && !attente) attente = window.requestAnimationFrame(placer);
+  }
+
+  function ouvrir(el, auClavier) {
+    if (!fiche) creerFiche();
+    if (ouvertPar) fermer(false);
+    remplir(el);
+    /* dans un <dialog> ouvert en modal, le reste de la page est inerte : la fiche loge dans le dialogue */
+    var hote = el.closest("dialog[open]") || doc.body;
+    if (fiche.parentNode !== hote) hote.appendChild(fiche);
+    ouvertPar = el;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "true");
+    el.setAttribute("aria-controls", fiche.id);
+    fiche.classList.add("relief-ouverte");
+    if (popover) {
+      try { fiche.showPopover(); } catch (e) { popover = false; fiche.removeAttribute("popover"); }
+    }
+    placer();
+    if (auClavier) fiche.focus({ preventScroll: true });
+  }
+
+  function fermer(rendreLeFocus) {
+    annulerMinuterie();
+    if (!ouvertPar) return;
+    var el = ouvertPar;
+    ouvertPar = null;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "false");
+    if (audio) { audio.pause(); audio = null; }
+    fiche.classList.remove("relief-ouverte");
+    if (popover) { try { fiche.hidePopover(); } catch (e) { /* déjà fermée */ } }
+    if (rendreLeFocus && el.focus) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- 2. La légende ---------- */
+
+  function poserLegendes(racine) {
+    var places = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-legende]:not([data-relief-pret])") : [];
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      place.setAttribute("data-relief-pret", "");
+      var volet = creer("details", "relief-legende");
+      if (place.getAttribute("data-relief-legende") === "ouverte") volet.open = true;
+      volet.appendChild(creer("summary", "", "🔎 Les mots en relief"));
+      var liste = creer("ul");
+      for (var j = 0; j < LEGENDE.length; j++) {
+        var code = LEGENDE[j][0];
+        if (!doc.querySelector('[data-relief="' + code + '"]')) continue;
+        var ligne = creer("li");
+        var exemple = creer("span", "", LEGENDE[j][1]);
+        exemple.setAttribute("data-relief", code);
+        ligne.appendChild(exemple);
+        ligne.appendChild(creer("span", "", LEGENDE[j][2]));
+        liste.appendChild(ligne);
+      }
+      if (!liste.children.length) continue;
+      volet.appendChild(liste);
+      place.appendChild(volet);
+    }
+  }
+
+  /* ---------- 3. Les mots cachés ---------- */
+
+  function notionsDe(zone) {
+    return zone.querySelectorAll(NOTION);
+  }
+  function estCachee(el) {
+    return !!el.closest(".relief-masque") && !el.classList.contains("relief-revele");
+  }
+  function compter(zone) {
+    var mots = notionsDe(zone), trouves = 0;
+    for (var i = 0; i < mots.length; i++) if (mots[i].classList.contains("relief-revele")) trouves++;
+    var compte = zone.reliefBarre.querySelector(".relief-cache-compte");
+    if (!zone.classList.contains("relief-masque")) compte.textContent = "";
+    else if (trouves === mots.length) compte.textContent = "Tous les mots sont retrouvés : " + trouves + " sur " + mots.length + ".";
+    else compte.textContent = trouves + (trouves > 1 ? " mots retrouvés" : " mot retrouvé") + " sur " + mots.length;
+  }
+  function liberer(el) {
+    el.removeAttribute("aria-label");
+    if (el.hasAttribute("data-relief-prete")) {
+      el.removeAttribute("data-relief-prete");
+      el.removeAttribute("data-relief-pret");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("role");
+      if (el.hasAttribute("data-def") && el.parentNode) preparer(el.parentNode);
+    }
+  }
+  function basculer(zone) {
+    var cacher = !zone.classList.contains("relief-masque");
+    var mots = notionsDe(zone), barre = zone.reliefBarre;
+    if (ouvertPar) fermer(false);
+    zone.classList.toggle("relief-masque", cacher);
+    for (var i = 0; i < mots.length; i++) {
+      var el = mots[i];
+      el.classList.remove("relief-revele");
+      if (cacher) {
+        if (!el.hasAttribute("data-relief-pret") && !dansUneCommande(el)) {
+          rendreTouchable(el);
+          el.setAttribute("data-relief-prete", "");
+        }
+        el.setAttribute("aria-label", "mot caché");
+      } else liberer(el);
+    }
+    var bouton = barre.querySelector(".relief-cache-bouton");
+    bouton.textContent = cacher ? "👁 Montrer tous les mots" : "🙈 Cacher les mots à retenir";
+    bouton.setAttribute("aria-pressed", cacher ? "true" : "false");
+    barre.querySelector(".relief-cache-aide").hidden = !cacher;
+    compter(zone);
+  }
+  function reveler(el) {
+    var zone = el.closest(".relief-masque");
+    el.classList.add("relief-revele");
+    liberer(el);
+    if (zone && zone.reliefBarre) compter(zone);
+  }
+  function poserCaches(racine) {
+    var zones = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-cache]:not([data-relief-pret])") : [];
+    for (var i = 0; i < zones.length; i++) {
+      var zone = zones[i];
+      if (!notionsDe(zone).length || zoneEteinte(zone) || !zone.parentNode) continue;
+      zone.setAttribute("data-relief-pret", "");
+      var barre = creer("div", "relief-cache-barre");
+      var bouton = creer("button", "relief-cache-bouton", "🙈 Cacher les mots à retenir");
+      bouton.type = "button";
+      bouton.setAttribute("aria-pressed", "false");
+      var compte = creer("span", "relief-cache-compte");
+      compte.setAttribute("aria-live", "polite");
+      var aide = creer("p", "relief-cache-aide",
+        "Retrouve chaque mot dans ta tête, ou écris-le sur une feuille de brouillon. Puis touche le trou pour vérifier.");
+      aide.hidden = true;
+      barre.appendChild(bouton);
+      barre.appendChild(compte);
+      barre.appendChild(aide);
+      zone.parentNode.insertBefore(barre, zone);
+      zone.reliefBarre = barre;
+      bouton.addEventListener("click", basculer.bind(null, zone));
+    }
+  }
+
+  /* ---------- Écoutes : une seule de chaque, pour toute la page (un écran recopié par le mode mission marche aussi) ---------- */
+
+  doc.addEventListener("click", function (e) {
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    var notion = cible.closest(NOTION);
+    if (notion && estCachee(notion)) { e.preventDefault(); reveler(notion); return; }
+    if (fiche && fiche.contains(cible)) {
+      if (cible.closest(".relief-fiche-fermer")) fermer(true);
+      return;
+    }
+    if (notion && notion.hasAttribute("data-relief-pret") && !zoneEteinte(notion) && sourceDe(notion)) {
+      e.preventDefault(); /* un lien vers le lexique reste le repli sans script ; avec le script, la fiche suffit */
+      annulerMinuterie();
+      /* ouverte par le survol : le clic la garde ouverte (elle ne se fermera plus quand la souris s'éloigne) */
+      if (ouvertPar === notion && parSurvol) { parSurvol = false; return; }
+      if (ouvertPar === notion) fermer(false); else ouvrir(notion, false);
+      return;
+    }
+    if (ouvertPar) fermer(false);
+  });
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ouvertPar) { fermer(true); return; }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var cible = e.target;
+    if (!cible || !cible.matches || !cible.matches(NOTION) || estNatif(cible)) return;
+    if (estCachee(cible)) { e.preventDefault(); reveler(cible); return; }
+    if (!cible.hasAttribute("data-relief-pret") || !sourceDe(cible)) return;
+    e.preventDefault();
+    annulerMinuterie();
+    if (ouvertPar === cible && !parSurvol) fermer(true); else { ouvrir(cible, true); parSurvol = false; }
+  });
+
+  /* À la souris seulement (un écran tactile n'a pas de survol) : la définition s'ouvre quand le pointeur s'arrête sur
+     le mot, et se referme quand il le quitte — sauf s'il passe sur la fiche, ou si un clic l'a gardée ouverte. */
+  doc.addEventListener("mouseover", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    if (fiche && fiche.contains(cible)) { annulerMinuterie(); return; }
+    var notion = cible.closest(NOTION);
+    if (!notion || !notion.hasAttribute("data-relief-pret") || zoneEteinte(notion) || estCachee(notion) || !sourceDe(notion)) return;
+    annulerMinuterie();
+    if (ouvertPar === notion) return;
+    if (ouvertPar && !parSurvol) return; /* une fiche gardée ouverte par un clic ne se remplace pas au passage */
+    minuterie = setTimeout(function () {
+      minuterie = 0;
+      if (ouvertPar && !parSurvol) return;
+      ouvrir(notion, false);
+      parSurvol = true;
+    }, 180);
+  });
+  doc.addEventListener("mouseout", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target, vers = e.relatedTarget;
+    if (!cible || !cible.closest) return;
+    if (!cible.closest(NOTION) && !(fiche && fiche.contains(cible))) return;
+    if (vers && ((fiche && fiche.contains(vers)) || (ouvertPar && ouvertPar.contains(vers)))) return;
+    annulerMinuterie();
+    if (ouvertPar && parSurvol) minuterie = setTimeout(function () { minuterie = 0; if (parSurvol) fermer(false); }, 260);
+  });
+
+  window.addEventListener("scroll", replacer, true);
+  window.addEventListener("resize", replacer);
+
+  function appliquer(racine) {
+    racine = racine || doc;
+    preparer(racine);
+    poserLegendes(racine);
+    poserCaches(racine);
+  }
+
+  function demarrer() {
+    appliquer(doc);
+    /* ce qu'un autre script ajoute plus tard (écran de mission recopié, correction dépliée) est préparé à son tour */
+    if (window.MutationObserver && doc.body) {
+      new MutationObserver(function (lots) {
+        for (var i = 0; i < lots.length; i++) {
+          var ajouts = lots[i].addedNodes;
+          for (var j = 0; j < ajouts.length; j++) {
+            var noeud = ajouts[j];
+            if (noeud.nodeType !== 1 || noeud === fiche || (fiche && fiche.contains(noeud))) continue;
+            if (noeud.matches && noeud.matches(NOTION_DEFINIE)) preparer(noeud.parentNode || doc);
+            appliquer(noeud);
+          }
+        }
+      }).observe(doc.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.Relief = { version: "2", appliquer: appliquer, fermer: function () { fermer(false); } };
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+})();
+</script>
+<!-- relief : fin -->
 </head>
 <body>
 
@@ -2785,12 +3181,12 @@ body.ms details.epingle{display:none!important}
 
 <div class="toolbar">
   <button class="btn" id="btnPrint" type="button">🖨 Imprimer / PDF</button>
-  <button class="btn ghost" id="btnReset" type="button" title="Effacer définitivement tes réponses enregistrées dans ce navigateur. Un second clic te sera demandé.">🗑 Effacer ma sauvegarde</button>
+  <button class="btn ghost" id="btnReset" type="button" title="Effacer définitivement tes réponses enregistrées dans ce navigateur. Un second clic te sera demandé.">🗑 Tout effacer</button>
 
   <button class="btn ghost" id="btnEssentiel" type="button" aria-pressed="false" title="Masquer les corrections et les compléments, pour ne garder que les consignes et les exercices. Un second clic ramène tout.">🎯 Mode essentiel : OFF</button>
 </div>
 
-<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>
+<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>
 <!-- Règle d'or n°311 : l'ouverture, complète à la séance 1, se replie dans ce volet à partir de la séance 2 (jamais supprimée). -->
 <details class="rappel-ouverture" id="ouverture" open>
 <summary>📖 Rappel : la situation et ton hypothèse</summary>
@@ -2818,6 +3214,7 @@ body.ms details.epingle{display:none!important}
     <br>Après chaque exercice, compare avec la correction.</li>
   </ul>
 </section>
+<div data-relief-legende></div>
 <!-- n°298 amendée (07/11/2026) : le référentiel revient, replié, copie du bloc referentiel-eleve de la synthèse professeur -->
 <details class="referentiel-replie">
   <summary>🎯 Ce que dit le programme</summary>
@@ -2849,7 +3246,7 @@ body.ms details.epingle{display:none!important}
       <p class="rattrapage">→ pas encore sûr·e ? <a href="../../../../theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/5e/5e_C3.1/Synthèses/synthese_eleve_5e_C3.1-C3.4.html#partie-4">relis la partie 4 de la synthèse 5e_C3.1 à C3.4, « Choisir »</a> — c'est la séquence 5e_C3.1 qui la travaille, si tu l'as suivie</p>
     </li>
   </ul>
-  <p class="change"><b>Dans cette séquence&nbsp;:</b> on te demande de <em>choisir</em> un matériau. <br>Six matériaux sont proposés, avec leurs caractéristiques mesurées, et il faut en retenir un pour le banc de la cour. <br>Nommer un matériau et le choisir ne sont pas le même travail : le second oblige à dire <b>pour quoi faire</b>.</p>
+  <p class="change"><b>Dans cette séquence&nbsp;:</b> on te demande de <em>choisir</em> un matériau. <br>Six matériaux sont proposés, avec leurs caractéristiques mesurées, et il faut en retenir un pour le banc de la cour. <br>Nommer un matériau et le choisir ne sont pas le même travail : le second oblige à dire pour quoi faire.</p>
   <p class="filet">Un mot à garder en tête : le meilleur matériau n'existe pas ; le meilleur pour cet objet-là, dans cet endroit-là, existe.</p>
 </section>
 
@@ -2857,9 +3254,9 @@ body.ms details.epingle{display:none!important}
   <h2>📖 Situation déclenchante</h2>
   <div class="declencheur"><p>La cour du collège n'a que trois bancs pour six cents élèves. <br>Le conseil de
 vie collégienne (les élèves élus qui portent les idées de tous) en a demandé quatre de plus, et l'intendance (le service qui gère le budget du collège) a débloqué le budget. <br>Reste à dire
-<b>en quoi</b> on les fait.</p>
+en quoi on les fait.</p>
 <p>Le fournisseur propose six matériaux, tous disponibles, tous avec leurs caractéristiques.
-<b>Aucun n'est mauvais.</b><br>Et pourtant quatre d'entre eux ne peuvent pas être retenus pour
+<b data-relief="v">Aucun n'est mauvais.</b><br>Et pourtant quatre d'entre eux ne peuvent pas être retenus pour
 <em>ce</em> banc, dans <em>cette</em> cour, en Martinique.</p></div>
   <figure class="situation-photo">
     <img src="Images/situation_cour_trois_bancs.png" width="1536" height="1024" loading="lazy"
@@ -2888,7 +3285,7 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
     pas un banc.</p>
     <p><b>Le sel.</b> Le collège est à 900 m de la mer, et les alizés soufflent toute l'année. <br>L'air porte du sel jusque dans les terres : c'est ce qu'on appelle le <b>brouillard salin</b>,
     et il attaque les métaux et les fixations bien plus vite qu'en métropole.</p>
-    <p><b>Les catalogues de fournisseurs ne disent presque jamais ces deux choses-là.</b><br>Ils
+    <p>Les catalogues de fournisseurs ne disent presque jamais ces deux choses-là.<br>Ils
     donnent une durée de vie « en usage extérieur » calculée sous un climat tempéré. <br>C'est à
     celui qui choisit de savoir où l'objet va vivre.</p>
   </div>
@@ -2901,7 +3298,7 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
     <li><b>🅰 Avec des échantillons</b> — six chutes de matériau posées sur la table, un
       thermomètre infrarouge et une heure de plein soleil. <br>Les températures relevées remplacent
       alors celles du banc : ce sont elles qui font foi.</li>
-    <li><b>🅱 Avec le banc de cette page</b> — hors ligne, sans rien installer. <br>Il permet ce que la table ne permet pas : <b>retirer une exigence</b> et voir le résultat changer.</li>
+    <li><b>🅱 Avec le banc de cette page</b> — hors ligne, sans rien installer. <br>Il permet ce que la table ne permet pas : retirer une exigence et voir le résultat changer.</li>
     <li><b>🅲 Sans écran (débranché)</b> — six fiches cartonnées, une par matériau, et cinq
       bandes d'exigences qu'on pose ou qu'on retire. Le raisonnement est identique.</li>
   </ul>
@@ -2912,7 +3309,7 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
      « Avant de commencer » ; « Voir où j'en suis » renvoie aux rattrapages de ces lignes. -->
 <section class="card" id="billet" aria-labelledby="billet-t">
   <h2 id="billet-t">🎫 Billet d'entrée — trois questions, sans note</h2>
-  <p class="billet-intro">Une question par ligne du bloc « Avant de commencer ». <br><b>Elles ne sont pas notées et ne comptent pas dans ta progression</b> : elles te disent quoi relire avant de te lancer. <br>« Je ne sais pas encore » est une réponse utile.</p>
+  <p class="billet-intro">Une question par ligne du bloc « Avant de commencer ». <br>Elles ne sont pas notées et ne comptent pas dans ta progression : elles te disent quoi relire avant de te lancer. <br>« Je ne sais pas encore » est une réponse utile.</p>
   <fieldset class="qcm-groupe" id="be_1" data-melange="1">
       <legend>Un aimant attire une cuillère. En quoi est-elle ?</legend>
       <div class="qcm-option"><input type="radio" name="be_1" id="be_1__1" value="métal"><label for="be_1__1">métal</label></div>
@@ -2968,12 +3365,18 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
     return li ? li.querySelector(".rattrapage a") : null;
   }
   function bilan(){
-    var fb = document.getElementById("fbBillet"), ok = 0, manque = [];
+    var fb = document.getElementById("fbBillet"), ok = 0, manque = [], repondu = 0;
     for(var i = 1; i <= BONNES.length; i++){
       var r = document.querySelector('#billet input[name="be_' + i + '"]:checked');
+      if(r) repondu++;
       if(r && r.value === BONNES[i - 1]) ok++; else manque.push(i);
     }
     fb.textContent = "";
+    if(repondu !== BONNES.length){
+      fb.className = "billet-retour warn";
+      fb.textContent = repondu + " / " + BONNES.length + " questions répondues. Réponds à tout avant de consulter ton bilan. Aucun diagnostic pour l'instant.";
+      return;
+    }
     var tete = document.createElement("p");
     var n = BONNES.length;
     tete.innerHTML = "<b>" + ok + " / " + n + "</b> — " + (ok === n
@@ -2997,6 +3400,11 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
     fb.className = "billet-retour " + (ok === n ? "ok" : ok ? "warn" : "ko");
   }
   document.getElementById("btnBillet").addEventListener("click", bilan);
+  document.getElementById("billet").addEventListener("change", function(e){
+    if(!e.target.matches('input[type="radio"]')) return;
+    var fb = document.getElementById("fbBillet");
+    fb.textContent = ""; fb.className = "billet-retour";
+  });
   window.addEventListener("load", function(){
     if(document.querySelectorAll("#billet input[type=radio]:checked").length === BONNES.length) bilan();
   });
@@ -3032,10 +3440,10 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
 <section class="outil-commun" id="outilBanc" aria-label="Le banc des matériaux">
 <div id="etabli">
   <div class="bancm">
-    <p style="font-size:.92em;color:var(--sub);margin:0 0 8px"><b>Le banc des matériaux : six candidats, cinq exigences. Le banc n'attribue aucune note — il élimine, et il dit sur quel critère.</b></p>
+    <p style="font-size:.92em;color:var(--sub);margin:0 0 8px">Le banc des matériaux : six candidats, cinq exigences. Le banc n'attribue aucune note — il élimine, et il dit sur quel critère.</p>
 
     <p style="font-size:.9em;color:var(--sub);margin:8px 0 2px">Les exigences du cahier des
-    charges. Décoche pour <b>retirer</b> un critère, ou change un seuil.</p>
+    charges. Décoche pour retirer un critère, ou change un seuil.</p>
     <table class="exig">
       <tr><td></td><th>Critère</th><th>Sens</th><th>Seuil</th><th>Pourquoi ce seuil</th></tr>
       <tr id="ex_sigma"><td class="ck"><input type="checkbox" id="on_sigma" checked aria-label="Résistance"></td><td>Résistance</td><td>au moins</td><td class="sv"><input type="text" inputmode="decimal" id="sv_sigma" value="25" aria-label="Seuil de Résistance"></td><td class="pq">trois élèves assis au milieu, soit 2 000 N (newtons) sur 1,60 m</td></tr>
@@ -3067,7 +3475,7 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
 
 <section class="card" id="act0">
   <h2>📋 Activité 0 — Ce que chaque caractéristique dit ⏱ ~15 min</h2>
-  <p>Un matériau n'est pas « bon » ou « mauvais » : il a des <b>caractéristiques</b>,
+  <p>Un matériau n'est pas « bon » ou « mauvais » : il a des <b data-relief="n" data-def="Ce qu&#x27;on mesure d&#x27;un matériau. En anglais : property." data-terme="caractéristique">caractéristiques</b>,
   et chacune répond à une question précise. <br>Avant de choisir, il faut savoir quelle question
   chacune répond.</p>
   <div class="exo">
@@ -3226,7 +3634,7 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
 </section>
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Pour l'assise d'un banc&nbsp;: l'acier coûte 1,90&nbsp;€ le kilo, le teck 14&nbsp;€ le kilo.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -3255,7 +3663,7 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
   de compter, et le tri recommence. Fais les deux essais du tableau, dans l'ordre, en remettant
   tout entre chaque (le bouton ↺ le fait).</p>
   <p>Pour chacun des deux essais, clique sur <b>Évaluer les candidats</b> après avoir réglé le banc. Garde les seuils habituels pour ne changer que l’effet des exigences décochées.</p>
-  <p>Relève <b>deux chiffres à chaque fois</b> : le nombre de matériaux retenus, et la jauge
+  <p>Relève deux chiffres à chaque fois : le nombre de matériaux retenus, et la jauge
   <b>« le moins cher des retenus »</b>. <br>Ce sont deux questions différentes, et elles ne répondent
   pas ensemble.</p>    <p style="font-size:.92em;color:var(--sub);margin:8px 0"><a class="lien-outil" data-outil-ici href="#etabli">Retrouve le banc dans cette activité</a> : il conserve tes exigences.</p>
 
@@ -3352,7 +3760,7 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
 </fieldset>
     <p><b>3.</b> Écris en deux phrases lequel tu retiens, et le critère qui t'a fait trancher.</p>
     <textarea aria-label="Je retiens … parce que …" id="a3j" rows="3" placeholder="Je retiens … parce que …"></textarea>
-<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Je retiens … (le pin traité / le teck). »</li><li>« Le critère qui m'a fait trancher : … (le prix sur 15 ans / la durée de vie / la provenance). »</li><li>« Avec ce critère, l'autre matériau perd parce que … »</li></ul></details>
+<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est le même : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Je retiens … (le pin traité / le teck). »</li><li>« Le critère qui m'a fait trancher : … (le prix sur 15 ans / la durée de vie / la provenance). »</li><li>« Avec ce critère, l'autre matériau perd parce que … »</li></ul></details>
     <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
     <div class="feedback" id="fb3"></div>
     <details class="correction"><summary>📖 Correction</summary>
@@ -3399,10 +3807,10 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
   <h2>🔄 REFAIRE — Réinvestissement ⏱ ~7 min</h2>
 <p>Le même collège veut maintenant <b>une table de pique-nique</b> pour le même
   endroit. <br>Mêmes six matériaux, même cour, même climat. <br>Deux exigences changent&nbsp;: <br>① le plateau reçoit des repas (il doit se nettoyer et ne rien relâcher)&nbsp;; <br>② la table ne se déplace jamais.</p>
-  <p>Écris : <b>quelle exigence tu retires</b>, <b>laquelle tu ajoutes</b>, et si cela change le
+  <p>Écris : <b>quelle exigence tu retires</b>, laquelle tu ajoutes, et si cela change le
   matériau retenu.</p>
   <textarea aria-label="Je choisirais … parce que …" id="reinv" rows="4" placeholder="Je choisirais … parce que …"></textarea>
-<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Pour la table, je retire l'exigence « … », parce qu'une table qui ne se déplace jamais … »</li><li>« J'ajoute l'exigence « … », parce que le plateau reçoit des repas. »</li><li>« Le matériau retenu change / ne change pas : …, parce que … »</li></ul></details>
+<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est le même : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Pour la table, je retire l'exigence « … », parce qu'une table qui ne se déplace jamais … »</li><li>« J'ajoute l'exigence « … », parce que le plateau reçoit des repas. »</li><li>« Le matériau retenu change / ne change pas : …, parce que … »</li></ul></details>
   <button class="btn check" data-check="4" type="button">✅ Vérifier le réinvestissement</button>
   <div class="feedback" id="fb4"></div>
   <details class="correction"><summary>📖 Correction</summary><div>
@@ -3426,7 +3834,7 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
   <h2>📝 Synthèse — à retenir</h2>
   <ul>
     <li><b>Un matériau n'est ni bon ni mauvais.</b><br>Il a des caractéristiques mesurées, et c'est
-      le <b>cahier des charges</b> qui décide lesquelles comptent. <br>Le meilleur matériau n'existe
+      le <b data-relief="n" data-def="Les exigences de l&#x27;objet. En anglais : specifications.">cahier des charges</b> qui décide lesquelles comptent. <br>Le meilleur matériau n'existe
       pas ; le meilleur pour cet objet-là, dans cet endroit-là, existe.</li>
     <li><b>Un seuil n'est pas une note.</b><br>On ne fait pas la moyenne des critères : chaque
       exigence se passe ou ne se passe pas. <br>L'acier est premier sur la résistance et recalé
@@ -3434,8 +3842,8 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
     <li><b>Un prix au kilogramme n'est pas un prix.</b><br>Il faut le multiplier par la masse de la
       pièce — et la masse dépend de la masse volumique du matériau. <br>1,90 €/kg d'acier donne une
       assise à 334 € ; 14 €/kg de teck en donne une à 204 €.</li>
-    <li><b>Retirer une exigence fait toujours entrer quelqu'un — pas toujours baisser le prix.</b><br>Retirer « température au soleil » fait entrer le PVC, à 109,76 €. <br>Le moins cher ne change pas : c'est toujours le pin traité, à 46,82 €. <br><b>On compare au moins cher de ceux qui passent
-      déjà</b>, jamais au plus cher.</li>
+    <li><b>Retirer une exigence fait toujours entrer quelqu'un — pas toujours baisser le prix.</b><br>Retirer « température au soleil » fait entrer le PVC, à 109,76 €. <br>Le moins cher ne change pas : c'est toujours le pin traité, à 46,82 €. <br>On compare au moins cher de ceux qui passent
+      déjà, jamais au plus cher.</li>
     <li><b>Et il faut se demander à chaque fois ce que l'exigence protégeait.</b><br>Ici,
       « température au soleil » protégeait l'usage même de l'objet : un banc où l'on ne peut pas
       s'asseoir à midi ne sert pas.</li>
@@ -3503,14 +3911,14 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
   <p><a class="lien-outil" data-outil-ici href="#etabli">Ouvre ici le banc des matériaux</a>.</p>
   <p>Sur le banc, essaie de faire retenir le <b>béton</b>. Combien d'exigences faut-il retirer ou
   assouplir pour y arriver ?</p>
-  <p>Puis regarde ce qu'il reste du cahier des charges quand tu as fini. <br><b>Un cahier des charges
-  qu'on assouplit jusqu'à ce qu'un matériau passe n'est plus un cahier des charges</b> : c'est
+  <p>Puis regarde ce qu'il reste du cahier des charges quand tu as fini. <br>Un cahier des charges
+  qu'on assouplit jusqu'à ce qu'un matériau passe n'est plus un cahier des charges : c'est
   une justification écrite après coup. <br>Écris en une phrase comment on reconnaît qu'on vient de
   faire ça.</p>
 
   <p><label for="bonusRep"><b>✍ Ma réponse au Bonus</b> (facultatif — enregistrée avec ton travail) :</label></p>
   <textarea id="bonusRep" data-save rows="4" placeholder="Le défi que j'ai choisi, et ce que j'ai trouvé…"></textarea>
-<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Pour faire retenir le béton, j'ai dû retirer ou assouplir … exigences : … »</li><li>« Il reste du cahier des charges : … »</li><li>« On reconnaît qu'on vient de faire ça quand on change l'exigence pour que … passe, au lieu de … »</li></ul></details>
+<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est le même : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Pour faire retenir le béton, j'ai dû retirer ou assouplir … exigences : … »</li><li>« Il reste du cahier des charges : … »</li><li>« On reconnaît qu'on vient de faire ça quand on change l'exigence pour que … passe, au lieu de … »</li></ul></details>
   <details class="correction"><summary>✅ Corrigé du Bonus — faire retenir le béton</summary><div>
     <p><b>Il faut toucher à trois exigences sur cinq.</b><br>Le béton passe déjà la tenue au soleil (30 ans pour 8 demandés) et la
     tenue au sel (4 sur 5 pour 3 demandés). <br>Il échoue sur les trois autres : sa résistance est de 5 MPa (mégapascals) pour 25
@@ -3540,7 +3948,7 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
   <textarea aria-label="Ce que je sais faire maintenant, et ce qui me résiste encore…" id="bilan" rows="3" placeholder="Ce que je sais faire maintenant, et ce qui me résiste encore…"></textarea>
     <label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label>
     <textarea id="bilanFlou" data-flou rows="2" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
-<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Au départ, pour choisir un matériau, je regardais d'abord … . »</li><li>« Maintenant je pars de … (le cahier des charges / l'endroit où ira l'objet), parce que … »</li><li>« Ce qui me résiste encore : … »</li></ul></details>
+<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est le même : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Au départ, pour choisir un matériau, je regardais d'abord … . »</li><li>« Maintenant je pars de … (le cahier des charges / l'endroit où ira l'objet), parce que … »</li><li>« Ce qui me résiste encore : … »</li></ul></details>
   <p style="margin-top:12px"><b>Comment j'ai travaillé :</b> <label for="bilanMeta">où as-tu hésité en lisant le tableau du banc, et qu'est-ce qui t'a surpris quand tu as retiré une exigence ?</label></p>
   <input id="bilanMeta" placeholder="J'ai hésité sur… / ce qui m'a surpris, c'est…">
   <p style="margin-top:12px"><b>Je me positionne sur 5e_C7.3 :</b></p>

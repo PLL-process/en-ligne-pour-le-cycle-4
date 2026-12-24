@@ -85,6 +85,10 @@
 | 392 | 🔑 Les numéros d'un film — et d'un objet 3D — se touchent : image numérotée, toucher un numéro affiche le nom de la pièce (clé de voûte pédagogique 14) | Pascal (20/12/2026 : « toucher les numéros du film et on a sa désignation », « créer ce skill et une clef de voûte », « rendre cela possible dans les anciennes vidéos » ; puis « Les numéros des objets en 3D aussi doivent être pareillement nomenclaturés », « Partout ») ; écrite par Claude | ✅ En vigueur — `_outils/film_reperes/` (moteur, positions, détecteur, poseur), `_outils/controle_film_reperes.py` (R1-R3) ; skill `film-reperes-touchables` ; 9 affiches de films et 18 affiches d'objets 3D (9 objets, image fixe et vue qu'on tourne), 14 pages |
 | 393 | Un algorigramme suit la norme ISO 5807, de la 5e à la 3e : ovale = début ou fin ; parallélogramme = ce qui entre (lire un capteur) ou ce qui sort (allumer, afficher, envoyer) ; rectangle = ce que la carte fait en elle-même (calculer, compter, attendre) ou le geste d'une personne ; losange = une question | Pascal (22/12/2026 : « on harmonise tout sur la norme ») — mise en œuvre Claude | ✅ En vigueur depuis le 22/12/2026 — contrôle `_outils/controle_symboles_algorigramme.py` |
 | 394 | 🔑 La correction démontre sa réponse comme un exercice de maths bien corrigé ; toute manipulation d'un logiciel ou d'un site est guidée geste par geste, captures à l'appui ; le tout est vulgarisé (clé de voûte pédagogique 15) | Pascal (22/12/2026 : « les corrections doivent justifier la réponse », « on demande d'entrer des IP, sans donner la méthode », « compris par tous facilement », « On doit établir pour ces trois points une clef de voûte », « valable pour n'importe quel logiciel ou site comme Vittascience ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — `_outils/demonstration/` (poseur, style, registre), `_outils/controle_correction_demontree.py` (D1 à D5, ne peut que baisser), skill `correction-demontree` ; amende la n°389, point 6 (cadre jaune posé par la page) ; pilotes `5e_C4.7`, `4e_C4.7`, `3e_C4.8` |
+| 395 | 🔑 Le losange pose une question ; ses branches donnent les réponses (clé de voûte 16) | Pascal (23/12/2026) — Sentinelle | ✅ Convention didactique, contrôle `_outils/controle_questions_losanges.py` ; pilotes #1531/#1532 |
+| 396 | Une manipulation se réalise seul ou à plusieurs ; les groupes organisent librement leur coopération | Pascal (23/12/2026 : « l’élève peut être amené à travailler seul ») — Sentinelle | ✅ Règle d’or, complément clés 4 et 7 ; `_outils/poser_roles.py` ; consignes, voix et guides alignés |
+| 397 | 🔑 Un film sur un objet le montre en train de fonctionner : une cause, puis son effet ; une pièce n'est nommée qu'au moment où elle agit ; l'image est réaliste, et la page dit qu'elle est calculée (clé de voûte 17) | Pascal (23/12/2026 : « il faudrait absolument montrer comment l'objet fonctionne », « ma référence sont les chaînes scientifiques américaines comme Discovery », « je m'attendais à un film réaliste ») ; écrite par Claude | ✅ En vigueur — `_outils/film_3d/` (chaîne, crédits, `poser.py --verifier`), `_ressources-communes/film3d/` (lecteur), skill `film-3d-comment-ca-marche` ; dix-huit films publiés au 24/12/2026 ; la même exigence de réalisme vaut depuis ce jour pour les objets à tourner (`_outils/objet3d/realiste/`, neuf objets, skill `threejs-objet-3d-pedagogique`) |
+| 398 | Un mot en relief dit pourquoi il l'est : peu de mots, quatre fonctions, une forme par fonction | Pascal (23/12/2026 : « Il choisit peu de mots », « Il donne une fonction à chaque relief, avec une forme distincte en plus de la couleur » ; 24/12/2026 : « Oui pour le skill c'est validé ») ; écrite par Claude | 🧪 En essai (n°147) — `_outils/relief/` (`relief.css`, `relief.js`, `poser_relief.py`, `controle_relief.py`, `proposer_relief.py` ; bancs 35 et 32 cas), skill `mots-en-relief` ; départ : 19 170 gras sans fonction dite dans 60 séquences (10,1 % des mots), 0 relief codé ; audit `docs/audits/audit_relief_2026-12-24.md`, suivi `docs/chantiers/SUIVI_RELIEF.md` ; pilote `3e_C9.1` |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -47856,3 +47860,904 @@ lisent les réponses, pas la place des cases ; et je n'avais regardé que la que
 **La réparation.** Le moteur ne touche plus un dessin sur lequel des cases sont posées, un schéma à compléter ni un tableau.
 `controle_schema_chaque_question.mjs` refuse maintenant (type C) deux blocs qui se recouvrent ou une case sortie de son dessin : 20 refus sur `main`,
 0 ici. Le banc (10 / 10) échoue avec l'ancien moteur.
+
+
+### 23/12/2026 — Sentinelle : jardin 4e, les étiquettes des losanges se lisent comme des questions (pilote n°395)
+
+Pascal (10 h 44–46) valide la convention didactique : dans un algorigramme élève, un test binaire est une question fermée, même pour les distracteurs (pas de ponctuation-indice). La norme ISO 5807:1985 §9.2.2.4 exige l'évaluation d'une condition, pas la ponctuation ; la convention retenue est une exigence pédagogique supplémentaire. Ici : six étiquettes de A/B reçoivent toutes « ? » et le titre indicatif du rectangle C devient « Traitement ». Les neuf valeurs techniques, data-sac, clés, seuils, branches, réponses et sauvegardes restent inchangés. Source testée après rebase sur #1530 : avant 6/6 étiquettes sans interrogation, après 6/6 avec interrogation, C garde trois actions sans interrogation. Chrome réel avant publication : trois propositions visibles pour chaque losange, texte posé correct dans les cases, valeurs internes inchangées, banc natif « Sur les 13 cas limites, ton algorigramme fait ce que demande le cahier des charges ». Les sept substitutions sont strictement réversibles ; pas de moteur ni audio changé. Nouvelle clé officielle en lot transversal distinct conformément à la décision n°5.
+
+
+### 23/12/2026 — Sentinelle : atelier Toulouse, les tests sont des questions et le poste reste sous les yeux (n°395 / n°331)
+
+Sur 23 libellés de test repérés dans l'atelier des neuf situations, deux distracteurs génériques (« Emprunter toujours Oui/Non ») étaient des ordres et pouvaient être éliminés sur la forme. Ils deviennent les conditions explicites « 1 = 1 ? » et « 1 = 0 ? », en préservant les ids force-yes/force-no et leurs fonctions constantes. Chrome : avec le radar à 89 km/h le premier suit Oui, à 91 le second suit Non ; le véritable test > 90 suit Non à 90 et Oui à 91. Aucun nouveau type de test ni changement du code évalué.
+
+Autre anomalie reproduite en Chrome sur Pages après #1530 : Mission écran 1 ne montrait que l'introduction et le sélecteur, sans algorigramme, tableau, jumeau ou Vérifier. Un conteneur local de type section réunit exactement leur poste de travail et donne un titre stable à l'écran ; aucune classe moteur commune, aucun fichier de données changé. Après : 9/9 situations visibles avec dessin, tableau, jumeau et Vérifier ; sens inverse affiché, Bonus sur son écran, retour conserve la situation. Le profil iframe 390 (neutralisation de la garde iframe uniquement pour recette) montre un document 375/375 et un cadre de schéma 324 px défilant intérieurement, sans élargir la page. Contrôle avant/après des branches et navigation réalisé en Chrome prévisualisation ; les essais réels industriels ne sont pas revendiqués.
+
+
+## 2026-12-23 — Règle d'or n°395 (clé de voûte 16) : le losange pose une question, ses branches donnent les réponses (Sentinelle, décision de Pascal)
+
+**La clé.** Dans les algorigrammes pédagogiques de cycle 4, tout test binaire s'écrit sous forme interrogative explicite, terminée par « ? », dans le dessin comme dans toutes les propositions de la réserve, y compris les distracteurs. Le losange ne contient pas une action ; Oui/Non ou Vrai/Faux nomment les sorties. La ponctuation ne doit pas trahir la réponse. Les actions sont des verbes, les cases vierges restent à compléter, et les sujets officiels, syntaxes du code et décisions multi-branche sont respectés. Une condition booléenne correcte reste acceptable dans une production élève : cette convention graphique est un étayage d'apprentissage et non un barème de ponctuation.
+
+**Justification.** La n°393 définit les formes ISO et disait déjà « une question à deux sorties ». La présente clé transforme ce principe en exigence didactique opératoire, adaptée à toutes les propositions d'étiquettes. ISO 5807:1985 §9.2.2.4 (https://www.iso.org/fr/standard/11955.html) définit l'évaluation de conditions, pas une obligation grammaticale ; la formulation interrogative est recommandée pour expliciter le passage à la logique booléenne et la lecture des branches. Référence didactique : https://pedagogie.ac-toulouse.fr/sii/sites/default/files/ressources/ressources-eleves/programmation/exo-logique-niv1-correction.pdf#page=3.
+
+**Mise à l'épreuve.** Audit lecture 795 HTML/SVG exacts, 25 sources spécifiques/Draw.io, repérage heuristique de 50 dessins candidats et 89 losanges ; quatre ambiguïtés relues (deux placeholders, deux questions avec annotation, non fautives). Nouveau `_outils/controle_questions_losanges.py` : 43 propositions structurées, 8 écarts avant puis 0 après les correctifs Jardin #1531 et atelier Toulouse #1532 sur fixture ; trois tests unitaires. Après #1532, les cinq sources contrôlées sont exactes à main 180eee58 et 0/43 à nouveau. Valeurs internes et comportements conservés, 13 cas limites Jardin, 4 parcours Toulouse, poste de travail visible en Mission. Limites : autres moteurs, SVG libres et images/films nécessitent revue humaine, sans prétention d'exhaustivité automatique. Rapport docs/chantiers/AUDIT_QUESTIONS_LOSANGES_2026-12-23.md, skill cadrage-cles-de-voute et METHODE alignés. Fusion transversale manuelle selon règle n°5.
+
+
+## 2026-12-23 — Règle d’or n°396 : une consigne de manipulation accessible seul ou à plusieurs (Sentinelle, décision de Pascal)
+
+**La règle.** La consigne principale décrit d’abord ce que l’élève fait seul : lire, réaliser, observer, vérifier et garder une preuve. À plusieurs, les élèves organisent librement leur répartition pour que chacun participe, manipule, comprenne et puisse expliquer. Les rôles pilote/copilote, relectures croisées et exemples de répartition sont facultatifs, sans permutation imposée. Si une activité vise réellement la coopération (CRCN 2.3), distinguer l'entraînement seul de la preuve effective observée par l'enseignant ; ne jamais valider fictivement la coopération. Synchroniser les consignes, titres d’étapes, sources, rendus, voix et fiches professeur.
+
+**Audit et corrections.** 581 sources exactes, 48 fichiers candidats du premier lot : 14 blocs générés universalisés, 3 guides Packet Tracer (5e, SOS serre 4e, Pont numérique 3e), CAO socle, parcours débranchés et autres consignes, fiches, générateurs, deux voix et quatre fichiers audio ajoutés au manifeste hors ligne. 30/30 HTML conservent les identifiants, champs et boutons (hors voix), liens et ressources. Contrôle voix 16/16 ; les deux enregistrements à écouter humainement. Trois guides vérifiés en mode Mission dans Chrome ; bouton audio 5e activé/désactivé, aucune prétention de test Packet Tracer natif ou en classe. Aucun barème/clé de correction modifié.
+
+**Suite.** Un autre lot T1 source + 37 rendus de transfert préparé, 152 tests différentiels JS passés, 36/37 reposes natives sans divergence (refus 2FA préexistant). Attendre coordination/libération des pages réservées Claude. Rapport : `docs/chantiers/AUDIT_CONSIGNES_AUTONOMIE_2026-12-23.md`. Fusion transversale manuelle selon règle n°5.
+
+
+### 23/12/2026 — Sentinelle : relecture autonome dans 37 transferts du thème 1 (suite n°396)
+
+**Avant** : le retour élève des contre-épreuves disait « Faire discuter la justification en binôme », y compris lorsque l’élève travaille seul.
+**Après** : « Relis ta justification seul ou discute-la avec un camarade. » Aucun changement des deux critères de preuve, des réponses, des aides, du stockage, de la note ni des blocs Mission/film réservés par Claude. Source `_transfert/mission.html.in` synchronisée avec les 37 rendus.
+**Fiabilité** : le poseur `_transfert/poser.py` ne reconnaissait pas l’intitulé exact « 🎁 Pour aller plus loin » de l'activité 2FA (zéro repère). Ajout d'une alternative ciblée, sans modifier la page hors retour élève. Nouveau `test_repose.py` : 37/37 reposes à l'identique sur copie temporaire (36/37 avant). 152 cas différentiels JavaScript testés sur les quatre états de relecture, y compris les états incomplets qui restent identiques. Chrome FAST 4e : parcours et relecture avant/après, conservation des deux cases cochées ; message autonome affiché. La suite native de 74 parcours n'a pas pu démarrer faute de binaire Chromium dans l'environnement de test. Vérification du déploiement à effectuer après fusion. Périmètre exclusif T1 plus journal, aucun moteur commun modifié.
+
+
+### 23/12/2026 — Sentinelle : retour immédiat qui distingue les six modes de représentation (Pékin 3e, n°394)
+
+Audit ciblé des rétroactions : 153 HTML exacts (séquences, TP, activités et QCM nommés), 414 occurrences textuelles de messages génériques sur 151 fichiers. La majeure partie provient des moteurs partagés : ces occurrences ne prouvent pas autant d'anomalies. Les non-réponses de diagnostic, autoévaluations, reprises dotées de leur propre correction et simulateurs demandent un traitement distinct.
+
+**Anomalie reproduite** à `#a2_v1` en Mission : après avoir choisi « une carte d'empathie », l'élève ne reçoit que « Pas encore. Relis la consigne, puis réessaie. » Les six questions de vocabulaire (a2_v1 à a2_v6) ont déjà leur correction démontrée n°394 ; mais aucun des 18 distracteurs n'a de retour individuel avant la réussite.
+
+**Correction** : 18 attributs `data-pourquoi` écrits, chacun oppose la représentation choisie à l'indice de la consigne sans nommer la bonne réponse. Les six questions, quatre propositions chacune, 6 clés, corrections démontrées, barèmes, stockage, moteur Mission et bloc du film réservé par Claude restent byte-identiques hors ces attributs (reconstruction exacte). Chrome avant : retour générique ; après : distinction de la carte d'empathie et étape en images ; correction au second essai : deux étoiles, comptage inchangé. Aucun changement de source commune. Déploiement à contrôler après fusion.
+
+
+### 23/12/2026 — Sentinelle : vérifier chaque geste de conception du Pont numérique (3e, n°394 / n°396)
+
+**Avant** : les quatre questions e1c_1–e1c_4 sont dans les volets repliables de la recette, dans l'écran Mission 5. Chrome, question 1 : la réponse fausse reste cochée mais aucun bouton Vérifier ni retour local ; écran suivant consacré à la production, la validation globale arrive après comparaison.
+**Après** : chaque volet comporte « ✔ Vérifier cette étape », un retour formatif `role=status` accessible et trois explications propres aux distracteurs. Le contrôle utilise les quatre clés existantes (ID sélectionnés et valeurs comparés aux clés `att` de l'activité 1), ne valide pas la séance, ne modifie aucun barème et n'affiche pas la bonne proposition avant la correction. Changer de réponse retire le retour périmé. Aucun moteur Mission ni bloc ressource touché ; reconstruction exacte du HTML avant en retirant les seuls ajouts.
+**Tests** : Chrome preview : 4/4 étapes ouvertes et vérifiables, 4 erreurs ciblées puis correction (4/4), 4 effacements du retour lors du changement de réponse et contrôle initial sans réponse. Le test du routeur est borné au montage (deux interfaces IP) et les explications distinguent les réseaux IP des distances physiques. Le contrôle global de l'activité et les preuves restent intacts. Pas de test Packet Tracer natif revendiqué. Déploiement à contrôler après fusion.
+
+
+### 23/12/2026 — Sentinelle : billets de diagnostic fiables et cinq blocs de l’algorigramme (Thème 3)
+
+Audit ciblé de six séquences C7/C9 après la passe de 153 HTML : conserver sans aide prématurée les prédictions suivies d’une exécution (boîte étiquetée et variables) et les choix manipulés dans les simulateurs (C7.8). Deux défauts reproduits en Chrome.
+
+**3e C9.1 Variables, types et systèmes** : cliquer sur « Voir mon billet de sortie » sans cocher une seule réponse affichait 0/5 et « ces notions ne sont pas encore installées » ; le score était enregistré comme s'il s'agissait d'erreurs. Même formule de score au billet d’entrée. Désormais, le bilan n'est calculé qu'avec cinq (sortie) ou trois (entrée) réponses explicites. Une réponse « je ne sais pas encore » au billet d’entrée demeure recevable, distincte d’une absence de réponse. Si l’élève change de réponse, le diagnostic périmé est retiré ; une ancienne sauvegarde incomplète ne restaure pas son score. Ce billet reste sans note, hors progression et sans aide avant réponse ; les questions à revoir sont nommées après le diagnostic complet, la correction détaillée reste distincte. Clés et barèmes conservés. Chrome preview : billet sortie vide, 1/5 réponses, 4/5 avec question n°3 à revoir, changement efface retour, 5/5 ; billet entrée vide puis trois « je ne sais pas » (0/3 légitime). Banc Node sur le code exact : 270 configurations (non-réponse/fausse/juste : 3³ + 3⁵), zéro écart, aucune modification des autres traces.
+
+**4e C9.1 Jardin programme** : les cinq questions ag1–ag5 de lecture du dessin délivraient un simple « Relis la consigne, puis réessaie » en cas d’erreur. Ajout de 20 `data-pourquoi`, distinguant terminal, entrée, test, sortie et branches Oui/Non ; le texte renvoie au dessin sans livrer le numéro juste. Les 25 choix, cinq clés, dessin, seuils et moteur sont inchangés (reconstruction exacte hors ces attributs). Chrome avant/après : ag1 décision → erreur expliquée (lecture ≠ démarrage), puis correction à 2 étoiles ; ag4 inversion de branche Oui/Non explicitée. Aucun bloc de film ni moteur Mission réservé Claude n'a été modifié. Déploiement à contrôler après fusion.
+
+
+### 23/12/2026 — Sentinelle : généralisation du diagnostic complet, lot Thème 3
+
+Audit complémentaire des 60 HTML de séquence exacts à 4ff791d1 : 24 billets d'entrée présentent le même code de bilan, qui traitait une absence de réponse comme une erreur, et affichait par exemple 0/3 « rien n'est encore en place » avant toute réponse. Répartition : 16 T3, 7 T2, 1 T1. Le présent lot ne touche que les 16 pages du thème 3.
+
+**Correction** : compteur des réponses effectivement choisies ; tant que le billet est incomplet, aucun score ni liste de remédiation. Une réponse explicite « je ne sais pas » reste un choix utile et déclenche le bilan seulement une fois toutes les questions répondues. Toute nouvelle réponse efface le bilan périmé ; la logique de calcul, les clés, les liens de remédiation et l'ouverture volontaire de la correction restent en place. Le bilan reste sans note et hors progression. Aucun moteur Mission ni bloc film réservé touché ; pas de nouvelle règle transversale.
+
+**Recette** : même fonction `bilan()` confirmée à l’identique dans les 24 pages. Banc Node sur les 24 fonctions corrigées : 630 combinaisons (vide/faux/juste) réussies. Chrome avant/après sur 3e C7.4 Énergie station : 0/3 non acquis avant ; après, 0/3 puis 1/3 réponses saisies sans diagnostic ; trois « je ne sais pas » donnent uniquement alors 0/3 et les liens de remédiation ; un changement efface le bilan. Déploiement à contrôler après fusion. Les autres huit pages seront livrées en lots séparés T1/T2 avec la même correction.
+
+
+### 23/12/2026 — Sentinelle : généralisation du diagnostic complet, lot Thème 2
+
+Suite de #1539 : 7 billets d'entrée du thème 2 (énergie station, station cyclonique, Internet Sainte-Luce, SOS station, dépannage jardin, ajuster le programme du jardin, arrosage automatique) reçoivent le même correctif local testé. Une absence de réponse ne se confond plus avec un échec ; aucun bilan ni liste de remédiation tant que le billet est incomplet. Les réponses explicites « je ne sais pas » restent recevables. Une nouvelle réponse efface le bilan périmé. Aucun changement de clé, barème, correction, progression, lien, film ou moteur Mission. Audit de 60 séquences : 24 occurrences exactes du modèle, 630 combinaisons Node sur les 24 fonctions corrigées ; Chrome avant/après réalisé sur le pilote 3e C7.4, Pages de ce lot à vérifier après fusion. Un dernier billet T1 sera livré séparément.
+
+
+### 23/12/2026 — Sentinelle : généralisation du diagnostic complet, lot Thème 1
+
+Dernier billet du modèle commun, 5e C1.5–C1.6 « Le compte du club » : ne pas confondre absence de réponse et échec. Même correction que #1539 et #1540, aucun bilan incomplet, réponse « je ne sais pas » explicitement choisie recevable, bilan périmé effacé lors d’un changement. Aucun changement de clé, de note, de correction, de progression ou du moteur Mission. QCM du club réservé à Claude non touché. 24 pages (16 T3, 7 T2, 1 T1) contrôlées dans le candidat par 630 combinaisons Node ; vérification Pages et Chrome à réaliser après cette dernière fusion. Cette campagne ne prétend pas couvrir les variantes des autres moteurs de diagnostic.
+
+
+### 23/12/2026 — Sentinelle : huit variantes de billets, lot Thème 1
+
+Complément de #1539–#1541 : les 60 séquences exactes de f0a9675e contiennent 52 correspondances de gestionnaires sur 39 pages (certaines doublées par la recherche), dont huit pages distinctes avec une variante du bilan d'entrée qui traite les blancs comme de mauvaises réponses. Ce lot corrige les deux pages du thème 1, « Numérique, société, économie, environnement, santé » (3e) et « Cybersécurité et protection des données » (4e).
+
+Avant : Chrome sur la cybersécurité, clic sans réponse, 0/3 et diagnostic d'acquis non installés. Après : compteur des réponses saisies, invitation à compléter, aucune conclusion avant les trois choix explicites ; choisir « je ne sais pas encore » est une réponse. Une modification retire le bilan obsolète. Les clés, textes de diagnostic complet, corrections, progression et moteurs restent inchangés. Aucun film ni QCM réservé par Claude touché.
+Banc Node sur les huit variantes : 1 000 combinaisons (vide + quatre options pour chacune des trois questions), 488 échecs attendus avant, 1 000 réussites après, comparaison exacte des 512 bilans complets. 54 tests complémentaires de sauvegarde sur le lot T3. Reconstruction exacte des HTML avant en retirant uniquement les ajouts locaux. La prévisualisation HTTP locale n'était pas joignable par Chrome distant ; recette réelle après déploiement à contrôler.
+
+
+### 23/12/2026 — Sentinelle : huit variantes de billets, lot Thème 3
+
+Six autres séquences : 3e Capteur confort, 4e Jardin conception, 5e Mini-projet objet, 4e Jardin validation, 4e Jardin programme, 5e Boîte étiquetée. Le code du bouton d'entrée btnBillet comptait aussi les non-réponses comme des erreurs et mémorisait alors un bilan injustifié. Le garde-fou compte les choix réels, ne diagnostique qu'après trois réponses et efface le bilan périmé lors d'un changement ; une sauvegarde antérieure incomplète ne conserve plus un score de billet. Les autres données enregistrées demeurent intactes.
+
+Tests sur les huit variantes (avec lot T1) : 1 000 combinaisons réelles des propositions (512 complètes avec résultat antérieur strictement identique ; 488 incomplètes qui échouaient avant puis passent toutes), 54 contrôles de sauvegarde (effacement sélectif du score périmé, conservation des autres données et du score d'un billet complet inchangé). Réponse NSP distincte du blanc. Reconstruction exacte des huit documents hors fonctions de billet ; aucun changement de questions, clés, film, moteur Mission ou ressource commune. Les cinq pages de station cyclonique et Programmer l'alerte possèdent déjà une garde de complétude, non modifiées ici. Validation sur site après fusion.
+
+
+### 23/12/2026, 17 h 45 — Sentinelle : une seconde au point dans les vidéos, pilote Packet Tracer (n°379)
+
+Pascal a validé le timbre SIWIS puis fixé la référence : une seconde entre les phrases complètes, virgules et énumérations plus courtes, pas une seconde après un point d'abréviation ou de nombre. Validation de l'extrait vidéo du 23/12 à 17 h 45 : « Validé ». Inventaire exact du site edcf385e : 37 films MP4 et leurs 37 WebM homologues, 27 MP4 avec piste audio, 10 sans piste (ne pas leur en ajouter automatiquement) ; 37 fiches voix dont 32 liées à une fiche animation, 178 étapes répertoriées, 101 à plusieurs phrases candidates à l'audit, non 101 anomalies. Les neuf films 3D réservés à Claude restent sous sa responsabilité ; le relais lui transmet le rythme demandé.
+
+Premier film : les quatre gestes de Packet Tracer (5e, utilisé aussi en 4e SOS serre et 3e Pont numérique). Les cinq pauses entre phrases duraient 0,52–0,72 s ; après retouche 1,01–1,04 s dans MP4 et WebM. Durée 33,50 → 35,625 s, 855 images à 24 i/s, piste image et audio de même durée dans MP4, 1280×720. Le signal PCM décodé de la prise validée est strictement conservé : insertion de silences et prolongement de l'image à son instant, pas de réenregistrement ; comparaison des cinq captures aux instants recalés : PSNR 47,98 à 50,70 dB. Deux fichiers décodés intégralement, aucun mot ni capture supprimés. Les cinq sous-titres restent identiques mot pour mot, timecodes recalés dans le fichier VTT et dans les trois tracks embarquées ; labels « environ 36 secondes » synchronisés. Affiche d'ouverture, autres consignes, activités et droits conservés. Le script de retouche ponctuer.py exige le SHA de la source initiale ; le générateur nouvelle_narration.py complète désormais le silence naturel des phrases jusqu'à la référence de 1 s sans couper ou ralentir le signal (3 tests unitaires verts). Aucun manifeste hors-ligne à modifier, mêmes chemins. L'audit local des autres vidéos se poursuit par lots pour éviter toute désynchronisation ou retouche d'un film validé sans défaut de pause.
+
+### 23/12/2026 — Sentinelle : DNB 3e, rafale et échantillonnage (n°177, n°374)
+
+Contrôle de l'exercice complémentaire 6, bloc ep-dnb-rafale. Avant, Chrome réel : le chiffre 90 de l'axe vertical était décalé par rapport au vrai seuil 90 km/h (y = 83,5) alors que la géométrie de la courbe était correcte. La phrase de révélation pouvait suggérer un palier à 110 km/h pendant toute la durée de la rafale (18–42 s, au lieu du plateau 24–36 s) ; le descriptif accessible révélait la courbe masquée et le récapitulatif de la question écrite précédait l'essai.
+
+Après : graduations verticales régulières 0, 40, 80, 120 km/h, graduations temporelles tous les 10 s, trait du seuil au même y = 83,5, unité explicite. Description accessible synchronisée avec la révélation ; la question écrite, son aide, sa correction et son champ sont conservés et apparaissent après le dernier pas du premier essai, sans dévoiler l'observation avant. Le dessin complet et la question restent présents sans script et à l'impression (état prévu par le moteur). La correction explique qu'un échantillonnage plus fréquent permet ici de détecter le dépassement sans garantir la détection de toute rafale.
+
+Aucun modèle ni seuil changé : 0/10/20/30/40/50/60 s donnent 40/40/63/110/63/40/40 km/h ; exactement une mesure au-dessus de 90 à 30 s. 24 assertions Node (11 échouaient avant, toutes passent ensuite), source .ep et bloc HTML exacts ; pose native inserer.py sur copie identique et idempotente ; contrôle natif de l'essai prédit vert (1 page, 1 figure). Ajout d'un banc local réutilisable. Le banc Playwright local n'a pas démarré (binaire Chromium absent et téléchargement refusé HTTP 403) ; Chrome distant a reproduit le défaut avant, recette après publication à contrôler. Les 30 exercices, clés, calculs, autres blocs, moteur commun, bouton d'effacement réservé Claude et barèmes sont intacts.
+
+## 2026-12-23 (suite) — Règle d'or n°322, point 5 : « 🗑 Tout effacer », ce nom-là, à portée sur chaque séquence et chaque TP (Claude, branche `fable/tout-effacer`)
+
+**La demande.** Pascal, le 23/12/2026 : « Il faudrait aussi vérifier que dans toutes les séquences et TP que le bouton "Tout
+effacer" est présent. »
+
+**Mesuré au navigateur** sur `main` (f0a9675ed), les 60 séquences et les 13 pages de TP, en page complète puis en mission — ce que
+l'élève voit en arrivant —, sur un ordinateur et sur un téléphone :
+- **60 séquences sur 60** ont le bouton, mais **54 l'appellent « Effacer ma sauvegarde »** et 1 « Effacer mes réponses locales ».
+  L'une d'elles (`5e_C1.3`, l'organisation des données) ne l'a qu'au bas de sa page complète : **en mission, aucun écran ne le montre**.
+- **9 TP sur 13 ne l'ont pas** : les trois TP d'Onshape sans essai prédit et les six pages de passage. Un dixième (les algorigrammes de
+  domotique) le cache à la fin de son bilan. Les trois autres le portent sous deux noms, et le perdent de vue en mission.
+- **Une séquence n'efface pas tout** (`5e_C4.1`, le lampadaire) : les adresses tapées par l'élève dans le simulateur de réseau, et son
+  journal, restaient après l'effacement (clé `smartcity-network-v1`). Ce simulateur est arrivé après la mesure du 20/11.
+
+> **Règle d'or n°322, complétée — (5) le bouton qui efface tout s'appelle « 🗑 Tout effacer » sur toutes les pages, et chaque
+> séquence et chaque TP le garde à portée, à chaque écran de la mission comme en page complète. Un bouton qui n'efface qu'un
+> morceau porte un autre nom.**
+
+**Pourquoi ce nom.** C'est celui que Pascal emploie, et « sauvegarde » est un mot de l'ordinateur, pas de l'élève. Le titre du bouton
+dit ce qui part, et un second clic est demandé. **Pourquoi les TP aussi** : un TP n'a pas de champ à remplir, mais la mission y mène
+l'élève écran par écran. Sans bouton, elle ne retenait rien d'une visite à l'autre (point 1 de la règle) ; avec lui, **l'élève qui
+rouvre un TP de deux séances retrouve l'écran où il en était**, et l'efface s'il partage l'ordinateur.
+
+**Ce qui change**
+- **Un nom** : 178 fichiers — séquences, QCM, ateliers, cahiers, planification, et leurs générateurs. Les croquis, qui portaient déjà
+  « Tout effacer » pour leur seul dessin, disent maintenant « 🗑 Effacer le dessin ».
+- **Les TP** : la barre commune (`barre_tp`, dans `controle_sauvegarde_locale.py`) est posée **sous la navigation du site**, hors des
+  cartes. Posée d'abord sous le titre, elle ne se voyait qu'au premier écran de la mission : le banc l'a dit. `build_tp.py` la pose dans
+  les quatre TP d'Onshape ; une page de passage efface aussi ce que garde son TP. Les algorigrammes et le mBot2 l'ont dans leur en-tête.
+- **`5e_C1.3`** : le bouton monte dans la barre d'outils. **`5e_C4.1`** : les deux simulateurs s'effacent avec le reste.
+
+**Ce qui empêche le retour en arrière** : `controle_sauvegarde_locale.py` refuse une séquence ou un TP sans ce bouton, un autre nom,
+une note absente (22 épreuves sur 22) ; `banc_tout_effacer.mjs` (nouveau) ouvre chaque séquence et chaque TP et cherche le bouton là où
+l'élève travaille ; `banc_effacement.mjs` joue toujours l'effacement lui-même.
+
+**Ce que le banc ne dit pas** : si l'élève pense à cliquer dessus avant de quitter la salle. La note « ordinateur partagé » le lui
+rappelle ; cela se regarde en classe.
+
+### 23/12/2026 — Sentinelle : tester avant de lire les résultats, trois supports du thème 2
+
+**Avant → après.** Stores domotiques 4e : le rappel écrit donnait les deux premiers résultats avant les prévisions. Pont numérique 3e : le délai dépassé et la correction étaient consultables avant même le voyage aller/retour. Lampadaire 5e, procédé du trou : les noms des deux machines, les indices et la correction révélaient le procédé ; la description destinée à la lecture d'écran donnait même les copeaux et les couches quand les machines étaient masquées. Désormais les écrits et leurs aides arrivent après les essais (3/2/2). La description accessible du trou est neutre avant la révélation puis suit l'image réellement observée. Ressources nécessaires à la prévision (algorigrammes, conditions, tables de routage, figures) toujours visibles. Les voix et films existants, titres de questions, corrections, états et sauvegardes sont conservés.
+**Pourquoi.** L'élève doit prédire, observer et expliquer, pas lire le constat avant de tester. La démarche reste accessible et utilisable sans script et sur papier.
+**Preuves.** Banc des callbacks réels des 3 sources avec doubles DOM SVG : 125/228 avant (103 constats d'écart), 228/228 après. Les trois variantes de l'essai 3 des stores sont incluses (bonne modification, seuil 700, attente), ainsi que retour à zéro, impression, retour d'impression, état du serveur, timeout, description du trou et maintien des aides. Sources et fragments HTML modifiés conjointement ; tous les identifiants de voix inchangés. Aucun film, audio, moteur partagé ou bloc Mission modifié. Chrome avant : le bonus stores affiche les deux résultats avec 0/3 essais, via phase 4 → Bonus. Lien direct #bonus-stores n'ouvre pas le panneau Phase 4 dans le moteur Mission réservé : ne pas le modifier ici, transmettre le constat à Claude.
+- Stores : https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/4e/4e_C6.2/tp_algorigrammes_domotique.html#bonus-stores (Phase 4, Bonus).
+- Pont : https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.8/sequence_3e_C4.7-C4.8_pont_numerique_packet_tracer.html#act5-retour
+- Trou : https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-2-structure-fonctionnement-comportement/C5-identifier-un-dysfonctionnement-dun-objet/5e/5e_C5.1/sequence_5e_C5.1-C5.3_depanner_lampadaire.html#act3-trou
+
+### 23/12/2026 — Sentinelle : cinq essais prédits du thème 3, réponses dévoilées après observation
+
+**Avant → après.** Jardin connecté 4e : l'écrit indiquait déjà les états ON/OFF à 40 % des deux journées ; le défi pince dévoilait le seuil 25 qui n'arrête jamais le moteur. TP mBot2 3e : le rappel fournissait la mesure et le résultat des deux seuils (écho), ainsi que les trois mouvements à 14/15/16 cm. Boîtier 3e : l'écrit révélait qu'à 70° la casquette pend. Désormais, dans chacun des cinq essais, la question, ses aides et son corrigé se dévoilent seulement après les deux ou trois essais terminés. Un message neutre annonce le travail restant. Les consignes initiales, schémas, codes, paramètres nécessaires à la prévision, observations et corrections sont intacts.
+**Pourquoi.** Préserver l'autonomie de la prévision, puis la justification fondée sur une expérience et non sur la lecture de la réponse. Le repli écrit reste disponible sans script ; état de l'impression conservé.
+**Preuves.** Chrome avant : cinq blocs, tous à 0 essais mais résultats consultables. Pour la pince, l'écho et la casquette, la photo de repli décrivant une scène complète est bien masquée en JS et remplacée par un dessin piloté, avec état courant accessible en texte ; aucun changement de ces images, titres, descriptions, films ou voix. Banc callback et doubles DOM/iframe : 178/269 avant (91 écarts), 269/269 après sur .ep et 269/269 sur les fragments réellement posés. Remise à zéro, impression, retour d'impression, état du robot, force réelle, angle, pompes et messages envoyés aux jumeaux testés. Aucun film, audio, image, moteur partagé ni bloc Mission modifié. Les blocs hors essais et les attributs des voix sont identiques.
+- Jardin mémoire : https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-3-creation-conception-realisation-innovations/C9-concevoir-ecrire-tester-et-mettre-au-point/4e/4e_C9.1/sequence_4e_C9_jardin-programme.html#act5-memoire (séance 4, écran 4).
+- Pince : même séquence, séance 4, écran 13, ouvrir les quatre défis du bonus : #essai-pince.
+- mBot2 : https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-3-creation-conception-realisation-innovations/C9-concevoir-ecrire-tester-et-mettre-au-point/3e/3e_C9.1/tp_mbot2_python.html#essai-echo et #essai-15cm (écrans 13 et 14).
+- Casquette : https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-3-creation-conception-realisation-innovations/C7-imaginer-concevoir-et-realiser-une-ou-des/3e/3e_C7.7/sequence_3e_C7.7_produire-le-boitier.html#essai-casquette (séance 3, écran 3).
+**Relais.** À partir d'une première ouverture, les liens jardin et casquette sélectionnent la bonne séance mais pas systématiquement l'écran attendu ; signaler à Claude (moteur Mission réservé).
+
+### 23/12/2026 — Sentinelle : deux replis papier autonomes, thème 2
+
+**Avant.** L'essai prédit des stores demandait de suivre deux algorigrammes que JavaScript dessine : sans lui, les SVG étaient vides et la phase 4 inaccessible depuis la navigation. La station de nuit demandait de suivre le dessin initial de jour, sans montrer les trajets successifs ni proposer de tableau. Les questions écrites ordinaires révélaient le résultat du test avant la prévision sur papier.
+**Après.** Deux versions papier locales, visibles uniquement si le moteur n'a pas démarré : règles à suivre, tableaux à compléter (trois lignes), question de justification sans réponse annoncée et vérification repliée. Pour les stores, règles A/B équivalentes aux deux programmes et troisième essai de modification ; accès natif à la phase 4 lorsque JavaScript est désactivé. Pour la station, chemin secteur et batterie, réserve initiale de 100 %, hypothèse pédagogique de perte de 3 points uniquement lorsque la batterie alimente la carte, trois situations. L'original question/correction et sa voix restent intacts dans le parcours interactif. Les deux blocs de JS sont strictement identiques.
+**Contrôle.** Structure et cohérence des corrections du repli avec les données : 8/38 avant, 38/38 après sur sources, 38/38 sur fragments HTML. Bancs callbacks existants : stores 147/147 et station 60/60. Un banc enseignant local au dossier de génération (deux iframes sandbox sans autorisation de scripts, aucune donnée élève, non indexable) permet une vérification navigateur des deux pages réelles après publication. Ce contrôle ne remplace pas un essai hors connexion sur le matériel du collège. Aucun film, voix, image, moteur partagé ni bloc Mission touché.
+- Stores : https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/4e/4e_C6.2/tp_algorigrammes_domotique.html#bonus-stores
+- Station : https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.1/sequence_3e_C4.1-C4.2_energie_station.html#act1-nuit
+- Banc : https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/4e/4e_C6.2/_generation/essais_predits/banc_repli_papier.html
+
+### 23/12/2026 — Sentinelle : observation avant la question écrite, station cyclonique 3e (thème 2)
+
+**Avant.** L'essai prédit de nuit (#act1-nuit) présente trois prévisions : secteur disponible, coupé puis rétabli. Mais la question et ses aides indiquaient dès l'ouverture que la batterie se décharge seulement à l'essai 2 ; la synthèse était affichée d'avance.
+**Après.** La question, sa voix existante, les aides, le corrigé et le bilan écrit apparaissent après le troisième essai terminé. Message d'attente neutre ; les trois activités de prévision, les observations, les mesures et la correction restent identiques. La question et la synthèse restent accessibles en repli sans JS et à l'impression. Le retour après impression et la remise à zéro rétablissent l'état réel.
+**Pourquoi.** Ne pas transformer une prévision autonome en repérage de la réponse déjà lue ; conserver le guidage après expérimentation et l'accessibilité.
+**Contrôle.** Banc local exécutant le callback réel sur tous les états des trois essais : 23/60 avant, 60/60 après. Réinitialisation, impression, retour et repli inclus. Les identifiants de voix sont strictement inchangés ; aucun audio ni film, moteur partagé, bloc Mission ou autre séquence n'est modifié. URL : https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.1/sequence_3e_C4.1-C4.2_energie_station.html#act1-nuit
+
+### 23/12/2026 — Sentinelle : station cyclonique 3e, deux batteries et le sens des watts (n°177, n°374, n°394)
+
+Audit L3 : dans l'essai prédit de la séance 2, à t = 1 h, le simulateur affichait encore 12 W pour B alors que la station s'arrête à cet instant ; la conclusion « B a tout donné » extrapolait une capacité totale absente de ce scénario, distinct du dimensionnement de 72 h qui le précède. Chrome réel avant : A = 6 Wh, B = 12 Wh à 1 h, carte B = 12 W ; question écrite visible dès le départ et donnant la réponse au second essai.
+
+Après : convention de lecture explicite à l'instant après arrêt (A = 6 W jusqu'à la fin du scénario, B = 12 W avant 1 h, puis 0 W ; à 2 h le scénario A se termine). L'énergie cumulée ne disparaît pas quand la puissance devient nulle. A et B ont fourni chacune 12 Wh ; aucune conclusion sur leur capacité totale ou la charge restante. Question écrite, aides, étayage, correction et voix existantes conservés ; la question apparaît seulement à 2 h, avec un message d'attente avant, complète dans le repli sans JS et dans l'état destiné à l'impression. Les deux prévisions, choix justes, quatre étapes, géométrie des courbes et l'activité précédente sont inchangés.
+
+Banc Node sur le vrai callback du fragment : 52 assertions, 15 échecs avant et 52/52 après, aux instants 0, 0,5, 1, 1,5, 2 h et au retour à 0, état imprimable compris. Poseur natif puis réinsertion des deux boutons voix byte pour byte (ajoutés par le moteur de voix après génération). Bloc extérieur strictement identique ; contrôle natif des essais prédits vert (1 page, 2 figures). Aucun changement du moteur commun, du film, de la sauvegarde, du mode Mission ou du bouton Tout effacer. Test sur batteries physiques, lecteur d'écran réel et impression papier non réalisés. La recette Chrome après déploiement est vérifiée séparément dans le relais.
+
+### 23/12/2026 — Sentinelle : les prévisions doivent précéder le résultat, Chengdu et Shenzhen (thème 1, n°177)
+
+Audit sur les 16 sources exactes d'essais prédits après #1546. Chrome avant : à Chengdu (tri), l'énoncé écrit immédiatement visible donnait le jour et l'heure attendus du mauvais tri avant que l'élève ait prédit ; à Shenzhen (identifiant), il donnait les deux verdicts du cadenas avant les deux expériences. Les deux questions écrites, leurs aides, corrections, champs et voix ne changent pas : elles sont dévoilées une fois les deux essais achevés, avec un message invitant à expérimenter avant. Le titre de Shenzhen ne suggère plus le résultat négatif. Les situations, prévisions, choix justes, étapes, graphiques et données ne changent pas. Le repli sans JS et l'état d'impression restent complets. La reprise sur sauvegarde et le retour à zéro exploitent l'état natif des essais, sans modifier le moteur commun.
+
+Banc Node local (banc_ep_revelation.cjs) sur les callbacks et états natifs : 58/58 assertions après, 30/58 avant (28 échecs) ; contrôle natif de l'essai prédit vert. Les deux blocs de démonstration n°394 intercalés, quatre voix de consignes, et toute la page hors fragment sont conservés à l'identique ; la source Shenzhen reprend la dimension de flèche déjà validée et publiée, pour que la repose ne la perde pas. Pas de modification du film, Mission, sauvegarde commune ni QCM. Le troisième cas T1, Hangzhou, annonce aussi les 8 s dans le titre/consigne parlée : il nécessite une nouvelle prise de voix et l'actualisation du manifeste hors-ligne transversal, traité à part selon la règle n°5.
+
+### 23/12/2026 — Sentinelle : Hangzhou 4e, éprouver l’attente avant de la mesurer (n°177 et n°379)
+
+Chrome avant : « la même attente » et « 8 secondes » figuraient dès le titre et la consigne lue ; le chronomètre était caché, mais la réponse à sa comparaison était explicitement annoncée. Nouvelle consigne neutre : modèles fictifs, temps réduit par rapport aux relevés (29 s en moyenne), essayer A puis B, retirer le vélo quand on pense qu'il est libre, comparer au chronomètre. Durées réelles de 8 s, déroulement des deux manipulations et troisième prévision strictement conservés ; la question écrite et la seconde voix sont dévoilées seulement après les trois essais. Repli hors JS et état d'impression complets. 23/23 assertions Node (12/23 avant) sur les états, contrôle natif vert. Le bloc film de Claude et tout le HTML hors fragment sont intacts.
+
+Nouvelle voix de consigne SIWIS medium (empreinte du modèle acceptée par le dépôt, réglages natifs Piper et ffmpeg), fichier ca66f8f0f79 ; deux formats, Opus mono 22,51 s et MP3 mono 22,52 s, décodés intégralement sans erreur, texte et identifiant contrôlés par le releveur natif. Prise « à écouter », non déclarée validée à l’oreille. Manifeste hors-ligne : ajout des deux fichiers par recalcul de l’entrée de Hangzhou (poseur natif, arborescence et tailles Git), toutes les autres entrées intactes. Aucune ressource retirée. PR transversale réservée à la fusion manuelle selon règle n°5 ; vérification Chrome après publication et écoute humaine restent distinctes.
+
+**Écoute de Pascal, 23/12 17 h 35 :** « Voix parfaite excepté que le silence n'est pas suffisamment marqué après le point ». Retouche de la prise ca66f8f0f79 avant fusion : le signal vocal d'origine est conservé sans resynthèse, accélération ni ralentissement ; insertion de cinq silences aux fins de phrases, mesurés après encodage à 0,699–0,701 s (avant : 0,193 à 0,358 s). Les cinq ajouts rallongent la prise de 2,09 s (MP3 24,61 s, Opus 24,57 s). Vérification PCM : retrait exact des cinq ajouts restitue bit pour bit les échantillons de la première prise normalisée ; deux formats décodés sans erreur. Texte, identifiant, fichiers de manifeste et qualité de voix approuvée restent inchangés. Nouvelle version envoyée à Pascal pour l'écoute des pauses ; la prise reste « à écouter » tant que cette nouvelle ponctuation n'est pas validée. Pour les futures prises, ménager un silence de fin de phrase clairement perceptible sans allonger artificiellement les syllabes.
+
+**Ajustement Pascal, 23/12 17 h 37 :** « Ajoute encore un petit silence et généralise aux autres vidéos ». Les cinq pauses du pilote passent de 0,7 à 0,9 s (mesure MP3 0,900 à 0,906 s ; durée 25,60 s, Opus 25,57 s). Les échantillons de voix normalisée demeurent bit pour bit ceux de la prise approuvée ; seuls les silences sont allongés. Nouvelle écoute envoyée. Consigne transmise à Claude dans le relais : viser ce rythme aux fins de phrases, sans ralentir la diction ; ne pas confondre virgules, abréviations, nombres et vrais points. En vidéo, conserver la synchronisation (allonger le plan ou le temps d'attente, pas couper la voix) ; auditer les narrations existantes et ne pas modifier inutilement une pause déjà satisfaisante. Les neuf films 3D réservés à Claude restent sous sa responsabilité.
+
+**Référence finale, Pascal 23/12 17 h 42 :** « en une seconde ce serait la référence ». Le pilote passe de 0,9 à une seconde après chaque phrase complète ; cinq pauses mesurées à environ 1 s, signal vocal d'origine intégralement conservé (PCM). Les virgules, les nombres décimaux et les énumérations gardent un rythme naturel. Cette référence d'une seconde s'applique aux narrations futures et aux films existants à auditer, en respectant les plans, les repères et les sous-titres.
+
+## 2026-12-23 (soir) — Règle d'or n°397 (clé de voûte 17) : un film montre l'objet en train de fonctionner, en image réaliste (Claude, décision de Pascal)
+
+**Ce que Pascal a demandé**, dans l'ordre : « Il y aurait des animations que tu pourrais améliorer de beaucoup avec ma carte blanche quant à la méthode ? » ;
+« il faudrait absolument montrer comment l'objet fonctionne » ; « ma référence sont les chaînes scientifiques américaines comme Discovery » ; puis, devant une
+première version en 3D simple : « C'est bien mieux qu'avant. Cependant […] je m'attendais à un film réaliste » ; enfin « De mémoire les animations de freins
+devraient être réalisées de nouveau », « Celui du lampadaire intelligent également ».
+
+**L'état d'avant.** Revue de toutes les animations du site (`docs/audits/REVUE_ANIMATIONS_2026-12-23.md`). Les plus faibles : les neuf films « Les pièces, une à une »
+du 20/12. Un anneau se promenait sur une image fixe, une voix disait « Numéro 1 : écran côté usager ». L'élève n'y voyait rien fonctionner.
+
+> **Règle d'or n°397 (clé de voûte 17) — Un film sur un objet technique le montre en train de fonctionner : une cause, puis son effet. Une pièce n'est nommée
+> qu'au moment où elle agit, avec le numéro et le mot de la légende. L'image est réaliste ; la page dit qu'elle est calculée par un ordinateur, pas filmée.**
+
+**La méthode, pour refaire ou relire** (`_outils/film_3d/README.md`)
+- L'objet est modélisé et animé par du code ; **Blender Cycles** suit chaque rayon de lumière, dans un lieu photographié. Une image demande de 1 à 4 minutes.
+- **Le calcul se fait sur GitHub** : Pascal l'a autorisé (« Ne pourrais-tu pas automatiser cela » … « Oui ») pour un seul fichier, `films-realistes.yml`, sur la branche
+  `fable/rendu-films`, qui ne se fusionne jamais. `main`, le site et les contrôles des thèmes ne changent pas.
+- **Les voix** : le français de SIWIS sonnait « robotisé », et une voix libre (Kyutai) disait « ultrazon ». Sur la demande de Pascal (« un logiciel qui parle un français de
+  France », « alterner entre une voix de femme et d'hommes »), deux narrateurs d'ElevenLabs, par vidIQ : **Nicolas** et **Victoria**, une voix par film. Il les a écoutés et
+  validés le 23/12 (« Validées continue », « Extra »). Dépense accordée : 140 crédits ; dépensés : 52. Les sons reçus sont gardés (`prises/`) : changer d'image ne redemande pas de crédit.
+- **Une seconde après chaque point**, repère fixé par Pascal le même jour (transmis par Sentinelle) : mesuré entre 0,94 et 1,02 s à l'intérieur des phrases, davantage entre elles.
+- **Les bruits** de l'objet sont fabriqués par le calcul, à l'instant du geste, bas sous la voix (−35 dB contre −19 dB).
+
+**Dans la page.** Le volet « 🎬 Comment ça marche ? » : le film, les mots de la voix qui s'éclairent dessous (ils se cachent d'un geste), une bande d'images à toucher, un
+arrêt « Que va-t-il se passer ? » (une prévision, sans note), « 🎤 À toi de raconter ». Toucher un numéro de la dernière image donne son nom (n°392).
+
+**Pourquoi ces choix, et ce que disent les sources**
+- Prévoir le mouvement d'une machine aide à la comprendre, et trois images des étapes valaient l'animation : Mary Hegarty, 2003 (<https://apps.dtic.mil/sti/pdfs/ADA426950.pdf>),
+  chez des étudiants.
+- « La valeur éducative des animations sans interactivité est assez limitée » : projet PhET, 2008, plus de 200 entretiens
+  (<https://phet.colorado.edu/publications/PhET%20Interview%20Paper%20Final.pdf>).
+- Les sous-titres aident (Gernsbacher, 2015), mais un lecteur critique y trouve peu de preuves pour des collégiens qui lisent bien, et lire en regardant peut gêner
+  (<https://www.learningandthebrain.com/blog/video-captions-benefit-everyone-an-investigation/>). D'où le bouton « Cacher les mots ».
+
+**Ce qui est emprunté** : lieux, sols et meubles photographiés (Poly Haven, ambientCG), personnes MakeHuman, tous **CC0** ; gestes captés par l'université Carnegie-Mellon (usage
+libre). Vérifié à la source, nommé film par film dans `_outils/film_3d/SOURCES_MEDIAS.md` et dans chaque lot. La carrosserie du robot est dessinée pour le site : ce n'est pas la copie du produit.
+
+**Ce lot** : le robot mBot2 (3e C9.1, Nicolas), la borne de vélos de Hangzhou (4e C2.1, Victoria) et la borne de tickets de Pékin (3e C2.1, Nicolas) sont publiés : ce sont les trois films
+que Pascal a vus et entendus. Les neuf autres suivent, chacun quand ses images sont calculées : jardin, station, composants, presse-papier, vélo-cargo, lampadaire, trois freins.
+
+**Contrôlé** : dans chaque page, 13 gestes à 1 366 et 390 px (un moment rejoué puis arrêté à sa fin, la question posée quand l'image dit la même chose, le bilan quand le film
+répond, les mots cachés puis montrés, « À toi de raconter » muet puis comparé, aucun débordement, aucune erreur). Trois défauts trouvés ainsi et corrigés : toucher une image de la
+bande ouvrait la loupe de la page ; la question disait « 14 cm » sur une image qui affichait 16 ; la bande montrait la réponse pendant la question.
+
+**Limites.** L'effet sur de vrais élèves reste à observer en classe. Un film pèse 4 à 6 Mo (contre 0,2 Mo avant) : il ne se télécharge qu'au clic, mais une classe entière
+qui le lance ensemble demande un réseau correct.
+
+### 23/12/2026 — Sentinelle : deux expériences papier autonomes, Chengdu et Shenzhen (n°177, n°394)
+
+**Avant.** Tri Chengdu : le tableau statique de départ était déjà réordonné et le pied annonçait le résultat ; le repli demandait de reproduire un tri à partir de ce tableau. Shenzhen : les deux verdicts du cadenas étaient directement donnés dans le texte sans script. Dans les deux séquences, la question et ses rappels dévoilaient le résultat en l'absence de JS ; l'onglet non initial de séance était masqué.
+
+**Après.** Sans JavaScript : données initiales accessibles au point d'usage, deux essais à prévoir/reconstituer sur papier, tableau de réponses vierges, justification et vérification distincte repliée. Chengdu : lundi 9 h 22, mercredi 11 h 68, vendredi 16 h 31 µg/m³, distinction tri d'une colonne et tri de lignes entières. Shenzhen : deux demandes du vélo 12 avec/sans identifiant, règle du serveur explicitée, distinction entre donnée et objet. Accès natif à chaque repli, y compris si les onglets ne répondent pas ; la scène initiale non exploitable et la question interactive anticipant les réponses sont masquées uniquement pendant le repli. En fonctionnement normal, les essais, réponses, voix, aides et démonstrations restent inchangés.
+
+**Contrôle.** Banc local statique : 6/34 avant, 34/34 après sur les deux sources et 34/34 sur les deux HTML. Les 74 blocs script des deux pages restent identiques octet pour octet ; aucun média, bloc Mission, moteur commun ni QCM modifié. Banc enseignant au même endroit que la source Chengdu, deux cadres sandbox sans autorisation de scripts pour le contrôle réel après déploiement. Aucun fonctionnement navigateur ou matériel revendiqué avant ce contrôle.
+
+### 23/12/2026 — Sentinelle : repli papier des courbes batteries et rafale (T2, n°177 / n°394)
+
+**Avant.** Les courbes statiques étaient bien présentes mais les cartes de batteries affichaient déjà 12 Wh et l'horloge finale, tandis que le texte de la rafale révélait les instants et le nombre de mesures au-dessus du seuil. Les questions contenaient également les conclusions.
+
+**Après.** Les deux courbes sont conservées. Batteries : lire puis calculer deux instants, distinguer W et Wh, préciser que 0 W après arrêt n'efface pas les Wh cumulés et ne renseigne pas sur la capacité. Rafale : lire les sept instants, repérer ceux qui sont effectivement mesurés à pas de 60 s puis de 10 s et comparer au seuil strict de 90 km/h ; une rafale plus brève pourrait encore passer entre deux mesures. Dans les deux cas, tableau vierge, raisonnement explicite, correction repliée, accès natif sans JavaScript et masquage de l'écrit normal/résultats anticipés seulement au repli. La question et les simulations ordinaires, leurs corrections et les blocs voisins restent inchangés.
+
+**Contrôle.** 8/29 assertions statiques avant, 29/29 sur les sources et 29/29 sur les HTML après. 39 blocs script identiques, aucun média, bloc Mission, ressource commune ni autre séquence modifiés. Le précédent repli de la station nuit reste inchangé. Banc enseignant local sandbox sans scripts pour vérifier le déploiement réel ; aucun test navigateur ou matériel revendiqué avant cette vérification.
+
+### 23/12/2026 — Sentinelle : repli papier du Pont numérique et du trou du lampadaire (T2, n°177 / n°394)
+
+**Avant.** Pont : le dessin statique annonçait que le serveur avait reçu la demande et que la réponse était perdue ; le repli répétait le résultat. Trou : la planche était incomplète sans JS (les couches de la pièce 2 sont générées par le moteur), les compteurs annonçaient les copeaux et les couches.
+
+**Après.** Pont : le plan et ses tables restent visibles ; états finaux et résultat du paquet masqués au seul repli. L'élève trace séparément l'aller et le retour, applique la règle du routeur, explique le délai dépassé avec la mesure au serveur ou l'Event List. Trou : deux planches vectorielles originales et accessibles représentent début, mi-parcours et fin, y compris quatre puis huit couches ; l'élève classe le procédé à partir des indices, choisit une preuve. Dans les deux cas, tableau vierge, correction repliée, accès natif directement au repli et question interactive masquée seulement quand le repli est visible. Les scènes interactives, voix, films réservés, questions et autres blocs restent inchangés.
+
+**Contrôle.** 7/30 assertions statiques avant, 30/30 sources et 30/30 HTML après ; tous les scripts sont intacts. Nouveau banc enseignant sandbox sur les deux pages réelles, à vérifier après publication. Aucun média, bloc Mission, moteur commun, QCM ou autre séquence modifié.
+
+### 23/12/2026 — Sentinelle : comparer les attentes de Hangzhou sans script (T1, n°177 / n°394)
+
+**Avant.** L'écran statique présentait les deux vélos retirés, les chronomètres et le résultat de comparaison ; la consigne de repli livrait intégralement la conclusion.
+
+**Après.** Le repli est un relevé fictif, clairement distingué de l'expérience réelle en temps mesuré : six observations (trois par borne), deux durées à calculer, tableau de comparaison des informations, verbatim V12 de Feng au point d'usage et proposition d'exigence argumentée. La correction est repliée ; la scène et l'écrit normal sont masqués uniquement lors du repli, accessible directement sans JS. Le chronomètre réel et ses refus de retrait anticipé, les questions, aides, voix validée #1548 et le film Claude #1554 restent inchangés.
+
+**Contrôle.** 3/15 assertions statiques avant, 15/15 source et 15/15 HTML après ; tous les scripts, voix et blocs hors repli à l'identique, sauf lien natif sans JS. Banc sandbox pour vérification réelle après déploiement. Aucun média, composant commun ou bloc Mission modifié.
+
+### 23/12/2026 — Sentinelle : cinq replis papier pour comparer, mesurer et raisonner (T3, n°177 / n°394)
+
+**Avant.** L'hystérésis n'avait pas de courbes sans JS ; le texte donnait le résultat. Les photos de la pince, de l'écho et de la casquette, ainsi que les rappels des questions, révélaient des constats avant de les déduire. Le test à 15 cm pouvait être reconstruit avec son code mais sans tableau autonome ni correction séparée.
+
+**Après.** Jardin : six mesures de deux journées et maintien d'état, y compris à 35 et 45 % pile. Pince : lecture saturée du capteur et prévision des trois configurations, barrer les forces hypothétiques après arrêt, garde de saturation avant décision dans le modèle uniquement. mBot : trajet aller-retour et deux seuils (même mesure), puis tests à 14, 15 et 16 cm avec le code au point d'usage et distinction stricte/inclusive. Casquette : deux cordons à la même échelle, calcul du recouvrement, trois configurations, conséquence des supports ; le modèle à deux angles ne prouve pas une limite universelle de 45°. Chaque repli possède une consigne papier, des cases vierges, une justification, un corrigé replié et un lien natif sans JS ; les états finaux et écrits interactifs sont masqués uniquement lors du repli.
+
+**Contrôle.** 17/75 statique avant, 75/75 sur les sources et 75/75 sur les trois HTML après. 71 scripts identiques, voix, films de Claude, scènes et questions ordinaires, QCM et autres blocs préservés (hors seuls liens natifs sans JS). Nouveau banc enseignant sandbox pour les cinq activités, à vérifier après déploiement. Aucun média, composant commun ou bloc Mission modifié.
+
+### 23/12/2026 — Sentinelle : deux préparations sans script pour les gestes CAO (T3, n°81 / n°394)
+
+**Avant.** Dans le TP du dé, le SVG superposait les groupes face et coupe quand JavaScript était absent. Dans le TP du socle, le dessin principal montrait la zone commune, mais la loupe affichait « aucun jeu » tandis qu'une cote pointait vers une paroi déjà collée au dé.
+
+**Après.** Repli CAO du dé : deux vues distinctes à la même échelle (face seule, puis coupe ouverte dans un détail natif après prévision), avec des alternatives accessibles adaptées. Socle : vue neutre de la zone commune en coupe, sans loupe incohérente, préparation du choix outil/cible et du jeu, repère de vérification distinct. L'élève réalise toujours le vrai geste dans Onshape ; aucune question écrite artificielle introduite, conformément au n°81. La préparation seule ne nécessite pas JavaScript, l'utilisation du logiciel Onshape exige Internet.
+
+**Contrôle.** 9/27 statique avant, 27/27 sources et 27/27 HTML après ; sources .ep reposées à l'identique du nouveau fragment dans les deux TP. Les scripts, éléments de film de Claude, voix, ressources et instructions logicielles restent strictement inchangés hors fragments. Banc enseignant sandbox pour les deux TP réels, à vérifier après déploiement. Aucun média, composant commun ou bloc Mission modifié.
+
+### 23/12/2026 — Sentinelle : dernier contrôle visuel des cotes du dé (T3)
+
+La vérification réelle du repli CAO a montré une seule pointe de flèche à l'extrémité de chacun des deux diamètres, parce que les deux segments étaient dans un même chemin SVG. Séparation en deux chemins indépendants avec marqueur début et fin chacun, dans le SVG interactif et sa vue papier. Deux assertions dédiées passent sur la source et la pose HTML (14/16 avant, 16/16 après). Dimensions, profondeur, mise en page, texte, scripts et films inchangés.
+
+### 23/12/2026 — Sentinelle : studio documentaire pédagogique en sept skills (décision validée par Pascal)
+
+**Décision à 20 h 04.** Pascal a validé la fusion du meilleur des deux architectures proposées : showrunner, preuves scientifiques, scénario, réalisation visuelle, postproduction, didactique cycle 4, audit indépendant. Zéro erreur scientifique majeure, même si le score total dépasse 85/100. Ce dispositif complète le socle, notamment la n°397 ; aucune nouvelle règle d'or numérotée, aucun changement des règles existantes ou de leur registre.
+
+**Sept dossiers nouveaux dans .claude/skills/** : studio-doc-showrunner (G0 à G5, routage, contrat de passation), studio-doc-preuves (registre des affirmations et sources), studio-doc-scenario (script minuté et causalité), studio-doc-visuel (storyboard, invariants, prototype), studio-doc-postproduction (écoute, sous-titres, droits, publication et erratum), studio-doc-didactique-cycle4 (prédire, manipuler, vérifier, transférer, inclusion), studio-doc-audit (relecture indépendante et verrou mécanique). Ils renvoient à bible-cinema, film-3d-comment-ca-marche, film-reperes-touchables, licences-medias-education et aux skills du site sans les remplacer. Les prises Nicolas et Victoria et la seconde de silence après la phrase restent les références approuvées ; ne modifier ni films/voix réservés à Claude ni moteurs, ni dépenser de nouveaux crédits sans aval explicite.
+
+**Livrables/qualité.** G0 question centrale ; G1 preuves ; G2 scénario et parcours ; G3 storyboard/prototype ; G4 audit et contrôle réel ; G5 publication autorisée et erratum. La note scientifique reste ≥30/35, total ≥85/100 et défauts bloquants/majeurs résolus avec preuve ; le score ne permet jamais une dispense. Schéma JSON et script gate_check.py de contrôle local (aucune publication automatique). Le script vérifie les champs et seuils, pas la vérité des sources ni la réalisation des tests ; une relecture indépendante demeure nécessaire.
+
+**Banc vérifié.** 7/7 validateurs de format Agent Skills ; noms, routage des six spécialistes, portes G0–G5, références locales et exemple JSON vérifiés. 21 tests unitaires du verrou avec cas fictifs ; deux cas rouges corrigés (dérogation à une erreur scientifique majeure ou droit bloquant par statut NON_PERTINENT). Le rapport fictif conforme passe, les cas scientifiques majeurs, droits, preuves manquantes, voix/credits non approuvés et réserves bloquent. Aucun film produit ni audit réel de film revendiqué ; aucune séquence, voix, média, source de film, moteur ou skill préexistant modifié. PR transversale pour fusion manuelle conformément à la n°5.
+
+### 23/12/2026 — Claude : deux animations de Shenzhen redessinées (5e C2.1, carte blanche de Pascal)
+
+**Pourquoi.** Pascal, 23/12 : des animations à « améliorer de beaucoup » ; « il faudrait absolument montrer comment l'objet fonctionne ». La pluie tenait en une goutte et un rectangle bleu ; l'angle, en deux carrés et un point jaune : la phrase disait tout, l'image n'expliquait rien.
+
+**Après.** *La pluie* : une averse tombe sur les deux bornes, le lecteur est en coupe ; sur la tête plate l'eau monte, passe par le joint, le témoin devient rouge ; sur la tête inclinée elle glisse et tombe au sol, le témoin reste vert. *L'angle* : la borne est coupée, le bras arrive, l'image se rapproche du contact ; avec la même force, la peau s'enfonce sur un point ou épouse l'arrondi (un sommet, contre un arc calculé). La moitié dont la phrase ne parle pas s'efface.
+
+**Ce qui ne bouge pas.** Les phrases, la voix SIWIS, les étapes, la prédiction, le moteur commun. Les dessins sortent d'un script (`dessiner.py`), jamais retouchés à la main. Chaque mouvement joue un nombre fini de fois ; sous « moins de mouvement », l'étape montre son image finale.
+
+**Contrôle.** Bancs du lot 158 / 158 et 34 / 34 ; lecteur commun ✅ ; `controle_schemas` 0 ✘. Non vérifié : l'effet sur des élèves, Safari, un vrai téléphone.
+
+### 23/12/2026 — Claude : « Pourquoi ça lague ? » redessinée sur le vrai globe (3e C4.7, carte blanche de Pascal)
+
+**Pourquoi.** Même demande que pour Shenzhen (animations à « améliorer de beaucoup »). L'aller-retour était une enveloppe entre deux boîtes : rien ne montrait la distance, la lumière, ni ce qu'est un retard.
+
+**Après.** Un globe vu de l'espace, avec ses vraies côtes (Natural Earth, domaine public) : la lumière part de Sainte-Luce et revient de Paris pendant que le compteur monte à 69 millisecondes ; une loupe montre la lumière qui zigzague dans la fibre ; un trajet possible, plus long, passe par quatre routeurs. Les barres des pays font la course, 20 fois plus lentement que le réel. À l'étape 8, une lampe répond au clic après 20, 100, puis 400 millisecondes, en vraie durée : l'élève voit le retard au lieu de le lire.
+
+**Ce qui ne bouge pas.** Les phrases, la voix SIWIS, les nombres, la prédiction, le moteur commun.
+
+**Contrôle.** Bancs du lot 42 / 42 et 34 / 34 ; lecteur commun ✅ ; `controle_schemas` 0 ✘. Le trajet orange est dit « possible » : ce n'est pas la carte d'un câble. Non vérifié : l'effet sur des élèves, Safari, un vrai téléphone.
+
+### 24/12/2026 — Claude : trois films réalistes de plus, le lampadaire, le jardin et la station (n°397)
+
+**La demande.** Pascal, 23/12 : « modifions-les pour un excellent résultat », à propos des vidéos déjà dans les séquences. Après la borne de Hangzhou, celle de Pékin et le robot mBot2, trois films de 43 à 51 secondes remplacent des images fixes dont une voix lisait les noms (« pièce par pièce »), et le film muet du lampadaire.
+
+**Ce qu'ils montrent.** *Le lampadaire* (5e C4.1, voix de Victoria) : le soleil sur le panneau, l'énergie qui descend dans le mât jusqu'à la batterie, la nuit, puis un passant ; le même film, sans numéros, sert à la panne (5e C5.1) et au programme (5e C6.1). *Le jardin* (4e C9.1, voix de Nicolas) : la sonde renseigne la carte, la bobine du relais attire la lame, la pompe démarre, puis tout s'arrête quand la terre est assez humide. *La station* (3e C4.3, voix de Victoria) : pourquoi les coupelles tournent, comment un aimant fait compter les tours, pourquoi la girouette fait face au vent, à quoi sert le mât.
+
+**Dans la page.** Une question ouvre le film ; il s'arrête une fois, « Que va-t-il se passer ? », et l'élève choisit avant de voir la suite ; six images se touchent pour revoir un moment ; « À toi de raconter » coupe la voix. À l'impression, le bloc disparaît, comme avant.
+
+**Ce qui a été relu.** Chaque film a son registre (`_outils/film_3d/films/<objet>/preuves.md`) et a passé deux fois devant un relecteur qui ne l'avait pas fait : une erreur bloquante corrigée dans le lampadaire (neuf pour cent de batterie pour un seul passage) et une dans le jardin (des perles d'énergie sur un circuit ouvert).
+
+**Retiré.** Les films muets du lampadaire et leurs versions ralenties, les trois films « pièce par pièce » et leurs voix. Restent le lampadaire dessiné en 2D, avec ses treize numéros, et les vues à tourner. Dans la correction de l'activité 1, « le mât porte le luminaire en hauteur, rien de plus » devient « … et il abrite les câbles » : le film les montre dedans.
+
+**Bancs.** `banc_page.py`, neuf, dit ce qu'une page doit à son film (place, silence à l'ouverture, impression, mode mission) ; les trois bancs du lampadaire s'en servent. `tests_controle_animations_son.py` était rouge depuis le 20/12 (il prenait pour neufs deux films déjà classés) : il lit maintenant un film vraiment inconnu.
+
+**Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.
+
+### 24/12/2026 — Claude : les trois freins refaits en films réalistes (5e C1.2, n°397)
+
+**La demande.** Pascal, 23/12 : « les animations de freins devraient être réalisées de nouveau ». Les trois films du 28/11 duraient 4,5 s, muets, puis ralentis pour laisser parler une voix : on y voyait les pièces, pas la main qui serre, ni ce qui transmet, ni la chaleur.
+
+**Ce qu'ils montrent.** Trois films de 43 à 44 secondes, bâtis de la même façon pour pouvoir les comparer (voix de Nicolas pour les patins et le tambour, de Victoria pour le disque) : le vélo roule, la main serre le levier, le câble ou le liquide transmet, les deux surfaces se touchent, ça chauffe, la roue s'arrête ; puis le vélo entier, pour voir à quelle distance de l'axe elle a chauffé.
+
+**Ce que le film ne dit pas.** Au premier contact, il s'arrête et demande quelles pièces se touchent : aucune réponse proposée, l'élève l'écrit. À la fin, il demande où la roue a chauffé. Ce sont les deux questions de l'activité : il montre, il ne répond pas (n°177).
+
+**Dans la page.** Trois volets, un seul ouvert à la fois ; dans chacun, le même frein dessiné en 2D, avec les cinq mêmes numéros. À l'impression, la bande des trois images et de leurs mots, comme avant ; la séance 1 tient toujours sur cinq pages.
+
+**Ce qui a été relu.** Deux passages d'un relecteur qui n'avait pas fait les films : dans le frein à disque, les rayons traversaient l'étrier (la roue aurait été bloquée) ; dans le tambour, la came disparaissait derrière son bras ; dans les patins, une semelle orange se voyait entre les patins. Corrigé avant tout calcul.
+
+**Retiré.** Les six anciens films en 3D et deux affiches (celle des patins sert au QCM et au Mode parcours). Le banc du lot est réécrit sur `banc_page.py`.
+
+**Et le robot mBot2** (3e C9.1) : une image illisible, à la coupe de la sixième seconde, est remplacée par la suivante. Même durée, même voix.
+
+**Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.
+
+### 24/12/2026 — Sentinelle : la casquette du boîtier, un modèle et non une loi universelle (3e C7.7, n°334)
+
+**Avant.** La phrase à recopier dans l'essai de la casquette disait « au-delà de 45°, la buse imprime dans le vide » ; les propositions de l'activité 1, le bilan, les synthèses et le lexique prolongeaient cette généralisation. La version papier était déjà prudente (#1559). Or le modèle du lot est explicite : couche 0,20 mm, cordon 0,45 mm, seuil géométrique de demi-appui à environ 48,4°, profil pédagogique conservateur à 45°.
+
+**Après.** La séquence, la source de l'essai et les synthèses distinguent le profil retenu de la tenue réelle, qui dépend entre autres de la largeur du cordon, de la hauteur de couche et du refroidissement. À 45°, 0,25/0,45 ≈ 56 % d'appui ; à 70°, le décalage 0,55 mm est supérieur à la largeur du cordon, soit aucun appui dans ce modèle. Redessiner la pente évite les supports dans l'essai ; vérifier sur la pièce produite la protection effective du joint. Source constructeur : [Prusa Research, Modeling with 3D printing in mind](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135). Le seuil de 45° du profil, les réponses, identifiants, valeurs sauvegardées, calculs, trois essais et médias sont conservés ; la valeur historique du choix A reste une clé de sauvegarde, son libellé et son accessibilité sont corrigés. Le QCM C7.7 est réservé par Claude (chantier Mission suspendu) : le retour « Au-delà de 45°... » de l'item Surplomb et ses explications connexes lui sont signalés, sans édition.
+
+**Preuves.** Banc ciblé `_generation/essais_predits/banc_limites_casquette.py` : 8/17 avant, 17/17 après. Comparaison HTML des cinq supports : mêmes identifiants, contrôles (valeurs et clés), médias et scripts à l'exception du message textuel de l'atelier dans la séquence ; sources Python syntaxiquement vérifiées. Pas de modification des voix, films, moteurs partagés ni du bloc Mission. Impression physique non testée.
+
+### 24/12/2026 — Claude : la lampe automatique, le presse-papier et le vélo-cargo, les trois derniers films réalistes (n°397)
+
+**Ce qu'ils montrent.** *La lampe automatique* (5e C4.1, atelier des composants, voix de Nicolas) : le soir tombe, la photorésistance laisse passer moins de courant, la carte allume la lampe, la résistance protège la LED. *Le presse-papier* (4e, atelier Onshape, voix de Victoria) : l'octogone extrudé, le profil tourné, le dé tourné deux fois, posé sur sa pointe. *Le vélo-cargo* (5e C3.1, voix de Victoria) : la côte, la batterie, le contrôleur, les bobines qui attirent les aimants ; il faut toujours pédaler.
+
+**Ce qui a été relu.** Deux passages d'un relecteur qui n'avait pas fait les films : deux erreurs bloquantes corrigées avant tout calcul. Dans la lampe, le courant remplissait le fil peu à peu, LED éteinte ; dans le vélo, l'énergie s'arrêtait dans le contrôleur.
+
+**« Cinétique » partout dans la page du vélo-cargo.** Sa voix et sa description disaient « énergie cinétique » depuis le 16/11 (décision de Pascal) ; le dessin et la légende de l'objet 3D disaient encore « mécanique ». Le dessin sort de son générateur (`figure_iso_velo_cargo/build.mjs`), la légende et son banc suivent.
+
+**Trois parties, deux pièces.** Le TP du presse-papier parlait de « trois pièces » : la plinthe et la moulure n'en font qu'une, le socle. Il dit maintenant « trois parties ».
+
+**L'ancien outil s'en va.** Plus aucun film « pièce par pièce » dans le site : `_outils/film_2d/` est retiré, `build_tp.py` pose le film par `_outils/film_3d/poser.py`.
+
+**Le compte.** Douze films réalistes sont en ligne ; le treizième, « Voyage dans la borne », attend l'écoute de Pascal (#1564). **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.
+
+### 24/12/2026 — Claude : « Voyage dans la borne », l'exemple qui ouvre la séance des deux chaînes (4e, Book Train)
+
+**La demande.** Pascal, 23/12, à propos de la borne de Hangzhou (4e C2.1) : fallait-il y parler du lecteur, de la carte, des signaux, « en gros le parcours de la chaîne d'énergie mais aussi celui de la chaîne d'information » ? Le programme place ces notions en C4.1, C4.2 et C4.4 ; Pascal : « il aurait fallu en faire une animation ». D'où un film à sa place : le début de la séance 2 du Book Train, avec un simple lien depuis la page de Hangzhou.
+
+**Le film (68 s).** On entre dans la borne. L'information d'abord, en bleu (voix de Victoria) : la carte sans pile, son numéro écrit avec des 0 et des 1, la carte de commande qui le cherche, l'ordre jusqu'au relais. Puis l'énergie, en orange (voix de Nicolas) : le réseau, l'alimentation, le relais ouvert, la bobine qui attire la lame, le moteur, le pignon et la crémaillère. Il s'arrête une fois : « D'où vient l'énergie qui va soulever la tige ? »
+
+**Le schéma.** Sous l'image, les deux chaînes se construisent bloc par bloc, au moment où la voix en parle ; toucher un bloc rejoue ce moment. L'information en haut, l'énergie en bas, de gauche à droite sur tous les écrans (n°310, n°376). À l'arrêt, le schéma ne montre pas l'énergie : il ne souffle pas la réponse.
+
+**Pourquoi dire « électrique » et « cinétique » avant l'activité 2.1, qui les demande.** C'est un exemple résolu sur un autre objet : l'élève voit la démarche, puis il cherche les énergies du Book Train lui-même. La consigne de la page le dit.
+
+**Ce qui a été relu.** Le registre des preuves (`_outils/film_3d/films/borne_velo/preuves.md`) et deux passages d'un relecteur qui n'avait pas fait le film : une erreur bloquante corrigée (l'énergie avançait dans un circuit ouvert), quatre défauts majeurs, neuf mineurs.
+
+**Ce que ce film a appris à la fabrique.** Un flou de bougé qui traversait une coupe (une image illisible) : corrigé dans `pont.js`, réparé par `assembler.py`. Des étiquettes fantômes : `pont.mjs` redessine et compare. Toucher un bloc du schéma ouvrait la loupe : vu par le banc. Les voix neuves des consignes laissent maintenant une seconde après chaque phrase (référence de Pascal, 23/12, 17 h 42).
+
+**La voix.** Écoutée et validée par Pascal le 24/12/2026 : « Validé ».
+
+**Durées.** Séance 2 : 45 → 50 min ; total 189 → 194 min pour 220. **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.
+
+## 2026-12-24 — Règle d'or n°398 (en essai) : un mot en relief dit pourquoi il l'est (Claude, décision de Pascal)
+
+**Ce que Pascal a demandé.** Le 23/12 : un skill pour « mettre en relief des mots importants », en vérifiant « d'abord ce que la recherche dit du signalement visuel,
+pour fonder le skill sur autre chose que l'esthétique ». Il en a fixé le cœur : « Il choisit peu de mots. Une notion n'est marquée que si elle est indispensable à
+l'objectif, et nouvelle ou réutilisée ensuite », et « Il donne une fonction à chaque relief, avec une forme distincte en plus de la couleur » — notion à retenir, lien
+logique, vigilance, consigne. Le 24/12 : « Oui pour le skill c'est validé », puis « On pourrait le déclencher pour une revue et un audit générale des séquences des
+trois thèmes » et « Tu as carte blanche y compris pour la fusion ».
+
+**L'état d'avant** (mesuré le 24/12 sur `main`, 60 séquences, `proposer_relief.py audit`). 19 170 passages en gras : un mot sur dix. Le même gras sert de titre
+(2 192), de repère en tête de ligne (10 733, dont 2 145 phrases entières), et vit dans le fil du texte (6 245) pour dire une réponse, un libellé de logiciel, une
+notion ou une simple insistance. L'élève ne peut pas savoir lequel retenir. 2 773 mots sont en capitales pour insister. Aucune consigne ne signale son verbe.
+
+> **Règle d'or n°398 (en essai) — Un mot en relief dit pourquoi il l'est. Quatre fonctions, quatre formes : la notion à retenir (gras, trait plein, sa définition
+> s'ouvre au toucher), le lien logique (trait pointillé), la vigilance (encadré), le verbe de la consigne (étiquette pleine). Peu de mots : une notion n'est marquée
+> que si elle est indispensable à l'objectif de l'écran, et nouvelle ou réutilisée ensuite. La forme porte le sens, pas la couleur. Le gras de structure reste du gras.**
+
+**La méthode** (skill `mots-en-relief`, `.claude/skills/mots-en-relief/`)
+- Écrire l'objectif de l'écran ; trier les mots par deux tests (le retrait ; nouvelle ou réutilisée) ; donner sa fonction à chaque relief ; baliser
+  (`data-relief="n|l|v|c"`) ; vérifier. Repères de travail : 4 mots par relief, 3 reliefs par ligne, 3 notions nouvelles par écran, 7 par séance, 10 % des mots.
+- Une notion s'ouvre sur la définition du vocabulaire du lot (`vocabulaire_<lot>.json`), jamais sur une définition inventée dans la page.
+- Un encadré « À retenir » peut cacher ses notions : l'élève les retrouve, puis touche le trou pour vérifier. Imprimé dans cet état, c'est un texte à trous.
+- Le bloc (feuille et script) est écrit dans la page entre deux marqueurs, comme le mode mission : la page reste un seul fichier, lisible sans Internet.
+- **Aucun mot du texte ne change.** L'outil qui applique les décisions compare le texte avant et après, et refuse d'écrire sinon.
+
+**Les outils** (`_outils/relief/`) : `poser_relief.py` (le bloc, les définitions, `--verifier`), `controle_relief.py` (écarts R1 à R11, à juger J1 à J4 ; mesure,
+`--strict` pour un lot), `proposer_relief.py` (audit du gras, propositions numérotées, application des décisions). Bancs : 35 / 35 et 32 / 32 ; quatre mutations de
+l'outil d'application font tomber son banc. Codes de sortie de la n°299.
+
+**Ce que dit la recherche, en trois lignes** (détail et niveaux de preuve : `.claude/skills/mots-en-relief/references/recherche.md`). Signaler l'essentiel aide :
+méta-analyse de Schneider et coll., 2018 (g = 0,53 en rétention, 0,33 en transfert). L'effet tient au relief posé par l'enseignant (Ponce, Mayer et Méndez, 2022) et
+disparaît quand on souligne trop (Lorch, Lorch et Klusewitz, 1995). Le code à quatre formes est une construction à partir de ces résultats : il n'est pas prouvé en
+tant que tel.
+
+**Décisions prises sur la carte blanche du 05/12/2026** (chacune se défait par une PR)
+1. **La règle entre en essai, pas en vigueur.** Aucun élève n'a encore lu une page ainsi balisée ; le contrôle mesure et ne refuse rien sans `--strict`.
+2. **Un pilote par thème avant les vagues.** Thème 3 : `3e_C9.1` (59 mots de vocabulaire, 4 séances), livré dans sa propre PR. Les 25 séquences sans vocabulaire
+   passent d'abord par `lexique-sequence`. Raison : une notion sans définition a la forme d'un mot qui s'ouvre, et ne s'ouvre pas.
+3. **La convention retenue est celle que Pascal a validée le 24/12** (attribut `data-relief`, quatre codes). Une autre session mène un essai voisin sur une synthèse
+   (PR #1563, en brouillon, classes `mr-`, mode « Je me teste ») : je n'ai touché ni à sa page, ni à `_outils/mise_en_relief/`, ni à sa PR. Les deux ne se mêlent pas
+   dans une même page. Son idée « Oui / Pas encore » après chaque mot retrouvé est à étudier pour les mots cachés.
+4. **Les capitales et les phrases en gras en tête de ligne ne sont pas reprises.** Les premières sont du texte (le skill ne réécrit rien, et la voix d'une consigne
+   porte l'empreinte de son texte) ; les secondes relèvent de la n°307. L'audit les compte pour qu'on puisse en décider.
+5. **Les gras posés par un outil se reprennent à la source** (233 dans des blocs à marqueurs ; « exactement le même », 166 fois, dans `poser_versions_etayees.py`).
+6. **Fusion de ce lot transversal par la session**, aux trois conditions du skill `session-autonome` (bancs verts, `chantiers_en_cours.py --verifier` et
+   `qui_touche_quoi.py` à 0, `main` fusionné dans la branche).
+
+**Le pilote `3e_C9.1`, en chiffres** : 19 notions (14 différentes, toutes définies), 6 vigilances, 19 verbes de consigne, 5 encadrés à mots cachés ; 6 gras sans
+fonction retirés ; 0,7 % du texte en relief codé ; 0 écart au contrôle ; 22 contrôles du dépôt rejoués avant et après, mêmes résultats ; essai au doigt à 390 px
+(fiche au-dessus des barres du mode mission, fermée par « Suivant »), 0 erreur de script.
+
+**Pas vérifié** : l'effet sur des élèves ; Safari ; un vrai téléphone ; un lecteur d'écran.
+
+### 24/12/2026 — Sentinelle : Chengdu, mesurer sans accuser (5e C1.1–C1.6, n°334)
+
+**Avant.** L'activité C1.6 appelait le nettoyage mécanique « la cause » du pic, alors que le dossier simulé n'établit qu'une coïncidence horaire. Elle disait 67 µg/m³ pour les deux jours et « 2,5 fois plus élevée ». Le SVG, le QCM et les synthèses reprenaient la confusion. La réponse B, déjà nuancée dans la page (#1499), restait dite inutile dans la synthèse professeur.
+
+**Après.** Recalcul du seul CSV source (`releves_air_chengdu_simules.csv`) : à 7 h, lundi 28, mardi 66,8, mercredi 26, jeudi 68,8, vendredi 26,4, samedi 26,5, dimanche 31,7 µg/m³. Moyennes mardi/jeudi 67,8 et autres jours 27,72 µg/m³ ; rapport 2,4459, soit environ 2,4 fois la moyenne des autres jours. Dans le document, valeurs arrondies ≈68 et ≈28 ; les sept barres affichent les valeurs exactes. A indique un fait sur l'agent et le désigne inutilement ; B donne une observation utile ; C formule la coïncidence et propose de tester un horaire différent. Comparer plusieurs relevés à conditions proches ; pas de donnée de mesure inventée. L'élève apprend aussi que ne pas nommer quelqu'un ne garantit pas l'anonymat : adapter le texte/destinataire si l'agent est identifiable. Références : [Éduscol, raisonner et pratiquer des démarches scientifiques et technologiques](https://eduscol.education.gouv.fr/7077/raisonner-et-pratiquer-des-demarches-scientifiques-et-technologiques) ; [Insee, des chiffres aux causes](https://blog.insee.fr/des-chiffres-aux-causes-l-enquete-commence/).
+
+**Contrôles.** Banc `_generation/essais_predits/banc_chengdu_preuve.py` : 7/18 avant, 18/18 après ; indices, choix et ordre des 30 QCM conservés, les cinq items touchés alignés avec `q.py`; vérification de la syntaxe JS et Python, identifiants, contrôles et médias inchangés sur cinq pages, scripts identiques hors données QCM et message de retour. Les deux SVG sont statiques : régénération du document mobile depuis la source JSON, rendu Inkscape inspecté, contrastes explicites et barres à l'échelle. Aucun film, voix, bloc Mission ou moteur partagé touché. Le vérificateur de réponse écrite reste une aide à la complétude, non un juge automatique de causalité ; relire la démonstration de l'élève. Les exports Éléa globaux, hors périmètre thématique (règle n°5), demandent une régénération séparée ; signalés dans le relais.
+
+### 24/12/2026 — Sentinelle : alignement des exports 5e de Chengdu après #1573 (transversal, n°5)
+
+Les deux outils existants `_outils/export_moodle_xml.mjs` et `_outils/catalogue/banque_parcours.mjs` ont été exécutés sur une arborescence isolée contenant exactement le QCM Chengdu mis à jour, les quatre SVG requis et le catalogue existant. Les 30 questions de Chengdu ont été régénérées ; comparaison par identifiant stable avec chaque banque 5e complète : seules q01 et q27–q30 diffèrent (énoncé/explications, alt et SVG embarqué), les 575 autres sur 580 restent octet pour octet identiques. Pour la banque de révision, l'index du QCM et les 30 rangs d'origine sont conservés ; la clé locale, les propositions, les bonnes réponses et les catégories ne changent pas. XML relu par ElementTree, JS exécuté dans un contexte isolé et comparé structurellement. Aucun import Éléa réel effectué et aucun moteur commun modifié ; publication après fusion manuelle selon règle d'or n°5.
+
+### 24/12/2026 — Claude : mots en relief, les trois séquences pilotes (n°398, en essai)
+
+**La demande.** Pascal, 24/12 : « une revue et un audit générale des séquences des trois thèmes », carte blanche, fusions comprises. L'audit est fusionné (#1571).
+La revue commence par une séquence de 3e par thème, celles qui ont le plus de vocabulaire.
+
+| Séquence | PR | Notions | Liens logiques | Vigilances | Verbes de consigne | « À retenir » à mots cachés | Gras retirés |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `3e_C9.1` Variables et types (thème 3) | #1572 | 18 | 0 | 6 | 19 | 5 | 6 |
+| `3e_C6.1` Programmer l'alerte (thème 2) | #1574 | 12 | 0 | 6 | 17 | 5 | 6 |
+| `3e_C1.1` Robots et drones face aux feux (thème 1) | #1576 | 8 | 1 | 7 | 8 | 5 | 6 |
+
+**Ce qui est pareil dans les trois.** Aucun mot du texte ne change (l'outil compare et refuse d'écrire sinon). Chaque notion s'ouvre sur la définition du
+vocabulaire du lot. Le contrôle ne relève aucun écart. Les contrôles, les poseurs et les bancs du lot, rejoués avant et après sur la page (48 par séquence),
+donnent les mêmes résultats. Au doigt, à 390 px : la définition s'ouvre près du mot, passe au-dessus des barres du mode mission, se ferme par « Suivant ».
+
+**Ce que les pilotes ont appris** (écrit dans le skill)
+- La carte « Avant de commencer » est posée par un outil d'après ses données : la coder à la main la rendait « à reposer ». L'outil l'écarte désormais.
+- Quand la première rencontre d'une notion et son « À retenir » sont dans le même écran, c'est l'encadré qui reçoit le code : il porte les mots cachés.
+- Une notion sans définition propre reste en gras, sans code. Dans `3e_C6.1`, huit sont dans ce cas ; deux (« valeurs frontières », « non-régression ») sont des
+  notions du QCM dont le lexique ne donne que l'« à retenir », qui n'est pas une définition.
+- Les liens logiques sont presque absents des « À retenir » : un seul sur trois séquences. Le raisonnement est dans les corrections, que des outils posent.
+- Les consignes de `3e_C1.1` ne portent pas la classe `consigne` : seules ses quatre reprises ont reçu leurs verbes.
+
+**Décisions prises sur la carte blanche du 05/12/2026**
+1. **Les vagues attendent un passage en classe.** Le skill le prévoit (« pilote, essai en classe, puis les vagues »), et la règle est en essai. Les trois pilotes sont
+   en ligne pour la rentrée ; 57 séquences restent, dans l'ordre du suivi. Se défait en lançant la vague suivante.
+2. **Un groupe « Mots en relief : les trois séquences pilotes » dans l'accès rapide de l'index**, pour les trouver d'un geste.
+3. **Une entrée ajoutée au vocabulaire de `3e_C6.1`** : « constante nommée », tirée de l'« À retenir » de l'activité 3 ; lexique régénéré.
+
+**Ce qui attend, et pourquoi** (`docs/chantiers/SUIVI_RELIEF.md`)
+- 25 séquences sans vocabulaire : `lexique-sequence` d'abord.
+- L'« à retenir » d'une notion de QCM sert de définition dans le lexique : à trancher par Pascal (écrire une vraie définition change la règle « un mot, une seule définition »
+  pour ces mots, ou bien on réécrit l'« à retenir »).
+- Les liens logiques des corrections : dans les sources des blocs de la n°394, un chantier à part.
+- L'essai voisin de l'autre session (PR #1563, classes `mr-`, « Je me teste ») : à fermer ou à convertir, par elle ou par Pascal.
+
+**Pas vérifié** : l'effet sur des élèves ; Safari ; un vrai téléphone ; un lecteur d'écran.
+
+### 24/12/2026 — Claude : mots en relief, le survol, le mot-clé de la séquence, les vraies définitions, la vague (n°398, en essai)
+
+**Ce que Pascal a demandé**, à 06 h 35 puis à 06 h 54 : « "innovation de rupture" devrait faire l'objet d'un traitement particulier car c'est un mot à retenir » ;
+puis, à mes trois questions : « 1 « Innovation de rupture » doit avoir sa définition en survol à la souris, 2 maintenant et 3 écris une vraie définition. »
+
+**Ce qui change dans les outils** (`_outils/relief/`, bancs 38 / 38 et 38 / 38 ; `tests_generer_lexique.py` 34 / 34)
+- **Au survol de la souris, la définition s'ouvre.** Elle se ferme quand la souris s'éloigne, reste si on passe sur elle ou si on clique. Au doigt et au clavier,
+  rien ne change. Essai dans Chromium à 1 280 px : ouverte après 0,2 s, fermée en s'éloignant, gardée après un clic, fermée par Échap ; à 390 px au doigt, comme avant.
+- **`data-relief-cle`, le mot-clé de la séquence** : il se marque partout où il s'enseigne ; le contrôle ne lui applique pas « une fois par écran ».
+- **`data-relief-renvoi`** : une notion écrite dans un bloc que pose un outil prend la définition de la même notion ailleurs dans la page.
+- **`"definition_propre": true`** dans un vocabulaire : l'entrée porte la définition du mot, même s'il est aussi une notion du QCM. Sans cette clé, la garde tient.
+- **Le geste `vague`** de `proposer_relief.py` : il pose seulement ce qui est sûr, vérifie au contrôle, écarte ce qui dépasse les repères.
+
+**Décisions prises sur la carte blanche du 05/12/2026** (chacune se défait par une PR)
+1. **Le survol vaut pour toutes les notions**, pas seulement « innovation de rupture » : une forme, un comportement.
+2. **Un ou deux mots-clés par séquence, pas plus** : au-delà, le contrôle le signale (J5). Sinon plus rien n'est particulier.
+3. **La vague ne pose de vigilance que dans un « À retenir »**, sur un groupe « ne … pas / plus / jamais ». Essai à blanc sur 57 séquences : ailleurs, une négation
+   en gras est trop souvent un réglage (« aucun »), un terme (« sans fil »), une réassurance (« Aucune note ») ou un récit. 155 propositions ramenées à 78.
+4. **La vague ne retire aucun gras.** Juger une insistance demande de lire l'écran ; 2 300 passages restent donc à juger à la main, séquence par séquence.
+5. **Les 25 séquences sans vocabulaire sont reprises quand même** : consignes, vigilances, liens. Leurs notions viendront avec leur vocabulaire.
+6. **Une séquence par PR**, vérifiée une par une : texte inchangé, contrôle sans écart, poseurs à jour, bancs du lot, squelette et page ouverte à 390 px, essai au
+   doigt. Les contrôles qui lisent tout le site sont rejoués une fois avant la vague et une fois après, pas 53 fois.
+
+**Essai à blanc de la vague** (24/12, 57 séquences, pages remises en l'état) : 53 pages modifiées, 4 pages engendrées de `3e_C9.2` sans rien à poser ; 200 notions,
+78 vigilances, 10 liens logiques, 388 verbes de consigne, 103 encadrés à mots cachés ; aucun écart nouveau au contrôle.
+
+**Pas vérifié** : l'effet sur des élèves ; Safari ; un vrai téléphone ; un lecteur d'écran ; le survol avec un stylet.
+
+### 24/12/2026 — Claude : le vélo-cargo de Shanghai, quatrième séquence aux mots en relief (5e C3.1, n°398, en essai)
+
+**Pourquoi ici.** La session des films tenait cette séquence ; elle a donc posé elle-même les reliefs, avec les outils et la règle de l'autre session (#1571).
+
+**Avant, après.** Gras dans le fil du texte : 141 → 92 dans la séquence, 21 → 0 dans la synthèse. En relief : 32 notions, 8 liens logiques, 14 vigilances, 22 verbes de consigne ; sept encadrés dont on peut cacher les mots. Le lot n'avait pas de vocabulaire : il en a un, 19 mots, et son lexique est régénéré. Aucun mot du texte n'a changé.
+
+**Trois règles de choix utiles aux séquences suivantes.** Le mot sur lequel porte une question n'est pas mis en relief : sa définition serait la réponse (« supervision humaine », « capteur »). Une notion marquée dans une question n'a pas d'exemple dans sa fiche. Un mot qui revient dans la phrase d'après ne se cache pas.
+
+**À trancher par Pascal**, dans `_generation/relief/choix_des_mots.md` : « capteur » sans relief, les neuf verbes des aides, les quatre mots de la bête à cornes.
+
+### 24/12/2026 — Claude : mots en relief, deux réglages de la vague avant de la livrer (n°398, en essai)
+
+**Ce que la relecture a montré.** La vague a tourné sur 49 séquences, une branche chacune, rien de livré encore. Avant de
+pousser, chaque vigilance a été relue dans sa phrase. Deux défauts reviennent, tous deux dans l'outil.
+
+**Décisions prises sur la carte blanche du 05/12/2026** (chacune se défait par une PR)
+1. **Le mot qui limite une négation entre dans le relief.** « Ces événements ne correspondent pas tous à des sauts IP »
+   (`3e_C4.8`) : marquer « ne correspondent pas » seul dit le contraire de la phrase. Le relief prend « tous », « toujours »,
+   « forcément », « seulement », « encore »… ; s'il dépasse quatre mots, rien n'est posé dans l'encadré : cela se juge.
+2. **Un encadré « retenir » qui parle de la page n'est pas un savoir.** Les lots C7 rangent sous cette classe le mode
+   d'emploi des parcours : « Le sélecteur en haut de page masque seulement ce qui ne te concerne pas ». Ni vigilance ni
+   lien dans un encadré qui nomme le sélecteur, le haut de la page, « cette page » ou le mode mission.
+
+**Preuves** : `tests_proposer_relief.py` 40 / 40 (deux cas de plus, tous deux rouges avec l'outil d'avant) ;
+`tests_controle_relief.py` 38 / 38. Les séquences touchées par l'un des deux défauts sont rejouées avec l'outil corrigé
+avant d'être livrées ; les autres sont livrées telles qu'elles ont été vérifiées.
+
+**Pour les autres sessions** : ne pas se servir de `git stash` quand plusieurs dossiers de travail (`git worktree`)
+tournent en même temps — la pile est commune, un dossier peut reprendre les changements d'un autre. Copier la page.
+
+### 24/12/2026 — Claude : le jardin entier et la station entière, deux films réalistes à la place des anciennes maquettes (n°397)
+
+**La demande.** Pascal, 23/12 : « Prendre aussi ce qu'il y a de meilleur pour nos vidéos présentes dans les séquences et modifions les pour un excellent résultat ». Deux films de décembre montraient encore des maquettes sur fond bleu nuit : le jardin (4e C4.1) et la station (3e C4.3, repris par 3e C5.1).
+
+**Le jardin (45 s, voix de Victoria).** Trois bacs, une seule pompe : comment arroser seulement celui qui a soif ? Les capteurs mesurent, la carte compare au seuil (40 %, celui de la page), un relais claque, l'électrovanne du bac C s'ouvre. Le film s'arrête : « La pompe va démarrer : où ira l'eau ? » L'ancien film ne dessinait qu'une électrovanne pour les trois bacs.
+
+**La station (50 s, voix de Nicolas).** Du vent jusqu'à la sirène : l'anémomètre, la girouette, le pluviomètre, le baromètre, puis le seuil. L'arrêt : « Le vent vient de dépasser le seuil d'alerte. Que va faire la station ? » Internet coupé, électricité coupée : elle prévient quand même. La dernière image porte les dix-huit numéros de la figure « pièce par pièce » ; il en manquait deux, le câble de la sirène (8) et la LED (10), les deux pièces de l'enquête de 3e C5.1.
+
+**Ce que les films ne disent pas** (n°177). Ni les fonctions (acquérir, traiter, distribuer…), ni les formes d'énergie, ni la vitesse du seuil : ce sont les réponses des activités. Les bancs le vérifient.
+
+**La relecture indépendante.** Aucune erreur bloquante. Corrigé avant le calcul : des perles d'énergie qui passaient dans un vide à l'intérieur des relais ; l'ouverture de l'électrovanne, montrée trop vite ; un trait qui semblait faire passer l'énergie du soleil par le microcontrôleur ; la LED absente de la porte ; le gyrophare branché sur le fusible de la sirène, alors que la page dit que ce fusible « ne protège que la sirène ».
+
+**La voix d'abord.** Pour la première fois, la voix a été enregistrée avant l'image, et chaque geste tombe sur son mot (`voix_dialogue.py caler`). Pascal a écouté les deux brouillons le 24/12 : « Whaow, Parfait, Validées ».
+
+**Retiré.** Les deux films Blender et l'affiche de la station. L'affiche du jardin reste : 4e C6.1 la montre. Les films en 2D restent aussi, sous les nouveaux.
+
+**Dans 3e C4.3**, deux films réalistes se suivent : la station entière, puis « De près : comment la station mesure le vent ». **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.
+
+### 24/12/2026 — Claude : mots en relief, la vague sur 49 séquences (n°398, en essai)
+
+**Ce que Pascal a demandé**, le 24/12 à 06 h 54 : reprendre les autres séquences « maintenant », sans attendre un passage en classe.
+
+**Ce qui est en ligne.** 49 séquences, une par PR (#1586 à #1634), toutes fusionnées. Avec les trois pilotes et le vélo-cargo
+de Shanghai (#1580, session des films), 53 des 60 pages de séquence portent des reliefs codés. La vague a posé 198 notions,
+74 vigilances, 10 liens logiques, 355 verbes de consigne, et le bouton « Cacher les mots à retenir » sur 101 encadrés.
+Thème 1 : 12 séquences · thème 2 : 13 · thème 3 : 24. Aucun mot du texte ne change ; aucun gras n'est retiré.
+
+**Ce qui reste.** 1 955 gras d'insistance à juger à la main, séquence par séquence (`docs/chantiers/SUIVI_RELIEF.md`).
+21 des 49 séquences n'ont pas de vocabulaire : elles ont leurs consignes et leurs vigilances, pas de notions
+(`lexique-sequence` d'abord). Trois séquences ne sont pas reprises — le jardin connecté (`4e_C4.1`), la station
+(`3e_C4.3`, `3e_C5.1`) — parce que la session des films les tient. Les quatre pages engendrées de `3e_C9.2` se reprennent à leur source.
+
+**Décisions prises sur la carte blanche du 05/12/2026** (chacune se défait par une PR)
+1. **Chaque vigilance, chaque lien, chaque notion posée sur du texte ordinaire a été relu dans sa phrase** avant de livrer.
+   Deux défauts de l'outil corrigés d'abord (#1584) ; un troisième ici : « un interacteur n'a pas besoin d'être visible »
+   (`5e_C2.1`) avait reçu le relief de la notion « besoin ». Relief retiré à la main ; l'outil connaît maintenant la
+   locution « avoir besoin de », « au besoin », « si besoin » (`LOCUTIONS`, un cas de banc, rouge avec l'outil d'avant).
+2. **Le seul mot souligné du site devient une vigilance** : « — avant de toucher au banc » (`4e_C9.1`, refusé par le
+   contrôle R11). C'est le piège de la consigne : écrire l'attendu après avoir vu le résultat.
+3. **Un contrôle rouge n'est toléré que s'il donne exactement le même résultat sur la page d'avant.** Rejoués avant et
+   après, identiques : l'épingle « à mettre à jour » (`3e_C4.1`, `5e_C7.1`, `5e_C7.5`, `3e_C8.1`), la carte « trois
+   lignes » « à reposer » (`3e_C7.8`, `5e_C7.1`, `5e_C7.5`), un cas de banc de QCM (`5e_C1.5` 33 / 34, `3e_C7.3` et
+   `3e_C7.7` 34 / 35 — connus de la session « carte blanche » en suspens). Je n'y ai pas touché : ce sont d'autres outils.
+4. **Quatre PR de thème fusionnées à la main, garde verte** (#1601, #1607, #1623, #1631). Voir le constat ci-dessous.
+
+**Constat pour Pascal — la fusion automatique peut échouer sans rien dire.** Quand plusieurs PR de thème arrivent ensemble,
+`fusion-auto-themes.yml` se voit refuser une fusion (main vient de bouger), écrit un simple avertissement — « fusion
+refusée (conflit ou règle de main) — à regarder » — et **termine en succès**. La PR reste ouverte, garde verte, sans
+aucun rouge nulle part. Quatre fois sur 49 ici. Je les ai trouvées en relisant chaque PR par son numéro, pas par les
+notifications ; puis fusionnées par l'API, sur le commit que la garde avait validé. Le correctif est dans `.github/`
+(réessayer deux ou trois fois avant d'avertir) : ce dossier est à Pascal, je n'y touche pas.
+
+**Deux erreurs de ma part, corrigées avant de livrer.**
+- Trois lots lancés en même temps sur une machine à deux cœurs : un banc de film, qui mesure des instants, est sorti
+  24 / 25 sur le Book Train, et j'ai écrit dans son rapport « rouge avant la passe ». Rejoué au calme : 25 / 25, sur
+  `main` comme sur la branche, deux fois. La phrase était fausse ; elle a été retirée avant la PR (#1634).
+  Un banc qui mesure du temps ne se juge pas sur une machine chargée.
+- Le premier lanceur se servait de `git stash` dans trois dossiers de travail à la fois : la pile est commune.
+  Aucun mélange n'a eu lieu — chaque branche a été relue telle qu'elle est commitée (un commit, les fichiers du lot,
+  texte inchangé, nombre de reliefs égal au bilan) — mais le second lanceur copie la page au lieu d'empiler.
+
+**Relevé sur `main`, sans y toucher** : la séquence `3e_C1.5` n'a pas de balise `viewport` — sur un téléphone elle
+s'affiche à 980 px de large, donc toute petite. C'est la seule des 60.
+
+**Preuves (24/12/2026)** : `controle_relief.py --strict` sur les trois thèmes, après la vague : 426 pages lues, 54 avec un
+relief codé, 821 reliefs, aucun écart. `tests_proposer_relief.py` 41 / 41, `tests_controle_relief.py` 38 / 38. Par
+séquence : contrôle strict, bloc à jour, voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes, squelette,
+page ouverte, bancs du lot, essai au doigt à 390 px (définition, mode mission, 0 erreur de script). Les 49 fusions lues
+une par une dans l'API.
+
+**Pas vérifié** : l'effet sur des élèves ; Safari ; un vrai téléphone ; un lecteur d'écran ; le survol avec un stylet.
+
+### 24/12/2026 — Claude : mots en relief, les trois dernières séquences ; 3e_C1.5 lisible sur un téléphone (n°398, en essai)
+
+**Ce que Pascal a écrit**, le 24/12 à 08 h 37 : « Pour le reste tu as carte blanche ». (Sur la fusion automatique : entrée à part,
+dans la PR #1636, que je ne fusionne pas.)
+
+**Ce qui est en ligne**
+- **Le jardin connecté et la station** (`4e_C4.1` #1638, `3e_C4.3` #1637, `3e_C5.1` #1639), libérés par la session des
+  films : 27 verbes de consigne en étiquette et la légende. Ces lots n'ont pas de vocabulaire : pas de notion, et leurs
+  « À retenir » n'ont pas donné de vigilance sûre. **56 des 60 pages de séquence portent des reliefs** — toutes celles
+  écrites à la main ; les quatre pages engendrées de `3e_C9.2` se reprennent à leur source.
+- **`3e_C1.5` se lit sur un téléphone** (#1640). Seule des 60 séquences sans balise `viewport` : 980 px de large sur un
+  écran de 390 px, un texte de 13,6 px rendu à 5 px environ. Une ligne dans l'en-tête. Mesuré à 390 px : 5 onglets et
+  34 écrans du mode mission sans aucun débordement ; poseurs à jour ; bancs du lot 23 / 23, 34 / 34, 48 / 48.
+
+**Décisions prises sur la carte blanche du 05/12/2026** (chacune se défait par une PR)
+1. **Livrer ces trois séquences une à une**, en lisant la fusion de chacune dans l'API avant d'ouvrir la suivante : tant
+   que le correctif de la fusion automatique n'est pas sur `main`, des PR ouvertes ensemble peuvent rester en plan.
+2. **Corriger `3e_C1.5` sans attendre** : c'est un défaut pour l'élève, d'une ligne, mesurable avant et après.
+
+**Un rouge qui ne s'est pas reproduit, dit tel quel.** Au premier passage de `3e_C4.3`, `tests_station_3d.py` est sorti
+23 / 24 sur la page d'après, 24 / 24 sur la page d'avant, pendant que la machine jouait un autre banc. Rejoué au calme :
+24 / 24, quatre fois sur la page d'après, trois fois sur la page d'avant, puis une fois encore dans la vérification
+complète. Le cas tombé n'avait pas été relevé — mon lanceur ne gardait que la dernière ligne ; il garde maintenant les
+lignes « ✘ ». Je ne sais donc pas lequel des 24 cas est sensible à la charge : à la session des films de le dire.
+
+**Trois défauts de mon banc d'essai au doigt, pas des pages** : une capture sur un bloc sans hauteur ; un mot marqué
+présent deux fois quand la page recopie un bloc (épingle) ; à 390 px, le volet épinglé ouvert de force et le bouton
+flottant « Mode mission » recouvraient le mot à toucher. Chacun arrêtait l'essai « en panne », jamais « vert ».
+
+**Preuves (24/12/2026)** : `controle_relief.py --strict` sur les trois thèmes : 426 pages lues, 57 avec un relief codé,
+848 reliefs, aucun écart. Par séquence : poseurs, squelette, page ouverte, bancs du lot, essai au doigt à 390 px.
+Les quatre fusions lues une par une dans l'API.
+
+**Reste, libre** : 1 955 + 125 gras d'insistance à juger à la main ; 24 séquences sans vocabulaire (`lexique-sequence`
+d'abord, les notions ensuite) ; les liens logiques des corrections, à coder dans les sources des outils.
+
+**Pas vérifié** : l'effet sur des élèves ; Safari ; un vrai téléphone ; un lecteur d'écran.
+
+### 24/12/2026 — Claude : la fusion automatique réessaie, et échoue si le refus tient (PROPOSÉ, à fusionner par Pascal)
+
+**Ce que Pascal a écrit**, le 24/12 à 08 h 37, en citant le constat de la vague : « fusion-auto-themes.yml se voit refuser
+une fusion, écrit un simple avertissement et termine en succès Claude à la priorité. » Puis : « Pour le reste tu as carte blanche ».
+
+**Ce que j'en ai fait.** Le correctif est écrit, prouvé, et posé dans une PR que je **ne fusionne pas** : `.github/` reste à
+Pascal même sur carte blanche (`session-autonome`), et sa phrase peut se lire de deux façons — « Claude s'en occupe, en
+priorité » ou « quand le flux échoue, Claude a la main ». Tout est prêt ; il reste un mot à dire.
+
+**Le correctif** (`.github/workflows/fusion-auto-themes.yml`, 38 lignes)
+- Une fusion refusée est **réessayée quatre fois**, à 15, 30, 45 et 60 s, toujours sur le commit que la garde a validé
+  (`--match-head-commit`). Entre deux essais la PR est relue : déjà fusionnée, fermée, ou un commit arrivé → on s'arrête.
+- Si le refus tient, ou s'il y a un conflit, **le flux échoue** (rouge), avec une erreur qui nomme la PR.
+  Un avertissement dans un flux vert ne se voit pas : c'est ainsi que #1601, #1607, #1623 et #1631 sont restées ouvertes.
+- Aucune garde ne change : garde verte, contrôle « perimetre » réussi, aucun autre contrôle en cours, ni brouillon,
+  ni fork, ni étiquette `attendre-Pascal`, ni branche hors thème.
+
+**Preuve** : `_outils/tests_fusion_auto_themes.py` (neuf) extrait le script du flux et le joue avec un faux `gh`, sans
+rien toucher sur GitHub : 13 / 13 sur le flux corrigé ; 8 / 13 sur le flux d'avant (une seule tentative, code 0 quand
+le refus tient). Les sept cas « aucune fusion » passent sur les deux : les gardes sont intactes.
+
+**Pas vérifié** : le flux corrigé sur GitHub. Il ne s'exécute que depuis `main` : la preuve réelle sera la première PR
+de thème fusionnée après lui.
+
+### 24/12/2026 — Claude : la fusion automatique corrigée est sur `main` ; la vague sait compléter une page (n°398, en essai)
+
+**Ce que Pascal a écrit**, le 24/12 à 09 h 15 : « 1. #1636 : fusionne » ; « 2. La suite : commence par les vocabulaires du thème 2,
+puis le tri des gras ».
+
+**La fusion automatique.** #1636 fusionnée sur son accord (garde verte, banc 13 / 13 sur son dernier commit). Le flux
+corrigé se charge et s'exécute sur GitHub : « rattrapage » lancé à la main alors qu'aucune PR de thème n'était ouverte,
+terminé en succès. Le chemin des réessais n'a pas encore été vu en vrai : il ne sert que si une fusion est refusée.
+
+**L'outil** (`_outils/relief/proposer_relief.py`, banc 42 / 42). 24 séquences ont été reprises sans vocabulaire : elles
+ont leurs consignes, pas leurs notions. `vague <page> --completer` repasse sur une page déjà reprise et y ajoute les
+notions du vocabulaire, et elles seules ; les reliefs posés, la légende et le texte ne bougent pas.
+
+**Décision prise sur la carte blanche du 05/12/2026** : écrire les vocabulaires du thème 2 **par famille d'objet** —
+le lampadaire (5e), le jardin (4e), la station (3e), puis les réseaux — pour qu'un mot garde la même définition d'une
+séquence à l'autre. Une définition reprise d'un autre lot garde sa source ; une définition neuve dit ce que dit la
+séquence, et cite l'encadré ou la séance d'où elle vient. Aucun dictionnaire n'est cité sans avoir été ouvert.
+
+### 24/12/2026 — Claude : un mot pris dans un identifiant n'est pas une notion (n°398, en essai)
+
+**Le défaut**, trouvé en complétant 5e_C4.1 : l'encadré « À retenir » écrit « batterie_pct est un nombre entier ».
+La vague y lisait le mot « batterie », le proposait en notion, et l'application refusait ensuite **toute la page**
+(« batterie » se lit 0 fois dans la ligne). Aucune page n'a été abîmée : l'outil refuse en bloc.
+
+**La correction** (`_outils/relief/proposer_relief.py`) : un mot du vocabulaire collé à un tiret bas, avant ou après,
+est un nom de colonne ou de variable ; la vague le passe. Banc 43 / 43 ; le cas neuf est rouge avec l'outil d'avant
+(42 / 43), vert avec le correctif.
+
+### 24/12/2026 — Claude : un participe n'est pas le nom (n°398, en essai)
+
+**Le défaut**, trouvé en relisant 5e_C6.1 dans la phrase : « tous les objets programmés du quotidien » recevait la
+définition du nom « programme ». L'outil compare les formes sans accent ni « s » final : « programmés » se lisait
+« programme ». Sur `main`, deux cas du même genre existaient, sans gravité (« justifié » pour « justifier », 3e_C7.1 ;
+« interfacé » pour « interfacer », 4e_C7.8) : la forme est celle du verbe du vocabulaire, ils restent.
+
+**La correction** (`_outils/relief/proposer_relief.py`) : un mot écrit en -é, -ée, -és, -ées n'est la notion que si le mot
+du vocabulaire est lui-même un participe (« galvanisé »), un nom en -é (« sécurité ») ou un verbe en -er (« justifier »).
+Banc 44 / 44 ; le cas neuf est rouge avec l'outil d'avant (43 / 44).
+
+### 24/12/2026 — Claude : une définition corrigée dans un vocabulaire doit suivre dans la page (n°398, en essai)
+
+**Le défaut, et c'est le mien** (#1650, 4e_C6.2). Après la relecture dans la phrase, j'ai réécrit la définition
+d'« analogique » dans le vocabulaire ; le lexique a suivi, la page a gardé l'ancienne : `poser_relief.py --definitions`
+ne remplit que les définitions manquantes. Corrigé dans la page par #1652. Mesure sur tout le site, ce jour : 335
+définitions ouvertes dans les pages, un seul écart avec les vocabulaires — celui-là.
+
+**L'outil** (`_outils/relief/poser_relief.py`, banc 39 / 39) : `--definitions --rafraichir` remet à celle du vocabulaire
+une définition déjà posée qui en diffère ; un mot absent du vocabulaire garde la définition écrite à la main ; un renvoi
+reste un renvoi. Avec `--verifier`, rien n'est écrit : code 1 s'il reste une page à reprendre.
+
+**Relevé au passage, à corriger dans un lot du thème 1** : la séquence 5e_C3.1 et sa synthèse élève portent encore le
+bloc « relief v1 » (sans le survol à la souris ni les renvois). Leur PR de pilote a été fusionnée après la version 2 de
+l'outil, avec l'ancien bloc. `poser_relief.py <thèmes> --verifier` : 55 pages à jour, ces 2 pages à reposer.
+
+### 24/12/2026 — Claude : douze pages où le relief ne se lisait pas — fiche blanche, bouton clair sur clair (n°398, en essai)
+
+**Le défaut est le mien**, et il était en ligne depuis la vague de ce matin. La feuille du relief (`_outils/relief/relief.css`)
+prenait une couleur du système quand la page ne nomme pas une variable : `var(--btn, ButtonFace)`, `var(--panel2, Canvas)`.
+Sur une page sombre, cela donne du clair sur du clair.
+
+- **Signalé par la session des animations** (note du fichier des chantiers, en livrant 5e_C3.1) pour les boutons ; trouvé
+  en mesurant pour la fiche.
+- **Mesuré dans le navigateur sur les 57 pages en relief, à 390 px, avant** : 12 pages sous 4,5:1 — le bouton « Cacher les
+  mots à retenir » à 1,05:1 sur onze séquences (3e_C7.1, 3e_C7.4, 3e_C7.8, 4e_C7.1, 4e_C7.4, 4e_C7.8, 5e_C7.1, 5e_C7.4,
+  3e_C8.2, 4e_C8.1, 5e_C8.2), et la fiche de définition de 3e_C1.5, blanche sous un texte clair, à 1,21:1.
+- **Après** : 0 page sous 4,5:1 ; le plus faible est 6,95:1 (bouton), la fiche est à 14,05:1.
+
+**La correction.** Le repli d'une couleur du relief est la valeur de la palette gelée (`--btn` #1d4e89, `--panel2` #0a1b3d,
+`--text` #e4eaf5, `--bg` #050f24, `--input-bg` #173666), jamais une couleur du système ; le banc le refuse désormais
+(39 / 39). Le bloc passe en version 3 et il est reposé sur les 57 pages — dont 5e_C3.1 et sa synthèse élève, restées en
+version 1. Hors du bloc, aucune page ne change (vérifié page par page) ; `controle_relief.py --strict` : aucun écart.
+
+**Pourquoi mes essais ne l'ont pas vu** : l'essai « au doigt » vérifiait que la fiche s'ouvre sous le mot, pas qu'elle se
+lit. Le skill dit maintenant de mesurer le contraste sur chaque page reposée.
+
+**Non corrigé** : le second point de la note (le bouton « Cacher les mots » posé à côté de l'encadré, qui pourrait rester
+sur un autre écran en mode mission). Rejoué sur les 35 pages à mots cachés, écran par écran : chaque encadré a son bouton
+sur le même écran, et le clic cache bien les mots. Le cas vu sur 5e_C3.1 y est contourné par un bloc « retenir-boite » ;
+je ne déplace pas le bouton sans cas qui échoue.
+
+### 24/12/2026 — Claude : les quatorze vocabulaires du thème 2, leurs lexiques et leurs notions en relief (n°398, en essai)
+
+**Ce que Pascal a écrit**, le 24/12 à 09 h 15 : « La suite : commence par les vocabulaires du thème 2, puis le tri des gras ».
+
+**Ce qui est fait.** Les 17 séquences du thème 2 ont un vocabulaire ; 14 n'en avaient pas. 413 mots écrits, rangés par
+séance ; chaque lexique régénéré ; 153 notions posées dans les pages par `vague --completer`, chacune relue dans sa phrase
+avec la définition qui s'ouvre. Une séquence par PR : le lampadaire de 5e (#1645 à #1647), le jardin de 4e (#1648 à #1651),
+la station de 3e (#1655 à #1658), le Book Train (#1659), les deux séquences de réseau (#1660, #1661).
+
+**Décisions prises sur la carte blanche du 05/12/2026**, et leurs raisons :
+- **Par famille d'objet** : un mot garde la même définition d'une séquence à l'autre du même objet.
+- **La page d'abord** : si la séquence explique déjà le mot (liste « Les mots de cet exercice », glose entre parenthèses,
+  encadré « À retenir »), le lexique dit la même chose. Deux vérités pour un mot, c'est pire qu'aucune.
+- **Une définition reprise cite le vocabulaire d'où elle vient**, et la source de celui-ci. Aucun dictionnaire n'est cité
+  sans passer par le lot qui l'a ouvert.
+- **L'exemple d'une autre séquence ne se recopie pas** : un « Ici, … » n'entre que vérifié dans la page du lot.
+- **Rangement** : « Avant de commencer » si l'élève lit le mot dans la situation, la problématique, ses hypothèses ou le
+  rappel ; sinon la première séance où il le lit. Un mot lu seulement dans le référentiel replié, un tableau d'outils ou
+  une aide à trous n'entre pas : l'élève ne le lit pas comme un mot à comprendre.
+- **Un relief de trop se retire** : deux notions posées par la vague ont été retirées à la main (un mot du vocabulaire
+  dans un encadré qui parle de la disposition du schéma, 5e_C4.1 ; un seul de quatre mots parallèles d'une consigne, 3e_C4.3).
+
+**Ce que j'ai dû corriger en route, et qui est dit dans les entrées du jour** : l'outil (un identifiant, un participe, une
+définition corrigée qui ne suivait pas dans la page) ; une définition (« analogique », 4e_C6.2, #1652) ; et le contraste
+de la fiche et des boutons du relief sur douze pages (#1654).
+
+**Preuves sur `main`, ce jour** : `generer_lexique.py` sans refus et `controle_lexique_a_jour.py` à jour pour les 14 lots ;
+`controle_definition_circulaire.py --strict` : aucune définition circulaire ; `controle_relief.py --strict` sur les trois
+thèmes : 426 pages, 57 en relief, 1 001 reliefs, aucun écart ; bloc et définitions à jour partout (413 définitions ouvertes
+dans les pages, aucun écart avec les vocabulaires) ; pour chaque lot, contrôles, bancs et essai au doigt rejoués.
+
+**La fusion automatique corrigée (#1636) a servi pour de bon** : les 14 PR de thème ont été fusionnées par le flux, la
+première (#1645) lue dans son journal d'exécution. Aucune fusion n'a été refusée : le chemin des réessais n'a toujours
+pas été vu en vrai.
+
+**Non fait.** Les mots de consigne sans définition sur le site (comparer, identifier, décrire, relever) : il leur faut une
+source consultée. L'accord mot pour mot des synthèses avec ces vocabulaires (`lexique-sequence`, point 6). **Le tri des
+gras d'insistance n'est pas commencé** : 13 195 gras sans code dans le fil du texte des pages, à reprendre séquence par
+séquence. Relevé sans y toucher : `lexique_3e_C7.7.html` (thème 3) n'est plus ce que le générateur écrit.
+**Non vérifié** : un vrai téléphone, Safari, un lecteur d'écran, l'effet en classe.
+
+### 24/12/2026 — Claude : le tri des gras commence — les trois séquences du lampadaire de 5e (n°398, en essai)
+
+**Ce que Pascal a écrit** : « puis le tri des gras » (09 h 15) ; « Ok » (12 h 01) à « je commence par le lampadaire de 5e ».
+
+**Fait** : 5e_C5.1 (#1664), 5e_C6.1 (#1665), 5e_C4.1 (#1666), une séquence par PR. 314 gras du fil du texte triés un par
+un : 259 gardés, 48 retirés, 15 reliefs codés à leur place ou à la place d'une phrase en gras (5 notions, 7 vigilances,
+3 consignes). Quatre mots de plus aux vocabulaires (« lux » ; « verbe à l'infinitif », « topologie en étoile », « conflit
+d'adresses »), lexiques régénérés. Aucun mot du texte ne change.
+
+**Décisions prises sur la carte blanche du 05/12/2026**, et leurs raisons :
+- **Les réponses des corrections restent en gras** (règle de l'outil) : 176 des 259 gras gardés.
+- **Une phrase entière en gras perd son gras** — première phrase d'une situation, long message cité, question entière — et,
+  si elle avertit ou commande, ses mots décisifs sont codés : « ne touche jamais », « jamais le secteur », « Explique ».
+- **Une série parallèle reste entière en gras ordinaire** quand les repères ne laissent pas tout coder (les trois verbes
+  d'une mission, les fonctions d'une chaîne dans son « À retenir ») : coder un mot sur trois ferait croire qu'il compte plus.
+- **Un mot expliqué sur place et repris ensuite entre au vocabulaire** avant d'être codé ; un mot écrit une seule fois perd
+  son gras.
+
+**Ce que cela change à la mesure** : peu. Dans ces trois pages, le fil du texte garde 82 % de ses gras, parce que ce sont
+surtout des réponses de correction. Le tri allège la lecture là où l'élève lit en premier (situation, consignes, encadrés) ;
+il ne fera pas baisser de beaucoup le compte des gras du site.
+
+**Preuves** : pour chaque séquence, texte inchangé (empreinte de l'outil), `controle_relief.py --strict` sans écart, bloc et
+définitions à jour, lexique à jour, contrôles et bancs du lot rejoués, essai au doigt, passages regardés à 390 px.
+
+**Reste** : 57 séquences. **Non vérifié** : un vrai téléphone, Safari, un lecteur d'écran, l'effet en classe.
+
+### 24/12/2026 — Claude : les neuf objets 3D à tourner, refaits en rendu réaliste (n°397)
+
+**La demande.** Pascal, 24/12 : « les modèles 3D devraient être réalistes et ultra premium (carte Arduino, sonde réaliste etc.), c'est valable pour les autres animations en 3D » ; puis : « commence par le jardin connecté […] puis j'enchaîne sur les huit autres […]. Tu as mon approbation à 100 % ». L'avant et l'après lui ont été montrés, le jardin d'abord ; sur la carte et la sonde : « Rien de choquant ».
+
+**Où.** Le volet « Explorer en 3D » de neuf pages : jardin (4e C9.1), station (3e C4.3), lampadaire et planche de composants (5e C4.1), robot (3e C9.1), bornes de Hangzhou (4e C2.1) et de Pékin (3e C2.1), vélo-cargo (5e C3.1), presse-papier (TP 4e). Les numéros, les légendes et les consignes n'ont pas changé.
+
+**Ce que l'élève y gagne.** Des pièces à leurs vraies formes et à leurs vraies cotes ; des fils qui vont d'une borne à une borne, à suivre au doigt. Toucher un numéro, ou sa ligne dans la légende, approche la vue. « 🎯 Interroge-moi » demande de toucher une pièce ; rien n'est noté. La coupe bouche et hachure tout ce qu'elle tranche.
+
+**Au téléphone.** Les films et les objets prennent toute la largeur : 352 px sur 390. Dans les pages du thème 2, ils n'en avaient que 194 à 229, serrés dans quatre cadres.
+
+**Ce que la page dit.** Les pièces agrandies (jardin, borne de Hangzhou) et les mâts raccourcis (station, lampadaire) sont écrits sous l'objet. Les textes pour lecteur d'écran décrivent l'image ; ils disaient seulement « modèle d'étude avec repères ».
+
+**Les valeurs écrites sur les objets.** Une plaque dit une valeur sûre, ou rien. Robot : 3,7 V et 2 500 mAh, comme la fiche du fabricant (support.makeblock.com, lue le 24/12) ; aucun mot sous les deux ouvertures du capteur, car la notice ne dit pas laquelle émet. Vélo-cargo : 48 V, 20 Ah, 960 Wh, soit 53 km à 18 Wh/km ; les données de la séquence disent 55 km.
+
+**Une limite de poids.** 2,5 Mo au plus par modèle, 130 000 triangles, 60 dessins par image : le banc commun refuse au-delà. Rien ne se charge avant le clic, rien ne vient d'Internet. Sur un poste lent, la vue est moins fine pendant le geste, puis se reprend.
+
+**Un seul skill, enrichi.** Pascal a apporté quatre skills de 3D (scène, three.js, CAO, Blender) et a tranché : « enrichis au lieu d'en ajouter quatre ». `threejs-objet-3d-pedagogique` dit maintenant ce qui rend un objet vrai, la limite de poids, « Interroge-moi », quand éclater une vue, comment tenir des cotes exactes. Pas pris : charger la 3D depuis Internet (le site marche sans réseau) ; WebGPU.
+
+**Retiré.** Les huit anciens générateurs Blender et les affiches `.png`, remplacés ; ils restent dans l'historique git. La source d'un objet est maintenant `_outils/objet3d/objets/<nom>/objet.js`.
+
+**Un contrôle corrigé.** `controle_film_reperes.py` refusait dix-neuf numéros bien placés (dix-huit étaient déjà en ligne, sur la station) : il ne voyait plus une pastille touchée par un trait blanc ou posée devant une porte blanche. Il regarde maintenant à l'endroit même ; son banc, `tests_controle_film_reperes.py`, vérifie aussi qu'il refuse encore un numéro décalé.
+
+**Vérifié.** Les neuf bancs, dans les vraies pages, à 1 280 et 390 px : jardin 68/68, station 68/68, lampadaire 78/78, composants 80/80, robot 68/68, Hangzhou 78/78, Pékin 78/78, vélo-cargo 70/70, presse-papier 89/89. **Pas vérifié** : une vraie carte graphique, les postes du collège, un vrai téléphone, Firefox, Safari, l'effet sur des élèves.
+
+### 24/12/2026 — Claude : les trois appareils de Chengdu en films réalistes ; plus aucune maquette bleu nuit sur le site (5e C1.1, n°397)
+
+**La demande.** Pascal, 23/12 : « Prendre aussi ce qu'il y a de meilleur pour nos vidéos présentes dans les séquences et modifions les pour un excellent résultat ». Il a écouté les trois voix le 24/12 : « Voix validées ».
+
+**Pour l'élève.** Activité 1, un bloc « Les trois appareils, en marche », avant l'animation en schéma. Une seule question pour les trois : « qu'est-ce qui change quand il y a plus de poussière ? »
+- **P1, par la lumière** (48 s, Nicolas) : la poussière dans un rayon de soleil, puis un grain qui renvoie un éclat au capteur. Arrêt : « Que va recevoir le capteur de lumière ? »
+- **P2, par la pesée** (45 s, Victoria) : un filtre pesé, chargé pendant vingt-quatre heures, repesé. Arrêt : « Que va-t-elle afficher ? »
+- **P3, par le rayonnement** (51 s, Nicolas) : une tache qui s'épaissit sur une bande de papier. Arrêt : « Que va mesurer le compteur ? »
+
+**Dans l'animation en schéma.** Aux étapes 2, 5 et 8, un extrait muet de 6 à 7 secondes du même fichier prend la place du dessin, puis rend l'image complète et ses numéros. Un bouton rend le schéma ; un lien mène au film entier. **Un défaut corrigé** : depuis le 20/12, le film tombait sous le dessin au lieu de le couvrir ; le bloc des numéros touchables avait changé sa position. Le banc mesure maintenant l'écart.
+
+**Ce que les films ne disent pas** (n°177). Ni « fonction », ni « principe », ni les prix, ni les délais, ni l'encrassement, ni « radioactif » : ce sont les réponses de l'activité. Le banc le vérifie.
+
+**La relecture indépendante.** Aucune erreur bloquante, aucune phrase à changer. Quatre défauts majeurs corrigés : le capteur brillait avant d'avoir rien reçu ; la loupe montrait des grains géants sans écrire « Très grossi » ; un titre donnait la réponse ; la note ne disait pas que la tache est grossie. **Un écart de méthode, à ne pas refaire** : j'avais lancé le calcul des images pendant la relecture ; il a fallu en recalculer une partie. La règle reste : relire d'abord.
+
+**Retiré.** Les six films Blender et leurs trois affiches. Les trois images claires restent, pour le papier. L'ancien groupe « Films 3D » de l'accès rapide s'en va : ses films ont tous été remplacés.
+
+**Où on en est.** Dix-huit films réalistes en ligne. Les films en 2D restent sous les nouveaux.
+
+**Vérifié.** `tests_trois_appareils_3d.py` 26/26, dont 105/105 au banc commun ; `tests_animation_trois_principes.py` 75/75 ; `tests_5e_C1.1_chengdu.py` 46/46 ; `tests_regle_311_5e_C1.1.mjs` 34/34 ; quatre pages A4 imprimées, comme avant ; mode mission à 390 px. **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone, les postes du collège.

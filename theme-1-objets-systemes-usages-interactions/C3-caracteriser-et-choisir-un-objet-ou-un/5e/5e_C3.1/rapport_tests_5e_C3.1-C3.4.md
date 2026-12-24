@@ -112,3 +112,26 @@ revient au professeur.
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — Le vélo-cargo en film réaliste ; « cinétique » dans le dessin et la légende (n°397, n°310)
+
+- `python3 tests_objet3d_velo_cargo.py` : **35 / 35** ; `python3 tests_voix_velo_cargo.py` : **24 / 24**.
+- `python3 tests_5e_C3.1-C3.4_shanghai.py` : **37 / 37** ; `node tests_regle_311_5e_C3.1.mjs` : **27 / 27**.
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — Les mots en relief, séquence et synthèse élève (n°398, en essai)
+
+- `python3 tests_mots_en_relief_5e_C3.1.py --pose` : **37 / 37** (390 px au doigt, 1 280 px à la souris ; page complète et mode mission ; clavier ; impression). Sans `--pose`, 33 / 33.
+- `controle_relief.py --strict` : aucun écart. Aucun mot du texte n'a changé, pas une page A4 de plus.
+- Les autres suites, comme avant : 37 / 37, 35 / 35, 27 / 27, 24 / 24.
+- Le choix des mots, écran par écran : `_generation/relief/choix_des_mots.md`.
+
+Non exécuté : un vrai téléphone, Firefox, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — L'objet 3D à tourner, en rendu réaliste (n°397)
+
+- `python3 tests_objet3d_velo_cargo.py` : **70/70**, à 1 280 et 390 px : modèle dans ses limites de poids, rien de chargé avant le clic, page ouverte sans réseau, numéros, « Interroge-moi », zoom, retour, impression, sans WebGL.
+- Au téléphone (390 px), l'objet et les films prennent maintenant 352 px de large, quels que soient les cadres autour d'eux.
+
+Non exécuté : une vraie carte graphique, les postes du collège, un vrai téléphone, Firefox, Safari ; l'essai en classe.

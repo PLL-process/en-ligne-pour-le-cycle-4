@@ -272,3 +272,39 @@ cette session, avec Chromium, le 03/12/2026.
 - Captures avant/après à 390 px : `_generation/captures_madininair/`.
 
 Non vérifié : que l'encadré soit lu par les élèves (il est hors des questions) ; l'essai en classe.
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la vague
+
+Demande de Pascal du 24/12/2026 (« maintenant »). Geste `vague` de `_outils/relief/proposer_relief.py` : il pose seulement ce
+qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par l'outil).
+
+- **Posé** : 0 notion(s) ; 2 vigilance(s) ; 0 lien(s) logique(s) ; 8 verbe(s) de consigne ; 0 encadré(s) « À retenir » à mots cachés ; une légende repliée sous la carte « Avant de commencer ».
+- **Pas de notion** : le lot n'a pas de vocabulaire (`vocabulaire_<lot>.json`). À écrire avec `lexique-sequence`, puis à coder.
+- **Reste à juger à la main** : 64 gras d'insistance dans le fil du texte ; les vigilances hors des « À retenir ».
+- **Vérifié** : `controle_relief.py --strict` sans écart nouveau ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes à jour ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **212 gras dans le fil du texte.** 205 gardés, dont 64 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **7 retirés** (le mot reste, la balise part) : « Entre les deux, il y a tout… », « Aucune note », « reconnaître ce qui n'est pas une mesure », « Le capteur a-t-il changé sa mesure ?… », « y compris celui qui a rangé », « qu'est-ce qui lui arrive ici ? », « si cette valeur changeait, qui aurait pu… ».
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 24/12/2026 — Les trois appareils en films réalistes (n°397)
+
+- `python3 tests_trois_appareils_3d.py` (nouveau) : **26 / 26**, dont 105 / 105 au banc commun des films, à 1 366 et 390 px.
+- `python3 tests_animation_trois_principes.py` (contrôles « 3D » réécrits : extraits des films, le film couvre le dessin au pixel près) : **75 / 75**.
+- `python3 tests_5e_C1.1_chengdu.py` : **46 / 46** ; `node tests_regle_311_5e_C1.1.mjs` : **34 / 34**.
+- Page imprimée : toujours quatre pages A4 ; la bande des trois appareils sur fond clair n'a pas changé.
+
+Non exécuté : un vrai téléphone, Firefox, Safari, les postes du collège ; l'essai en classe.

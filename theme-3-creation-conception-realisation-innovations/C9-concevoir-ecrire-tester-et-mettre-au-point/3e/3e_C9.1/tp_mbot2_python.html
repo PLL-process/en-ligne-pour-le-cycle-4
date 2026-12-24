@@ -2519,9 +2519,12 @@ fieldset.choix input{width:20px;height:20px;flex:0 0 auto}
     <span class="badge socle" title="CRCN 3.4 Programmer — niveau 3.&#10;Le cadre : « Écrire des programmes et des algorithmes pour répondre à un besoin. »&#10;Ici : tu remets en ordre, complètes et écris des programmes Python qui commandent le robot mBot2, tu les essaies sur le robot ou sur le robot simulé, puis tu corriges ce qui ne va pas."><abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 3.4 Programmer (Niv. 3)</span>
     <span class="badge duree">⏱ 3 séances de 55 min</span>
   </div>
+  <div class="toolbar no-print" style="display:flex;justify-content:center;margin:10px 0 0"><button class="btn" type="button" id="btnEffacer" title="Effacer de ce navigateur ton nom et tes réponses. Un second clic te sera demandé.">🗑 Tout effacer</button></div>
 </header>
 
 <main>
+<noscript><p class="card">JavaScript est désactivé : <a href="#epmb-repli">faire les trois distances limites sur papier</a>.</p></noscript>
+<noscript><p class="card">JavaScript est désactivé : <a href="#epme-repli">faire le trajet du son sur papier</a>.</p></noscript>
   <section class="card trois-lignes" id="trois-lignes" aria-labelledby="trois-lignes-titre">
     <h2 id="trois-lignes-titre">🎯 Avant de commencer&nbsp;: trois choses à lire</h2>
     <ul class="trois-lignes-liste">
@@ -2590,10 +2593,9 @@ fieldset.choix input{width:20px;height:20px;flex:0 0 auto}
     </div>
     <div class="actions no-print">
       <button class="btn" type="button" id="btnImprimer">🖨 Imprimer ma fiche (<abbr class="sigle" title="format de document portable : un fichier qui garde sa mise en page" tabindex="0">PDF</abbr>)</button>
-      <button class="btn" type="button" id="btnEffacer">🗑 Effacer ma sauvegarde</button>
     </div>
     <p class="saved-note" id="noteSauvegarde" role="status" aria-live="polite">Tes réponses s’enregistrent sur cet ordinateur, dans ce navigateur seulement.</p>
-    <p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d’information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra ton nom et tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>
+    <p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d’information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra ton nom et tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>
   </section>
 
   <section class="card gestes-outil" id="gestes" aria-labelledby="gestes-titre">
@@ -3061,41 +3063,61 @@ while True:
     <br>2. Puis change le seuil du programme, sans bouger le mur.
     <br>Avant chaque essai, prévois. Ensuite, avance pas à pas.</p>
 
+<!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<link rel="stylesheet" href="../../../../_ressources-communes/film3d/film3d.css">
+<details class="o3d-film f3d-volet" id="vue-mbot-3d-film-volet">
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/mbot_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><span>🎬 Comment ça marche ? <small>Film en 3D, 44 secondes, avec la voix.</small></span></summary>
+  <div class="f3d"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="vue-mbot-3d-film" controls playsinline preload="none" width="1200" height="844" poster="Images/mbot_fonctionnement.jpg"
+      aria-label="Film en 3D de 44 secondes, avec la voix : un robot roule vers une boîte ; son capteur envoie un son, l&#x27;écho revient ; le programme compare la distance au seuil, et les moteurs font reculer le robot. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/mbot_fonctionnement.webm" type="video/webm">
+      <source src="Films/mbot_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuODAwIC0tPiAwMDowMDowNC45NDEKVW5lIGJvw650ZSwgZHJvaXQgZGV2YW50LiBDb21tZW50IGxlIHJvYm90IHZhLXQtaWwgbCfDqXZpdGVyID8KCjAwOjAwOjA2LjMzMCAtLT4gMDA6MDA6MTAuMjY0ClNvbiBjYXB0ZXVyIMOgIHVsdHJhc29ucyBlbnZvaWUgdW4gc29uLCB0cm9wIGFpZ3UgcG91ciBub3Mgb3JlaWxsZXMuCgowMDowMDoxMi4zOTQgLS0+IDAwOjAwOjE2LjEyMgpMZSBzb24gcmVib25kaXQgc3VyIGxhIGJvw650ZSwgZXQgbCfDqWNobyByZXZpZW50IGF1IGNhcHRldXIuCgowMDowMDoxNy4yOTYgLS0+IDAwOjAwOjIxLjQ3MwpEYW5zIEN5YmVyUGksIGxlIHByb2dyYW1tZSBsaXQgbGEgZGlzdGFuY2UsIGV0IGxhIGNvbXBhcmUgYXUgc2V1aWwuCgowMDowMDoyNC4wMzAgLS0+IDAwOjAwOjMwLjI2MApUcm9wIHByw6hzICEgTCdvcmRyZSBwYXJ0LiBMYSBjYXJ0ZSBtQm90MiBsZSB0cmFuc21ldCBhdXggbW90ZXVycy4KCjAwOjAwOjMxLjExMCAtLT4gMDA6MDA6MzMuOTUzCkxlcyBtb3RldXJzIGNoYW5nZW50IGRlIHNlbnMsIGV0IGxlIHJvYm90IHJlY3VsZS4KCjAwOjAwOjM1LjgyNiAtLT4gMDA6MDA6NDAuNjk4Ck1lc3VyZXIsIGTDqWNpZGVyLCBhZ2lyIDogbGUgcm9ib3QgcmVjb21tZW5jZSwgc2FucyBhcnLDqnQuCg==" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="6.03" data-a="12.04"><span class="f3d-vue"><img data-loupe="non" src="Images/mbot_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>Il envoie un son</b></button></li>
+      <li><button type="button" data-de="12.09" data-a="16.95"><span class="f3d-vue"><img data-loupe="non" src="Images/mbot_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-16.6667%)"></span><b>L&#x27;écho revient</b></button></li>
+      <li><button type="button" data-de="17.0" data-a="23.68"><span class="f3d-vue"><img data-loupe="non" src="Images/mbot_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><b>Il compare</b></button></li>
+      <li><button type="button" data-de="23.73" data-a="30.76"><span class="f3d-vue"><img data-loupe="non" src="Images/mbot_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>L&#x27;ordre part</b></button></li>
+      <li><button type="button" data-de="30.81" data-a="35.48"><span class="f3d-vue"><img data-loupe="non" src="Images/mbot_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-66.6667%)"></span><b>Il recule</b></button></li>
+      <li><button type="button" data-de="35.53" data-a="44.39"><span class="f3d-vue"><img data-loupe="non" src="Images/mbot_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-83.3333%)"></span><b>Il recommence</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <script type="application/json" class="f3d-donnees">{"voix":[[0.8,4.941,[["Une",0.8],["boîte,",0.94],["droit",1.5],["devant.",1.9],["Comment",2.99],["le",3.31],["robot",3.47],["va-t-il",3.87],["l'éviter ?",4.51]]],[6.33,10.264,[["Son",6.33],["capteur",6.33],["à",6.79],["ultrasons",6.95],["envoie",7.83],["un",8.23],["son,",8.39],["trop",8.79],["aigu",9.11],["pour",9.59],["nos",9.67],["oreilles.",9.99]]],[12.394,16.122,[["Le",12.39],["son",12.45],["rebondit",12.77],["sur",13.33],["la",13.49],["boîte,",13.57],["et",14.21],["l'écho",14.37],["revient",14.93],["au",15.33],["capteur.",15.57]]],[17.296,21.473,[["Dans",17.3],["CyberPi,",17.36],["le",18.48],["programme",18.56],["lit",19.04],["la",19.44],["distance,",19.6],["et",20.16],["la",20.32],["compare",20.48],["au",20.96],["seuil.",21.2]]],[24.03,30.26,[["Trop",24.03],["près !",24.25],["L'ordre",25.4],["part.",26.04],["La",27.25],["carte",27.41],["mBot2",27.81],["le",29.09],["transmet",29.17],["aux",29.89],["moteurs.",29.97]]],[31.11,33.953,[["Les",31.11],["moteurs",31.11],["changent",31.65],["de",32.13],["sens,",32.21],["et",32.61],["le",32.77],["robot",33.01],["recule.",33.49]]],[35.826,40.698,[["Mesurer,",35.83],["décider,",36.69],["agir :",37.57],["le",38.37],["robot",38.69],["recommence,",39.17],["sans",39.89],["arrêt.",40.37]]]],"question":{"t":23.73,"titre":"Que va-t-il se passer ?","q":"La boîte est à 14 cm. Le seuil est à 15 cm.","c":["Le robot accélère","Il pousse la boîte","Il recule"],"bon":2,"fin":35.03,"dit":"Trop près : les moteurs changent de sens."}}</script>
+  </div></div>
+</details>
+<script src="../../../../_ressources-communes/film3d/film3d.js" defer></script>
+<!-- film-3d v1 : fin -->
 <details class="o3d-volet" id="vue-mbot-3d-volet">
   <summary>🔍 Explorer en 3D : robot mbot2</summary>
   <p>Tourne le robot et regarde sa face avant : les deux ouvertures du capteur à ultrasons servent à l’émission et à la réception. Repère ensuite qui mesure et qui commande les moteurs.</p>
   <figure class="o3d" id="vue-mbot-3d" data-o3d-moteur="../../../../_ressources-communes/objet3d/objet3d.js"
     data-o3d-modele="Images/mbot_3d_modele.js" data-o3d-global="MODELE_MBOT" data-o3d-aide="vue-mbot-3d-aide"
-    data-o3d-options='{&quot;direction&quot;: [1, 0.65, 1.78], &quot;etiquettes&quot;: [{&quot;piece&quot;: &quot;capteur&quot;, &quot;numero&quot;: 1}, {&quot;piece&quot;: &quot;cyberpi&quot;, &quot;numero&quot;: 2}, {&quot;piece&quot;: &quot;carte_mbot2&quot;, &quot;numero&quot;: 3}, {&quot;piece&quot;: &quot;moteurs&quot;, &quot;numero&quot;: 4}]}'>
+    data-o3d-options='{&quot;rendu&quot;: &quot;realiste&quot;, &quot;direction&quot;: [1.45, 0.78, 1.35], &quot;etiquettes&quot;: [{&quot;piece&quot;: &quot;capteur&quot;, &quot;numero&quot;: 1}, {&quot;piece&quot;: &quot;cyberpi&quot;, &quot;numero&quot;: 2}, {&quot;piece&quot;: &quot;carte_mbot2&quot;, &quot;numero&quot;: 3}, {&quot;piece&quot;: &quot;moteurs&quot;, &quot;numero&quot;: 4}]}'>
     <picture>
-      <source media="(max-width: 600px)" srcset="Images/mbot_3d_affiche_etroite.png">
-      <img data-loupe="non" src="Images/mbot_3d_affiche.png" width="800" height="600" loading="lazy"
-        alt="Robot mBot2 : modèle d’étude avec repères numérotés, décrits dans la légende suivante.">
+      <source media="(max-width: 600px)" srcset="Images/mbot_3d_affiche_etroite.webp">
+      <img data-loupe="non" src="Images/mbot_3d_affiche.webp" width="800" height="600" loading="lazy"
+        alt="Robot mBot2, vu de trois quarts : un châssis bleu percé de trous et de grandes roues noires ; devant, le capteur à ultrasons et ses deux ouvertures rondes (1) ; dessus, le CyberPi et son écran (2), puis la carte mBot2 et sa batterie (3) ; des fils de couleur descendent vers les moteurs des roues (4). Repères numérotés, décrits dans la légende suivante.">
     </picture>
   </figure>
   <button type="button" class="o3d-btn" aria-controls="vue-mbot-3d" hidden>🔄 Tourner l’objet en 3D</button>
   <p class="o3d-aide" id="vue-mbot-3d-aide">Fais glisser pour tourner ; molette ou deux doigts pour zoomer. Au clavier : flèches pour tourner, + et − pour zoomer, 0 pour revenir au départ.</p>
-  <p>Maquette simplifiée, sans échelle. Les numéros restent les mêmes dans cette légende.</p>
+  <p>Maquette dessinée pour cette séance : ce n’est pas une photo du robot. Les numéros restent les mêmes dans cette légende.</p>
   <ol>
     <li>Capteur à ultrasons : émission et réception</li>
     <li>CyberPi : exécute le programme</li>
     <li>Carte mBot2 : interface avec les moteurs</li>
     <li>Moteurs des roues</li>
   </ol>
-<!-- film-pieces v1 : début — chantier « animations uniformes » ; engendré par _outils/film_2d/objets.py -->
-<details class="o3d-film" id="vue-mbot-3d-film-volet">
-  <summary>🎬 Les pièces, une à une (film en 2D, 18 secondes, avec la voix)</summary>
-  <figure class="o3d-film-ecran" style="margin:6px 0">
-    <video id="vue-mbot-3d-film" controls playsinline preload="none" width="960" height="676" style="width:100%;height:auto;border-radius:10px"
-      poster="Images/mbot_pieces.jpg"
-      aria-label="Film de 18 secondes, avec la voix et les sous-titres : l'image de l'objet ; un anneau entoure chaque pièce à son tour, et le bandeau dit son numéro et son nom. À la fin, toutes les pièces sont entourées.">
-      <source src="Films/mbot_pieces.mp4" type="video/mp4">
-      <source src="Films/mbot_pieces.webm" type="video/webm">
-      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNTAwIC0tPiAwMDowMDowNC4yNjUKTnVtw6lybyAxIDogY2FwdGV1ciDDoCB1bHRyYXNvbnMgOiDDqW1pc3Npb24gZXQgcsOpY2VwdGlvbi4KCjAwOjAwOjA0LjcxMCAtLT4gMDA6MDA6MDguNzIxCk51bcOpcm8gMiA6IEN5YmVyUGkgOiBleMOpY3V0ZSBsZSBwcm9ncmFtbWUuCgowMDowMDowOS4xODAgLS0+IDAwOjAwOjEzLjIwNwpOdW3DqXJvIDMgOiBjYXJ0ZSBtQm90MiA6IGludGVyZmFjZSBhdmVjIGxlcyBtb3RldXJzLgoKMDA6MDA6MTMuNjUwIC0tPiAwMDowMDoxNS44NTgKTnVtw6lybyA0IDogbW90ZXVycyBkZXMgcm91ZXMuCg==" srclang="fr" label="Français" default>
-    </video>
-  </figure>
-</details>
-<!-- film-pieces v1 : fin -->
 </details>
 
     <figure class="ep" id="ep-mbot-echo">
@@ -3112,6 +3134,7 @@ while True:
         </ul>
         <p class="epme-unites">Unités : cm (centimètre) · µs (microseconde, un millionième de seconde) · m/s (mètre par seconde).</p>
         <style>
+          #essai-echo .ep-question-ecrite[hidden],#ep-mbot-echo-attente[hidden]{display:none!important}
           #ep-mbot-echo .ep-scene{max-width:760px}
           #ep-mbot-echo .epme-cadre{position:relative;border:2px solid #1d2033;border-radius:12px;overflow:hidden;background:#f3eee3;margin:0 0 8px}
           #ep-mbot-echo .epme-image{display:block;width:100%;height:auto}
@@ -3127,10 +3150,27 @@ while True:
           @media print{#ep-mbot-echo .epme-labo{display:none!important}#ep-mbot-echo .epme-image{display:block!important}#ep-mbot-echo .epme-l.lu,#ep-mbot-echo .epme-l.change{background:#fff3cd}#ep-mbot-echo .epme-eval{background:#fff!important;color:#000;border:1px solid #000}}
         </style>
       </div>
-      <p class="ep-sansjs">Sans le script, les essais ne se jouent pas. Lis le dessin&nbsp;: le son va du capteur au mur, puis revient. Calcule la distance qu'il a parcourue, puis ce que vaut <code>d</code>. Ensuite, avec <code>SEUIL = 25</code>, dis si <code>20 &lt; 25</code> est vrai ou faux, et ce que fait le robot.</p>
+    <style>
+      #ep-mbot-echo .ep-sansjs[hidden]{display:none!important}
+      #ep-mbot-echo .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+      #ep-mbot-echo .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+      #ep-mbot-echo .repli-defile{overflow-x:auto;margin:8px 0}
+      #ep-mbot-echo .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+      #ep-mbot-echo .repli-table th,#ep-mbot-echo .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+      #ep-mbot-echo .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+      #ep-mbot-echo .repli-correction summary{cursor:pointer;font-weight:700}
+      #essai-echo:has(#ep-mbot-echo .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-mbot-echo"]{display:none!important}
+      #ep-mbot-echo:has(.ep-sansjs:not([hidden])) .epme-cadre,#ep-mbot-echo:has(.ep-sansjs:not([hidden])) .epme-etat{display:none!important}
+      @media print{#ep-mbot-echo .ep-sansjs h4{color:#000}#ep-mbot-echo .repli-table th,#ep-mbot-echo .repli-table td{border-color:#777}}
+    </style>
+    <noscript><style>#ep-mbot-echo .epme-cadre,#ep-mbot-echo .epme-etat{display:none!important}#essai-echo > .ep-question-ecrite[data-ep="ep-mbot-echo"]{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epme-repli">
+      <h4>📝 Version papier — suivre un écho</h4><p>Sans le script, on connaît la distance du capteur au mur : 20 cm. Le son émis va jusqu’au mur, puis l’écho revient vers le capteur par le même trajet. Le code ci-dessus compare d à SEUIL après la lecture.</p><p>Calcule la longueur du trajet complet puis la distance d jusqu’au mur. Compare ensuite les deux seuils (sans déplacer le mur).</p><div class="repli-defile"><table class="repli-table"><caption>Mes deux configurations</caption><thead><tr><th scope="col">SEUIL (cm)</th><th scope="col">Trajet du son (cm)</th><th scope="col">d (cm)</th><th scope="col">d &lt; SEUIL ?</th><th scope="col">Mouvement</th></tr></thead><tbody><tr><th scope="row">15</th><td>……</td><td>……</td><td>……</td><td>……</td></tr><tr><th scope="row">25</th><td>……</td><td>……</td><td>……</td><td>……</td></tr></tbody></table></div><p><b>Justifie :</b> Pourquoi diviser la longueur du trajet sonore par deux ? Qui change la décision : le capteur, le programme ou les moteurs ?</p><details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>Le son fait 20 + 20 = 40 cm ; pour retrouver la distance du mur, il faut diviser par deux : d = 20 cm. Seuil 15 : 20 &lt; 15 est faux, le robot avance. Seuil 25 : 20 &lt; 25 est vrai, il recule et se détourne. C’est le programme qui change sa décision ; le capteur mesure la même distance, les moteurs suivent l’ordre. Le temps simulé de 1 166 µs à environ 343 m/s correspond à environ 40 cm aller-retour à 20 °C.</p></details>
+    </div>
       <input type="hidden" id="ep-mbot-echo-memoire" data-ep-memoire>
       <div class="ep-panneau"></div>
     </figure>
+    <p id="ep-mbot-echo-attente" hidden role="status" style="margin:12px 0">🔎 Termine les deux essais pour découvrir la question écrite.</p>
     <div class="ep-question-ecrite" data-ep="ep-mbot-echo">
       <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cd896ca168d" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel : le mur est à 20&nbsp;cm du capteur. L'écho revient après 1&nbsp;166&nbsp;µs (microsecondes). Avec <code>SEUIL = 15</code>, le robot avance&nbsp;; avec <code>SEUIL = 25</code>, il recule. Le mur n'a pas bougé.
       <br><b>1. Pourquoi le capteur divise-t-il par 2 la distance parcourue par le son&nbsp;?</b>
@@ -3201,9 +3241,12 @@ while True:
       orange: "💡 lumières orange · 🛞 arrêt, recul, puis virage"
     };
     EssaiPredit(f, {
-      depart: {d: 20, seuil: 15, phase: "pret", ligne: "", eval: "", vrai: null, led: "aucune", mvt: "", lu: false},
-      imprimer: {d: 20, seuil: 25, phase: "calcul", ligne: "elif", eval: "20 < 25 ? vrai", vrai: true, led: "orange", mvt: "recul", lu: true},
+      depart: {d: 20, seuil: 15, phase: "pret", ligne: "", eval: "", vrai: null, led: "aucune", mvt: "", lu: false, reponseEcrite: false},
+      imprimer: {d: 20, seuil: 25, phase: "calcul", ligne: "elif", eval: "20 < 25 ? vrai", vrai: true, led: "orange", mvt: "recul", lu: true, reponseEcrite: true},
       appliquer: function (s) {
+        var montreQuestion = s.reponseEcrite === true;
+        document.querySelector('.ep-question-ecrite[data-ep="ep-mbot-echo"]').hidden = !montreQuestion;
+        document.getElementById("ep-mbot-echo-attente").hidden = montreQuestion;
         envoyer({d: s.d, seuil: s.seuil, phase: s.phase, led: s.led, mvt: s.mvt});
         f.querySelector(".epme-seuil").textContent = s.seuil;
         $("epmeSon").textContent = SON[s.phase] || SON.pret;
@@ -3239,6 +3282,7 @@ while True:
            {etat: {seuil: 25, phase: "pret", ligne: "seuil", eval: "", vrai: null, led: "aucune", mvt: "", lu: false}, texte: "On remplace une ligne : SEUIL = 25. La zone hachurée « trop près » s'agrandit jusqu'à 25 cm. Le robot et le mur n'ont pas bougé."},
            {etat: {phase: "calcul", ligne: "mes", eval: "d vaut 20", lu: true}, texte: "Nouvelle mesure : le son fait toujours 40 cm, d vaut toujours 20 cm."},
            {etat: {ligne: "elif", eval: "20 < 25 ? vrai", vrai: true, led: "orange", mvt: "recul"}, texte: "Le programme teste 20 < 25 : vrai. Cas 2 : lumières orange, le robot recule et se détourne."}],
+         final: {reponseEcrite: true},
          constat: "La mesure n'a pas changé : 20 cm. C'est la décision du programme qui a changé, parce que le seuil a changé.",
          regarde: "Compare la règle graduée (le repère reste sur 20) et la zone hachurée : c'est la zone qui a grandi, pas la distance."}
       ]
@@ -3261,6 +3305,7 @@ while True:
           <title id="epmbT">Le robot, vu de dessus, devant un mur</title>
           <desc id="epmbD">À gauche, le robot vu de dessus, ses deux roues et son anneau de lumières. À droite, un mur. Une cote donne la distance entre l'avant du robot et le mur. Une flèche montre son mouvement.</desc>
           <style>
+          #essai-15cm .ep-question-ecrite[hidden],#ep-mbot-15cm-attente[hidden]{display:none!important}
             #ep-mbot-15cm .t{fill:#eaf1ff;font:700 16px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
             #ep-mbot-15cm .mur{fill:#3a4566;stroke:#a9b6df;stroke-width:2}
             #ep-mbot-15cm .corps{fill:#1d3b6e;stroke:#9ad3ff;stroke-width:2}
@@ -3301,10 +3346,27 @@ while True:
           @media print{#ep-mbot-15cm .epmb-l.lu{background:#fff3cd}#ep-mbot-15cm .epmb-eval{background:#fff!important;color:#000;border:1px solid #000}}
         </style>
       </div>
-      <p class="ep-sansjs">Sans le script, les essais ne se jouent pas. Pour chaque distance, 14, 15 puis 16&nbsp;cm, remplace d par la mesure dans la ligne <code>elif d &lt; SEUIL:</code>, dis si elle est vraie ou fausse, puis ce que fait le robot.</p>
+    <style>
+      #ep-mbot-15cm .ep-sansjs[hidden]{display:none!important}
+      #ep-mbot-15cm .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+      #ep-mbot-15cm .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+      #ep-mbot-15cm .repli-defile{overflow-x:auto;margin:8px 0}
+      #ep-mbot-15cm .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+      #ep-mbot-15cm .repli-table th,#ep-mbot-15cm .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+      #ep-mbot-15cm .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+      #ep-mbot-15cm .repli-correction summary{cursor:pointer;font-weight:700}
+      #essai-15cm:has(#ep-mbot-15cm .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-mbot-15cm"]{display:none!important}
+      #ep-mbot-15cm:has(.ep-sansjs:not([hidden])) .epmb-robot,#ep-mbot-15cm:has(.ep-sansjs:not([hidden])) .epmb-etat{display:none!important}
+      @media print{#ep-mbot-15cm .ep-sansjs h4{color:#000}#ep-mbot-15cm .repli-table th,#ep-mbot-15cm .repli-table td{border-color:#777}}
+    </style>
+    <noscript><style>#ep-mbot-15cm .epmb-robot,#ep-mbot-15cm .epmb-etat{display:none!important}#essai-15cm > .ep-question-ecrite[data-ep="ep-mbot-15cm"]{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epmb-repli">
+      <h4>📝 Version papier — comparer les distances limites</h4><p>Sans le script, lis le code ci-dessus. Il traite d’abord une mesure vide ou nulle ; ici les trois mesures sont valides. Il compare ensuite d à SEUIL = 15 cm.</p><p>Pour chaque distance, remplace d par la mesure dans la condition et indique vrai ou faux. Déduis le cas choisi et le mouvement.</p><div class="repli-defile"><table class="repli-table"><caption>Mes trois essais</caption><thead><tr><th scope="col">d (cm)</th><th scope="col">d &lt; 15 ?</th><th scope="col">Cas choisi</th><th scope="col">Mouvement</th></tr></thead><tbody><tr><th scope="row">14</th><td>……</td><td>……</td><td>……</td></tr><tr><th scope="row">15</th><td>……</td><td>……</td><td>……</td></tr><tr><th scope="row">16</th><td>……</td><td>……</td><td>……</td></tr></tbody></table></div><p><b>Justifie :</b> Pourquoi le robot avance-t-il à 15 cm pile ? Pour inclure exactement 15 cm dans la branche d’évitement, quel signe faut-il modifier ?</p><details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>14 &lt; 15 : vrai, cas 2 (orange, arrêt puis recul et détournement). 15 &lt; 15 : faux, cas 3 (vert, avance). 16 &lt; 15 : faux, cas 3 (avance). Remplacer par <code>elif d &lt;= SEUIL:</code> inclut 15 cm dans la branche d’évitement ; le robot s’arrête avant de reculer. Cela ne signifie pas un arrêt permanent.</p></details>
+    </div>
       <input type="hidden" id="ep-mbot-15cm-memoire" data-ep-memoire>
       <div class="ep-panneau"></div>
     </figure>
+    <p id="ep-mbot-15cm-attente" hidden role="status" style="margin:12px 0">🔎 Termine les trois essais pour découvrir la question écrite.</p>
     <div class="ep-question-ecrite" data-ep="ep-mbot-15cm">
       <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c0dc4385ebc" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel : <code>SEUIL = 15</code> et <code>elif d &lt; SEUIL:</code>. À 14&nbsp;cm, le robot recule et se détourne&nbsp;; à 15 et à 16&nbsp;cm, il avance.
       <br><b>À exactement 15&nbsp;cm, pourquoi le robot avance-t-il&nbsp;?</b>
@@ -3352,9 +3414,12 @@ while True:
       return {c2: ["c1"], else: ["c1", "c2"], c3: ["c1", "c2"], c1: []}[ligne] || [];
     }
     EssaiPredit(f, {
-      depart: {d: 15, ligne: "", eval: "", vrai: null, led: "aucune", mvt: ""},
-      imprimer: {d: 15, ligne: "elif", eval: "15 < 15 ? faux", vrai: false, led: "vert", mvt: "avance"},
+      depart: {d: 15, ligne: "", eval: "", vrai: null, led: "aucune", mvt: "", reponseEcrite: false},
+      imprimer: {d: 15, ligne: "elif", eval: "15 < 15 ? faux", vrai: false, led: "vert", mvt: "avance", reponseEcrite: true},
       appliquer: function (s) {
+        var montreQuestion = s.reponseEcrite === true;
+        document.querySelector('.ep-question-ecrite[data-ep="ep-mbot-15cm"]').hidden = !montreQuestion;
+        document.getElementById("ep-mbot-15cm-attente").hidden = montreQuestion;
         var x = 272 - 9 * s.d;
         $("epmbRobot").setAttribute("transform", "translate(" + (x - 68) + ",0)");
         $("epmbCote").setAttribute("x1", x + 2);
@@ -3406,6 +3471,7 @@ while True:
            {etat: {ligne: "if", eval: "non", vrai: false}, texte: "Première condition : d est-il vide, ou égal à 0 ? Non."},
            {etat: {ligne: "elif", eval: "16 < 15 ? faux", vrai: false}, texte: "Deuxième condition : 16 < 15 ? Faux."},
            {etat: {ligne: "else", eval: "", vrai: null, led: "vert", mvt: "avance"}, texte: "Le « sinon » : lumières vertes, le robot avance."}],
+         final: {reponseEcrite: true},
          constat: "À 16 cm, le robot avance aussi. Entre 14 et 15 cm, une seule chose a changé : la réponse de la condition."}
       ]
     });
@@ -4912,7 +4978,7 @@ function rendreChamps() {
   b.addEventListener("click", function () {
     if (Date.now() - arme < 6000) { clearTimeout(_attente); try { localStorage.removeItem(KEY); } catch (x) {} E = etatNeuf(); location.reload(); return; }
     arme = Date.now(); b.textContent = "🗑 Clique encore pour tout effacer"; $id("noteSauvegarde").textContent = "Un second clic efface ton nom, tes réponses et tes points. Sans second clic, rien ne s’efface.";
-    setTimeout(function () { arme = 0; b.textContent = "🗑 Effacer ma sauvegarde"; }, 6000);
+    setTimeout(function () { arme = 0; b.textContent = "🗑 Tout effacer"; }, 6000);
   });
 })();
 
@@ -5252,7 +5318,7 @@ window.addEventListener("load", function () { rendreChamps(); majTrace(); $all("
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"mbot_3d_affiche.png":{"reperes":[[1,397,751],[2,804,272],[3,798,470],[4,1291,431]],"taille":[1600,1200]},"mbot_3d_affiche_etroite.png":{"reperes":[[1,204,312],[2,386,97],[3,384,186],[4,606,168]],"taille":[720,540]},"mbot_pieces.jpg":{"reperes":[[1,255,403],[2,460,162],[3,457,262],[4,705,242]]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"mbot_3d_affiche.webp":{"reperes":[[1,1303,311],[2,971,162],[3,787,485],[4,558,665]],"taille":[1600,1200]},"mbot_3d_affiche_etroite.webp":{"reperes":[[1,612,115],[2,462,48],[3,380,193],[4,276,274]],"taille":[720,540]},"mbot_fonctionnement.jpg":{"reperes":[[1,26,257],[2,431,118],[3,481,302],[4,531,469]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.

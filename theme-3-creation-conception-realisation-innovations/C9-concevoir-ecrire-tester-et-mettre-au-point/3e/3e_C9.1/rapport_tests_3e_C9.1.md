@@ -188,3 +188,48 @@ Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
   Vittascience et que la séquence fait quatre essais ; la page de redirection dit « immédiate ».
 - Les pointes de flèche de l'essai prédit du TP mBot2 sont en unités du dessin (`markerUnits="userSpaceOnUse"`).
 - Bancs : `tests_3e_C9.1.mjs` **96 / 96**, `tests_regle_311_3e_C9.1.mjs` 34 / 34, TP mBot2 104 / 104.
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la séquence pilote du thème 3
+
+Skill `mots-en-relief`, validé par Pascal le 24/12/2026. Aucun mot du texte n'a changé (empreinte du texte identique
+avant et après, vérifiée par `_outils/relief/proposer_relief.py`).
+
+- **Objectifs écrits avant de choisir** — ouverture : savoir ce qu'on va apprendre (variable, types, mise au point) ;
+  séance 1 : dire ce que contient une variable après chaque instruction ; séance 2 : prédire ce que fait `+` selon le
+  type ; séance 3 : trouver les trois familles de bugs ; séance 4 : élaborer, traduire, mettre au point.
+- **Posé** : 18 notions (14 différentes, chacune avec la définition de `vocabulaire_3e_C9.1.json`), 6 vigilances,
+  19 verbes de consigne ; mots cachés dans les 5 encadrés « À retenir » ; une légende repliée sous la carte
+  « Avant de commencer ». 6 gras sans fonction retirés. Aucun lien logique : ces encadrés n'en écrivent pas.
+- **Laissé tel quel** : la carte « Avant de commencer » (posée par `trois_lignes.py` d'après ses données), les blocs
+  entre marqueurs, les mots en capitales, les noms de types du code (`int`, `float`, `str`).
+- `controle_relief.py --strict` : 43 reliefs, 0,7 % du texte, aucun écart ; `poser_relief.py --verifier` : à jour.
+- 48 contrôles, poseurs et bancs rejoués **avant et après** sur la page : mêmes résultats (seule la moyenne de mots par
+  phrase d'un bloc passe de 6,3 à 6,4). Dont : `tests_3e_C9.1.mjs` 96 / 96, `tests_regle_311_3e_C9.1.mjs` 34 / 34,
+  billets 270 combinaisons, squelette, page ouverte à 390 px, zoom à 200 %, voix des consignes (10 boutons, à jour),
+  mode mission, hors-ligne, trois lignes (à jour).
+- Navigateur, 390 px, au doigt : la définition s'ouvre près du mot et se ferme par Échap (le focus revient au mot) ;
+  en mode mission elle passe au-dessus des barres et se ferme par « Suivant » ; « Cacher les mots à retenir » (bouton de
+  44 px de haut), un mot touché → « 1 mot retrouvé sur 2 » ; aucune erreur de script ; 390 px de large.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **93 gras dans le fil du texte.** 91 gardés, dont 30 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **2 retirés** (le mot reste, la balise part) : « Elles ne comptent pas dans ta progression… », « « Nos élèves n'ont pas trouvé les… ».
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 24/12/2026 — L'objet 3D à tourner, en rendu réaliste (n°397)
+
+- `python3 tests_objet3d_mbot.py` : **68/68**, à 1 280 et 390 px : modèle dans ses limites de poids, rien de chargé avant le clic, page ouverte sans réseau, numéros, « Interroge-moi », zoom, retour, impression, sans WebGL.
+- Au téléphone (390 px), l'objet et les films prennent maintenant 352 px de large, quels que soient les cadres autour d'eux.
+
+Non exécuté : une vraie carte graphique, les postes du collège, un vrai téléphone, Firefox, Safari ; l'essai en classe.

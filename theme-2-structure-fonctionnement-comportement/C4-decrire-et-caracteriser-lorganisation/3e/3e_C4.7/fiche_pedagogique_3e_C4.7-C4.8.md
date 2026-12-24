@@ -57,7 +57,7 @@ n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaç
 
 ## Organisation, matériel, logiciels
 
-- Binômes sur postes/tablettes ; activité 4 possible **entièrement débranchée** (enveloppes, tables imprimées).
+- Travail seul ou à plusieurs sur postes/tablettes ; activité 4 possible **entièrement débranchée** (enveloppes, tables imprimées).
 - Version A : **Filius** (solution de rechange) — construction d'un inter-réseau, mode simulation, ping, coupure de liaison.
 - Version B : **Packet Tracer**, déjà employé en 5e et en 4e (comptes à préparer avant la séance). Le `.pkt` fourni ne contient
   aucune adresse : l'élève règle PC-Techno et Station-Alerte (activité 1 bis) ; les routeurs ne sont pas configurés.

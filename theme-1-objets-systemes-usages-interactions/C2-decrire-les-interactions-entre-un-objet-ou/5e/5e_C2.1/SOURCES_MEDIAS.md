@@ -92,3 +92,10 @@ Dessins originaux, écrits en code dans la page (aucun fichier image), par l'éc
 | Bloc | Ce que montre le dessin | Source |
 |---|---|---|
 | `#ep-shenzhen-identifiant` | le téléphone de Léa, le serveur de la ville, la borne et son cadenas, et les messages échangés | `_generation/essais_predits/ep-shenzhen-identifiant.ep` |
+
+## Deux animations redessinées (23/12/2026)
+
+| Dessin | Ce qu'il montre | Origine |
+|---|---|---|
+| « La pluie sur deux têtes de borne » (dans la page) | Deux têtes de borne sous une averse, le lecteur en coupe ; l'eau reste et entre, ou glisse et tombe. | SVG original, engendré par `_generation/anim_pluie/dessiner.py`. Aucun média extérieur. |
+| « Angle vif ou angle arrondi ? » (dans la page) | La borne coupée et vue de dessus, un bras qui touche le coin ; la zone de contact est calculée par la géométrie (un sommet, ou l'arc commun aux deux cercles). | SVG original, engendré par `_generation/anim_angle/dessiner.py`. Aucun média extérieur. |

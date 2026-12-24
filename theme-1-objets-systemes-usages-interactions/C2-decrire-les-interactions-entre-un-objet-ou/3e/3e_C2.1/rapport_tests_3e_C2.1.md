@@ -149,3 +149,38 @@ Exécuté : banc 59 / 59 ; n°311 34 / 34 ; `controle_question_seule.py --strict
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
 
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la vague
+
+Demande de Pascal du 24/12/2026 (« maintenant »). Geste `vague` de `_outils/relief/proposer_relief.py` : il pose seulement ce
+qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par l'outil).
+
+- **Posé** : 0 notion(s) ; 0 vigilance(s) ; 2 lien(s) logique(s) ; 4 verbe(s) de consigne ; 0 encadré(s) « À retenir » à mots cachés ; une légende repliée sous la carte « Avant de commencer ».
+- **Pas de notion** : le lot n'a pas de vocabulaire (`vocabulaire_<lot>.json`). À écrire avec `lexique-sequence`, puis à coder.
+- **Reste à juger à la main** : 56 gras d'insistance dans le fil du texte ; les vigilances hors des « À retenir ».
+- **Vérifié** : `controle_relief.py --strict` sans écart nouveau ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes à jour ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **164 gras dans le fil du texte.** 158 gardés, dont 61 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **4 retirés** (le mot reste, la balise part) : « Aucune note », « On ne choisit pas parmi des mots… », « Pour chaque question, choisis le mode qui… », « un ».
+- **2 relief(s) codé(s)**, à leur place ou à la place d'une phrase en gras : 2 vigilances (« jamais bon en soi », « jamais »).
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 24/12/2026 — L'objet 3D à tourner, en rendu réaliste (n°397)
+
+- `python3 tests_objet3d_pekin.py` : **78/78**, à 1 280 et 390 px : modèle dans ses limites de poids, rien de chargé avant le clic, page ouverte sans réseau, numéros, « Interroge-moi », zoom, retour, impression, sans WebGL, coupe.
+- Au téléphone (390 px), l'objet et les films prennent maintenant 352 px de large, quels que soient les cadres autour d'eux.
+
+Non exécuté : une vraie carte graphique, les postes du collège, un vrai téléphone, Firefox, Safari ; l'essai en classe.

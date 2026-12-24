@@ -37,8 +37,8 @@ objet). Activité 1, avant le dessin des six zones : « Un lampadaire du parking
 
 | Fichier | Ce qu'il montre | Provenance | Droits |
 |---|---|---|---|
-| `../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Films/lampadaire_3d_sans_numeros.mp4` · `.webm` | Film muet de 8 s : le lampadaire du parking, du jour à la nuit (le soleil sur le panneau, la LED en veille, un passant, pleine puissance), puis le coffret ouvert dans un rond ; aucune pastille. H.264 (340,1 Ko), VP9 (296,1 Ko). | Création originale, Blender 5.1.1 (Cycles), voir `5e_C4.1/SOURCES_MEDIAS.md` (`_generation/film_lampadaire/`, `assembler.sh … --sans-numeros`) | CC BY-NC-SA 4.0 |
-| `../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Images/lampadaire_3d_sans_numeros.jpg` | La dernière image du film (l'image complète), JPEG, 54,3 Ko : son affiche, et ce qui reste sous « mouvement réduit ». | Même film | CC BY-NC-SA 4.0 |
+| `../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Films/lampadaire_sans_fonctionnement.webm` · `.mp4` · `.fr.vtt` | Le film réaliste « Comment ça marche ? » du lampadaire, avec la voix de Victoria : le soleil sur le panneau, l'énergie qui descend dans le mât jusqu'à la batterie, la nuit, puis un passant. Les noms des pièces à la fin, sans numéros. | Création originale de ce dépôt, `_outils/film_3d/films/lampadaire_sans/` ; la ligne complète (emprunts CC0, voix) est dans `5e_C4.1/SOURCES_MEDIAS.md` | Images et bruits : CC0 ; voix : fabriquée avec le compte vidIQ de Pascal |
+| `../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Images/lampadaire_sans_fonctionnement.jpg` · `lampadaire_sans_fonctionnement_bande.jpg` | La dernière image du film (son affiche, et ce qui reste sous « mouvement réduit ») ; la bande de ses six moments. | Même film | CC0 |
 
 À l'impression, le bloc est caché (la séquence garde ses 3 pages). Captures de comparaison de la PR, à 390 px :
 `_generation/captures_film_lampadaire/avant-390.png` (l'activité telle que `main` l'affichait) et `apres-390.png` (la

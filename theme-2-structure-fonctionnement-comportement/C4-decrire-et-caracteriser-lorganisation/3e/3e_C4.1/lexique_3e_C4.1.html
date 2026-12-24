@@ -27,6 +27,7 @@
                  font-size:.82em;font-weight:600;color:var(--sub)}
   .badges .badge.code{color:var(--hl)}
   footer{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}
+  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;overflow-wrap:anywhere}
   @media print{
     body{background:#fff;color:#000;padding:0}
     section{background:#fff;border:1px solid #666;break-inside:avoid}
@@ -35,6 +36,7 @@
        Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
        les 59 lexiques engendrés, et la première régénération l'a effacée (règle n°283). — */
     .compte,.sub{color:#1a6af8}
+    small.source{color:#444}
   }
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
@@ -1671,10 +1673,86 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence_3e_C4.1-C4.2_energie_station.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 3e_C4.1</h1>
-<p class="sub ms-entete">30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">28 mots de l'ouverture et des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 <div class="badges ms-entete"><span class="badge niveau">Niveau 3e</span> <span title="Programme 2024 — 3e_C4.1 : Élaborer, à l’aide d’un schéma bloc, la chaîne d’énergie d’un objet ou système technique." class="badge code">3e_C4.1</span> <span title="Programme 2024 — 3e_C4.2 : Justifier le choix d’un matériau et de son procédé de mise en forme au regard des contraintes techniques et environnementales." class="badge code">3e_C4.2</span></div>
 </header>
 <main>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 14 mots</span></h2>
+ <dl>
+  <dt>alimenter</dt>
+  <dd>Dans la chaîne d&#x27;énergie : fournir l&#x27;énergie dont le système a besoin pour fonctionner. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Cours « La chaîne d’information et la chaîne d’énergie », collège de l&#x27;académie de Guyane (clg-leodate-volmar) : « Alimenter : apporter l’énergie nécessaire au système » — https://clg-leodate-volmar.eta.ac-guyane.fr/IMG/pdf/tp1_cours_exercices_chaines_d_e_nergie_et_information.pdf ; Larousse en ligne, « alimenter », sens 2 : « ce qui est nécessaire à son fonctionnement » — https://www.larousse.fr/dictionnaires/francais/alimenter</small></dd>
+  <dt>batterie</dt>
+  <dd>Un réservoir d&#x27;énergie que l&#x27;on peut recharger : elle la garde sous forme chimique et rend de l&#x27;énergie électrique. <small class="source">Source : le vocabulaire de la séquence 5e_C4.1 du site</small></dd>
+  <dt>chaîne d&#x27;énergie</dt>
+  <dd>La partie d&#x27;un système qui fait l&#x27;action avec de l&#x27;énergie : elle alimente, distribue, convertit et transmet. Ici : convertir, alimenter, distribuer, la batterie stockant en branche. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Éduscol STI, ressource pédagogique 3759, « CI 2 : Fonctions élémentaires de la logique combinatoire » (P. Gesset, 2009) : « Une chaîne d’énergie qui permet d’alimenter, de distribuer, de convertir et de transmettre. » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/3759/3759-fonctions-elementaires.pdf ; l&#x27;exemple : la séquence, l&#x27;ouverture</small></dd>
+  <dt>convertir</dt>
+  <dd>Dans la chaîne d&#x27;énergie : transformer une forme d&#x27;énergie en une autre. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Cours « La chaîne d’information et la chaîne d’énergie », collège de l&#x27;académie de Guyane (clg-leodate-volmar) : « Convertir : transformer une énergie en une autre nécessaire à l’effet attendu » — https://clg-leodate-volmar.eta.ac-guyane.fr/IMG/pdf/tp1_cours_exercices_chaines_d_e_nergie_et_information.pdf ; Larousse en ligne, « convertir », sens 1 : « Changer, transformer une chose en une chose différente » — https://www.larousse.fr/dictionnaires/francais/convertir</small></dd>
+  <dt>courant</dt>
+  <dd>Le déplacement de l&#x27;électricité dans un circuit. Son intensité se mesure en ampères (A). <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>dimensionner</dt>
+  <dd>Calculer la taille juste, puis ajouter une marge. En anglais : to size. <small class="source">Source : le vocabulaire de la séquence 3e_C7.4 du site</small></dd>
+  <dt>distribuer</dt>
+  <dd>Dans la chaîne d&#x27;énergie : commander le passage de l&#x27;énergie, c&#x27;est-à-dire la laisser passer ou la couper. Ici, ce bloc choisit quelle source alimente la station. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Cours « La chaîne d’information et la chaîne d’énergie », collège de l&#x27;académie de Guyane (clg-leodate-volmar) : « Distribuer : commander, contrôler et répartir la quantité d’énergie nécessaire » — https://clg-leodate-volmar.eta.ac-guyane.fr/IMG/pdf/tp1_cours_exercices_chaines_d_e_nergie_et_information.pdf ; l&#x27;exemple : la séquence, l&#x27;ouverture</small></dd>
+  <dt>fusible</dt>
+  <dd>La petite pièce qui coupe le circuit quand le courant devient dangereux. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>hypothèse</dt>
+  <dd>Une idée qu&#x27;on propose avant de savoir si elle est juste, et qu&#x27;on vérifie ensuite par l&#x27;expérience. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se</small></dd>
+  <dt>matériau</dt>
+  <dd>Une matière choisie pour fabriquer une pièce, à cause de ses qualités : solide, légère, transparente… <small class="source">Source : le vocabulaire de la séquence 5e_C4.1 du site</small></dd>
+  <dt>procédé</dt>
+  <dd>La façon de fabriquer une pièce, comme le moulage. En anglais : process. <small class="source">Source : le vocabulaire de la séquence 4e_C7.7 du site</small></dd>
+  <dt>puissance</dt>
+  <dd>L&#x27;énergie qu&#x27;un appareil utilise ou fournit à chaque seconde. Elle se mesure en watts (W) : P = U × I. <small class="source">Source : la séquence, l&#x27;ouverture</small></dd>
+  <dt>réseau EDF</dt>
+  <dd>Le réseau électrique public, qui amène le courant jusqu&#x27;aux bâtiments. <small class="source">Source : la séquence, l&#x27;ouverture</small></dd>
+  <dt>stocker</dt>
+  <dd>Garder de l&#x27;énergie en réserve pour s&#x27;en servir plus tard. Ici, c&#x27;est le rôle de la batterie, placée en branche de la chaîne. <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 2 mots</span></h2>
+ <dl>
+  <dt>panneau solaire</dt>
+  <dd>Il convertit la lumière en électricité. En anglais : solar panel. <small class="source">Source : le vocabulaire de la séquence 5e_C4.1 du site, qui cite : le vocabulaire de la séquence 5e_C7.4 du site</small></dd>
+  <dt>tension</dt>
+  <dd>Ce qui pousse le courant électrique dans un circuit. Elle se mesure en volts (V) : à 12 V, l&#x27;énergie arrive ; à 0 V, rien n&#x27;arrive. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « tension », nom féminin, sens 5 (électricité), synonyme : « différence de potentiel » — https://www.larousse.fr/dictionnaires/francais/tension/77330</small></dd>
+ </dl>
+</section>
+<section id="seance-s2">
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 8 mots</span></h2>
+ <dl>
+  <dt>ampèreheure (Ah)</dt>
+  <dd>L&#x27;unité de la capacité d&#x27;une batterie. On la trouve en divisant l&#x27;énergie par la tension : Ah = Wh ÷ V. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>autonomie</dt>
+  <dd>Le temps pendant lequel un appareil fonctionne sans être rechargé : l&#x27;autonomie d&#x27;un drone se compte en minutes. <small class="source">Source : le vocabulaire de la séquence 3e_C1.1 du site, qui cite : Larousse en ligne, « autonomie », sens 5 — https://www.larousse.fr/dictionnaires/francais/autonomie/6779</small></dd>
+  <dt>capteur</dt>
+  <dd>Un composant qui mesure une grandeur physique et la change en un signal, souvent électrique, que la carte peut lire. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « capteur » : « Organe qui élabore, à partir d&#x27;une grandeur physique, une autre grandeur physique » — https://www.larousse.fr/dictionnaires/francais/capteur</small></dd>
+  <dt>contrainte</dt>
+  <dd>Ce qui s&#x27;impose, comme le gel. En anglais : constraint. <small class="source">Source : le vocabulaire de la séquence 4e_C7.1 du site</small></dd>
+  <dt>corrosion</dt>
+  <dd>L&#x27;attaque d&#x27;un métal par l&#x27;air, l&#x27;eau ou le sel : la rouille en est une. <small class="source">Source : la séquence, séance 2</small></dd>
+  <dt>marge</dt>
+  <dd>Ce qu&#x27;on a en plus du besoin, en pourcentage. En anglais : margin. <small class="source">Source : le vocabulaire de la séquence 3e_C7.4 du site</small></dd>
+  <dt>microcontrôleur</dt>
+  <dd>Le petit ordinateur de la carte : il exécute le programme et traite les mesures des capteurs. <small class="source">Source : la séquence, séance 2</small></dd>
+  <dt>wattheure (Wh)</dt>
+  <dd>Une quantité d&#x27;énergie : la puissance multipliée par la durée. En anglais : watt-hour. <small class="source">Source : le vocabulaire de la séquence 3e_C7.4 du site</small></dd>
+ </dl>
+</section>
+<section id="seance-s3">
+ <h2>📚 Séance 3 — les mots de la séance <span class="compte">· 4 mots</span></h2>
+ <dl>
+  <dt>anémomètre</dt>
+  <dd>Le capteur qui mesure la vitesse du vent, en km/h. <small class="source">Source : le vocabulaire de la séquence 3e_C6.1 du site, qui cite : TLFi (CNRTL), article « anémomètre » ; la séquence, situation déclenchante</small></dd>
+  <dt>chaîne d&#x27;information</dt>
+  <dd>La partie d&#x27;un système qui s&#x27;occupe des informations : elle les acquiert, les traite, puis les communique. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Éduscol STI, ressource pédagogique 3759, « CI 2 : Fonctions élémentaires de la logique combinatoire » (P. Gesset, 2009) : « Une chaîne d’information qui permet d’acquérir, de traiter et de communiquer. » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/3759/3759-fonctions-elementaires.pdf</small></dd>
+  <dt>OST</dt>
+  <dd>Abréviation de « objet ou système technique » : le mot du programme pour parler des deux à la fois. Ici, la station d&#x27;alerte : elle mesure, décide et prévient le quartier. <small class="source">Source : programme de technologie du cycle 4, BO n°9 du 29/02/2024, préambule : « les objets ou systèmes techniques (OST) » ; Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10</small></dd>
+  <dt>série</dt>
+  <dd>Le nombre de pièces à produire. En anglais : batch. <small class="source">Source : le vocabulaire de la séquence 4e_C7.7 du site</small></dd>
+ </dl>
+</section>
 <section>
  <h2>C4.1 <span class="compte">· 15 notions</span></h2>
  <dl>
@@ -1747,7 +1825,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </section>
 </main>
 <footer>
-  Chaque ligne provient d'une question de qcm_3e_C4.1-C4.2_energie_station.html. Rien n'a été réécrit ici :
+  Les mots des séances viennent de vocabulaire_3e_C4.1.json : chacun porte sa source, et chacun
+  figure dans le texte de sa séance (ou de l'ouverture, pour les mots de base).
+  Les notions viennent mot pour mot des QCM (qcm_3e_C4.1-C4.2_energie_station.html) : rien n'a été réécrit ici,
   ce lexique rassemble ce que les corrections disaient déjà, une par une.
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>

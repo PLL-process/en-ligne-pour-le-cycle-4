@@ -3112,6 +3112,402 @@ body.ms details.epingle{display:none!important}
 }
 @media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
+<!-- relief v3 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
+<style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,#050f24) !important;background: var(--text,#e4eaf5) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,#0a1b3d);color: var(--text,#e4eaf5);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,#173666);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
+<script>
+/*! relief.js — les mots en relief (skill mots-en-relief). SOURCE UNIQUE : posée dans les pages par
+   poser_relief.py, entre deux marqueurs. Ne pas la modifier dans une page.
+
+   Ce que fait ce script, et rien d'autre :
+     1. une notion (data-relief="n" avec data-def) se touche, se survole à la souris ou s'ouvre au clavier : sa
+        définition s'affiche près du mot ; une notion marquée data-relief-renvoi prend la définition de la même notion
+        ailleurs dans la page (un bloc écrit par un outil ne porte pas la définition : il renvoie) ;
+     2. un emplacement [data-relief-legende] reçoit la légende des formes que la page emploie ;
+     3. une zone [data-relief-cache] reçoit le bouton « Cacher les mots à retenir » (les notions deviennent des trous
+        que l'élève retrouve, puis touche pour vérifier).
+   Sans ce script, la page reste entière : les formes sont posées par la feuille de style seule.
+   Aucun réseau, aucun stockage, aucune dépendance ; fonctionne hors ligne et en file://. */
+(function () {
+  "use strict";
+  if (window.Relief) return;
+
+  var doc = document;
+  var NOTION = '[data-relief="n"]';
+  var NOTION_DEFINIE = '[data-relief="n"][data-def]';
+  var NOTION_OUVRABLE = NOTION_DEFINIE + ',[data-relief="n"][data-relief-renvoi]';
+  var SURVOL = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+  var COMMANDES = "a[href],button,label,summary,select,option,textarea,input";
+  var LEGENDE = [
+    ["n", "mot à retenir", "touche-le ou survole-le : sa définition s’ouvre"],
+    ["l", "donc", "un mot qui relie deux idées"],
+    ["v", "n’est pas", "attention, piège"],
+    ["c", "Compare", "ce que tu dois faire"]
+  ];
+  var fiche = null, parties = null, ouvertPar = null, popover = false, audio = null, attente = 0;
+  var parSurvol = false, minuterie = 0;
+
+  function cleDe(el) {
+    return (el.getAttribute("data-terme") || el.textContent).replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  /* la notion qui porte la définition : elle-même, ou la même notion ailleurs dans la page */
+  function sourceDe(el) {
+    if (el.hasAttribute("data-def")) return el;
+    if (!el.hasAttribute("data-relief-renvoi")) return null;
+    var cle = cleDe(el), liste = doc.querySelectorAll(NOTION_DEFINIE);
+    for (var i = 0; i < liste.length; i++) if (cleDe(liste[i]) === cle) return liste[i];
+    return null;
+  }
+  function annulerMinuterie() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = 0; }
+  }
+
+  function zoneEteinte(el) {
+    var z = el.closest("[data-relief-zone]");
+    return !!z && z.getAttribute("data-relief-zone") === "aucun";
+  }
+  function dansUneCommande(el) {
+    var c = el.parentElement && el.parentElement.closest(COMMANDES);
+    return !!c;
+  }
+  function estNatif(el) {
+    return el.tagName === "A" || el.tagName === "BUTTON";
+  }
+  function rendreTouchable(el) {
+    if (el.hasAttribute("data-relief-pret")) return;
+    el.setAttribute("data-relief-pret", "");
+    if (estNatif(el)) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+  }
+
+  /* ---------- 1. La définition au toucher ---------- */
+
+  function preparer(racine) {
+    var liste = racine.querySelectorAll ? racine.querySelectorAll(NOTION_OUVRABLE) : [];
+    for (var i = 0; i < liste.length; i++) {
+      var el = liste[i];
+      if (el.hasAttribute("data-relief-pret") || zoneEteinte(el) || dansUneCommande(el) || !sourceDe(el)) continue;
+      rendreTouchable(el);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function creer(nom, classe, texte) {
+    var el = doc.createElement(nom);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    return el;
+  }
+
+  function creerFiche() {
+    fiche = creer("div", "relief-fiche");
+    fiche.id = "relief-fiche";
+    fiche.setAttribute("role", "dialog");
+    fiche.setAttribute("tabindex", "-1");
+    parties = {
+      mot: creer("strong", "relief-fiche-mot"),
+      def: creer("p", "relief-fiche-def"),
+      ex: creer("p", "relief-fiche-ex"),
+      ecouter: creer("button", "relief-fiche-ecouter", "🔊 Écouter"),
+      fermer: creer("button", "relief-fiche-fermer", "✕")
+    };
+    parties.ecouter.type = "button";
+    parties.fermer.type = "button";
+    parties.fermer.setAttribute("aria-label", "Fermer la définition");
+    fiche.appendChild(parties.mot);
+    fiche.appendChild(parties.def);
+    fiche.appendChild(parties.ex);
+    fiche.appendChild(parties.ecouter);
+    fiche.appendChild(parties.fermer);
+    /* popover « manual » : la fiche passe au-dessus des barres fixes (mode mission), et c'est ce script qui décide
+       quand elle se ferme — un second toucher sur le même mot la referme au lieu de la rouvrir. */
+    popover = typeof fiche.showPopover === "function";
+    if (popover) fiche.setAttribute("popover", "manual");
+    parties.ecouter.addEventListener("click", ecouter);
+  }
+
+  function remplir(el) {
+    var source = sourceDe(el) || el;
+    var mot = el.getAttribute("data-terme") || source.getAttribute("data-terme") || el.textContent.replace(/\s+/g, " ").trim();
+    var ex = source.getAttribute("data-ex");
+    var son = source.getAttribute("data-audio");
+    parties.mot.textContent = mot;
+    parties.def.textContent = source.getAttribute("data-def");
+    parties.ex.textContent = "";
+    parties.ex.hidden = !ex;
+    if (ex) {
+      parties.ex.appendChild(creer("b", "", "Exemple : "));
+      parties.ex.appendChild(doc.createTextNode(ex));
+    }
+    parties.ecouter.hidden = !son;
+    parties.ecouter.setAttribute("data-src", son || "");
+    fiche.setAttribute("aria-label", "Définition : " + mot);
+  }
+
+  function ecouter() {
+    var src = parties.ecouter.getAttribute("data-src");
+    if (!src) return;
+    if (audio) { audio.pause(); audio = null; }
+    try {
+      audio = new Audio(src);
+      audio.addEventListener("error", function () { parties.ecouter.hidden = true; });
+      var lecture = audio.play();
+      if (lecture && lecture.catch) lecture.catch(function () { parties.ecouter.hidden = true; });
+    } catch (e) { parties.ecouter.hidden = true; }
+  }
+
+  function placer() {
+    attente = 0;
+    if (!ouvertPar || !fiche) return;
+    var r = ouvertPar.getBoundingClientRect();
+    var largeur = doc.documentElement.clientWidth, hauteur = window.innerHeight, marge = 8;
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > hauteur) { fermer(false); return; }
+    var fw = fiche.offsetWidth, fh = fiche.offsetHeight;
+    var x = Math.max(marge, Math.min(r.left, largeur - fw - marge));
+    var dessous = r.bottom + marge, dessus = r.top - fh - marge;
+    var y = (dessous + fh <= hauteur - marge || dessus < marge) ? dessous : dessus;
+    y = Math.max(marge, Math.min(y, hauteur - fh - marge));
+    fiche.style.left = Math.round(x) + "px";
+    fiche.style.top = Math.round(y) + "px";
+  }
+  function replacer() {
+    if (ouvertPar && !attente) attente = window.requestAnimationFrame(placer);
+  }
+
+  function ouvrir(el, auClavier) {
+    if (!fiche) creerFiche();
+    if (ouvertPar) fermer(false);
+    remplir(el);
+    /* dans un <dialog> ouvert en modal, le reste de la page est inerte : la fiche loge dans le dialogue */
+    var hote = el.closest("dialog[open]") || doc.body;
+    if (fiche.parentNode !== hote) hote.appendChild(fiche);
+    ouvertPar = el;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "true");
+    el.setAttribute("aria-controls", fiche.id);
+    fiche.classList.add("relief-ouverte");
+    if (popover) {
+      try { fiche.showPopover(); } catch (e) { popover = false; fiche.removeAttribute("popover"); }
+    }
+    placer();
+    if (auClavier) fiche.focus({ preventScroll: true });
+  }
+
+  function fermer(rendreLeFocus) {
+    annulerMinuterie();
+    if (!ouvertPar) return;
+    var el = ouvertPar;
+    ouvertPar = null;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "false");
+    if (audio) { audio.pause(); audio = null; }
+    fiche.classList.remove("relief-ouverte");
+    if (popover) { try { fiche.hidePopover(); } catch (e) { /* déjà fermée */ } }
+    if (rendreLeFocus && el.focus) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- 2. La légende ---------- */
+
+  function poserLegendes(racine) {
+    var places = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-legende]:not([data-relief-pret])") : [];
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      place.setAttribute("data-relief-pret", "");
+      var volet = creer("details", "relief-legende");
+      if (place.getAttribute("data-relief-legende") === "ouverte") volet.open = true;
+      volet.appendChild(creer("summary", "", "🔎 Les mots en relief"));
+      var liste = creer("ul");
+      for (var j = 0; j < LEGENDE.length; j++) {
+        var code = LEGENDE[j][0];
+        if (!doc.querySelector('[data-relief="' + code + '"]')) continue;
+        var ligne = creer("li");
+        var exemple = creer("span", "", LEGENDE[j][1]);
+        exemple.setAttribute("data-relief", code);
+        ligne.appendChild(exemple);
+        ligne.appendChild(creer("span", "", LEGENDE[j][2]));
+        liste.appendChild(ligne);
+      }
+      if (!liste.children.length) continue;
+      volet.appendChild(liste);
+      place.appendChild(volet);
+    }
+  }
+
+  /* ---------- 3. Les mots cachés ---------- */
+
+  function notionsDe(zone) {
+    return zone.querySelectorAll(NOTION);
+  }
+  function estCachee(el) {
+    return !!el.closest(".relief-masque") && !el.classList.contains("relief-revele");
+  }
+  function compter(zone) {
+    var mots = notionsDe(zone), trouves = 0;
+    for (var i = 0; i < mots.length; i++) if (mots[i].classList.contains("relief-revele")) trouves++;
+    var compte = zone.reliefBarre.querySelector(".relief-cache-compte");
+    if (!zone.classList.contains("relief-masque")) compte.textContent = "";
+    else if (trouves === mots.length) compte.textContent = "Tous les mots sont retrouvés : " + trouves + " sur " + mots.length + ".";
+    else compte.textContent = trouves + (trouves > 1 ? " mots retrouvés" : " mot retrouvé") + " sur " + mots.length;
+  }
+  function liberer(el) {
+    el.removeAttribute("aria-label");
+    if (el.hasAttribute("data-relief-prete")) {
+      el.removeAttribute("data-relief-prete");
+      el.removeAttribute("data-relief-pret");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("role");
+      if (el.hasAttribute("data-def") && el.parentNode) preparer(el.parentNode);
+    }
+  }
+  function basculer(zone) {
+    var cacher = !zone.classList.contains("relief-masque");
+    var mots = notionsDe(zone), barre = zone.reliefBarre;
+    if (ouvertPar) fermer(false);
+    zone.classList.toggle("relief-masque", cacher);
+    for (var i = 0; i < mots.length; i++) {
+      var el = mots[i];
+      el.classList.remove("relief-revele");
+      if (cacher) {
+        if (!el.hasAttribute("data-relief-pret") && !dansUneCommande(el)) {
+          rendreTouchable(el);
+          el.setAttribute("data-relief-prete", "");
+        }
+        el.setAttribute("aria-label", "mot caché");
+      } else liberer(el);
+    }
+    var bouton = barre.querySelector(".relief-cache-bouton");
+    bouton.textContent = cacher ? "👁 Montrer tous les mots" : "🙈 Cacher les mots à retenir";
+    bouton.setAttribute("aria-pressed", cacher ? "true" : "false");
+    barre.querySelector(".relief-cache-aide").hidden = !cacher;
+    compter(zone);
+  }
+  function reveler(el) {
+    var zone = el.closest(".relief-masque");
+    el.classList.add("relief-revele");
+    liberer(el);
+    if (zone && zone.reliefBarre) compter(zone);
+  }
+  function poserCaches(racine) {
+    var zones = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-cache]:not([data-relief-pret])") : [];
+    for (var i = 0; i < zones.length; i++) {
+      var zone = zones[i];
+      if (!notionsDe(zone).length || zoneEteinte(zone) || !zone.parentNode) continue;
+      zone.setAttribute("data-relief-pret", "");
+      var barre = creer("div", "relief-cache-barre");
+      var bouton = creer("button", "relief-cache-bouton", "🙈 Cacher les mots à retenir");
+      bouton.type = "button";
+      bouton.setAttribute("aria-pressed", "false");
+      var compte = creer("span", "relief-cache-compte");
+      compte.setAttribute("aria-live", "polite");
+      var aide = creer("p", "relief-cache-aide",
+        "Retrouve chaque mot dans ta tête, ou écris-le sur une feuille de brouillon. Puis touche le trou pour vérifier.");
+      aide.hidden = true;
+      barre.appendChild(bouton);
+      barre.appendChild(compte);
+      barre.appendChild(aide);
+      zone.parentNode.insertBefore(barre, zone);
+      zone.reliefBarre = barre;
+      bouton.addEventListener("click", basculer.bind(null, zone));
+    }
+  }
+
+  /* ---------- Écoutes : une seule de chaque, pour toute la page (un écran recopié par le mode mission marche aussi) ---------- */
+
+  doc.addEventListener("click", function (e) {
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    var notion = cible.closest(NOTION);
+    if (notion && estCachee(notion)) { e.preventDefault(); reveler(notion); return; }
+    if (fiche && fiche.contains(cible)) {
+      if (cible.closest(".relief-fiche-fermer")) fermer(true);
+      return;
+    }
+    if (notion && notion.hasAttribute("data-relief-pret") && !zoneEteinte(notion) && sourceDe(notion)) {
+      e.preventDefault(); /* un lien vers le lexique reste le repli sans script ; avec le script, la fiche suffit */
+      annulerMinuterie();
+      /* ouverte par le survol : le clic la garde ouverte (elle ne se fermera plus quand la souris s'éloigne) */
+      if (ouvertPar === notion && parSurvol) { parSurvol = false; return; }
+      if (ouvertPar === notion) fermer(false); else ouvrir(notion, false);
+      return;
+    }
+    if (ouvertPar) fermer(false);
+  });
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ouvertPar) { fermer(true); return; }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var cible = e.target;
+    if (!cible || !cible.matches || !cible.matches(NOTION) || estNatif(cible)) return;
+    if (estCachee(cible)) { e.preventDefault(); reveler(cible); return; }
+    if (!cible.hasAttribute("data-relief-pret") || !sourceDe(cible)) return;
+    e.preventDefault();
+    annulerMinuterie();
+    if (ouvertPar === cible && !parSurvol) fermer(true); else { ouvrir(cible, true); parSurvol = false; }
+  });
+
+  /* À la souris seulement (un écran tactile n'a pas de survol) : la définition s'ouvre quand le pointeur s'arrête sur
+     le mot, et se referme quand il le quitte — sauf s'il passe sur la fiche, ou si un clic l'a gardée ouverte. */
+  doc.addEventListener("mouseover", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    if (fiche && fiche.contains(cible)) { annulerMinuterie(); return; }
+    var notion = cible.closest(NOTION);
+    if (!notion || !notion.hasAttribute("data-relief-pret") || zoneEteinte(notion) || estCachee(notion) || !sourceDe(notion)) return;
+    annulerMinuterie();
+    if (ouvertPar === notion) return;
+    if (ouvertPar && !parSurvol) return; /* une fiche gardée ouverte par un clic ne se remplace pas au passage */
+    minuterie = setTimeout(function () {
+      minuterie = 0;
+      if (ouvertPar && !parSurvol) return;
+      ouvrir(notion, false);
+      parSurvol = true;
+    }, 180);
+  });
+  doc.addEventListener("mouseout", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target, vers = e.relatedTarget;
+    if (!cible || !cible.closest) return;
+    if (!cible.closest(NOTION) && !(fiche && fiche.contains(cible))) return;
+    if (vers && ((fiche && fiche.contains(vers)) || (ouvertPar && ouvertPar.contains(vers)))) return;
+    annulerMinuterie();
+    if (ouvertPar && parSurvol) minuterie = setTimeout(function () { minuterie = 0; if (parSurvol) fermer(false); }, 260);
+  });
+
+  window.addEventListener("scroll", replacer, true);
+  window.addEventListener("resize", replacer);
+
+  function appliquer(racine) {
+    racine = racine || doc;
+    preparer(racine);
+    poserLegendes(racine);
+    poserCaches(racine);
+  }
+
+  function demarrer() {
+    appliquer(doc);
+    /* ce qu'un autre script ajoute plus tard (écran de mission recopié, correction dépliée) est préparé à son tour */
+    if (window.MutationObserver && doc.body) {
+      new MutationObserver(function (lots) {
+        for (var i = 0; i < lots.length; i++) {
+          var ajouts = lots[i].addedNodes;
+          for (var j = 0; j < ajouts.length; j++) {
+            var noeud = ajouts[j];
+            if (noeud.nodeType !== 1 || noeud === fiche || (fiche && fiche.contains(noeud))) continue;
+            if (noeud.matches && noeud.matches(NOTION_DEFINIE)) preparer(noeud.parentNode || doc);
+            appliquer(noeud);
+          }
+        }
+      }).observe(doc.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.Relief = { version: "2", appliquer: appliquer, fermer: function () { fermer(false); } };
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+})();
+</script>
+<!-- relief : fin -->
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux séances</a>
@@ -3154,7 +3550,7 @@ body.ms details.epingle{display:none!important}
   <span class="badge code" title="Programme 2024 — 4e_C4.9 : Compléter une simulation fournie pour valider le comportement d'un réseau informatique.">4e_C4.9</span>
   <span class="badge theme">Thème 2 · Structure, fonctionnement, comportement</span>
   <span class="badge socle" title="Domaines du socle commun travaillés : D2 Les méthodes et outils pour apprendre · D4 Les systèmes naturels et les systèmes techniques.">Socle : D2 · D4</span>
-  <span class="badge crcn" title="CRCN 2.3 Collaborer.&#10;Le cadre : « Collaborer dans un groupe pour réaliser un projet, co-produire des ressources, des connaissances, des données, et pour apprendre. »&#10;Ici : tu travailles en binôme, pilote et copilote à rôles tournants, et ton plan d’adressage passe par la relecture d’un autre binôme.&#10;&#10;CRCN 5.2 Évoluer dans un environnement numérique.&#10;Le cadre : « Installer, configurer et enrichir un environnement numérique (matériels, outils, services) pour disposer d’un cadre adapté aux activités menées, à leur contexte d’exercice ou à des valeurs. »&#10;Ici : tu montes le réseau de la serre dans Packet Tracer, tu y appliques ton plan d’adressage, et tu nommes et ranges tes fichiers.&#10;&#10;CRCN 5.1 Résoudre des problèmes techniques — niveau 2, vers le 3.&#10;Le cadre : « Résoudre des problèmes techniques pour garantir et rétablir le bon fonctionnement d’un environnement informatique. »&#10;Ici : face à un « Request timed out », tu mènes la démarche du dépanneur en quatre étapes et tu testes une hypothèse avant tout remède."><abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> : 2.3 Collaborer · 5.2 Évoluer dans un environnement numérique (programme) + 5.1 Résoudre des problèmes techniques (niv. 2→3)</span>
+  <span class="badge crcn" title="CRCN 2.3 Collaborer.&#10;Le cadre : « Collaborer dans un groupe pour réaliser un projet, co-produire des ressources, des connaissances, des données, et pour apprendre. »&#10;Ici : si tu travailles à plusieurs, tu coopères à la manipulation et peux faire relire ton plan d’adressage par un autre élève.&#10;&#10;CRCN 5.2 Évoluer dans un environnement numérique.&#10;Le cadre : « Installer, configurer et enrichir un environnement numérique (matériels, outils, services) pour disposer d’un cadre adapté aux activités menées, à leur contexte d’exercice ou à des valeurs. »&#10;Ici : tu montes le réseau de la serre dans Packet Tracer, tu y appliques ton plan d’adressage, et tu nommes et ranges tes fichiers.&#10;&#10;CRCN 5.1 Résoudre des problèmes techniques — niveau 2, vers le 3.&#10;Le cadre : « Résoudre des problèmes techniques pour garantir et rétablir le bon fonctionnement d’un environnement informatique. »&#10;Ici : face à un « Request timed out », tu mènes la démarche du dépanneur en quatre étapes et tu testes une hypothèse avant tout remède."><abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> : 2.3 Collaborer · 5.2 Évoluer dans un environnement numérique (programme) + 5.1 Résoudre des problèmes techniques (niv. 2→3)</span>
   <span class="badge duree">4 séances de 55 min</span>
 </div>
 <section class="card trois-lignes" id="trois-lignes">
@@ -3172,6 +3568,7 @@ body.ms details.epingle{display:none!important}
     <br>Après chaque exercice, compare avec la correction.</li>
   </ul>
 </section>
+<div data-relief-legende></div>
 <section class="card rappel-spiralaire" aria-labelledby="rap-spi">
   <h2 id="rap-spi">&#128260; Avant de commencer : ce que je vérifie</h2>
   <p class="verif-consigne"><button type="button" class="voix-consigne" data-voix="voix/cd676a0201c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
@@ -3189,7 +3586,7 @@ body.ms details.epingle{display:none!important}
       <p class="rattrapage">→ pas encore sûr·e ? <a href="../../5e/5e_C4.7/Synthèses/synthese_eleve_5e_C4.7-C4.8.html#partie-3">relis la partie 3 de la synthèse 5e_C4.7 et C4.8, « Comment prouver qu'un message arrive au bon appareil ? »</a></p>
     </li>
   </ul>
-  <p class="change"><b>Dans cette séquence&nbsp;:</b> le réseau existe déjà : on le <b>dépanne</b>. <br>La serre est muette, les câbles sont pourtant branchés — et c'est là qu'on découvre qu'un réseau peut être physiquement connecté et logiquement cassé.</p>
+  <p class="change"><b>Dans cette séquence&nbsp;:</b> le réseau existe déjà : on le dépanne. <br>La serre est muette, les câbles sont pourtant branchés — et c'est là qu'on découvre qu'un réseau peut être physiquement connecté et logiquement cassé.</p>
   <p class="filet">Un mot à garder en tête : une adresse IP est le numéro d'une machine sur un réseau ; deux machines qui ne partagent pas le même réseau ne se parlent pas, même reliées par un fil.</p>
 </section>
 
@@ -3213,11 +3610,11 @@ body.ms details.epingle{display:none!important}
   <p><b>4e_C4.8</b> — «&nbsp;Résoudre des problèmes pour assurer la communication entre les différents terminaux dans un réseau informatique (simulation ou réseau local déconnecté du réseau pédagogique).&nbsp;» → <em>construire le réseau d'entraînement (act. <br>2) puis diagnostiquer et réparer la panne «&nbsp;mauvaise rue&nbsp;» avec la démarche du dépanneur (act. <br>4).</em></p>
   <p><b>4e_C4.9</b> — «&nbsp;Compléter une simulation fournie pour valider le comportement d'un réseau informatique.&nbsp;» → <em>ouvrir le fichier de simulation fourni, y ajouter le test qui manque (l'enveloppe du mode Simulation) et valider la réparation de la panne «&nbsp;liaison coupée&nbsp;» (act. <br>5).</em></p>
   <h4 aria-level="3">Socle commun — domaines et composantes mobilisés</h4>
-  <p><b>D2 — Les méthodes et outils pour apprendre</b>&nbsp;: composante «&nbsp;coopération et réalisation de projets&nbsp;» (binômes pilote/copilote à rôles tournants, revue de plan croisée en act. <br>1) et composante «&nbsp;outils numériques pour échanger et communiquer&nbsp;» (le simulateur, le fichier .pkt nommé et rangé, les relevés de preuve).</p>
+  <p><b>D2 — Les méthodes et outils pour apprendre</b>&nbsp;: composante «&nbsp;coopération et réalisation de projets&nbsp;» (coopération si travail à plusieurs, revue de plan croisée en act. <br>1) et composante «&nbsp;outils numériques pour échanger et communiquer&nbsp;» (le simulateur, le fichier .pkt nommé et rangé, les relevés de preuve).</p>
   <p><b>D4 — Les systèmes naturels et les systèmes techniques</b>&nbsp;: composante «&nbsp;conception, création, réalisation&nbsp;» (concevoir SON plan d'adressage puis le réaliser en simulation) et composante «&nbsp;démarches scientifiques&nbsp;» (démarche de diagnostic symptôme → hypothèse → test → remède, preuve par le ping et par la simulation).</p>
   <h4 aria-level="3">CRCN (cadre de référence des compétences numériques)</h4>
   <p><b>CRCN explicitement reliés par le programme</b> à la circulation de l'information dans un réseau&nbsp;:
-  <b>2.3 — Collaborer</b> (binômes pilote/copilote à rôles tournants, revue croisée du plan) et
+  <b>2.3 — Collaborer</b> (coopération si travail à plusieurs, revue croisée du plan) et
   <b>5.2 — Évoluer dans un environnement numérique</b> (manipulation du simulateur, fichiers nommés et rangés).</p>
   <p><b>CRCN complémentaire particulièrement travaillé dans cet atelier&nbsp;:</b> <b>5.1 — Résoudre des problèmes
   techniques</b>, niveau 2 consolidé, niveau 3 visé — repère officiel&nbsp;: «&nbsp;Identifier des problèmes techniques
@@ -3245,9 +3642,9 @@ body.ms details.epingle{display:none!important}
   <h2>🚨 La situation : le capteur de la serre n'a jamais donné signe de vie</h2>
   <div class="declencheur">
     <p><b>Jeudi, 7 h 30&nbsp;:</b> dans la serre du collège, à Sainte-Luce. <br>Le club jardin vient
-    d'installer un <b>capteur d'ambiance</b> flambant neuf (température + humidité). <br>Le serveur de la serre (l'ordinateur qui garde les mesures) doit venir y lire les mesures. <br>Sur le papier, tout est branché. En vrai&nbsp;: <b>aucune mesure n'arrive</b>, et
+    d'installer un <b>capteur d'ambiance</b> flambant neuf (température + humidité). <br>Le serveur de la serre (l'ordinateur qui garde les mesures) doit venir y lire les mesures. <br>Sur le papier, tout est branché. En vrai&nbsp;: aucune mesure n'arrive, et
     l'imprimante qui sort les étiquettes des semis est muette elle aussi. <br>M.</p>
-  <p><b>Firmin, le gestionnaire du réseau</b>,
+  <p>Firmin, le gestionnaire du réseau,
     dépose une boîte sur la table&nbsp;: <em>«&nbsp;Là-dedans, il y a le plan de la serre. <br>Je veux une équipe qui
     me PRÉPARE l'arrivée de ce capteur dans les règles de l'art&nbsp;: un plan d'adressage (la liste qui donne à chaque appareil son adresse sur le réseau), une adresse fixe
     correctement paramétrée — passerelle comprise — et surtout des dépanneurs capables de trouver une panne
@@ -3259,8 +3656,8 @@ body.ms details.epingle{display:none!important}
     <figcaption>La serre, à 7 h 30 : le capteur neuf est branché, et pourtant aucune mesure n'arrive. <br><i>Image générée par IA (Canva).</i></figcaption>
   </figure>
 <p><b>Ta mission d'expert&nbsp;:</b> concevoir le plan d'adressage de la serre, reconstruire son réseau dans
-    <b>Cisco Packet Tracer</b>, donner au capteur son <b>adresse IP fixe</b>, puis jouer les médecins du réseau&nbsp;:
-    deux pannes t'attendent à la clinique, et la <b>simulation</b> devra valider chacun de tes diagnostics.</p>
+    <b>Cisco Packet Tracer</b>, donner au capteur son adresse IP fixe, puis jouer les médecins du réseau&nbsp;:
+    deux pannes t'attendent à la clinique, et la simulation devra valider chacun de tes diagnostics.</p>
   </div>
   <p class="problematique">Comment ajouter un objet connecté à un réseau local — et comment retrouver, avec méthode, la panne qui l'empêche de communiquer&nbsp;?</p>
   <div class="exo">
@@ -3272,7 +3669,7 @@ body.ms details.epingle{display:none!important}
 <section class="card">
   <h2>🧰 Trois façons de vivre l'atelier</h2>
   <div class="versions">
-    <div class="version va"><h4 aria-level="3">🅰 Matériel réel (réseau ISOLÉ)</h4><p>Deux possibilités avec le professeur&nbsp;: ① observer l'étiquette d'un objet connecté réel du collège et y repérer son adresse IP (<b>regarder seulement</b>&nbsp;: on ne touche JAMAIS au réseau pédagogique)&nbsp;; ② le <b>TP réel de 15 min</b> sur un réseau totalement isolé — 2 PC + 1 petit commutateur dédié, JAMAIS reliés au réseau du collège&nbsp;: adresser PC A en 192.168.50.10 et PC B en 192.168.50.20 (masque 255.255.255.0), prouver au ping, puis le professeur provoque une panne (PC B en 192.168.<b>51</b>.20) que l'équipe doit retrouver. <br>C'est exactement le «&nbsp;réseau local déconnecté du réseau pédagogique&nbsp;» du programme.</p></div>
+    <div class="version va"><h4 aria-level="3">🅰 Matériel réel (réseau ISOLÉ)</h4><p>Deux possibilités avec le professeur&nbsp;: ① observer l'étiquette d'un objet connecté réel du collège et y repérer son adresse IP (<b data-relief="v">regarder seulement</b>&nbsp;: on ne touche JAMAIS au réseau pédagogique)&nbsp;; ② le <b>TP réel de 15 min</b> sur un réseau totalement isolé — 2 PC + 1 petit commutateur dédié, JAMAIS reliés au réseau du collège&nbsp;: adresser PC A en 192.168.50.10 et PC B en 192.168.50.20 (masque 255.255.255.0), prouver au ping, puis le professeur provoque une panne (PC B en 192.168.<b>51</b>.20) que l'équipe doit retrouver. <br>C'est exactement le «&nbsp;réseau local déconnecté du réseau pédagogique&nbsp;» du programme.</p></div>
     <div class="version vb"><h4 aria-level="3">🅱 Simulation (le cœur de l'atelier)</h4><p>Construire le réseau de la serre dans <b>Cisco Packet Tracer 8.2</b>, paramétrer l'adresse fixe, provoquer et réparer les deux pannes, valider par la simulation. <br>Toutes les captures de cette page viennent du vrai logiciel, valeurs mesurées comprises.</p></div>
     <div class="version vc"><h4 aria-level="3">🅲 Sans Packet Tracer</h4><p><b>Sur navigateur&nbsp;:</b> joue les essais de la clinique du réseau (activité 4). <b>Sans écran&nbsp;:</b> pars du plan et des transcriptions imprimées, formule une hypothèse, choisis un test, puis rédige le résultat attendu après correction. Le professeur relit cette preuve papier.</p></div>
   </div>
@@ -3383,34 +3780,23 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 <section class="card" id="rp-act1">
   <h2>✏️ Activité 1 — Concevoir TON plan d'adressage <span style="font-size:.7em;color:var(--sub)">(~45 min)</span></h2>
 <!-- roles: 4e_C4-7 -->
-<section class="roles" id="roles-4e_C4-7" aria-label="Répartition des rôles dans le groupe">
-  <p class="roles-etiq">👥 Qui fait quoi — et quand on échange</p>
-  <p class="roles-intro">Deux rôles seulement, et <strong>on échange à la moitié du
-  temps</strong>. Un rôle est un tour, pas une étiquette.</p>
-  <ul>
-    <li><b>Le pilote</b> tient l'outil&nbsp;: le clavier et la souris, ou le matériel. Il exécute&nbsp;;
-      il ne décide pas seul.</li>
-    <li><b>Le vérificateur</b> relit tout avant qu'on le garde&nbsp;: les nombres, les unités, les symboles, les étiquettes.
-      <em>Il a le droit d'arrêter le groupe.</em></li>
-  </ul>
+<section class="roles" id="roles-4e_C4-7" aria-label="Organisation du travail, seul ou à plusieurs">
+  <p class="roles-etiq">👥 Seul ou à plusieurs : comment s'organiser</p>
+  <p class="roles-intro"><strong>Si tu travailles seul</strong>, lis chaque étape, réalise-la,
+  vérifie le résultat et garde une trace.</p>
+  <p class="roles-intro"><strong>Si tu travailles à plusieurs</strong>, organisez-vous librement
+  pour que chacun participe, manipule, comprenne et puisse expliquer le résultat.</p>
   <details>
-    <summary>Si tu travailles à trois ou à quatre</summary>
+    <summary>Exemple facultatif : répartir les tâches</summary>
     <ul>
-      <li><b>Le scribe</b> écrit la trace commune — et note aussi ce que le groupe n'a pas su faire.</li>
-      <li><b>Le porte-parole</b> explique à la classe. Il ne parle qu'avec ce que le scribe a écrit&nbsp;:
-        si la trace ne suffit pas, c'est la trace qu'il faut reprendre.</li>
+      <li><b>Manipuler</b> : réaliser les gestes sur le clavier, la souris ou le matériel.</li>
+      <li><b>Vérifier</b> : relire les nombres, les unités, les symboles et les étiquettes.</li>
+      <li><b>Garder une trace</b> : noter les résultats et les difficultés.</li>
+      <li><b>Expliquer</b> : justifier les choix et les résultats.</li>
     </ul>
+    <p class="roles-note">Choisissez les tâches et le moment de les partager ou de les échanger.
+    Le but est que chacun apprenne, non de remplir un tableau de rôles.</p>
   </details>
-  <table>
-    <thead><tr><th>Rôle</th><th>1<sup>re</sup> moitié</th><th>2<sup>e</sup> moitié</th></tr></thead>
-    <tbody>
-      <tr><th>Pilote</th><td class="vide"></td><td class="vide"></td></tr>
-      <tr><th>Vérificateur</th><td class="vide"></td><td class="vide"></td></tr>
-    </tbody>
-  </table>
-  <p class="roles-note">À recopier à chaque séance. <br>Si personne ne change de rôle, c'est
-  toujours le même qui apprend à tenir le clavier — et ce n'est pas celui qui en avait le
-  plus besoin.</p>
 </section>
 <!-- /roles: 4e_C4-7 -->
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
@@ -3418,10 +3804,10 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <div><b>Compétence&nbsp;:</b> 4e_C4.7 — Paramétrer une adresse IP fixe pour ajouter un objet connecté à un réseau local <em>(ici&nbsp;: la partie «&nbsp;préparer le plan&nbsp;»)</em>.</div>
     <div><b>Production&nbsp;:</b> TON plan d'adressage (choix + justification écrite), puis sa comparaison avec le plan de référence de M. Firmin.</div>
     <div><b>Ressources&nbsp;:</b> la recette de conception en 4 étapes, le plan de référence de la serre.</div>
-    <details class="socle-replie" style="grid-column:1/-1"><summary>Le socle commun travaillé</summary><p>D4 «&nbsp;conception, création, réalisation&nbsp;» — tu conçois ton propre plan avant de voir la référence · D2 «&nbsp;coopération&nbsp;» — revue de plan croisée avec le binôme voisin.</p></details>
+    <details class="socle-replie" style="grid-column:1/-1"><summary>Le socle commun travaillé</summary><p>D4 «&nbsp;conception, création, réalisation&nbsp;» — tu conçois ton propre plan avant de voir la référence · D2 «&nbsp;coopération&nbsp;» — relecture du plan, croisée si possible.</p></details>
   </div></details>
 
-  <p><b>La règle du jeu (règle d'or de l'atelier)&nbsp;:</b> tu <b>conçois d'abord</b>, tu compares ensuite. <br>Le plan
+  <p><b>La règle du jeu (règle d'or de l'atelier)&nbsp;:</b> tu conçois d'abord, tu compares ensuite. <br>Le plan
   de référence n'apparaît qu'à l'étape de lecture — c'est TA proposition qui compte, même différente de la nôtre,
   tant qu'elle respecte les lois du réseau.</p>
 
@@ -3500,7 +3886,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <label for="e1c_prod"><b>🖊 TON plan d'adressage (production de concepteur)&nbsp;:</b> écris le plan que TU proposes pour les 4 appareils.
     <br>① Un numéro unique par appareil. <br>② Tous dans la rue 192.168.20. <br>③ Sans toucher au .1. <br>④ Justifie au moins un choix.</label>
     <textarea id="e1c_prod" placeholder="Je propose : PC-Prof = 192.168.20.… ; Serveur = … ; Imprimante = … ; Capteur = … . J'ai choisi … parce que…"></textarea>
-    <p style="font-size:.85em;color:var(--sub)">👥 <b>Revue croisée&nbsp;:</b> échange ton plan avec le binôme voisin — vérifiez l'un chez l'autre&nbsp;: rue correcte&nbsp;? aucun doublon&nbsp;? .1 intact&nbsp;?</p>
+    <p style="font-size:.85em;color:var(--sub)">👥 <b>Revue croisée&nbsp;:</b> relis ton plan ; si une autre personne est disponible, comparez vos plans&nbsp;: rue correcte&nbsp;? aucun doublon&nbsp;? .1 intact&nbsp;?</p>
   </div>
 
   <h3>② COMPARER — le plan de référence de M. Firmin</h3>
@@ -3511,7 +3897,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <figcaption>Le plan de référence — la rue 192.168.20 et ses habitants.</figcaption>
   </figure>
   <p><b>Du dessin au langage informatique&nbsp;:</b> voici exactement le même plan, écrit comme le note un
-  technicien. <br>Sur ta feuille (ou de tête), <b>surligne la partie «&nbsp;rue&nbsp;» et la partie «&nbsp;maison&nbsp;»</b>
+  technicien. <br>Sur ta feuille (ou de tête), <b data-relief="c">surligne</b> la partie «&nbsp;rue&nbsp;» et la partie «&nbsp;maison&nbsp;»
   de chaque adresse&nbsp;: <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">192.168.20&nbsp;|&nbsp;50</span>.</p>
   <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Le plan d'adressage du réseau (il défile de côté)"><table style="border-collapse:collapse;font-size:.9em;min-width:520px">
     <tr style="color:var(--hl)"><th style="text-align:left;padding:4px 12px;border-bottom:1px solid var(--input-bd)">Appareil</th><th style="text-align:left;padding:4px 12px;border-bottom:1px solid var(--input-bd)">Adresse IP</th><th style="text-align:left;padding:4px 12px;border-bottom:1px solid var(--input-bd)">Masque</th><th style="text-align:left;padding:4px 12px;border-bottom:1px solid var(--input-bd)">Passerelle</th></tr>
@@ -3520,7 +3906,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <tr><td style="padding:3px 12px">Capteur-Serre</td><td style="padding:3px 12px;font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">192.168.20.50</td><td style="padding:3px 12px;font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">255.255.255.0</td><td style="padding:3px 12px;font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">192.168.20.1</td></tr>
     <tr><td style="padding:3px 12px">Serveur-Serre</td><td style="padding:3px 12px;font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">192.168.20.100</td><td style="padding:3px 12px;font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">255.255.255.0</td><td style="padding:3px 12px;font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">192.168.20.1</td></tr>
   </table></div>
-  <p style="font-size:.85em;color:var(--sub)">Remarque d'urbaniste&nbsp;: la passerelle 192.168.20.1 est <b>prévue au plan mais non installée</b> dans notre montage
+  <p style="font-size:.85em;color:var(--sub)">Remarque d'urbaniste&nbsp;: la passerelle 192.168.20.1 est prévue au plan mais <strong data-relief="v">non installée</strong> dans notre montage
   d'entraînement — la porte est réservée, la maison n'est pas encore construite. <br>Elle prendra corps en 3e, avec le routeur.</p>
   <fieldset class="qcm-groupe" id="e1_1" data-melange="1">
     <legend>Dans ce plan, quelle adresse complète recevra le capteur d'ambiance&nbsp;?</legend>
@@ -3631,10 +4017,10 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <div class="erreurs"><b>⚠ Erreurs fréquentes&nbsp;:</b> donner un numéro au commutateur «&nbsp;pour faire propre&nbsp;»&nbsp;;
   utiliser le .1 pour le capteur (la porte est bouchée&nbsp;!)&nbsp;; changer de rue en cours de plan (192.168.<b>21</b>.50 — nous
   la reverrons à la clinique…)&nbsp;; écrire un masque différent par appareil.</div>
-  <div class="retenir"><b>📌 À retenir&nbsp;:</b> un plan d'adressage se conçoit AVANT de brancher&nbsp;: une <b>rue commune</b>
-  (192.168.20), un <b>numéro unique</b> par appareil, le <b>.1 réservé à la passerelle</b>, un <b>masque</b> commun
+  <div class="retenir" data-relief-cache><b>📌 À retenir&nbsp;:</b> un <b data-relief="n" data-def="Le tableau qui donne, avant de brancher, une adresse à chaque appareil du réseau.">plan d'adressage</b> se conçoit AVANT de brancher&nbsp;: une <b>rue commune</b>
+  (192.168.20), un <b>numéro unique</b> par appareil, le <b>.1 réservé à la passerelle</b>, un <b data-relief="n" data-def="Le réglage qui dit quelle partie d&#x27;une adresse IP désigne le réseau. Ici, avec 255.255.255.0, les trois premiers nombres disent le réseau, le dernier dit l&#x27;appareil.">masque</b> commun
   (255.255.255.0) qui sépare rue et maison.</div>
-  <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 9 bonnes réponses + TON plan rédigé et relu par le binôme voisin.</div>
+  <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 9 bonnes réponses + TON plan rédigé et relu à l'aide des trois critères.</div>
 </section>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="seance2" type="button">Séance 2 — Construire et configurer ›</button></p>
 </div>
@@ -3642,7 +4028,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 <div class="seance-panel" id="seance2" role="tabpanel" aria-labelledby="tab-s2">
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Plan d'adressage de la serre&nbsp;: la rue commune est 192.168.20.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -3679,14 +4065,14 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <li><b>Sortir.</b> Le fichier <code>.pkt</code> est ton rendu. Ajoutes-y une capture d'écran de la topologie si le compte rendu la demande.</li>
   </ol>
   <details class="film-gestes" id="film-gestes-pt">
-    <summary>🎬 Les quatre gestes en film (environ 33 secondes, avec la voix)</summary>
+    <summary>🎬 Les quatre gestes en film (environ 36 secondes, avec la voix)</summary>
     <figure style="margin:8px 0">
       <video controls playsinline preload="none" width="960" height="540" style="max-width:100%;height:auto"
         poster="../../5e/5e_C4.7/Films/gestes_packet_tracer.jpg"
-        aria-label="Film d’environ 33 secondes, avec une narration française et les sous-titres, sur de vraies captures de Packet Tracer : le menu File et la ligne New ; la ligne Save As ; la fenêtre d'enregistrement avec le nom 5E-RESEAU-PRENOM-NOM et le bouton Enregistrer ; la ligne Save avec Ctrl+S ; la barre de titre qui montre le fichier .pkt.">
+        aria-label="Film d’environ 36 secondes, avec une narration française et les sous-titres, sur de vraies captures de Packet Tracer : le menu File et la ligne New ; la ligne Save As ; la fenêtre d'enregistrement avec le nom 5E-RESEAU-PRENOM-NOM et le bouton Enregistrer ; la ligne Save avec Ctrl+S ; la barre de titre qui montre le fichier .pkt.">
         <source src="../../5e/5e_C4.7/Films/gestes_packet_tracer.mp4" type="video/mp4">
         <source src="../../5e/5e_C4.7/Films/gestes_packet_tracer.webm" type="video/webm">
-        <track kind="captions" srclang="fr" label="Français" default src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMTYwIC0tPiAwMDowMDowNC4yNDAKT3V2cmUgUGFja2V0IFRyYWNlci4gRGFucyBsZSBtZW51IEZpY2hpZXIsIGNob2lzaXMgTm91dmVhdS4KCjAwOjAwOjA1LjYxOCAtLT4gMDA6MDA6MTAuOTE0CkTDqHMgbGUgZMOpYnV0LCBjaG9pc2lzIEVucmVnaXN0cmVyIHNvdXMuIFR1IHJldHJvdXZlcmFzIHRvbiB0cmF2YWlsIHBsdXMgZmFjaWxlbWVudC4KCjAwOjAwOjEyLjQxMCAtLT4gMDA6MDA6MTcuMzMxClBvdXIgbGUgbm9tIGR1IGZpY2hpZXIsIHN1aXMgbGUgbW9kw6hsZSBkb25uw6kgZW4gY2xhc3NlLiBQdWlzIGNsaXF1ZSBzdXIgRW5yZWdpc3RyZXIuCgowMDowMDoxOS4zMjcgLS0+IDAwOjAwOjI0LjY4OApTYXV2ZWdhcmRlIHLDqWd1bGnDqHJlbWVudC4gTWFpbnRpZW5zIGxhIHRvdWNoZSBDb250csO0bGUgZXQgYXBwdWllIHN1ciBsYSBsZXR0cmUgUy4KCjAwOjAwOjI2LjE2MCAtLT4gMDA6MDA6MzEuODcwClF1YW5kIHR1IGFzIGZpbmksIHJlbmRzIHRvbiBmaWNoaWVyLiBTb24gbm9tIHNlIHRlcm1pbmUgcGFyIDogLnBrdC4K">
+        <track kind="captions" srclang="fr" label="Français" default src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMTYwIC0tPiAwMDowMDowNC42OTgKT3V2cmUgUGFja2V0IFRyYWNlci4gRGFucyBsZSBtZW51IEZpY2hpZXIsIGNob2lzaXMgTm91dmVhdS4KCjAwOjAwOjA2LjA3NiAtLT4gMDA6MDA6MTEuODcyCkTDqHMgbGUgZMOpYnV0LCBjaG9pc2lzIEVucmVnaXN0cmVyIHNvdXMuIFR1IHJldHJvdXZlcmFzIHRvbiB0cmF2YWlsIHBsdXMgZmFjaWxlbWVudC4KCjAwOjAwOjEzLjM2OCAtLT4gMDA6MDA6MTguNzg5ClBvdXIgbGUgbm9tIGR1IGZpY2hpZXIsIHN1aXMgbGUgbW9kw6hsZSBkb25uw6kgZW4gY2xhc3NlLiBQdWlzIGNsaXF1ZSBzdXIgRW5yZWdpc3RyZXIuCgowMDowMDoyMC43ODUgLS0+IDAwOjAwOjI2LjUyMQpTYXV2ZWdhcmRlIHLDqWd1bGnDqHJlbWVudC4gTWFpbnRpZW5zIGxhIHRvdWNoZSBDb250csO0bGUgZXQgYXBwdWllIHN1ciBsYSBsZXR0cmUgUy4KCjAwOjAwOjI3Ljk5MyAtLT4gMDA6MDA6MzMuOTk1ClF1YW5kIHR1IGFzIGZpbmksIHJlbmRzIHRvbiBmaWNoaWVyLiBTb24gbm9tIHNlIHRlcm1pbmUgcGFyIDogLnBrdC4K">
       </video>
       <figcaption style="font-size:.85em">Vraies captures de Packet Tracer 8.2.0&nbsp;; voix de synthèse Piper «&nbsp;fr_FR-siwis-medium&nbsp;» (base SIWIS, Université d'Édimbourg, CC&nbsp;BY&nbsp;4.0).</figcaption>
     </figure>
@@ -3703,21 +4089,20 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   </div></details>
 
   <p>La recette est courte&nbsp;: elle suppose les gestes de base de Packet Tracer (l'échauffement ci-dessus les rappelle).
-  <br><b>Binômes pilote/copilote&nbsp;:</b> le pilote manipule, le copilote lit la recette à voix haute et
-  vérifie chaque étape&nbsp;; on échange les rôles à l'étape D.</p>
-  <details class="binome-replie"><summary>👥 Le contrat du binôme : qui manipule quoi, aux activités 2 et 3</summary>
-  <p>Pour que CHACUN manipule vraiment, le contrat est écrit d'avance&nbsp;:</p>
-  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Le contrat du binôme (il défile de côté)"><table style="border-collapse:collapse;font-size:.88em;min-width:480px">
+  <br>Suis le guide étape par étape, seul ou à plusieurs. Lis chaque étape, réalise-la, puis vérifie son résultat. À plusieurs, organisez-vous pour que chacun participe et comprenne les manipulations.</p>
+  <details class="binome-replie"><summary>👥 À plusieurs : un exemple d'organisation aux activités 2 et 3</summary>
+  <p>Choisissez votre organisation pour que chacun manipule. Voici un exemple facultatif à adapter&nbsp;:</p>
+  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Exemple facultatif d'organisation (il défile de côté)"><table style="border-collapse:collapse;font-size:.88em;min-width:480px">
     <tr style="color:var(--hl)"><th style="text-align:left;padding:4px 12px;border-bottom:1px solid var(--input-bd)">Élève A</th><th style="text-align:left;padding:4px 12px;border-bottom:1px solid var(--input-bd)">Élève B</th></tr>
     <tr><td style="padding:3px 12px">pose le commutateur + câble PC et serveur (act. 2)</td><td style="padding:3px 12px">pose les terminaux + câble imprimante et capteur (act. 2)</td></tr>
     <tr><td style="padding:3px 12px">configure PC-Prof et le capteur (act. 3)</td><td style="padding:3px 12px">configure l'imprimante et le serveur (act. 3)</td></tr>
     <tr><td style="padding:3px 12px">lance le ping vers le capteur et l'explique à voix haute</td><td style="padding:3px 12px">lance les pings de validation et les explique à voix haute</td></tr>
-    <tr><td style="padding:3px 12px" colspan="2">séance suivante&nbsp;: on INVERSE tout.</td></tr>
+    <tr><td style="padding:3px 12px" colspan="2">à un moment choisi ensemble, chacun essaie un autre geste.</td></tr>
   </table></div>
   </details>
   <details class="binome-replie"><summary>🪜 Choisir le fichier de départ (activité 2 ou 3)</summary>
   <div style="display:grid;gap:.45rem;padding:.65rem .8rem;border:1px solid var(--input-bd);border-radius:.6rem;line-height:1.45">
-    <strong>Ton point de départ dépend du geste à apprendre.</strong>
+    Ton point de départ dépend du geste à apprendre.
     <p style="margin:0"><b>Construire le réseau&nbsp;:</b> suis la recette A→G de l’activité 2, en partant d’un fichier vide.</p>
     <p style="margin:0"><b>Configurer l’adresse du capteur&nbsp;:</b> avec l’accord du professeur, prends ce montage déjà câblé et nommé, sans adresse, puis passe à l’activité 3.</p>
     <a class="btn small" style="min-height:44px;display:inline-flex;align-items:center;justify-self:start;max-width:100%;white-space:normal" href="4e_serre_DEPART.pkt" download>⬇ Télécharger le montage de départ (.pkt)</a>
@@ -3758,7 +4143,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <p><b>A.</b> Ouvrir Packet Tracer 8.2 (connexion faite par le professeur AVANT la séance) → <b>File → New</b>.</p>
     <p><b>B.</b> Palette (en bas à gauche)&nbsp;: catégorie <b>Network Devices</b> → famille <b>Switches</b> → poser un <b>2960</b> au centre du plan de travail.</p>
     <p><b>C.</b> Catégorie <b>End Devices</b>&nbsp;: <br>poser un <b>PC</b> (en haut à gauche), un <b>Server</b> (en bas à gauche), une <b>Printer</b> (en haut à droite), <br>et un second <b>PC</b> qui jouera le capteur (en bas à droite).</p>
-    <p><b>D.</b> 🔄 <em>(échange des rôles)</em> Catégorie <b>Connections</b> (l'éclair ⚡) → câble <b>Copper Straight-Through</b> (le trait plein noir)&nbsp;: <br>cliquer l'appareil → choisir <b>FastEthernet0</b> → cliquer le commutateur → choisir une prise LIBRE (<b>Fa0/1</b> à <b>Fa0/4</b>).</p>
+    <p><b>D.</b> Catégorie <b>Connections</b> (l'éclair ⚡) → câble <b>Copper Straight-Through</b> (le trait plein noir)&nbsp;: <br>cliquer l'appareil → choisir <b>FastEthernet0</b> → cliquer le commutateur → choisir une prise LIBRE (<b>Fa0/1</b> à <b>Fa0/4</b>).</p>
   <p>Répéter pour les 4 appareils.<br>
     <b>E.</b> Renommer proprement&nbsp;: clic sur l'appareil → onglet <b>Config</b> → <b>Display Name</b>&nbsp;: <b>PC-Prof</b>, <b>Serveur-Serre</b>, <b>Imprimante</b>, <b>Capteur-Serre</b>.<br>
     <b>F.</b> Observer les triangles aux extrémités des câbles&nbsp;: orange d'abord (le commutateur réfléchit ~30 secondes), puis <b>verts des deux côtés</b> = liaison prête.<br>
@@ -3866,7 +4251,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 
   <p><b>Pourquoi une adresse FIXE&nbsp;?</b> Ta tablette, chez toi, reçoit une adresse automatique (DHCP) qui peut
   changer chaque jour — aucune importance, personne ne l'appelle. <br>Mais le capteur de la serre est un
-  <b>objet connecté qu'on doit pouvoir joindre à coup sûr</b>. <br>Le serveur vient chercher ses mesures à une
+  objet connecté qu'on doit pouvoir joindre à coup sûr. <br>Le serveur vient chercher ses mesures à une
   adresse écrite dans le plan. <br>Si l'adresse changeait toute seule, le plan serait faux dès le lendemain. <br>Un objet connecté qu'on doit joindre = une adresse <b>fixe</b> (statique).</p>
 
 <!-- demonstration-394 « methode-adresse-fixe » : début (poser.py, donnée demonstrations_*.json) -->
@@ -3920,12 +4305,12 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
   <div class="retenir" style="border-left-color:var(--warn)"><b>⚠ Premier ping&nbsp;: ne panique pas.</b> Le tout premier
   essai peut perdre 1 ou 2 paquets pendant que le réseau apprend les correspondances d'adresses entre les machines.
-  <b>Relance une deuxième fois le même ping avant de conclure à une panne</b> — nous l'avons vécu dans notre propre session.</div>
+  <b data-relief="c">Relance</b> une deuxième fois le même ping avant de conclure à une panne — nous l'avons vécu dans notre propre session.</div>
 
   <h3>🧪 Preuves n°2 et 3 — la validation du reste du quartier</h3>
   <p>Ensuite seulement, on valide les autres habitants&nbsp;: <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.20.100</span>
   (serveur) puis <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.20.30</span> (imprimante). <br>Voici la transcription
-  exacte de notre session — des <b>valeurs réellement observées pendant notre simulation Packet Tracer</b> (le simulateur
+  exacte de notre session — des valeurs réellement observées pendant notre simulation Packet Tracer (le simulateur
   reproduit la logique du réseau&nbsp;; il ne mesure pas la latence physique d'un vrai câble)&nbsp;:</p>
   <figure class="capture-pt-figure"><img class="capture-pt" src="Images/pt_ping_serveur_imprimante_packet_tracer.png" width="900" height="695" loading="lazy" alt="Le terminal de PC-Prof : ping 192.168.20.100, quatre réponses en moins d'1 ms, TTL=128, 0 % de perte ; puis ping 192.168.20.30, quatre réponses (1 ms, moins d'1 ms, 17 ms, moins d'1 ms), moyenne 4 ms, 0 % de perte."><figcaption>Nos deux pings réels — 4 envoyés, 4 reçus, 0&nbsp;% de perte à chaque fois.</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_ping_serveur_imprimante_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p></figure>
   <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
@@ -4033,8 +4418,8 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <div class="erreurs"><b>⚠ Erreurs fréquentes&nbsp;:</b> laisser DHCP coché puis s'étonner que «&nbsp;l'adresse ne reste pas&nbsp;»&nbsp;;
   taper la passerelle dans la case IPv4 (le capteur volerait l'adresse de la porte&nbsp;!)&nbsp;; se tromper de rue (21 au lieu de 20)
   — cette erreur-là a rendez-vous avec toi à la clinique&nbsp;; lancer le ping avant d'avoir adressé les DEUX extrémités.</div>
-  <div class="retenir"><b>📌 À retenir&nbsp;:</b> paramétrer une adresse IP fixe = <b>Static + IPv4 + masque + passerelle</b>.
-  On fige l'adresse des objets qu'on doit joindre&nbsp;; on vérifie TOUJOURS par un ping — d'abord vers l'objet AJOUTÉ&nbsp;:
+  <div class="retenir" data-relief-cache><b>📌 À retenir&nbsp;:</b> paramétrer une <b data-relief="n" data-def="Le numéro d&#x27;un appareil sur le réseau : quatre nombres de 0 à 255 séparés par des points. Deux appareils du même réseau ne doivent jamais avoir le même. IP vient de l&#x27;anglais Internet Protocol.">adresse IP</b> fixe = <b>Static + IPv4 + masque + passerelle</b>.
+  On fige l'adresse des objets qu'on doit joindre&nbsp;; on vérifie TOUJOURS par un <b data-relief="n" data-def="Un petit message envoyé à un appareil pour vérifier qu&#x27;il répond sur le réseau.">ping</b> — d'abord vers l'objet AJOUTÉ&nbsp;:
   «&nbsp;Reply from&nbsp;» = aller-retour prouvé&nbsp;; «&nbsp;0% loss&nbsp;» = les 4 paquets de CE test sont bien revenus
   (un ping réussi prouve ce trajet-là, à cet instant-là — pas la santé de tout le réseau).</div>
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 5 bonnes réponses + TON ping vers le capteur (192.168.20.50) réussi
@@ -4046,7 +4431,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 <div class="seance-panel" id="seance3" role="tabpanel" aria-labelledby="tab-s3">
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Tu viens de donner une adresse fixe au capteur.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -4265,9 +4650,9 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 
 <section class="card">
   <h2>🚑 Intervention réelle — trois fichiers en panne, à toi de jouer <span style="font-size:.7em;color:var(--sub)">(~20 min, version 🅱)</span></h2>
-  <p>La clinique t'a entraîné·e&nbsp;: maintenant, le <b>vrai métier</b>. <br>Ton professeur te donne UN de ces trois
-  fichiers — chacun contient la serre avec <b>une panne différente</b>, réellement provoquée et vérifiée dans notre
-  session Packet Tracer (le symptôme au ping a été prouvé pour chacune). <br><b>Tu ne sais pas laquelle tu reçois.</b></p>
+  <p>La clinique t'a entraîné·e&nbsp;: maintenant, le vrai métier. <br>Ton professeur te donne UN de ces trois
+  fichiers — chacun contient la serre avec une panne différente, réellement provoquée et vérifiée dans notre
+  session Packet Tracer (le symptôme au ping a été prouvé pour chacune). <br>Tu ne sais pas laquelle tu reçois.</p>
   <p style="text-align:center">
     <a href="4e_serre_PANNE_A.pkt" download>📦 4e_serre_PANNE_A.pkt</a> &nbsp;·&nbsp;
     <a href="4e_serre_PANNE_B.pkt" download>📦 4e_serre_PANNE_B.pkt</a> &nbsp;·&nbsp;
@@ -4411,7 +4796,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 <div class="seance-panel" id="seance4" role="tabpanel" aria-labelledby="tab-s4">
 <section class="card reprise" data-reprise id="repriseS4">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Ping vers le capteur&nbsp;: «&nbsp;Request timed out&nbsp;». Le câble est vert, et les voisins répondent.</p>
   <fieldset class="qcm-groupe" id="rp4_1">
@@ -4446,7 +4831,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 
   <h3>Le cas réel n°2 — l'imprimante au lien rouge</h3>
   <p>À la séance 3, tu as cherché une panne dans un fichier. <br>Voici, pas à pas, la famille des liens rouges.</p>
-  <p>Deuxième consultation à la clinique&nbsp;: cette fois, <b>l'adresse de l'imprimante est parfaite</b>… et pourtant
+  <p>Deuxième consultation à la clinique&nbsp;: cette fois, l'adresse de l'imprimante est parfaite… et pourtant
   plus rien ne passe. Regarde le montage&nbsp;:</p>
   <figure class="capture-pt-figure">
     <img class="capture-pt plan" src="Images/pt_panne_liaison_imprimante_packet_tracer.png" width="1082" height="1077" loading="lazy" alt="Le montage de la serre dans Packet Tracer, sur le plan des lieux, pendant la panne : la liaison entre l'Imprimante et Switch0 porte des triangles rouges des deux côtés ; les liaisons de PC-Prof, du Serveur-Serre et du Capteur-Serre restent vertes.">
@@ -4483,7 +4868,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <h3>🎬 Compléter la simulation fournie — le contrat de 4e_C4.9</h3>
   <p>M. Firmin te FOURNIT le fichier du réseau réparé&nbsp;:
   <a href="4e_serre_TECHNO-C4.pkt" download>📦 télécharger 4e_serre_TECHNO-C4.pkt</a> (construit et vérifié dans notre
-  session réelle). <br>Ta mission n'est PAS de le reconstruire&nbsp;: c'est d'y <b>ajouter le test qui manque</b> pour
+  session réelle). <br>Ta mission n'est PAS de le reconstruire&nbsp;: c'est d'y ajouter le test qui manque pour
   valider son comportement.</p>
 <!-- demonstration-394 « methode-rallumer-port » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="methode" id="methode-rallumer-port" data-logiciel="Packet Tracer" aria-label="La méthode pas à pas : Triangle rouge : rallumer une prise">
@@ -4606,9 +4991,9 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <div class="erreurs"><b>⚠ Erreurs fréquentes&nbsp;:</b> chercher une erreur d'adresse alors que les triangles sont rouges
   (mauvaise famille de panne)&nbsp;; oublier de repasser en Realtime après la simulation&nbsp;; cliquer deux fois le même
   appareil pour le PDU&nbsp;; refaire tout le montage au lieu de COMPLÉTER le fichier fourni.</div>
-  <div class="retenir"><b>📌 À retenir&nbsp;:</b> deux familles de pannes&nbsp;: <b>adressage</b> (timeout, liens verts) et
+  <div class="retenir" data-relief-cache><b>📌 À retenir&nbsp;:</b> deux familles de <b data-relief="n" data-def="Un défaut qui empêche un objet de fonctionner. Ici, deux familles : une panne d&#x27;adressage, ou une panne de liaison." data-terme="panne">pannes</b>&nbsp;: <b>adressage</b> (timeout, liens verts) et
   <b>liaison</b> (triangles rouges). Le mode <b>Simulation</b> rejoue le réseau au ralenti&nbsp;: enveloppe ajoutée au fichier
-  fourni + trajet par le commutateur + verdict «&nbsp;Successful&nbsp;» = comportement du réseau <b>validé</b>.</div>
+  fourni + trajet par le <b data-relief="n" data-def="Le boîtier d&#x27;où partent tous les câbles du réseau : il fait passer chaque message vers le bon appareil. En anglais : switch.">commutateur</b> + verdict «&nbsp;Successful&nbsp;» = comportement du réseau validé.</div>
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 6 bonnes réponses — et, en version 🅱, ton enveloppe ajoutée au fichier fourni avec verdict Successful.</div>
 </section>
 
@@ -4641,8 +5026,8 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <p><b>Ce qui ne prouve rien&nbsp;:</b> des câbles aux triangles verts. <br>Ils disent que la liaison est branchée, pas que l'adresse est la bonne. <br>Avec la mauvaise rue 192.168.<b>21</b>.50, les liens étaient verts… et le ping échouait.</p>
     <p><b>Ta preuve est complète si</b> elle dit trois choses&nbsp;: le test lancé, le résultat affiché à l'écran, la conclusion.</p>
   </details>
-  <div class="retenir"><b>📌 À retenir&nbsp;:</b> la compétence, ce n'est pas suivre les 6 étapes de la fiche — c'est
-  <b>choisir soi-même le bon test</b> et fournir une preuve lisible. C'est exactement ce qu'on te demandera sur un
+  <div class="retenir"><b>📌 À retenir&nbsp;:</b> la compétence, ce <strong data-relief="v">n'est pas</strong> suivre les 6 étapes de la fiche — c'est
+  choisir soi-même le bon test et fournir une preuve lisible. C'est exactement ce qu'on te demandera sur un
   réseau que tu n'as jamais vu.</div>
 </section>
 <section class="card">
@@ -4656,12 +5041,12 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <br>• le <b>masque 255.255.255.0</b>, qui sépare la rue du numéro de maison.</p>
   <h4 aria-level="3">2. L'adresse <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr> fixe (activités 2-3)</h4>
   <p>Un objet connecté qu'on doit joindre reçoit une adresse <b>fixe</b> (Static)&nbsp;: IPv4 + masque +
-  <b>passerelle</b>. <br>On prouve le paramétrage au <b>ping</b>&nbsp;: <br>«&nbsp;Reply from&nbsp;» = aller-retour réussi&nbsp;;
+  <b data-relief="n" data-def="L&#x27;appareil par lequel on sort du réseau local : c&#x27;est la porte de sortie du réseau.">passerelle</b>. <br>On prouve le paramétrage au <b data-relief="n" data-def="Un petit message envoyé à un appareil pour vérifier qu&#x27;il répond sur le réseau.">ping</b>&nbsp;: <br>«&nbsp;Reply from&nbsp;» = aller-retour réussi&nbsp;;
   <br>«&nbsp;0% loss&nbsp;» = livraison parfaite (nos mesures réelles&nbsp;: 0 à 17 ms, en millisecondes).</p>
   <h4 aria-level="3">3. Le dépannage méthodique (activités 4-5)</h4>
   <p>La boucle du dépanneur&nbsp;: <b>symptôme → hypothèse → test → remède → re-test</b>. <br>Deux familles de pannes&nbsp;:
   <b>adressage</b> («&nbsp;Request timed out&nbsp;», liens verts — ex. la mauvaise rue 192.168.<b>21</b>.50) et
-  <b>liaison</b> (triangles <b>rouges</b> — ex. le port sur Off). <br>Le mode <b>Simulation</b> valide le comportement&nbsp;:
+  <b>liaison</b> (triangles rouges — ex. le port sur Off). <br>Le mode <b>Simulation</b> valide le comportement&nbsp;:
   enveloppe, trajet par le commutateur, verdict «&nbsp;Successful&nbsp;».</p>
   <h4 aria-level="3">🇬🇧 Vocabulaire utile</h4>
   <p class="tag-zone"><span class="tag">adresse fixe = static address</span><span class="tag">passerelle = gateway</span><span class="tag">masque = subnet mask</span><span class="tag">dépanner = to troubleshoot</span><span class="tag">panne = failure</span><span class="tag">délai dépassé = timed out</span><span class="tag">simulation = simulation</span></p>
@@ -4714,14 +5099,14 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 <details class="bonus-replie"><summary>🎁 Les 3 défis du Bonus — ouvre-les quand tu as fini</summary>
   <p>🏠 <b>Défi maison&nbsp;:</b> avec l'accord d'un adulte, retrouver l'adresse de la passerelle de TA box
   (Paramètres → WiFi → détails)&nbsp;: finit-elle en .1, comme dans notre plan&nbsp;?</p>
-  <p>🩺 <b>Défi clinique XXL&nbsp;:</b> dans TON fichier .pkt, inventer une TROISIÈME panne (au choix&nbsp;: mauvais masque, câble débranché, port éteint), la faire diagnostiquer au binôme voisin avec la boucle du dépanneur —
+  <p>🩺 <b>Défi clinique XXL&nbsp;:</b> dans TON fichier .pkt, inventer une TROISIÈME panne (au choix&nbsp;: mauvais masque, câble débranché, port éteint), la faire diagnostiquer à un camarade disponible, ou expliquer toi-même comment la diagnostiquer avec la boucle du dépanneur —
   chronomètre en main.</p>
   <p>🌡 <b>Défi jardin&nbsp;:</b> relier cet atelier à la séquence «&nbsp;jardin connecté&nbsp;»&nbsp;: le jardin a sa propre rue, 192.168.1. <br>On y ajoute un capteur connecté&nbsp;: quelle adresse fixe lui donnes-tu&nbsp;? Les numéros 1, 10 et 50 sont pris, et la box distribue elle-même les numéros 20 à 49. <br>Justifie en deux phrases.</p>
   <p><label for="bonusRep"><b>✍ Ma réponse au Bonus</b> (facultatif — enregistrée avec ton travail) :</label></p>
   <textarea id="bonusRep" data-save rows="4" placeholder="Le défi que j'ai choisi, et ce que j'ai trouvé…"></textarea>
   <details class="correction"><summary>📖 Ce qu'une bonne réponse contient (à ouvrir après avoir répondu)</summary>
     <p><b>🏠 Défi maison</b> : beaucoup de box sont en .1 (192.168.1.1 ou 192.168.0.1), mais pas toutes&nbsp;: certaines utilisent .254. <br>Les deux sont justes&nbsp;: c'est le choix du gestionnaire, comme M. Firmin pour la serre.</p>
-    <p><b>🩺 Défi clinique XXL</b> : une bonne panne inventée a un symptôme qu'on peut lire, et se répare en une étape. <br>Câble débranché&nbsp;: des triangles rouges. Port éteint&nbsp;: des triangles rouges aussi. (Un doublon d'adresse&nbsp;? Packet Tracer le refuse&nbsp;; sur un vrai réseau, il est possible.) Mauvais masque&nbsp;: l'appareil peut croire qu'une partie de ses voisins habite une autre rue. <br>Le binôme suit la boucle&nbsp;: symptôme, hypothèse, test, remède, re-test.</p>
+    <p><b>🩺 Défi clinique XXL</b> : une bonne panne inventée a un symptôme qu'on peut lire, et se répare en une étape. <br>Câble débranché&nbsp;: des triangles rouges. Port éteint&nbsp;: des triangles rouges aussi. (Un doublon d'adresse&nbsp;? Packet Tracer le refuse&nbsp;; sur un vrai réseau, il est possible.) Mauvais masque&nbsp;: l'appareil peut croire qu'une partie de ses voisins habite une autre rue. <br>Le diagnostic suit la boucle&nbsp;: symptôme, hypothèse, test, remède, re-test.</p>
     <p><b>🌡 Défi jardin</b> : une adresse de la rue du jardin, avec un numéro libre et unique, jamais le .1 (réservé à la passerelle), ni un numéro de 20 à 49 (la box les distribue). Par exemple 192.168.1.60, masque 255.255.255.0. <br>La justification cite les deux lois&nbsp;: la même rue que les appareils du jardin, un numéro que personne d'autre n'a.</p>
   </details>
 </details>

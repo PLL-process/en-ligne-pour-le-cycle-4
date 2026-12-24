@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw
 from scipy import ndimage
 
 
-def pastilles(chemin, seuil=235):
+def pastilles(chemin, seuil=235, mini=40, maxi=90):
     a = np.asarray(Image.open(chemin).convert("RGB")).astype(int)
     blanc = (a[:, :, 0] > seuil) & (a[:, :, 1] > seuil) & (a[:, :, 2] > seuil)
     lab, n = ndimage.label(ndimage.binary_fill_holes(blanc))
@@ -25,9 +25,14 @@ def pastilles(chemin, seuil=235):
         if len(xs) < 300:
             continue
         h, w = ys.max() - ys.min() + 1, xs.max() - xs.min() + 1
-        if 40 <= w <= 90 and 0.8 < w / h < 1.25 and len(xs) > 0.6 * w * h * 0.785:
+        if mini <= w <= maxi and 0.8 < w / h < 1.25 and len(xs) > 0.6 * w * h * 0.785:
             out.append((int(xs.mean()), int(ys.mean())))
     return out
+
+
+def pastilles_film3d(chemin):
+    """Les pastilles d'un film « Comment ça marche ? » (`_outils/film_3d/`) : le même disque blanc, plus petit (29 px sur 960)."""
+    return pastilles(chemin, mini=22, maxi=39)
 
 
 def pastilles_o3d(chemin):
@@ -45,6 +50,31 @@ def pastilles_o3d(chemin):
         if 16 <= w <= 100 and 0.8 < w / h < 1.25 and len(xs) > 0.6 * w * h * 0.785:
             out.append((int(xs.mean()), int(ys.mean())))
     return out
+
+
+def disque(chemin, x, y, ecart=12):
+    """Vrai si (x, y) tombe, à `ecart` px près, au centre d'une pastille : un disque clair, qui porte son chiffre, fermé par un anneau
+    sombre. Se lit sur place (24/12/2026) : un trait blanc qui part de la pastille, ou une porte blanche derrière elle, la cachait à la
+    recherche par taches ; dix-neuf repères justes étaient refusés."""
+    a = np.asarray(Image.open(chemin).convert("RGB")).astype(int)
+    H, W = a.shape[:2]
+    clair, sombre = a.min(2) > 200, a.sum(2) < 300
+    angles = np.linspace(0, 2 * np.pi, 72, endpoint=False)
+    cos, sin = np.cos(angles), np.sin(angles)
+
+    def part(masque, cx, cy, r):
+        xs, ys = np.rint(cx + r * cos).astype(int), np.rint(cy + r * sin).astype(int)
+        dedans = (xs >= 0) & (xs < W) & (ys >= 0) & (ys < H)
+        return masque[ys[dedans], xs[dedans]].mean() if dedans.sum() > 40 else 0.0
+
+    for dx in range(-ecart, ecart + 1, 2):
+        for dy in range(-ecart, ecart + 1, 2):
+            if dx * dx + dy * dy > ecart * ecart:
+                continue
+            for r in range(9, 52):
+                if part(clair, x + dx, y + dy, 0.86 * r) >= 0.9 and max(part(sombre, x + dx, y + dy, r + k) for k in (1, 2, 3)) >= 0.75:
+                    return True
+    return False
 
 
 def main(argv):

@@ -15,9 +15,10 @@ synthèse SIWIS, finale avec curseur de poussière et horloge accélérée) :
 À l'écran elle remplace les trois schémas fixes, qui s'impriment toujours. Banc : `tests_animation_trois_principes.py` ;
 voix : `_generation/voix_trois_principes/` et `SOURCES_MEDIAS.md`.
 
-🎥 **Depuis le 26/11/2026**, aux étapes 2, 5 et 8, **l'appareil se montre en 3D** (film muet de 4,5 s, joué une fois ; un bouton
-rend le schéma). Modèles simplifiés, faits avec Blender par script : `_generation/films_trois_appareils/` et `SOURCES_MEDIAS.md`.
-À l'impression, une bande montre les trois appareils en 3D sur fond clair, sous la planche des schémas.
+🎥 **Depuis le 24/12/2026**, trois **films réalistes** montrent les trois appareils en marche, avec la voix :
+[lien direct](sequence_5e_C1.1-C1.6_chengdu_air.html#appareils-3d). Aux étapes 2, 5 et 8 de l'animation, un extrait prend la place du dessin ;
+un bouton rend le schéma. Modèles simplifiés, faits en code : `_outils/film_3d/films/poussiere_*/` et `SOURCES_MEDIAS.md`. Banc : `tests_trois_appareils_3d.py`.
+À l'impression, une bande montre les trois appareils sur fond clair, sous la planche des schémas.
 
 ## Un seul objet pour six codes
 

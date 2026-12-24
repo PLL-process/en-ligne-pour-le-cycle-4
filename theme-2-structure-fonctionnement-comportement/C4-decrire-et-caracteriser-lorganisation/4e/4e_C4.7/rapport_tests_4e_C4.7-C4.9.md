@@ -144,3 +144,47 @@ Branche `fable/animations-reseau-martinique`, partie de `main` du 04/12/2026 (05
 - chaque étape regardée à 390 px : `_generation/…/planche_390.webp`
 
 Non exécuté : la voix (les prises SIWIS ne sont pas faites : voix de l'appareil, ou lecture) ; un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la vague
+
+Demande de Pascal du 24/12/2026 (« maintenant »). Geste `vague` de `_outils/relief/proposer_relief.py` : il pose seulement ce
+qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par l'outil).
+
+- **Posé** : 0 notion(s) ; 1 vigilance(s) ; 0 lien(s) logique(s) ; 6 verbe(s) de consigne ; 0 encadré(s) « À retenir » à mots cachés ; une légende repliée sous la carte « Avant de commencer ».
+- **Pas de notion** : le lot n'a pas de vocabulaire (`vocabulaire_<lot>.json`). À écrire avec `lexique-sequence`, puis à coder.
+- **Reste à juger à la main** : 48 gras d'insistance dans le fil du texte ; les vigilances hors des « À retenir ».
+- **Vérifié** : `controle_relief.py --strict` sans écart nouveau ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes à jour ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le vocabulaire de la séquence, et ses notions en relief (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« commence par les vocabulaires du thème 2 »). Skills `lexique-sequence` et `mots-en-relief`.
+
+- **Vocabulaire** (`vocabulaire_4e_C4.7.json`) : 16 mots — ouverture : 11, séance 1 : 2, séance 2 : 2, séance 3 : 1. 0 renvoient au vocabulaire commun, 9 reprennent mot pour mot la définition
+  d'une autre séquence du site (avec sa source), 7 sont définis ici d'après la séquence (encadré ou séance cités).
+- **Lexique** régénéré par `generer_lexique.py` (sortie 0, aucun refus) ; `controle_definition_circulaire.py --strict` : aucune
+  définition qui se définit par elle-même.
+- **Notions en relief** : geste `vague --completer` — 8 posée(s) (adresse ip, commutateur, masque, panne, passerelle, ping, plan d'adressage). Chacune relue dans sa phrase, avec la définition
+  qui s'ouvre. Les autres reliefs, la légende et le texte n'ont pas bougé.
+- **Vérifié** : `controle_relief.py --strict` sans écart ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (la définition s'ouvre sous le mot, à 390 px).
+
+Non fait : les mots de consigne sans définition sur le site (comparer, identifier, décrire, relever) ; l'accord mot pour mot
+des synthèses avec ce vocabulaire. Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **169 gras dans le fil du texte.** 148 gardés, dont 44 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **20 retirés** (le mot reste, la balise part) : « dépanne », « aucune mesure n'arrive », « Firmin, le gestionnaire du réseau », « adresse IP fixe », « simulation », « conçois d'abord », « surligne la partie « rue » et… », « prévue au plan mais non installée », « Ton point de départ dépend du geste… », « objet connecté qu'on doit pouvoir joindre à… », « Relance une deuxième fois le même ping… », « valeurs réellement observées pendant notre simulation Packet… », « vrai métier », « une panne différente », « Tu ne sais pas laquelle tu reçois. », « l'adresse de l'imprimante est parfaite », « ajouter le test qui manque », « validé », « choisir soi-même le bon test », « rouges ».
+- **4 relief(s) codé(s)**, à leur place ou à la place d'une phrase en gras : 2 vigilances (« regarder seulement », « non installée ») ; 2 verbes de consigne (« surligne », « Relance »).
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.

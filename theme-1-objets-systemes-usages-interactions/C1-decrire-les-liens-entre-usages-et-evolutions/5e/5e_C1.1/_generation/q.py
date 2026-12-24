@@ -32,7 +32,7 @@ IMG_SI = {
 }
 IMG_DESIGNE = {
     "src": "Images/doc_trois_publications.svg",
-    "alt": "Document : La mesure : 67 µg/m³ les mardis et jeudis à 7 h, 28 en moyenne les autres jours. Ce que la classe a trouvé : la balayeuse mécanique passe dans la cour à cette heure-là, et une seule personne la conduit. Publication A : Le pic vient du passage de M. ___, agent d'entretien, avec sa photo. Publication B : La concentration monte les mardis et jeudis à 7 h. Publication C : Le pic correspond au nettoyage mécanique de la cour ; peut-on le décaler avant l'arrivée des élèves ?",
+    "alt": "Document : La mesure : à 7 h, environ 68 µg/m³ en moyenne mardi et jeudi, 28 les autres jours. La balayeuse passe à cette heure-là ; ce lien reste une hypothèse à tester. Une seule personne la conduit. Publication A : M. ___, agent d'entretien, conduit la balayeuse à l'heure du pic, avec sa photo. Publication B : La concentration monte les mardis et jeudis à 7 h. Publication C : Le pic coïncide avec le nettoyage mécanique de la cour ; peut-on tester un autre horaire ?",
 }
 
 Q = []
@@ -59,7 +59,7 @@ q("C1.1", "Une donnée n'est pas une information",
    "une connaissance : elle s'ajoute à ce que la classe sait",
    "une mesure fausse tant qu'on ne l'a pas vérifiée"],
   "Une donnée est un fait brut enregistré. Elle devient une information quand on la "
-  "compare, qu'on la situe, qu'on la relie : « 26,4 aujourd'hui, contre 67 les mardis » "
+  "compare, qu'on la situe, qu'on la relie : « 26,4 aujourd'hui, contre 66,8 le mardi » "
   "informe ; « 26,4 » tout seul n'informe personne.",
   "Le même nombre, 26,4, ne dit rien d'utile s'il s'agit d'une température en degrés, "
   "d'un prix en euros ou d'une concentration de poussières.",
@@ -639,7 +639,7 @@ q("C1.5", "Le mot de passe partagé",
 # ═══════════ C1.6 — La responsabilité de chacun (4) ═══════════
 
 q("C1.6", "Exacte et inacceptable",
-  "Publier « le pic vient du passage de M. ___, agent d'entretien », avec sa photo. "
+  "Publier « M. ___, agent d'entretien, conduit la balayeuse à l'heure du pic », avec sa photo. "
   "Cette publication est…",
   ["exacte et inacceptable : elle désigne quelqu'un",
    "fausse, et donc à écarter de la publication",
@@ -653,8 +653,7 @@ q("C1.6", "Exacte et inacceptable",
   "L'erreur classique est de traiter « est-ce vrai ? » comme la seule question. C'est la "
   "première ; elle n'est pas la dernière.",
   ["",
-   "Elle n'est pas fausse : le pic correspond bien au passage de la balayeuse, et c'est "
-   "précisément ce qui rend le cas difficile.",
+   "Le passage de la balayeuse à l'heure du pic est un fait du scénario, mais il ne prouve pas la cause. A désigne inutilement l'agent.",
    "La vérité d'un fait n'a jamais suffi à en autoriser la diffusion sur une personne "
    "identifiable : la question du préjudice reste entière.",
    "Un accord ne rétablit pas l'équilibre quand il est demandé par une institution à un "
@@ -669,16 +668,15 @@ q("C1.6", "Acceptable mais incomplète",
    "la meilleure des trois : elle ne met personne en cause",
    "malhonnête, puisqu'elle cache la cause du pic",
    "identique à la troisième publication proposée"],
-  "L'horaire du pic est utile pour alerter ou observer de nouveau. Pour choisir une action ciblée, préciser le procédé concerné et proposer une solution, sans désigner la personne.",
+  "L'horaire du pic est utile pour alerter ou observer de nouveau. Pour choisir une action ciblée, préciser le procédé à étudier et proposer un test, sans accuser la personne.",
   "Un couloir glissant à 7 h peut justifier une alerte ; préciser qu'il vient d'être lavé aide à choisir quand le sécher ou signaler le danger.",
   "Une publication peut être utile sans suffire à résoudre un problème. Distingue l'observation de la piste d'action.",
   ["",
    "Elle respecte la personne et donne un horaire, mais C précise le procédé et propose une piste d'amélioration.",
    "Elle ne cache rien de trompeur : elle dit un fait exact, simplement incomplet. La "
    "malhonnêteté supposerait une intention de tromper.",
-   "La troisième nomme la cause — le nettoyage mécanique — et propose une action ; "
-   "celle-ci ne fait ni l'un ni l'autre."],
-  "Préserver la personne, indiquer les faits utiles et proposer une action ciblée.",
+   "La troisième indique le procédé à étudier et propose un essai ; B ne fait ni l'un ni l'autre."],
+  "Préserver la personne, indiquer les faits utiles et proposer un test ciblé sans confondre coïncidence et cause.",
   IMG_DESIGNE),
 
 q("C1.6", "Désigner sans nommer",
@@ -705,15 +703,12 @@ q("C1.6", "Désigner sans nommer",
   IMG_DESIGNE),
 
 q("C1.6", "Ce qui distingue la bonne publication",
-  "Publier « le pic correspond au nettoyage mécanique de la cour ; peut-on le décaler "
-  "avant l'arrivée des élèves ? ». Ce qui distingue cette version des deux autres :",
+  "Publier « le pic coïncide avec le nettoyage mécanique de la cour ; peut-on tester un autre horaire ? ». Ce qui distingue cette version des deux autres :",
   ["elle désigne une organisation, pas une personne",
    "elle est plus courte que les deux autres publications",
    "elle ne donne aucun chiffre contestable",
    "elle évite de dire toute la vérité"],
-  "Elle dit le même fait, complètement, et le rattache à ce qui peut être changé : un "
-  "horaire, une organisation. Une décision devient possible, et personne n'est mis en "
-  "cause. C'est ce déplacement — de la personne vers l'organisation — qui fait tout.",
+  "Elle distingue l'observation de l'hypothèse et propose de tester un autre horaire sans accuser l'agent. Si les détails permettent encore de l'identifier, il faut adapter le texte ou le destinataire.",
   "« Le portail se bloque quand deux cars arrivent en même temps » ouvre une solution ; "
   "« M. ___ ouvre mal le portail » n'en ouvre aucune.",
   "L'erreur classique est de croire qu'il fallait choisir entre dire la vérité et "
@@ -721,7 +716,6 @@ q("C1.6", "Ce qui distingue la bonne publication",
   ["",
    "Sa longueur n'a aucune importance : c'est même la plus longue des trois.",
    "Aucune des trois ne cite de chiffre ici : ce n'est donc pas ce qui les distingue.",
-   "Elle dit exactement la même vérité que les deux autres : ce qu'elle change, c'est "
-   "ce qu'elle désigne, pas ce qu'elle affirme."],
+   "Elle rapporte le fait observé et propose un test, sans transformer la coïncidence en preuve."],
   "On n'a pas le choix des faits. On a le choix de ce qu'on en publie — et de qui cela désigne.",
   IMG_DESIGNE),

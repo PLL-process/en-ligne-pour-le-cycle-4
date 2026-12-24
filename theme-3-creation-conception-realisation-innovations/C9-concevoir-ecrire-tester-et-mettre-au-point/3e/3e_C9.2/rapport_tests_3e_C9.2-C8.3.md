@@ -364,3 +364,31 @@ capture ; un test de plus refuse tout retour d'un `blocs_palier*.svg`.
   dans son cadre ; la page ne défile pas de côté.
 - Non exécuté : les quatre programmes de palier n'ont pas été joués au simulateur de Vittascience ni téléversés ; le code
   Arduino que Vittascience engendre pour chacun a été lu.
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la vague
+
+Demande de Pascal du 24/12/2026 (« maintenant »). Geste `vague` de `_outils/relief/proposer_relief.py` : il pose seulement ce
+qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par l'outil).
+
+- **Posé** : 20 notion(s) — algorithme, cahier des charges, capteur, critère, non-régression, procès-verbal, prototype, recette, seuil, sous-programme, trace, élaborer, événement ; 6 vigilance(s) ; 2 lien(s) logique(s) ; 23 verbe(s) de consigne ; 11 encadré(s) « À retenir » à mots cachés ; une légende repliée sous la carte « Avant de commencer ».
+- **Reste à juger à la main** : 139 gras d'insistance dans le fil du texte ; les vigilances hors des « À retenir ».
+- **Vérifié** : `controle_relief.py --strict` sans écart nouveau ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes à jour ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **451 gras dans le fil du texte.** 407 gardés, dont 83 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **39 retirés** (le mot reste, la balise part) : « commandes », « système réel », « humain », « la station », « seuils du cahier des charges fictif », « scénario pédagogique fictif inspiré de situations réelles », « la pluie, la houle et la trajectoire », « avec les consignes de sécurité », « qui engage », « remontent la côte Est », « métro et bus arrêtés par précaution », « Ce n'est pas le vent qui a… », « restes », « le danger n'était pas la force du… », « notre », « mêmes », « mêmes », « construire et éprouver ton programme », « vivre la station complète », « Même échelle des deux côtés », « mêmes seuils », « pulsent », « Complète cette ligne du cahier des charges… », « colonne par colonne », « compte sur le dessin », « on teste le seuil le plus haut… », « Seules ces formes-là sont des symboles », « toujours écrit en toutes lettres », « tout reste faisable », « Chacun impose l'état des SEPT sorties », « en toutes lettres », « moitié », « toutes », « deux », « testant chaque palier au simulateur », « Trois lignes de trace ont suffi à… », « trois seuils × deux essais chacun », « algorigramme », « palier par palier ».
+- **7 relief(s) codé(s)**, à leur place ou à la place d'une phrase en gras : 3 notions (« verbe à l'infinitif », « événement », « sous-programme ») ; 3 vigilances (« et », « avant », « le plus haut d'abord ») ; 1 verbe de consigne (« Complète »).
+- **Vocabulaire** : « verbe à l'infinitif ». Lexique régénéré.
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.

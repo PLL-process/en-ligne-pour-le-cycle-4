@@ -82,8 +82,8 @@ _spec_ib = _iu_lis.spec_from_file_location("poser_infobulle", next(d / "_outils"
 INFOBULLE = _iu_lis.module_from_spec(_spec_ib); _spec_ib.loader.exec_module(INFOBULLE)
 _spec_fr = _iu_lis.spec_from_file_location("poser_film_reperes", next(d / "_outils" / "film_reperes" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "film_reperes" / "poser.py").is_file()))
 FILM_REPERES = _iu_lis.module_from_spec(_spec_fr); _spec_fr.loader.exec_module(FILM_REPERES)
-_spec_fp = _iu_lis.spec_from_file_location("poser_film_pieces", next(d / "_outils" / "film_2d" / "objets.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "film_2d" / "objets.py").is_file()))
-FILM_PIECES = _iu_lis.module_from_spec(_spec_fp); _spec_fp.loader.exec_module(FILM_PIECES)
+_spec_fp = _iu_lis.spec_from_file_location("poser_film_3d", next(d / "_outils" / "film_3d" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "film_3d" / "poser.py").is_file()))
+FILM_3D = _iu_lis.module_from_spec(_spec_fp); _spec_fp.loader.exec_module(FILM_3D)
 
 
 def essai_predit_html(ident):
@@ -95,26 +95,14 @@ def essai_predit_html(ident):
     if 'id="%s"' % ident not in bloc or not re.search(r'data-ep-tp="[^"]{20,}"', bloc):
         raise SystemExit("Essai prédit « %s » : la figure doit porter id=\"%s\" et data-ep-tp=\"<raison>\" "
                          "(un TP de prise en main ne pose pas de question de cours, n°81)." % (ident, ident))
-    return '<div class="essai-predit-tp">' + bloc + EFFACER_PREVISION + "</div>"
+    return '<div class="essai-predit-tp">' + bloc + "</div>"
 
 
-# Une page qui garde la prévision de l'élève dans le navigateur sait l'effacer et prévient du poste
-# partagé (`_outils/controle_sauvegarde_locale.py` ; deux TP étaient refusés, audit du 10/12/2026).
-# Le texte de la note est celui du contrôle (NOTE_POSTE_PARTAGE) ; l'effacement se fait en deux
-# clics, sans boîte modale, et retire toutes les clés « atelier-cao: » que le moteur a écrites.
-EFFACER_PREVISION = (
-    '<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre '
-    "de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes "
-    'réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur '
-    '«&nbsp;🗑 Effacer mes réponses&nbsp;».</p>'
-    '<p class="no-print"><button class="btn ghost" id="btnEffacer" type="button" data-ep-effacer>🗑 Effacer mes réponses</button></p>'
-    '<script>/* effacer la prévision gardée dans ce navigateur : deux clics, six secondes, pas de boîte modale */\n'
-    '(function(){ var b = document.currentScript.previousElementSibling.querySelector("[data-ep-effacer]"), arme = 0, texte = b.textContent;\n'
-    '  b.addEventListener("click", function(){ var t = Date.now();\n'
-    '    if (arme && t - arme < 6000){ try { Object.keys(localStorage).forEach(function(k){ if (k.indexOf("atelier-cao:") === 0) localStorage.removeItem(k); }); } catch (e) {} location.reload(); return; }\n'
-    '    arme = t; b.textContent = "🗑 Clique encore pour confirmer l\'effacement";\n'
-    '    setTimeout(function(){ if (arme === t){ arme = 0; b.textContent = texte; } }, 6000); });\n'
-    '})();</script>')
+# Chaque TP porte la barre commune « 🗑 Tout effacer » et la note « ordinateur partagé » (n°322, point 5 — Pascal, 23/12/2026),
+# sous la navigation : elle retire l'écran retenu par la mission et les clés « atelier-cao: » (la prévision d'un essai prédit).
+# Source unique : `_outils/controle_sauvegarde_locale.py`. Avant, seuls deux TP l'avaient, sous leur essai prédit.
+_spec_sl = _iu_lis.spec_from_file_location("controle_sauvegarde", next(d / "_outils" / "controle_sauvegarde_locale.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "controle_sauvegarde_locale.py").is_file()))
+SAUVEGARDE = _iu_lis.module_from_spec(_spec_sl); _spec_sl.loader.exec_module(SAUVEGARDE)
 
 STYLE_TP = """
   .palier{background:var(--panel);border:1px solid var(--border);border-radius:12px;
@@ -528,7 +516,8 @@ def construire(scenario_path: pathlib.Path, sortie_ailleurs=None) -> pathlib.Pat
     # L'objet fini en 3D (champ facultatif `objet_3d`, 05/12/2026 — audit « Ultra-premium total », C) : sous
     # l'image de l'objet fini, un volet REPLIÉ (n°378) où l'élève fait tourner l'objet et le coupe. La vue commune
     # (_ressources-communes/objet3d/) ne charge rien avant le clic ; l'affiche est l'image fixe (impression, sans
-    # WebGL). Les fichiers du modèle et des affiches sont écrits par _generation/objet_3d_<nom>/assembler.py.
+    # WebGL). Les fichiers du modèle et des affiches sont écrits par
+    # _outils/objet3d/realiste/poser_objet.py <nom> (rendu réaliste, 24/12/2026).
     o3 = s.get("objet_3d") or {}
     tete_3d = ""
     if o3:
@@ -539,7 +528,7 @@ def construire(scenario_path: pathlib.Path, sortie_ailleurs=None) -> pathlib.Pat
                 raise SystemExit("« objet_3d » : champ manquant ou vide : %s" % k)
         for k in ("modele", "affiche", "affiche_etroite"):
             if not (D / o3[k]).exists():
-                raise SystemExit("« objet_3d » vise un fichier qui n'existe pas : %s (lancer assembler.py)" % (D / o3[k]))
+                raise SystemExit("« objet_3d » vise un fichier qui n'existe pas : %s (lancer poser_objet.py)" % (D / o3[k]))
         # relatif au dossier de l'atelier, où vit la page (comme le lien d'accueil « ../../../index.html ») : une
         # génération ailleurs (verif_chaine.py compare dans un dossier temporaire) doit écrire la même page
         commun = os.path.relpath(D.parents[2] / "_ressources-communes" / "objet3d", D).replace(os.sep, "/")
@@ -555,8 +544,8 @@ def construire(scenario_path: pathlib.Path, sortie_ailleurs=None) -> pathlib.Pat
             '<button type="button" class="o3d-btn" aria-controls="%(id)s" hidden>%(bouton)s</button>\n'
             '<p class="o3d-aide" id="%(id)sAide">Fais glisser pour tourner&nbsp;; molette ou deux doigts pour zoomer. '
             'Au clavier&nbsp;: flèches pour tourner, + et − pour zoomer, 0 pour revenir au départ.</p>\n'
-            '<ol class="o3d-legende">%(legende)s</ol>\n<p class="o3d-note">C\'est un modèle simplifié, calculé avec '
-            'les mêmes variables que ton Variable Studio&nbsp;: ce n\'est pas une capture d\'Onshape.</p>\n</details>\n'
+            '<ol class="o3d-legende">%(legende)s</ol>\n<p class="o3d-note">C\'est ton objet tel qu\'il sortirait d\'une imprimante 3D, calculé avec '
+            'les mêmes variables que ton Variable Studio&nbsp;: ni une photo, ni une capture d\'Onshape.</p>\n</details>\n'
             % {"id": oid, "resume": esc(o3["resume"]), "consigne": esc(o3["consigne"]), "commun": commun,
                "modele": esc(o3["modele"]), "glob": esc(o3["global"]),
                "opts": html.escape(json.dumps(o3["options"], ensure_ascii=False), quote=True),
@@ -616,13 +605,13 @@ def construire(scenario_path: pathlib.Path, sortie_ailleurs=None) -> pathlib.Pat
   <a href="../../../index.html">&#8962; Accueil</a>
   <a href="%(retour)s">&#8592; Revenir à la séquence de %(niveau)s</a>
 </nav>
-<main>
+%(effacer)s<main>
 <div class="page">
 <h1>%(titre)s</h1>
 <p class="sous">%(sous)s</p>
 <div class="badges"><span class="badge niveau">%(niveau)s</span>
 <span class="badge code">%(logiciel)s</span>%(badges)s</div>
-%(objet)s<p class="legende-badges">🧭 <b>Comment lire ce TP.</b> En clair, <b>ce que tu fais</b>.
+%(note_partage)s%(objet)s<p class="legende-badges">🧭 <b>Comment lire ce TP.</b> En clair, <b>ce que tu fais</b>.
 Après <span style="color:var(--head)">👁, dans un filet coloré, ce que tu dois voir se
 produire à l'écran</span> — si tu ne le vois pas, ne continue pas&nbsp;: reprends l'étape.
 Les encadrés orange préviennent des pièges. À la fin de chaque partie, une image te montre
@@ -646,7 +635,7 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
        # (règle n°4 §4). HTML brut, ligne à ligne, tel quel — le scénario en est la
        # source ; l'écrire dans la page engendrée s'efface à la régénération (n°283).
        "apres": apres,
-       "retour": retour, "rappel": rappel, "avant": avant_bloc, "objet": objet_bloc,
+       "retour": retour, "rappel": rappel, "avant": avant_bloc, "objet": objet_bloc, "effacer": SAUVEGARDE.barre_tp(["atelier-cao:"]), "note_partage": SAUVEGARDE.NOTE_TP,
        "et_ensuite": et_ensuite.replace("@@RETOUR@@", retour)}
 
     sortie = pathlib.Path(sortie_ailleurs) if sortie_ailleurs else D / s["fichier_sortie"]
@@ -662,9 +651,6 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
     if "@@LOUPE@@" in page or "loupe-images-v2" not in page:
         raise SystemExit("Règle n°92 : l'agrandisseur d'images n'a pas été posé "
                          "dans la page — arrêt avant écriture.")
-    if sum(1 for p in paliers if p.get("essai_predit")) > 1:
-        raise SystemExit("Deux essais prédits dans un TP : le bouton « Effacer mes réponses » (id btnEffacer) "
-                         "serait en double — n'en garder qu'un, sous le dernier essai.")
     if any(p.get("essai_predit") for p in paliers):
         page = ESSAI_PREDIT.poser(page)   # le moteur commun des essais prédits, une fois, dans <head>
     page = intituler_codes.poser_texte(page)   # chaque étiquette de code dit sa compétence au survol (17/11/2026)
@@ -681,10 +667,10 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
         _spec_hl = _iu.spec_from_file_location("hors_ligne_poser", _hl)
         _mod_hl = _iu.module_from_spec(_spec_hl); _spec_hl.loader.exec_module(_mod_hl)
         page = _mod_hl.poser(page, _mod_hl.racine_de(D / s["fichier_sortie"]))
-    # le film « pièce par pièce » de l'objet 3D (chantier « animations uniformes ») : `Films/` se cherche à côté de la page
+    # le film « Comment ça marche ? » de l'objet 3D (clé de voûte n°397) : `Films/` se cherche à côté de la page
     # du dépôt, pas de `--sortie` — `verif_chaine.py` engendre dans un dossier temporaire et compare octet par octet
     # (audit du 20/12/2026 : le TP de 4e perdait son film dans le témoin)
-    page = FILM_PIECES.poser_texte(page, D / s["fichier_sortie"])
+    page = FILM_3D.pour_page(page, D / s["fichier_sortie"])
     page = FILM_REPERES.poser_texte(page)   # les numéros de l'objet 3D se touchent (n°392), en dernier : avant </body>
     # la voix des consignes (n°379, #1373 du 20/12/2026), source unique `_outils/voix_consignes/` : sans elle, une
     # régénération effaçait les boutons 🔊 et le lecteur (audit du 20/12/2026 : 28 fichiers de dérive)

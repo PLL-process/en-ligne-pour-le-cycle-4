@@ -2511,6 +2511,402 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 }
 @media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
+<!-- relief v3 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
+<style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,#050f24) !important;background: var(--text,#e4eaf5) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,#0a1b3d);color: var(--text,#e4eaf5);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,#173666);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
+<script>
+/*! relief.js — les mots en relief (skill mots-en-relief). SOURCE UNIQUE : posée dans les pages par
+   poser_relief.py, entre deux marqueurs. Ne pas la modifier dans une page.
+
+   Ce que fait ce script, et rien d'autre :
+     1. une notion (data-relief="n" avec data-def) se touche, se survole à la souris ou s'ouvre au clavier : sa
+        définition s'affiche près du mot ; une notion marquée data-relief-renvoi prend la définition de la même notion
+        ailleurs dans la page (un bloc écrit par un outil ne porte pas la définition : il renvoie) ;
+     2. un emplacement [data-relief-legende] reçoit la légende des formes que la page emploie ;
+     3. une zone [data-relief-cache] reçoit le bouton « Cacher les mots à retenir » (les notions deviennent des trous
+        que l'élève retrouve, puis touche pour vérifier).
+   Sans ce script, la page reste entière : les formes sont posées par la feuille de style seule.
+   Aucun réseau, aucun stockage, aucune dépendance ; fonctionne hors ligne et en file://. */
+(function () {
+  "use strict";
+  if (window.Relief) return;
+
+  var doc = document;
+  var NOTION = '[data-relief="n"]';
+  var NOTION_DEFINIE = '[data-relief="n"][data-def]';
+  var NOTION_OUVRABLE = NOTION_DEFINIE + ',[data-relief="n"][data-relief-renvoi]';
+  var SURVOL = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+  var COMMANDES = "a[href],button,label,summary,select,option,textarea,input";
+  var LEGENDE = [
+    ["n", "mot à retenir", "touche-le ou survole-le : sa définition s’ouvre"],
+    ["l", "donc", "un mot qui relie deux idées"],
+    ["v", "n’est pas", "attention, piège"],
+    ["c", "Compare", "ce que tu dois faire"]
+  ];
+  var fiche = null, parties = null, ouvertPar = null, popover = false, audio = null, attente = 0;
+  var parSurvol = false, minuterie = 0;
+
+  function cleDe(el) {
+    return (el.getAttribute("data-terme") || el.textContent).replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  /* la notion qui porte la définition : elle-même, ou la même notion ailleurs dans la page */
+  function sourceDe(el) {
+    if (el.hasAttribute("data-def")) return el;
+    if (!el.hasAttribute("data-relief-renvoi")) return null;
+    var cle = cleDe(el), liste = doc.querySelectorAll(NOTION_DEFINIE);
+    for (var i = 0; i < liste.length; i++) if (cleDe(liste[i]) === cle) return liste[i];
+    return null;
+  }
+  function annulerMinuterie() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = 0; }
+  }
+
+  function zoneEteinte(el) {
+    var z = el.closest("[data-relief-zone]");
+    return !!z && z.getAttribute("data-relief-zone") === "aucun";
+  }
+  function dansUneCommande(el) {
+    var c = el.parentElement && el.parentElement.closest(COMMANDES);
+    return !!c;
+  }
+  function estNatif(el) {
+    return el.tagName === "A" || el.tagName === "BUTTON";
+  }
+  function rendreTouchable(el) {
+    if (el.hasAttribute("data-relief-pret")) return;
+    el.setAttribute("data-relief-pret", "");
+    if (estNatif(el)) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+  }
+
+  /* ---------- 1. La définition au toucher ---------- */
+
+  function preparer(racine) {
+    var liste = racine.querySelectorAll ? racine.querySelectorAll(NOTION_OUVRABLE) : [];
+    for (var i = 0; i < liste.length; i++) {
+      var el = liste[i];
+      if (el.hasAttribute("data-relief-pret") || zoneEteinte(el) || dansUneCommande(el) || !sourceDe(el)) continue;
+      rendreTouchable(el);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function creer(nom, classe, texte) {
+    var el = doc.createElement(nom);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    return el;
+  }
+
+  function creerFiche() {
+    fiche = creer("div", "relief-fiche");
+    fiche.id = "relief-fiche";
+    fiche.setAttribute("role", "dialog");
+    fiche.setAttribute("tabindex", "-1");
+    parties = {
+      mot: creer("strong", "relief-fiche-mot"),
+      def: creer("p", "relief-fiche-def"),
+      ex: creer("p", "relief-fiche-ex"),
+      ecouter: creer("button", "relief-fiche-ecouter", "🔊 Écouter"),
+      fermer: creer("button", "relief-fiche-fermer", "✕")
+    };
+    parties.ecouter.type = "button";
+    parties.fermer.type = "button";
+    parties.fermer.setAttribute("aria-label", "Fermer la définition");
+    fiche.appendChild(parties.mot);
+    fiche.appendChild(parties.def);
+    fiche.appendChild(parties.ex);
+    fiche.appendChild(parties.ecouter);
+    fiche.appendChild(parties.fermer);
+    /* popover « manual » : la fiche passe au-dessus des barres fixes (mode mission), et c'est ce script qui décide
+       quand elle se ferme — un second toucher sur le même mot la referme au lieu de la rouvrir. */
+    popover = typeof fiche.showPopover === "function";
+    if (popover) fiche.setAttribute("popover", "manual");
+    parties.ecouter.addEventListener("click", ecouter);
+  }
+
+  function remplir(el) {
+    var source = sourceDe(el) || el;
+    var mot = el.getAttribute("data-terme") || source.getAttribute("data-terme") || el.textContent.replace(/\s+/g, " ").trim();
+    var ex = source.getAttribute("data-ex");
+    var son = source.getAttribute("data-audio");
+    parties.mot.textContent = mot;
+    parties.def.textContent = source.getAttribute("data-def");
+    parties.ex.textContent = "";
+    parties.ex.hidden = !ex;
+    if (ex) {
+      parties.ex.appendChild(creer("b", "", "Exemple : "));
+      parties.ex.appendChild(doc.createTextNode(ex));
+    }
+    parties.ecouter.hidden = !son;
+    parties.ecouter.setAttribute("data-src", son || "");
+    fiche.setAttribute("aria-label", "Définition : " + mot);
+  }
+
+  function ecouter() {
+    var src = parties.ecouter.getAttribute("data-src");
+    if (!src) return;
+    if (audio) { audio.pause(); audio = null; }
+    try {
+      audio = new Audio(src);
+      audio.addEventListener("error", function () { parties.ecouter.hidden = true; });
+      var lecture = audio.play();
+      if (lecture && lecture.catch) lecture.catch(function () { parties.ecouter.hidden = true; });
+    } catch (e) { parties.ecouter.hidden = true; }
+  }
+
+  function placer() {
+    attente = 0;
+    if (!ouvertPar || !fiche) return;
+    var r = ouvertPar.getBoundingClientRect();
+    var largeur = doc.documentElement.clientWidth, hauteur = window.innerHeight, marge = 8;
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > hauteur) { fermer(false); return; }
+    var fw = fiche.offsetWidth, fh = fiche.offsetHeight;
+    var x = Math.max(marge, Math.min(r.left, largeur - fw - marge));
+    var dessous = r.bottom + marge, dessus = r.top - fh - marge;
+    var y = (dessous + fh <= hauteur - marge || dessus < marge) ? dessous : dessus;
+    y = Math.max(marge, Math.min(y, hauteur - fh - marge));
+    fiche.style.left = Math.round(x) + "px";
+    fiche.style.top = Math.round(y) + "px";
+  }
+  function replacer() {
+    if (ouvertPar && !attente) attente = window.requestAnimationFrame(placer);
+  }
+
+  function ouvrir(el, auClavier) {
+    if (!fiche) creerFiche();
+    if (ouvertPar) fermer(false);
+    remplir(el);
+    /* dans un <dialog> ouvert en modal, le reste de la page est inerte : la fiche loge dans le dialogue */
+    var hote = el.closest("dialog[open]") || doc.body;
+    if (fiche.parentNode !== hote) hote.appendChild(fiche);
+    ouvertPar = el;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "true");
+    el.setAttribute("aria-controls", fiche.id);
+    fiche.classList.add("relief-ouverte");
+    if (popover) {
+      try { fiche.showPopover(); } catch (e) { popover = false; fiche.removeAttribute("popover"); }
+    }
+    placer();
+    if (auClavier) fiche.focus({ preventScroll: true });
+  }
+
+  function fermer(rendreLeFocus) {
+    annulerMinuterie();
+    if (!ouvertPar) return;
+    var el = ouvertPar;
+    ouvertPar = null;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "false");
+    if (audio) { audio.pause(); audio = null; }
+    fiche.classList.remove("relief-ouverte");
+    if (popover) { try { fiche.hidePopover(); } catch (e) { /* déjà fermée */ } }
+    if (rendreLeFocus && el.focus) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- 2. La légende ---------- */
+
+  function poserLegendes(racine) {
+    var places = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-legende]:not([data-relief-pret])") : [];
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      place.setAttribute("data-relief-pret", "");
+      var volet = creer("details", "relief-legende");
+      if (place.getAttribute("data-relief-legende") === "ouverte") volet.open = true;
+      volet.appendChild(creer("summary", "", "🔎 Les mots en relief"));
+      var liste = creer("ul");
+      for (var j = 0; j < LEGENDE.length; j++) {
+        var code = LEGENDE[j][0];
+        if (!doc.querySelector('[data-relief="' + code + '"]')) continue;
+        var ligne = creer("li");
+        var exemple = creer("span", "", LEGENDE[j][1]);
+        exemple.setAttribute("data-relief", code);
+        ligne.appendChild(exemple);
+        ligne.appendChild(creer("span", "", LEGENDE[j][2]));
+        liste.appendChild(ligne);
+      }
+      if (!liste.children.length) continue;
+      volet.appendChild(liste);
+      place.appendChild(volet);
+    }
+  }
+
+  /* ---------- 3. Les mots cachés ---------- */
+
+  function notionsDe(zone) {
+    return zone.querySelectorAll(NOTION);
+  }
+  function estCachee(el) {
+    return !!el.closest(".relief-masque") && !el.classList.contains("relief-revele");
+  }
+  function compter(zone) {
+    var mots = notionsDe(zone), trouves = 0;
+    for (var i = 0; i < mots.length; i++) if (mots[i].classList.contains("relief-revele")) trouves++;
+    var compte = zone.reliefBarre.querySelector(".relief-cache-compte");
+    if (!zone.classList.contains("relief-masque")) compte.textContent = "";
+    else if (trouves === mots.length) compte.textContent = "Tous les mots sont retrouvés : " + trouves + " sur " + mots.length + ".";
+    else compte.textContent = trouves + (trouves > 1 ? " mots retrouvés" : " mot retrouvé") + " sur " + mots.length;
+  }
+  function liberer(el) {
+    el.removeAttribute("aria-label");
+    if (el.hasAttribute("data-relief-prete")) {
+      el.removeAttribute("data-relief-prete");
+      el.removeAttribute("data-relief-pret");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("role");
+      if (el.hasAttribute("data-def") && el.parentNode) preparer(el.parentNode);
+    }
+  }
+  function basculer(zone) {
+    var cacher = !zone.classList.contains("relief-masque");
+    var mots = notionsDe(zone), barre = zone.reliefBarre;
+    if (ouvertPar) fermer(false);
+    zone.classList.toggle("relief-masque", cacher);
+    for (var i = 0; i < mots.length; i++) {
+      var el = mots[i];
+      el.classList.remove("relief-revele");
+      if (cacher) {
+        if (!el.hasAttribute("data-relief-pret") && !dansUneCommande(el)) {
+          rendreTouchable(el);
+          el.setAttribute("data-relief-prete", "");
+        }
+        el.setAttribute("aria-label", "mot caché");
+      } else liberer(el);
+    }
+    var bouton = barre.querySelector(".relief-cache-bouton");
+    bouton.textContent = cacher ? "👁 Montrer tous les mots" : "🙈 Cacher les mots à retenir";
+    bouton.setAttribute("aria-pressed", cacher ? "true" : "false");
+    barre.querySelector(".relief-cache-aide").hidden = !cacher;
+    compter(zone);
+  }
+  function reveler(el) {
+    var zone = el.closest(".relief-masque");
+    el.classList.add("relief-revele");
+    liberer(el);
+    if (zone && zone.reliefBarre) compter(zone);
+  }
+  function poserCaches(racine) {
+    var zones = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-cache]:not([data-relief-pret])") : [];
+    for (var i = 0; i < zones.length; i++) {
+      var zone = zones[i];
+      if (!notionsDe(zone).length || zoneEteinte(zone) || !zone.parentNode) continue;
+      zone.setAttribute("data-relief-pret", "");
+      var barre = creer("div", "relief-cache-barre");
+      var bouton = creer("button", "relief-cache-bouton", "🙈 Cacher les mots à retenir");
+      bouton.type = "button";
+      bouton.setAttribute("aria-pressed", "false");
+      var compte = creer("span", "relief-cache-compte");
+      compte.setAttribute("aria-live", "polite");
+      var aide = creer("p", "relief-cache-aide",
+        "Retrouve chaque mot dans ta tête, ou écris-le sur une feuille de brouillon. Puis touche le trou pour vérifier.");
+      aide.hidden = true;
+      barre.appendChild(bouton);
+      barre.appendChild(compte);
+      barre.appendChild(aide);
+      zone.parentNode.insertBefore(barre, zone);
+      zone.reliefBarre = barre;
+      bouton.addEventListener("click", basculer.bind(null, zone));
+    }
+  }
+
+  /* ---------- Écoutes : une seule de chaque, pour toute la page (un écran recopié par le mode mission marche aussi) ---------- */
+
+  doc.addEventListener("click", function (e) {
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    var notion = cible.closest(NOTION);
+    if (notion && estCachee(notion)) { e.preventDefault(); reveler(notion); return; }
+    if (fiche && fiche.contains(cible)) {
+      if (cible.closest(".relief-fiche-fermer")) fermer(true);
+      return;
+    }
+    if (notion && notion.hasAttribute("data-relief-pret") && !zoneEteinte(notion) && sourceDe(notion)) {
+      e.preventDefault(); /* un lien vers le lexique reste le repli sans script ; avec le script, la fiche suffit */
+      annulerMinuterie();
+      /* ouverte par le survol : le clic la garde ouverte (elle ne se fermera plus quand la souris s'éloigne) */
+      if (ouvertPar === notion && parSurvol) { parSurvol = false; return; }
+      if (ouvertPar === notion) fermer(false); else ouvrir(notion, false);
+      return;
+    }
+    if (ouvertPar) fermer(false);
+  });
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ouvertPar) { fermer(true); return; }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var cible = e.target;
+    if (!cible || !cible.matches || !cible.matches(NOTION) || estNatif(cible)) return;
+    if (estCachee(cible)) { e.preventDefault(); reveler(cible); return; }
+    if (!cible.hasAttribute("data-relief-pret") || !sourceDe(cible)) return;
+    e.preventDefault();
+    annulerMinuterie();
+    if (ouvertPar === cible && !parSurvol) fermer(true); else { ouvrir(cible, true); parSurvol = false; }
+  });
+
+  /* À la souris seulement (un écran tactile n'a pas de survol) : la définition s'ouvre quand le pointeur s'arrête sur
+     le mot, et se referme quand il le quitte — sauf s'il passe sur la fiche, ou si un clic l'a gardée ouverte. */
+  doc.addEventListener("mouseover", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    if (fiche && fiche.contains(cible)) { annulerMinuterie(); return; }
+    var notion = cible.closest(NOTION);
+    if (!notion || !notion.hasAttribute("data-relief-pret") || zoneEteinte(notion) || estCachee(notion) || !sourceDe(notion)) return;
+    annulerMinuterie();
+    if (ouvertPar === notion) return;
+    if (ouvertPar && !parSurvol) return; /* une fiche gardée ouverte par un clic ne se remplace pas au passage */
+    minuterie = setTimeout(function () {
+      minuterie = 0;
+      if (ouvertPar && !parSurvol) return;
+      ouvrir(notion, false);
+      parSurvol = true;
+    }, 180);
+  });
+  doc.addEventListener("mouseout", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target, vers = e.relatedTarget;
+    if (!cible || !cible.closest) return;
+    if (!cible.closest(NOTION) && !(fiche && fiche.contains(cible))) return;
+    if (vers && ((fiche && fiche.contains(vers)) || (ouvertPar && ouvertPar.contains(vers)))) return;
+    annulerMinuterie();
+    if (ouvertPar && parSurvol) minuterie = setTimeout(function () { minuterie = 0; if (parSurvol) fermer(false); }, 260);
+  });
+
+  window.addEventListener("scroll", replacer, true);
+  window.addEventListener("resize", replacer);
+
+  function appliquer(racine) {
+    racine = racine || doc;
+    preparer(racine);
+    poserLegendes(racine);
+    poserCaches(racine);
+  }
+
+  function demarrer() {
+    appliquer(doc);
+    /* ce qu'un autre script ajoute plus tard (écran de mission recopié, correction dépliée) est préparé à son tour */
+    if (window.MutationObserver && doc.body) {
+      new MutationObserver(function (lots) {
+        for (var i = 0; i < lots.length; i++) {
+          var ajouts = lots[i].addedNodes;
+          for (var j = 0; j < ajouts.length; j++) {
+            var noeud = ajouts[j];
+            if (noeud.nodeType !== 1 || noeud === fiche || (fiche && fiche.contains(noeud))) continue;
+            if (noeud.matches && noeud.matches(NOTION_DEFINIE)) preparer(noeud.parentNode || doc);
+            appliquer(noeud);
+          }
+        }
+      }).observe(doc.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.Relief = { version: "2", appliquer: appliquer, fermer: function () { fermer(false); } };
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+})();
+</script>
+<!-- relief : fin -->
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="qcm_5e_C7_mini-projet.html">🧠 <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr></a><a href="lexique_5e_C7.1.html">📖 Lexique</a></nav>
@@ -2527,9 +2923,9 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 <div class="toolbar">
   <button class="btn ghost" id="btnEssentiel" aria-pressed="false">🎯 Mode essentiel : OFF</button>
   <button class="btn ghost" id="btnPrint" type="button">🖨 Imprimer / PDF</button>
-  <button class="btn ghost" id="btnReset" type="button" title="Effacer définitivement tes réponses enregistrées dans ce navigateur. Un second clic te sera demandé.">🗑 Effacer ma sauvegarde</button>
+  <button class="btn ghost" id="btnReset" type="button" title="Effacer définitivement tes réponses enregistrées dans ce navigateur. Un second clic te sera demandé.">🗑 Tout effacer</button>
 </div>
-<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>
+<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>
 <div class="toolbar choix-parcours-boutons" role="group" aria-label="Choisir un parcours">
   <span class="parcours-label">🔀 Mon parcours :</span>
   <button class="btn ghost parcours-btn" data-choix="b" aria-pressed="false">🅱 En simulation</button>
@@ -2559,6 +2955,7 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
     <br>Après chaque exercice, compare avec la correction.</li>
   </ul>
 </section>
+<div data-relief-legende></div>
 <!-- n°298 amendée (07/11/2026) : le référentiel revient, replié, copie du bloc referentiel-eleve de la synthèse professeur -->
 <details class="referentiel-replie">
   <summary>📚 Les trois compétences travaillées — en toutes lettres</summary>
@@ -2576,7 +2973,7 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 
 <section class="card">
 <h2>📖 Situation déclenchante</h2>
-<p><b>Mise en situation fictive : dans le hall d’un collège de Brooklyn, il est huit heures moins dix.</b><br>Deux cents élèves entrent en
+<p>Mise en situation fictive : dans le hall d’un collège de Brooklyn, il est huit heures moins dix.<br>Deux cents élèves entrent en
 huit minutes. <br>Contre le mur, vingt casiers ouverts pour poser les sacs — pas de porte, pas de
 serrure, juste des cases carrées. <br>Le problème n'est pas qu'il n'y a pas de place&nbsp;: c'est qu'on
 ne <b>voit pas</b> laquelle est libre. <br>Il faut s'approcher, se pencher, regarder dedans. Alors les
@@ -2586,7 +2983,7 @@ ne <b>voit pas</b> laquelle est libre. <br>Il faut s'approcher, se pencher, rega
 demandé des casiers fermés — trop cher. Il vient te voir avec une idée à lui&nbsp;:</p>
 
 <blockquote style="border-left:4px solid var(--hl,#61dafb);padding-left:14px;margin:14px 0;font-style:italic">
-«&nbsp;Je ne veux pas de porte. Je veux juste <b>un petit voyant au-dessus de chaque case</b>&nbsp;:
+«&nbsp;Je ne veux pas de porte. Je veux juste un petit voyant au-dessus de chaque case&nbsp;:
 <b>vert</b>, elle est libre, tu peux poser ton sac&nbsp;; <b>rouge</b>, elle est prise, passe à la
 suivante. Qu'on le voie depuis l'entrée, sans s'approcher.&nbsp;»
 </blockquote>
@@ -2596,7 +2993,7 @@ hall</b>. <br>Rien de plus. Il faut qu'il sache si la case est occupée, et qu'i
 de distance.</p>
 
 <p class="note" style="opacity:.85">Ce genre d'objet porte un nom dans le métier&nbsp;: on l'appelle
-un <b>indicateur d'occupation</b>. <br>Tu retrouveras ce mot dans les gares, les parkings et les
+un <b data-relief="n" data-def="Un voyant qui dit « libre » ou « occupé ». En anglais : occupancy indicator.">indicateur d'occupation</b>. <br>Tu retrouveras ce mot dans les gares, les parkings et les
 toilettes d'avion — partout où il faut dire «&nbsp;libre&nbsp;» ou «&nbsp;occupé&nbsp;» sans ouvrir
 la porte.</p>
   <figure class="situation-photo">
@@ -2623,7 +3020,7 @@ modification.</p>
 
 <section class="card" id="billet">
 <h2>🎫 Billet d'entrée — trois questions, sans note</h2>
-<p>Cette séquence s'appuie sur des compétences du cycle 3 (l'école et la 6e), qui devraient être en place. <br><b>Elles ne comptent pas dans ta progression et ne sont pas notées</b> — « je ne sais pas encore » est une réponse utile.</p>
+<p>Cette séquence s'appuie sur des compétences du cycle 3 (l'école et la 6e), qui devraient être en place. <br>Elles ne comptent pas dans ta progression et ne sont pas notées — « je ne sais pas encore » est une réponse utile.</p>
 <div class="exo">
   <fieldset class="qcm-groupe" id="be_1" data-melange="1">
   <legend>1. À quoi un objet technique répond-il d'abord ?</legend>
@@ -2758,7 +3155,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 </ul></section>
 <!-- questions-394 « a0q2 » : fin --><div>
 <p>Place occupée → LED <b>rouge</b>&nbsp;; place libre → LED <b>verte</b>. <br>Le <b>bouton</b> simule le signal qu’enverrait un capteur de présence. C’est toi qui changes l’état du modèle. <br>La LED est l'actionneur&nbsp;: elle AFFICHE la décision. Tu viens de faire fonctionner, à la main, la chaîne capteur → décision → affichage.</p></div></details>
-<div class="retenir"><strong>À retenir (COMPRENDRE)&nbsp;:</strong> un <b>capteur</b> détecte un état, une <b>règle SI</b> décide, un <b>actionneur</b> (LED) montre la décision. Tu l'as vécu avant de le nommer.</div>
+<div class="retenir" data-relief-cache><strong>À retenir (COMPRENDRE)&nbsp;:</strong> un <b data-relief="n" data-def="Il détecte un état, comme « sac posé ». En anglais : sensor.">capteur</b> détecte un état, une <b data-relief="n" data-def="Une question, et deux chemins. En anglais : if rule.">règle SI</b> décide, un <b>actionneur</b> (LED) montre la décision. Tu l'as vécu avant de le nommer.</div>
 </div>
 </section>
 
@@ -2819,7 +3216,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <li><p>Q2 — À la fin de la séance 6, la tâche E (fabriquer le support) n'est pas finie&nbsp;: il faut une séance de plus. Que devient la mise en service G&nbsp;?</p><p>✅ <b>elle recule d'une séance</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> G attend F, et F attend E. Si E prend une séance de plus, tout ce qui suit se décale d'autant.</p></li>
 </ul></section>
 <!-- questions-394 « a1p2 » : fin --><div><p><b>1a.</b> <b>Q1 — C et D.</b> Toutes deux n'attendent que B, finie à la séance 2&nbsp;: elles commencent ensemble, à la séance 3. <br><b>Q2 — La mise en service recule d'une séance.</b> F attend E, et G attend F&nbsp;: le retard de E passe à F, puis à G. <br><b>Q3 — D.</b> E attend C <b>et</b> D. C finit à la séance 4, D à la séance 3&nbsp;: D peut finir une séance plus tard sans que E commence plus tard. C'est sa <b>marge</b>. <br>Suivre un planning, c'est savoir à chaque séance ce qui est fini, ce qui est en retard, et <b>ce que ce retard décale</b>.</p><p><b>1b.</b> Exemples&nbsp;: <b>A</b> — bouton-poussoir sous la tablette + LED&nbsp;; <b>B</b> — capteur de distance qui «&nbsp;voit&nbsp;» le sac. <br>Pour comparer la facilité d’installation, je vérifie pour les deux solutions s’il faut percer la tablette ou seulement fixer le capteur. Je peux préférer celle qui évite de percer. Pour comparer ensuite leur fiabilité, j’essaie les mêmes sacs, léger puis lourd, au centre puis sur le côté. Je relève les détections réussies sur les quatre essais, sans inventer de résultat. <br>Organiser → plusieurs idées → choix avec critères&nbsp;: une seule idée n'est pas une conception.</p></div></details>
-<div class="retenir"><strong>À retenir&nbsp;:</strong> organiser → plusieurs idées → choix avec critères.</div>
+<div class="retenir" data-relief-cache><strong>À retenir&nbsp;:</strong> organiser → plusieurs idées → choix avec <b data-relief="n" data-def="Ce qui sert à comparer des solutions. En anglais : criterion." data-terme="critère">critères</b>.</div>
 </div>
 </section>
 
@@ -2841,7 +3238,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 </section>
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Dans le simulateur de place, un capteur détecte si la place est prise ; une LED s'allume.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -2938,7 +3335,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <p><b>À trois mètres : non vérifiable ici.</b> Tu vois une LED sur l’écran, mais l’écran n’est pas le prototype. L’essai réel reste à faire : marque trois mètres au sol et garde l’éclairage du hall. Depuis le repère, un camarade observe le voyant tandis qu’un autre choisit quatre fois l’état rouge ou vert, deux fois chacun, dans un ordre non annoncé. Note l’état affiché et l’état reconnu pour chaque essai. Si le camarade hésite, note « non reconnu » sans lui souffler la réponse. Cette observation vaut pour ce montage et cet éclairage.</p>
 <p><b>Décision : validation incomplète.</b> « Non vérifiable » ne signifie pas « en panne ». Tu peux valider la logique du voyant dans le modèle, pas la visibilité du prototype.</p>
 </div></details>
-<div class="retenir"><strong>À retenir&nbsp;:</strong> attendu d’abord, observé ensuite. Un critère non testé reste non validé.</div>
+<div class="retenir" data-relief-cache><strong>À retenir&nbsp;:</strong> attendu d’abord, observé ensuite. Un <b data-relief="n" data-def="Ce qui sert à comparer des solutions. En anglais : criterion.">critère</b> non testé reste non validé.</div>
 </div>
 </section>
 
@@ -2999,13 +3396,13 @@ print("2 + 3 =", 2 + 3)
 <details class="rappel-algo-repli"><summary id="rappel-algo-t">📌 Rappel — l'algorigramme <span class="rappel-algo-en">(en anglais&nbsp;: <i lang="en">flowchart</i>)</span> — ses cinq repères</summary>
 <aside class="rappel-algo" aria-labelledby="rappel-algo-t">
   
-  <p>Un <b>algorigramme</b> est un <b>dessin qui montre l'ordre des étapes d'un algorithme</b>, avec des formes et des flèches. <br>Pars de DÉBUT, puis suis les flèches : une branche peut aller sur le côté et un retour peut remonter. Chaque forme a un sens&nbsp;:</p>
+  <p>Un <b>algorigramme</b> est un dessin qui montre l'ordre des étapes d'un algorithme, avec des formes et des flèches. <br>Pars de DÉBUT, puis suis les flèches : une branche peut aller sur le côté et un retour peut remonter. Chaque forme a un sens&nbsp;:</p>
   <ul class="rappel-algo-formes">
     <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><rect x="3" y="5" width="58" height="24" rx="12" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>L'ovale, ou terminal</b>&nbsp;: il commence (ou finit). <i>DÉBUT</i>.</span></li>
     <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><rect x="5" y="5" width="54" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Le rectangle</b>&nbsp;: il effectue un traitement interne. <i>Ajouter 1 à un compteur.</i></span></li>
-    <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><polygon points="32,2 61,17 32,32 3,17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><b>Le losange</b>&nbsp;: il pose une question, et il a toujours <b>deux sorties</b>, OUI et NON. <i>Fait-il nuit&nbsp;?</i></span></li>
+    <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><polygon points="32,2 61,17 32,32 3,17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><b>Le losange</b>&nbsp;: il pose une question, et il a toujours <b data-relief="v">deux sorties</b>, OUI et NON. <i>Fait-il nuit&nbsp;?</i></span></li>
     <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><path d="M15 5H61L49 29H3Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Le parallélogramme</b>&nbsp;: une donnée entre ou un ordre sort. <i>Lire le capteur, commander un voyant.</i></span></li>
-    <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><path d="M32 3 V24" stroke="currentColor" stroke-width="2.5"/><polygon points="25,21 32,32 39,21" fill="currentColor"/></svg><span><b>La flèche</b>&nbsp;: le sens de lecture. Une flèche qui remonte fait recommencer&nbsp;: c'est une <b>boucle</b>.</span></li>
+    <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><path d="M32 3 V24" stroke="currentColor" stroke-width="2.5"/><polygon points="25,21 32,32 39,21" fill="currentColor"/></svg><span><b>La flèche</b>&nbsp;: le sens de lecture. Une flèche qui remonte fait recommencer&nbsp;: c'est une <b data-relief="n" data-def="La flèche qui fait recommencer la lecture. En anglais : loop.">boucle</b>.</span></li>
   </ul>
   <p class="rappel-algo-mots">L'<b>algorithme</b> est la suite des étapes&nbsp;; l'<b>algorigramme</b>, son dessin&nbsp;; le <b>programme</b>, sa traduction dans un langage que la machine comprend, comme Python.</p>
 </aside>
@@ -3148,7 +3545,7 @@ else:
     print("VERT")</pre>
 <p>Le losange devient <code>if</code> ; la branche Oui correspond au bloc indenté sous <code>if</code>, la branche Non au bloc sous <code>else</code>. La console affiche un texte : elle simule la commande du voyant sans piloter une vraie LED. Un lancement représente une seule lecture ; l’indicateur réel répète ce cycle.</p></div></details>
 <p class="py-legende">🎨 Lis le code en couleurs&nbsp;: <span class="py-var">variables</span> · <span class="py-str">"textes"</span> · <span class="py-num">nombres</span> · <span class="py-kw">mots-clés</span> · <span class="py-op">=</span> et opérateurs</p>
-<div class="retenir"><strong>À retenir&nbsp;:</strong> SI + action&nbsp;; tester avec des cas concrets. L'algorigramme et le programme sont deux habits du même raisonnement.</div>
+<div class="retenir" data-relief-cache><strong>À retenir&nbsp;:</strong> SI + action&nbsp;; tester avec des cas concrets. L'<b data-relief="n" data-def="Un dessin qui montre, avec des formes et des flèches, l&#x27;ordre des étapes d&#x27;un algorithme : l&#x27;ovale (terminal) commence, le parallélogramme porte ce qui entre ou ce qui sort, le rectangle ce que la carte fait en elle-même, le losange pose une question à deux sorties, OUI et NON. Ici : DÉBUT, lire le capteur de place, la question « place occupée ? », puis la LED rouge ou verte.">algorigramme</b> et le programme sont deux habits du même raisonnement.</div>
 </div>
 </section>
 
@@ -3165,7 +3562,7 @@ else:
 </section>
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Tu valides ton prototype par des tests.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -3280,7 +3677,7 @@ FIN SI</pre>
 
 <section class="card">
 <h2>📝 Synthèse</h2>
-<p>Améliorer un objet = <b>imaginer (C7)</b> → <b>tester (C8)</b> → <b>règle SI (C9)</b>, à partir d’un besoin concret, dans la situation de Brooklyn. <br>Tu as d'abord <b>FAIT</b> (le simulateur de place). <br>Puis tu as <b>COMPRIS</b> (le capteur, la décision, l'actionneur, et leur dessin en algorigramme). <br>Enfin, tu as <b>TRANSFÉRÉ</b> la règle vers un casier de bibliothèque : le test est comparable, mais la couleur qui répond au besoin change. <br>Ce qui ne change pas d'un objet à l'autre s'appelle la <b>règle SI</b>&nbsp;: tu la retrouveras toute l'année sous d'autres habits (blocs, Python, algorigrammes).</p>
+<p>Améliorer un objet = <b>imaginer (C7)</b> → <b>tester (C8)</b> → <b>règle SI (C9)</b>, à partir d’un besoin concret, dans la situation de Brooklyn. <br>Tu as d'abord <b>FAIT</b> (le simulateur de place). <br>Puis tu as <b>COMPRIS</b> (le capteur, la décision, l'actionneur, et leur dessin en algorigramme). <br>Enfin, tu as <b>TRANSFÉRÉ</b> la règle vers un casier de bibliothèque : le test est comparable, mais la couleur qui répond au besoin change. <br>Ce qui ne change pas d'un objet à l'autre s'appelle la <b data-relief="n" data-def="Une question, et deux chemins. En anglais : if rule.">règle SI</b>&nbsp;: tu la retrouveras toute l'année sous d'autres habits (blocs, Python, algorigrammes).</p>
 </section>
 
 <section class="card" id="billetSortie">
@@ -3289,7 +3686,7 @@ FIN SI</pre>
   <br>Seul, sans aide&nbsp;: ce billet dit ce que tu sais faire.</p>
   <p>Devant le collège, le range-vélos a dix places.
   <br>Le matin, les élèves font le tour à vélo pour trouver une place libre, et ils arrivent en retard.
-  <br>Le surveillant voudrait qu'on voie <b>de loin</b> s'il reste au moins une place.</p>
+  <br>Le surveillant voudrait qu'on voie de loin s'il reste au moins une place.</p>
   <p><label for="bs_5e_C7_1_1"><b>1.</b> Propose deux solutions vraiment différentes, puis choisis-en une avec un critère.</label></p>
   <textarea id="bs_5e_C7_1_1" data-save rows="4"></textarea>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -3399,12 +3796,12 @@ voyant qu'il faut regarder de près ne sert à rien dans la foule.</p>
 
 <section class="card">
 <h2>🎲 Avant de dessiner ton support — le TP « Le dé »</h2>
-<p><b>Pour fabriquer le support</b> de l'indicateur, il faudra le <b>dessiner dans un logiciel de
-conception</b>. <br>On n'apprend pas un logiciel en même temps qu'on invente un objet : ce TP te fait
+<p><b>Pour fabriquer le support</b> de l'indicateur, il faudra le dessiner dans un logiciel de
+conception. <br>On n'apprend pas un logiciel en même temps qu'on invente un objet : ce TP te fait
 donc construire quelque chose de simple, un <b>dé de 50 mm</b>, du plan vide jusqu'à la pièce prête
 à imprimer.</p>
 <p>Soixante-neuf étapes, neuf paliers. <br>On commence par ranger et nommer son travail, on finit par
-colorer son dé. <br>Chaque étape dit <b>ce que tu dois voir</b> à l'écran — si tu ne le vois pas, tu ne
+colorer son dé. <br>Chaque étape dit ce que tu dois voir à l'écran — si tu ne le vois pas, tu ne
 continues pas. <br><b>Aucune question de cours</b> : on apprend l'outil ici, on évalue la notion
 ailleurs.</p>
 <p><a class="btn" href="../../atelier-cao/tp_5e_de_onshape.html">🎲 Ouvrir le TP « Le dé » (Onshape)</a></p>
@@ -3748,6 +4145,17 @@ function updateProg(){
 
 /* ══ Règle d'or n°26 — le billet d'entrée, sans note et hors progression ══ */
 if($("btnBillet")) $("btnBillet").addEventListener("click", () => {
+  const repondu = ["be_1", "be_2", "be_3"].filter(id => !!$(id).value).length;
+  if(repondu < 3){
+    const fb = $("fbBillet");
+    fb.className = "feedback show";
+    fb.textContent = repondu + " / 3 réponses saisies. Réponds à toutes les questions pour te situer ; « je ne sais pas encore » est une réponse utile.";
+    if(window.__exp && Object.prototype.hasOwnProperty.call(window.__exp, "billet")){
+      delete window.__exp.billet;
+      save();
+    }
+    return;
+  }
   const bon = [
     $("be_1").value.startsWith("un besoin"),
     $("be_2").value.startsWith("on l'essaie en suivant"),
@@ -3765,6 +4173,24 @@ if($("btnBillet")) $("btnBillet").addEventListener("click", () => {
   fb.textContent = m;
   window.__exp.billet = ok;
   save();
+});
+["be_1", "be_2", "be_3"].forEach(id => {
+  if($(id)) $(id).addEventListener("change", () => {
+    const fb = $("fbBillet");
+    fb.textContent = "";
+    fb.className = "feedback";
+    if(window.__exp && Object.prototype.hasOwnProperty.call(window.__exp, "billet")){
+      delete window.__exp.billet;
+      save();
+    }
+  });
+});
+window.addEventListener("load", () => {
+  if(window.__exp && Object.prototype.hasOwnProperty.call(window.__exp, "billet") &&
+     ["be_1", "be_2", "be_3"].some(id => !$(id).value)){
+    delete window.__exp.billet;
+    save();
+  }
 });
 
 /* ══ Règle d'or n°29 — mode essentiel ══ */

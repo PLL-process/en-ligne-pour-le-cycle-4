@@ -42,7 +42,7 @@ radio passe `_outils/eleve_qui_ne_lit_pas.py` (n°360, skill `eleve-qui-ne-lit-p
 Dans l'ordre :
 
 1. Titre `<h1>` et mission en une phrase (n°4, 24/07/2026).
-2. Barre d'outils : imprimer, effacer ma sauvegarde, mode essentiel (n°29, 08/08/2026).
+2. Barre d'outils : imprimer, « 🗑 Tout effacer » (ce nom-là, sur toutes les pages : n°322, point 5), mode essentiel (n°29, 08/08/2026).
 3. Ligne d'étiquettes sous le titre (niveau, codes, socle et CRCN, durée). Chaque étiquette a un `title` et un `aria-label`
    (n°44, 08/08/2026, maintenus par la n°298). Sur la page élève, le référentiel à découvert se limite à cette ligne ; juste
    dessous, un dépliant `details.referentiel-replie` **fermé** porte la copie de la carte de la synthèse professeur

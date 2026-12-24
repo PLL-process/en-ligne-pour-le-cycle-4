@@ -8,6 +8,7 @@ import subprocess as sp
 import sys
 import tempfile
 import wave
+from array import array
 from piper import PiperVoice, SynthesisConfig
 SCRIPT = [
     ("Ouvre Packet Tracer. Choisis File → New (Fichier → Nouveau).",
@@ -26,6 +27,33 @@ def run(*a, **k):
 def stamp(x):
     ms=round(x*1000)
     return f"{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02}.{ms%1000:03}"
+# Référence validée par Pascal le 23/12 : une seconde au point, pas aux virgules.
+def joindre_phrases(pcm, taux, cible=1.0, seuil=368):
+    """Complète les silences naturels en bord de phrase sans couper/accélérer la voix.
+    Les données PCM mono 16 bits restent intactes ; 368 ≈ -39 dBFS.
+    Une pause déjà suffisante est conservée.
+    """
+    def bords(data):
+        valeurs = array("h")
+        valeurs.frombytes(data)
+        if sys.byteorder != "little":
+            valeurs.byteswap()
+        debut = next((i for i, v in enumerate(valeurs) if abs(v) >= seuil), len(valeurs))
+        fin = next((i for i, v in enumerate(reversed(valeurs)) if abs(v) >= seuil), len(valeurs))
+        if debut == len(valeurs):
+            raise ValueError("Phrase sans signal audible")
+        return debut, fin
+    if not pcm:
+        return b""
+    sortie = bytearray(pcm[0])
+    for precedent, suivant in zip(pcm, pcm[1:]):
+        _, fin = bords(precedent)
+        debut, _ = bords(suivant)
+        manque = max(0, round(taux*cible)-fin-debut)
+        sortie.extend(bytes(manque*2))
+        sortie.extend(suivant)
+    return bytes(sortie)
+
 def main(model,sourcedir,out):
     out.mkdir(parents=True,exist_ok=True)
     spec=importlib.util.spec_from_file_location('original',sourcedir/'construire.py')
@@ -55,7 +83,7 @@ def main(model,sourcedir,out):
                     pcm.append(f.readframes(f.getnframes()))
             with wave.open(str(raw),'wb') as f:
                 f.setnchannels(1); f.setsampwidth(2); f.setframerate(taux)
-                f.writeframes(bytes(round(taux*.32)*2).join(pcm))
+                f.writeframes(joindre_phrases(pcm, taux))
             run('ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(raw),'-af',
                 'silenceremove=start_periods=1:start_duration=0.02:start_threshold=-52dB,areverse,silenceremove=start_periods=1:start_duration=0.02:start_threshold=-52dB,areverse,highpass=f=65,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000',
                 '-ac','1',str(net))

@@ -3104,6 +3104,402 @@ body.ms details.epingle{display:none!important}
 }
 @media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
+<!-- relief v3 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
+<style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,#050f24) !important;background: var(--text,#e4eaf5) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,#0a1b3d);color: var(--text,#e4eaf5);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,#173666);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
+<script>
+/*! relief.js — les mots en relief (skill mots-en-relief). SOURCE UNIQUE : posée dans les pages par
+   poser_relief.py, entre deux marqueurs. Ne pas la modifier dans une page.
+
+   Ce que fait ce script, et rien d'autre :
+     1. une notion (data-relief="n" avec data-def) se touche, se survole à la souris ou s'ouvre au clavier : sa
+        définition s'affiche près du mot ; une notion marquée data-relief-renvoi prend la définition de la même notion
+        ailleurs dans la page (un bloc écrit par un outil ne porte pas la définition : il renvoie) ;
+     2. un emplacement [data-relief-legende] reçoit la légende des formes que la page emploie ;
+     3. une zone [data-relief-cache] reçoit le bouton « Cacher les mots à retenir » (les notions deviennent des trous
+        que l'élève retrouve, puis touche pour vérifier).
+   Sans ce script, la page reste entière : les formes sont posées par la feuille de style seule.
+   Aucun réseau, aucun stockage, aucune dépendance ; fonctionne hors ligne et en file://. */
+(function () {
+  "use strict";
+  if (window.Relief) return;
+
+  var doc = document;
+  var NOTION = '[data-relief="n"]';
+  var NOTION_DEFINIE = '[data-relief="n"][data-def]';
+  var NOTION_OUVRABLE = NOTION_DEFINIE + ',[data-relief="n"][data-relief-renvoi]';
+  var SURVOL = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+  var COMMANDES = "a[href],button,label,summary,select,option,textarea,input";
+  var LEGENDE = [
+    ["n", "mot à retenir", "touche-le ou survole-le : sa définition s’ouvre"],
+    ["l", "donc", "un mot qui relie deux idées"],
+    ["v", "n’est pas", "attention, piège"],
+    ["c", "Compare", "ce que tu dois faire"]
+  ];
+  var fiche = null, parties = null, ouvertPar = null, popover = false, audio = null, attente = 0;
+  var parSurvol = false, minuterie = 0;
+
+  function cleDe(el) {
+    return (el.getAttribute("data-terme") || el.textContent).replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  /* la notion qui porte la définition : elle-même, ou la même notion ailleurs dans la page */
+  function sourceDe(el) {
+    if (el.hasAttribute("data-def")) return el;
+    if (!el.hasAttribute("data-relief-renvoi")) return null;
+    var cle = cleDe(el), liste = doc.querySelectorAll(NOTION_DEFINIE);
+    for (var i = 0; i < liste.length; i++) if (cleDe(liste[i]) === cle) return liste[i];
+    return null;
+  }
+  function annulerMinuterie() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = 0; }
+  }
+
+  function zoneEteinte(el) {
+    var z = el.closest("[data-relief-zone]");
+    return !!z && z.getAttribute("data-relief-zone") === "aucun";
+  }
+  function dansUneCommande(el) {
+    var c = el.parentElement && el.parentElement.closest(COMMANDES);
+    return !!c;
+  }
+  function estNatif(el) {
+    return el.tagName === "A" || el.tagName === "BUTTON";
+  }
+  function rendreTouchable(el) {
+    if (el.hasAttribute("data-relief-pret")) return;
+    el.setAttribute("data-relief-pret", "");
+    if (estNatif(el)) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+  }
+
+  /* ---------- 1. La définition au toucher ---------- */
+
+  function preparer(racine) {
+    var liste = racine.querySelectorAll ? racine.querySelectorAll(NOTION_OUVRABLE) : [];
+    for (var i = 0; i < liste.length; i++) {
+      var el = liste[i];
+      if (el.hasAttribute("data-relief-pret") || zoneEteinte(el) || dansUneCommande(el) || !sourceDe(el)) continue;
+      rendreTouchable(el);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function creer(nom, classe, texte) {
+    var el = doc.createElement(nom);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    return el;
+  }
+
+  function creerFiche() {
+    fiche = creer("div", "relief-fiche");
+    fiche.id = "relief-fiche";
+    fiche.setAttribute("role", "dialog");
+    fiche.setAttribute("tabindex", "-1");
+    parties = {
+      mot: creer("strong", "relief-fiche-mot"),
+      def: creer("p", "relief-fiche-def"),
+      ex: creer("p", "relief-fiche-ex"),
+      ecouter: creer("button", "relief-fiche-ecouter", "🔊 Écouter"),
+      fermer: creer("button", "relief-fiche-fermer", "✕")
+    };
+    parties.ecouter.type = "button";
+    parties.fermer.type = "button";
+    parties.fermer.setAttribute("aria-label", "Fermer la définition");
+    fiche.appendChild(parties.mot);
+    fiche.appendChild(parties.def);
+    fiche.appendChild(parties.ex);
+    fiche.appendChild(parties.ecouter);
+    fiche.appendChild(parties.fermer);
+    /* popover « manual » : la fiche passe au-dessus des barres fixes (mode mission), et c'est ce script qui décide
+       quand elle se ferme — un second toucher sur le même mot la referme au lieu de la rouvrir. */
+    popover = typeof fiche.showPopover === "function";
+    if (popover) fiche.setAttribute("popover", "manual");
+    parties.ecouter.addEventListener("click", ecouter);
+  }
+
+  function remplir(el) {
+    var source = sourceDe(el) || el;
+    var mot = el.getAttribute("data-terme") || source.getAttribute("data-terme") || el.textContent.replace(/\s+/g, " ").trim();
+    var ex = source.getAttribute("data-ex");
+    var son = source.getAttribute("data-audio");
+    parties.mot.textContent = mot;
+    parties.def.textContent = source.getAttribute("data-def");
+    parties.ex.textContent = "";
+    parties.ex.hidden = !ex;
+    if (ex) {
+      parties.ex.appendChild(creer("b", "", "Exemple : "));
+      parties.ex.appendChild(doc.createTextNode(ex));
+    }
+    parties.ecouter.hidden = !son;
+    parties.ecouter.setAttribute("data-src", son || "");
+    fiche.setAttribute("aria-label", "Définition : " + mot);
+  }
+
+  function ecouter() {
+    var src = parties.ecouter.getAttribute("data-src");
+    if (!src) return;
+    if (audio) { audio.pause(); audio = null; }
+    try {
+      audio = new Audio(src);
+      audio.addEventListener("error", function () { parties.ecouter.hidden = true; });
+      var lecture = audio.play();
+      if (lecture && lecture.catch) lecture.catch(function () { parties.ecouter.hidden = true; });
+    } catch (e) { parties.ecouter.hidden = true; }
+  }
+
+  function placer() {
+    attente = 0;
+    if (!ouvertPar || !fiche) return;
+    var r = ouvertPar.getBoundingClientRect();
+    var largeur = doc.documentElement.clientWidth, hauteur = window.innerHeight, marge = 8;
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > hauteur) { fermer(false); return; }
+    var fw = fiche.offsetWidth, fh = fiche.offsetHeight;
+    var x = Math.max(marge, Math.min(r.left, largeur - fw - marge));
+    var dessous = r.bottom + marge, dessus = r.top - fh - marge;
+    var y = (dessous + fh <= hauteur - marge || dessus < marge) ? dessous : dessus;
+    y = Math.max(marge, Math.min(y, hauteur - fh - marge));
+    fiche.style.left = Math.round(x) + "px";
+    fiche.style.top = Math.round(y) + "px";
+  }
+  function replacer() {
+    if (ouvertPar && !attente) attente = window.requestAnimationFrame(placer);
+  }
+
+  function ouvrir(el, auClavier) {
+    if (!fiche) creerFiche();
+    if (ouvertPar) fermer(false);
+    remplir(el);
+    /* dans un <dialog> ouvert en modal, le reste de la page est inerte : la fiche loge dans le dialogue */
+    var hote = el.closest("dialog[open]") || doc.body;
+    if (fiche.parentNode !== hote) hote.appendChild(fiche);
+    ouvertPar = el;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "true");
+    el.setAttribute("aria-controls", fiche.id);
+    fiche.classList.add("relief-ouverte");
+    if (popover) {
+      try { fiche.showPopover(); } catch (e) { popover = false; fiche.removeAttribute("popover"); }
+    }
+    placer();
+    if (auClavier) fiche.focus({ preventScroll: true });
+  }
+
+  function fermer(rendreLeFocus) {
+    annulerMinuterie();
+    if (!ouvertPar) return;
+    var el = ouvertPar;
+    ouvertPar = null;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "false");
+    if (audio) { audio.pause(); audio = null; }
+    fiche.classList.remove("relief-ouverte");
+    if (popover) { try { fiche.hidePopover(); } catch (e) { /* déjà fermée */ } }
+    if (rendreLeFocus && el.focus) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- 2. La légende ---------- */
+
+  function poserLegendes(racine) {
+    var places = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-legende]:not([data-relief-pret])") : [];
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      place.setAttribute("data-relief-pret", "");
+      var volet = creer("details", "relief-legende");
+      if (place.getAttribute("data-relief-legende") === "ouverte") volet.open = true;
+      volet.appendChild(creer("summary", "", "🔎 Les mots en relief"));
+      var liste = creer("ul");
+      for (var j = 0; j < LEGENDE.length; j++) {
+        var code = LEGENDE[j][0];
+        if (!doc.querySelector('[data-relief="' + code + '"]')) continue;
+        var ligne = creer("li");
+        var exemple = creer("span", "", LEGENDE[j][1]);
+        exemple.setAttribute("data-relief", code);
+        ligne.appendChild(exemple);
+        ligne.appendChild(creer("span", "", LEGENDE[j][2]));
+        liste.appendChild(ligne);
+      }
+      if (!liste.children.length) continue;
+      volet.appendChild(liste);
+      place.appendChild(volet);
+    }
+  }
+
+  /* ---------- 3. Les mots cachés ---------- */
+
+  function notionsDe(zone) {
+    return zone.querySelectorAll(NOTION);
+  }
+  function estCachee(el) {
+    return !!el.closest(".relief-masque") && !el.classList.contains("relief-revele");
+  }
+  function compter(zone) {
+    var mots = notionsDe(zone), trouves = 0;
+    for (var i = 0; i < mots.length; i++) if (mots[i].classList.contains("relief-revele")) trouves++;
+    var compte = zone.reliefBarre.querySelector(".relief-cache-compte");
+    if (!zone.classList.contains("relief-masque")) compte.textContent = "";
+    else if (trouves === mots.length) compte.textContent = "Tous les mots sont retrouvés : " + trouves + " sur " + mots.length + ".";
+    else compte.textContent = trouves + (trouves > 1 ? " mots retrouvés" : " mot retrouvé") + " sur " + mots.length;
+  }
+  function liberer(el) {
+    el.removeAttribute("aria-label");
+    if (el.hasAttribute("data-relief-prete")) {
+      el.removeAttribute("data-relief-prete");
+      el.removeAttribute("data-relief-pret");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("role");
+      if (el.hasAttribute("data-def") && el.parentNode) preparer(el.parentNode);
+    }
+  }
+  function basculer(zone) {
+    var cacher = !zone.classList.contains("relief-masque");
+    var mots = notionsDe(zone), barre = zone.reliefBarre;
+    if (ouvertPar) fermer(false);
+    zone.classList.toggle("relief-masque", cacher);
+    for (var i = 0; i < mots.length; i++) {
+      var el = mots[i];
+      el.classList.remove("relief-revele");
+      if (cacher) {
+        if (!el.hasAttribute("data-relief-pret") && !dansUneCommande(el)) {
+          rendreTouchable(el);
+          el.setAttribute("data-relief-prete", "");
+        }
+        el.setAttribute("aria-label", "mot caché");
+      } else liberer(el);
+    }
+    var bouton = barre.querySelector(".relief-cache-bouton");
+    bouton.textContent = cacher ? "👁 Montrer tous les mots" : "🙈 Cacher les mots à retenir";
+    bouton.setAttribute("aria-pressed", cacher ? "true" : "false");
+    barre.querySelector(".relief-cache-aide").hidden = !cacher;
+    compter(zone);
+  }
+  function reveler(el) {
+    var zone = el.closest(".relief-masque");
+    el.classList.add("relief-revele");
+    liberer(el);
+    if (zone && zone.reliefBarre) compter(zone);
+  }
+  function poserCaches(racine) {
+    var zones = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-cache]:not([data-relief-pret])") : [];
+    for (var i = 0; i < zones.length; i++) {
+      var zone = zones[i];
+      if (!notionsDe(zone).length || zoneEteinte(zone) || !zone.parentNode) continue;
+      zone.setAttribute("data-relief-pret", "");
+      var barre = creer("div", "relief-cache-barre");
+      var bouton = creer("button", "relief-cache-bouton", "🙈 Cacher les mots à retenir");
+      bouton.type = "button";
+      bouton.setAttribute("aria-pressed", "false");
+      var compte = creer("span", "relief-cache-compte");
+      compte.setAttribute("aria-live", "polite");
+      var aide = creer("p", "relief-cache-aide",
+        "Retrouve chaque mot dans ta tête, ou écris-le sur une feuille de brouillon. Puis touche le trou pour vérifier.");
+      aide.hidden = true;
+      barre.appendChild(bouton);
+      barre.appendChild(compte);
+      barre.appendChild(aide);
+      zone.parentNode.insertBefore(barre, zone);
+      zone.reliefBarre = barre;
+      bouton.addEventListener("click", basculer.bind(null, zone));
+    }
+  }
+
+  /* ---------- Écoutes : une seule de chaque, pour toute la page (un écran recopié par le mode mission marche aussi) ---------- */
+
+  doc.addEventListener("click", function (e) {
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    var notion = cible.closest(NOTION);
+    if (notion && estCachee(notion)) { e.preventDefault(); reveler(notion); return; }
+    if (fiche && fiche.contains(cible)) {
+      if (cible.closest(".relief-fiche-fermer")) fermer(true);
+      return;
+    }
+    if (notion && notion.hasAttribute("data-relief-pret") && !zoneEteinte(notion) && sourceDe(notion)) {
+      e.preventDefault(); /* un lien vers le lexique reste le repli sans script ; avec le script, la fiche suffit */
+      annulerMinuterie();
+      /* ouverte par le survol : le clic la garde ouverte (elle ne se fermera plus quand la souris s'éloigne) */
+      if (ouvertPar === notion && parSurvol) { parSurvol = false; return; }
+      if (ouvertPar === notion) fermer(false); else ouvrir(notion, false);
+      return;
+    }
+    if (ouvertPar) fermer(false);
+  });
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ouvertPar) { fermer(true); return; }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var cible = e.target;
+    if (!cible || !cible.matches || !cible.matches(NOTION) || estNatif(cible)) return;
+    if (estCachee(cible)) { e.preventDefault(); reveler(cible); return; }
+    if (!cible.hasAttribute("data-relief-pret") || !sourceDe(cible)) return;
+    e.preventDefault();
+    annulerMinuterie();
+    if (ouvertPar === cible && !parSurvol) fermer(true); else { ouvrir(cible, true); parSurvol = false; }
+  });
+
+  /* À la souris seulement (un écran tactile n'a pas de survol) : la définition s'ouvre quand le pointeur s'arrête sur
+     le mot, et se referme quand il le quitte — sauf s'il passe sur la fiche, ou si un clic l'a gardée ouverte. */
+  doc.addEventListener("mouseover", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    if (fiche && fiche.contains(cible)) { annulerMinuterie(); return; }
+    var notion = cible.closest(NOTION);
+    if (!notion || !notion.hasAttribute("data-relief-pret") || zoneEteinte(notion) || estCachee(notion) || !sourceDe(notion)) return;
+    annulerMinuterie();
+    if (ouvertPar === notion) return;
+    if (ouvertPar && !parSurvol) return; /* une fiche gardée ouverte par un clic ne se remplace pas au passage */
+    minuterie = setTimeout(function () {
+      minuterie = 0;
+      if (ouvertPar && !parSurvol) return;
+      ouvrir(notion, false);
+      parSurvol = true;
+    }, 180);
+  });
+  doc.addEventListener("mouseout", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target, vers = e.relatedTarget;
+    if (!cible || !cible.closest) return;
+    if (!cible.closest(NOTION) && !(fiche && fiche.contains(cible))) return;
+    if (vers && ((fiche && fiche.contains(vers)) || (ouvertPar && ouvertPar.contains(vers)))) return;
+    annulerMinuterie();
+    if (ouvertPar && parSurvol) minuterie = setTimeout(function () { minuterie = 0; if (parSurvol) fermer(false); }, 260);
+  });
+
+  window.addEventListener("scroll", replacer, true);
+  window.addEventListener("resize", replacer);
+
+  function appliquer(racine) {
+    racine = racine || doc;
+    preparer(racine);
+    poserLegendes(racine);
+    poserCaches(racine);
+  }
+
+  function demarrer() {
+    appliquer(doc);
+    /* ce qu'un autre script ajoute plus tard (écran de mission recopié, correction dépliée) est préparé à son tour */
+    if (window.MutationObserver && doc.body) {
+      new MutationObserver(function (lots) {
+        for (var i = 0; i < lots.length; i++) {
+          var ajouts = lots[i].addedNodes;
+          for (var j = 0; j < ajouts.length; j++) {
+            var noeud = ajouts[j];
+            if (noeud.nodeType !== 1 || noeud === fiche || (fiche && fiche.contains(noeud))) continue;
+            if (noeud.matches && noeud.matches(NOTION_DEFINIE)) preparer(noeud.parentNode || doc);
+            appliquer(noeud);
+          }
+        }
+      }).observe(doc.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.Relief = { version: "2", appliquer: appliquer, fermer: function () { fermer(false); } };
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+})();
+</script>
+<!-- relief : fin -->
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux séances</a>
@@ -3162,7 +3558,7 @@ body.ms details.epingle{display:none!important}
   <span class="badge code" title="Programme 2024 — 5e_C4.8 : Justifier la nécessité d'identifier les terminaux pour communiquer sur un réseau local (activité débranchée et vérification par un outil de simulation).">5e_C4.8</span>
   <span class="badge theme">Thème 2 · Structure, fonctionnement, comportement</span>
   <span class="badge socle" title="Domaines du socle commun travaillés : D2 Les méthodes et outils pour apprendre · D4 Les systèmes naturels et les systèmes techniques · D1 Les langages pour penser et communiquer.">Socle : D2 · D4 (+ D1)</span>
-  <span class="badge crcn" title="CRCN 5.1 Résoudre des problèmes techniques — niveau 2.&#10;Le cadre : « Résoudre des problèmes techniques pour garantir et rétablir le bon fonctionnement d’un environnement informatique. »&#10;Ici : tu provoques volontairement un doublon d’adresse, constates que la livraison échoue, puis rétablis la bonne adresse et le prouves par un ping.&#10;&#10;CRCN 2.3 Collaborer.&#10;Le cadre : « Collaborer dans un groupe pour réaliser un projet, co-produire des ressources, des connaissances, des données, et pour apprendre. »&#10;Ici : tu travailles en binôme, pilote et copilote à rôles tournants : vous construisez à deux un même réseau, vous vous relisez et vous vous corrigez.&#10;&#10;CRCN 5.2 Évoluer dans un environnement numérique.&#10;Le cadre : « Installer, configurer et enrichir un environnement numérique (matériels, outils, services) pour disposer d’un cadre adapté aux activités menées, à leur contexte d’exercice ou à des valeurs. »&#10;Ici : tu manipules Packet Tracer, guidé pas à pas : poser les composants, les relier, donner une adresse IP à chaque terminal."><abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> : 5.1 Résoudre des problèmes techniques (niv. 2) · 2.3 Collaborer · 5.2 Évoluer dans un environnement numérique</span>
+  <span class="badge crcn" title="CRCN 5.1 Résoudre des problèmes techniques — niveau 2.&#10;Le cadre : « Résoudre des problèmes techniques pour garantir et rétablir le bon fonctionnement d’un environnement informatique. »&#10;Ici : tu provoques volontairement un doublon d’adresse, constates que la livraison échoue, puis rétablis la bonne adresse et le prouves par un ping.&#10;&#10;CRCN 2.3 Collaborer.&#10;Le cadre : « Collaborer dans un groupe pour réaliser un projet, co-produire des ressources, des connaissances, des données, et pour apprendre. »&#10;Ici : si tu travailles à plusieurs, vous construisez un réseau commun, vous vous relisez et vous vous corrigez en choisissant votre organisation.&#10;&#10;CRCN 5.2 Évoluer dans un environnement numérique.&#10;Le cadre : « Installer, configurer et enrichir un environnement numérique (matériels, outils, services) pour disposer d’un cadre adapté aux activités menées, à leur contexte d’exercice ou à des valeurs. »&#10;Ici : tu manipules Packet Tracer, guidé pas à pas : poser les composants, les relier, donner une adresse IP à chaque terminal."><abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> : 5.1 Résoudre des problèmes techniques (niv. 2) · 2.3 Collaborer · 5.2 Évoluer dans un environnement numérique</span>
   <span class="badge duree">3 séances de 55 min</span>
 </div>
 <section class="card trois-lignes" id="trois-lignes">
@@ -3181,6 +3577,7 @@ body.ms details.epingle{display:none!important}
     <br>Après chaque exercice, compare avec la correction.</li>
   </ul>
 </section>
+<div data-relief-legende></div>
 <!-- n°298 amendée (07/11/2026) : le référentiel revient, replié, copie du bloc referentiel-eleve de la synthèse professeur -->
 <details class="referentiel-replie">
   <summary>📚 Le référentiel de l'atelier — en toutes lettres</summary>
@@ -3190,7 +3587,7 @@ body.ms details.epingle{display:none!important}
   <p><b>5e_C4.7</b> — «&nbsp;Identifier les composants qui constituent un réseau local (terminaux, commutateurs, liaisons filaires et sans fil (WiFi)) et sa topologie.&nbsp;» → <em>concevoir son schéma, le lire, puis construire le réseau dans Packet Tracer (act. <br>2-3).</em></p>
   <p><b>5e_C4.8</b> — «&nbsp;Justifier la nécessité d'identifier les terminaux pour communiquer sur un réseau local (activité débranchée et vérification par un outil de simulation).&nbsp;» → <em>jeu du facteur, adressage, preuves ping/Simulation et panne du doublon (act. <br>1, 4, 5).</em></p>
   <h4 aria-level="3">Socle commun — domaines et composantes mobilisés</h4>
-  <p><b>D2 — Les méthodes et outils pour apprendre</b>&nbsp;: composante «&nbsp;coopération et réalisation de projets&nbsp;» (binômes pilote/copilote à rôles tournants, jeu de rôles du facteur) et composante «&nbsp;outils numériques pour échanger et communiquer&nbsp;» (le simulateur, le fichier .pkt nommé et rangé).</p>
+  <p><b>D2 — Les méthodes et outils pour apprendre</b>&nbsp;: composante «&nbsp;coopération et réalisation de projets&nbsp;» (coopération si travail à plusieurs, jeu de rôles du facteur) et composante «&nbsp;outils numériques pour échanger et communiquer&nbsp;» (le simulateur, le fichier .pkt nommé et rangé).</p>
   <p><b>D4 — Les systèmes naturels et les systèmes techniques</b>&nbsp;: composante «&nbsp;conception, création, réalisation&nbsp;» (concevoir SON schéma puis le réaliser en simulation) et composante «&nbsp;démarches scientifiques&nbsp;» (hypothèse de départ, expérience du doublon, preuve par le ping).</p>
   <h4 aria-level="3">Et le domaine 1 du socle&nbsp;?</h4>
   <p>L'atelier mobilise aussi, en pratique, le <b>domaine 1 — Les langages
@@ -3201,9 +3598,7 @@ body.ms details.epingle{display:none!important}
 
   <h4 aria-level="3">CRCN (cadre de référence des compétences numériques)</h4>
   <p><b>5.1 — Résoudre des problèmes techniques</b>, niveau 2 visé — repère officiel&nbsp;: «&nbsp;Identifier des problèmes techniques liés à un environnement informatique.&nbsp;» → <em>provoquer, diagnostiquer puis réparer le doublon d'adresse (act. <br>5, cartouche complet dans l'activité)</em>. La compétence <b>5.2 — Évoluer dans un environnement numérique</b> est travaillée (manipulation guidée du simulateur) mais non évaluée.</p>
-  <p>S'y ajoute <b>2.3 — Collaborer</b>, travaillée tout au long de l'atelier par le binôme pilote/copilote à
-  rôles tournants et par le jeu du facteur&nbsp;: produire à deux un même réseau, se relire, se corriger. <br>Elle est travaillée, non évaluée ici — mais elle prépare directement l'atelier de 4e, où le diagnostic se
-  fait à deux.</p>
+  <p>S'y ajoute <b>2.3 — Collaborer</b>, travaillée si tu réalises l'atelier à plusieurs : produire un réseau commun, se relire, se corriger, notamment avec le jeu du facteur. Elle n'est pas évaluée ici ; le parcours individuel reste complet.</p>
   <p style="font-size:.9em"><b>Référence normative</b>&nbsp;: programme de technologie du cycle 4, BO n°9 du 29 février 2024. <br><b>Codification opérationnelle</b>&nbsp;: les codes <code>5e_C4.7</code> · <code>5e_C4.8</code> servent à ranger les séquences&nbsp;; ils ne viennent pas du programme officiel.</p>
 </div>
 </details>
@@ -3270,7 +3665,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   <div class="versions">
     <div class="version va"><h4 aria-level="3">🅰 Observation réelle</h4><p>Avec M. Firmin ou le professeur&nbsp;: observer les prises réseau murales de la salle, suivre un câble jusqu'au boîtier à prises multiples, repérer la borne WiFi au plafond. <br><b>Regarder seulement&nbsp;:</b> on ne touche JAMAIS au réseau du collège — c'est justement pour cela qu'on s'entraîne dans un simulateur.</p>
     <p style="font-size:.92em"><b>Variante matériel, si l'établissement le permet&nbsp;:</b> un TP sur un
-    <b>réseau ISOLÉ</b> — deux ordinateurs et un commutateur dédié, <em>non reliés au réseau pédagogique</em>,
+    <b data-relief="v">réseau ISOLÉ</b> — deux ordinateurs et un commutateur dédié, <em>non reliés au réseau pédagogique</em>,
     adresses 192.168.50.10 et 192.168.50.20, ping de l'un vers l'autre (le professeur autorise d'abord le ping dans le pare-feu), puis panne provoquée en donnant
     192.168.50.10 aux DEUX machines&nbsp;: l'ordinateur signale un conflit d'adresse, et 192.168.50.20 ne répond plus. <br>Le professeur fait les branchements au secteur&nbsp;; tu ne branches que les câbles réseau. <br>Rien n'est relié au réseau du collège.</p></div>
     <div class="version vb"><h4 aria-level="3">🅱 Simulation (le cœur de l'atelier)</h4><p>Construire le réseau complet dans <b>Cisco Packet Tracer 8.2</b>, poste par poste, câble par câble — puis le tester avec de vrais messages. <br>Toutes les captures de cette page viennent du vrai logiciel.</p></div>
@@ -3332,7 +3727,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <details class="aide1" id="capsule6e"><summary>🎒 Les mots de départ — 3 minutes</summary>
       <p><b>Communiquer</b>, entre deux appareils, ce n'est pas «&nbsp;se ressembler&nbsp;»&nbsp;: c'est
       <em>s'échanger des informations dans les deux sens</em>. <br>Ton téléphone <b>envoie</b> une photo et
-      <b>reçoit</b> une confirmation&nbsp;: il communique.</p>
+      reçoit une confirmation&nbsp;: il communique.</p>
       <p>Une <b>adresse</b>, c'est ce qui désigne <em>une seule</em> destination. <br>S'il y a deux «&nbsp;Léa&nbsp;»
       dans la classe et qu'on écrit juste «&nbsp;Léa&nbsp;» sur l'enveloppe, la livraison devient impossible. <br>C'est exactement le problème que tu vas résoudre dans cet atelier.</p>
       <p>Un <b>câble</b> transporte&nbsp;: soit de l'<b>énergie</b> (le fil électrique), soit de l'<b>information</b>
@@ -3352,34 +3747,23 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 <div class="activite">
   <header><span class="num">Activité 1</span><h3>Le facteur du réseau — on joue avant d'apprendre</h3>
 <!-- roles: 5e_C4-7 -->
-<section class="roles" id="roles-5e_C4-7" aria-label="Répartition des rôles dans le groupe">
-  <p class="roles-etiq">👥 Qui fait quoi — et quand on échange</p>
-  <p class="roles-intro">Deux rôles seulement, et <strong>on échange à la moitié du
-  temps</strong>. Un rôle est un tour, pas une étiquette.</p>
-  <ul>
-    <li><b>Le pilote</b> tient l'outil&nbsp;: le clavier et la souris, ou le matériel. Il exécute&nbsp;;
-      il ne décide pas seul.</li>
-    <li><b>Le vérificateur</b> relit tout avant qu'on le garde&nbsp;: les nombres, les unités, les symboles, les étiquettes.
-      <em>Il a le droit d'arrêter le groupe.</em></li>
-  </ul>
+<section class="roles" id="roles-5e_C4-7" aria-label="Organisation du travail, seul ou à plusieurs">
+  <p class="roles-etiq">👥 Seul ou à plusieurs : comment s'organiser</p>
+  <p class="roles-intro"><strong>Si tu travailles seul</strong>, lis chaque étape, réalise-la,
+  vérifie le résultat et garde une trace.</p>
+  <p class="roles-intro"><strong>Si tu travailles à plusieurs</strong>, organisez-vous librement
+  pour que chacun participe, manipule, comprenne et puisse expliquer le résultat.</p>
   <details>
-    <summary>Si tu travailles à trois ou à quatre</summary>
+    <summary>Exemple facultatif : répartir les tâches</summary>
     <ul>
-      <li><b>Le scribe</b> écrit la trace commune — et note aussi ce que le groupe n'a pas su faire.</li>
-      <li><b>Le porte-parole</b> explique à la classe. Il ne parle qu'avec ce que le scribe a écrit&nbsp;:
-        si la trace ne suffit pas, c'est la trace qu'il faut reprendre.</li>
+      <li><b>Manipuler</b> : réaliser les gestes sur le clavier, la souris ou le matériel.</li>
+      <li><b>Vérifier</b> : relire les nombres, les unités, les symboles et les étiquettes.</li>
+      <li><b>Garder une trace</b> : noter les résultats et les difficultés.</li>
+      <li><b>Expliquer</b> : justifier les choix et les résultats.</li>
     </ul>
+    <p class="roles-note">Choisissez les tâches et le moment de les partager ou de les échanger.
+    Le but est que chacun apprenne, non de remplir un tableau de rôles.</p>
   </details>
-  <table>
-    <thead><tr><th>Rôle</th><th>1<sup>re</sup> moitié</th><th>2<sup>e</sup> moitié</th></tr></thead>
-    <tbody>
-      <tr><th>Pilote</th><td class="vide"></td><td class="vide"></td></tr>
-      <tr><th>Vérificateur</th><td class="vide"></td><td class="vide"></td></tr>
-    </tbody>
-  </table>
-  <p class="roles-note">À recopier à chaque séance. <br>Si personne ne change de rôle, c'est
-  toujours le même qui apprend à tenir le clavier — et ce n'est pas celui qui en avait le
-  plus besoin.</p>
 </section>
 <!-- /roles: 5e_C4-7 --><span class="duree">⏱ ≈ 20 min</span></header>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
@@ -3657,7 +4041,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 <div class="seance-panel" id="seance2" role="tabpanel" aria-labelledby="tab-s2">
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Un message part dans le réseau local de la salle.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -3694,14 +4078,14 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <li><b>Sortir.</b> Le fichier <code>.pkt</code> est ton rendu. Ajoutes-y une capture d'écran de la topologie si le compte rendu la demande.</li>
   </ol>
   <details class="film-gestes" id="film-gestes-pt">
-    <summary>🎬 Les quatre gestes en film (environ 33 secondes, avec la voix)</summary>
+    <summary>🎬 Les quatre gestes en film (environ 36 secondes, avec la voix)</summary>
     <figure style="margin:8px 0">
       <video controls playsinline preload="none" width="960" height="540" style="max-width:100%;height:auto"
         poster="Films/gestes_packet_tracer.jpg"
-        aria-label="Film d’environ 33 secondes, avec une narration française et les sous-titres, sur de vraies captures de Packet Tracer : le menu File et la ligne New ; la ligne Save As ; la fenêtre d'enregistrement avec le nom 5E-RESEAU-PRENOM-NOM et le bouton Enregistrer ; la ligne Save avec Ctrl+S ; la barre de titre qui montre le fichier .pkt.">
+        aria-label="Film d’environ 36 secondes, avec une narration française et les sous-titres, sur de vraies captures de Packet Tracer : le menu File et la ligne New ; la ligne Save As ; la fenêtre d'enregistrement avec le nom 5E-RESEAU-PRENOM-NOM et le bouton Enregistrer ; la ligne Save avec Ctrl+S ; la barre de titre qui montre le fichier .pkt.">
         <source src="Films/gestes_packet_tracer.mp4" type="video/mp4">
         <source src="Films/gestes_packet_tracer.webm" type="video/webm">
-        <track kind="captions" srclang="fr" label="Français" default src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMTYwIC0tPiAwMDowMDowNC4yNDAKT3V2cmUgUGFja2V0IFRyYWNlci4gRGFucyBsZSBtZW51IEZpY2hpZXIsIGNob2lzaXMgTm91dmVhdS4KCjAwOjAwOjA1LjYxOCAtLT4gMDA6MDA6MTAuOTE0CkTDqHMgbGUgZMOpYnV0LCBjaG9pc2lzIEVucmVnaXN0cmVyIHNvdXMuIFR1IHJldHJvdXZlcmFzIHRvbiB0cmF2YWlsIHBsdXMgZmFjaWxlbWVudC4KCjAwOjAwOjEyLjQxMCAtLT4gMDA6MDA6MTcuMzMxClBvdXIgbGUgbm9tIGR1IGZpY2hpZXIsIHN1aXMgbGUgbW9kw6hsZSBkb25uw6kgZW4gY2xhc3NlLiBQdWlzIGNsaXF1ZSBzdXIgRW5yZWdpc3RyZXIuCgowMDowMDoxOS4zMjcgLS0+IDAwOjAwOjI0LjY4OApTYXV2ZWdhcmRlIHLDqWd1bGnDqHJlbWVudC4gTWFpbnRpZW5zIGxhIHRvdWNoZSBDb250csO0bGUgZXQgYXBwdWllIHN1ciBsYSBsZXR0cmUgUy4KCjAwOjAwOjI2LjE2MCAtLT4gMDA6MDA6MzEuODcwClF1YW5kIHR1IGFzIGZpbmksIHJlbmRzIHRvbiBmaWNoaWVyLiBTb24gbm9tIHNlIHRlcm1pbmUgcGFyIDogLnBrdC4K">
+        <track kind="captions" srclang="fr" label="Français" default src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMTYwIC0tPiAwMDowMDowNC42OTgKT3V2cmUgUGFja2V0IFRyYWNlci4gRGFucyBsZSBtZW51IEZpY2hpZXIsIGNob2lzaXMgTm91dmVhdS4KCjAwOjAwOjA2LjA3NiAtLT4gMDA6MDA6MTEuODcyCkTDqHMgbGUgZMOpYnV0LCBjaG9pc2lzIEVucmVnaXN0cmVyIHNvdXMuIFR1IHJldHJvdXZlcmFzIHRvbiB0cmF2YWlsIHBsdXMgZmFjaWxlbWVudC4KCjAwOjAwOjEzLjM2OCAtLT4gMDA6MDA6MTguNzg5ClBvdXIgbGUgbm9tIGR1IGZpY2hpZXIsIHN1aXMgbGUgbW9kw6hsZSBkb25uw6kgZW4gY2xhc3NlLiBQdWlzIGNsaXF1ZSBzdXIgRW5yZWdpc3RyZXIuCgowMDowMDoyMC43ODUgLS0+IDAwOjAwOjI2LjUyMQpTYXV2ZWdhcmRlIHLDqWd1bGnDqHJlbWVudC4gTWFpbnRpZW5zIGxhIHRvdWNoZSBDb250csO0bGUgZXQgYXBwdWllIHN1ciBsYSBsZXR0cmUgUy4KCjAwOjAwOjI3Ljk5MyAtLT4gMDA6MDA6MzMuOTk1ClF1YW5kIHR1IGFzIGZpbmksIHJlbmRzIHRvbiBmaWNoaWVyLiBTb24gbm9tIHNlIHRlcm1pbmUgcGFyIDogLnBrdC4K">
       </video>
       <figcaption style="font-size:.85em">Vraies captures de Packet Tracer 8.2.0&nbsp;; voix de synthèse Piper «&nbsp;fr_FR-siwis-medium&nbsp;» (base SIWIS, Université d'Édimbourg, CC&nbsp;BY&nbsp;4.0).</figcaption>
     </figure>
@@ -3714,9 +4098,9 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <div><b>Compétence&nbsp;:</b> 5e_C4.7 — Identifier les composants qui constituent un réseau local (terminaux, commutateurs, liaisons filaires et sans fil (WiFi)) et sa topologie.</div>
     <div><b>Production&nbsp;:</b> ton fichier <b>reseau_5X_NOM_Prenom.pkt</b> + 4 relevés faits DANS le logiciel.</div>
     <div><b>Ressources&nbsp;:</b> Cisco Packet Tracer 8.2 (un poste pour deux) — guide A→H ci-dessous, capture par capture.</div>
-    <details class="socle-replie" style="grid-column:1/-1"><summary>Le socle commun travaillé</summary><p>D2 «&nbsp;coopération et réalisation de projets&nbsp;» — binôme pilote/copilote à rôles tournants, protocole suivi pas à pas · D4 «&nbsp;conception, création, réalisation&nbsp;» — réaliser SON schéma en simulation.</p></details>
+    <details class="socle-replie" style="grid-column:1/-1"><summary>Le socle commun travaillé</summary><p>D2 «&nbsp;coopération et réalisation de projets&nbsp;» — coopération si travail à plusieurs, protocole suivi pas à pas · D4 «&nbsp;conception, création, réalisation&nbsp;» — réaliser SON schéma en simulation.</p></details>
   </div></details>
-  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ce4c7a54da8" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne&nbsp;:</b> suivre le guide étape par étape, à deux&nbsp;: l'un manipule («&nbsp;pilote&nbsp;»), l'autre lit le guide à voix haute («&nbsp;copilote&nbsp;») — échanger les rôles à l'étape E. Les questions 🔎 se répondent en OBSERVANT ton écran&nbsp;: elles prouvent que tu as vraiment fait la manipulation.
+  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2a8cedfedb" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne&nbsp;:</b> Suis le guide étape par étape, seul ou à plusieurs. Lis chaque étape, réalise-la, puis vérifie son résultat. À plusieurs, organisez-vous pour que chacun participe et comprenne les manipulations. Les questions 🔎 se répondent en OBSERVANT ton écran&nbsp;: elles prouvent que tu as vraiment fait la manipulation.
   <br>🖊 <b>Important — c'est TON schéma qui se construit&nbsp;:</b> poser les appareils selon le plan que tu as conçu à
   l'activité 2 (ton commutateur au centre, tes terminaux autour). Le guide t'enseigne les GESTES du logiciel, capture
   par capture, comme une recette — la disposition, elle, reste la tienne.</div>
@@ -3779,7 +4163,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     </fieldset>
   </div>
 
-  <h4>🧭 Étape E — Poser le point d'accès et nommer le réseau WiFi (échange des rôles&nbsp;!)</h4>
+  <h4>🧭 Étape E — Poser le point d'accès et nommer le réseau WiFi</h4>
   <p>Catégorie <b>Network Devices</b> → sous-famille <b>Wireless Devices</b> (l'icône ondes)&nbsp;: glisser un
   <b>AP-PT</b> en haut à droite. <br>Le relier au commutateur&nbsp;: câble droit, du <b>Port 0</b> du point d'accès vers
   <b>FastEthernet0/3</b> de Switch0. <br>Puis cliquer sur le point d'accès → onglet <b>Config</b> → <b>Port 1</b> →
@@ -3885,7 +4269,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 <div class="seance-panel" id="seance3" role="tabpanel" aria-labelledby="tab-s3">
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Dans Packet Tracer, tu relies un ordinateur au commutateur.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -3917,7 +4301,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <div><b>Ressources&nbsp;:</b> la capture «&nbsp;IP Configuration&nbsp;» et l'analogie de la rue, ci-dessous.</div>
     <details class="socle-replie" style="grid-column:1/-1"><summary>Le socle commun travaillé</summary><p>D4 — paramétrer un composant d'un système technique (adresse d'un terminal) · D2 «&nbsp;outils numériques&nbsp;» — utiliser méthodiquement une fenêtre de configuration.</p></details>
   </div></details>
-  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2f288be4a6" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne&nbsp;:</b> ouvre ton fichier .pkt de la séance 2. <br>Observe d'abord l'image de la rue (sous la capture). <br>Puis, dans
+  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2f288be4a6" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne&nbsp;:</b> <b data-relief="c">ouvre</b> ton fichier .pkt de la séance 2. <br><b data-relief="c">Observe</b> d'abord l'image de la rue (sous la capture). <br>Puis, dans
   Packet Tracer, ouvre chaque terminal&nbsp;: onglet <b>Desktop</b> → <b>IP Configuration</b> → coche <b>Static</b> →
   tape l'adresse de la table. <br>Fais les cinq, puis réponds.</div>
 <!-- demonstration-394 « methode-adresse-ip » : début (poser.py, donnée demonstrations_*.json) -->
@@ -4208,14 +4592,14 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   </div>
   </details>
   <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c05cc2a8f5e" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne — trois preuves à rapporter&nbsp;:</b>
-  <br>① <b>Le ping.</b> Dans Packet Tracer, ouvre PC0 → Desktop → <b>Command Prompt</b>. <br>Tape
+  <br>① <b>Le ping.</b> Dans Packet Tracer, ouvre PC0 → Desktop → <b>Command Prompt</b>. <br><b data-relief="c">Tape</b>
   <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.10.20</span> et lis la réponse. <br>Recommence vers le smartphone&nbsp;:
-  <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.10.50</span>. <br>Compare les temps.
-  <br>② <b>L'enveloppe.</b> Passe en mode <b>Simulation</b> (en bas à droite). <br>Clique sur <b>Show All/None</b>, puis <b>Edit Filters</b>, et coche seulement <b>ICMP</b> (les messages du ping). <br>Prends l'outil enveloppe
-  «&nbsp;Add Simple PDU&nbsp;», clique sur PC0 puis sur PC1, et avance pas à pas avec ⏭ <b>Capture/Forward</b>. <br>Observe où l'enveloppe s'arrête.
-  <br>③ <b>La panne interdite.</b> Reviens en mode <b>Realtime</b>. <br>Donne à la tablette l'adresse de PC1 (192.168.10.20). <br>Puis refais le ping vers .20.
+  <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.10.50</span>. <br><b data-relief="c">Compare</b> les temps.
+  <br>② <b>L'enveloppe.</b> Passe en mode <b>Simulation</b> (en bas à droite). <br><b data-relief="c">Clique</b> sur <b>Show All/None</b>, puis <b>Edit Filters</b>, et coche seulement <b>ICMP</b> (les messages du ping). <br>Prends l'outil enveloppe
+  «&nbsp;Add Simple PDU&nbsp;», clique sur PC0 puis sur PC1, et avance pas à pas avec ⏭ <b>Capture/Forward</b>. <br><b data-relief="c">Observe</b> où l'enveloppe s'arrête.
+  <br>③ <b>La panne interdite.</b> Reviens en mode <b>Realtime</b>. <br><b data-relief="c">Donne</b> à la tablette l'adresse de PC1 (192.168.10.20). <br>Puis refais le ping vers .20.
   <br>Attention&nbsp;: tu peux encore lire «&nbsp;Reply from 192.168.10.20&nbsp;». Mais qui a répondu, PC1 ou la tablette&nbsp;? L'adresse ne permet plus de le savoir.
-  <br>Remets ensuite 192.168.10.40 à la tablette. <br>Utilise aussi le mini-simulateur ci-dessous pour rejouer la panne sans risque.</div>
+  <br><b data-relief="c">Remets</b> ensuite 192.168.10.40 à la tablette. <br>Utilise aussi le mini-simulateur ci-dessous pour rejouer la panne sans risque.</div>
 <!-- demonstration-394 « methode-ping » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="methode" id="methode-ping" data-logiciel="Packet Tracer" aria-label="La méthode pas à pas : Preuve ① — faire un ping et lire la réponse">
 <p class="methode-titre">🖱 Preuve ① — faire un ping et lire la réponse</p>
@@ -4255,7 +4639,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   <div class="retenir warn"><b>⚠ Premier ping&nbsp;: ne panique pas.</b> Le tout premier essai peut afficher
   un ou deux «&nbsp;<span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">Request timed out</span>&nbsp;» avant que
   les réponses arrivent&nbsp;: le réseau est en train d'apprendre les correspondances entre les adresses.
-  <b>Relance le même ping une deuxième fois</b> avant de conclure à une panne. Ça nous est arrivé pendant
+  <b data-relief="c">Relance</b> le même ping une deuxième fois avant de conclure à une panne. Ça nous est arrivé pendant
   notre propre session — et ça arrivera en salle info.</div>
 
   <div class="exo" id="miniSimBloc">
@@ -4429,7 +4813,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <ul class="refus"><li>Pas «&nbsp;les enveloppes doivent être de la bonne couleur&nbsp;» : la couleur de l&#x27;enveloppe ne compte pas : seule l&#x27;adresse désigne le destinataire.</li><li>Pas «&nbsp;il faut éteindre les appareils pendant la nuit&nbsp;» : éteindre la nuit ne change rien à la règle des adresses.</li></ul>
   </details>
   <div class="erreurs"><b>⚠ Erreurs fréquentes&nbsp;:</b> lancer le ping AVANT d'avoir mis les adresses (Request timed out garanti)&nbsp;; oublier de REMETTRE la bonne adresse après la panne interdite&nbsp;; confondre «&nbsp;Reply from&nbsp;» (réponse) et «&nbsp;Request timed out&nbsp;» (pas de réponse).</div>
-  <div class="retenir"><b>📌 À retenir&nbsp;:</b> le <b>ping</b> est le test de livraison du réseau&nbsp;: une réponse «&nbsp;Reply from&nbsp;» prouve l'aller-retour. En mode <b>Simulation</b>, l'enveloppe montre le trajet réel&nbsp;: terminal → commutateur → terminal. Avec un <b>doublon d'adresse</b>, on ne sait plus qui reçoit — l'adresse unique n'est pas une politesse, c'est une nécessité.</div>
+  <div class="retenir"><b>📌 À retenir&nbsp;:</b> le <b>ping</b> est le test de livraison du réseau&nbsp;: une réponse «&nbsp;Reply from&nbsp;» prouve l'aller-retour. En mode <b>Simulation</b>, l'enveloppe montre le trajet réel&nbsp;: terminal → commutateur → terminal. Avec un <b>doublon d'adresse</b>, on <strong data-relief="v">ne sait plus</strong> qui reçoit — l'adresse unique n'est pas une politesse, c'est une nécessité.</div>
   <p><b>🔎 Retour à l'enquête&nbsp;:</b> si l'imprimante et un autre appareil ont la même adresse, un document peut partir au mauvais endroit. <br>M. Firmin doit donc vérifier que l'adresse de l'imprimante est unique.</p>
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 5 bonnes réponses + les DEUX expériences du mini-simulateur réellement faites.</div>
 </div>

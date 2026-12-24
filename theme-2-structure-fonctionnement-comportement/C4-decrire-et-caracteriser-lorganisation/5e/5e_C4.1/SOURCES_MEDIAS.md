@@ -91,45 +91,19 @@ Copie, octet pour octet, de `theme-2-structure-fonctionnement-comportement/C5-id
 - **Les mots** viennent de la séquence (son FAST, ses chaînes, son simulateur : 80 lux, 10 lux, environ 5 s) ; aucune dimension n'est donnée
   (« pas à l'échelle » sur la fiche).
 
-## Le lampadaire en 3D, du jour à la nuit (03/12/2026, Blender)
+## Le lampadaire en 3D, du jour à la nuit (03/12/2026, Blender) : il n'en reste qu'une image
 
-Décision de Pascal du 03/12/2026 (« 1 et 2 oui » : le lampadaire intelligent, prochain objet en 3D). **Création
-originale**, engendrée par script : `_generation/film_lampadaire/generer.py` construit le lampadaire de zéro dans
-**Blender 5.1.1** (moteur **Cycles**, sur la carte graphique du poste de Pascal, dans un Blender lancé en
-arrière-plan), avec l'outillage commun `_ressources-communes/blender-atelier/` ; `habiller.py` pose la loupe et les
-pastilles (`composer.py`, Pillow, ffmpeg) ; `assembler.sh` (ffmpeg) tire les fichiers légers. Aucun fichier `.blend`,
-aucun modèle, aucune texture ni image venus d'ailleurs ; aucun son. Auteur : écosystème Pascal/Claude (Fable), licence du
-dépôt **CC BY-NC-SA 4.0** (règle d'or n°321). Blender (GPL) n'est pas dans le dépôt : ses images ne portent pas sa licence.
-
-Le lampadaire suit la figure « pièce par pièce » (même place pour chaque pièce, mêmes numéros, mêmes mots, n°348) et
-les couleurs du schéma annoté (n°120) : panneau `#ffb454`, LED `#ffd66b`, capteur de luminosité `#61dafb`, détecteur
-`#c68ef2`, batterie `#ff7b88`, carte en vert. Le film raconte ce que dit la situation de la séquence : le jour, le
-soleil sur le panneau ; la nuit, la LED en veille ; quelqu'un passe, pleine puissance. C'est un **modèle simplifié, pas
-une photo** : le soleil et ses rayons sont dessinés, le passant est une silhouette, une journée passe en quelques
-secondes ; la page l'écrit.
+Le film muet de 8 s, ses versions ralenties et son affiche ont quitté le site le 24/12/2026, remplacés par le film réaliste
+« Comment ça marche ? » (ligne `lampadaire_fonctionnement` du tableau ci-dessous) : on y voyait le jour, la nuit et le passant,
+mais ni le trajet de l'énergie, ni l'ordre de la carte. Ses scripts restent, `_generation/film_lampadaire/` (`generer.py`, Blender 5.1.1,
+moteur Cycles ; `habiller.py` ; `assembler.sh`) : ils fabriquent l'image qui sert encore.
 
 | Fichier | Ce que c'est |
 |---|---|
-| `Films/lampadaire_3d.mp4` · `.webm` | film muet de 10,3 s (ralenti ×1,3 le 20/12/2026), 960 × 676, 24 images/s : le lampadaire entier, du jour à la nuit, puis, dans un rond, le coffret ouvert ; H.264 (386,8 Ko) et VP9 de secours (331,1 Ko) |
-| `Images/lampadaire_3d.jpg` | la dernière image du film (l'image complète, n°176), JPEG, 76,5 Ko : son affiche, et ce qui reste sous « mouvement réduit » |
+| `Images/lampadaire_3d_sans_numeros.jpg` | le lampadaire entier, la nuit, le coffret ouvert dans un rond, sans pastille ; JPEG, 54,3 Ko ; **création originale**, licence du dépôt **CC BY-NC-SA 4.0** (règle d'or n°321). Montrée par la page d'exemple de `_outils/schema_a_completer/`, par aucune séquence |
 
-- **À l'écran** : activité 1, entre le schéma annoté et la figure à manipuler. L'élève lance le film ; il se joue une fois
-  et s'arrête sur l'image complète (n°175, n°176). Rien n'est demandé avant « Lancer » (`preload="none"`).
-- **À l'impression** : le bloc est caché ; le schéma annoté et la fiche A4 de la figure suffisent (la séquence garde ses
-  six pages).
-- **Non vérifié** : la lecture du film sur les postes du collège, sous Safari et sur tablette (seul Chromium a tourné) ;
-  sa clarté pour un élève.
-
-**La version sans numéros** (04/12/2026) : `Films/lampadaire_3d_sans_numeros.mp4` · `.webm` (H.264 340,1 Ko, VP9
-296,1 Ko) et `Images/lampadaire_3d_sans_numeros.jpg` (54,3 Ko) — les mêmes rendus, la même loupe, aucune pastille
-(`bash assembler.sh RENDUS TRAVAIL --sans-numeros`). Elle est posée, sans copie, dans `5e_C5.1` (activité 1 : un
-lampadaire qui marche, à comparer avec le lampadaire n°3) et `5e_C6.1` (activité 3 : le lampadaire que commande le
-programme), où les numéros de la figure n'ont pas cours. Aucune page de ce lot ne l'affiche.
-
-**Les captures de comparaison** de la PR, dans `_generation/film_lampadaire/captures/` : `avant-390-activite1.png`
-(l'activité 1 telle que `main` l'affichait, du schéma annoté vers le bas) et `apres-390-activite1.png` (la même zone,
-avec le bloc du film), à 390 px. Captures du navigateur de ce lot (Chromium), 03/12/2026, 256 couleurs, CC0. Aucune
-page élève ne les affiche.
+**Les captures de comparaison** du 03/12/2026, dans `_generation/film_lampadaire/captures/` : `avant-390-activite1.png` et
+`apres-390-activite1.png`, à 390 px (Chromium, 256 couleurs, CC0). Aucune page élève ne les affiche.
 
 ## Deux dessins pour le billet de sortie et la sonnette (05/12/2026, passe n°378)
 
@@ -159,12 +133,11 @@ Inc. ». Le SVG d'avant est archivé dans `_archive-anciennes-versions/C4-decrir
 
 | Fichier | Ce qu'il montre | Provenance | Droits |
 |---|---|---|---|
-| `Films/lampadaire_3d_narre.mp4` · `.webm` · `.fr.vtt` | Le film « du jour à la nuit » (le rendu Blender de `lampadaire_3d`, de 8 s, ralenti ×2 par ffmpeg avec interpolation de mouvement, dernière image tenue), 21,5 s, puis ralenti encore ×1,3 le 20/12/2026 (27,9 s), avec la voix des quatre temps et ses sous-titres | Image : modèle et rendu Blender originaux de ce dépôt (`_generation/film_lampadaire/`). Voix : Piper « fr_FR-siwis-medium », générateur `_generation/voix_film_lampadaire/`, phrases posées sur le film par ffmpeg | Image CC0 de ce dépôt ; voix entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0. Prises du 11/12/2026 (étape 2 reprise le 20/12), validées à l'oreille par Pascal le 20/12/2026.  Phrase 3 refaite le 22/12/2026 (la carte décide, pas le détecteur) : à écouter. |
-| `Films/lampadaire_2d_narre.mp4` · `.webm` · `.fr.vtt` ; `Images/lampadaire_2d.jpg` (affiche = dernière image, n°176) | Le même film « du jour à la nuit » dessiné en 2D, 33,6 s, 960 × 676, 30 images/s, avec la voix des quatre temps et ses sous-titres (H.264 + AAC ; VP9 + Opus de secours) ; numéros touchables (n°392) | Image : dessin original de ce dépôt avec Manim Community (licence MIT), script `_generation/film_lampadaire_2d/lampadaire_manim.py`. Voix : les mêmes prises Piper « fr_FR-siwis-medium » que le film en 3D (`Audio/film_lampadaire_phrase1..4`), posées par ffmpeg | Image CC0 de ce dépôt ; voix entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0. Prises validées à l'oreille par Pascal le 20/12/2026.  Phrase 3 refaite le 22/12/2026 (la carte décide, pas le détecteur) : à écouter. |
-| `Films/lampadaire_3d_sans_numeros_narre.mp4` · `.webm` · `.fr.vtt` | Le film « du jour à la nuit » sans pastilles (montré par 5e_C5.1 et 5e_C6.1), qui parle : le rendu Blender d'origine ralenti ×2,6 avec interpolation, dernière image d'origine tenue 7 s ; 27,6 s ; les quatre phrases du film narré, aux mêmes instants | Image : rendu Blender original de ce dépôt. Voix : `Audio/film_lampadaire_phrase1..4`, posée par `_outils/film_narre/narrer.py` | Image CC0 de ce dépôt ; voix CC BY 4.0 (SIWIS) ; prises validées par Pascal le 20/12/2026.  Phrase 3 refaite le 22/12/2026 (la carte décide, pas le détecteur) : à écouter. |
-| `Audio/film_lampadaire_phrase1…4` | Les quatre phrases du film, une par temps (secours et réécoute) | Idem | Idem |
-| `Films/composants_pieces.mp4` · `.webm` · `.fr.vtt` ; `Images/composants_pieces.jpg` (affiche = dernière image, n°176) | Le film « pièce par pièce » de l'objet 3D : l'image fixe de la vue 3D (`Images/composants_3d_affiche.png`), recadrée ; un anneau entoure chaque pièce à son tour, le bandeau et la voix disent son numéro et son nom ; numéros touchables (n°392) | Montage original de ce dépôt avec Manim Community (licence MIT), `_outils/film_2d/piece_par_piece.py` et `objets.py` ; voix Piper « fr_FR-siwis-medium », `_generation/voix_objet3d_composants/` | Image CC0 de ce dépôt ; voix entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0 ; prises du 20/12/2026, validées par Pascal (consigne du 20/12/2026, 10 h 16). |
-| `Films/lampadaire_pieces.mp4` · `.webm` · `.fr.vtt` ; `Images/lampadaire_pieces.jpg` (affiche = dernière image, n°176) | Le film « pièce par pièce » de l'objet 3D : l'image fixe de la vue 3D (`Images/lampadaire_3d_affiche.png`), recadrée ; un anneau entoure chaque pièce à son tour, le bandeau et la voix disent son numéro et son nom ; numéros touchables (n°392) | Montage original de ce dépôt avec Manim Community (licence MIT), `_outils/film_2d/piece_par_piece.py` et `objets.py` ; voix Piper « fr_FR-siwis-medium », `_generation/voix_objet3d_lampadaire/` | Image CC0 de ce dépôt ; voix entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0 ; prises du 20/12/2026, validées par Pascal (consigne du 20/12/2026, 10 h 16). |
+| `Films/lampadaire_2d_narre.mp4` · `.webm` · `.fr.vtt` ; `Images/lampadaire_2d.jpg` (affiche = dernière image, n°176) | Le même film « du jour à la nuit » dessiné en 2D, 33,6 s, 960 × 676, 30 images/s, avec la voix des quatre temps et ses sous-titres (H.264 + AAC ; VP9 + Opus de secours) ; numéros touchables (n°392) | Image : dessin original de ce dépôt avec Manim Community (licence MIT), script `_generation/film_lampadaire_2d/lampadaire_manim.py`. Voix : Piper « fr_FR-siwis-medium » (`Audio/film_lampadaire_phrase1..4`, `_generation/voix_film_lampadaire/`), posées par ffmpeg | Image CC0 de ce dépôt ; voix entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0. Prises validées à l'oreille par Pascal le 20/12/2026.  Phrase 3 refaite le 22/12/2026 (la carte décide, pas le détecteur) : à écouter. |
+| `Audio/film_lampadaire_phrase1…4` | Les quatre phrases du film en 2D, une par temps (secours et réécoute) | Idem | Idem |
+| `Films/composants_fonctionnement.webm` · `.mp4` · `.fr.vtt` ; `Images/composants_fonctionnement.jpg` (affiche = dernière image, n°176) ; `Images/composants_fonctionnement_bande.jpg` (la bande d'images) | Le film « Comment ça marche ? » : le soir tombe sur une maquette de rue ; la photorésistance laisse passer moins de courant, la carte électronique le sait, envoie du courant, la résistance le limite, et la LED s'allume. Voix, bruits de l'objet, mots sous le film, arrêt « Que va-t-il se passer ? » ; numéros touchables (n°392) | Création originale de ce dépôt : modèle, mouvements et caméra écrits en code (`_outils/film_3d/films/composants/`), mis en scène avec three.js 0.180.0 (licence MIT, absent de la page), images calculées avec Blender Cycles ; photographiés, CC0 (Poly Haven, ambientCG) : lieu « Large Corridor », bois « Wood 027 » (liens et auteurs : `_outils/film_3d/SOURCES_MEDIAS.md`) ; bruits calculés (`_outils/film_3d/bruitage.py`), aucun son emprunté ; voix de synthèse « Nicolas » (ElevenLabs, par vidIQ), choisie par Pascal le 23/12/2026 | Images et bruits : CC0, comme les images du dépôt ; voix : fabriquée pour ce site avec le compte vidIQ de Pascal, dont les conditions en permettent la publication sans crédit obligatoire |
+| `Films/lampadaire_fonctionnement.webm` · `.mp4` · `.fr.vtt` ; `Images/lampadaire_fonctionnement.jpg` (affiche = dernière image, n°176) ; `Images/lampadaire_fonctionnement_bande.jpg` (la bande d'images) | Le film « Comment ça marche ? » : un lampadaire solaire se charge au soleil ; l'énergie descend dans le mât jusqu'à la batterie ; la nuit, les LED brillent à peine, puis fort quand un passant traverse les zones du détecteur. Voix, bruits de l'objet, mots sous le film, arrêt « Que va-t-il se passer ? » ; numéros touchables (n°392) | Création originale de ce dépôt : modèle, mouvements et caméra écrits en code (`_outils/film_3d/films/lampadaire/`), mis en scène avec three.js 0.180.0 (licence MIT, absent de la page), images calculées avec Blender Cycles ; photographiés, CC0 (Poly Haven, ambientCG) : lieu « Abandoned Tank Farm 02 », nuit « Moonless Golf », herbe « Grass 004 » ; personne MakeHuman (CC0), gestes captés par l'université Carnegie-Mellon (CMU) (liens et auteurs : `_outils/film_3d/SOURCES_MEDIAS.md`) ; bruits calculés (`_outils/film_3d/bruitage.py`), aucun son emprunté ; voix de synthèse « Victoria » (ElevenLabs, par vidIQ), choisie par Pascal le 23/12/2026 | Images et bruits : CC0, comme les images du dépôt ; voix : fabriquée pour ce site avec le compte vidIQ de Pascal, dont les conditions en permettent la publication sans crédit obligatoire |
+| `Films/lampadaire_sans_fonctionnement.webm` · `.mp4` · `.fr.vtt` ; `Images/lampadaire_sans_fonctionnement.jpg` (affiche = dernière image, n°176) ; `Images/lampadaire_sans_fonctionnement_bande.jpg` (la bande d'images) | Le film « Comment ça marche ? » : un lampadaire solaire se charge au soleil ; l'énergie descend dans le mât jusqu'à la batterie ; la nuit, les LED brillent à peine, puis fort quand un passant traverse les zones du détecteur. Voix, bruits de l'objet, mots sous le film, arrêt « Que va-t-il se passer ? » ; numéros touchables (n°392) | Création originale de ce dépôt : modèle, mouvements et caméra écrits en code (`_outils/film_3d/films/lampadaire_sans/`), mis en scène avec three.js 0.180.0 (licence MIT, absent de la page), images calculées avec Blender Cycles ; photographiés, CC0 (Poly Haven, ambientCG) : lieu « Abandoned Tank Farm 02 », nuit « Moonless Golf », herbe « Grass 004 » (liens et auteurs : `_outils/film_3d/SOURCES_MEDIAS.md`) ; bruits calculés (`_outils/film_3d/bruitage.py`), aucun son emprunté ; voix de synthèse « Victoria » (ElevenLabs, par vidIQ), choisie par Pascal le 23/12/2026 | Images et bruits : CC0, comme les images du dépôt ; voix : fabriquée pour ce site avec le compte vidIQ de Pascal, dont les conditions en permettent la publication sans crédit obligatoire |
 
 ## Captures partagées (22/12/2026, règle n°394)
 
@@ -174,3 +147,13 @@ La méthode Packet Tracer de la page reprend, par lien, des captures de 5e_C4.7 
 |---|---|---|---|
 | `../../5e/5e_C4.7/Images/pt_onglets_appareil_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2 : les onglets d'un appareil ; sans retouche ; sans arrière-plan : fenêtre de réglage du logiciel, pas le réseau dessiné (n°389, point 2) | méthode guidée de la page | interface © Cisco Systems, Inc. |
 | `../../5e/5e_C4.7/Images/pt_ping_pc1_cable_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2 : un ping réussi depuis PC0 ; sans retouche ; sans arrière-plan : fenêtre de réglage du logiciel, pas le réseau dessiné (n°389, point 2) | méthode guidée de la page | interface © Cisco Systems, Inc. |
+
+## L'objet 3D à tourner, refait en rendu réaliste (24/12/2026)
+
+Demande de Pascal du 24/12/2026 : « les modèles 3D devraient être réalistes et ultra premium […] c'est valable pour les autres animations en 3D ». Le modèle
+Blender d'avant et ses deux images (`.png`) ont quitté le site ; ils restent dans l'historique git.
+
+| Fichier | Ce que c'est | Provenance | Licence |
+|---|---|---|---|
+| `Images/lampadaire_3d_modele.js` (le modèle, 3,3 Mo, chargé au clic seulement) ; `Images/lampadaire_3d_affiche.webp` · `lampadaire_3d_affiche_etroite.webp` (l'image fixe, large et étroite) | Lampadaire solaire : panneau, tête à LED, détecteur, bras, mât, coffret ; la coupe ouvre le coffret (batterie, régulateur, carte, interrupteur commandé), le mât et la tête. Le mât est raccourci, la page le dit | Création originale de ce dépôt : pièces dessinées en code (`_outils/objet3d/objets/lampadaire/objet.js`), d'après le film `_outils/film_3d/films/lampadaire/` ; sans marque ni logo ; lumière calculée d'avance (`_outils/objet3d/realiste/`) ; vue three.js 0.187.0 (licence MIT, `_ressources-communes/objet3d/`) | CC0, comme les images du dépôt |
+| `Images/composants_3d_modele.js` (le modèle, 2,4 Mo, chargé au clic seulement) ; `Images/composants_3d_affiche.webp` · `composants_3d_affiche_etroite.webp` (l'image fixe, large et étroite) | Quatre composants agrandis sur une planche : LED, résistance à couche, photorésistance, carte électronique ; la coupe montre la puce, la couche en spirale, la piste sensible, les pistes de cuivre | Création originale de ce dépôt : pièces dessinées en code (`_outils/objet3d/objets/composants/objet.js`), d'après le film `_outils/film_3d/films/composants/` ; sans marque ni logo ; lumière calculée d'avance (`_outils/objet3d/realiste/`) ; vue three.js 0.187.0 (licence MIT, `_ressources-communes/objet3d/`) ; photographié, CC0 : bois « Wood 027 » (ambientCG) (lien et auteur : `_outils/film_3d/SOURCES_MEDIAS.md`) | CC0, comme les images du dépôt |

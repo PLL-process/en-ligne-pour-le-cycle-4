@@ -1,0 +1,159 @@
+{
+ "objet": "jardin",
+ "titre": "Comment le jardin s'arrose tout seul",
+ "page": "theme-3-creation-conception-realisation-innovations/C9-concevoir-ecrire-tester-et-mettre-au-point/4e/4e_C9.1/sequence_4e_C9_jardin-programme.html",
+ "id": "vue-jardin-3d",
+ "lenteur": 1.28,
+ "tempo": 0.86,
+ "decor": {
+  "env": "abandoned_tank_farm_02_2k.hdr",
+  "tourne": 40,
+  "force": 1.0,
+  "plafond": 3.0,
+  "soleil": {
+   "film": true,
+   "gain": 1.8,
+   "angle": 0.9
+  },
+  "sol": {
+   "tex": "ambientcg512",
+   "nom": "grass",
+   "taille": 5.0,
+   "rug": [
+    0.6,
+    1.0
+   ],
+   "relief": 1.0,
+   "plan": 160
+  },
+  "echelle": 0.5,
+  "diaph": 0.03,
+  "expo": 1.05,
+  "contraste": 1.2,
+  "sature": 1.25
+ },
+ "duree": 37.113,
+ "resume": "la terre du bac sèche ; la sonde renseigne la carte, qui commande un relais ; la lame du relais se ferme, la pompe pousse l'eau jusqu'au bac, puis la lame se relève et l'eau s'arrête",
+ "etapes": [
+  {
+   "titre": "La terre a séché",
+   "phrases": [
+    0,
+    0
+   ],
+   "image": 3.9
+  },
+  {
+   "titre": "La sonde surveille",
+   "phrases": [
+    1,
+    1
+   ],
+   "image": 8.0
+  },
+  {
+   "titre": "La carte compare",
+   "phrases": [
+    2,
+    2
+   ],
+   "image": 13.0
+  },
+  {
+   "titre": "Clac ! Circuit fermé",
+   "phrases": [
+    3,
+    4
+   ],
+   "image": 19.6
+  },
+  {
+   "titre": "L'eau arrive",
+   "phrases": [
+    5,
+    5
+   ],
+   "image": 28.6
+  },
+  {
+   "titre": "L'eau s'arrête",
+   "phrases": [
+    6,
+    6
+   ],
+   "image": 33.4
+  }
+ ],
+ "question": {
+  "apres": 3,
+  "q": "L'aimant attire la lame. Elle va toucher le contact.",
+  "c": [
+   "La sonde s'arrête",
+   "La pompe démarre",
+   "Le bac se vide"
+  ],
+  "bon": 1,
+  "fin": [
+   4,
+   "b",
+   0.6
+  ],
+  "dit": "La lame ferme le circuit : la pompe démarre."
+ },
+ "phrases": [
+  {
+   "dit": "La terre a séché, et personne n'est là. Qui va l'arroser ?",
+   "cale": [
+    "terre",
+    1.0
+   ],
+   "creneau": [
+    1.2,
+    4.137
+   ]
+  },
+  {
+   "dit": "La sonde surveille l'humidité, et renseigne la carte.",
+   "creneau": [
+    5.237,
+    8.453
+   ]
+  },
+  {
+   "dit": "La carte compare avec le seuil : trop sec !",
+   "creneau": [
+    9.553,
+    12.665
+   ]
+  },
+  {
+   "dit": "Un signal part vers le relais. Sa bobine devient un aimant : elle attire la lame.",
+   "creneau": [
+    13.765,
+    18.687
+   ]
+  },
+  {
+   "dit": "Clac ! La lame ferme le circuit. La pompe démarre.",
+   "creneau": [
+    19.037,
+    22.695
+   ]
+  },
+  {
+   "dit": "Elle pousse l'eau du réservoir dans le tuyau, jusqu'au bac. La terre boit.",
+   "creneau": [
+    23.895,
+    28.295
+   ]
+  },
+  {
+   "dit": "Assez humide ! La lame se relève, l'eau s'arrête.",
+   "creneau": [
+    30.495,
+    34.013
+   ]
+  }
+ ],
+ "note": "Modèle simplifié, temps raccourci. Quand la carte coupe le signal, la bobine n'attire plus : un ressort relève la lame. Ici, la carte ne regarde que l'humidité ; ton programme regardera aussi l'heure."
+}

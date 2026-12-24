@@ -21,7 +21,7 @@ import sys
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "_outils" / "film_reperes"))
-from detecter import pastilles, pastilles_o3d  # noqa: E402
+from detecter import disque, pastilles, pastilles_film3d, pastilles_o3d  # noqa: E402
 
 
 def main():
@@ -31,8 +31,8 @@ def main():
         if "_archive" in page.parts:
             continue
         html = page.read_text(encoding="utf-8")
-        sources = [(m.group(1), pastilles_o3d if m.group(1).endswith("_pieces.jpg") else pastilles)
-                   for m in re.finditer(r"<video\b[^>]*\bposter=\"([^\"]+)\"", html)]   # « pièce par pièce » : pastilles d'objet 3D
+        sources = [(m.group(1), pastilles_o3d if m.group(1).endswith("_pieces.jpg") else pastilles_film3d if m.group(1).endswith("_fonctionnement.jpg") else pastilles)
+                   for m in re.finditer(r"<video\b[^>]*\bposter=\"([^\"]+)\"", html)]
         for f in re.finditer(r"<figure\b[^>]*data-o3d-modele=.*?</figure>", html, re.S):
             sources += [(s, pastilles_o3d) for s in re.findall(r"(?:src|srcset)=\"([^\"]+\.(?:png|jpe?g|webp))\"", f.group(0))]
         for src, trouver in sources:
@@ -48,7 +48,7 @@ def main():
                 for n, x, y in D[affiche.name]["reperes"]:
                     if n in D[affiche.name].get("estompes", []):
                         continue
-                    if not p or min((x - a) ** 2 + (y - b) ** 2 for a, b in p) > 144:
+                    if (not p or min((x - a) ** 2 + (y - b) ** 2 for a, b in p) > 144) and not disque(affiche, x, y):
                         refus.append(("R3", affiche, "repère %d (%d, %d) hors de toute pastille" % (n, x, y)))
     r = subprocess.run([sys.executable, str(RACINE / "_outils/film_reperes/poser.py"), "--verifier"],
                        capture_output=True, text=True)

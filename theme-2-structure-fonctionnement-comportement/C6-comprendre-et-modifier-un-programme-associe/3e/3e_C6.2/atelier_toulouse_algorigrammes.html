@@ -1665,7 +1665,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </div></header>
 <main class="frame">
  <noscript><p class="scriptless">Active JavaScript pour faire fonctionner le jumeau. Le corrigé d’origine reste disponible par le lien en bas de page.</p></noscript>
- <p class="saved-note" data-note="poste-partage" style="font-size:.9em;margin:10px 0 14px;line-height:1.5">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: tes algorigrammes restent dans ce navigateur ; un autre élève qui ouvre cette page sur la même session les verra.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;» (les neuf situations).<br><button class="btn ghost" id="btnEffacer" type="button" title="Effacer de ce navigateur les algorigrammes des neuf situations. Un second clic te sera demandé.">🗑 Effacer ma sauvegarde</button></p><style>@media print{[data-note="poste-partage"]{display:none}}</style>
+ <p class="saved-note" data-note="poste-partage" style="font-size:.9em;margin:10px 0 14px;line-height:1.5">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: tes algorigrammes restent dans ce navigateur ; un autre élève qui ouvre cette page sur la même session les verra.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;» (les neuf situations).<br><button class="btn ghost" id="btnEffacer" type="button" title="Effacer de ce navigateur les algorigrammes des neuf situations. Un second clic te sera demandé.">🗑 Tout effacer</button></p><style>@media print{[data-note="poste-partage"]{display:none}}</style>
+ <section id="atelier-toulouse" aria-labelledby="titre-atelier-toulouse">
+  <h2 id="titre-atelier-toulouse" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Atelier interactif : neuf situations</h2>
  <nav class="controls" aria-label="Choisir le travail">
   <div><label class="label" for="case">Situation</label><select id="case"></select></div>
   <div><span class="label">Sens de travail</span><div class="row"><button id="mode-graph" type="button" aria-pressed="true">Tableau → Schéma</button><button id="mode-table" type="button" aria-pressed="false">Schéma → Tableau</button></div></div>
@@ -1686,6 +1688,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
  <p class="feedback" id="feedback" role="status" hidden></p>
  <details class="hints"><summary>Un indice, puis la démarche</summary><p id="hint"></p><p>Cherche la première étape, puis suis « Puis → » dans le tableau, ou la flèche sur le schéma. Pour chaque question, annonce à voix basse « Oui » ou « Non », puis suis une seule flèche. Compare ta prédiction à l’état affiché. Change une seule réponse et refais le même essai.</p></details>
  <p class="print-only">Prédis deux résultats, dont un cas limite. Justifie-les en écrivant les réponses Oui/Non suivies et la commande finale.</p>
+ </section>
  <section class="card" id="bonus">
  <style>#bonus fieldset.choix{border:1px solid currentColor;border-radius:10px;padding:10px 12px;margin:12px 0}#bonus fieldset.choix legend{float:left;width:100%;padding:0 0 6px;font-weight:600}#bonus fieldset.choix legend+*{clear:left}#bonus .option{display:block;margin:6px 0;line-height:1.4}#bonus .label{display:block;margin:12px 0 6px;font-weight:600}#bonus textarea{font-size:16px}</style>
   <h2>🎁 Bonus (facultatif — hors parcours obligatoire)</h2>
@@ -1938,7 +1941,7 @@ C.push({id:'distance-securite',title:'Distance : vert ou rouge ?',theme:'distanc
 <script id="engine">(()=>{'use strict';
 const fallbacks={
  input:[{id:'ignore-input',label:'Ne pas actualiser la lecture',kind:'input',run:()=>{}}],
- test:[{id:'force-yes',label:'Emprunter toujours Oui',kind:'test',run:()=>true},{id:'force-no',label:'Emprunter toujours Non',kind:'test',run:()=>false}],
+ test:[{id:'force-yes',label:'1 = 1 ?',kind:'test',run:()=>true},{id:'force-no',label:'1 = 0 ?',kind:'test',run:()=>false}],
  action:[{id:'no-action',label:'Ne donner aucune commande',kind:'action',run:()=>{}}],
  wait:[15,30,1,60].map(sec=>({id:'wait-'+sec,label:'Temporiser '+sec+' s',kind:'wait',seconds:sec}))
 };

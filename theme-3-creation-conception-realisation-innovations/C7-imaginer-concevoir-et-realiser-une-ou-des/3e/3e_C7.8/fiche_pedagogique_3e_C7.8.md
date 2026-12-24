@@ -93,8 +93,7 @@ l'administre.
 * **🅰 avec le matériel** — deux cartes, un vrai réseau, le moniteur série pour lire les trames.
 * **🅱 avec le banc de la page** — hors ligne, sans installation. Seule voie qui permette de
   **couper le lien** pour voir ce que l'objet devient.
-* **🅲 sans écran (débranché)** — deux élèves jouent les deux objets, une feuille pliée fait le
-  message, le professeur intercepte.
+* **🅲 sans écran (débranché)** — À plusieurs, deux élèves représentent les objets et le professeur peut intercepter le message. Seul, pose deux cartes nommées (un objet par carte), fais circuler un papier-message puis teste la perte en gardant ce message de côté.
 
 ## 7. Ce que ce lot ne fait pas
 
@@ -102,7 +101,7 @@ l'administre.
 * **Le routage et l'adressage ne sont ni travaillés ni évalués ici.** Ils le sont par 3e_C4.7 et 3e_C4.8, et ce lot s'appuie dessus sans les refaire.
 * **La synchronisation des horloges est laissée en défi bonus.** La règle de fraîcheur suppose deux horloges à peu près justes ; le lot le dit, et n'entre pas dans le mécanisme.
 * **L'accusé de réception n'est pas traité en activité** — seulement en défi. Un lot complet sur la fiabilité de transport serait un autre lot.
-* **Le vérificateur ne lit pas la règle rédigée** de l'activité 2 : il compte des caractères. La relecture par le binôme reste nécessaire.
+* **Le vérificateur ne lit pas la règle rédigée** de l'activité 2 : il compte des caractères. Relire la règle avec les critères de réussite est nécessaire ; solliciter un camarade si disponible.
 
 ## 8. Prolongements
 

@@ -10,7 +10,8 @@ poser_roles.py — pose le bloc « qui fait quoi, et quand on échange » là o�
 
 Pourquoi cet outil existe
 -------------------------
-Règle n°166 : un travail de groupe sans rôles nommés laisse toujours le même élève tenir
+La règle d’or n°396 garantit un parcours autonome ou collaboratif.
+Un travail de groupe sans participation de chacun peut laisser toujours le même élève tenir
 le clavier — et c'est celui qui en avait le moins besoin qui apprend à s'en servir. Le
 dépôt nommait le travail de groupe dans sept séquences du Thème 1 et ne nommait de rôle
 dans AUCUNE (vérifié : zéro occurrence de « rapporteur », « porte-parole », « gardien du
@@ -21,12 +22,9 @@ Deux décisions de conception
 1. **Le bloc ne se pose que là où le groupe est nommé.** Ajouter des rôles à une séquence
    qui se fait seul serait du bruit — et un dispositif qui ne sert à rien apprend à ne
    plus lire les dispositifs.
-2. **Deux rôles, pas quatre.** Le dépôt dit « à deux » bien plus souvent que « en
-   groupe ». Quatre rôles pour deux élèves, c'est une consigne qu'on n'applique pas. Les
-   deux autres sont dans un repli, pour les groupes de trois ou quatre.
-
-Et l'échange se fait **à la moitié de la séance**, pas d'une séance à l'autre : le tort
-qu'on veut corriger se produit en une heure.
+2. **Une consigne utilisable seul ; des exemples facultatifs à plusieurs.**
+   Les élèves organisent librement les tâches, sans tableau imposé. La participation
+   et la compréhension de chacun demeurent essentielles.
 
 Le 24/10/2026, le bloc a perdu son « vous » (règle d'or n°302 : le dépôt tutoie). Pour
 reposer un bloc déjà en place après une retouche du gabarit, appeler `poser(page)` sur
@@ -77,34 +75,23 @@ CSS = """<style id="roles-css">
 """
 
 BLOC = """<!-- roles: {cle} -->
-<section class="roles" id="roles-{cle}" aria-label="Répartition des rôles dans le groupe">
-  <p class="roles-etiq">👥 Qui fait quoi — et quand on échange</p>
-  <p class="roles-intro">Deux rôles seulement, et <strong>on échange à la moitié du
-  temps</strong>. Un rôle est un tour, pas une étiquette.</p>
-  <ul>
-    <li><b>Le pilote</b> tient l'outil&nbsp;: le clavier et la souris, ou le matériel. Il exécute&nbsp;;
-      il ne décide pas seul.</li>
-    <li><b>Le vérificateur</b> relit tout avant qu'on le garde&nbsp;: les nombres, les unités, les symboles, les étiquettes.
-      <em>Il a le droit d'arrêter le groupe.</em></li>
-  </ul>
+<section class="roles" id="roles-{cle}" aria-label="Organisation du travail, seul ou à plusieurs">
+  <p class="roles-etiq">👥 Seul ou à plusieurs : comment s'organiser</p>
+  <p class="roles-intro"><strong>Si tu travailles seul</strong>, lis chaque étape, réalise-la,
+  vérifie le résultat et garde une trace.</p>
+  <p class="roles-intro"><strong>Si tu travailles à plusieurs</strong>, organisez-vous librement
+  pour que chacun participe, manipule, comprenne et puisse expliquer le résultat.</p>
   <details>
-    <summary>Si tu travailles à trois ou à quatre</summary>
+    <summary>Exemple facultatif : répartir les tâches</summary>
     <ul>
-      <li><b>Le scribe</b> écrit la trace commune — et note aussi ce que le groupe n'a pas su faire.</li>
-      <li><b>Le porte-parole</b> explique à la classe. Il ne parle qu'avec ce que le scribe a écrit&nbsp;:
-        si la trace ne suffit pas, c'est la trace qu'il faut reprendre.</li>
+      <li><b>Manipuler</b> : réaliser les gestes sur le clavier, la souris ou le matériel.</li>
+      <li><b>Vérifier</b> : relire les nombres, les unités, les symboles et les étiquettes.</li>
+      <li><b>Garder une trace</b> : noter les résultats et les difficultés.</li>
+      <li><b>Expliquer</b> : justifier les choix et les résultats.</li>
     </ul>
+    <p class="roles-note">Choisissez les tâches et le moment de les partager ou de les échanger.
+    Le but est que chacun apprenne, non de remplir un tableau de rôles.</p>
   </details>
-  <table>
-    <thead><tr><th>Rôle</th><th>1<sup>re</sup> moitié</th><th>2<sup>e</sup> moitié</th></tr></thead>
-    <tbody>
-      <tr><th>Pilote</th><td class="vide"></td><td class="vide"></td></tr>
-      <tr><th>Vérificateur</th><td class="vide"></td><td class="vide"></td></tr>
-    </tbody>
-  </table>
-  <p class="roles-note">À recopier à chaque séance. Si personne ne change de rôle, c'est
-  toujours le même qui apprend à tenir le clavier — et ce n'est pas celui qui en avait le
-  plus besoin.</p>
 </section>
 <!-- /roles: {cle} -->"""
 

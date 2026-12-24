@@ -362,3 +362,49 @@ Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — « Comment le jardin s'arrose tout seul », film réaliste (n°397)
+
+- Banc commun des films : **35 / 35**, à 1 366 et 390 px (question, bande d'images, mots, dernière image = affiche).
+- `node tests_4e_C9.mjs` : **170 / 170** (il était rouge depuis le 22/12 : il touchait l'étiquette avant la case ; il suit
+  maintenant le geste de l'élève). Règle 311 34 / 34, vue 3D 35 / 35.
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la vague
+
+Demande de Pascal du 24/12/2026 (« maintenant »). Geste `vague` de `_outils/relief/proposer_relief.py` : il pose seulement ce
+qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par l'outil).
+
+- **Posé** : 18 notion(s) — algorigramme, boucle, broche, cas nominal, constante, distribuer, entrée, exécuter, jeu d'essais, maillon, mise au point, plage horaire, programme, relais, réinvestir, terminal ; 4 vigilance(s) ; 0 lien(s) logique(s) ; 17 verbe(s) de consigne ; 7 encadré(s) « À retenir » à mots cachés ; une légende repliée sous la carte « Avant de commencer ».
+- **Reste à juger à la main** : 95 gras d'insistance dans le fil du texte ; les vigilances hors des « À retenir ».
+- **Vérifié** : `controle_relief.py --strict` sans écart nouveau ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+**Un geste à la main, en plus de la vague** : dans la consigne de l'activité 3, « <u>avant</u> de toucher au banc » était
+souligné — la seule mise en relief par soulignement du site, que le contrôle refusait (R11). Le mot dit le piège (écrire
+l'attendu après avoir vu le résultat) : il est codé en vigilance, `<strong data-relief="v">avant</strong>`. Le texte ne change pas.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **368 gras dans le fil du texte.** 341 gardés, dont 157 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **25 retirés** (le mot reste, la balise part) : « écris », « Elles ne comptent pas dans ta progression… », « Le jardin du collège a soif —… », « quelqu'un doit décider », « Ce jardin pourrait être celui de ton… », « valeurs de départ », « mêmes », « mêmes », « hors connexion », « toutes tes manipulations sont tracées », « ton », « compare », « ET vit à l'intérieur du losange », « rien à réécrire », « dessin qui montre l'ordre des étapes d'un… », « est », « son écran affiche », « et », « dans l'atelier », « interrupteur que la carte actionne toute seule », « re-tester dans les mêmes conditions », « en vrai », « en dessin », « re-tester dans les mêmes conditions », « réfutation de chaque mauvaise réponse ».
+- **2 relief(s) codé(s)**, à leur place ou à la place d'une phrase en gras : 2 vigilances (« aucun bloc FIN », « deux sorties »).
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 24/12/2026 — L'objet 3D à tourner, en rendu réaliste (n°397)
+
+- `python3 tests_objet3d_jardin.py` : **68/68**, à 1 280 et 390 px : modèle dans ses limites de poids, rien de chargé avant le clic, page ouverte sans réseau, numéros, « Interroge-moi », zoom, retour, impression, sans WebGL.
+- Au téléphone (390 px), l'objet et les films prennent maintenant 352 px de large, quels que soient les cadres autour d'eux.
+
+Non exécuté : une vraie carte graphique, les postes du collège, un vrai téléphone, Firefox, Safari ; l'essai en classe.

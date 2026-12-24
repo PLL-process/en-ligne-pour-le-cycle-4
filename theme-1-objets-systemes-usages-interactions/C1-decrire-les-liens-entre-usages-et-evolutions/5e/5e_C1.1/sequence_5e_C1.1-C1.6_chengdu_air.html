@@ -236,10 +236,17 @@
   .tpa-jauge-fond{fill:#1a2a44}
   .tpa-jauge{fill:#c68ef2}
   .tpa-dessin .tpa-heure-cachee{opacity:0;transition:opacity .4s}
+  /* les trois films réalistes, avant l'animation (24/12/2026) : trois volets engendrés par _outils/film_3d/poser.py ; ici, seulement leur cadre */
+  .appareils3d{margin:12px 0;padding:10px 14px 12px;border:1px solid #274a8a;border-left:4px solid #61dafb;border-radius:12px;background:#0a1b3d}
+  .appareils3d h4{margin:2px 0 4px}
+  .appareils3d>p{margin:4px 0 10px}
+  @media screen and (max-width:600px){.appareils3d{margin:12px 0;padding:0;border:0;background:none}}   /* au téléphone, les volets prennent toute la largeur : pas de cadre dans un cadre */
+  @media print{.appareils3d{display:none!important}}
   /* sous le dessin */
-  /* les trois appareils en 3D (26/11/2026) : aux étapes 2, 5 et 8, un film court prend la place du dessin */
+  /* les trois appareils en 3D (26/11/2026 ; films réalistes le 24/12/2026) : aux étapes 2, 5 et 8, un extrait du film prend la place du dessin */
   .tpa-scene{position:relative}
-  .tpa-3d{position:absolute;inset:0;margin:0 auto;max-width:640px}
+  .tpa-scene>.tpa-3d{position:absolute;inset:0 0 auto;margin:0 auto;max-width:640px;aspect-ratio:480/337.4}   /* deux classes : le bloc des numéros touchables (.fr-cadre) la remettait en « relative », le film tombait sous le dessin */
+  .tpa-scene .fr-cadre:not(.fr-arret)+.fr-aide{visibility:hidden}   /* « Film arrêté… » : seulement quand il l'est, sans que la page bouge */
   .tpa-3d video{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px;background:#071633;cursor:pointer}
   .tpa-3d-legende{margin:8px 4px 0;font-size:.92em}
   .tpa-3d-liste{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-style:none;counter-reset:tpa3d}
@@ -248,6 +255,8 @@
     background:#fff;color:#0b1b39;font-weight:700;font-size:.85em}
   .tpa-3d-note{margin:6px 0 0;color:var(--sub);font-size:.95em}
   .tpa-outils{text-align:center;margin:6px 0 0}
+  .tpa-outils a.btn{display:inline-block;text-decoration:none;margin:4px 0}
+  .tpa-outils a.btn[hidden]{display:none}
   .tpa-outils .btn[aria-pressed="true"]{border-color:#ffd66b;color:#ffd66b}
   .tpa-note{margin:6px 4px 0;padding:6px 10px;border-left:3px solid #ffd66b;background:rgba(255,214,107,.08);border-radius:0 8px 8px 0;font-size:.9em}
   .tpa-titre{margin:10px 4px 0;color:var(--sub);font-weight:600;font-size:.9em}
@@ -3365,6 +3374,402 @@ body.ms .publications-rappel{display:block; padding:.75rem .9rem; margin:.65rem 
 .publications-rappel li{margin:.25rem 0}
 @media print{body.ms .publications-rappel{display:none!important}}
 </style>
+<!-- relief v3 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
+<style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,#050f24) !important;background: var(--text,#e4eaf5) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,#0a1b3d);color: var(--text,#e4eaf5);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,#173666);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
+<script>
+/*! relief.js — les mots en relief (skill mots-en-relief). SOURCE UNIQUE : posée dans les pages par
+   poser_relief.py, entre deux marqueurs. Ne pas la modifier dans une page.
+
+   Ce que fait ce script, et rien d'autre :
+     1. une notion (data-relief="n" avec data-def) se touche, se survole à la souris ou s'ouvre au clavier : sa
+        définition s'affiche près du mot ; une notion marquée data-relief-renvoi prend la définition de la même notion
+        ailleurs dans la page (un bloc écrit par un outil ne porte pas la définition : il renvoie) ;
+     2. un emplacement [data-relief-legende] reçoit la légende des formes que la page emploie ;
+     3. une zone [data-relief-cache] reçoit le bouton « Cacher les mots à retenir » (les notions deviennent des trous
+        que l'élève retrouve, puis touche pour vérifier).
+   Sans ce script, la page reste entière : les formes sont posées par la feuille de style seule.
+   Aucun réseau, aucun stockage, aucune dépendance ; fonctionne hors ligne et en file://. */
+(function () {
+  "use strict";
+  if (window.Relief) return;
+
+  var doc = document;
+  var NOTION = '[data-relief="n"]';
+  var NOTION_DEFINIE = '[data-relief="n"][data-def]';
+  var NOTION_OUVRABLE = NOTION_DEFINIE + ',[data-relief="n"][data-relief-renvoi]';
+  var SURVOL = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+  var COMMANDES = "a[href],button,label,summary,select,option,textarea,input";
+  var LEGENDE = [
+    ["n", "mot à retenir", "touche-le ou survole-le : sa définition s’ouvre"],
+    ["l", "donc", "un mot qui relie deux idées"],
+    ["v", "n’est pas", "attention, piège"],
+    ["c", "Compare", "ce que tu dois faire"]
+  ];
+  var fiche = null, parties = null, ouvertPar = null, popover = false, audio = null, attente = 0;
+  var parSurvol = false, minuterie = 0;
+
+  function cleDe(el) {
+    return (el.getAttribute("data-terme") || el.textContent).replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  /* la notion qui porte la définition : elle-même, ou la même notion ailleurs dans la page */
+  function sourceDe(el) {
+    if (el.hasAttribute("data-def")) return el;
+    if (!el.hasAttribute("data-relief-renvoi")) return null;
+    var cle = cleDe(el), liste = doc.querySelectorAll(NOTION_DEFINIE);
+    for (var i = 0; i < liste.length; i++) if (cleDe(liste[i]) === cle) return liste[i];
+    return null;
+  }
+  function annulerMinuterie() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = 0; }
+  }
+
+  function zoneEteinte(el) {
+    var z = el.closest("[data-relief-zone]");
+    return !!z && z.getAttribute("data-relief-zone") === "aucun";
+  }
+  function dansUneCommande(el) {
+    var c = el.parentElement && el.parentElement.closest(COMMANDES);
+    return !!c;
+  }
+  function estNatif(el) {
+    return el.tagName === "A" || el.tagName === "BUTTON";
+  }
+  function rendreTouchable(el) {
+    if (el.hasAttribute("data-relief-pret")) return;
+    el.setAttribute("data-relief-pret", "");
+    if (estNatif(el)) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+  }
+
+  /* ---------- 1. La définition au toucher ---------- */
+
+  function preparer(racine) {
+    var liste = racine.querySelectorAll ? racine.querySelectorAll(NOTION_OUVRABLE) : [];
+    for (var i = 0; i < liste.length; i++) {
+      var el = liste[i];
+      if (el.hasAttribute("data-relief-pret") || zoneEteinte(el) || dansUneCommande(el) || !sourceDe(el)) continue;
+      rendreTouchable(el);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function creer(nom, classe, texte) {
+    var el = doc.createElement(nom);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    return el;
+  }
+
+  function creerFiche() {
+    fiche = creer("div", "relief-fiche");
+    fiche.id = "relief-fiche";
+    fiche.setAttribute("role", "dialog");
+    fiche.setAttribute("tabindex", "-1");
+    parties = {
+      mot: creer("strong", "relief-fiche-mot"),
+      def: creer("p", "relief-fiche-def"),
+      ex: creer("p", "relief-fiche-ex"),
+      ecouter: creer("button", "relief-fiche-ecouter", "🔊 Écouter"),
+      fermer: creer("button", "relief-fiche-fermer", "✕")
+    };
+    parties.ecouter.type = "button";
+    parties.fermer.type = "button";
+    parties.fermer.setAttribute("aria-label", "Fermer la définition");
+    fiche.appendChild(parties.mot);
+    fiche.appendChild(parties.def);
+    fiche.appendChild(parties.ex);
+    fiche.appendChild(parties.ecouter);
+    fiche.appendChild(parties.fermer);
+    /* popover « manual » : la fiche passe au-dessus des barres fixes (mode mission), et c'est ce script qui décide
+       quand elle se ferme — un second toucher sur le même mot la referme au lieu de la rouvrir. */
+    popover = typeof fiche.showPopover === "function";
+    if (popover) fiche.setAttribute("popover", "manual");
+    parties.ecouter.addEventListener("click", ecouter);
+  }
+
+  function remplir(el) {
+    var source = sourceDe(el) || el;
+    var mot = el.getAttribute("data-terme") || source.getAttribute("data-terme") || el.textContent.replace(/\s+/g, " ").trim();
+    var ex = source.getAttribute("data-ex");
+    var son = source.getAttribute("data-audio");
+    parties.mot.textContent = mot;
+    parties.def.textContent = source.getAttribute("data-def");
+    parties.ex.textContent = "";
+    parties.ex.hidden = !ex;
+    if (ex) {
+      parties.ex.appendChild(creer("b", "", "Exemple : "));
+      parties.ex.appendChild(doc.createTextNode(ex));
+    }
+    parties.ecouter.hidden = !son;
+    parties.ecouter.setAttribute("data-src", son || "");
+    fiche.setAttribute("aria-label", "Définition : " + mot);
+  }
+
+  function ecouter() {
+    var src = parties.ecouter.getAttribute("data-src");
+    if (!src) return;
+    if (audio) { audio.pause(); audio = null; }
+    try {
+      audio = new Audio(src);
+      audio.addEventListener("error", function () { parties.ecouter.hidden = true; });
+      var lecture = audio.play();
+      if (lecture && lecture.catch) lecture.catch(function () { parties.ecouter.hidden = true; });
+    } catch (e) { parties.ecouter.hidden = true; }
+  }
+
+  function placer() {
+    attente = 0;
+    if (!ouvertPar || !fiche) return;
+    var r = ouvertPar.getBoundingClientRect();
+    var largeur = doc.documentElement.clientWidth, hauteur = window.innerHeight, marge = 8;
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > hauteur) { fermer(false); return; }
+    var fw = fiche.offsetWidth, fh = fiche.offsetHeight;
+    var x = Math.max(marge, Math.min(r.left, largeur - fw - marge));
+    var dessous = r.bottom + marge, dessus = r.top - fh - marge;
+    var y = (dessous + fh <= hauteur - marge || dessus < marge) ? dessous : dessus;
+    y = Math.max(marge, Math.min(y, hauteur - fh - marge));
+    fiche.style.left = Math.round(x) + "px";
+    fiche.style.top = Math.round(y) + "px";
+  }
+  function replacer() {
+    if (ouvertPar && !attente) attente = window.requestAnimationFrame(placer);
+  }
+
+  function ouvrir(el, auClavier) {
+    if (!fiche) creerFiche();
+    if (ouvertPar) fermer(false);
+    remplir(el);
+    /* dans un <dialog> ouvert en modal, le reste de la page est inerte : la fiche loge dans le dialogue */
+    var hote = el.closest("dialog[open]") || doc.body;
+    if (fiche.parentNode !== hote) hote.appendChild(fiche);
+    ouvertPar = el;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "true");
+    el.setAttribute("aria-controls", fiche.id);
+    fiche.classList.add("relief-ouverte");
+    if (popover) {
+      try { fiche.showPopover(); } catch (e) { popover = false; fiche.removeAttribute("popover"); }
+    }
+    placer();
+    if (auClavier) fiche.focus({ preventScroll: true });
+  }
+
+  function fermer(rendreLeFocus) {
+    annulerMinuterie();
+    if (!ouvertPar) return;
+    var el = ouvertPar;
+    ouvertPar = null;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "false");
+    if (audio) { audio.pause(); audio = null; }
+    fiche.classList.remove("relief-ouverte");
+    if (popover) { try { fiche.hidePopover(); } catch (e) { /* déjà fermée */ } }
+    if (rendreLeFocus && el.focus) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- 2. La légende ---------- */
+
+  function poserLegendes(racine) {
+    var places = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-legende]:not([data-relief-pret])") : [];
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      place.setAttribute("data-relief-pret", "");
+      var volet = creer("details", "relief-legende");
+      if (place.getAttribute("data-relief-legende") === "ouverte") volet.open = true;
+      volet.appendChild(creer("summary", "", "🔎 Les mots en relief"));
+      var liste = creer("ul");
+      for (var j = 0; j < LEGENDE.length; j++) {
+        var code = LEGENDE[j][0];
+        if (!doc.querySelector('[data-relief="' + code + '"]')) continue;
+        var ligne = creer("li");
+        var exemple = creer("span", "", LEGENDE[j][1]);
+        exemple.setAttribute("data-relief", code);
+        ligne.appendChild(exemple);
+        ligne.appendChild(creer("span", "", LEGENDE[j][2]));
+        liste.appendChild(ligne);
+      }
+      if (!liste.children.length) continue;
+      volet.appendChild(liste);
+      place.appendChild(volet);
+    }
+  }
+
+  /* ---------- 3. Les mots cachés ---------- */
+
+  function notionsDe(zone) {
+    return zone.querySelectorAll(NOTION);
+  }
+  function estCachee(el) {
+    return !!el.closest(".relief-masque") && !el.classList.contains("relief-revele");
+  }
+  function compter(zone) {
+    var mots = notionsDe(zone), trouves = 0;
+    for (var i = 0; i < mots.length; i++) if (mots[i].classList.contains("relief-revele")) trouves++;
+    var compte = zone.reliefBarre.querySelector(".relief-cache-compte");
+    if (!zone.classList.contains("relief-masque")) compte.textContent = "";
+    else if (trouves === mots.length) compte.textContent = "Tous les mots sont retrouvés : " + trouves + " sur " + mots.length + ".";
+    else compte.textContent = trouves + (trouves > 1 ? " mots retrouvés" : " mot retrouvé") + " sur " + mots.length;
+  }
+  function liberer(el) {
+    el.removeAttribute("aria-label");
+    if (el.hasAttribute("data-relief-prete")) {
+      el.removeAttribute("data-relief-prete");
+      el.removeAttribute("data-relief-pret");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("role");
+      if (el.hasAttribute("data-def") && el.parentNode) preparer(el.parentNode);
+    }
+  }
+  function basculer(zone) {
+    var cacher = !zone.classList.contains("relief-masque");
+    var mots = notionsDe(zone), barre = zone.reliefBarre;
+    if (ouvertPar) fermer(false);
+    zone.classList.toggle("relief-masque", cacher);
+    for (var i = 0; i < mots.length; i++) {
+      var el = mots[i];
+      el.classList.remove("relief-revele");
+      if (cacher) {
+        if (!el.hasAttribute("data-relief-pret") && !dansUneCommande(el)) {
+          rendreTouchable(el);
+          el.setAttribute("data-relief-prete", "");
+        }
+        el.setAttribute("aria-label", "mot caché");
+      } else liberer(el);
+    }
+    var bouton = barre.querySelector(".relief-cache-bouton");
+    bouton.textContent = cacher ? "👁 Montrer tous les mots" : "🙈 Cacher les mots à retenir";
+    bouton.setAttribute("aria-pressed", cacher ? "true" : "false");
+    barre.querySelector(".relief-cache-aide").hidden = !cacher;
+    compter(zone);
+  }
+  function reveler(el) {
+    var zone = el.closest(".relief-masque");
+    el.classList.add("relief-revele");
+    liberer(el);
+    if (zone && zone.reliefBarre) compter(zone);
+  }
+  function poserCaches(racine) {
+    var zones = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-cache]:not([data-relief-pret])") : [];
+    for (var i = 0; i < zones.length; i++) {
+      var zone = zones[i];
+      if (!notionsDe(zone).length || zoneEteinte(zone) || !zone.parentNode) continue;
+      zone.setAttribute("data-relief-pret", "");
+      var barre = creer("div", "relief-cache-barre");
+      var bouton = creer("button", "relief-cache-bouton", "🙈 Cacher les mots à retenir");
+      bouton.type = "button";
+      bouton.setAttribute("aria-pressed", "false");
+      var compte = creer("span", "relief-cache-compte");
+      compte.setAttribute("aria-live", "polite");
+      var aide = creer("p", "relief-cache-aide",
+        "Retrouve chaque mot dans ta tête, ou écris-le sur une feuille de brouillon. Puis touche le trou pour vérifier.");
+      aide.hidden = true;
+      barre.appendChild(bouton);
+      barre.appendChild(compte);
+      barre.appendChild(aide);
+      zone.parentNode.insertBefore(barre, zone);
+      zone.reliefBarre = barre;
+      bouton.addEventListener("click", basculer.bind(null, zone));
+    }
+  }
+
+  /* ---------- Écoutes : une seule de chaque, pour toute la page (un écran recopié par le mode mission marche aussi) ---------- */
+
+  doc.addEventListener("click", function (e) {
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    var notion = cible.closest(NOTION);
+    if (notion && estCachee(notion)) { e.preventDefault(); reveler(notion); return; }
+    if (fiche && fiche.contains(cible)) {
+      if (cible.closest(".relief-fiche-fermer")) fermer(true);
+      return;
+    }
+    if (notion && notion.hasAttribute("data-relief-pret") && !zoneEteinte(notion) && sourceDe(notion)) {
+      e.preventDefault(); /* un lien vers le lexique reste le repli sans script ; avec le script, la fiche suffit */
+      annulerMinuterie();
+      /* ouverte par le survol : le clic la garde ouverte (elle ne se fermera plus quand la souris s'éloigne) */
+      if (ouvertPar === notion && parSurvol) { parSurvol = false; return; }
+      if (ouvertPar === notion) fermer(false); else ouvrir(notion, false);
+      return;
+    }
+    if (ouvertPar) fermer(false);
+  });
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ouvertPar) { fermer(true); return; }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var cible = e.target;
+    if (!cible || !cible.matches || !cible.matches(NOTION) || estNatif(cible)) return;
+    if (estCachee(cible)) { e.preventDefault(); reveler(cible); return; }
+    if (!cible.hasAttribute("data-relief-pret") || !sourceDe(cible)) return;
+    e.preventDefault();
+    annulerMinuterie();
+    if (ouvertPar === cible && !parSurvol) fermer(true); else { ouvrir(cible, true); parSurvol = false; }
+  });
+
+  /* À la souris seulement (un écran tactile n'a pas de survol) : la définition s'ouvre quand le pointeur s'arrête sur
+     le mot, et se referme quand il le quitte — sauf s'il passe sur la fiche, ou si un clic l'a gardée ouverte. */
+  doc.addEventListener("mouseover", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    if (fiche && fiche.contains(cible)) { annulerMinuterie(); return; }
+    var notion = cible.closest(NOTION);
+    if (!notion || !notion.hasAttribute("data-relief-pret") || zoneEteinte(notion) || estCachee(notion) || !sourceDe(notion)) return;
+    annulerMinuterie();
+    if (ouvertPar === notion) return;
+    if (ouvertPar && !parSurvol) return; /* une fiche gardée ouverte par un clic ne se remplace pas au passage */
+    minuterie = setTimeout(function () {
+      minuterie = 0;
+      if (ouvertPar && !parSurvol) return;
+      ouvrir(notion, false);
+      parSurvol = true;
+    }, 180);
+  });
+  doc.addEventListener("mouseout", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target, vers = e.relatedTarget;
+    if (!cible || !cible.closest) return;
+    if (!cible.closest(NOTION) && !(fiche && fiche.contains(cible))) return;
+    if (vers && ((fiche && fiche.contains(vers)) || (ouvertPar && ouvertPar.contains(vers)))) return;
+    annulerMinuterie();
+    if (ouvertPar && parSurvol) minuterie = setTimeout(function () { minuterie = 0; if (parSurvol) fermer(false); }, 260);
+  });
+
+  window.addEventListener("scroll", replacer, true);
+  window.addEventListener("resize", replacer);
+
+  function appliquer(racine) {
+    racine = racine || doc;
+    preparer(racine);
+    poserLegendes(racine);
+    poserCaches(racine);
+  }
+
+  function demarrer() {
+    appliquer(doc);
+    /* ce qu'un autre script ajoute plus tard (écran de mission recopié, correction dépliée) est préparé à son tour */
+    if (window.MutationObserver && doc.body) {
+      new MutationObserver(function (lots) {
+        for (var i = 0; i < lots.length; i++) {
+          var ajouts = lots[i].addedNodes;
+          for (var j = 0; j < ajouts.length; j++) {
+            var noeud = ajouts[j];
+            if (noeud.nodeType !== 1 || noeud === fiche || (fiche && fiche.contains(noeud))) continue;
+            if (noeud.matches && noeud.matches(NOTION_DEFINIE)) preparer(noeud.parentNode || doc);
+            appliquer(noeud);
+          }
+        }
+      }).observe(doc.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.Relief = { version: "2", appliquer: appliquer, fermer: function () { fermer(false); } };
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+})();
+</script>
+<!-- relief : fin -->
 </head>
 <body>
 <style id="navharm-css">
@@ -3377,12 +3782,13 @@ body.ms .publications-rappel{display:block; padding:.75rem .9rem; margin:.65rem 
 </style>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="lexique_5e_C1.1.html">📖 Lexique</a></nav>
 <main>
+<noscript><p class="card">JavaScript est désactivé : <a href="#epch-repli">faire les deux tris sur papier</a>.</p></noscript>
 <div class="page">
 <h1>🌫️ Chengdu — le collège qui mesure son air</h1>
 <p class="sous">Une donnée naît, se range, se partage, se protège — et finit par désigner quelqu'un.</p>
 <div class="toolbar">
   <button class="btn" id="btnPrint" title="Imprimer la page, ou l'enregistrer en PDF. Tes réponses écrites sont imprimées avec.">🖨 Imprimer</button>
-  <button class="btn ghost" id="btnReset" title="Effacer définitivement tes réponses enregistrées dans ce navigateur. Une confirmation te sera demandée.">🗑 Effacer ma sauvegarde</button>
+  <button class="btn ghost" id="btnReset" title="Effacer définitivement tes réponses enregistrées dans ce navigateur. Une confirmation te sera demandée.">🗑 Tout effacer</button>
   <button class="btn ghost" id="btnEssentiel" aria-pressed="false" aria-describedby="aide-essentiel" title="Masquer les corrections et les compléments, pour ne garder que les consignes et les exercices.">🎯 Mode essentiel : OFF</button>
 </div>
 <details class="rappel-ouverture" id="ouverture" open>
@@ -3410,6 +3816,7 @@ body.ms .publications-rappel{display:block; padding:.75rem .9rem; margin:.65rem 
     <br>Après chaque exercice, compare avec la correction.</li>
   </ul>
 </section>
+<div data-relief-legende></div>
 <!-- n°298 amendée (07/11/2026) : le référentiel revient, replié, copie du bloc referentiel-eleve de la synthèse professeur -->
 <details class="referentiel-replie">
   <summary>📚 Le référentiel de la séquence — en toutes lettres</summary>
@@ -3467,7 +3874,7 @@ site</b>, écrits en toutes lettres plus bas. <br><b>D2 · D3 · D4 · D5</b>&nb
 
 <p class="saved-note">Tes réponses sont enregistrées <b>dans ce navigateur uniquement</b>&nbsp;:
 elles ne partent nulle part, et tu les retrouveras sur <b>ce même ordinateur</b>.</p>
-<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>
+<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>
 <p class="saved-note" id="aide-essentiel">🎯 <b>Le mode essentiel</b> masque les
 corrections et les compléments&nbsp;: il ne reste que les consignes et les exercices. <br>Utile quand la
 page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p>
@@ -3481,8 +3888,8 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   les fenêtres le matin. <br>Et quelqu'un a déjà envoyé une capture d'écran dans un groupe de discussion,
   avec un commentaire.</p>
   <p style="color:var(--warn);font-size:1.05em">Une donnée qui reste dans un fichier ne sert à rien.
-  Une donnée qu'on publie sans réfléchir peut faire du mal. <b>Entre les deux, il y a tout le
-  travail.</b></p>
+  Une donnée qu'on publie sans réfléchir peut faire du mal. Entre les deux, il y a tout le
+  travail.</p>
   <p class="meta">⚠️ <b>Toutes les données de cette séquence sont simulées</b>, construites pour
   l'exercice. Elles ne décrivent aucun établissement réel.</p>
   <figure class="situation-photo">
@@ -3533,7 +3940,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <div class="seance-panel active" id="s1" role="tabpanel" aria-labelledby="tab-s1">
 <section class="card">
   <h2>🎫 Billet d'entrée — je vérifie mes outils (5 min, <b>sans note</b>)</h2>
-  <p>Trois questions sur ce que tu sais déjà. <b>Aucune note</b>&nbsp;: c'est un aiguillage.</p>
+  <p>Trois questions sur ce que tu sais déjà. Aucune note&nbsp;: c'est un aiguillage.</p>
   <fieldset class="qcm-groupe" id="be_1">
   <legend>Qu'est-ce qu'une <b>fonction technique</b> ?</legend>
   <div class="qcm-option"><input type="radio" name="be_1" id="be_1__2" value="le nom du composant qui fait tout le travail" data-pourquoi="Le composant, c'est la solution technique : il dit COMMENT. La fonction dit ce que l'objet doit faire, avec un verbe."><label for="be_1__2">le nom du composant qui fait tout le travail</label></div>
@@ -3612,6 +4019,142 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <p>Le <b>µg</b> (microgramme) est un <b>millionième de gramme</b> — un grain de sable pèse déjà
     1&nbsp;000&nbsp;µg. <br>Le <b>m³</b> est un cube d'un mètre de côté, à peu près l'air d'une cabine de douche.</p>
   </div>
+  <!-- trois appareils : films réalistes (_outils/film_3d/, 24/12/2026), lisibles sans Internet (n°305) ; à l'impression, la bande p3Bande3d les remplace -->
+  <section class="appareils3d" id="appareils-3d" aria-labelledby="appareils3dTitre">
+    <h4 aria-level="3" id="appareils3dTitre">🎥 Les trois appareils, en marche</h4>
+    <p>Ouvre les trois films, l'un après l'autre. <br>Dans chacun, cherche&nbsp;: <b>qu'est-ce qui change quand il y a plus de poussière&nbsp;?</b></p>
+<!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<link rel="stylesheet" href="../../../../_ressources-communes/film3d/film3d.css">
+<details class="o3d-film f3d-volet" id="appareil3d_lumiere-film-volet" name="appareils-3d">
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_lumiere_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><span>🎬 P1 · Par la lumière <small>Film en 3D, 48 secondes, avec la voix.</small></span></summary>
+  <div class="f3d"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="appareil3d_lumiere-film" controls playsinline preload="none" width="1200" height="844" poster="Images/poussiere_lumiere_fonctionnement.jpg"
+      aria-label="Film en 3D de 48 secondes, avec la voix : dans une salle de classe sombre, la poussière ne brille que dans un rayon de soleil ; dans la cour, un ventilateur aspire l&#x27;air dans un petit boîtier blanc ; dedans, une lampe envoie un fin faisceau, et chaque grain qui le traverse renvoie un éclat vers un capteur de lumière placé sur le côté ; plus l&#x27;air est chargé de poussière, plus les éclats se suivent. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/poussiere_lumiere_fonctionnement.webm" type="video/webm">
+      <source src="Films/poussiere_lumiere_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuOTAwIC0tPiAwMDowMDowNS4yNzgKQ2V0dGUgcG91c3Npw6hyZSwgdHUgbmUgbGEgdm9pcyBxdWUgZGFucyBsZSByYXlvbiBkZSBzb2xlaWwuIFBvdXJxdW9pID8KCjAwOjAwOjA2LjM0NyAtLT4gMDA6MDA6MDkuNDA0CkNoYXF1ZSBncmFpbiByZW52b2llIHVuIHBldSBkZSBsdW1pw6hyZSB2ZXJzIHRvbiDFk2lsLgoKMDA6MDA6MTAuNDA0IC0tPiAwMDowMDoxNi44MTgKQ2UgcGV0aXQgYXBwYXJlaWwgdXRpbGlzZSBsYSBtw6ptZSBhc3R1Y2UuIFVuIHZlbnRpbGF0ZXVyIGFzcGlyZSBsJ2FpciBkZSBsYSBjb3VyLgoKMDA6MDA6MTcuODk2IC0tPiAwMDowMDoyNC4yMTEKRGVkYW5zLCB1bmUgbGFtcGUgZW52b2llIHVuIGZpbiBmYWlzY2VhdS4gTGUgY2FwdGV1ciBkZSBsdW1pw6hyZSwgbHVpLCBlc3Qgc3VyIGxlIGPDtHTDqS4KCjAwOjAwOjI1LjI3MCAtLT4gMDA6MDA6MjkuNTU4CkRhbnMgbCdhaXIgcHJvcHJlLCBpbCBuZSByZcOnb2l0IHByZXNxdWUgcmllbi4gVW4gZ3JhaW4gYXJyaXZlLgoKMDA6MDA6MzAuNTc4IC0tPiAwMDowMDozNS4wOTEKVW4gw6ljbGF0ICEgTGUgZ3JhaW4gYSByZW52b3nDqSBkZSBsYSBsdW1pw6hyZSB2ZXJzIGxlIGNhcHRldXIuCgowMDowMDozNi4wOTEgLS0+IDAwOjAwOjQwLjYyNwpVbiBncmFpbiwgdW4gw6ljbGF0LiBMJ2FwcGFyZWlsIGxlcyBjb21wdGUgc2FucyBzJ2FycsOqdGVyLgoKMDA6MDA6NDEuNjI3IC0tPiAwMDowMDo0NC41NjQKUGx1cyBpbCB5IGEgZCfDqWNsYXRzLCBwbHVzIGwnYWlyIGVzdCBjaGFyZ8OpIGRlIHBvdXNzacOocmUuCg==" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="0.6" data-a="6.0"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_lumiere_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>Un rayon de soleil</b></button></li>
+      <li><button type="button" data-de="6.05" data-a="10.05"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_lumiere_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-16.6667%)"></span><b>Un grain de près</b></button></li>
+      <li><button type="button" data-de="10.1" data-a="17.55"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_lumiere_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><b>L&#x27;air entre</b></button></li>
+      <li><button type="button" data-de="17.6" data-a="24.92"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_lumiere_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>Lampe et capteur</b></button></li>
+      <li><button type="button" data-de="24.97" data-a="35.74"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_lumiere_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-66.6667%)"></span><b>Un grain arrive</b></button></li>
+      <li><button type="button" data-de="35.79" data-a="47.46"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_lumiere_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-83.3333%)"></span><b>L&#x27;appareil compte</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">ℹ️ Dans l&#x27;appareil, les grains sont grossis : en vrai, ils sont bien plus petits que ceux du rayon de soleil. Le faisceau est dessiné : dans l&#x27;air propre, on ne le verrait pas. Le mouvement est ralenti. Le tracé montre les derniers éclats ; le nombre les compte tous.</p>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <script type="application/json" class="f3d-donnees">{"voix":[[0.9,5.278,[["Cette",0.9],["poussière,",1.12],["tu",1.76],["ne",1.92],["la",2.08],["vois",2.24],["que",2.56],["dans",2.72],["le",2.88],["rayon",3.04],["de",3.44],["soleil.",3.6],["Pourquoi ?",4.71]]],[6.347,9.404,[["Chaque",6.35],["grain",6.65],["renvoie",7.05],["un",7.69],["peu",7.85],["de",8.01],["lumière",8.17],["vers",8.57],["ton",8.89],["œil.",9.21]]],[10.404,16.818,[["Ce",10.4],["petit",10.46],["appareil",10.94],["utilise",11.74],["la",12.3],["même",12.38],["astuce.",12.7],["Un",14.13],["ventilateur",14.37],["aspire",15.25],["l'air",15.81],["de",16.29],["la",16.37],["cour.",16.53]]],[17.896,24.211,[["Dedans,",17.9],["une",18.52],["lampe",18.76],["envoie",19.24],["un",19.8],["fin",19.88],["faisceau.",20.2],["Le",21.48],["capteur",21.64],["de",22.28],["lumière,",22.36],["lui,",23.0],["est",23.32],["sur",23.48],["le",23.64],["côté.",23.8]]],[25.27,29.558,[["Dans",25.27],["l'air",25.27],["propre,",25.73],["il",26.13],["ne",26.29],["reçoit",26.45],["presque",26.93],["rien.",27.41],["Un",28.41],["grain",28.73],["arrive.",29.21]]],[30.578,35.091,[["Un",30.58],["éclat !",30.8],["Le",32.06],["grain",32.3],["a",32.7],["renvoyé",32.86],["de",33.5],["la",33.58],["lumière",33.74],["vers",34.14],["le",34.46],["capteur.",34.54]]],[36.091,40.627,[["Un",36.09],["grain,",36.23],["un",36.79],["éclat.",37.11],["L'appareil",38.43],["les",39.31],["compte",39.47],["sans",39.87],["s'arrêter.",40.11]]],[41.627,44.564,[["Plus",41.63],["il",41.69],["y",41.85],["a",41.93],["d'éclats,",42.09],["plus",42.89],["l'air",43.05],["est",43.45],["chargé",43.53],["de",43.93],["poussière.",44.09]]]],"question":{"t":30.28,"titre":"Que va-t-il se passer ?","q":"Un grain va traverser le faisceau. Que va recevoir le capteur de lumière ?","c":["Rien du tout","Un éclat de lumière","L'image du grain"],"bon":1,"fin":30.93,"dit":"Le grain renvoie la lumière dans toutes les directions : un peu arrive au capteur, sur le côté."}}</script>
+  </div>
+  <div class="f3d-nums">
+    <p><b>Les numéros de l'image</b></p>
+    <ol class="f3d-liste">
+      <li>la lampe</li>
+      <li>le faisceau de lumière</li>
+      <li>l&#x27;air et ses grains de poussière</li>
+      <li>le capteur de lumière</li>
+    </ol>
+  </div>
+  </div>
+</details>
+<script src="../../../../_ressources-communes/film3d/film3d.js" defer></script>
+<!-- film-3d v1 : fin -->
+<!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<details class="o3d-film f3d-volet" id="appareil3d_pesee-film-volet" name="appareils-3d">
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_pesee_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><span>🎬 P2 · Par la pesée <small>Film en 3D, 45 secondes, avec la voix.</small></span></summary>
+  <div class="f3d"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="appareil3d_pesee-film" controls playsinline preload="none" width="1200" height="844" poster="Images/poussiere_pesee_fonctionnement.jpg"
+      aria-label="Film en 3D de 45 secondes, avec la voix : par la fenêtre ouverte, la cour du collège paraît vide, mais une loupe y montre des grains de poussière ; une pince pose un filtre blanc tout neuf sur une balance de précision, la cage de verre se referme, l&#x27;écran affiche 100 000 µg ; le filtre est serré entre deux bagues, en travers d&#x27;un tuyau transparent ; l&#x27;hélice de la pompe démarre, puis l&#x27;air de la cour entre sous un petit chapeau, dehors, et file dans le tuyau ; très grossi, le filtre est un fouillis de fibres blanches : l&#x27;air passe, les grains restent accrochés ; le jour, la nuit et le matin défilent à la fenêtre pendant que la petite aiguille de la pendule fait deux tours ; le filtre, à peine plus gris qu&#x27;un filtre neuf, revient sur la balance ; à la fin, un filtre neuf a pris sa place et l&#x27;air passe de nouveau. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/poussiere_pesee_fonctionnement.webm" type="video/webm">
+      <source src="Films/poussiere_pesee_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuOTAwIC0tPiAwMDowMDowNC4zNjUKVW5lIHBvdXNzacOocmUgdHJvcCBmaW5lIHBvdXIgdGVzIHlldXgsIGVzdC1jZSBxdWUgw6dhIHNlIHDDqHNlID8KCjAwOjAwOjA1LjM2NSAtLT4gMDA6MDA6MDcuOTUxCkQnYWJvcmQsIG9uIHDDqHNlIHVuIGZpbHRyZSB0b3V0IG5ldWYuCgowMDowMDowOC45NTEgLS0+IDAwOjAwOjEzLjM4NQpPbiBsZSBwbGFjZSBkYW5zIHVuIHR1eWF1LiBVbmUgcG9tcGUgYXNwaXJlIGwnYWlyIGRlIGxhIGNvdXIuCgowMDowMDoxNC41MTcgLS0+IDAwOjAwOjE5LjQxOApMJ2FpciB0cmF2ZXJzZSBsZSBmaWx0cmUuIExlcyBncmFpbnMsIGV1eCwgcmVzdGVudCBhY2Nyb2Now6lzLgoKMDA6MDA6MjAuNDE4IC0tPiAwMDowMDoyNS42NzcKTGUgam91ciwgbGEgbnVpdCwgbGEgcG9tcGUgY29udGludWUuIFZpbmd0LXF1YXRyZSBoZXVyZXMgcGFzc2VudC4KCjAwOjAwOjI2Ljc1MyAtLT4gMDA6MDA6MzEuMDYzCsOAIGwnxZNpbCwgbGUgZmlsdHJlIG4nYSBwcmVzcXVlIHBhcyBjaGFuZ8OpLiBPbiBsZSByZXDDqHNlLgoKMDA6MDA6MzIuMjUxIC0tPiAwMDowMDozOC4yMDcKVW4gdG91dCBwZXRpdCBwZXUgcGx1cyBsb3VyZCAhIFZpbmd0IG1pbGxpb25pw6htZXMgZGUgZ3JhbW1lIDogdm9pbMOgIGxhIHBvdXNzacOocmUuCgowMDowMDozOS4yMDcgLS0+IDAwOjAwOjQyLjQ1NQpJbCByZXN0ZSB1bmUgcXVlc3Rpb24gOiBlbGxlIMOpdGFpdCBkYW5zIGNvbWJpZW4gZCdhaXIgPwo=" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="0.6" data-a="5.02"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_pesee_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>L&#x27;air paraît vide</b></button></li>
+      <li><button type="button" data-de="5.07" data-a="8.6"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_pesee_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-16.6667%)"></span><b>Un filtre tout neuf</b></button></li>
+      <li><button type="button" data-de="8.65" data-a="14.17"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_pesee_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><b>La pompe aspire</b></button></li>
+      <li><button type="button" data-de="14.22" data-a="20.07"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_pesee_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>Dans le filtre</b></button></li>
+      <li><button type="button" data-de="20.12" data-a="26.4"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_pesee_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-66.6667%)"></span><b>Un jour, une nuit</b></button></li>
+      <li><button type="button" data-de="26.45" data-a="38.86"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_pesee_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-83.3333%)"></span><b>On le repèse</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">ℹ️ Les grains sont grossis : en vrai, ils sont trop petits pour être vus un par un, même à la loupe. L&#x27;air est dessiné en traits bleus : en vrai, tu ne le vois pas. Vingt-quatre heures passent en quelques secondes.</p>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <script type="application/json" class="f3d-donnees">{"voix":[[0.9,4.365,[["Une",0.9],["poussière",1.04],["trop",1.6],["fine",1.92],["pour",2.16],["tes",2.32],["yeux,",2.56],["est-ce",2.96],["que",3.36],["ça",3.52],["se",3.84],["pèse ?",4.0]]],[5.365,7.951,[["D'abord,",5.37],["on",5.98],["pèse",6.15],["un",6.62],["filtre",6.74],["tout",7.27],["neuf.",7.58]]],[8.951,13.385,[["On",8.95],["le",8.95],["place",9.09],["dans",9.49],["un",9.65],["tuyau.",9.81],["Une",11.02],["pompe",11.42],["aspire",11.82],["l'air",12.38],["de",12.86],["la",12.94],["cour.",13.1]]],[14.517,19.418,[["L'air",14.52],["traverse",14.98],["le",15.62],["filtre.",15.78],["Les",17.04],["grains,",17.36],["eux,",18.0],["restent",18.4],["accrochés.",18.8]]],[20.418,25.677,[["Le",20.42],["jour,",20.64],["la",21.2],["nuit,",21.44],["la",22.0],["pompe",22.24],["continue.",22.8],["Vingt-quatre",24.14],["heures",24.94],["passent.",25.34]]],[26.753,31.063,[["À",26.75],["l'œil,",26.75],["le",27.37],["filtre",27.53],["n'a",28.01],["presque",28.33],["pas",28.73],["changé.",28.89],["On",30.04],["le",30.28],["repèse.",30.44]]],[32.251,38.207,[["Un",32.25],["tout",32.47],["petit",32.71],["peu",33.11],["plus",33.35],["lourd !",33.51],["Vingt",34.72],["millionièmes",35.28],["de",36.16],["gramme :",36.32],["voilà",36.88],["la",37.44],["poussière.",37.6]]],[39.207,42.455,[["Il",39.21],["reste",39.27],["une",39.75],["question :",39.99],["elle",40.55],["était",40.95],["dans",41.27],["combien",41.43],["d'air ?",41.99]]]],"question":{"t":31.95,"titre":"Que va-t-il se passer ?","q":"On repose le filtre sur la balance. Que va-t-elle afficher ?","c":["La même masse qu'au début","Un tout petit peu plus","Un tout petit peu moins"],"bon":1,"fin":33.15,"dit":"Les grains restés sur le filtre ont une masse : la balance affiche un tout petit peu plus."}}</script>
+  </div>
+  <div class="f3d-nums">
+    <p><b>Les numéros de l'image</b></p>
+    <ol class="f3d-liste">
+      <li>l&#x27;air aspiré, avec ses grains</li>
+      <li>le filtre</li>
+      <li>la pompe</li>
+      <li>la balance</li>
+    </ol>
+  </div>
+  </div>
+</details>
+<!-- film-3d v1 : fin -->
+<!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<details class="o3d-film f3d-volet" id="appareil3d_rayonnement-film-volet" name="appareils-3d">
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_rayonnement_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><span>🎬 P3 · Par le rayonnement <small>Film en 3D, 51 secondes, avec la voix.</small></span></summary>
+  <div class="f3d"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="appareil3d_rayonnement-film" controls playsinline preload="none" width="1200" height="844" poster="Images/poussiere_rayonnement_fonctionnement.jpg"
+      aria-label="Film en 3D de 51 secondes, avec la voix : dans une cabine de mesure, une bande de papier blanc passe d&#x27;une bobine à l&#x27;autre à travers une petite tête transparente ; au-dessus, une source fermée dans sa capsule de métal envoie sans arrêt des points violets vers le bas ; six sur dix environ traversent le papier et arrivent au compteur, placé dessous ; une pompe tire l&#x27;air à travers la bande, et ses grains s&#x27;y posent : une tache grise s&#x27;épaissit ; il n&#x27;arrive plus que trois points sur dix, puis moins encore, et la barre « rayonnement reçu » descend sous le trait « papier propre » ; sur un petit écran, la barre « poussière déposée » monte ; enfin la bande avance d&#x27;un cran : du papier blanc arrive sous la source, et la barre « rayonnement reçu » remonte au trait. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/poussiere_rayonnement_fonctionnement.webm" type="video/webm">
+      <source src="Films/poussiere_rayonnement_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuOTAwIC0tPiAwMDowMDowNS45NTgKU2FucyBsYW1wZSBldCBzYW5zIGJhbGFuY2UsIGNldHRlIG1hY2hpbmUgbWVzdXJlIGxhIHBvdXNzacOocmUuIENvbW1lbnQgPwoKMDA6MDA6MDcuMDYwIC0tPiAwMDowMDoxMy4yMDQKQXUgbWlsaWV1LCB1bmUgYmFuZGUgZGUgcGFwaWVyIGZpbHRyZS4gQXUtZGVzc3VzLCB1bmUgc291cmNlLCBzY2VsbMOpZSBkYW5zIHNhIGNhcHN1bGUuCgowMDowMDoxNC4yNDMgLS0+IDAwOjAwOjIwLjYyMQpFbGxlIGVudm9pZSB1biByYXlvbm5lbWVudCBpbnZpc2libGUuIFVuZSBwYXJ0aWUgdHJhdmVyc2UgbGUgcGFwaWVyLCBqdXNxdSdhdSBjb21wdGV1ci4KCjAwOjAwOjIxLjYyMSAtLT4gMDA6MDA6MjYuOTcyCkVuc3VpdGUsIHVuZSBwb21wZSBhc3BpcmUgbCdhaXIuIExlcyBncmFpbnMgc2UgcG9zZW50IHN1ciBsYSBiYW5kZS4KCjAwOjAwOjI4LjAwNyAtLT4gMDA6MDA6MzAuNzU2Ck1pbnV0ZSBhcHLDqHMgbWludXRlLCBsYSB0YWNoZSBzJ8OpcGFpc3NpdC4KCjAwOjAwOjMxLjc1NiAtLT4gMDA6MDA6MzUuNjE3Ck1vaW5zIGRlIHJheW9ubmVtZW50ICEgTGEgcG91c3Npw6hyZSBlbiBhcnLDqnRlIHVuZSBwYXJ0aWUuCgowMDowMDozNi42MTcgLS0+IDAwOjAwOjQyLjIwNApQbHVzIGxhIHRhY2hlIGVzdCDDqXBhaXNzZSwgbW9pbnMgaWwgZW4gcGFzc2UuIExhIG1hY2hpbmUgZW4gZMOpZHVpdCBsYSBtYXNzZS4KCjAwOjAwOjQzLjIwNCAtLT4gMDA6MDA6NDcuNzg2CkNoYXF1ZSBoZXVyZSwgbGEgYmFuZGUgYXZhbmNlIDogZHUgcGFwaWVyIHByb3ByZSwgZXQgdW5lIG5vdXZlbGxlIG1lc3VyZS4K" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="6.76" data-a="13.89"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_rayonnement_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>La bande, la source</b></button></li>
+      <li><button type="button" data-de="13.94" data-a="21.27"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_rayonnement_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-16.6667%)"></span><b>Un rayonnement invisible</b></button></li>
+      <li><button type="button" data-de="21.32" data-a="27.66"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_rayonnement_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><b>Les grains se posent</b></button></li>
+      <li><button type="button" data-de="27.71" data-a="31.41"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_rayonnement_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>La tache s&#x27;épaissit</b></button></li>
+      <li><button type="button" data-de="31.46" data-a="42.85"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_rayonnement_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-66.6667%)"></span><b>Le compteur mesure</b></button></li>
+      <li><button type="button" data-de="42.9" data-a="50.69"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_rayonnement_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-83.3333%)"></span><b>Du papier propre</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">ℹ️ Le rayonnement est invisible : ici, il est dessiné en points violets. Les grains et la tache (le dépôt) sont très grossis : en vrai, la tache est un rond gris, sans épaisseur visible. La différence aussi est grossie : en vrai, il manque moins d&#x27;un rayon sur cent, et le compteur le voit.</p>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <script type="application/json" class="f3d-donnees">{"voix":[[0.9,5.958,[["Sans",0.9],["lampe",1.12],["et",1.6],["sans",1.76],["balance,",2.08],["cette",2.64],["machine",2.96],["mesure",3.44],["la",4.0],["poussière.",4.08],["Comment ?",5.48]]],[7.06,13.204,[["Au",7.06],["milieu,",7.12],["une",7.76],["bande",7.84],["de",8.24],["papier",8.32],["filtre.",8.96],["Au-dessus,",10.18],["une",11.06],["source,",11.22],["scellée",11.7],["dans",12.42],["sa",12.5],["capsule.",12.66]]],[14.243,20.621,[["Elle",14.24],["envoie",14.46],["un",15.02],["rayonnement",15.18],["invisible.",15.74],["Une",17.4],["partie",17.8],["traverse",18.2],["le",18.76],["papier,",18.92],["jusqu'au",19.48],["compteur.",20.12]]],[21.621,26.972,[["Ensuite,",21.62],["une",22.32],["pompe",22.56],["aspire",23.12],["l'air.",23.76],["Les",24.99],["grains",25.23],["se",25.71],["posent",25.79],["sur",26.27],["la",26.43],["bande.",26.59]]],[28.007,30.756,[["Minute",28.01],["après",28.39],["minute,",28.87],["la",29.51],["tache",29.67],["s'épaissit.",30.07]]],[31.756,35.617,[["Moins",31.76],["de",31.94],["rayonnement !",32.22],["La",33.62],["poussière",33.78],["en",34.42],["arrête",34.66],["une",35.14],["partie.",35.3]]],[36.617,42.204,[["Plus",36.62],["la",36.76],["tache",37.08],["est",37.4],["épaisse,",37.64],["moins",38.2],["il",38.6],["en",38.76],["passe.",38.92],["La",40.2],["machine",40.36],["en",40.92],["déduit",41.16],["la",41.64],["masse.",41.8]]],[43.204,47.786,[["Chaque",43.2],["heure,",43.58],["la",44.06],["bande",44.22],["avance :",44.7],["du",45.26],["papier",45.5],["propre,",46.06],["et",46.54],["une",46.78],["nouvelle",46.94],["mesure.",47.34]]]],"question":{"t":31.46,"titre":"Que va-t-il se passer ?","q":"La tache de poussière s'est épaissie. Que va mesurer le compteur ?","c":["Plus de rayonnement","Autant de rayonnement","Moins de rayonnement"],"bon":2,"fin":32.66,"dit":"La poussière arrête une partie du rayonnement : il en arrive moins au compteur."}}</script>
+  </div>
+  <div class="f3d-nums">
+    <p><b>Les numéros de l'image</b></p>
+    <ol class="f3d-liste">
+      <li>la source scellée</li>
+      <li>la bande de papier filtre</li>
+      <li>le dépôt de poussière</li>
+      <li>le compteur</li>
+    </ol>
+  </div>
+  </div>
+</details>
+<!-- film-3d v1 : fin -->
+  </section>
   <!-- trois_principes_pas_a_pas : début
        Animation pas à pas des trois principes (demande de Pascal du 25/10/2026) : elle remplace À L'ÉCRAN les trois
        schémas fixes de la planche, qui restent dans la page et s'impriment (classe « tpa-actif » posée par le script ;
@@ -3621,7 +4164,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
        (Piper, voix SIWIS, CC BY 4.0, voir SOURCES_MEDIAS.md), engendrés par _generation/voix_trois_principes/generer.py ;
        la voix locale du navigateur ne sert que de secours. Lecteur repris de celui du vélo-cargo (5e_C3.1). -->
   <div class="tpa" id="trois-principes-pas-a-pas" data-scene="1" hidden>
-    <p class="tpa-intro">🎬 <b>Les trois principes, en animation.</b> Avance étape par étape avec «&nbsp;Suivant&nbsp;», ou laisse-la se dérouler avec «&nbsp;Regarder&nbsp;».</p>
+    <p class="tpa-intro">✏️ <b>Les mêmes appareils, en schéma.</b> Avance étape par étape avec «&nbsp;Suivant&nbsp;», ou laisse-la se dérouler avec «&nbsp;Regarder&nbsp;».</p>
     <nav class="tpa-chapitres" data-lpp="chapitres" aria-label="Aller à une partie de l'animation">
       <button type="button" data-aller="1">La fonction</button>
       <button type="button" data-aller="2" class="c1">P1 · lumière</button>
@@ -3758,12 +4301,12 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 </g>
 <text data-legende-unites="ligne" x="240" y="323.2" text-anchor="middle" font-size="17" fill="#3d4b66" font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">Unités : µg/m³ (microgrammes par mètre cube)</text></svg>
       <!-- trois_appareils_3d : début — aux étapes 2, 5 et 8, l'appareil en 3D prend la place du dessin (demande de
-           Pascal du 26/11/2026). Films et affiches : Films/ et Images/trois-principes_*_3d.jpg, engendrés par
-           _generation/films_trois_appareils/ (Blender). Le film se joue une fois, à l'arrivée sur l'étape ou d'un geste,
-           et s'arrête sur l'image complète (n°175, n°176) ; sous « mouvement réduit », seule cette image est montrée.
-           Aucun son, aucun réseau (n°305) ; rien n'est demandé au serveur avant l'étape. -->
+           Pascal du 26/11/2026). Depuis le 24/12/2026 : un extrait muet du film réaliste de l'appareil (les mêmes fichiers que
+           dans le bloc #appareils-3d, aucune copie). Il se joue une fois, à l'arrivée sur l'étape ou d'un geste, puis rend
+           l'image complète, avec ses numéros (n°175, n°176) ; sous « mouvement réduit », seule cette image est montrée.
+           Aucun réseau (n°305) ; rien n'est demandé au serveur avant l'étape. -->
       <figure class="tpa-3d" id="tpa3d" hidden>
-        <video id="tpa3dFilm" muted controls playsinline preload="none" width="960" height="676" data-loupe="non"></video>
+        <video id="tpa3dFilm" muted playsinline preload="none" width="1200" height="844" data-loupe="non"></video>
       </figure>
       <!-- trois_appareils_3d : fin -->
       <div class="tpa-final" id="tpaFinal" hidden>
@@ -3821,7 +4364,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <div class="tpa-outils">
       <button type="button" class="btn small ghost" id="tpaLentille" aria-pressed="false" hidden>🧽 Salir la lentille</button>
       <button type="button" class="btn small ghost" id="tpa3dBouton" aria-pressed="true" hidden>✏️ Voir le schéma</button>
-      <button type="button" class="btn small ghost" id="tpa3dSon" hidden>🔊 Revoir le film avec le son</button>
+      <a class="btn small ghost" id="tpa3dEntier" href="#appareil3d_lumiere-film-volet" hidden>🎬 Voir le film entier, avec la voix</a>
     </div>
     <div class="tpa-3d-legende" id="tpa3dLegende" hidden>
       <ol class="tpa-3d-liste" id="tpa3dListe" role="list"></ol>
@@ -4098,7 +4641,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     phénomène physique on y arrive&nbsp;; <br>la <b>solution</b> est l'appareil précis qu'on achète.</p>
   </details>
   <p class="retenir">🧠 <b>À retenir</b>&nbsp;: une même <b>fonction</b> se remplit par plusieurs
-  <b>principes</b>. <br>Le meilleur principe n'est pas le plus précis&nbsp;: c'est celui qui rend le
+  <b>principes</b>. <br>Le meilleur principe <strong data-relief="v">n'est pas</strong> le plus précis&nbsp;: c'est celui qui rend le
   service attendu, dans les contraintes réelles.</p>
   <p class="piege">⚠️ <b>Piège classique</b>&nbsp;: choisir l'appareil le plus performant du tableau
   sans regarder ce qu'il exige — argent, compétence, réglementation.</p>
@@ -4126,7 +4669,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <div class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Pour une même fonction, tu compares plusieurs principes.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -4304,7 +4847,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <p><b>Trace dans ton tableau</b> : pour le dimanche à 16 h, note l’indice disponible et une vérification qui manquerait si le relevé était réel (autre capteur, fichier d’origine, note d’entretien). Garde la ligne et note le motif de ta décision ; sans confirmation, marque « à vérifier » et compare les deux moyennes.</p>
   </details>
   <h4 aria-level="3">b) Deux chemins vers le même travail</h4>
-  <p>Ce qui est évalué ici, c'est ta capacité à <b>reconnaître ce qui n'est pas une mesure</b> et à
+  <p>Ce qui est évalué ici, c'est ta capacité à reconnaître ce qui n'est pas une mesure et à
   dire ce que cela coûte au résultat. <br>Le tableur est un <b>outil</b>&nbsp;: il fait le calcul, il ne
   fait pas le raisonnement. <br>Deux chemins mènent donc aux mêmes réponses — choisis le tien, ou suis
   celui que ton professeur indique.</p>
@@ -4373,13 +4916,42 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
         @media print{#ep-chengdu-tri .epch-c.sel{background:#e6f2ff}}
       </style>
     </div>
-    <p class="ep-sansjs">Sans le script, les tris ne se jouent pas. Sur une feuille de brouillon, recopie le tableau, puis trie la colonne C toute seule : à côté de quel jour se retrouve 68 ? Recommence en déplaçant les lignes entières.</p>
+    <style>
+      #ep-chengdu-tri .ep-sansjs[hidden]{display:none!important}
+      #ep-chengdu-tri .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+      #ep-chengdu-tri .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+      #ep-chengdu-tri .repli-defile{overflow-x:auto;margin:8px 0}
+      #ep-chengdu-tri .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+      #ep-chengdu-tri .repli-table th,#ep-chengdu-tri .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+      #ep-chengdu-tri .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+      #ep-chengdu-tri .repli-correction summary{cursor:pointer;font-weight:700}
+      #tri-essai:has(#ep-chengdu-tri .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-chengdu-tri"]{display:none!important}
+      #ep-chengdu-tri:has(.ep-sansjs:not([hidden])) .ep-scene{display:none!important}
+      @media print{#ep-chengdu-tri .ep-sansjs h4{color:#000}#ep-chengdu-tri .repli-table th,#ep-chengdu-tri .repli-table td{border-color:#777}}
+    </style>
+    <noscript><style>#s2.seance-panel{display:block!important}#tri-essai > .ep-question-ecrite[data-ep="ep-chengdu-tri"]{display:none!important}#ep-chengdu-tri .ep-scene{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epch-repli">
+      <h4>📝 Version papier — comparer deux tris</h4>
+      <p>Sans le script, tu peux reproduire les deux opérations sur papier. Voici les trois relevés fictifs au départ, dans leur ordre d'origine.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Tableau initial (non trié)</caption><thead><tr><th scope="col">A · Jour</th><th scope="col">B · Heure</th><th scope="col">C · Poussières (µg/m³)</th></tr></thead><tbody>
+      <tr><th scope="row">Lundi</th><td>9 h</td><td>22</td></tr>
+      <tr><th scope="row">Mercredi</th><td>11 h</td><td>68</td></tr>
+      <tr><th scope="row">Vendredi</th><td>16 h</td><td>31</td></tr></tbody></table></div>
+      <p><b>1.</b> Recopie ce tableau. Range uniquement les valeurs de C de la plus petite à la plus grande. Garde A et B immobiles. <b>2.</b> Repars du tableau initial ; cette fois, déplace les lignes entières en rangeant C par ordre croissant.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Mes résultats (après chaque tri)</caption><thead><tr><th scope="col">Essai</th><th scope="col">Ordre des valeurs de C</th><th scope="col">Jour et heure associés à 68</th></tr></thead><tbody>
+      <tr><th scope="row">Colonne C seule</th><td>……</td><td>……</td></tr>
+      <tr><th scope="row">Lignes entières</th><td>……</td><td>……</td></tr></tbody></table></div>
+      <p><b>3. Explique :</b> le capteur a-t-il changé sa mesure ? Pourquoi l'un des tableaux donne-t-il une fausse information ? Quel choix de Calc permet de conserver chaque relevé ?</p>
+      <details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>Dans les deux essais, les valeurs sont 22, 31, 68 µg/m³. Mais dans le premier, 68 est écrit à côté du vendredi à 16 h. Dans le second, 68 garde son vrai jour et son heure, mercredi à 11 h. Le capteur n'a pas changé sa mesure : le mauvais tri a séparé les valeurs de leurs circonstances. Dans Calc, choisis « Étendre la sélection » pour déplacer les lignes entières.</p></details>
+    </div>
     <textarea hidden id="ep-chengdu-tri-memoire" data-ep-memoire aria-hidden="true" aria-label="Mémoire des essais (champ technique, caché)"></textarea>
     <div class="ep-panneau"></div>
   </figure>
+  <p id="ep-chengdu-tri-attente" hidden role="status" style="margin:12px 0">🔎 Termine tous les essais pour découvrir la question écrite.</p>
+  <style>#ep-chengdu-tri-attente[hidden],.ep-question-ecrite[data-ep="ep-chengdu-tri"][hidden]{display:none!important}</style>
   <div class="ep-question-ecrite" data-ep="ep-chengdu-tri">
     <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ca7658aadd8" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel : le pic, 68 µg/m³, a eu lieu le mercredi à 11 h. Trié par la colonne C toute seule, le tableau l'écrit à côté du vendredi à 16 h.
-    <br><b>Le capteur a-t-il changé sa mesure&nbsp;? Alors pourquoi un compte rendu écrit d'après ce tableau donnerait-il le mauvais jour&nbsp;?</b></p>
+    <br>Le capteur a-t-il changé sa mesure&nbsp;? Alors pourquoi un compte rendu écrit d'après ce tableau donnerait-il le mauvais jour&nbsp;?</p>
     <label for="ep-chengdu-tri-rep">Ta réponse, en deux ou trois phrases :</label>
     <textarea id="ep-chengdu-tri-rep" rows="4"></textarea>
     <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -4417,9 +4989,11 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   // la place de chaque ligne de départ : 0 lundi (22), 1 mercredi (68), 2 vendredi (31)
   var ORDRES = {depart: [0, 1, 2], trie: [0, 2, 1]};
   EssaiPredit(f, {
-    depart: {ordre: "depart", mode: "valeurs", sel: "", texte: ""},
-    imprimer: {ordre: "trie", mode: "valeurs", sel: "", texte: "Trié par la colonne C seule : 68 se retrouve à côté du vendredi à 16 h."},
+    depart: {reponseEcrite: false, ordre: "depart", mode: "valeurs", sel: "", texte: ""},
+    imprimer: {reponseEcrite: true, ordre: "trie", mode: "valeurs", sel: "", texte: "Trié par la colonne C seule : 68 se retrouve à côté du vendredi à 16 h."},
     appliquer: function (s) {
+      document.querySelector('.ep-question-ecrite[data-ep="ep-chengdu-tri"]').hidden = !s.reponseEcrite;
+      document.getElementById("ep-chengdu-tri-attente").hidden = !!s.reponseEcrite;
       cel.forEach(function (c) {
         var r = +c.getAttribute("data-r"), col = +c.getAttribute("data-c");
         // trier « les valeurs seules » ne déplace que la colonne C ; « les lignes entières » déplace toute la ligne
@@ -4447,6 +5021,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
          {etat: {sel: "tout", texte: "Les colonnes A, B et C sont sélectionnées."}, texte: "« Étendre la sélection » : Calc prend les trois colonnes, A, B et C."},
          {etat: {ordre: "trie", texte: "Les lignes entières sont rangées."}, texte: "Calc range les lignes entières d'après la colonne C : chaque valeur emporte son jour et son heure."},
          {etat: {sel: "", texte: "Le tableau trié, les lignes entières : le pic reste avec le mercredi à 11 h."}, texte: "Lis la ligne du pic : 68, mercredi, 11 h. Le tableau est trié, et il dit vrai."}],
+       final: {reponseEcrite: true},
        constat: "Les valeurs sont dans le même ordre qu'à l'essai 1, mais chacune a gardé son jour et son heure."}
     ]
   });
@@ -4605,7 +5180,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <b>garde dans le fichier</b> avec une note. Les effacer, c'est perdre la trace d'un
     dysfonctionnement du capteur — et c'est justement ce qu'il faut signaler au technicien.</p>
     <p class="meta">🔎 <b>Et pendant que tu triais, tu as peut-être vu autre chose&nbsp;:</b> les
-    <b>mardis et jeudis à 7 h</b>, la valeur monte à 67-69 µg/m³ contre 26 à 32 les autres jours. <br>Ce
+    <b>mardis et jeudis à 7 h</b>, les mesures sont 66,8 et 68,8 µg/m³ contre 26,0 à 31,7 les autres jours à 7 h. <br>Ce
     n'est pas une anomalie — c'est un <b>fait</b>, et il reviendra à la séance 5.</p>
   </details>
   <p class="retenir">🧠 <b>À retenir</b>&nbsp;: on <b>nettoie avant de calculer</b>. Une moyenne
@@ -4619,7 +5194,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <div class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Ton relevé du tableur contient des doublons et des cases vides. Tu veux la moyenne.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -4650,7 +5225,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   (<a href="arborescence_actuelle_simulee.csv" download title="Télécharger arborescence_actuelle_simulee.csv">📥&nbsp;<code>arborescence_actuelle_simulee.csv</code></a>)&nbsp;: <b>14 entrées</b>, dont
   <code>truc.csv</code>, <code>finalV2 (copie).csv</code>, <code>Nouveau dossier/</code> et
   <code>capteur mardi PIC ATTENTION.csv</code>.</p>
-  <p style="color:var(--warn)">Personne ne retrouve rien — <b>y compris celui qui a rangé</b>. Dans
+  <p style="color:var(--warn)">Personne ne retrouve rien — y compris celui qui a rangé. Dans
   trois mois, ce sera pire.</p>
 
   <h4 aria-level="3">a) Ce qui rend un nom utilisable</h4>
@@ -4762,7 +5337,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <div class="seance-panel" id="s4" role="tabpanel" aria-labelledby="tab-s4">
 <section class="card reprise" data-reprise id="repriseS4">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Tu enregistres un relevé que tu chercheras dans six mois.</p>
   <fieldset class="qcm-groupe" id="rp4_1">
@@ -4844,12 +5419,12 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 
   <details class="aide aide1"><summary>💡 Aide de niveau 1</summary>
     <p>Suis une seule valeur — celle du mardi 7 h — et demande-toi, à chaque endroit où elle passe&nbsp;:
-    <b>qu'est-ce qui lui arrive ici&nbsp;?</b></p></details>
+    qu'est-ce qui lui arrive ici&nbsp;?</p></details>
   <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary>
     <p>Les quatre étages se reconnaissent à ce qu'ils <b>font</b>&nbsp;: l'un <b>produit</b>, l'autre
     <b>conserve</b>, le troisième <b>transforme</b>, le dernier <b>montre</b>.</p>
-    <p>Pour les droits, pose-toi la question à l'envers&nbsp;: <b>si cette valeur changeait, qui
-    aurait pu le faire&nbsp;?</b> La réponse te donne la liste.</p></details>
+    <p>Pour les droits, pose-toi la question à l'envers&nbsp;: si cette valeur changeait, qui
+    aurait pu le faire&nbsp;? La réponse te donne la liste.</p></details>
 
   <p class="critere" style="font-size:.9em;color:var(--sub)">🎯 <b>Critère de réussite&nbsp;:</b> au moins 4 réponses justes sur 5, et ce que le message de «&nbsp;Vérifier&nbsp;» te demande encore.</p>
   <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
@@ -4861,7 +5436,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <section class="demo dm-questions" id="reponses-a4_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
 <li><p>Qu'est-ce qu'un système d'information&nbsp;?</p><p>✅ <b>des personnes, des outils et des règles</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un ordinateur seul ne suffit pas&nbsp;: quelqu'un dépose le fichier, quelqu'un le lit, et une règle dit qui a le droit de le modifier.</p></li>
-<li><p>À quel étage la donnée devient-elle une information&nbsp;?</p><p>✅ <b>au traitement</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;67&nbsp;» tout seul est une donnée. Comparé aux autres jours, il veut dire «&nbsp;deux fois trop&nbsp;»&nbsp;: on a compris quelque chose, c'est une information.</p></li>
+<li><p>À quel étage la donnée devient-elle une information&nbsp;?</p><p>✅ <b>au traitement</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;67,8&nbsp;» seul est un nombre. Comparé à la moyenne de 27,72 les autres jours, il indique un peu plus du double&nbsp;: on a compris quelque chose, c'est une information.</p></li>
 <li><p>Pourquoi la classe doit-elle travailler sur une copie du fichier&nbsp;?</p><p>✅ <b>pour que l'original reste intact</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une erreur sur la copie se répare&nbsp;: on reprend l'original. Une erreur sur l'original se répète pour tout le monde.</p></li>
 <li><p>Que devient une valeur fausse enregistrée à la source&nbsp;?</p><p>✅ <b>se propage à tous les étages</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le stockage la garde, le calcul s'en sert, l'affichage la montre. Aucun étage ne la corrige tout seul.</p></li>
 <li><p>À quoi sert d'écrire «&nbsp;qui a le droit de faire quoi&nbsp;» à chaque étage&nbsp;?</p><p>✅ <b>savoir où chercher quand quelque chose a changé</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Si une valeur a changé, on regarde qui pouvait écrire à cet étage. La recherche se limite à quelques personnes.</p></li>
@@ -4901,7 +5476,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <div class="seance-panel" id="s5" role="tabpanel" aria-labelledby="tab-s5">
 <section class="card reprise" data-reprise id="repriseS5">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> On parle du système d'information du collège.</p>
   <fieldset class="qcm-groupe" id="rp5_1">
@@ -4981,29 +5556,27 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 
   <h4 aria-level="3">b) Répondre (5e_C1.6)</h4>
   <p>Le fichier est restauré. <br>En le nettoyant, la classe remarque enfin ce que le tri avait montré
-  dès la séance 2&nbsp;: <b>les mardis et jeudis à 7 h, la valeur monte à 67 µg/m³ (microgrammes par mètre cube)</b>, contre 28 en moyenne les
-  autres jours.</p>
+  dès la séance 2&nbsp;: <b>à 7 h le mardi et le jeudi, la concentration moyenne est de 67,8 µg/m³ (microgrammes par mètre cube)</b>, contre 27,72 les autres jours à 7 h, soit environ 68 contre 28.</p>
   <p>La classe cherche, et trouve&nbsp;: <b>la balayeuse mécanique passe dans la cour ces jours-là,
-  à cette heure-là.</b><br>Le fait est exact. Et dans ce collège, <b>une seule personne conduit cette
+  à cette heure-là.</b><br>Cette coïncidence ne prouve pas une cause : c'est une hypothèse à tester. Et dans ce collège, <b>une seule personne conduit cette
   balayeuse.</b></p>
 
   <figure class="fig">
     <img src="Images/la_donnee_qui_designe.svg"
-         alt="Trois panneaux. La mesure : 67 µg/m³ les mardis et jeudis à 7 h, contre 28 en moyenne les autres jours. L'explication : la balayeuse mécanique passe ces jours-là, et une seule personne la conduit. La publication, avec trois options. A : « Le pic vient du passage de M. ___, agent d'entretien. », avec sa photo. B : « La concentration monte les mardis et jeudis à 7 h. » C : « Le pic correspond au nettoyage mécanique. Le décaler avant l'arrivée des élèves ? » Une bande rappelle que les trois sont vraies et demande de juger.">
-    <figcaption>📄 <b>Document à lire.</b> Les trois publications sont <b>vraies</b>. C'est ce qui
-    rend le choix difficile — et c'est pour cela qu'il t'appartient.</figcaption>
+         alt="Trois panneaux. La mesure : à 7 h, environ 68 µg/m³ en moyenne mardi et jeudi, 28 les autres jours. La balayeuse passe à cette heure-là ; ce lien reste une hypothèse à tester. Une seule personne la conduit. Publication A : M. ___, agent d'entretien, conduit la balayeuse à l'heure du pic, avec sa photo. Publication B : La concentration monte les mardis et jeudis à 7 h. Publication C : Le pic coïncide avec le nettoyage mécanique de la cour ; peut-on tester un autre horaire ? Une bande invite à comparer les publications.">
+    <figcaption>📄 <b>Document à lire.</b> Les trois publications disent des faits observés ; C propose une hypothèse à tester. Compare leur utilité sans accuser une personne.</figcaption>
   </figure>
 
   <fieldset class="qcm-groupe" id="a5_6">
   <legend>La publication <b>A</b> nomme l'agent. Comment est-elle ?</legend>
-  <div class="qcm-option"><input type="radio" name="a5_6" id="a5_6__2" value="fausse, donc à retirer" data-pourquoi="La légende indique que les trois publications sont vraies. La question porte sur la nécessité de désigner une personne."><label for="a5_6__2">fausse, donc à retirer</label></div>
+  <div class="qcm-option"><input type="radio" name="a5_6" id="a5_6__2" value="fausse, donc à retirer" data-pourquoi="A indique qui conduit la balayeuse à l'heure du pic : c'est exact dans le scénario. La question porte sur la nécessité de désigner une personne."><label for="a5_6__2">fausse, donc à retirer</label></div>
   <div class="qcm-option"><input type="radio" name="a5_6" id="a5_6__1" value="exacte, mais inacceptable"><label for="a5_6__1">exacte, mais inacceptable</label></div>
   <div class="qcm-option"><input type="radio" name="a5_6" id="a5_6__3" value="acceptable, puisque c'est vrai" data-pourquoi="Une donnée exacte peut être déplacée si elle identifie inutilement quelqu&#x27;un. Demande-toi ce qu&#x27;il faut publier pour agir."><label for="a5_6__3">acceptable, puisque c'est vrai</label></div>
   <div class="qcm-option"><input type="radio" name="a5_6" id="a5_6__4" value="acceptable si l'agent est prévenu" data-pourquoi="Prévenir quelqu&#x27;un n&#x27;est pas la même chose qu&#x27;obtenir une autorisation adaptée. Ici, le nom n&#x27;est pas nécessaire pour proposer une solution."><label for="a5_6__4">acceptable si l'agent est prévenu</label></div>
 </fieldset>
   <fieldset class="qcm-groupe" id="a5_7">
-  <legend>La publication <b>B</b> indique l'horaire, mais pas la cause. Comment est-elle ?</legend>
-  <div class="publications-rappel" role="group" aria-label="Document de travail : les trois publications"><p><b>📄 Document à lire</b> · Le pic est observé les mardis et jeudis à 7 h (67 µg/m³ contre 28 les autres jours). À cette heure passe la balayeuse mécanique ; une personne la conduit.</p><ul><li><b>A</b> — Le pic vient du passage de M. ___, agent d’entretien (avec sa photo).</li><li><b>B</b> — La concentration monte les mardis et jeudis à 7 h.</li><li><b>C</b> — Le pic correspond au nettoyage mécanique. Le décaler avant l’arrivée des élèves ?</li></ul></div>
+  <legend>La publication <b>B</b> indique l'horaire, mais pas le procédé à étudier. Comment est-elle ?</legend>
+  <div class="publications-rappel" role="group" aria-label="Document de travail : les trois publications"><p><b>📄 Document à lire</b> · Le pic est observé les mardis et jeudis à 7 h (en moyenne 68 µg/m³ contre 28 à 7 h les autres jours). À cette heure passe la balayeuse mécanique ; une personne la conduit.</p><ul><li><b>A</b> — M. ___, agent d'entretien, conduit la balayeuse à l'heure du pic (avec sa photo).</li><li><b>B</b> — La concentration monte les mardis et jeudis à 7 h.</li><li><b>C</b> — Le pic coïncide avec le nettoyage mécanique de la cour ; peut-on tester un autre horaire ?</li></ul></div>
   <div class="qcm-option"><input type="radio" name="a5_7" id="a5_7__4" value="identique à la publication C" data-pourquoi="C ajoute le nettoyage mécanique et une piste d’action ; B indique seulement quand le pic est observé."><label for="a5_7__4">identique à la publication C</label></div>
   <div class="qcm-option"><input type="radio" name="a5_7" id="a5_7__1" value="acceptable, mais inutile"><label for="a5_7__1">acceptable, mais insuffisante pour choisir une action ciblée</label></div>
   <div class="qcm-option"><input type="radio" name="a5_7" id="a5_7__3" value="malhonnête" data-pourquoi="Une information exacte mais incomplète ne prouve pas une intention de tromper."><label for="a5_7__3">malhonnête</label></div>
@@ -5019,33 +5592,32 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 </fieldset>
   <fieldset class="qcm-groupe" id="a5_9">
   <legend>Qu'est-ce qui distingue la publication <b>C</b> des deux autres ?</legend>
-  <div class="publications-rappel" role="group" aria-label="Document de travail : les trois publications"><p><b>📄 Document à lire</b> · Le pic est observé les mardis et jeudis à 7 h (67 µg/m³ contre 28 les autres jours). À cette heure passe la balayeuse mécanique ; une personne la conduit.</p><ul><li><b>A</b> — Le pic vient du passage de M. ___, agent d’entretien (avec sa photo).</li><li><b>B</b> — La concentration monte les mardis et jeudis à 7 h.</li><li><b>C</b> — Le pic correspond au nettoyage mécanique. Le décaler avant l’arrivée des élèves ?</li></ul></div>
+  <div class="publications-rappel" role="group" aria-label="Document de travail : les trois publications"><p><b>📄 Document à lire</b> · Le pic est observé les mardis et jeudis à 7 h (en moyenne 68 µg/m³ contre 28 à 7 h les autres jours). À cette heure passe la balayeuse mécanique ; une personne la conduit.</p><ul><li><b>A</b> — M. ___, agent d'entretien, conduit la balayeuse à l'heure du pic (avec sa photo).</li><li><b>B</b> — La concentration monte les mardis et jeudis à 7 h.</li><li><b>C</b> — Le pic coïncide avec le nettoyage mécanique de la cour ; peut-on tester un autre horaire ?</li></ul></div>
   <div class="qcm-option"><input type="radio" name="a5_9" id="a5_9__2" value="elle est plus courte que les deux autres publications" data-pourquoi="Le nombre de mots ne suffit pas à juger une publication. Compare ce qu&#x27;elle révèle sur les personnes et ce qu&#x27;elle propose."><label for="a5_9__2">elle est plus courte que les deux autres publications</label></div>
   <div class="qcm-option"><input type="radio" name="a5_9" id="a5_9__3" value="elle ne donne pas de chiffre" data-pourquoi="L&#x27;absence de chiffre ne protège pas à elle seule une identité. Regarde le sujet du message et la solution proposée."><label for="a5_9__3">elle ne donne pas de chiffre</label></div>
   <div class="qcm-option"><input type="radio" name="a5_9" id="a5_9__1" value="elle parle d'un horaire, pas d'une personne"><label for="a5_9__1">elle parle d'un horaire, pas d'une personne</label></div>
-  <div class="qcm-option"><input type="radio" name="a5_9" id="a5_9__4" value="elle évite de dire la vérité" data-pourquoi="C dit une chose vraie : le pic correspond au nettoyage mécanique. Elle propose une action sans nommer l&#x27;agent."><label for="a5_9__4">elle évite de dire la vérité</label></div>
+  <div class="qcm-option"><input type="radio" name="a5_9" id="a5_9__4" value="elle évite de dire la vérité" data-pourquoi="C décrit une coïncidence et propose de tester un autre horaire sans nommer l&#x27;agent. Elle ne prétend pas avoir prouvé la cause."><label for="a5_9__4">elle évite de dire la vérité</label></div>
 </fieldset>
 
   <div class="assoc">
     <label for="a5_publication">Rédige la publication que <b>tu</b> mettrais sur l'ENT — trois ou quatre phrases. Puis explique <b>ce que tu as volontairement écarté</b>, et <b>pour protéger qui</b>.</label>
-    <div class="publications-rappel" id="a5_publication_donnees" role="group" aria-label="Données disponibles pour rédiger"><p><b>📄 Données à exploiter</b> · Mardis et jeudis à 7 h : 67 µg/m³ ; autres jours à 7 h : 28 µg/m³ en moyenne. La balayeuse mécanique passe à l’heure du pic ; une seule personne la conduit. Le texte sera publié sur l’ENT.</p></div>
+    <div class="publications-rappel" id="a5_publication_donnees" role="group" aria-label="Données disponibles pour rédiger"><p><b>📄 Données à exploiter</b> · À 7 h : moyenne mardi et jeudi = 67,8 µg/m³ ; moyenne des autres jours = 27,72 µg/m³. La balayeuse mécanique passe à l’heure du pic ; une seule personne la conduit. Le texte simule une publication sur l’ENT. La coïncidence ne prouve pas la cause.</p></div>
     <textarea id="a5_publication" style="min-height:150px" aria-label="Ta publication, puis ce que tu as écarté et pour protéger qui"></textarea>
   </div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
     <ul>
       <li>«&nbsp;Les relevés montrent que ____ les mardis et jeudis à 7 h.&nbsp;»</li>
-      <li>«&nbsp;Ce pic correspond à ____.&nbsp;»</li>
-      <li>«&nbsp;Nous proposons de ____.&nbsp;»</li>
+      <li>«&nbsp;Ce pic survient en même temps que ____.&nbsp;»</li>
+      <li>«&nbsp;Nous proposons de tester ____ puis de comparer ____.&nbsp;»</li>
       <li>«&nbsp;J'ai volontairement écarté ____, pour protéger ____.&nbsp;»</li>
     </ul></details>
 
   <details class="aide aide1"><summary>💡 Aide de niveau 1</summary>
-    <p>Écris d'abord ce que tu veux <b>obtenir</b> — que le nettoyage change d'heure. Puis demande-toi
+    <p>Écris d'abord ce que tu veux <b>vérifier</b> — si le pic change quand on déplace le nettoyage. Puis demande-toi
     le minimum d'informations nécessaire pour l'obtenir.</p></details>
   <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary>
     <p>Une publication utile désigne <b>ce qu'il faut changer</b>, pas <b>qui a mal fait</b>. <br>Ici,
-    rien n'a été mal fait&nbsp;: quelqu'un nettoie la cour, c'est son travail, et c'est l'<b>horaire</b>
-    qui pose problème.</p>
+    rien ne prouve une faute&nbsp;: quelqu'un nettoie la cour, c'est son travail. On peut tester un autre <b>horaire</b> et comparer les mesures.</p>
     <p>Test avant de publier&nbsp;: <b>si cette personne lisait ta publication, pourrait-elle
     continuer à travailler sereinement le lendemain&nbsp;?</b> Si la réponse est non, réécris.</p></details>
 
@@ -5082,32 +5654,29 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     la republication est autorisée.</p>
     <p><b>Sur le mot de passe partagé</b>&nbsp;: il peut encore limiter l'accès aux personnes qui le connaissent, mais le risque de diffusion augmente. Le compte commun ne distingue pas les actions de chacun. Un <b>compte par personne</b> et des traces d'accès aident à établir les faits.</p>
 
-    <p style="margin-top:14px"><b>Les trois publications.</b> <b>A</b> est exacte, mais <b>inacceptable</b>&nbsp;: elle désigne quelqu'un. <br><b>B</b> est <b>acceptable, mais insuffisante pour choisir une action ciblée</b>&nbsp;: l'horaire est utile pour alerter, mais B ne dit pas quel procédé étudier. <br><b>C</b> dit le fait et sa cause, et propose une action&nbsp;: elle parle d'un horaire, pas d'une personne.</p>
+    <p style="margin-top:14px"><b>Les trois publications.</b> <b>A</b> est exacte, mais <b>inacceptable</b>&nbsp;: elle désigne quelqu'un. <br><b>B</b> est <b>acceptable, mais insuffisante pour choisir une action ciblée</b>&nbsp;: l'horaire est utile pour alerter, mais B ne dit pas quel procédé étudier. <br><b>C</b> distingue le fait de l'hypothèse et propose un essai&nbsp;: elle parle d'une organisation, pas d'une personne.</p>
     <p style="margin-top:14px"><b>La publication.</b> Voici la version <b>C</b>, développée&nbsp;:</p>
     <blockquote style="border-left:4px solid var(--ok);margin:8px 0;padding:2px 14px">
       «&nbsp;Les relevés du capteur de la cour montrent une concentration de particules
-      <b>environ 2,5 fois plus élevée</b> les mardis et jeudis à 7 h (67 µg/m³ contre 28 en moyenne les autres jours). <br>Ce pic correspond au <b>nettoyage mécanique de la cour</b>, programmé ces jours-là à cette
-      heure. <br>Nous proposons de <b>décaler ce nettoyage</b> avant l'arrivée des élèves, ou de
-      l'effectuer en fin de journée.&nbsp;»
+      <b>environ 2,4 fois la moyenne des autres jours</b> à 7 h le mardi et le jeudi (67,8 µg/m³ contre 27,72 µg/m³). <br>Ce pic coïncide avec le <b>nettoyage mécanique de la cour</b> : c'est une hypothèse, pas une preuve. <br>Nous proposons de <b>tester un autre horaire</b> avec l'accord de l'établissement et de comparer plusieurs relevés à 7 h dans des conditions semblables, sans exposer les élèves.&nbsp;»
     </blockquote>
     <p><b>Ce qui a été écarté</b>&nbsp;: le nom de l'agent, sa photo, et toute formule qui permettrait
     de le reconnaître — y compris «&nbsp;la personne qui passe la balayeuse&nbsp;», qui dans un
     collège ne désigne qu'une personne. <br><b>Pour protéger</b> quelqu'un qui n'a rien fait de mal&nbsp;:
     il fait son travail, à l'heure qu'on lui a donnée.</p>
-    <p><b>Et ce qui n'a pas été écarté</b>&nbsp;: le chiffre, la cause et la proposition. Sans eux, la publication resterait honnête et pourrait alerter sur l'horaire, mais aiderait moins à choisir une action ciblée.</p>
+    <p><b>Et ce qui n'a pas été écarté</b>&nbsp;: le chiffre, l'hypothèse et la proposition de test. Sans eux, la publication resterait honnête et pourrait alerter sur l'horaire, mais aiderait moins à choisir une action ciblée.</p>
     <p class="meta">🧭 <b>Le test qui tranche</b>&nbsp;: si cette personne lisait ta publication,
     pourrait-elle continuer à travailler sereinement le lendemain&nbsp;? Avec la version C, oui&nbsp;:
-    ce qui est mis en cause est un <b>horaire</b>, pas quelqu'un.</p>
+    on étudie un <b>horaire</b>, sans accuser quelqu'un. Dans un vrai collège, si les détails permettent encore de reconnaître l'agent, il faut reformuler ou réserver l'information au service concerné.</p>
   </details>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: on n'a pas le choix des faits, on a le choix de
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: on <strong data-relief="v">n'a pas</strong> le choix des faits, on a le choix de
   <b>ce qu'on en publie</b>. <br>La question n'est pas «&nbsp;est-ce vrai&nbsp;?&nbsp;» mais
   «&nbsp;<b>qui cela désigne, et pour quel effet&nbsp;?</b>&nbsp;»</p>
   <p class="piege">⚠️ <b>Piège classique</b>&nbsp;: croire qu'une information est anonyme parce
   qu'elle ne contient pas de nom. <br>Dans un petit groupe, une fonction, un horaire ou une habitude
   suffisent à désigner quelqu'un.</p>
   <p><b>Critère de réussite</b>&nbsp;: tes trois mesures disent ce qu'elles empêchent, et ta
-  publication contient le chiffre, la cause et une proposition — sans permettre de reconnaître
-  quiconque.</p>
+  publication distingue le chiffre, une hypothèse et une proposition de test — sans nommer ni accuser l'agent. Si les détails l'identifient encore, adapter le texte ou le destinataire.</p>
 </section>
 
 <section class="card" id="billetSortie">
@@ -5202,7 +5771,7 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
   const fait=q("#fait"), lien=q("#lien"), stock=q("#stock"), msg=q("#message"), note=stock.textContent; // Suivi sans note.
   let phase=1, arme=0, voix=null, son=null; // État initial (son : la voix Piper en cours).
   function retour(){ // Autoévaluation explicite.
-    q("#retour").textContent=!fait.checked?"À reprendre • citer un fait du document.":!lien.checked?"À reprendre • relier ce fait à la décision.":"Relecture terminée. Faire discuter la justification en binôme. Aucune note automatique."; // Le choix des cases appartient à l’élève.
+    q("#retour").textContent=!fait.checked?"À reprendre • citer un fait du document.":!lien.checked?"À reprendre • relier ce fait à la décision.":"Relecture terminée. Relis ta justification seul ou discute-la avec un camarade. Aucune note automatique."; // Le choix des cases appartient à l’élève.
   } // Fin du bilan.
   function sauver(){ // Enregistrement limité aux deux textes et à leur relecture.
     try { // Certains appareils bloquent le stockage.
@@ -5798,7 +6367,7 @@ const CHECKS = {
     if(!secuOk)
       manque = " Commence par les trois mesures : pour chacune, il faut ce qu'on met en place ET ce que ça empêche exactement. Une mesure dont on ne sait pas ce qu'elle empêche ne protège de rien.";
     else if(!fait)
-      manque = " Ta publication doit dire le fait mesuré — quand le pic a lieu, et à quoi il correspond.";
+      manque = " Ta publication doit dire le fait mesuré — quand le pic a lieu, et quelle hypothèse vérifier.";
     else if(!ecarte || !protege)
       manque = " Ta publication est écrite, mais il manque le plus important : ce que tu as VOLONTAIREMENT écarté, et POUR PROTÉGER QUI. On n'a pas le choix des faits ; on a le choix de ce qu'on en publie.";
     return {score:ok,total:9,valide: ok>=7 && complet, extra: manque};
@@ -5975,56 +6544,57 @@ majEssentiel(); majProgress(); majHyp();
   var dessin = $t("tpaDessin"), final = $t("tpaFinal");
   var bLentille = $t("tpaLentille"), noteSale = $t("tpaNoteSale");
 
-  // ── Les trois appareils en 3D : à la première étape de chaque principe, un film court prend la place du dessin ──
+  // ── Les trois appareils en 3D : à la première étape de chaque principe, un extrait du film prend la place du dessin ──
   // Les adresses sont écrites en entier (pas fabriquées par le script) : les contrôles de liens et de médias les lisent.
-  // « l » : la légende des pastilles numérotées du film, avec les mots du schéma ; « n » : ce que le modèle simplifie ;
-  // « d » : la description du film pour un lecteur d'écran.
+  // « de », « a » : l'extrait, en secondes du film ; « entier » : le volet du film complet ; « l » : la légende des numéros,
+  // avec les mots du schéma ; « n » : ce que le modèle simplifie ; « d » : la description pour un lecteur d'écran.
   var TROIS_D = {
-    2: {f: "p1_lumiere", mp4: "Films/trois-principes_p1_lumiere_narre.mp4", webm: "Films/trois-principes_p1_lumiere_narre.webm",
-        affiche: "Images/trois-principes_p1_lumiere_3d.jpg",
+    2: {mp4: "Films/poussiere_lumiere_fonctionnement.mp4", webm: "Films/poussiere_lumiere_fonctionnement.webm",
+        affiche: "Images/poussiere_lumiere_fonctionnement.jpg", de: 17.6, a: 24.6, entier: "#appareil3d_lumiere-film-volet",
         l: ["la lampe", "le faisceau de lumière", "l'air et ses grains de poussière", "le capteur de lumière"],
-        n: "les grains sont grossis. En vrai, ils sont trop petits pour être vus.",
-        d: "Film en 3D, de 17 secondes, qui parle : il se joue sans le son sous la voix de l’étape, « Revoir le film avec le son » donne sa voix. Un boîtier blanc est fixé à un poteau ; l'air y entre par le haut avec ses grains de poussière. La façade devient transparente : à l'intérieur, une lampe envoie un faisceau de lumière ; les grains qui traversent le faisceau brillent ; un capteur est posé sur le côté, sous le faisceau."},
-    5: {f: "p2_pesee", mp4: "Films/trois-principes_p2_pesee_narre.mp4", webm: "Films/trois-principes_p2_pesee_narre.webm",
-        affiche: "Images/trois-principes_p2_pesee_3d.jpg",
-        l: ["l'air aspiré, avec ses grains", "le filtre", "la pompe"],
-        n: "les grains sont grossis, et les 24 heures passent en quelques secondes.",
-        d: "Film en 3D, de 17 secondes, qui parle : il se joue sans le son sous la voix de l’étape, « Revoir le film avec le son » donne sa voix. Un tuyau transparent posé sur un socle ; au bout, une pompe dont l'hélice tourne. L'air entre par l'autre bout avec ses grains de poussière ; les grains s'arrêtent sur un filtre rond placé en travers du tuyau, qui se couvre peu à peu."},
-    8: {f: "p3_rayonnement", mp4: "Films/trois-principes_p3_rayonnement_narre.mp4", webm: "Films/trois-principes_p3_rayonnement_narre.webm",
-        affiche: "Images/trois-principes_p3_rayonnement_3d.jpg",
+        n: "les grains sont grossis, et le faisceau est dessiné. En vrai, dans l'air propre, on ne le verrait pas.",
+        d: "Extrait muet du film en 3D, 7 secondes : dans un boîtier sombre, une lampe s'allume et envoie un fin faisceau de lumière ; un capteur de lumière est placé sur le côté, sous le faisceau. Puis l'appareil entier, avec ses quatre numéros."},
+    5: {mp4: "Films/poussiere_pesee_fonctionnement.mp4", webm: "Films/poussiere_pesee_fonctionnement.webm",
+        affiche: "Images/poussiere_pesee_fonctionnement.jpg", de: 20, a: 25.9, entier: "#appareil3d_pesee-film-volet",
+        l: ["l'air aspiré, avec ses grains", "le filtre", "la pompe", "la balance"],
+        n: "l'air est dessiné en traits bleus, et les 24 heures passent en quelques secondes.",
+        d: "Extrait muet du film en 3D, 6 secondes : l'air de la cour entre dans un tuyau transparent, traverse un filtre blanc serré entre deux bagues, puis une pompe ; la nuit tombe, le jour revient, la petite aiguille de la pendule tourne. Puis l'appareil entier et la balance, avec leurs quatre numéros."},
+    8: {mp4: "Films/poussiere_rayonnement_fonctionnement.mp4", webm: "Films/poussiere_rayonnement_fonctionnement.webm",
+        affiche: "Images/poussiere_rayonnement_fonctionnement.jpg", de: 14, a: 20.9, entier: "#appareil3d_rayonnement-film-volet",
         l: ["la source scellée", "la bande de papier filtre", "le dépôt de poussière", "le compteur"],
         n: "le rayonnement est invisible. Ici, il est dessiné en points violets.",
-        d: "Film en 3D, de 17 secondes, qui parle : il se joue sans le son sous la voix de l’étape, « Revoir le film avec le son » donne sa voix. Une bande de papier filtre est tendue entre deux rouleaux. Au-dessus, une source dans sa capsule envoie un rayonnement, dessiné en points violets, vers un compteur placé sous la bande. Un tuyau dépose de la poussière sur la bande : la tache grandit, et de moins en moins de points la traversent."}
+        d: "Extrait muet du film en 3D, 7 secondes : une source, scellée dans sa capsule de métal, envoie des points violets vers le bas ; une partie traverse la bande de papier et arrive au compteur, placé dessous. Puis l'appareil entier, avec ses quatre numéros."}
   };
-  var vue3d = $t("tpa3d"), film = $t("tpa3dFilm"), b3d = $t("tpa3dBouton"), bSon = $t("tpa3dSon");
-  /* Chantier « animations uniformes » (20/12/2026) : chaque film parle (`_narre`, sous-titres écrits ici). À l'étape,
-     il se joue muet sous la voix de l'étape ; « 🔊 Revoir le film avec le son » arrête la voix de l'étape et relance le
-     film avec la sienne (une seule voix à la fois : décision 2 du suivi du chantier). */
-  var PISTES = {"p1_lumiere": "<track kind=\"captions\" src=\"data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMzAwIC0tPiAwMDowMDowNi4yMDcKVW4gYm/DrnRpZXIgZXN0IGZpeMOpIMOgIHVuIHBvdGVhdSA7IGwnYWlyIHkgZW50cmUgcGFyIGxlIGhhdXQsIGF2ZWMgc2VzIGdyYWlucyBkZSBwb3Vzc2nDqHJlLgoKMDA6MDA6MDYuNzAwIC0tPiAwMDowMDoxMC4zMzIKw4AgbCdpbnTDqXJpZXVyLCB1bmUgbGFtcGUgZW52b2llIHVuIGZhaXNjZWF1IGRlIGx1bWnDqHJlLgoKMDA6MDA6MTAuODAwIC0tPiAwMDowMDoxNS4zNTAKTGVzIGdyYWlucyBxdWkgdHJhdmVyc2VudCBsZSBmYWlzY2VhdSBicmlsbGVudCwgZXQgbGUgY2FwdGV1ciByZcOnb2l0IGNldHRlIGx1bWnDqHJlLgo=\" srclang=\"fr\" label=\"Français\">", "p2_pesee": "<track kind=\"captions\" src=\"data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMzAwIC0tPiAwMDowMDowNC44ODEKTCdhaXIgZW50cmUgZGFucyBsZSB0dXlhdSBhdmVjIHNlcyBncmFpbnMgZGUgcG91c3Npw6hyZSA6IGxhIHBvbXBlIGwnYXNwaXJlLgoKMDA6MDA6MDUuNDAwIC0tPiAwMDowMDowOS4zNjUKTGVzIGdyYWlucyBzJ2FycsOqdGVudCBzdXIgbGUgZmlsdHJlIHJvbmQsIHBsYWPDqSBlbiB0cmF2ZXJzIGR1IHR1eWF1LgoKMDA6MDA6MDkuOTAwIC0tPiAwMDowMDoxMi44OTYKTGUgZmlsdHJlIHNlIGNvdXZyZSBwZXUgw6AgcGV1IGRlIHBvdXNzacOocmUuCg==\" srclang=\"fr\" label=\"Français\">", "p3_rayonnement": "<track kind=\"captions\" src=\"data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMzAwIC0tPiAwMDowMDowNC40MzMKVW5lIGJhbmRlIGRlIHBhcGllciBmaWx0cmUgZXN0IHRlbmR1ZSBlbnRyZSBkZXV4IHJvdWxlYXV4LgoKMDA6MDA6MDQuOTAwIC0tPiAwMDowMDowOS43MTMKTGEgc291cmNlIGVudm9pZSB1biByYXlvbm5lbWVudCwgZGVzc2luw6kgZW4gcG9pbnRzIHZpb2xldHMsIHZlcnMgbGUgY29tcHRldXIuCgowMDowMDoxMC4yMDAgLS0+IDAwOjAwOjE0LjQ2OQpMYSBwb3Vzc2nDqHJlIHNlIGTDqXBvc2Ugc3VyIGxhIGJhbmRlIDogZGUgbW9pbnMgZW4gbW9pbnMgZGUgcG9pbnRzIGxhIHRyYXZlcnNlbnQuCg==\" srclang=\"fr\" label=\"Français\">"};
+  var vue3d = $t("tpa3d"), film = $t("tpa3dFilm"), b3d = $t("tpa3dBouton"), entier3d = $t("tpa3dEntier");
   var legende3d = $t("tpa3dLegende"), liste3d = $t("tpa3dListe"), note3d = $t("tpa3dNote");
-  var en3d = false, pose3d = "";
+  var en3d = false, pose3d = 0, fin3d = null;            // fin3d : où l'extrait s'arrête ; null, rien ne se joue
   function jouer3d(){
-    if (calme.matches) return;                           // sous « mouvement réduit » : l'image complète, sans film
-    try { film.currentTime = 0; } catch (e) {}
+    var a = TROIS_D[scene];
+    if (calme.matches || !a) return;                     // sous « mouvement réduit » : l'image complète, sans film
+    fin3d = a.a;
+    try { film.currentTime = a.de; } catch (e) {}        // avant le chargement, c'est l'instant de départ
     var essai = film.play();
     if (essai && essai.catch) essai.catch(function(){}); // film illisible ici : son affiche reste, c'est l'image complète
   }
+  film.addEventListener("loadedmetadata", function(){ var a = TROIS_D[scene]; if (fin3d !== null && a && film.currentTime < a.de - .3) film.currentTime = a.de; });
+  film.addEventListener("timeupdate", function(){        // à la fin de l'extrait, l'affiche revient : l'appareil entier, avec ses numéros
+    if (fin3d !== null && film.currentTime >= fin3d) { fin3d = null; film.pause(); film.load(); }
+  });
   function montrer3d(oui, jouer){
     var a = TROIS_D[scene];
     en3d = !!(a && oui);
-    vue3d.hidden = !en3d; legende3d.hidden = !en3d; b3d.hidden = !a;
+    vue3d.hidden = !en3d; legende3d.hidden = !en3d; b3d.hidden = !a; entier3d.hidden = !en3d;
     if (en3d) dessin.setAttribute("aria-hidden", "true"); else dessin.removeAttribute("aria-hidden");
     if (a) {
       b3d.setAttribute("aria-pressed", String(en3d));
       b3d.textContent = en3d ? "✏️ Voir le schéma" : "🎥 Voir l'appareil en 3D";
+      entier3d.setAttribute("href", a.entier);
     }
-    bSon.hidden = !en3d;
-    if (!en3d) { film.pause(); return; }
-    film.muted = true;
-    if (pose3d !== a.f) {
-      pose3d = a.f;
+    if (!en3d) { fin3d = null; film.pause(); return; }
+    if (pose3d !== scene) {
+      pose3d = scene; fin3d = null;
       film.poster = a.affiche;
-      film.innerHTML = '<source src="' + a.mp4 + '" type="video/mp4"><source src="' + a.webm + '" type="video/webm">' + (PISTES[a.f] || "");
+      film.innerHTML = '<source src="' + a.mp4 + '" type="video/mp4"><source src="' + a.webm + '" type="video/webm">';
       film.setAttribute("aria-label", a.d);
       liste3d.innerHTML = a.l.map(function(x){ return "<li>" + x + "</li>"; }).join("");
       note3d.textContent = a.n;
@@ -6033,14 +6603,9 @@ majEssentiel(); majProgress(); majHyp();
     if (jouer) jouer3d();
   }
   b3d.addEventListener("click", function(){ if (lpp) lpp.arreter(); montrer3d(!en3d, true); });
-  bSon.addEventListener("click", function(){
-    if (lpp) lpp.arreter();
-    film.muted = false;
-    try { film.currentTime = 0; } catch (e) {}
-    var essai = film.play(); if (essai && essai.catch) essai.catch(function(){});
-  });
-  film.addEventListener("volumechange", function(){ if (!film.muted && lpp) lpp.arreter(); });   // le son ouvert par les commandes
-  film.addEventListener("click", jouer3d);               // toucher le film le rejoue
+  // une seule voix à la fois : le film entier a la sienne, celle de l'étape se tait
+  entier3d.addEventListener("click", function(){ if (lpp) lpp.arreter(); fin3d = null; film.pause(); film.load(); });
+  film.addEventListener("click", jouer3d);               // toucher l'image rejoue l'extrait
   var chapitres = bloc.querySelectorAll("[data-aller]");
 
   // ── Scène 1 : des grains qui flottent dans le mètre cube ──
@@ -7275,7 +7840,7 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"trois-principes_p1_lumiere_3d.jpg":{"reperes":[[1,237,204],[2,627,255],[3,357,430],[4,714,416]]},"trois-principes_p2_pesee_3d.jpg":{"reperes":[[1,60,186],[2,479,123],[3,718,91]]},"trois-principes_p3_rayonnement_3d.jpg":{"reperes":[[1,567,137],[2,247,279],[3,572,332],[4,571,503]]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"poussiere_lumiere_fonctionnement.jpg":{"reperes":[[1,78,141],[2,612,180],[3,560,108],[4,661,518]]},"poussiere_pesee_fonctionnement.jpg":{"reperes":[[1,94,149],[2,505,214],[3,790,507],[4,32,262]]},"poussiere_rayonnement_fonctionnement.jpg":{"reperes":[[1,500,145],[2,32,155],[3,640,250],[4,506,548]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.

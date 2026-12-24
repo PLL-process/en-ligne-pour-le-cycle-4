@@ -1822,7 +1822,7 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
 <p role="status" id="message"></p><!-- Retour en cas de réponse vide. -->
 <footer><button type="button" id="retourner" hidden>Revoir le départ</button><button type="button" class="principal" id="suivant">Découvrir la suite</button></footer><!-- Navigation. -->
 <small id="stock" data-note="poste-partage">Sur un ordinateur partagé, effacer le travail avant de partir. Ne saisir aucun nom.</small><!-- Vie privée. -->
-<footer><button type="button" id="btnEffacer">Effacer ma sauvegarde</button><button type="button" id="imprimer">Imprimer ma trace</button></footer><!-- Contrôle par l’élève. -->
+<footer><button type="button" id="btnEffacer">🗑 Tout effacer</button><button type="button" id="imprimer">Imprimer ma trace</button></footer><!-- Contrôle par l’élève. -->
 </template><!-- Fin de l’exercice. -->
 <script>
 (() => { // Chaque document conserve sa propre progression.
@@ -1833,7 +1833,7 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
   const fait=q("#fait"), lien=q("#lien"), stock=q("#stock"), msg=q("#message"), note=stock.textContent; // Suivi sans note.
   let phase=1, arme=0, voix=null, son=null; // État initial (son : la voix Piper en cours).
   function retour(){ // Autoévaluation explicite.
-    q("#retour").textContent=!fait.checked?"À reprendre • citer un fait du document.":!lien.checked?"À reprendre • relier ce fait à la décision.":"Relecture terminée. Faire discuter la justification en binôme. Aucune note automatique."; // Le choix des cases appartient à l’élève.
+    q("#retour").textContent=!fait.checked?"À reprendre • citer un fait du document.":!lien.checked?"À reprendre • relier ce fait à la décision.":"Relecture terminée. Relis ta justification seul ou discute-la avec un camarade. Aucune note automatique."; // Le choix des cases appartient à l’élève.
   } // Fin du bilan.
   function sauver(){ // Enregistrement limité aux deux textes et à leur relecture.
     try { // Certains appareils bloquent le stockage.
@@ -1880,9 +1880,9 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
   } // Fin de l’effacement.
   document.addEventListener("effacer-transfert",effacer); // Relais de la commande principale confirmée.
   q("#btnEffacer").onclick=()=>{ // Éviter les effacements accidentels.
-    if(Date.now()<arme){arme=0;effacer();q("#btnEffacer").textContent="Effacer ma sauvegarde";q("#etape").focus();return;} // Deuxième action.
+    if(Date.now()<arme){arme=0;effacer();q("#btnEffacer").textContent="🗑 Tout effacer";q("#etape").focus();return;} // Deuxième action.
     arme=Date.now()+6000;q("#btnEffacer").textContent="Confirmer l’effacement"; // Délai de confirmation.
-    setTimeout(()=>{if(Date.now()>=arme)q("#btnEffacer").textContent="Effacer ma sauvegarde";},6100); // Revenir au libellé initial.
+    setTimeout(()=>{if(Date.now()>=arme)q("#btnEffacer").textContent="🗑 Tout effacer";},6100); // Revenir au libellé initial.
   }; // Fin de la confirmation.
   const lecteur=q("#lire"), synth=window.speechSynthesis; // Voix Piper d'abord (n°379, Pascal 21/12/2026), navigateur en secours.
   function choisir(){return synth?.getVoices().find(v=>v.localService&&/^fr([-_]|$)/i.test(v.lang));} // Secours : aucune voix distante.

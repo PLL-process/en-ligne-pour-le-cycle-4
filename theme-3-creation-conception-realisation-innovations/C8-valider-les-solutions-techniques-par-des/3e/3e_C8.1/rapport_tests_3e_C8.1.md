@@ -187,3 +187,33 @@ Exécuté :
   lourd refusé ; bon tube au vent du toit refusé ; valeurs changées ; validation ; journal ; retrait n°340) ;
 - `node tests_3e_C8.1_qcm.mjs …` : 34 / 34 ; `node tests_regle_311_3e_C8.1.mjs .` : 34 / 34 ;
 - `python3 mat_station.py` : le tableau du quai ; captures à 390 et 1 280 px regardées (aucun débordement).
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la vague
+
+Demande de Pascal du 24/12/2026 (« maintenant »). Geste `vague` de `_outils/relief/proposer_relief.py` : il pose seulement ce
+qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par l'outil).
+
+- **Posé** : 0 notion(s) ; 3 vigilance(s) ; 0 lien(s) logique(s) ; 6 verbe(s) de consigne ; 0 encadré(s) « À retenir » à mots cachés ; une légende repliée sous la carte « Avant de commencer ».
+- **Pas de notion** : le lot n'a pas de vocabulaire (`vocabulaire_<lot>.json`). À écrire avec `lexique-sequence`, puis à coder.
+- **Reste à juger à la main** : 24 gras d'insistance dans le fil du texte ; les vigilances hors des « À retenir ».
+- **Vérifié** : `controle_relief.py --strict` sans écart nouveau ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
+- **Déjà rouge avant la passe, même résultat : epingle.** Ces contrôles ont été rejoués sur la page d'avant la passe : même résultat, la passe n'y change rien.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **119 gras dans le fil du texte.** 109 gardés, dont 51 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **8 retirés** (le mot reste, la balise part) : « c'est toi qui la règles », « Elles ne sont pas notées et ne… », « par rapport à quelle limite », « Complète cette ligne du cahier des charges… », « colonne par colonne », « le même », « le même », « le même ».
+- **3 relief(s) codé(s)**, à leur place ou à la place d'une phrase en gras : 2 vigilances (« et », « une seule ») ; 1 verbe de consigne (« Complète »).
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+- **Déjà rouge avant la passe, même résultat : epingle.** Ces contrôles ont été rejoués sur la page d'avant : même résultat, le tri n'y change rien.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.

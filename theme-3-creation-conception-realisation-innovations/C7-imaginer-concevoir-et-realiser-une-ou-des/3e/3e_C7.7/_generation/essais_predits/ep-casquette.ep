@@ -18,6 +18,7 @@
       </ul>
       <p class="epca-unites">Unités : mm (millimètre) · ° (degré). Une couche fait 0,2&nbsp;mm&nbsp;; la buse de 0,4&nbsp;mm pose un cordon de 0,45&nbsp;mm de large.</p>
       <style>
+          #essai-casquette .ep-question-ecrite[hidden],#ep-casquette-attente[hidden]{display:none!important}
         #ep-casquette .ep-scene{max-width:760px}
         #ep-casquette .epca-cadre{position:relative;border:2px solid #1d2033;border-radius:12px;overflow:hidden;background:#f3eee3;margin:0 0 8px}
         #ep-casquette .epca-image{display:block;width:100%;height:auto}
@@ -27,10 +28,27 @@
         @media print{#ep-casquette .epca-labo{display:none!important}#ep-casquette .epca-image{display:block!important}}
       </style>
     </div>
-    <p class="ep-sansjs">Sans le script, les essais ne se jouent pas. Calcule le décalage d'une couche à 45° (0,20&nbsp;mm) et à 70° (0,55&nbsp;mm), puis compare-le à la largeur du cordon (0,45&nbsp;mm)&nbsp;: dans quel cas le cordon ne touche-t-il plus la couche du dessous&nbsp;?</p>
+    <style>
+      #ep-casquette .ep-sansjs[hidden]{display:none!important}
+      #ep-casquette .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+      #ep-casquette .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+      #ep-casquette .repli-defile{overflow-x:auto;margin:8px 0}
+      #ep-casquette .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+      #ep-casquette .repli-table th,#ep-casquette .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+      #ep-casquette .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+      #ep-casquette .repli-correction summary{cursor:pointer;font-weight:700}
+      #essai-casquette:has(#ep-casquette .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-casquette"]{display:none!important}
+      #ep-casquette:has(.ep-sansjs:not([hidden])) .ep-scene{display:none!important}
+      @media print{#ep-casquette .ep-sansjs h4{color:#000}#ep-casquette .repli-table th,#ep-casquette .repli-table td{border-color:#777}}
+    </style>
+    <noscript><style>#s3.seance-panel{display:block!important}#ep-casquette .ep-scene{display:none!important}#essai-casquette > .ep-question-ecrite[data-ep="ep-casquette"]{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epca-repli">
+      <h4>📝 Version papier — comparer les appuis</h4><p>Sans le script, voici deux cordons successifs représentés à la même échelle. Largeur d’un cordon : 0,45 mm. Décalage par couche : 0,20 mm à 45°, 0,55 mm à 70°. <svg viewBox="0 0 360 157" role="img" aria-labelledby="rcaT rcaD" style="width:100%;height:auto;max-width:500px;background:#f8fafc;border:1px solid #94a3b8;border-radius:8px"><title id="rcaT">Vue de côté de deux cordons successifs</title><desc id="rcaD">À gauche, deux cordons de même largeur, le supérieur se décale de 0,20 mm. À droite, même largeur et décalage 0,55 mm. Les dimensions sont à la même échelle.</desc><g fill="#13243a" font-size="12" font-weight="700" text-anchor="middle"><text x="78" y="18">45°</text><text x="244" y="18">70°</text><text x="71" y="142">0,45 mm</text><text x="230" y="142">0,45 mm</text></g><g stroke="#334155" stroke-width="1"><rect x="28" y="92" width="72" height="32" fill="#64748b"/><rect x="60" y="60" width="72" height="32" fill="#93c5fd"/><rect x="184" y="92" width="72" height="32" fill="#64748b"/><rect x="272" y="60" width="72" height="32" fill="#93c5fd"/></g><g stroke="#334155" stroke-width="1" fill="none"><path d="M28 52V42H60V52M184 52V42H272V52M28 131V135H100V131M184 131V135H256V131"/></g><g fill="#13243a" font-size="12" text-anchor="middle"><text x="44" y="37">0,20 mm</text><text x="228" y="37">0,55 mm</text></g></svg></p><p>Calcule l’appui sur le cordon précédent : largeur moins décalage (si le résultat est négatif, l’appui est nul). Compare deux inclinaisons et le cas avec supports.</p><div class="repli-defile"><table class="repli-table"><caption>Mes trois configurations</caption><thead><tr><th scope="col">Configuration</th><th scope="col">Appui sur cordon précédent (mm)</th><th scope="col">La pièce peut-elle tenir dans le modèle ?</th><th scope="col">Conséquence</th></tr></thead><tbody><tr><th scope="row">45° sans support</th><td>……</td><td>……</td><td>……</td></tr><tr><th scope="row">70° sans support</th><td>……</td><td>……</td><td>……</td></tr><tr><th scope="row">70° avec supports</th><td>……</td><td>……</td><td>……</td></tr></tbody></table></div><p><b>Justifie :</b> Quelle configuration choisir pour la fournée de douze boîtiers ? Justifie avec l’appui, la matière, le temps et la qualité de surface.</p><details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>À 45° : 0,45 − 0,20 = 0,25 mm, soit environ 56 % de recouvrement, la pièce tient dans le modèle. À 70° : 0,55 dépasse 0,45 mm, donc 0 mm (0 %) de recouvrement ; sans appui, le cordon pend. Avec supports, les supports portent le cordon ; leur retrait peut laisser des traces et consomme du temps et du plastique. À 45°, le modèle permet de s’en passer ; conserver la pente utile contre la pluie. 45° n’est pas une limite universelle : l’impression réelle dépend notamment du matériau, des réglages et de la géométrie.</p></details>
+    </div>
     <input type="hidden" id="ep-casquette-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
+  <p id="ep-casquette-attente" hidden role="status" style="margin:12px 0">🔎 Termine les trois essais pour découvrir la question écrite.</p>
   <div class="ep-question-ecrite" data-ep="ep-casquette">
     <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : une couche fait 0,2&nbsp;mm et un cordon 0,45&nbsp;mm de large. À 45°, chaque couche de la casquette se décale de 0,20&nbsp;mm&nbsp;; à 70°, de 0,55&nbsp;mm. Le lycée voisin imprime les douze boîtiers en une seule fournée.
     <br><b>1. Pourquoi la casquette à 70° pend-elle sans support&nbsp;? Sers-toi de 0,55&nbsp;mm et de 0,45&nbsp;mm.</b>
@@ -53,9 +71,9 @@
       <p>À 45°, le décalage n'est que de 0,20&nbsp;mm&nbsp;: plus de la moitié du cordon (56&nbsp;%) repose sur celui du dessous. Chaque couche s'appuie encore assez sur la précédente&nbsp;: la casquette tient sans support.</p>
       <p><b>2.</b> Avec des supports, la casquette à 70° tient… mais, une fois les supports arrachés, son dessous reste velu, comme sur le boîtier de la situation de départ.
       <br>Les supports demandent aussi du plastique et du temps de machine en plus, sur chacun des douze boîtiers.
-      <br>À 45°, la casquette s'imprime seule, propre, sans rien à arracher.
-      <br>Et elle écarte toujours la pluie&nbsp;: c'est la pente qui compte, pas le nombre de degrés. La fonction est intacte.</p>
-      <p><b>Phrase à recopier :</b> « Une couche ne tient que si elle s'appuie sur celle du dessous : au-delà de 45°, la buse imprime dans le vide. Mieux vaut changer l'angle du dessin que d'ajouter des supports. »</p>
+      <br>Dans cet essai simulé, à 45°, la casquette s'imprime sans support, sans rien à arracher.
+      <br>Dans le boîtier étudié, la pente dirige toujours l'eau vers l'extérieur ; il faut vérifier la protection réelle du joint sur la pièce produite.</p>
+      <p><b>Phrase à recopier :</b> « Dans notre essai, le cordon repose sur la couche précédente à 45°, mais plus à 70°. Pour ce boîtier, redessiner la pente évite les supports. » <br>À retenir : dans notre modèle, 45° est un choix prudent pour les réglages étudiés ; 45° n'est pas une limite universelle. La tenue dépend notamment de la largeur du cordon, de la hauteur de couche et du refroidissement. Une impression d'essai permet de vérifier le résultat réel.</p>
     </details>
   </div><!-- /ep-question-ecrite -->
 </section>
@@ -78,9 +96,12 @@
     // les nombres : les mêmes que le dessin (modèle : _generation/simulab/casquette/model.js)
     var DEC = {45: "0,20", 70: "0,55"}, POSE = {45: 56, 70: 0};
     EssaiPredit(f, {
-      depart: {angle: 45, n: 4, support: false, retire: false},
-      imprimer: {angle: 45, n: 10, support: false, retire: false},
+      depart: {angle: 45, n: 4, support: false, retire: false, reponseEcrite: false},
+      imprimer: {angle: 45, n: 10, support: false, retire: false, reponseEcrite: true},
       appliquer: function (s) {
+        var montreQuestion = s.reponseEcrite === true;
+        document.querySelector('.ep-question-ecrite[data-ep="ep-casquette"]').hidden = !montreQuestion;
+        document.getElementById("ep-casquette-attente").hidden = montreQuestion;
         envoyer({angle: s.angle, n: s.n, support: s.support, retire: s.retire});
         $("epcaAngle").textContent = "📐 casquette à " + s.angle + "° · décalage : " + DEC[s.angle] + " mm par couche";
         var casq = s.n > 4, tombe = casq && s.angle === 70 && !s.support;
@@ -113,6 +134,7 @@
            {etat: {n: 7}, texte: "Le logiciel ajoute des colonnes sous la casquette : chaque cordon s'appuie sur elles."},
            {etat: {n: 10}, texte: "Couche 10 : la casquette est finie. Les supports la portent."},
            {etat: {retire: true}, texte: "On arrache les supports : des fibres restent collées. Le dessous est velu, comme sur le boîtier de la situation de départ."}],
+         final: {reponseEcrite: true},
          constat: "Avec des supports, la casquette à 70° tient, mais leur trace reste : un dessous velu, et du plastique en plus.",
          regarde: "Regarde le dessous de la casquette, une fois les supports arrachés."}
       ]

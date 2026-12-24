@@ -202,3 +202,55 @@ Lancé dans cette session, avec Chromium, le 22/12/2026.
   18 / 18, quatre pages à l'impression.
 
 Non vérifié : un vrai téléphone, l'essai en classe, l'écoute des voix.
+
+## 24/12/2026 — La station entière en film réaliste (n°397)
+
+- `python3 tests_station_3d_sos.py` (réécrit) : **20 / 20**.
+- `node tests_3e_C5.1-C5.4.mjs` : **39 / 39** ; `node tests_regle_311_3e_C5.1.mjs` : **34 / 34**.
+- Page imprimée : toujours quatre pages A4.
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la vague
+
+Demande de Pascal du 24/12/2026 (« maintenant »). Geste `vague` de `_outils/relief/proposer_relief.py` : il pose seulement ce
+qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par l'outil).
+
+- **Posé** : 0 notion(s) ; 0 vigilance(s) ; 0 lien(s) logique(s) ; 6 verbe(s) de consigne ; 0 encadré(s) « À retenir » à mots cachés ; une légende repliée sous la carte « Avant de commencer ».
+- **Pas de notion** : le lot n'a pas de vocabulaire (`vocabulaire_<lot>.json`). À écrire avec `lexique-sequence`, puis à coder.
+- **Reste à juger à la main** : 27 gras d'insistance dans le fil du texte ; les vigilances hors des « À retenir ».
+- **Vérifié** : `controle_relief.py --strict` sans écart nouveau ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le vocabulaire de la séquence, et ses notions en relief (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« commence par les vocabulaires du thème 2 »). Skills `lexique-sequence` et `mots-en-relief`.
+
+- **Vocabulaire** (`vocabulaire_3e_C5.1.json`) : 28 mots — ouverture : 9, séance 1 : 12, séance 2 : 1, séance 3 : 1, séance 4 : 5. 1 renvoient au vocabulaire commun, 12 reprennent mot pour mot la définition
+  d'une autre séquence du site (avec sa source), 15 sont définis ici d'après la séquence (encadré ou séance cités).
+- **Lexique** régénéré par `generer_lexique.py` (sortie 0, aucun refus) ; `controle_definition_circulaire.py --strict` : aucune
+  définition qui se définit par elle-même.
+- **Notions en relief** : geste `vague --completer` — 11 posée(s) (arbre de diagnostic, constat, entraxe, hypothèse, inspection, panne, plan coté, protocole, symptôme). Chacune relue dans sa phrase, avec la définition
+  qui s'ouvre. Les autres reliefs, la légende et le texte n'ont pas bougé.
+- **Vérifié** : `controle_relief.py --strict` sans écart ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (la définition s'ouvre sous le mot, à 390 px).
+
+Non fait : les mots de consigne sans définition sur le site (comparer, identifier, décrire, relever) ; l'accord mot pour mot
+des synthèses avec ce vocabulaire. Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **63 gras dans le fil du texte.** 41 gardés, dont 26 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **17 retirés** (le mot reste, la balise part) : « Lundi matin, après le passage du cyclone. », « silence total », « « On diagnostique, on répare, on refabrique… », « Elles ne sont pas notées et ne… », « avant le cyclone, quand tout marche », « une seule chose à la fois », « entre le dernier point correct et le… », « ordonnées », « entre le dernier point correct et le… », « retest complet », « réparer/remplacer », « hypothèse », « une chose à la fois », « mesures ordonnées », « retest complet », « entre le dernier point correct et le… », « matériau ».
+- **6 relief(s) codé(s)**, à leur place ou à la place d'une phrase en gras : 2 notions (« arbre de diagnostic », « entraxe ») ; 4 vigilances (« très basse tension uniquement », « dans l'ordre », « Étude sur papier seulement : », « une seule chose »).
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.

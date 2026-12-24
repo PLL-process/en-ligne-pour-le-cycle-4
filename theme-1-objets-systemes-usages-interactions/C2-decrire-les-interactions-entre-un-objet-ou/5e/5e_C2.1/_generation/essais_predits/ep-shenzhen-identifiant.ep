@@ -1,5 +1,5 @@
 <div class="ep-bloc" id="essai-identifiant">
-  <h4 aria-level="3">🔬 Même téléphone, même vélo… pourquoi reste-t-il verrouillé&nbsp;?</h4>
+  <h4 aria-level="3">🔬 Même téléphone, même vélo… le résultat sera-t-il identique&nbsp;?</h4>
   <p class="consigne"><b>Consigne :</b><br>Léa veut emprunter le vélo n°12 avec son téléphone, deux fois de suite.
   <br>Avant chaque essai, prévois. Puis suis les messages, pas à pas.</p>
   <figure class="ep" id="ep-shenzhen-identifiant">
@@ -19,7 +19,7 @@
           #ep-shenzhen-identifiant .cache{opacity:0}
           @media print{#ep-shenzhen-identifiant .obj,#ep-shenzhen-identifiant .bulle{fill:#fff}#ep-shenzhen-identifiant .t,#ep-shenzhen-identifiant .bt{fill:#000}}
         </style>
-        <defs><marker id="epsiP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#61dafb"/></marker></defs>
+        <defs><marker id="epsiP" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M0 0L10 5L0 10z" fill="#61dafb"/></marker></defs>
         <!-- le téléphone -->
         <rect class="obj" x="14" y="150" width="56" height="88" rx="10"/><rect x="22" y="162" width="40" height="60" rx="3" fill="#1d4e89"/>
         <text class="t" x="42" y="140">Léa</text>
@@ -38,10 +38,39 @@
         <g id="epsiB2" class="cache"><rect class="bulle" id="epsiB2r" x="150" y="150" width="134" height="44" rx="8"/><text id="epsiB2a" class="bt" x="217" y="168">autorisé :</text><text id="epsiB2b" class="bt" x="217" y="186">déverrouille</text></g>
       </svg>
     </div>
-    <p class="ep-sansjs">Sans le script, les messages ne se jouent pas. Essai 1 : la demande part avec l'identifiant de Léa, le serveur autorise, la borne déverrouille. Essai 2 : la demande part sans l'identifiant, le serveur refuse, le vélo reste verrouillé.</p>
+    <style>
+      #ep-shenzhen-identifiant .ep-sansjs[hidden]{display:none!important}
+      #ep-shenzhen-identifiant .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+      #ep-shenzhen-identifiant .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+      #ep-shenzhen-identifiant .repli-defile{overflow-x:auto;margin:8px 0}
+      #ep-shenzhen-identifiant .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+      #ep-shenzhen-identifiant .repli-table th,#ep-shenzhen-identifiant .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+      #ep-shenzhen-identifiant .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+      #ep-shenzhen-identifiant .repli-correction summary{cursor:pointer;font-weight:700}
+      #essai-identifiant:has(#ep-shenzhen-identifiant .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-shenzhen-identifiant"]{display:none!important}
+      #ep-shenzhen-identifiant:has(.ep-sansjs:not([hidden])) .ep-scene{display:none!important}
+      @media print{#ep-shenzhen-identifiant .ep-sansjs h4{color:#000}#ep-shenzhen-identifiant .repli-table th,#ep-shenzhen-identifiant .repli-table td{border-color:#777}}
+    </style>
+    <noscript><style>#s3.seance-panel{display:block!important}#essai-identifiant > .ep-question-ecrite[data-ep="ep-shenzhen-identifiant"]{display:none!important}#ep-shenzhen-identifiant .ep-scene{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epsi-repli">
+      <h4>📝 Version papier — suivre deux demandes</h4>
+      <p>Sans le script, les messages peuvent être suivis sur papier. Le même téléphone demande deux fois le même vélo. Le cadenas est fermé au départ de chaque essai.</p>
+      <p><b>Trajet :</b> téléphone → serveur de la ville → borne et cadenas. Dans ce modèle, le serveur autorise seulement une demande avec un identifiant reconnu (ici 4F7-208, associé à Léa inscrite). La borne ouvre le cadenas uniquement sur ordre d'autorisation.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Les deux messages envoyés au serveur</caption><thead><tr><th scope="col">Essai</th><th scope="col">Vélo n°</th><th scope="col">Identifiant</th></tr></thead><tbody>
+      <tr><th scope="row">1</th><td>12</td><td>4F7-208</td></tr>
+      <tr><th scope="row">2</th><td>12</td><td>(vide)</td></tr></tbody></table></div>
+      <p><b>1.</b> Lis chaque demande. <b>2.</b> Applique la règle du serveur, puis déduis l'état du cadenas. Recopie et complète le tableau.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Mes deux prévisions</caption><thead><tr><th scope="col">Essai</th><th scope="col">Réponse du serveur</th><th scope="col">État du cadenas</th></tr></thead><tbody>
+      <tr><th scope="row">1</th><td>……</td><td>……</td></tr>
+      <tr><th scope="row">2</th><td>……</td><td>……</td></tr></tbody></table></div>
+      <p><b>3. Explique :</b> qu'est-ce qui manque dans le second essai ? Dans quelle famille d'interacteurs le ranges-tu (usagers, données, autres objets, environnement) ? Et le téléphone ?</p>
+      <details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>Essai 1 : autorisé, vélo libre. Essai 2 : refusé, cadenas fermé. L'identifiant de Léa manque dans le second message ; le serveur ne sait plus qui demande. C'est une information de la famille des données ; le téléphone appartient à la famille des autres objets. Même objets, mais données différentes : le résultat change.</p></details>
+    </div>
     <input type="hidden" class="bac-champ" id="ep-shenzhen-identifiant-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
+  <p id="ep-shenzhen-identifiant-attente" hidden role="status" style="margin:12px 0">🔎 Termine tous les essais pour découvrir la question écrite.</p>
+  <style>#ep-shenzhen-identifiant-attente[hidden],.ep-question-ecrite[data-ep="ep-shenzhen-identifiant"][hidden]{display:none!important}</style>
   <div class="ep-question-ecrite" data-ep="ep-shenzhen-identifiant">
     <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : essai 1, la demande part avec l'identifiant de Léa, le vélo se déverrouille. Essai 2, même téléphone, même vélo, la demande part sans l'identifiant, le vélo reste verrouillé.
     <br><b>Le téléphone est là dans les deux essais. Qu'est-ce qui manque dans le second&nbsp;? Dans quelle famille d'interacteurs le ranges-tu&nbsp;?</b></p>
@@ -70,9 +99,11 @@
   function $(id) { return document.getElementById(id); }
   function voir(id, oui) { var e = $(id); e.setAttribute("class", (e.getAttribute("class") || "").replace(/ ?cache/, "") + (oui ? "" : " cache")); }
   EssaiPredit(f, {
-    depart: {m1: false, m2: false, id: true, ok: true, ouvert: false},
-    imprimer: {m1: true, m2: true, id: false, ok: false, ouvert: false},
+    depart: {reponseEcrite: false, m1: false, m2: false, id: true, ok: true, ouvert: false},
+    imprimer: {reponseEcrite: true, m1: true, m2: true, id: false, ok: false, ouvert: false},
     appliquer: function (s) {
+      document.querySelector('.ep-question-ecrite[data-ep="ep-shenzhen-identifiant"]').hidden = !s.reponseEcrite;
+      document.getElementById("ep-shenzhen-identifiant-attente").hidden = !!s.reponseEcrite;
       voir("epsiF1", s.m1); voir("epsiB1", s.m1); voir("epsiF2", s.m2); voir("epsiB2", s.m2);
       $("epsiB1t").textContent = s.id ? "id. 4F7-208" : "id. : (vide)";
       $("epsiB1r").setAttribute("class", "bulle" + (s.id ? "" : " non"));
@@ -99,6 +130,7 @@
          {etat: {m1: true}, texte: "Le téléphone envoie la même demande : le vélo n°12. Mais la case de l'identifiant est vide."},
          {etat: {m2: true}, texte: "Le serveur ne sait pas qui demande. Il envoie à la borne : refusé."},
          {etat: {}, texte: "Le cadenas reste fermé. Le téléphone est là, le vélo aussi : il manque la donnée."}],
+       final: {reponseEcrite: true},
        constat: "Rien n'a changé dans les objets. Ce qui manque ne se voit pas : c'est une information.",
        regarde: "Compare la première bulle des deux essais : qu'est-ce qui a disparu ?"}
     ]

@@ -305,3 +305,57 @@ Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle, dr
 - navigateur 390 px :  console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — « Voyage dans la borne », l'exemple qui ouvre la séance 2 (n°397, n°310, n°376)
+
+- `python3 tests_voyage_dans_la_borne.py` (neuf) : **25 / 25**, dont le banc commun des films **45 / 45** (question à l'instant prévu,
+  schéma qui se construit et ne souffle pas la réponse, bande d'images, mots, dernière image = affiche), à 1 366 et 390 px.
+- `node tests_4e_C4.1-C4.2-C4.4_book-train.mjs` : **49 / 49** ; `node tests_regle_311_4e_C4.1_book-train.mjs` : **38 / 38**.
+- Page de Hangzhou (4e_C2.1), un lien de plus : 66 / 66, 45 / 45, 34 / 34.
+- Le film a été relu deux fois par un relecteur qui ne l'avait pas fait (`_outils/film_3d/films/borne_velo/preuves.md`).
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la vague
+
+Demande de Pascal du 24/12/2026 (« maintenant »). Geste `vague` de `_outils/relief/proposer_relief.py` : il pose seulement ce
+qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par l'outil).
+
+- **Posé** : 0 notion(s) ; 1 vigilance(s) ; 0 lien(s) logique(s) ; 20 verbe(s) de consigne ; 0 encadré(s) « À retenir » à mots cachés ; une légende repliée sous la carte « Avant de commencer ».
+- **Pas de notion** : le lot n'a pas de vocabulaire (`vocabulaire_<lot>.json`). À écrire avec `lexique-sequence`, puis à coder.
+- **Reste à juger à la main** : 45 gras d'insistance dans le fil du texte ; les vigilances hors des « À retenir ».
+- **Vérifié** : `controle_relief.py --strict` sans écart nouveau ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes à jour ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le vocabulaire de la séquence, et ses notions en relief (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« commence par les vocabulaires du thème 2 »). Skills `lexique-sequence` et `mots-en-relief`.
+
+- **Vocabulaire** (`vocabulaire_4e_C4.1_book-train.json`) : 18 mots — ouverture : 2, séance 1 : 12, séance 3 : 1, séance 4 : 3. 2 renvoient au vocabulaire commun, 13 reprennent mot pour mot la définition
+  d'une autre séquence du site (avec sa source), 3 sont définis ici d'après la séquence (encadré ou séance cités).
+- **Lexique** régénéré par `generer_lexique.py` (sortie 0, aucun refus) ; `controle_definition_circulaire.py --strict` : aucune
+  définition qui se définit par elle-même.
+- **Notions en relief** : geste `vague --completer` — 8 posée(s) (acquérir, algorigramme, capteur, chaîne d'information, chaîne d'énergie, convertir, image vectorielle, système automatisé). Chacune relue dans sa phrase, avec la définition
+  qui s'ouvre. Les autres reliefs, la légende et le texte n'ont pas bougé.
+- **Vérifié** : `controle_relief.py --strict` sans écart ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (la définition s'ouvre sous le mot, à 390 px).
+
+Non fait : les mots de consigne sans définition sur le site (comparer, identifier, décrire, relever) ; l'accord mot pour mot
+des synthèses avec ce vocabulaire. Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **182 gras dans le fil du texte.** 165 gardés, dont 22 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **15 retirés** (le mot reste, la balise part) : « se déplace », « bibliothèque Schœlcher », « mécènes », « New York », « Sous la pelouse de Bryant Park, à… », « comprendre et expliquer clairement ce système automatisé », « personne n'y parle », « ce qu'une partie de l'objet doit faire », « ordres », « diagramme fonctionnel », « moteur », « fonction », « cohérence », « au maximum », « Choisir l'extension, c'est adapter le document à… ».
+- **2 relief(s) codé(s)**, à leur place ou à la place d'une phrase en gras : 1 vigilance (« chaque wagonnet roule seul ») ; 1 verbe de consigne (« audite-le »).
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.

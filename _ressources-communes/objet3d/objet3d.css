@@ -1,5 +1,11 @@
 /* objet3d.css — la vue 3D que l'élève fait tourner (voir LISEZMOI.md). */
 .o3d{position:relative;margin:0 0 10px;aspect-ratio:4/3;max-height:70vh;width:100%;background:var(--panel,#0d2347);border:1px solid var(--border,#274a8a);border-radius:14px;overflow:hidden}
+/* rendu réaliste : l'objet est posé dans un studio clair (l'affiche, à fond transparent, s'y pose aussi) ; rien ne s'imprime du fond */
+.o3d[data-o3d-options*="realiste"]{background:radial-gradient(ellipse 80% 74% at 50% 58%,#dde5ef 0%,#bfccdd 42%,#8ea3bf 76%,#647da1 100%);border-color:#5f789c}
+.o3d{scroll-margin:56px 0 12px}                            /* la barre de navigation reste en haut de bien des pages */
+body.ms .o3d{scroll-margin:100px 0 86px}                  /* mode mission : une barre en haut, une en bas */
+body.ms .o3d[data-o3d-options*="realiste"]{max-height:min(70vh,calc(100vh - 290px))}       /* la question tient sous l'objet, sans défiler */
+@media (max-width:600px){body.ms .o3d{scroll-margin-top:172px}}
 .o3d>picture{display:contents}           /* deux affiches (étroite, large) : l'image se règle comme une seule */
 .o3d img{width:100%;height:100%;object-fit:contain;display:block}
 .o3d img[hidden]{display:none}          /* sinon display:block l'emporte sur l'attribut hidden : l'image resterait derrière */
@@ -22,4 +28,35 @@
 .o3d-curseur[hidden]{display:none}
 .o3d-curseur input{width:min(320px,70vw);min-height:44px;accent-color:#ffd66b}
 .o3d-coupe .o3d-aide{text-align:left}
-@media print{.o3d canvas,.o3d-etiquettes,.o3d-btn,.o3d-coupe{display:none!important}.o3d img{display:block!important}.o3d{aspect-ratio:auto;max-height:none;border:0;background:none}}
+/* les gestes du rendu réaliste : s'approcher (toucher un numéro ou sa ligne), se faire interroger */
+.o3d-ligne{position:relative;min-height:44px;padding:9px 52px 9px 4px;border-radius:10px;cursor:pointer;box-sizing:border-box}
+.o3d-ligne:hover{background:rgba(97,218,251,.12)}
+.o3d-ligne.o3d-ici{background:rgba(97,218,251,.18);box-shadow:inset 4px 0 0 var(--accent,#61dafb)}
+.o3d-voir{position:absolute;right:2px;top:50%;width:44px;height:44px;margin-top:-22px;padding:0;border:0;border-radius:50%;background:none;color:inherit;font:inherit;font-size:19px;line-height:44px;text-align:center;cursor:pointer}
+.o3d-voir::before{content:"🔍"}
+.o3d-voir[aria-pressed="true"]::before{content:"↺"}
+.o3d-voir:focus-visible{outline:3px solid var(--accent,#61dafb);outline-offset:-2px}
+.o3d-noms-caches{visibility:hidden;position:relative}
+.o3d-noms-caches::before{content:"🙈 Les noms reviennent à la fin.";visibility:visible;position:absolute;left:0;right:0;top:12px;text-align:center;color:var(--sub,#a9b8d6)}
+.o3d-jeu{text-align:center}
+.o3d-jeu .o3d-btn{display:inline-block}
+.o3d-jeu .o3d-btn[hidden]{display:none}
+.o3d-panneau{margin:0 0 10px;padding:10px 14px;border:2px solid #ffd66b;border-radius:14px;background:var(--panel,#0d2347);color:var(--text,#e4eaf5)}
+.o3d-panneau[hidden]{display:none}
+.o3d-panneau p{margin:0 0 6px}
+.o3d-demande{font-size:1.15em}
+.o3d-demande b{color:#ffd66b}
+.o3d-pied{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.o3d-pied .o3d-btn{margin:0}
+.o3d-rang{color:var(--sub,#a9b8d6)}
+.o3d-interroge>.fr-bulle{display:none!important}          /* pendant l'interrogation, un numéro touché ne souffle pas son nom */
+.o3d-aide:has(.o3d-aide-pres)+.fr-aide{display:none}     /* la vue ouverte dit déjà quoi toucher : une phrase, pas deux */
+.o3d-interroge~.fr-aide,.o3d-interroge~.o3d-aide .o3d-aide-pres{display:none}
+.o3d-petite .o3d-pastille{width:21px;height:21px;font-size:12.5px;left:6px;bottom:6px}
+.o3d-petite>.fr-bulle{font-size:.88rem;padding:3px 8px}
+.o3d-pastille.o3d-juste{background:#ffd66b;color:#0d2347;opacity:1;box-shadow:0 0 0 2px #0d2347,0 0 0 5px #ffd66b}
+.o3d-pastille.o3d-faux{background:#0d2347;color:#e4eaf5;opacity:1;box-shadow:0 0 0 2px #e4eaf5}
+.o3d-interroge .o3d-pastille:focus-visible{outline:3px solid var(--accent,#61dafb);outline-offset:3px}
+/* au téléphone, l'objet prend toute la largeur de l'écran, quels que soient les cadres de la page autour de lui (il n'avait plus que 194 px sur 390 dans certaines) */
+@media screen and (max-width:600px){details.o3d-volet{box-sizing:border-box;width:auto;max-width:none;margin-inline:calc(50% - 50vw + 10px)}details.o3d-volet[open]{padding-inline:8px;background:var(--panel,#0d2347)}}
+@media print{.o3d canvas,.o3d-etiquettes,.o3d-btn,.o3d-coupe,.o3d-jeu,.o3d-panneau,.o3d-voir,.o3d-aide-pres{display:none!important}.o3d-noms-caches{visibility:visible}.o3d-noms-caches::before{content:none}.o3d-ligne{min-height:0;padding:0;box-shadow:none;background:none}.o3d img{display:block!important}.o3d,.o3d[data-o3d-options*="realiste"]{aspect-ratio:auto;max-height:none;border:0;background:none}}

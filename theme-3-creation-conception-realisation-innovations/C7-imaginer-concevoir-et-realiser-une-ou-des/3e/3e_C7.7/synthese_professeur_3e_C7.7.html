@@ -60,7 +60,7 @@ zéro moyen capable. Il faut les trois. « Corriger le plus gros défaut » ne s
 les autres restent — et c'est ce que le bonus fait découvrir.</p>
 <h2>Les moyens de l'atelier, et leur verdict</h2>
 <table><tr><th>Moyen</th><th>Temps machine</th><th>Ce qu'il laisse sur la pièce</th><th>Verdict sur le dessin d'origine</th></tr>
-<tr><td><b>Impression 3D (dépôt de fil, buse 0,4 mm, couche 0,2 mm)</b></td><td>1 p. : 20 h 15 · 12 p. : 240 h 15 <b>✗</b></td><td>un bourrelet de première couche à la base, et des stries visibles sur les faces inclinées</td><td>✘ au-delà de 45° il faut un support, et le support laisse une surface rugueuse · il ne tient pas un détail de moins de 0,40 mm dans l'épaisseur · sa tolérance courante est de 0,30 mm</td></tr>
+<tr><td><b>Impression 3D (dépôt de fil, buse 0,4 mm, couche 0,2 mm)</b></td><td>1 p. : 20 h 15 · 12 p. : 240 h 15 <b>✗</b></td><td>un bourrelet de première couche à la base, et des stries visibles sur les faces inclinées</td><td>✘ pour le profil retenu, au-delà de 45° il faut un support, qui peut laisser une surface rugueuse · il ne tient pas un détail de moins de 0,40 mm dans l'épaisseur · sa tolérance courante est de 0,30 mm</td></tr>
 <tr><td><b>Thermoformage sur moule</b></td><td>1 p. : 1 h 04 · 12 p. : 1 h 48</td><td>une paroi qui s'amincit dans les angles, d'autant plus que la forme est profonde</td><td>✘ il ne tient pas un détail de moins de 1,00 mm dans l'épaisseur · sa tolérance courante est de 1,00 mm · la matière chaude ne descend pas dans un angle plus serré que 3 mm</td></tr>
 <tr><td><b>Fraiseuse numérique 3 axes (fraise Ø 3 mm)</b></td><td>1 p. : 37 min · 12 p. : 2 h 49</td><td>tout angle interne arrondi au rayon de la fraise, soit 1,5 mm — ce n'est pas un défaut, c'est l'outil</td><td>✘ il n'accepte pas le PETG · sa fraise de 3 mm arrondit tout angle interne à 1,5 mm</td></tr>
 <tr><td><b>Découpe laser CO₂ (plaque à plat)</b></td><td>1 p. : 12 min · 12 p. : 34 min</td><td>un trait de coupe de 0,2 mm : toute ouverture sort 0,2 mm plus large que dessinée, et le chant est légèrement conique</td><td>✘ il n'accepte pas le PETG · sa tolérance courante est de 0,20 mm</td></tr>
@@ -71,7 +71,7 @@ les autres restent — et c'est ce que le bonus fait découvrir.</p>
 <ul>
 <li>nommer l'empreinte que chaque moyen laisse toujours sur la pièce</li>
 <li>lire une colonne d'état et distinguer les cotes qui bloquent de celles qui passent</li>
-<li>corriger une cote au pas de la machine : angle de surplomb, couche, tolérance</li>
+<li>corriger une cote au pas de la machine : angle de surplomb, couche, tolérance. 45° n'est pas une limite universelle : elle dépend du profil réel (buse, couche, refroidissement, matériau). Essayer la pièce avant de conclure. <a href="https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135">Référence constructeur Prusa : surplombs et supports</a>.</li>
 <li>distinguer corriger un dessin et relâcher une exigence du cahier des charges</li>
 <li>laisser intactes les cotes qui passent, et dire pourquoi elles passent</li>
 <li>rédiger une note de lancement en fabrication avec son point de contrôle</li>

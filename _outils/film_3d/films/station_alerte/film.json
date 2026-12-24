@@ -1,0 +1,173 @@
+{
+ "objet": "station_alerte",
+ "titre": "Comment la station donne l'alerte",
+ "page": [
+  "theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/sequence_3e_C4.3-C4.6_station_alerte_cyclonique.html",
+  "theme-2-structure-fonctionnement-comportement/C5-identifier-un-dysfonctionnement-dun-objet/3e/3e_C5.1/sequence_3e_C5.1-C5.4_sos_station_reparer.html"
+ ],
+ "id": "vue-station-alerte",
+ "decor": {
+  "env": "the_sky_is_on_fire_2k.hdr",
+  "tourne": -107,
+  "force": 0.55,
+  "soleil": {
+   "film": true,
+   "gain": 1.0,
+   "angle": 28
+  },
+  "lampes_gain": 34.0,
+  "sol": {
+   "tex": "ambientcg512",
+   "nom": "stone",
+   "taille": 9.0,
+   "tourne": 14,
+   "rug": [
+    0.05,
+    0.42
+   ],
+   "relief": 0.3,
+   "plan": 22,
+   "teinte": "#9aa1a8"
+  },
+  "echelle": 0.1,
+  "diaph": 0.03,
+  "expo": 1.1,
+  "contraste": 1.25,
+  "sature": 1.2,
+  "fond": 0.6
+ },
+ "resume": "sur le toit du collège, au crépuscule, le vent forcit et la pluie arrive : l'anémomètre accélère, la girouette pivote face au vent, l'auget du pluviomètre bascule, la pression baisse ; dans le coffret, une barre « vent » dépasse le trait du seuil d'alerte ; un contact ferme deux circuits : la sirène, tournée vers les maisons, hurle, et le gyrophare balaie le toit ; des ondes partent de l'antenne vers les maisons, puis toutes les fenêtres s'éteignent d'un coup ; la station continue sur sa batterie, et la petite LED verte de sa porte reste allumée",
+ "etapes": [
+  {
+   "titre": "Le vent forcit",
+   "phrases": [
+    1,
+    1
+   ],
+   "image": 8.0
+  },
+  {
+   "titre": "La pluie, la pression",
+   "phrases": [
+    2,
+    2
+   ],
+   "image": 13.3
+  },
+  {
+   "titre": "Le seuil d'alerte",
+   "phrases": [
+    3,
+    3
+   ],
+   "image": 24.7
+  },
+  {
+   "titre": "La sirène hurle",
+   "phrases": [
+    4,
+    4
+   ],
+   "image": 28.1
+  },
+  {
+   "titre": "Par radio",
+   "phrases": [
+    5,
+    5
+   ],
+   "image": 35.6
+  },
+  {
+   "titre": "Le quartier s'éteint",
+   "phrases": [
+    6,
+    6
+   ],
+   "image": 38.3
+  }
+ ],
+ "question": {
+  "apres": 3,
+  "q": "Le vent vient de dépasser le seuil d'alerte. Que va faire la station ?",
+  "c": [
+   "Attendre que le vent se calme",
+   "Faire du bruit et de la lumière",
+   "S'éteindre pour se protéger"
+  ],
+  "bon": 1,
+  "fin": [
+   4,
+   "a",
+   -0.2
+  ],
+  "dit": "Le vent dépasse le seuil : la station prévient le quartier, avec du bruit et de la lumière."
+ },
+ "phrases": [
+  {
+   "dit": "Un cyclone approche. Qui va prévenir tout le quartier ?",
+   "creneau": [
+    0.9,
+    4.892
+   ]
+  },
+  {
+   "dit": "L'anémomètre tourne de plus en plus vite. La girouette fait face au vent.",
+   "creneau": [
+    5.892,
+    11.151
+   ]
+  },
+  {
+   "dit": "Le pluviomètre compte la pluie. Le baromètre, lui, voit la pression chuter.",
+   "creneau": [
+    12.151,
+    17.739
+   ]
+  },
+  {
+   "dit": "Les mesures arrivent au microcontrôleur. Il compare le vent au seuil d'alerte.",
+   "creneau": [
+    18.739,
+    24.161
+   ]
+  },
+  {
+   "dit": "Seuil dépassé ! La sirène hurle, le gyrophare tourne.",
+   "creneau": [
+    25.161,
+    29.8
+   ],
+   "apres": 0.8
+  },
+  {
+   "dit": "Internet est coupé ? L'alerte part quand même, par radio.",
+   "creneau": [
+    31.6,
+    35.672
+   ]
+  },
+  {
+   "dit": "L'électricité aussi ? La station a sa batterie, que le soleil recharge.",
+   "creneau": [
+    36.672,
+    41.645
+   ]
+  },
+  {
+   "dit": "Du vent à la sirène, chaque pièce a fait sa part.",
+   "creneau": [
+    42.645,
+    46.059
+   ]
+  }
+ ],
+ "note": "Modèle simplifié, en accéléré : en vrai, la pression met des heures à baisser. Le vent, la pluie, le son et les ondes sont dessinés. Le contact est un interrupteur que le microcontrôleur commande : dans les activités, les deux ne font qu'un. Le fil noir est le retour du courant.",
+ "fin": 3.6,
+ "duree": 49.659,
+ "lot": "theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3",
+ "ouvert": true,
+ "suite": [
+  "theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/sequence_3e_C4.3-C4.6_station_alerte_cyclonique.html"
+ ]
+}

@@ -40,7 +40,7 @@ compteur, une boucle et une décision — exactement les notions du code.
 |---|---|---|
 | 4 min | **Billet d'entrée sans note** — variable, test, boucle (acquis de 4e) | 3 réponses + aiguillage automatique vers les rappels |
 | ~15 min | **Activité 1** — de quoi l'auto-test a-t-il besoin ? | Classement de quatre informations (entrée ou sortie) et nombre d'organes |
-| ~28 min | **Activité 2** — CONCEVOIR l'algorigramme, **avant toute référence** (règle n°22) | Algorigramme dessiné sur feuille, recopié dans la page, relu et annoté par le binôme |
+| ~28 min | **Activité 2** — CONCEVOIR l'algorigramme, **avant toute référence** (règle n°22) | Algorigramme dessiné sur feuille, recopié dans la page, relu et annoté avec les critères donnés, par un camarade si possible |
 
 ### Séance 2 — Écrire l'algorithme (55 min)
 
@@ -107,7 +107,7 @@ apprendre), D4 (systèmes naturels et techniques).
 
 - **3.4 Programmer**, niveau 3 : l'élève écrit un algorithme comportant une boucle et une
   condition, l'éprouve sur des jeux d'essai et corrige à partir du résultat observé ;
-- **2.3 Collaborer**, niveau 2 : la relecture de l'algorigramme par le binôme, en séance 1,
+- **2.3 Collaborer**, niveau 2 : la relecture de l'algorigramme par un camarade si possible, en séance 1,
   est une étape obligatoire du parcours, pas un ajout décoratif.
 
 ## Différenciation

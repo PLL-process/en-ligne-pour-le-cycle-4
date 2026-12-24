@@ -2373,11 +2373,12 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
       <button id="btnP5" aria-controls="phase5" onclick="showPhase(5)">Bilan</button>
       <button id="fullscreenBtn" class="secondary" onclick="toggleFullscreen()">⛶ Plein écran</button>
       <button class="secondary" onclick="toggleTheme()">☀️/🌙 Thème</button>
+      <button class="danger" id="btnReset" onclick="resetAll()" title="Effacer de ce navigateur ton nom et tes réponses. Un second clic te sera demandé.">🗑 Tout effacer</button>
     </nav>
   </header>
 
   <main>
-    <p class="saved-note" data-note="poste-partage" style="font-size:.9em;margin:10px 0 14px;line-height:1.5">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra ton nom et tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer toute ma progression&nbsp;», en bas du bilan final.</p><style>@media print{[data-note="poste-partage"]{display:none}}</style>
+    <p class="saved-note" data-note="poste-partage" style="font-size:.9em;margin:10px 0 14px;line-height:1.5">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra ton nom et tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;», en haut de la page.</p><style>@media print{[data-note="poste-partage"]{display:none}}</style>
 <section class="card trois-lignes" id="trois-lignes">
   <h2>🎯 Avant de commencer&nbsp;: trois choses à lire</h2>
   <ul class="trois-lignes-liste">
@@ -2404,6 +2405,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
       <p id="regleJeu" class="note"><strong>🎯 Règle du jeu :</strong> chaque exercice te laisse <strong>2 essais</strong> (un seul pour chacune des deux questions de la phase 4&nbsp;; autant que tu veux pour le mini-projet). Réussi avant d'ouvrir la correction, il rapporte ses points. Ensuite, la correction s'ouvre : elle t'aide à comprendre, mais l'exercice ne rapporte plus de points.</p>
     </section>
 
+    <noscript><p><strong>JavaScript est désactivé.</strong> Pour réaliser le défi des stores sur papier, <a href="#bonus-stores">ouvre directement les deux programmes et la fiche de secours</a>.</p></noscript>
     <section id="phase0" class="phase">
       <h2>Phase 0 - Les bases et les pièges à éviter</h2>
       <div class="grid">
@@ -2682,6 +2684,22 @@ FIN RÉPÉTER</pre><fieldset class="choix"><legend>Coche les deux erreurs princi
         <svg viewBox="0 0 260 304" role="img" aria-labelledby="epstTB" data-loupe="non" data-prog="B"><title id="epstTB">Programme B : il teste la lumière, puis le vent</title></svg>
       </div>
       <style>
+          #ep-domotique-stores .ep-sansjs[hidden]{display:none!important}
+          #ep-domotique-stores .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+          #ep-domotique-stores .ep-sansjs h4,#ep-domotique-stores .ep-sansjs h5{margin:0 0 8px;color:var(--text,#e4eaf5)}
+          #ep-domotique-stores .repli-regles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:10px 0}
+          #ep-domotique-stores .repli-regles>div{padding:10px;border:1px solid var(--border,#64748b);border-radius:8px}
+          #ep-domotique-stores .repli-regles ol{padding-left:1.4em;margin:4px 0}
+          #ep-domotique-stores .repli-defile{overflow-x:auto;margin:8px 0}
+          #ep-domotique-stores .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+          #ep-domotique-stores .repli-table th,#ep-domotique-stores .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+          #ep-domotique-stores .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+          #ep-domotique-stores .repli-correction summary{cursor:pointer;font-weight:700}
+          #bonus-stores:has(#ep-domotique-stores .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-domotique-stores"]{display:none!important}
+          @media print{#ep-domotique-stores .ep-sansjs h4,#ep-domotique-stores .ep-sansjs h5{color:#000}#ep-domotique-stores .repli-table th,#ep-domotique-stores .repli-table td{border-color:#777}}
+          #ep-domotique-stores:has(.ep-sansjs:not([hidden])) .ep-scene{display:none!important}
+
+        #bonus-stores .ep-question-ecrite[hidden],#ep-domotique-stores-attente[hidden]{display:none!important}
         #ep-domotique-stores .ep-scene{max-width:640px}
         #ep-domotique-stores .epst-cond{margin:0 0 8px;text-align:center;font-weight:700;color:var(--yellow,#facc15)}
         #ep-domotique-stores .epst-duo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
@@ -2701,10 +2719,27 @@ FIN RÉPÉTER</pre><fieldset class="choix"><legend>Coche les deux erreurs princi
         @media print{#ep-domotique-stores .bx{fill:#fff}#ep-domotique-stores .tx,#ep-domotique-stores .ti{fill:#000}}
       </style>
     </div>
-    <p class="ep-sansjs">Sans le script, l'animation ne se joue pas. Joue les essais sur une feuille de brouillon : 900 lux et 20 km/h, puis 900 lux et 70 km/h. Suis chaque algorigramme du doigt et note ce que fait chaque store.</p>
+    <noscript><style>#bonus-stores > .ep-question-ecrite[data-ep="ep-domotique-stores"]{display:none!important} #phase4.hidden{display:block!important} #ep-domotique-stores .ep-scene{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epsd-repli">
+      <h4>📝 Version papier — tester deux programmes</h4>
+      <p>Sans le script, les deux algorigrammes ne se dessinent pas. Tu peux toutefois les suivre avec les règles ci-dessous, sans modifier le besoin.</p>
+      <div class="repli-regles">
+        <div><h5>Programme A</h5><ol><li>Lire le vent et la lumière.</li><li>Vent &gt; 50 km/h ? Si oui, <b>remonter</b> ; sinon, passer au test 3.</li><li>Lumière &gt; 800 lux ? Si oui, <b>descendre</b> ; sinon, <b>remonter</b>.</li></ol></div>
+        <div><h5>Programme B</h5><ol><li>Lire le vent et la lumière.</li><li>Lumière &gt; 800 lux ? Si oui, <b>descendre</b> ; sinon, passer au test 3.</li><li>Vent &gt; 50 km/h ? Si oui, <b>remonter</b> ; sinon, <b>remonter</b>.</li></ol></div>
+      </div>
+      <p>1. Sur ta feuille, note le premier test qui décide et l'action de chaque store pour les deux situations. 2. Propose une modification du programme B, puis rejoue la rafale.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Mes essais (lux et km/h)</caption><thead><tr><th scope="col">Situation</th><th scope="col">Programme A</th><th scope="col">Programme B</th></tr></thead><tbody>
+      <tr><th scope="row">900 lux · 20 km/h</th><td>……</td><td>……</td></tr>
+      <tr><th scope="row">900 lux · 70 km/h</th><td>……</td><td>……</td></tr>
+      <tr><th scope="row">Même rafale, B modifié</th><td>……</td><td>……</td></tr>
+      </tbody></table></div>
+      <p><b>3. Explique :</b> pourquoi un seul essai par beau temps ne suffit-il pas pour valider un programme ? Quelle modification protège le store ?</p>
+      <details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>Par temps calme, les deux descendent. Par vent fort et grand soleil, A remonte ; B reste baissé. Le test vent doit passer en premier dans cette structure ; si B le teste en premier, les deux remontent lors du troisième essai. Un essai ne distingue les deux programmes que si les conditions révèlent leur différence.</p></details>
+    </div>
     <input type="hidden" id="ep-domotique-stores-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
+  <p id="ep-domotique-stores-attente" hidden role="status" style="margin:12px 0">🔎 Termine les trois essais pour découvrir la question écrite.</p>
   <div class="ep-question-ecrite" data-ep="ep-domotique-stores">
     <p><b>✍️ Question :</b>
     <br>📌 Rappel : à 900 lux et 20 km/h, les deux stores descendent ; à 900 lux et 70 km/h, seul le store A remonte.
@@ -2802,9 +2837,12 @@ FIN RÉPÉTER</pre><fieldset class="choix"><legend>Coche les deux erreurs princi
   var VARIANTES = ["corrige", "seuil700", "attente"];
   EssaiPredit(f, {
     cle: "algoDomotiqueV12Stores",
-    depart: {lum: 900, vent: 20, vB: "faux", k: 0, sA: "haut", sB: "haut"},
-    imprimer: {lum: 900, vent: 70, vB: "faux", k: 4, sA: "haut", sB: "bas"},
+    depart: {lum: 900, vent: 20, vB: "faux", k: 0, sA: "haut", sB: "haut", reponseEcrite: false},
+    imprimer: {lum: 900, vent: 70, vB: "faux", k: 4, sA: "haut", sB: "bas", reponseEcrite: true},
     appliquer: function (s) {
+      var montreQuestion = s.reponseEcrite === true;
+      document.querySelector('.ep-question-ecrite[data-ep="ep-domotique-stores"]').hidden = !montreQuestion;
+      document.getElementById("ep-domotique-stores-attente").hidden = montreQuestion;
       document.getElementById("epstCond").textContent = "☀️ Lumière : " + s.lum + " lux · 💨 Vent : " + s.vent + " km/h";
       dessiner("A", PROGS.A, s); dessiner("B", PROGS[s.vB], s);
       parts.B.titre.textContent = "Programme B" + (s.vB === "faux" ? "" : " (modifié)");
@@ -2823,6 +2861,7 @@ FIN RÉPÉTER</pre><fieldset class="choix"><legend>Coche les deux erreurs princi
        question: "que changes-tu dans le programme B pour protéger le store ?", choix: ["Je teste le vent en premier, avant la lumière", "Je remplace 800 lux par 700 lux", "J'ajoute « attendre 30 s » avant la lecture"], juste: 0,
        etapes: function (p) { var v = VARIANTES[p === null ? 0 : p], S = {lum: 900, vent: 70, vB: v}, e = pas(S, act(PROGS.A, S), act(PROGS[v], S), "bas", "bas"); e[0].etat.vB = v; return e; },
        observe: function (p) { return p === 0 ? "Le store B remonte : il est protégé" : "Le store B reste baissé : cette modification ne le protège pas"; },
+       final: {reponseEcrite: true},
        constat: function (p) { return p === 0 ? "Le losange du vent passe en premier : par grand vent, B remonte avant de regarder la lumière." : "Le programme B teste toujours la lumière en premier : par grand vent ensoleillé, il descend encore le store. Pour essayer une autre modification, clique sur « Tout recommencer »."; }}
     ]
   });
@@ -2832,7 +2871,7 @@ FIN RÉPÉTER</pre><fieldset class="choix"><legend>Coche les deux erreurs princi
       </section>
     </section>
 
-    <section id="phase5" class="phase hidden"><h2>Bilan final et export</h2><div id="scoreBig" class="score-big">0 / 20</div><div id="report" class="card"><p>Complète les phases pour obtenir ton bilan.</p></div><div id="validationCode" class="code-box">Code de validation : en attente</div><button onclick="finalReport()">Générer le bilan</button><button class="secondary" onclick="window.print()">Imprimer / PDF</button><button class="danger" id="btnReset" onclick="resetAll()">🗑 Effacer toute ma progression</button>
+    <section id="phase5" class="phase hidden"><h2>Bilan final et export</h2><div id="scoreBig" class="score-big">0 / 20</div><div id="report" class="card"><p>Complète les phases pour obtenir ton bilan.</p></div><div id="validationCode" class="code-box">Code de validation : en attente</div><button onclick="finalReport()">Générer le bilan</button><button class="secondary" onclick="window.print()">Imprimer / PDF</button><button class="danger" onclick="document.getElementById('btnReset').click()">🗑 Tout effacer</button>
 
       <section class="card" id="pret-a-s-entrainer" style="text-align:center">
         <h2>🧠 Prêt·e à t'entraîner&nbsp;?</h2>
@@ -2843,7 +2882,7 @@ FIN RÉPÉTER</pre><fieldset class="choix"><legend>Coche les deux erreurs princi
       <script>
       (function(){
         "use strict";
-        var CLE = "algoDomotiqueV12Bonus";   /* préfixe algoDomotiqueV12 : « Effacer toute ma progression » l'efface aussi */
+        var CLE = "algoDomotiqueV12Bonus";   /* préfixe algoDomotiqueV12 : « Tout effacer » l'efface aussi */
         var champs = ["bonusOrdre", "bonusCas", "bonusPourquoi"];
         var $ = function(id){ return document.getElementById(id); };
         /* ① et ② sont des groupes de boutons radio (n°300, 28/11/2026 : c'étaient des listes déroulantes) ; ③ un champ texte */

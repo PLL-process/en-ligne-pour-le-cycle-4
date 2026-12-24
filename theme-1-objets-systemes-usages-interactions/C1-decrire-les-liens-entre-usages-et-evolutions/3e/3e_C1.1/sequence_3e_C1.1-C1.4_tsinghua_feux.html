@@ -2832,6 +2832,402 @@ body.ms details.epingle{display:none!important}
 }
 @media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
+<!-- relief v3 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
+<style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,#050f24) !important;background: var(--text,#e4eaf5) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,#0a1b3d);color: var(--text,#e4eaf5);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,#173666);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
+<script>
+/*! relief.js — les mots en relief (skill mots-en-relief). SOURCE UNIQUE : posée dans les pages par
+   poser_relief.py, entre deux marqueurs. Ne pas la modifier dans une page.
+
+   Ce que fait ce script, et rien d'autre :
+     1. une notion (data-relief="n" avec data-def) se touche, se survole à la souris ou s'ouvre au clavier : sa
+        définition s'affiche près du mot ; une notion marquée data-relief-renvoi prend la définition de la même notion
+        ailleurs dans la page (un bloc écrit par un outil ne porte pas la définition : il renvoie) ;
+     2. un emplacement [data-relief-legende] reçoit la légende des formes que la page emploie ;
+     3. une zone [data-relief-cache] reçoit le bouton « Cacher les mots à retenir » (les notions deviennent des trous
+        que l'élève retrouve, puis touche pour vérifier).
+   Sans ce script, la page reste entière : les formes sont posées par la feuille de style seule.
+   Aucun réseau, aucun stockage, aucune dépendance ; fonctionne hors ligne et en file://. */
+(function () {
+  "use strict";
+  if (window.Relief) return;
+
+  var doc = document;
+  var NOTION = '[data-relief="n"]';
+  var NOTION_DEFINIE = '[data-relief="n"][data-def]';
+  var NOTION_OUVRABLE = NOTION_DEFINIE + ',[data-relief="n"][data-relief-renvoi]';
+  var SURVOL = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+  var COMMANDES = "a[href],button,label,summary,select,option,textarea,input";
+  var LEGENDE = [
+    ["n", "mot à retenir", "touche-le ou survole-le : sa définition s’ouvre"],
+    ["l", "donc", "un mot qui relie deux idées"],
+    ["v", "n’est pas", "attention, piège"],
+    ["c", "Compare", "ce que tu dois faire"]
+  ];
+  var fiche = null, parties = null, ouvertPar = null, popover = false, audio = null, attente = 0;
+  var parSurvol = false, minuterie = 0;
+
+  function cleDe(el) {
+    return (el.getAttribute("data-terme") || el.textContent).replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  /* la notion qui porte la définition : elle-même, ou la même notion ailleurs dans la page */
+  function sourceDe(el) {
+    if (el.hasAttribute("data-def")) return el;
+    if (!el.hasAttribute("data-relief-renvoi")) return null;
+    var cle = cleDe(el), liste = doc.querySelectorAll(NOTION_DEFINIE);
+    for (var i = 0; i < liste.length; i++) if (cleDe(liste[i]) === cle) return liste[i];
+    return null;
+  }
+  function annulerMinuterie() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = 0; }
+  }
+
+  function zoneEteinte(el) {
+    var z = el.closest("[data-relief-zone]");
+    return !!z && z.getAttribute("data-relief-zone") === "aucun";
+  }
+  function dansUneCommande(el) {
+    var c = el.parentElement && el.parentElement.closest(COMMANDES);
+    return !!c;
+  }
+  function estNatif(el) {
+    return el.tagName === "A" || el.tagName === "BUTTON";
+  }
+  function rendreTouchable(el) {
+    if (el.hasAttribute("data-relief-pret")) return;
+    el.setAttribute("data-relief-pret", "");
+    if (estNatif(el)) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+  }
+
+  /* ---------- 1. La définition au toucher ---------- */
+
+  function preparer(racine) {
+    var liste = racine.querySelectorAll ? racine.querySelectorAll(NOTION_OUVRABLE) : [];
+    for (var i = 0; i < liste.length; i++) {
+      var el = liste[i];
+      if (el.hasAttribute("data-relief-pret") || zoneEteinte(el) || dansUneCommande(el) || !sourceDe(el)) continue;
+      rendreTouchable(el);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function creer(nom, classe, texte) {
+    var el = doc.createElement(nom);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    return el;
+  }
+
+  function creerFiche() {
+    fiche = creer("div", "relief-fiche");
+    fiche.id = "relief-fiche";
+    fiche.setAttribute("role", "dialog");
+    fiche.setAttribute("tabindex", "-1");
+    parties = {
+      mot: creer("strong", "relief-fiche-mot"),
+      def: creer("p", "relief-fiche-def"),
+      ex: creer("p", "relief-fiche-ex"),
+      ecouter: creer("button", "relief-fiche-ecouter", "🔊 Écouter"),
+      fermer: creer("button", "relief-fiche-fermer", "✕")
+    };
+    parties.ecouter.type = "button";
+    parties.fermer.type = "button";
+    parties.fermer.setAttribute("aria-label", "Fermer la définition");
+    fiche.appendChild(parties.mot);
+    fiche.appendChild(parties.def);
+    fiche.appendChild(parties.ex);
+    fiche.appendChild(parties.ecouter);
+    fiche.appendChild(parties.fermer);
+    /* popover « manual » : la fiche passe au-dessus des barres fixes (mode mission), et c'est ce script qui décide
+       quand elle se ferme — un second toucher sur le même mot la referme au lieu de la rouvrir. */
+    popover = typeof fiche.showPopover === "function";
+    if (popover) fiche.setAttribute("popover", "manual");
+    parties.ecouter.addEventListener("click", ecouter);
+  }
+
+  function remplir(el) {
+    var source = sourceDe(el) || el;
+    var mot = el.getAttribute("data-terme") || source.getAttribute("data-terme") || el.textContent.replace(/\s+/g, " ").trim();
+    var ex = source.getAttribute("data-ex");
+    var son = source.getAttribute("data-audio");
+    parties.mot.textContent = mot;
+    parties.def.textContent = source.getAttribute("data-def");
+    parties.ex.textContent = "";
+    parties.ex.hidden = !ex;
+    if (ex) {
+      parties.ex.appendChild(creer("b", "", "Exemple : "));
+      parties.ex.appendChild(doc.createTextNode(ex));
+    }
+    parties.ecouter.hidden = !son;
+    parties.ecouter.setAttribute("data-src", son || "");
+    fiche.setAttribute("aria-label", "Définition : " + mot);
+  }
+
+  function ecouter() {
+    var src = parties.ecouter.getAttribute("data-src");
+    if (!src) return;
+    if (audio) { audio.pause(); audio = null; }
+    try {
+      audio = new Audio(src);
+      audio.addEventListener("error", function () { parties.ecouter.hidden = true; });
+      var lecture = audio.play();
+      if (lecture && lecture.catch) lecture.catch(function () { parties.ecouter.hidden = true; });
+    } catch (e) { parties.ecouter.hidden = true; }
+  }
+
+  function placer() {
+    attente = 0;
+    if (!ouvertPar || !fiche) return;
+    var r = ouvertPar.getBoundingClientRect();
+    var largeur = doc.documentElement.clientWidth, hauteur = window.innerHeight, marge = 8;
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > hauteur) { fermer(false); return; }
+    var fw = fiche.offsetWidth, fh = fiche.offsetHeight;
+    var x = Math.max(marge, Math.min(r.left, largeur - fw - marge));
+    var dessous = r.bottom + marge, dessus = r.top - fh - marge;
+    var y = (dessous + fh <= hauteur - marge || dessus < marge) ? dessous : dessus;
+    y = Math.max(marge, Math.min(y, hauteur - fh - marge));
+    fiche.style.left = Math.round(x) + "px";
+    fiche.style.top = Math.round(y) + "px";
+  }
+  function replacer() {
+    if (ouvertPar && !attente) attente = window.requestAnimationFrame(placer);
+  }
+
+  function ouvrir(el, auClavier) {
+    if (!fiche) creerFiche();
+    if (ouvertPar) fermer(false);
+    remplir(el);
+    /* dans un <dialog> ouvert en modal, le reste de la page est inerte : la fiche loge dans le dialogue */
+    var hote = el.closest("dialog[open]") || doc.body;
+    if (fiche.parentNode !== hote) hote.appendChild(fiche);
+    ouvertPar = el;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "true");
+    el.setAttribute("aria-controls", fiche.id);
+    fiche.classList.add("relief-ouverte");
+    if (popover) {
+      try { fiche.showPopover(); } catch (e) { popover = false; fiche.removeAttribute("popover"); }
+    }
+    placer();
+    if (auClavier) fiche.focus({ preventScroll: true });
+  }
+
+  function fermer(rendreLeFocus) {
+    annulerMinuterie();
+    if (!ouvertPar) return;
+    var el = ouvertPar;
+    ouvertPar = null;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "false");
+    if (audio) { audio.pause(); audio = null; }
+    fiche.classList.remove("relief-ouverte");
+    if (popover) { try { fiche.hidePopover(); } catch (e) { /* déjà fermée */ } }
+    if (rendreLeFocus && el.focus) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- 2. La légende ---------- */
+
+  function poserLegendes(racine) {
+    var places = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-legende]:not([data-relief-pret])") : [];
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      place.setAttribute("data-relief-pret", "");
+      var volet = creer("details", "relief-legende");
+      if (place.getAttribute("data-relief-legende") === "ouverte") volet.open = true;
+      volet.appendChild(creer("summary", "", "🔎 Les mots en relief"));
+      var liste = creer("ul");
+      for (var j = 0; j < LEGENDE.length; j++) {
+        var code = LEGENDE[j][0];
+        if (!doc.querySelector('[data-relief="' + code + '"]')) continue;
+        var ligne = creer("li");
+        var exemple = creer("span", "", LEGENDE[j][1]);
+        exemple.setAttribute("data-relief", code);
+        ligne.appendChild(exemple);
+        ligne.appendChild(creer("span", "", LEGENDE[j][2]));
+        liste.appendChild(ligne);
+      }
+      if (!liste.children.length) continue;
+      volet.appendChild(liste);
+      place.appendChild(volet);
+    }
+  }
+
+  /* ---------- 3. Les mots cachés ---------- */
+
+  function notionsDe(zone) {
+    return zone.querySelectorAll(NOTION);
+  }
+  function estCachee(el) {
+    return !!el.closest(".relief-masque") && !el.classList.contains("relief-revele");
+  }
+  function compter(zone) {
+    var mots = notionsDe(zone), trouves = 0;
+    for (var i = 0; i < mots.length; i++) if (mots[i].classList.contains("relief-revele")) trouves++;
+    var compte = zone.reliefBarre.querySelector(".relief-cache-compte");
+    if (!zone.classList.contains("relief-masque")) compte.textContent = "";
+    else if (trouves === mots.length) compte.textContent = "Tous les mots sont retrouvés : " + trouves + " sur " + mots.length + ".";
+    else compte.textContent = trouves + (trouves > 1 ? " mots retrouvés" : " mot retrouvé") + " sur " + mots.length;
+  }
+  function liberer(el) {
+    el.removeAttribute("aria-label");
+    if (el.hasAttribute("data-relief-prete")) {
+      el.removeAttribute("data-relief-prete");
+      el.removeAttribute("data-relief-pret");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("role");
+      if (el.hasAttribute("data-def") && el.parentNode) preparer(el.parentNode);
+    }
+  }
+  function basculer(zone) {
+    var cacher = !zone.classList.contains("relief-masque");
+    var mots = notionsDe(zone), barre = zone.reliefBarre;
+    if (ouvertPar) fermer(false);
+    zone.classList.toggle("relief-masque", cacher);
+    for (var i = 0; i < mots.length; i++) {
+      var el = mots[i];
+      el.classList.remove("relief-revele");
+      if (cacher) {
+        if (!el.hasAttribute("data-relief-pret") && !dansUneCommande(el)) {
+          rendreTouchable(el);
+          el.setAttribute("data-relief-prete", "");
+        }
+        el.setAttribute("aria-label", "mot caché");
+      } else liberer(el);
+    }
+    var bouton = barre.querySelector(".relief-cache-bouton");
+    bouton.textContent = cacher ? "👁 Montrer tous les mots" : "🙈 Cacher les mots à retenir";
+    bouton.setAttribute("aria-pressed", cacher ? "true" : "false");
+    barre.querySelector(".relief-cache-aide").hidden = !cacher;
+    compter(zone);
+  }
+  function reveler(el) {
+    var zone = el.closest(".relief-masque");
+    el.classList.add("relief-revele");
+    liberer(el);
+    if (zone && zone.reliefBarre) compter(zone);
+  }
+  function poserCaches(racine) {
+    var zones = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-cache]:not([data-relief-pret])") : [];
+    for (var i = 0; i < zones.length; i++) {
+      var zone = zones[i];
+      if (!notionsDe(zone).length || zoneEteinte(zone) || !zone.parentNode) continue;
+      zone.setAttribute("data-relief-pret", "");
+      var barre = creer("div", "relief-cache-barre");
+      var bouton = creer("button", "relief-cache-bouton", "🙈 Cacher les mots à retenir");
+      bouton.type = "button";
+      bouton.setAttribute("aria-pressed", "false");
+      var compte = creer("span", "relief-cache-compte");
+      compte.setAttribute("aria-live", "polite");
+      var aide = creer("p", "relief-cache-aide",
+        "Retrouve chaque mot dans ta tête, ou écris-le sur une feuille de brouillon. Puis touche le trou pour vérifier.");
+      aide.hidden = true;
+      barre.appendChild(bouton);
+      barre.appendChild(compte);
+      barre.appendChild(aide);
+      zone.parentNode.insertBefore(barre, zone);
+      zone.reliefBarre = barre;
+      bouton.addEventListener("click", basculer.bind(null, zone));
+    }
+  }
+
+  /* ---------- Écoutes : une seule de chaque, pour toute la page (un écran recopié par le mode mission marche aussi) ---------- */
+
+  doc.addEventListener("click", function (e) {
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    var notion = cible.closest(NOTION);
+    if (notion && estCachee(notion)) { e.preventDefault(); reveler(notion); return; }
+    if (fiche && fiche.contains(cible)) {
+      if (cible.closest(".relief-fiche-fermer")) fermer(true);
+      return;
+    }
+    if (notion && notion.hasAttribute("data-relief-pret") && !zoneEteinte(notion) && sourceDe(notion)) {
+      e.preventDefault(); /* un lien vers le lexique reste le repli sans script ; avec le script, la fiche suffit */
+      annulerMinuterie();
+      /* ouverte par le survol : le clic la garde ouverte (elle ne se fermera plus quand la souris s'éloigne) */
+      if (ouvertPar === notion && parSurvol) { parSurvol = false; return; }
+      if (ouvertPar === notion) fermer(false); else ouvrir(notion, false);
+      return;
+    }
+    if (ouvertPar) fermer(false);
+  });
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ouvertPar) { fermer(true); return; }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var cible = e.target;
+    if (!cible || !cible.matches || !cible.matches(NOTION) || estNatif(cible)) return;
+    if (estCachee(cible)) { e.preventDefault(); reveler(cible); return; }
+    if (!cible.hasAttribute("data-relief-pret") || !sourceDe(cible)) return;
+    e.preventDefault();
+    annulerMinuterie();
+    if (ouvertPar === cible && !parSurvol) fermer(true); else { ouvrir(cible, true); parSurvol = false; }
+  });
+
+  /* À la souris seulement (un écran tactile n'a pas de survol) : la définition s'ouvre quand le pointeur s'arrête sur
+     le mot, et se referme quand il le quitte — sauf s'il passe sur la fiche, ou si un clic l'a gardée ouverte. */
+  doc.addEventListener("mouseover", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    if (fiche && fiche.contains(cible)) { annulerMinuterie(); return; }
+    var notion = cible.closest(NOTION);
+    if (!notion || !notion.hasAttribute("data-relief-pret") || zoneEteinte(notion) || estCachee(notion) || !sourceDe(notion)) return;
+    annulerMinuterie();
+    if (ouvertPar === notion) return;
+    if (ouvertPar && !parSurvol) return; /* une fiche gardée ouverte par un clic ne se remplace pas au passage */
+    minuterie = setTimeout(function () {
+      minuterie = 0;
+      if (ouvertPar && !parSurvol) return;
+      ouvrir(notion, false);
+      parSurvol = true;
+    }, 180);
+  });
+  doc.addEventListener("mouseout", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target, vers = e.relatedTarget;
+    if (!cible || !cible.closest) return;
+    if (!cible.closest(NOTION) && !(fiche && fiche.contains(cible))) return;
+    if (vers && ((fiche && fiche.contains(vers)) || (ouvertPar && ouvertPar.contains(vers)))) return;
+    annulerMinuterie();
+    if (ouvertPar && parSurvol) minuterie = setTimeout(function () { minuterie = 0; if (parSurvol) fermer(false); }, 260);
+  });
+
+  window.addEventListener("scroll", replacer, true);
+  window.addEventListener("resize", replacer);
+
+  function appliquer(racine) {
+    racine = racine || doc;
+    preparer(racine);
+    poserLegendes(racine);
+    poserCaches(racine);
+  }
+
+  function demarrer() {
+    appliquer(doc);
+    /* ce qu'un autre script ajoute plus tard (écran de mission recopié, correction dépliée) est préparé à son tour */
+    if (window.MutationObserver && doc.body) {
+      new MutationObserver(function (lots) {
+        for (var i = 0; i < lots.length; i++) {
+          var ajouts = lots[i].addedNodes;
+          for (var j = 0; j < ajouts.length; j++) {
+            var noeud = ajouts[j];
+            if (noeud.nodeType !== 1 || noeud === fiche || (fiche && fiche.contains(noeud))) continue;
+            if (noeud.matches && noeud.matches(NOTION_DEFINIE)) preparer(noeud.parentNode || doc);
+            appliquer(noeud);
+          }
+        }
+      }).observe(doc.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.Relief = { version: "2", appliquer: appliquer, fermer: function () { fermer(false); } };
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+})();
+</script>
+<!-- relief : fin -->
 </head>
 <body>
 <style id="navharm-css">
@@ -2850,7 +3246,7 @@ body.ms details.epingle{display:none!important}
 <p class="sous">Une découverte de 1800, des ruptures — et des chiffres qu'on n'a pas le droit d'additionner.</p>
 <div class="toolbar">
   <button class="btn" id="btnPrint" title="Imprimer la page, ou l'enregistrer en PDF. Tes réponses écrites sont imprimées avec.">🖨 Imprimer</button>
-  <button class="btn ghost" id="btnReset" title="Effacer définitivement tes réponses enregistrées dans ce navigateur. Une confirmation te sera demandée.">🗑 Effacer ma sauvegarde</button>
+  <button class="btn ghost" id="btnReset" title="Effacer définitivement tes réponses enregistrées dans ce navigateur. Une confirmation te sera demandée.">🗑 Tout effacer</button>
   <button class="btn ghost" id="btnEssentiel" aria-pressed="false" aria-describedby="aide-essentiel" title="Masquer les corrections et les compléments, pour ne garder que les consignes et les exercices.">🎯 Mode essentiel : OFF</button>
 </div>
 <details class="rappel-ouverture" id="ouverture" open>
@@ -2870,7 +3266,7 @@ body.ms details.epingle{display:none!important}
   <h2>🎯 Avant de commencer&nbsp;: trois choses à lire</h2>
   <ul class="trois-lignes-liste">
     <li><b>📚 Ce que tu vas apprendre</b>
-    <br>Les <b>innovations de rupture</b>&nbsp;: robots, drones et intelligence artificielle face aux feux.
+    <br>Les <b data-relief="n" data-relief-renvoi data-relief-cle data-terme="Innovation de rupture">innovations de rupture</b>&nbsp;: robots, drones et intelligence artificielle face aux feux.
     <br>Ce qu'elles changent pour la société quand une machine décide à notre place.</li>
     <li><b>🛠 Ce que tu dois savoir faire</b>
     <br>Relier une découverte scientifique à ce qu'elle a permis de fabriquer.
@@ -2881,6 +3277,7 @@ body.ms details.epingle{display:none!important}
     <br>Après chaque exercice, compare avec la correction.</li>
   </ul>
 </section>
+<div data-relief-legende></div>
 <section class="card rappel-spiralaire" aria-labelledby="rap-spi">
   <h2 id="rap-spi">&#128260; Avant de commencer : ce que je vérifie</h2>
   <p class="verif-consigne"><button type="button" class="voix-consigne" data-voix="voix/cd676a0201c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
@@ -2902,7 +3299,7 @@ body.ms details.epingle{display:none!important}
       <p class="rattrapage">→ pas encore sûr·e ? <a href="lexique_3e_C1.1.html#ouverture">le lexique de la séquence, « Avant de commencer — les mots de base »</a></p>
     </li>
   </ul>
-  <p class="change"><b>Dans cette séquence&nbsp;:</b> des objets qui ne se contentent pas de mesurer : ils <b>décident</b>. <br>Robots, drones et intelligence artificielle face aux feux — tu vas juger les <b>choix</b> qu'une machine fait à notre place, et dire ce qu'on lui délègue.</p>
+  <p class="change"><b>Dans cette séquence&nbsp;:</b> des objets qui ne se contentent pas de mesurer : ils décident. <br>Robots, drones et intelligence artificielle face aux feux — tu vas juger les choix qu'une machine fait à notre place, et dire ce qu'on lui délègue.</p>
   <p class="filet">Tu arrives maintenant ? Garde en tête qu'un objet technique répond toujours à un besoin, et que ce besoin a été écrit par quelqu'un.</p>
 </section>
 
@@ -2953,7 +3350,7 @@ site</b>, écrits en toutes lettres plus bas. <br><b>D2 · D3 · D4 · D5</b>&nb
 
 <p class="saved-note">Tes réponses sont enregistrées <b>dans ce navigateur uniquement</b>&nbsp;:
 elles ne partent nulle part, et tu les retrouveras sur <b>ce même ordinateur</b>.</p>
-<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>
+<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>
 <p class="saved-note" id="aide-essentiel">🎯 <b>Le mode essentiel</b> masque les
 corrections et les compléments&nbsp;: il ne reste que les consignes et les exercices. <br>Utile quand la
 page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p>
@@ -2964,12 +3361,12 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   l'Intérieur annonçait, au <b>24 juillet</b>, plus de <b>50 000 hectares</b> brûlés depuis le début
   de l'année, et <b>32 feux encore en cours</b>. <br>Les secours emploient déjà plusieurs familles de
   moyens&nbsp;: surveillance humaine, satellites, capteurs, aéronefs (avions et hélicoptères), cartographie, communication.</p>
-  <p><b>Une équipe d'élèves-ingénieurs</b>, inspirée des travaux de l'université <b>Tsinghua</b> en
+  <p><b>Une équipe d'élèves-ingénieurs</b>, inspirée des travaux de l'université Tsinghua en
   automatisation et robotique, doit étudier un robot mobile et un drone de reconnaissance. <br>Avant le
   moindre programme et le moindre prototype, elle doit répondre à une question plus difficile&nbsp;:
   <b>de quoi a-t-on réellement besoin, et qu'est-ce que les chiffres disponibles permettent
   d'affirmer&nbsp;?</b></p>
-  <p class="retenir">Un système technique n'existe pas parce qu'une technologie est disponible. Il
+  <p class="retenir" data-relief-cache>Un <b data-relief="n" data-def="Un ensemble d&#x27;éléments reliés entre eux, qui agissent ensemble et avec ce qui les entoure pour rendre un service." data-ex="Le drone thermique seul est un objet technique ; le réseau de capteurs au sol, les drones qui le complètent et les personnes qui valident l&#x27;alerte forment ensemble un système technique.">système technique</b> <strong data-relief="v">n'existe pas</strong> <span data-relief="l">parce qu</span>'une technologie est disponible. Il
   existe pour un besoin — et il change la société autant que la société le change.</p>
   <p class="meta">⚠️ Les données de cette séquence sont <b>publiques et sourcées</b> — ministère de
   l'Intérieur, JRC/EFFIS de la Commission européenne, ADEME, Programme des Nations unies pour
@@ -3079,7 +3476,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   </ol>
 </details>
   <details class="aide" id="capsule"><summary>🎒 Je révise en 3 minutes</summary>
-    <p>Une <b>innovation de rupture</b> ne se reconnaît pas à sa date mais à son effet&nbsp;: elle
+    <p>Une <b data-relief="n" data-relief-cle data-def="Une innovation de rupture change profondément les usages, les marchés et les métiers : le savoir-faire d&#x27;avant ne suffit plus.">innovation de rupture</b> ne se reconnaît pas à sa date mais à son effet&nbsp;: elle
     ouvre un usage impossible auparavant, et le métier d'avant ne suffit plus. <br>Une simple
     <b>amélioration</b>, elle, fait mieux la même chose.</p>
     <p>Comparer deux nombres suppose <b>trois accords</b>&nbsp;: même <b>unité</b>, même
@@ -3123,7 +3520,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
         n'est pas encore une innovation.</li>
         <li><b>Évolution technologique</b> (amélioration)&nbsp;: mettre au point ou améliorer un objet
         à partir d'une invention qui existe déjà, pour le rendre plus pratique ou plus performant. <br>Elle fait mieux la même chose&nbsp;: l'usage et le métier ne changent pas.</li>
-        <li><b>Innovation de rupture</b>&nbsp;: une innovation qui change profondément les usages, les
+        <li><b data-relief="n" data-relief-cle data-def="Une innovation de rupture change profondément les usages, les marchés et les métiers : le savoir-faire d&#x27;avant ne suffit plus.">Innovation de rupture</b>&nbsp;: une innovation qui change profondément les usages, les
         marchés et les métiers&nbsp;; elle rend possible ce qui ne l'était pas, et le savoir-faire
         d'avant ne suffit plus.</li>
       </ul>
@@ -3169,7 +3566,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 
     <h4 aria-level="3">b) De la découverte à l'usage</h4>
     <p>En 1800, un astronome s'est posé une question sur la lumière du Soleil. Revis son expérience
-    étape par étape, et fais ta prédiction <b>avant</b> de voir le résultat.</p>
+    étape par étape, et fais ta prédiction <b data-relief="v">avant</b> de voir le résultat.</p>
     <!-- Expérience de Herschel pas à pas (24/09/2026). Sources : W. Herschel, Philosophical
          Transactions, 1800 (deux articles) et Caltech/IPAC Cool Cosmos — voir
          SOURCES_DONNEES_IMPACTS_3e.md. L'état final du dessin est le schéma fixe du volet
@@ -3242,13 +3639,13 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     </div>
     <details class="hpp-observe" id="hppObserve">
       <summary>🔎 Ce qu'Herschel a observé — à ouvrir après l'expérience pas à pas</summary>
-      <p>Le drone qui repère un point chaud sous la fumée doit tout à un rayonnement invisible. <br>En <b>1800</b>, l'astronome <b>William Herschel</b> décompose la lumière du Soleil avec un
+      <p>Le drone qui repère un point chaud sous la fumée doit tout à un rayonnement invisible. <br>En <b>1800</b>, l'astronome William Herschel décompose la lumière du Soleil avec un
       prisme, puis mesure la température de chaque couleur, l'une après l'autre&nbsp;: il y avance un
       thermomètre à boule noircie, pendant que deux autres, restés à l'ombre, servent à comparer.</p>
       <p><b>La découverte.</b> Il cherche laquelle chauffe le plus. <br>Le thermomètre placé <b>juste au-delà du rouge</b>, là où
       l'œil ne voit plus rien, monte davantage que dans toutes les couleurs. <br>Herschel en conclut qu'il
       existe des rayons invisibles qui chauffent&nbsp;; il les appelle «&nbsp;rayons calorifiques&nbsp;». <br>On les
-      appelle aujourd'hui l'<b>infrarouge</b>.</p>
+      appelle aujourd'hui l'<b data-relief="n" data-def="Rayonnement invisible pour l&#x27;œil, placé juste après le rouge de la lumière qu&#x27;on voit.">infrarouge</b>.</p>
       <figure class="fig">
         <img src="Images/herschel_au_dela_du_rouge.svg" alt="Schéma de l'expérience de Herschel en 1800 : le montage et la mesure de température faite dans chaque zone de la table.">
         <figcaption>Le montage de 1800&nbsp;: une mesure dans chaque couleur, et une de plus là où
@@ -3374,8 +3771,8 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
         <img src="Images/corrige_de_la_decouverte_a_l_usage.svg" alt="Frise à l'échelle du temps : l'observation de Herschel en 1800, plus d'un siècle sans usage, les caméras thermiques puis les satellites au XXe siècle, et le drone d'aujourd'hui.">
         <figcaption>Deux siècles entre l'observation de Herschel et le drone — en passant par les caméras thermiques et les satellites.</figcaption>
       </figure>
-      <p class="retenir">Une <b>amélioration</b> fait mieux la même chose. Une <b>rupture</b> rend
-      possible ce qui ne l'était pas — et le savoir-faire d'avant ne suffit plus. Observer la nuit n'est pas un
+      <p class="retenir" data-relief-cache>Une <b>amélioration</b> fait mieux la même chose. Une <b data-relief="n" data-relief-cle data-terme="Innovation de rupture" data-def="Une innovation de rupture change profondément les usages, les marchés et les métiers : le savoir-faire d&#x27;avant ne suffit plus.">rupture</b> rend
+      possible ce qui ne l'était pas — et le <b data-relief="n" data-def="Ce qu&#x27;on sait faire grâce à l&#x27;expérience, dans un métier.">savoir-faire</b> d'avant ne suffit plus. Observer la nuit <strong data-relief="v">n'est pas</strong> un
       regard humain amélioré.</p>
       <p class="piege">Le piège&nbsp;: croire qu'une rupture supprime ce qui la précède. Des tours
       de guet fonctionnent encore, parce qu'un œil humain lève un doute qu'aucun capteur ne lève.</p>
@@ -3412,7 +3809,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <section class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Une caméra thermique permet de voir un départ de feu la nuit, quand un guetteur ne voyait rien.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -3555,9 +3952,9 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <b>Production</b> le fichier avec une colonne de plus, et quatre décisions justifiées ·
     <b>Ressources</b> <a href="donnees_impacts_feux_activites_conflit_3e.csv" download>📊 le jeu de données</a> (public et sourcé)</div></details>
 
-    <p>Ouvre le fichier dans un tableur : reprends ton classeur <b>.ods</b> enregistré à l’échauffement. Si tu en as besoin, <a href="donnees_impacts_feux_activites_conflit_3e.csv" download>📥 télécharge le CSV de départ</a>. <br>Il rassemble des indicateurs de <b>trois catégories</b>&nbsp;:
+    <p>Ouvre le fichier dans un tableur : reprends ton classeur <b>.ods</b> enregistré à l’échauffement. Si tu en as besoin, <a href="donnees_impacts_feux_activites_conflit_3e.csv" download>📥 télécharge le CSV de départ</a>. <br>Il rassemble des indicateurs de trois catégories&nbsp;:
     des feux, des activités humaines, et un conflit. <br>Avant de calculer quoi que ce soit, il faut
-    savoir <b>ce qui est comparable à quoi</b>.</p>
+    savoir ce qui est comparable à quoi.</p>
 
     <details class="aide"><summary>📊 Mode opératoire — <b>LibreOffice Calc</b></summary>
       <ul>
@@ -3661,8 +4058,8 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
       <p>Les indicateurs du <b>conflit</b> décrivent d'autres dimensions environnementales&nbsp;:
       débris, bâtiments, cultures, eau. Les convertir arbitrairement en CO₂e serait
       <b>scientifiquement injustifié</b> — on verra pourquoi en séance 4.</p>
-      <p class="retenir">Trois accords sont nécessaires&nbsp;: même <b>unité</b>, même
-      <b>période</b>, même <b>périmètre</b>. Il en manque un, la comparaison tombe.</p>
+      <p class="retenir" data-relief-cache>Trois accords sont nécessaires&nbsp;: même <b>unité</b>, même
+      <b>période</b>, même <b data-relief="n" data-def="Ici, ce que couvre une donnée : quel lieu, quelles choses ont été comptées. Deux chiffres de périmètres différents ne se comparent pas.">périmètre</b>. Il en manque un, la comparaison tombe.</p>
       <p class="piege">Le piège&nbsp;: le tableur accepte n'importe quelle opération. Il ne sait pas
       ce que les nombres veulent dire&nbsp;; c'est à toi de le savoir avant de cliquer.</p>
     </details>
@@ -3674,7 +4071,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <section class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Pays A&nbsp;: 120 feux en 2020. Pays B&nbsp;: 95 feux par an, en moyenne de 2010 à 2019, sur une seule de ses régions.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -3704,7 +4101,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 
     <p>Le <b>JRC/EFFIS</b> — le service de la Commission européenne qui cartographie les feux —
     indique qu'en <b>2023</b>, environ <b>504 002 ha</b> ont brûlé dans l'Union européenne, et que
-    ces feux ont produit une estimation d'environ <b>20 Mt de CO₂</b>. <br>Le ministère de l'Intérieur
+    ces feux ont produit une <b data-relief="n" data-def="Une valeur calculée à peu près, faute de pouvoir la mesurer exactement.">estimation</b> d'environ <b>20 Mt de CO₂</b>. <br>Le ministère de l'Intérieur
     annonçait, au <b>24 juillet 2026</b>, plus de <b>50 000 ha</b> brûlés en France depuis le début
     de l'année.</p>
 
@@ -3807,7 +4204,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
       <p><b>Avertissement</b>&nbsp;: «&nbsp;estimation par proxy européen 2023, non officielle pour
       la France 2026&nbsp;». Le ratio moyen masque la végétation, l'humidité, l'intensité du feu, la
       biomasse consumée, les émissions autres que le CO₂ et la récupération future des écosystèmes.</p>
-      <p class="retenir">Un proxy est <b>légitime</b>. Un proxy <b>qu'on n'annonce pas</b> ne l'est plus&nbsp;: un
+      <p class="retenir" data-relief-cache>Un <b data-relief="n" data-def="Une valeur empruntée ailleurs — un autre territoire, une autre année —, faute de mieux, pour estimer ce qu&#x27;on ne peut pas mesurer.">proxy</b> est <b>légitime</b>. Un proxy <b data-relief="v">qu'on n'annonce pas</b> ne l'est plus&nbsp;: un
       chiffre voyage toujours seul, détaché de la page qui l'expliquait.</p>
       <p class="piege">Le piège&nbsp;: retirer l'avertissement au moment de faire un beau graphique.
       C'est exactement là qu'il devient indispensable.</p>
@@ -3820,7 +4217,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <section class="seance-panel" id="s4" role="tabpanel" aria-labelledby="tab-s4">
 <section class="card reprise" data-reprise id="repriseS4">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Un rapport annonce «&nbsp;3 tonnes de CO<sub>2</sub> évitées&nbsp;», sans dire comment ce chiffre a été estimé ni ce qu'il laisse de côté.</p>
   <fieldset class="qcm-groupe" id="rp4_1">
@@ -3943,7 +4340,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
       résidentielles est incluse de manière variable&nbsp;; <br>et les estimations reposent en partie
       sur la télédétection. Surtout, elle ne décrit ni la toxicité, ni l'amiante, ni les munitions
       non explosées, ni la contamination de l'eau.</p>
-      <p class="retenir">Certaines grandeurs <b>ne se convertissent pas</b> les unes dans les
+      <p class="retenir">Certaines grandeurs <strong data-relief="v">ne se convertissent pas</strong> les unes dans les
       autres. Des débris, des cultures détruites et une eau contaminée ne se remplacent par aucun
       chiffre unique — ni carbone, ni autre.</p>
       <p class="piege">Et la frontière qu'on ne franchit pas&nbsp;: <b>«&nbsp;Nous comparons des
@@ -3994,11 +4391,11 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
       <p><b>Pourrait changer — le pilote de ligne</b> qui atterrit en Martinique. L'eMCO
       (un seul pilote en croisière) a été étudié, et l'EASA freine. La décision appartient à une
       autorité de sécurité, pas au constructeur seul.</p>
-      <p>Ce que cette correction <b>ne dit pas</b>&nbsp;: si ces métiers disparaîtront. Personne ne
+      <p>Ce que cette correction <b data-relief="v">ne dit pas</b>&nbsp;: si ces métiers disparaîtront. Personne ne
       peut te l'affirmer. Ce qu'on peut dire, c'est ce qui a déjà changé, ce qui est en
       discussion, et <b>qui a la main</b>.</p>
     </details>
-    <p class="retenir">🧠 <b>À retenir</b>&nbsp;: un métier ne disparaît pas du seul fait qu'une
+    <p class="retenir">🧠 <b>À retenir</b>&nbsp;: un métier <strong data-relief="v">ne disparaît pas</strong> du seul fait qu'une
     machine sait le faire. <br>Entre le possible et ce qui arrive, il y a des décisions — et des gens
     qui les prennent.</p>
   </section>
@@ -4009,7 +4406,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <section class="seance-panel" id="s5" role="tabpanel" aria-labelledby="tab-s5">
 <section class="card reprise" data-reprise id="repriseS5">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Après un incendie&nbsp;: des cultures détruites, une eau contaminée, des débris.</p>
   <fieldset class="qcm-groupe" id="rp5_1">
@@ -4159,8 +4556,8 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
       élimine des matériels performants mais irréparables sur place. Ces contraintes ne sont pas
       des obstacles&nbsp;: elles font partie du cahier des charges, au même titre que la portée ou
       l'autonomie.</p>
-      <p class="retenir">Les deux sens comptent. Un objet change la société&nbsp;; la société
-      change l'objet. Un argumentaire de 3e nomme les deux, et dit ce qu'il laisse de côté.</p>
+      <p class="retenir" data-relief-cache>Les deux sens comptent. Un objet change la société&nbsp;; la société
+      change l'objet. Un <b data-relief="n" data-def="Ensemble d&#x27;arguments qui soutiennent une idée.">argumentaire</b> de 3e nomme les deux, et dit ce qu'il laisse de côté.</p>
       <p class="piege">Le piège&nbsp;: écrire un argumentaire qui n'énumère que des bénéfices. Il
       ne prouve rien, parce qu'on pourrait l'écrire pour n'importe quelle solution.</p>
     </details>
@@ -4260,7 +4657,7 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
   const fait=q("#fait"), lien=q("#lien"), stock=q("#stock"), msg=q("#message"), note=stock.textContent; // Suivi sans note.
   let phase=1, arme=0, voix=null, son=null; // État initial (son : la voix Piper en cours).
   function retour(){ // Autoévaluation explicite.
-    q("#retour").textContent=!fait.checked?"À reprendre • citer un fait du document.":!lien.checked?"À reprendre • relier ce fait à la décision.":"Relecture terminée. Faire discuter la justification en binôme. Aucune note automatique."; // Le choix des cases appartient à l’élève.
+    q("#retour").textContent=!fait.checked?"À reprendre • citer un fait du document.":!lien.checked?"À reprendre • relier ce fait à la décision.":"Relecture terminée. Relis ta justification seul ou discute-la avec un camarade. Aucune note automatique."; // Le choix des cases appartient à l’élève.
   } // Fin du bilan.
   function sauver(){ // Enregistrement limité aux deux textes et à leur relecture.
     try { // Certains appareils bloquent le stockage.

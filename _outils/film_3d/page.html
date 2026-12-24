@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>film 3D</title><style>body{margin:0;background:#000}canvas{display:block}#gl{display:none}</style><canvas id="gl"></canvas><canvas id="film"></canvas>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+/* Une image de la vidéo, à l'instant t. Les D0 premières secondes sont l'accroche : un extrait du film, au ralenti et en très gros plan, sur lequel
+   la voix pose la question. Puis le film commence (instant 0 du film = D0 de la vidéo). Aucun mot de la voix n'est gravé dans l'image. */
+import * as K from '/kit.js'; const q = new URLSearchParams(location.search), W = +q.get('w') || 1200, H = +q.get('h') || 844, passes = +q.get('passes') || 6, IPS = +q.get('ips') || 25;
+const spec = await (await fetch('/film/film.json')).json(), T = await (await fetch('/temps.json')).json(); await document.fonts.ready;
+const gl = document.getElementById('gl'), cv = document.getElementById('film'); gl.width = cv.width = W; gl.height = cv.height = H; const g = cv.getContext('2d', { willReadFrequently: !!q.get('pont') });      // relue à chaque image : gardée en mémoire centrale (celle de la carte graphique n'était plus effacée sur les machines de calcul, 23/12/2026)
+const PASSES = passes > 3 && spec.passes ? spec.passes : passes;                    // un film où tout tourne vite en demande plus (`passes` dans film.json)
+const PONT = !!q.get('pont'), S = K.scene({ canvas: gl, W, H, passes: PASSES, calque: PONT ? 2 : 0 }), E = K.habillage(g, S, W, H, spec), { construire } = await import('/film/film.js'), A = spec.accroche, D0 = T.accroche || 0, TEMPO = T.tempo || 1;
+const film = await construire({ ...K, S, E, W, H, T: T.phrases, DUREE: T.duree, spec }); window.DUREE = T.video || D0 + T.duree; const nu = (m) => m.toLowerCase().replace(/[^a-zà-ÿ0-9]/g, '');
+window.SONS = [...(D0 && A.sons || []).map(({ mot, ...s }) => mot ? { ...s, t: T.voix[0].mots.find((m) => nu(m[0]).includes(mot))[2] + (s.t || 0.04) } : s), ...(film.sons || []).map((s) => ({ ...s, t: s.t / TEMPO + D0, ...(s.d ? { d: s.d / TEMPO } : {}) }))];      // un bruit de l'accroche se cale sur un mot (« clac ») ou sur un instant
+ window.D0 = D0;
+const OBTURATEUR = 0.55 / IPS;                                                   // l'image « dure » 55 % d'un vingt-cinquième de seconde
+function gros(u) { if (!A) return; const m = (a, b) => a.map((x, i) => K.mix(x, b[i], u)); if (A.oeil) { S.oeil.set(...m(A.oeil, A.oeil2 || A.oeil)); S.vise.set(...m(A.vise, A.vise2 || A.vise)); } S.champ = K.mix(A.champ || S.champ, A.champ2 || A.champ || S.champ, u); S.ouverture = A.ouverture || 0; }
+/* l'instant t de la vidéo : k = -0,5 … 0,5 déplace le film d'un demi-obturateur (flou de mouvement) */
+function instant(t) { const dans = t < D0, v = dans ? (A.vitesse ?? 0.5) : TEMPO, f = dans ? A.de + t * v : (t - D0) * TEMPO, u = dans ? t / D0 : 0;
+  return { dans, f, poser: (k) => { S.ouverture = 0; S.nette = null; S.loupe = null; film.maj(f + k * OBTURATEUR * v); if (dans) { gros(u + k * OBTURATEUR / D0); S.loupe = null; } } }; }
+function dessus(t, i) { g.globalAlpha = 1; E.pastilles.length = 0; if (!i.dans && film.dessus) film.dessus(i.f); window.PASTILLES = E.pastilles.slice();
+  if (D0) { const c = K.borne(1 - Math.abs(t - D0) / 0.14) * 0.85; if (c > 0) { g.globalAlpha = c; g.fillStyle = '#050f24'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; } } }   // la coupe
+window.image = (t) => { const i = instant(t); S.dessiner(i.poser, i.dans ? Math.max(9, PASSES) : PASSES); i.poser(0); S.cadrer(); S.sc.updateMatrixWorld(true);
+  g.clearRect(0, 0, W, H); g.globalAlpha = 1; g.drawImage(gl, 0, 0); dessus(t, i); return cv.toDataURL('image/jpeg', 0.94).slice(23); };
+if (PONT) { S.pont = true; const P = (await import('/pont.js')).pont(S, W, H); g.imageSmoothingQuality = 'high';       // pour realiste.py : la scène en nombres, et le calque des effets
+  window.etat = (t) => P.etat(instant(t).poser, 0.5);
+  window.calque = (t) => { const i = instant(t); i.poser(0); S.cadrer(); S.sc.updateMatrixWorld(true); cv.width = W; g.imageSmoothingQuality = 'high'; if (P.calque()) g.drawImage(gl, 0, 0, W, H); dessus(t, i); return cv.toDataURL('image/png').slice(22); };      // une feuille neuve à chaque image : `clearRect` n'effaçait plus rien sur les machines de calcul (lampadaire, 23/12/2026 : les étiquettes laissaient une traînée)
+  window.ecart = async (a, b) => { const lire = async (s) => { const im = new Image(); im.src = 'data:image/png;base64,' + s; await im.decode(); const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.drawImage(im, 0, 0); return x.getImageData(0, 0, W, H).data; }, u = await lire(a), v = await lire(b); let n = 0; const z = [W, H, 0, 0]; for (let i = 3; i < u.length; i += 4) if (Math.abs(u[i] - v[i]) > 24) { n++; const x = (i >> 2) % W, y = (i >> 2) / W | 0; z[0] = Math.min(z[0], x); z[1] = Math.min(z[1], y); z[2] = Math.max(z[2], x); z[3] = Math.max(z[3], y); } return { part: n / (W * H), zone: z }; };      // pont.mjs : le même instant, redessiné plus tard, donne-t-il le même calque ?
+  window.etiquettes = (t) => { const i = instant(t); i.poser(0); S.cadrer(); S.sc.updateMatrixWorld(true); cv.width = W; dessus(t, i); };      // controle_etiquettes.mjs
+  window.decor = spec.decor || {}; }
+window.pret = true;
+</script>
+<style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>

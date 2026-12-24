@@ -2647,6 +2647,7 @@ body.ms details.epingle{display:none!important}
 </nav>
 
 <main id="principal">
+<noscript><p class="card">JavaScript est désactivé : <a href="#epra-repli">étudier la rafale sur papier</a>.</p></noscript>
 <div class="page">
 <h1>🧠 Entraînement <abbr class="sigle" title="diplôme national du brevet" tabindex="0">DNB</abbr> — lire et interpréter un algorigramme</h1>
 <p class="sous">30 exercices en 4 manches, puis une épreuve écrite · des corrections qui expliquent chaque réponse</p>
@@ -2659,12 +2660,12 @@ body.ms details.epingle{display:none!important}
 <div class="toolbar">
   <button class="btn" id="btnPrint" type="button">🖨 Imprimer la manche ouverte</button>
   <button class="btn" id="btnFiche" type="button">📄 Ma fiche bilan</button>
-  <button class="btn ghost" id="btnReset" type="button">🗑 Effacer ma sauvegarde</button>
+  <button class="btn ghost" id="btnReset" type="button">🗑 Tout effacer</button>
   <button class="btn ghost" id="btnEssentiel" type="button" aria-pressed="false">🎯 Mode essentiel : OFF</button>
 </div>
 <p class="saved-note">Tes réponses sont enregistrées <b>dans ce navigateur uniquement</b>&nbsp;: rien n'est envoyé en ligne.
 <br>Le <b>mode essentiel</b> retire les textes d'accompagnement&nbsp;: les aides, «&nbsp;Revoir mon erreur&nbsp;», le rappel et les corrections restent.</p>
-<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime «&nbsp;📄 Ma fiche bilan&nbsp;» si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>
+<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime «&nbsp;📄 Ma fiche bilan&nbsp;» si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>
 <p class="alerte-stockage" id="alerteStockage" role="alert" aria-live="assertive" hidden>⚠️ <b>Ta progression n'est pas enregistrée</b>&nbsp;: ce navigateur refuse la sauvegarde (navigation privée, stockage plein ou bloqué).<br>Tes réponses seront perdues à la fermeture de la page&nbsp;: imprime «&nbsp;📄 Ma fiche bilan&nbsp;» avant de partir.</p>
 </div>
 
@@ -2951,9 +2952,9 @@ Afficher compteur</pre>
     <figcaption class="ep-titre">🔬 Une minute de vent, à partir de 10 h 00 min 00 s</figcaption>
     <div class="ep-scene">
       <p class="epra-mes" id="epraMes">Mesures : —</p>
-      <svg viewBox="0 0 360 236" role="img" aria-labelledby="epraT epraD" data-loupe="non">
+      <svg viewBox="0 0 360 244" role="img" aria-labelledby="epraT epraD" data-loupe="non">
         <title id="epraT">La vitesse du vent pendant une minute, et les mesures de la station</title>
-        <desc id="epraD">Une frise du temps, de 0 à 60 secondes après 10 h. Une ligne pointillée marque le seuil de 90 km/h. La courbe du vent reste à 40 km/h, sauf une rafale qui monte à 110 km/h entre 18 et 42 secondes. Des points marquent les instants où la station mesure.</desc>
+        <desc id="epraD">De 0 à 60 secondes après 10 h, le vent vaut 40 km/h hors rafale. De 18 s à 42 s, la rafale monte, atteint 110 km/h de 24 s à 36 s, puis redescend. La ligne pointillée marque le seuil de 90 km/h. Les points indiquent les mesures prises par la station.</desc>
         <style>
           #ep-dnb-rafale .t{fill:#e4eaf5;font:15px 'Segoe UI',Arial,sans-serif}
           #ep-dnb-rafale .ax{stroke:#9bbefc;stroke-width:1.5;fill:none}
@@ -2967,13 +2968,20 @@ Afficher compteur</pre>
         </style>
         <!-- x : 40 (0 s) à 340 (60 s), 5 px par seconde ; y : 196 (0 km/h) à 46 (120 km/h), 1,25 px par km/h -->
         <path class="ax" d="M40 40V196H346"/>
-        <text class="t" x="34" y="201" style="text-anchor:end">0</text><text class="t" x="34" y="151" style="text-anchor:end">40</text>
-        <text class="t" x="34" y="96" style="text-anchor:end">90</text>
+        <path class="ax" d="M34 196H40M34 146H40M34 96H40M34 46H40"/>
+        <text class="t" x="32" y="201" style="text-anchor:end">0</text><text class="t" x="32" y="151" style="text-anchor:end">40</text>
+        <text class="t" x="32" y="101" style="text-anchor:end">80</text><text class="t" x="32" y="51" style="text-anchor:end">120</text>
         <text class="t" x="4" y="24">vent (km/h)</text>
-        <line class="seuil" x1="40" y1="83.5" x2="340" y2="83.5"/><text class="t" x="344" y="78" style="text-anchor:end;fill:#ff7b88">seuil 90</text>
-        <text class="t" x="40" y="218" style="text-anchor:middle">0 s</text><text class="t" x="190" y="218" style="text-anchor:middle">30 s</text>
-        <text class="t" x="336" y="218" style="text-anchor:middle">60 s</text>
-        <text class="t" x="190" y="234" style="text-anchor:middle">temps après 10 h 00 min 00 s</text>
+        <line class="seuil" x1="40" y1="83.5" x2="340" y2="83.5"/><text class="t" x="344" y="78" style="text-anchor:end;fill:#ff7b88">seuil 90 km/h</text>
+        <path class="ax" d="M40 196V202M90 196V202M140 196V202M190 196V202M240 196V202M290 196V202M340 196V202"/>
+        <text class="t" x="40" y="218" style="text-anchor:middle">0 s</text>
+        <text class="t" x="90" y="218" style="text-anchor:middle">10 s</text>
+        <text class="t" x="140" y="218" style="text-anchor:middle">20 s</text>
+        <text class="t" x="190" y="218" style="text-anchor:middle">30 s</text>
+        <text class="t" x="240" y="218" style="text-anchor:middle">40 s</text>
+        <text class="t" x="290" y="218" style="text-anchor:middle">50 s</text>
+        <text class="t" x="340" y="218" style="text-anchor:middle">60 s</text>
+        <text class="t" x="190" y="238" style="text-anchor:middle">temps après 10 h 00 min 00 s</text>
         <path id="epraVent" class="vent" d="M40 146L130 146L160 58.5L220 58.5L250 146L340 146"/>
         <g id="epraPts"></g>
       </svg>
@@ -2982,11 +2990,41 @@ Afficher compteur</pre>
         #ep-dnb-rafale .epra-mes{margin:0 0 6px;font-size:.95em}
       </style>
     </div>
-    <p class="ep-sansjs">Sans le script, l'animation ne se joue pas. Lis la courbe : la rafale dure de 18 s à 42 s après 10 h. Une mesure par minute (à 0 s et à 60 s) la manque ; une mesure toutes les 10 s la voit une fois, à 30 s.</p>
+    <style>
+      #ep-dnb-rafale .ep-sansjs[hidden]{display:none!important}
+      #ep-dnb-rafale .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+      #ep-dnb-rafale .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+      #ep-dnb-rafale .repli-defile{overflow-x:auto;margin:8px 0}
+      #ep-dnb-rafale .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+      #ep-dnb-rafale .repli-table th,#ep-dnb-rafale .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+      #ep-dnb-rafale .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+      #ep-dnb-rafale .repli-correction summary{cursor:pointer;font-weight:700}
+      #exo6-rafale:has(#ep-dnb-rafale .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-dnb-rafale"]{display:none!important}
+      #ep-dnb-rafale:has(.ep-sansjs:not([hidden])) #epraMes{display:none!important}
+      @media print{#ep-dnb-rafale .ep-sansjs h4{color:#000}#ep-dnb-rafale .repli-table th,#ep-dnb-rafale .repli-table td{border-color:#777}}
+    </style>
+    <noscript><style>#m1.seance-panel{display:block!important}#ep-dnb-rafale #epraMes{display:none!important}#exo6-rafale > .ep-question-ecrite[data-ep="ep-dnb-rafale"]{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epra-repli">
+      <h4>📝 Version papier — retrouver les mesures prises</h4>
+      <p>Sans le script, utilise la courbe du vent ci-dessus. Le programme lit le vent aux instants de mesure et déclenche la sirène seulement si la vitesse mesurée est strictement supérieure à 90 km/h.</p>
+      <p><b>1.</b> Pour une mesure par minute, repère les seuls instants réellement lus (0 s et 60 s). <b>2.</b> Pour une mesure toutes les 10 secondes, relève la vitesse aux sept instants indiqués ; arrondis au km/h près. Dans la dernière colonne, écris oui ou non pour le déclenchement à chaque mesure. Recopie le tableau.</p>
+      <div class="repli-defile"><table class="repli-table"><caption>Mes mesures de 10 h 00 min 00 s à 10 h 01 min 00 s</caption><thead><tr><th scope="col">Temps</th><th scope="col">Mesuré à intervalle de 60 s ?</th><th scope="col">Vitesse à intervalle de 10 s (km/h)</th><th scope="col">Sirène à intervalle de 10 s ?</th></tr></thead><tbody>
+      <tr><th scope="row">0 s</th><td>……</td><td>……</td><td>……</td></tr>
+      <tr><th scope="row">10 s</th><td>……</td><td>……</td><td>……</td></tr>
+      <tr><th scope="row">20 s</th><td>……</td><td>……</td><td>……</td></tr>
+      <tr><th scope="row">30 s</th><td>……</td><td>……</td><td>……</td></tr>
+      <tr><th scope="row">40 s</th><td>……</td><td>……</td><td>……</td></tr>
+      <tr><th scope="row">50 s</th><td>……</td><td>……</td><td>……</td></tr>
+      <tr><th scope="row">60 s</th><td>……</td><td>……</td><td>……</td></tr>
+      </tbody></table></div>
+      <p><b>3. Explique :</b> pourquoi le programme peut-il fonctionner conformément à ses instructions sans détecter un dépassement ? Combien de mesures dépassent le seuil à chaque fréquence ? Même en mesurant toutes les 10 s, peut-on être certain de détecter toute rafale ?</p>
+      <details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>Pas de 60 s : 0 et 60 s, 40 km/h aux deux instants, donc aucun dépassement. Pas de 10 s : 0 et 10 s = 40 km/h, 20 s = environ 63 km/h, 30 s : 110 km/h, 40 s = environ 63 km/h, 50 et 60 s = 40 km/h. Un seul dépassement, à 30 s. La première cadence manque la rafale qui se produit entre deux mesures ; le programme respecte pourtant ses instructions. Une rafale plus brève pourrait encore passer entre deux mesures même avec un pas de 10 s.</p></details>
+    </div>
     <input type="text" hidden id="ep-dnb-rafale-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>
-  <div class="ep-question-ecrite" data-ep="ep-dnb-rafale">
+  <p id="epraEcritAttente" hidden>✍️ La question écrite apparaît ici après avoir observé la courbe au dernier pas de l’essai 1.</p>
+  <div class="ep-question-ecrite" id="epraEcrit" data-ep="ep-dnb-rafale">
     <p><b>✍️ Question :</b>
     <br>📌 Rappel : à une mesure par minute, la station a mesuré 40 km/h à 10 h 00 min 00 s, puis 40 km/h à 10 h 01 min 00 s. La rafale a duré de 10 h 00 min 18 s à 10 h 00 min 42 s.
     <br><b>La sirène ne s'est pas déclenchée. Le programme a-t-il mal fonctionné&nbsp;? Explique ce qui s'est passé.</b></p>
@@ -3004,7 +3042,7 @@ Afficher compteur</pre>
       <p>Il a mesuré à 10 h 00 min 00 s et à 10 h 01 min 00 s : 40 km/h les deux fois.
       <br>La rafale, elle, a eu lieu <b>entre deux mesures</b>, de 18 s à 42 s : personne ne regardait.</p>
       <p>Une mesure ne dit que ce qui se passe à l'instant où elle est prise.
-      <br>Pour voir une rafale de 24 secondes, il faut mesurer plus souvent : toutes les 10 s, la mesure de 30 s la voit.</p>
+      <br>Pour détecter ce dépassement du seuil, il faut ici mesurer plus souvent : toutes les 10 s, la mesure de 30 s est à 110 km/h et déclenche la sirène. Une rafale plus brève pourrait encore passer entre deux mesures.</p>
       <p><b>✍️ Sur ta copie, on peut écrire :</b> « Le programme a bien exécuté ses instructions, mais la rafale s'est produite entre deux mesures : il faut mesurer plus souvent pour la détecter. »</p>
     </details>
   </div><!-- /ep-question-ecrite -->
@@ -3026,6 +3064,12 @@ Afficher compteur</pre>
     imprimer: {pas: 10, n: 7, courbe: true},
     appliquer: function (s) {
       courbe.setAttribute("class", "vent" + (s.courbe ? "" : " cache"));
+      // Les informations accessibles suivent exactement ce qui est révélé dans l'image.
+      document.getElementById("epraD").textContent = s.courbe
+        ? "De 0 à 60 secondes après 10 h, le vent vaut 40 km/h hors rafale. De 18 s à 42 s, la rafale monte, atteint 110 km/h de 24 s à 36 s, puis redescend. La ligne pointillée marque le seuil de 90 km/h. Les points indiquent les mesures prises par la station."
+        : "Graphique du vent en km/h, de 0 à 60 secondes après 10 h. Seuil de 90 km/h en pointillés. La courbe est masquée : seules les mesures prises jusqu’ici sont affichées et listées au-dessus.";
+      document.getElementById("epraEcrit").hidden = !s.courbe;
+      document.getElementById("epraEcritAttente").hidden = !!s.courbe;
       pts.innerHTML = ""; var lignes = [];
       for (var i = 0; i < s.n; i++) {
         var t = i * s.pas; if (t > 60) break;
@@ -3042,7 +3086,7 @@ Afficher compteur</pre>
        etapes: [
          {etat: {n: 1}, texte: hms(0) + " : la station mesure 40 km/h. 40 > 90 ? non : pas de sirène."},
          {etat: {n: 2}, texte: hms(60) + " : elle mesure 40 km/h. Toujours pas de sirène. Entre les deux, le programme a attendu une minute."},
-         {etat: {courbe: true}, texte: "On montre maintenant la vraie courbe du vent : une rafale à 110 km/h, de 18 s à 42 s après 10 h. La station ne l'a jamais vue."}],
+         {etat: {courbe: true}, texte: "On révèle la courbe simulée du vent : rafale de 18 s à 42 s, avec un maximum de 110 km/h de 24 s à 36 s. La station ne l'a jamais détectée."}],
        constat: "Les deux mesures sont calmes, et pourtant le vent a dépassé 90 km/h entre elles. Deux mesures ne disent rien de ce qui se passe entre elles.",
        regarde: "Compare les instants des deux points jaunes avec le début et la fin de la rafale."},
       {titre: "Essai 2", reglage: "On recommence la même minute, avec une mesure toutes les 10 secondes.", depart: {pas: 10, n: 0, courbe: true},
@@ -3052,7 +3096,7 @@ Afficher compteur</pre>
          {etat: {n: 3}, texte: "20 s : 63 km/h. La rafale monte, mais 63 > 90 ? non."},
          {etat: {n: 4}, texte: "30 s : 110 km/h. 110 > 90 ? oui : la sirène se déclenche."},
          {etat: {n: 5}, texte: "40 s : 63 km/h. La rafale retombe : 63 > 90 ? non."},
-         {etat: {n: 7}, texte: "50 s et 60 s : 40 km/h. Une seule mesure a vu la rafale : celle de 30 s."}],
+         {etat: {n: 7}, texte: "50 s et 60 s : 40 km/h. Une seule mesure dépasse le seuil : celle de 30 s."}],
        constat: "En mesurant plus souvent, la station voit la rafale, une fois. Le programme est le même ; seule l'attente entre deux mesures a changé."}
     ]
   });

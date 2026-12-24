@@ -24,7 +24,7 @@ touchables — #1348, #1351, #1352).
    l'étape pendant le film (une seule voix à la fois) ; le texte de l'étape reste affiché.
 3. **Objets 3D** : « refaire en Manim » = un **film 2D court, narré**, « pièce par pièce », posé dans le volet de
    l'objet, à côté de la vue qu'on fait tourner (la vue reste : on ne la remplace pas).
-4bis. **Trois principes (5e_C1.1)** : leur version 2D existe déjà — le schéma animé du lecteur pas à pas, dans le même cadre ; pas de film Manim en double (vague 6 lui donne l'esthétique commune).
+4bis. **Trois principes (5e_C1.1)** — refaits en films réalistes le 24/12/2026 (n°397), un extrait muet dans le lecteur : leur version 2D existe déjà — le schéma animé du lecteur pas à pas, dans le même cadre ; pas de film Manim en double (vague 6 lui donne l'esthétique commune).
 4. **Animations pas à pas** : l'esthétique commune passe par une feuille commune du lecteur
    (`_outils/lecteur_pas_a_pas/lecteur.css`) quand c'est possible, sinon page par page ; les voix restent.
 
@@ -33,8 +33,8 @@ touchables — #1348, #1351, #1352).
 | Vague | Quoi | Pages | État |
 |---|---|---|---|
 | 0 | Pilote lampadaire | 5e_C4.1 | ✔ (#1348, #1351, #1352) |
-| 1 | Jardin : film 3D narré + film Manim 2D | 4e_C4.1 (4e_C6.1 ne montre que l'affiche) | ✔ (#1354) — voix validées (#1358) |
-| 2 | Station : film 3D narré + film Manim 2D | 3e_C4.3, 3e_C5.1 | ✔ (#1355) — voix validées (#1358) |
+| 1 | Jardin : film 3D narré + film Manim 2D | 4e_C4.1 (4e_C6.1 ne montre que l'affiche) | ✔ (#1354) — voix validées (#1358) ; film 3D remplacé par un film réaliste le 24/12/2026 (n°397) |
+| 2 | Station : film 3D narré + film Manim 2D | 3e_C4.3, 3e_C5.1 | ✔ (#1355) — voix validées (#1358) ; film 3D remplacé par un film réaliste le 24/12/2026 (n°397) |
 | 3 | Trois freins : voix « où regarder » + 3 films Manim | 5e_C1.2 | ✔ (branche `fable/animations-uniformes-vague3`) |
 | 4 | Trois principes : voix (3 films narrés) ; leur 2D est le schéma animé du lecteur, restylé en vague 6 | 5e_C1.1 | ✔ (branche `fable/animations-uniformes-vague4`) |
 | 5 | Objets 3D : un film Manim narré par objet (9) | 3e_C2.1, 4e_C2.1, 5e_C3.1, 3e_C4.3, 5e_C4.1 ×2, TP CAO 4e, 3e_C9.1, 4e_C9.1 | ✔ (branche `fable/animations-uniformes-vague5`) |
@@ -61,3 +61,6 @@ films des séquences ont leur version 2D (Manim) ou leur schéma animé ; chaque
 les numéros se touchent partout (n°392) ; les animations pas à pas ont le rythme des films (×1,3) et le cadre et le
 bandeau des films 2D. Outils : `_outils/film_narre/narrer.py`, `_outils/film_2d/` (`piece_par_piece.py`, `objets.py`).
 Un film neuf suit la recette ci-dessus ; un objet 3D neuf : `python3 _outils/film_2d/objets.py <figure-id>`.
+
+**Depuis le 24/12/2026** : les films « pièce par pièce » ont quitté le site, avec `_outils/film_2d/`. Chaque objet 3D a son film réaliste
+« Comment ça marche ? » (clé de voûte n°397, `_outils/film_3d/`, skill `film-3d-comment-ca-marche`).

@@ -18,6 +18,7 @@
         </ul>
         <p class="epme-unites">Unités : cm (centimètre) · µs (microseconde, un millionième de seconde) · m/s (mètre par seconde).</p>
         <style>
+          #essai-echo .ep-question-ecrite[hidden],#ep-mbot-echo-attente[hidden]{display:none!important}
           #ep-mbot-echo .ep-scene{max-width:760px}
           #ep-mbot-echo .epme-cadre{position:relative;border:2px solid #1d2033;border-radius:12px;overflow:hidden;background:#f3eee3;margin:0 0 8px}
           #ep-mbot-echo .epme-image{display:block;width:100%;height:auto}
@@ -33,10 +34,27 @@
           @media print{#ep-mbot-echo .epme-labo{display:none!important}#ep-mbot-echo .epme-image{display:block!important}#ep-mbot-echo .epme-l.lu,#ep-mbot-echo .epme-l.change{background:#fff3cd}#ep-mbot-echo .epme-eval{background:#fff!important;color:#000;border:1px solid #000}}
         </style>
       </div>
-      <p class="ep-sansjs">Sans le script, les essais ne se jouent pas. Lis le dessin&nbsp;: le son va du capteur au mur, puis revient. Calcule la distance qu'il a parcourue, puis ce que vaut <code>d</code>. Ensuite, avec <code>SEUIL = 25</code>, dis si <code>20 &lt; 25</code> est vrai ou faux, et ce que fait le robot.</p>
+    <style>
+      #ep-mbot-echo .ep-sansjs[hidden]{display:none!important}
+      #ep-mbot-echo .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+      #ep-mbot-echo .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+      #ep-mbot-echo .repli-defile{overflow-x:auto;margin:8px 0}
+      #ep-mbot-echo .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+      #ep-mbot-echo .repli-table th,#ep-mbot-echo .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+      #ep-mbot-echo .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+      #ep-mbot-echo .repli-correction summary{cursor:pointer;font-weight:700}
+      #essai-echo:has(#ep-mbot-echo .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-mbot-echo"]{display:none!important}
+      #ep-mbot-echo:has(.ep-sansjs:not([hidden])) .epme-cadre,#ep-mbot-echo:has(.ep-sansjs:not([hidden])) .epme-etat{display:none!important}
+      @media print{#ep-mbot-echo .ep-sansjs h4{color:#000}#ep-mbot-echo .repli-table th,#ep-mbot-echo .repli-table td{border-color:#777}}
+    </style>
+    <noscript><style>#ep-mbot-echo .epme-cadre,#ep-mbot-echo .epme-etat{display:none!important}#essai-echo > .ep-question-ecrite[data-ep="ep-mbot-echo"]{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epme-repli">
+      <h4>📝 Version papier — suivre un écho</h4><p>Sans le script, on connaît la distance du capteur au mur : 20 cm. Le son émis va jusqu’au mur, puis l’écho revient vers le capteur par le même trajet. Le code ci-dessus compare d à SEUIL après la lecture.</p><p>Calcule la longueur du trajet complet puis la distance d jusqu’au mur. Compare ensuite les deux seuils (sans déplacer le mur).</p><div class="repli-defile"><table class="repli-table"><caption>Mes deux configurations</caption><thead><tr><th scope="col">SEUIL (cm)</th><th scope="col">Trajet du son (cm)</th><th scope="col">d (cm)</th><th scope="col">d &lt; SEUIL ?</th><th scope="col">Mouvement</th></tr></thead><tbody><tr><th scope="row">15</th><td>……</td><td>……</td><td>……</td><td>……</td></tr><tr><th scope="row">25</th><td>……</td><td>……</td><td>……</td><td>……</td></tr></tbody></table></div><p><b>Justifie :</b> Pourquoi diviser la longueur du trajet sonore par deux ? Qui change la décision : le capteur, le programme ou les moteurs ?</p><details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>Le son fait 20 + 20 = 40 cm ; pour retrouver la distance du mur, il faut diviser par deux : d = 20 cm. Seuil 15 : 20 &lt; 15 est faux, le robot avance. Seuil 25 : 20 &lt; 25 est vrai, il recule et se détourne. C’est le programme qui change sa décision ; le capteur mesure la même distance, les moteurs suivent l’ordre. Le temps simulé de 1 166 µs à environ 343 m/s correspond à environ 40 cm aller-retour à 20 °C.</p></details>
+    </div>
       <input type="hidden" id="ep-mbot-echo-memoire" data-ep-memoire>
       <div class="ep-panneau"></div>
     </figure>
+    <p id="ep-mbot-echo-attente" hidden role="status" style="margin:12px 0">🔎 Termine les deux essais pour découvrir la question écrite.</p>
     <div class="ep-question-ecrite" data-ep="ep-mbot-echo">
       <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : le mur est à 20&nbsp;cm du capteur. L'écho revient après 1&nbsp;166&nbsp;µs (microsecondes). Avec <code>SEUIL = 15</code>, le robot avance&nbsp;; avec <code>SEUIL = 25</code>, il recule. Le mur n'a pas bougé.
       <br><b>1. Pourquoi le capteur divise-t-il par 2 la distance parcourue par le son&nbsp;?</b>
@@ -90,9 +108,12 @@
       orange: "💡 lumières orange · 🛞 arrêt, recul, puis virage"
     };
     EssaiPredit(f, {
-      depart: {d: 20, seuil: 15, phase: "pret", ligne: "", eval: "", vrai: null, led: "aucune", mvt: "", lu: false},
-      imprimer: {d: 20, seuil: 25, phase: "calcul", ligne: "elif", eval: "20 < 25 ? vrai", vrai: true, led: "orange", mvt: "recul", lu: true},
+      depart: {d: 20, seuil: 15, phase: "pret", ligne: "", eval: "", vrai: null, led: "aucune", mvt: "", lu: false, reponseEcrite: false},
+      imprimer: {d: 20, seuil: 25, phase: "calcul", ligne: "elif", eval: "20 < 25 ? vrai", vrai: true, led: "orange", mvt: "recul", lu: true, reponseEcrite: true},
       appliquer: function (s) {
+        var montreQuestion = s.reponseEcrite === true;
+        document.querySelector('.ep-question-ecrite[data-ep="ep-mbot-echo"]').hidden = !montreQuestion;
+        document.getElementById("ep-mbot-echo-attente").hidden = montreQuestion;
         envoyer({d: s.d, seuil: s.seuil, phase: s.phase, led: s.led, mvt: s.mvt});
         f.querySelector(".epme-seuil").textContent = s.seuil;
         $("epmeSon").textContent = SON[s.phase] || SON.pret;
@@ -128,6 +149,7 @@
            {etat: {seuil: 25, phase: "pret", ligne: "seuil", eval: "", vrai: null, led: "aucune", mvt: "", lu: false}, texte: "On remplace une ligne : SEUIL = 25. La zone hachurée « trop près » s'agrandit jusqu'à 25 cm. Le robot et le mur n'ont pas bougé."},
            {etat: {phase: "calcul", ligne: "mes", eval: "d vaut 20", lu: true}, texte: "Nouvelle mesure : le son fait toujours 40 cm, d vaut toujours 20 cm."},
            {etat: {ligne: "elif", eval: "20 < 25 ? vrai", vrai: true, led: "orange", mvt: "recul"}, texte: "Le programme teste 20 < 25 : vrai. Cas 2 : lumières orange, le robot recule et se détourne."}],
+         final: {reponseEcrite: true},
          constat: "La mesure n'a pas changé : 20 cm. C'est la décision du programme qui a changé, parce que le seuil a changé.",
          regarde: "Compare la règle graduée (le repère reste sur 20) et la zone hachurée : c'est la zone qui a grandi, pas la distance."}
       ]

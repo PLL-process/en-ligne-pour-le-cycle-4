@@ -165,3 +165,42 @@ Non exécuté : la mesure réelle depuis la salle C1 (le réseau du collège peu
   Un test neuf (5 bis) vérifie que l'activité 1 bis est validée et comptée (progression sur 7).
 - `node tests_regle_311_3e_C4.7.mjs` : **34 / 34**. `banc_generique.mjs` : aucun refus.
 - Le `.pkt` a été lu (sans Packet Tracer) : topologie conforme à la capture, aucune adresse ni route enregistrée.
+
+## 23/12/2026 — l'animation « Pourquoi ça lague ? » redessinée (`#aller-retour-pas-a-pas`)
+
+Dessin engendré par `_generation/aller_retour/dessiner.py` (globe : `carte.json`, écrit par `carte.mjs`). Phrases, voix, étapes, prédiction et nombres inchangés.
+
+- `_outils/animation_scenes/poser.py --verifier` → ce bloc est celui que sa fiche engendre
+- `_outils/lecteur_pas_a_pas/banc_lecteur.py` (ce lot) → 9 étapes à 1 280 et 390 px et sous « moins de mouvement », impression, lien direct : ✅
+- `controle_schemas.mjs` → 0 ✘, 0 ⚠ ; `controle_mouvement.py` → aucune boucle sans fin, repli « moins de mouvement »
+- bancs du lot : 42 / 42 ; n°311 34 / 34
+- étape 4 : la lumière et le compteur avancent à la même vitesse (4,4 s pour 69 millisecondes) ; étapes 6 et 7 : 1 seconde d'image pour 50 millisecondes (20 fois plus lent) ; étape 8 : la lampe répond après 20, 100 et 400 millisecondes, en durée vraie, à l'affichage près (une image d'écran dure 17 millisecondes)
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la vague
+
+Demande de Pascal du 24/12/2026 (« maintenant »). Geste `vague` de `_outils/relief/proposer_relief.py` : il pose seulement ce
+qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par l'outil).
+
+- **Posé** : 0 notion(s) ; 2 vigilance(s) ; 0 lien(s) logique(s) ; 11 verbe(s) de consigne ; 0 encadré(s) « À retenir » à mots cachés ; une légende repliée sous la carte « Avant de commencer ».
+- **Reste à juger à la main** : 29 gras d'insistance dans le fil du texte ; les vigilances hors des « À retenir ».
+- **Vérifié** : `controle_relief.py --strict` sans écart nouveau ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes à jour ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **69 gras dans le fil du texte.** 61 gardés, dont 26 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **8 retirés** (le mot reste, la balise part) : « Sainte-Luce », « sur leur téléphone, en quelques secondes », « débranché », « Elles ne sont pas notées et ne… », « sortir », « représenter ce trajet », « câbles sous-marins », « la classe envoie une photo du jardin… ».
+- **1 relief(s) codé(s)**, à leur place ou à la place d'une phrase en gras : 1 vigilance (« ne sert qu'à »).
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.

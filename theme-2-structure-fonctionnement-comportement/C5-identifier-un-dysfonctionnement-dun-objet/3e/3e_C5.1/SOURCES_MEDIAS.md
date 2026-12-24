@@ -44,8 +44,8 @@ pièce est en panne.
 
 | Fichier | Ce qu'il montre | Provenance | Droits |
 |---|---|---|---|
-| `../../../C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/Films/station-alerte_3d.mp4` · `.webm` | Film muet de 7 s : la station sur le toit, le vent se lève, l'alerte part (gyrophare, sirène, antenne), puis le coffret ouvert dans un rond ; seize pastilles aux numéros de la figure. | Création originale, Blender 5.1.1 (Cycles), voir `3e_C4.3/SOURCES_MEDIAS.md` (`_generation/film_station/`) | CC BY-NC-SA 4.0 |
-| `../../../C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/Images/station-alerte_3d.jpg` | La dernière image du film (l'image complète) : son affiche, et ce qui reste sous « mouvement réduit ». | Même film | CC BY-NC-SA 4.0 |
+| `../../../C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/Films/station_alerte_fonctionnement.webm` · `.mp4` · `.fr.vtt` | Le film réaliste « Comment ça marche ? » de la station entière, avec la voix de Nicolas : le vent, la pluie, la pression, le seuil, puis la sirène, le gyrophare et la radio ; dix-huit numéros, ceux de la figure « pièce par pièce ». | Création originale, voir `3e_C4.3/SOURCES_MEDIAS.md` (`_outils/film_3d/films/station_alerte/`) | CC BY-NC-SA 4.0 |
+| `../../../C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/Images/station_alerte_fonctionnement.jpg` · `station_alerte_fonctionnement_bande.jpg` | La dernière image du film (son affiche, et ce qui reste sous « mouvement réduit ») ; la bande de ses six moments. | Même film | CC BY-NC-SA 4.0 |
 
 À l'impression, le bloc est caché (la séquence garde ses 4 pages). Captures de comparaison de la PR, à 390 px :
 `_generation/captures_film_station/avant-390-activite1.png` (l'activité 1 telle que `main` l'affichait, du relevé vers le

@@ -83,13 +83,13 @@ def page(niv, ats, cahier, page_niveau, chemins_fn):
          % (niv, niv, "".join('<span class="etiquette badge code" title="%s" aria-label="Compétence %s : %s">%s</span>'
                               % (e(moteur.formulation(c)), e(c), e(moteur.formulation(c)), e(c)) for c in codes), total, total),
          '<div class="toolbar"><button type="button" class="btn" id="btnImprimer">🖨 Imprimer</button>'
-         '<button type="button" class="btn ghost" id="btnEffacer">🗑 Effacer ma sauvegarde</button>'
+         '<button type="button" class="btn ghost" id="btnEffacer">🗑 Tout effacer</button>'
          '<button type="button" class="btn ghost" id="btnEssentiel" aria-pressed="false">🎯 Mode essentiel : désactivé</button></div>',
          '<p class="note" id="noteSauvegarde" style="text-align:center" aria-live="polite">Ton travail s\'enregistre tout seul dans ce navigateur.</p>',
          # Audit externe A05 (08/11/2026) : sur un poste partagé, l'élève suivant lit les réponses du précédent.
          '<p class="note" data-note="poste-partage" style="text-align:center">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d\'information)&nbsp;: '
          'un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF '
-         'si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>']
+         'si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>']
     h.append('<details class="rappel-ouverture" open><summary>📖 Rappel : à quoi sert ce cahier</summary><section class="card">'
              '<h2>🧭 Une idée technique se montre de plusieurs façons</h2><p>Chaque onglet est une représentation, avec son nom dans le '
              'programme et son nom courant. Tu peux les faire dans l\'ordre, ou commencer par celle que ton professeur te donne. '

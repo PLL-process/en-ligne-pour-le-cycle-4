@@ -199,3 +199,32 @@ et le panneau disent le même moment : après la séance 1.
 Exécuté : `node tests_5e_C7.mjs .` 92 / 92 ; `node tests_regle_311_5e_C7.1.mjs` 34 / 34 ; `python3 documents_qcm.py
 --verifier` ; `_outils/qcm_aides/poser.py --verifier` ; `controle_propositions_indices.py` et `controle_longueurs.py` sur
 le dossier (rien à signaler) ; l'activité jouée dans le navigateur à 390 px (une réponse fausse : 3/4 ; juste : validée).
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la vague
+
+Demande de Pascal du 24/12/2026 (« maintenant »). Geste `vague` de `_outils/relief/proposer_relief.py` : il pose seulement ce
+qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par l'outil).
+
+- **Posé** : 7 notion(s) — algorigramme, boucle, capteur, critère, indicateur d'occupation, règle SI ; 0 vigilance(s) ; 0 lien(s) logique(s) ; 4 verbe(s) de consigne ; 4 encadré(s) « À retenir » à mots cachés ; une légende repliée sous la carte « Avant de commencer ».
+- **Reste à juger à la main** : 18 gras d'insistance dans le fil du texte ; les vigilances hors des « À retenir ».
+- **Vérifié** : `controle_relief.py --strict` sans écart nouveau ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
+- **Déjà rouge avant la passe, même résultat : epingle, trois-lignes.** Ces contrôles ont été rejoués sur la page d'avant la passe : même résultat, la passe n'y change rien.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **94 gras dans le fil du texte.** 85 gardés, dont 26 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **7 retirés** (le mot reste, la balise part) : « Mise en situation fictive : dans le… », « un petit voyant au-dessus de chaque case », « Elles ne comptent pas dans ta progression… », « dessin qui montre l'ordre des étapes d'un… », « de loin », « dessiner dans un logiciel de conception », « ce que tu dois voir ».
+- **2 relief(s) codé(s)**, à leur place ou à la place d'une phrase en gras : 1 notion (« règle SI ») ; 1 vigilance (« deux sorties »).
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+- **Déjà rouge avant la passe, même résultat : epingle, trois-lignes.** Ces contrôles ont été rejoués sur la page d'avant : même résultat, le tri n'y change rien.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
