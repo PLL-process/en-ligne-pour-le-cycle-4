@@ -3184,6 +3184,402 @@ body.ms details.epingle{display:none!important}
 }
 @media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
+<!-- relief v2 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
+<style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,Canvas) !important;background: var(--text,CanvasText) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,Canvas);color: var(--text,CanvasText);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,ButtonFace);color: var(--text,ButtonText);font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,ButtonFace);color: var(--text,ButtonText);font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,Field);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
+<script>
+/*! relief.js — les mots en relief (skill mots-en-relief). SOURCE UNIQUE : posée dans les pages par
+   poser_relief.py, entre deux marqueurs. Ne pas la modifier dans une page.
+
+   Ce que fait ce script, et rien d'autre :
+     1. une notion (data-relief="n" avec data-def) se touche, se survole à la souris ou s'ouvre au clavier : sa
+        définition s'affiche près du mot ; une notion marquée data-relief-renvoi prend la définition de la même notion
+        ailleurs dans la page (un bloc écrit par un outil ne porte pas la définition : il renvoie) ;
+     2. un emplacement [data-relief-legende] reçoit la légende des formes que la page emploie ;
+     3. une zone [data-relief-cache] reçoit le bouton « Cacher les mots à retenir » (les notions deviennent des trous
+        que l'élève retrouve, puis touche pour vérifier).
+   Sans ce script, la page reste entière : les formes sont posées par la feuille de style seule.
+   Aucun réseau, aucun stockage, aucune dépendance ; fonctionne hors ligne et en file://. */
+(function () {
+  "use strict";
+  if (window.Relief) return;
+
+  var doc = document;
+  var NOTION = '[data-relief="n"]';
+  var NOTION_DEFINIE = '[data-relief="n"][data-def]';
+  var NOTION_OUVRABLE = NOTION_DEFINIE + ',[data-relief="n"][data-relief-renvoi]';
+  var SURVOL = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+  var COMMANDES = "a[href],button,label,summary,select,option,textarea,input";
+  var LEGENDE = [
+    ["n", "mot à retenir", "touche-le ou survole-le : sa définition s’ouvre"],
+    ["l", "donc", "un mot qui relie deux idées"],
+    ["v", "n’est pas", "attention, piège"],
+    ["c", "Compare", "ce que tu dois faire"]
+  ];
+  var fiche = null, parties = null, ouvertPar = null, popover = false, audio = null, attente = 0;
+  var parSurvol = false, minuterie = 0;
+
+  function cleDe(el) {
+    return (el.getAttribute("data-terme") || el.textContent).replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  /* la notion qui porte la définition : elle-même, ou la même notion ailleurs dans la page */
+  function sourceDe(el) {
+    if (el.hasAttribute("data-def")) return el;
+    if (!el.hasAttribute("data-relief-renvoi")) return null;
+    var cle = cleDe(el), liste = doc.querySelectorAll(NOTION_DEFINIE);
+    for (var i = 0; i < liste.length; i++) if (cleDe(liste[i]) === cle) return liste[i];
+    return null;
+  }
+  function annulerMinuterie() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = 0; }
+  }
+
+  function zoneEteinte(el) {
+    var z = el.closest("[data-relief-zone]");
+    return !!z && z.getAttribute("data-relief-zone") === "aucun";
+  }
+  function dansUneCommande(el) {
+    var c = el.parentElement && el.parentElement.closest(COMMANDES);
+    return !!c;
+  }
+  function estNatif(el) {
+    return el.tagName === "A" || el.tagName === "BUTTON";
+  }
+  function rendreTouchable(el) {
+    if (el.hasAttribute("data-relief-pret")) return;
+    el.setAttribute("data-relief-pret", "");
+    if (estNatif(el)) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+  }
+
+  /* ---------- 1. La définition au toucher ---------- */
+
+  function preparer(racine) {
+    var liste = racine.querySelectorAll ? racine.querySelectorAll(NOTION_OUVRABLE) : [];
+    for (var i = 0; i < liste.length; i++) {
+      var el = liste[i];
+      if (el.hasAttribute("data-relief-pret") || zoneEteinte(el) || dansUneCommande(el) || !sourceDe(el)) continue;
+      rendreTouchable(el);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function creer(nom, classe, texte) {
+    var el = doc.createElement(nom);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    return el;
+  }
+
+  function creerFiche() {
+    fiche = creer("div", "relief-fiche");
+    fiche.id = "relief-fiche";
+    fiche.setAttribute("role", "dialog");
+    fiche.setAttribute("tabindex", "-1");
+    parties = {
+      mot: creer("strong", "relief-fiche-mot"),
+      def: creer("p", "relief-fiche-def"),
+      ex: creer("p", "relief-fiche-ex"),
+      ecouter: creer("button", "relief-fiche-ecouter", "🔊 Écouter"),
+      fermer: creer("button", "relief-fiche-fermer", "✕")
+    };
+    parties.ecouter.type = "button";
+    parties.fermer.type = "button";
+    parties.fermer.setAttribute("aria-label", "Fermer la définition");
+    fiche.appendChild(parties.mot);
+    fiche.appendChild(parties.def);
+    fiche.appendChild(parties.ex);
+    fiche.appendChild(parties.ecouter);
+    fiche.appendChild(parties.fermer);
+    /* popover « manual » : la fiche passe au-dessus des barres fixes (mode mission), et c'est ce script qui décide
+       quand elle se ferme — un second toucher sur le même mot la referme au lieu de la rouvrir. */
+    popover = typeof fiche.showPopover === "function";
+    if (popover) fiche.setAttribute("popover", "manual");
+    parties.ecouter.addEventListener("click", ecouter);
+  }
+
+  function remplir(el) {
+    var source = sourceDe(el) || el;
+    var mot = el.getAttribute("data-terme") || source.getAttribute("data-terme") || el.textContent.replace(/\s+/g, " ").trim();
+    var ex = source.getAttribute("data-ex");
+    var son = source.getAttribute("data-audio");
+    parties.mot.textContent = mot;
+    parties.def.textContent = source.getAttribute("data-def");
+    parties.ex.textContent = "";
+    parties.ex.hidden = !ex;
+    if (ex) {
+      parties.ex.appendChild(creer("b", "", "Exemple : "));
+      parties.ex.appendChild(doc.createTextNode(ex));
+    }
+    parties.ecouter.hidden = !son;
+    parties.ecouter.setAttribute("data-src", son || "");
+    fiche.setAttribute("aria-label", "Définition : " + mot);
+  }
+
+  function ecouter() {
+    var src = parties.ecouter.getAttribute("data-src");
+    if (!src) return;
+    if (audio) { audio.pause(); audio = null; }
+    try {
+      audio = new Audio(src);
+      audio.addEventListener("error", function () { parties.ecouter.hidden = true; });
+      var lecture = audio.play();
+      if (lecture && lecture.catch) lecture.catch(function () { parties.ecouter.hidden = true; });
+    } catch (e) { parties.ecouter.hidden = true; }
+  }
+
+  function placer() {
+    attente = 0;
+    if (!ouvertPar || !fiche) return;
+    var r = ouvertPar.getBoundingClientRect();
+    var largeur = doc.documentElement.clientWidth, hauteur = window.innerHeight, marge = 8;
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > hauteur) { fermer(false); return; }
+    var fw = fiche.offsetWidth, fh = fiche.offsetHeight;
+    var x = Math.max(marge, Math.min(r.left, largeur - fw - marge));
+    var dessous = r.bottom + marge, dessus = r.top - fh - marge;
+    var y = (dessous + fh <= hauteur - marge || dessus < marge) ? dessous : dessus;
+    y = Math.max(marge, Math.min(y, hauteur - fh - marge));
+    fiche.style.left = Math.round(x) + "px";
+    fiche.style.top = Math.round(y) + "px";
+  }
+  function replacer() {
+    if (ouvertPar && !attente) attente = window.requestAnimationFrame(placer);
+  }
+
+  function ouvrir(el, auClavier) {
+    if (!fiche) creerFiche();
+    if (ouvertPar) fermer(false);
+    remplir(el);
+    /* dans un <dialog> ouvert en modal, le reste de la page est inerte : la fiche loge dans le dialogue */
+    var hote = el.closest("dialog[open]") || doc.body;
+    if (fiche.parentNode !== hote) hote.appendChild(fiche);
+    ouvertPar = el;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "true");
+    el.setAttribute("aria-controls", fiche.id);
+    fiche.classList.add("relief-ouverte");
+    if (popover) {
+      try { fiche.showPopover(); } catch (e) { popover = false; fiche.removeAttribute("popover"); }
+    }
+    placer();
+    if (auClavier) fiche.focus({ preventScroll: true });
+  }
+
+  function fermer(rendreLeFocus) {
+    annulerMinuterie();
+    if (!ouvertPar) return;
+    var el = ouvertPar;
+    ouvertPar = null;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "false");
+    if (audio) { audio.pause(); audio = null; }
+    fiche.classList.remove("relief-ouverte");
+    if (popover) { try { fiche.hidePopover(); } catch (e) { /* déjà fermée */ } }
+    if (rendreLeFocus && el.focus) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- 2. La légende ---------- */
+
+  function poserLegendes(racine) {
+    var places = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-legende]:not([data-relief-pret])") : [];
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      place.setAttribute("data-relief-pret", "");
+      var volet = creer("details", "relief-legende");
+      if (place.getAttribute("data-relief-legende") === "ouverte") volet.open = true;
+      volet.appendChild(creer("summary", "", "🔎 Les mots en relief"));
+      var liste = creer("ul");
+      for (var j = 0; j < LEGENDE.length; j++) {
+        var code = LEGENDE[j][0];
+        if (!doc.querySelector('[data-relief="' + code + '"]')) continue;
+        var ligne = creer("li");
+        var exemple = creer("span", "", LEGENDE[j][1]);
+        exemple.setAttribute("data-relief", code);
+        ligne.appendChild(exemple);
+        ligne.appendChild(creer("span", "", LEGENDE[j][2]));
+        liste.appendChild(ligne);
+      }
+      if (!liste.children.length) continue;
+      volet.appendChild(liste);
+      place.appendChild(volet);
+    }
+  }
+
+  /* ---------- 3. Les mots cachés ---------- */
+
+  function notionsDe(zone) {
+    return zone.querySelectorAll(NOTION);
+  }
+  function estCachee(el) {
+    return !!el.closest(".relief-masque") && !el.classList.contains("relief-revele");
+  }
+  function compter(zone) {
+    var mots = notionsDe(zone), trouves = 0;
+    for (var i = 0; i < mots.length; i++) if (mots[i].classList.contains("relief-revele")) trouves++;
+    var compte = zone.reliefBarre.querySelector(".relief-cache-compte");
+    if (!zone.classList.contains("relief-masque")) compte.textContent = "";
+    else if (trouves === mots.length) compte.textContent = "Tous les mots sont retrouvés : " + trouves + " sur " + mots.length + ".";
+    else compte.textContent = trouves + (trouves > 1 ? " mots retrouvés" : " mot retrouvé") + " sur " + mots.length;
+  }
+  function liberer(el) {
+    el.removeAttribute("aria-label");
+    if (el.hasAttribute("data-relief-prete")) {
+      el.removeAttribute("data-relief-prete");
+      el.removeAttribute("data-relief-pret");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("role");
+      if (el.hasAttribute("data-def") && el.parentNode) preparer(el.parentNode);
+    }
+  }
+  function basculer(zone) {
+    var cacher = !zone.classList.contains("relief-masque");
+    var mots = notionsDe(zone), barre = zone.reliefBarre;
+    if (ouvertPar) fermer(false);
+    zone.classList.toggle("relief-masque", cacher);
+    for (var i = 0; i < mots.length; i++) {
+      var el = mots[i];
+      el.classList.remove("relief-revele");
+      if (cacher) {
+        if (!el.hasAttribute("data-relief-pret") && !dansUneCommande(el)) {
+          rendreTouchable(el);
+          el.setAttribute("data-relief-prete", "");
+        }
+        el.setAttribute("aria-label", "mot caché");
+      } else liberer(el);
+    }
+    var bouton = barre.querySelector(".relief-cache-bouton");
+    bouton.textContent = cacher ? "👁 Montrer tous les mots" : "🙈 Cacher les mots à retenir";
+    bouton.setAttribute("aria-pressed", cacher ? "true" : "false");
+    barre.querySelector(".relief-cache-aide").hidden = !cacher;
+    compter(zone);
+  }
+  function reveler(el) {
+    var zone = el.closest(".relief-masque");
+    el.classList.add("relief-revele");
+    liberer(el);
+    if (zone && zone.reliefBarre) compter(zone);
+  }
+  function poserCaches(racine) {
+    var zones = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-cache]:not([data-relief-pret])") : [];
+    for (var i = 0; i < zones.length; i++) {
+      var zone = zones[i];
+      if (!notionsDe(zone).length || zoneEteinte(zone) || !zone.parentNode) continue;
+      zone.setAttribute("data-relief-pret", "");
+      var barre = creer("div", "relief-cache-barre");
+      var bouton = creer("button", "relief-cache-bouton", "🙈 Cacher les mots à retenir");
+      bouton.type = "button";
+      bouton.setAttribute("aria-pressed", "false");
+      var compte = creer("span", "relief-cache-compte");
+      compte.setAttribute("aria-live", "polite");
+      var aide = creer("p", "relief-cache-aide",
+        "Retrouve chaque mot dans ta tête, ou écris-le sur une feuille de brouillon. Puis touche le trou pour vérifier.");
+      aide.hidden = true;
+      barre.appendChild(bouton);
+      barre.appendChild(compte);
+      barre.appendChild(aide);
+      zone.parentNode.insertBefore(barre, zone);
+      zone.reliefBarre = barre;
+      bouton.addEventListener("click", basculer.bind(null, zone));
+    }
+  }
+
+  /* ---------- Écoutes : une seule de chaque, pour toute la page (un écran recopié par le mode mission marche aussi) ---------- */
+
+  doc.addEventListener("click", function (e) {
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    var notion = cible.closest(NOTION);
+    if (notion && estCachee(notion)) { e.preventDefault(); reveler(notion); return; }
+    if (fiche && fiche.contains(cible)) {
+      if (cible.closest(".relief-fiche-fermer")) fermer(true);
+      return;
+    }
+    if (notion && notion.hasAttribute("data-relief-pret") && !zoneEteinte(notion) && sourceDe(notion)) {
+      e.preventDefault(); /* un lien vers le lexique reste le repli sans script ; avec le script, la fiche suffit */
+      annulerMinuterie();
+      /* ouverte par le survol : le clic la garde ouverte (elle ne se fermera plus quand la souris s'éloigne) */
+      if (ouvertPar === notion && parSurvol) { parSurvol = false; return; }
+      if (ouvertPar === notion) fermer(false); else ouvrir(notion, false);
+      return;
+    }
+    if (ouvertPar) fermer(false);
+  });
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ouvertPar) { fermer(true); return; }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var cible = e.target;
+    if (!cible || !cible.matches || !cible.matches(NOTION) || estNatif(cible)) return;
+    if (estCachee(cible)) { e.preventDefault(); reveler(cible); return; }
+    if (!cible.hasAttribute("data-relief-pret") || !sourceDe(cible)) return;
+    e.preventDefault();
+    annulerMinuterie();
+    if (ouvertPar === cible && !parSurvol) fermer(true); else { ouvrir(cible, true); parSurvol = false; }
+  });
+
+  /* À la souris seulement (un écran tactile n'a pas de survol) : la définition s'ouvre quand le pointeur s'arrête sur
+     le mot, et se referme quand il le quitte — sauf s'il passe sur la fiche, ou si un clic l'a gardée ouverte. */
+  doc.addEventListener("mouseover", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    if (fiche && fiche.contains(cible)) { annulerMinuterie(); return; }
+    var notion = cible.closest(NOTION);
+    if (!notion || !notion.hasAttribute("data-relief-pret") || zoneEteinte(notion) || estCachee(notion) || !sourceDe(notion)) return;
+    annulerMinuterie();
+    if (ouvertPar === notion) return;
+    if (ouvertPar && !parSurvol) return; /* une fiche gardée ouverte par un clic ne se remplace pas au passage */
+    minuterie = setTimeout(function () {
+      minuterie = 0;
+      if (ouvertPar && !parSurvol) return;
+      ouvrir(notion, false);
+      parSurvol = true;
+    }, 180);
+  });
+  doc.addEventListener("mouseout", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target, vers = e.relatedTarget;
+    if (!cible || !cible.closest) return;
+    if (!cible.closest(NOTION) && !(fiche && fiche.contains(cible))) return;
+    if (vers && ((fiche && fiche.contains(vers)) || (ouvertPar && ouvertPar.contains(vers)))) return;
+    annulerMinuterie();
+    if (ouvertPar && parSurvol) minuterie = setTimeout(function () { minuterie = 0; if (parSurvol) fermer(false); }, 260);
+  });
+
+  window.addEventListener("scroll", replacer, true);
+  window.addEventListener("resize", replacer);
+
+  function appliquer(racine) {
+    racine = racine || doc;
+    preparer(racine);
+    poserLegendes(racine);
+    poserCaches(racine);
+  }
+
+  function demarrer() {
+    appliquer(doc);
+    /* ce qu'un autre script ajoute plus tard (écran de mission recopié, correction dépliée) est préparé à son tour */
+    if (window.MutationObserver && doc.body) {
+      new MutationObserver(function (lots) {
+        for (var i = 0; i < lots.length; i++) {
+          var ajouts = lots[i].addedNodes;
+          for (var j = 0; j < ajouts.length; j++) {
+            var noeud = ajouts[j];
+            if (noeud.nodeType !== 1 || noeud === fiche || (fiche && fiche.contains(noeud))) continue;
+            if (noeud.matches && noeud.matches(NOTION_DEFINIE)) preparer(noeud.parentNode || doc);
+            appliquer(noeud);
+          }
+        }
+      }).observe(doc.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.Relief = { version: "2", appliquer: appliquer, fermer: function () { fermer(false); } };
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+})();
+</script>
+<!-- relief : fin -->
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site">
@@ -3222,6 +3618,7 @@ body.ms details.epingle{display:none!important}
     <br>Après chaque exercice, compare avec la correction.</li>
   </ul>
 </section>
+<div data-relief-legende></div>
 <!-- n°298 amendée (07/11/2026) : le référentiel revient, replié, copie du bloc referentiel-eleve de la synthèse professeur -->
 <details class="referentiel-replie">
   <summary>🎯 Fiche d'activité</summary>
@@ -3511,7 +3908,7 @@ parce que des classes l'utilisent déjà.</p>
   </fieldset>
   <p class="fb" id="b1_q2_fb"></p>
 
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ca1ffdd95c5" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Écris un <b>argumentaire court</b> de <b>quatre à six lignes</b>, <b>une idée par ligne</b> (va à la ligne après chaque idée)&nbsp;:</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ca1ffdd95c5" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b data-relief="c">Écris</b> un <b>argumentaire court</b> de <b>quatre à six lignes</b>, <b>une idée par ligne</b> (va à la ligne après chaque idée)&nbsp;:</p>
   <button type="button" class="voix-consigne" data-voix="voix/c0ae0408970" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><ul class="liste-consigne">
     <li>la contrainte&nbsp;: ce que la loi impose au club&nbsp;;</li>
     <li>qui elle protège, et pourquoi&nbsp;;</li>
@@ -3723,7 +4120,7 @@ parce que des classes l'utilisent déjà.</p>
 <section class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2" data-titre="Séance 2 — Métiers et économie">
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Tu publies une photo, puis tu la supprimes une heure plus tard.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -3823,7 +4220,7 @@ parce que des classes l'utilisent déjà.</p>
     
 <div class="retenir"><b>📘 À savoir — ce que le numérique change pour le travail et pour les droits&nbsp;:</b>
 <br>• Le <b>télétravail</b> est devenu possible à grande échelle grâce aux <b>réseaux à haut débit</b>&nbsp;: travailler sur les mêmes fichiers, au même moment, sans être au même endroit. L'ordinateur existait bien avant&nbsp;; c'est le réseau qui a changé la donne.
-<br>• Quand les démarches (impôts, aides, inscriptions) ne se font plus qu'en ligne, celui qui n'a pas d'ordinateur, pas de réseau, ou ne sait pas s'en servir n'est pas ralenti&nbsp;: il est <b>empêché</b>.
+<br>• Quand les démarches (impôts, aides, inscriptions) <strong data-relief="v">ne se font plus</strong> qu'en ligne, celui qui n'a pas d'ordinateur, pas de réseau, ou ne sait pas s'en servir n'est pas ralenti&nbsp;: il est <b>empêché</b>.
 <br>• On appelle <b>fracture numérique</b> ces inégalités&nbsp;: d'équipement, de réseau, et de compétences — la troisième est la plus difficile à réduire.
 <br>• Une intelligence artificielle apprend sur des exemples. S'ils représentent mal une situation ou un groupe de personnes, elle reproduit ce déséquilibre, sans le vouloir et de façon régulière&nbsp;: c'est un <b>biais</b>. Ce n'est pas une panne, c'est le reflet de ses données — d'où le travail de vérification qui reste aux humains.</div>
 
@@ -3916,7 +4313,7 @@ parce que des classes l'utilisent déjà.</p>
 <section class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3" data-titre="Séance 3 — Ce que ça coûte">
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Tu prépares un argumentaire court sur le télétravail.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -4171,7 +4568,7 @@ parce que des classes l'utilisent déjà.</p>
   <p><strong>La page de l'Arcep, plus haut dans cette section, est publique, datée, et signée par le régulateur français des télécommunications.</strong><br>C'est exactement ce qu'on te demande de savoir reconnaître. <br>Elle arrondit les chiffres. Les deux documents de 3.a donnent le détail, et disent qui a mesuré.</p>
 </div>
 <h3>3.a – Questions à partir de deux documents</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ca2ae9feea1" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><strong>Consigne :</strong> Réponds avec les deux documents ci-dessous. <br>Commence par les questions 2, 3, 4, 5 et 9. <br>Pour chaque chiffre, note aussi QUI l'a mesuré et de QUELLE ANNÉE il date. <br>Justifie en une à deux phrases.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ca2ae9feea1" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><strong>Consigne :</strong> <b data-relief="c">Réponds</b> avec les deux documents ci-dessous. <br>Commence par les questions 2, 3, 4, 5 et 9. <br>Pour chaque chiffre, note aussi QUI l'a mesuré et de QUELLE ANNÉE il date. <br><b data-relief="c">Justifie</b> en une à deux phrases.</p>
   <figure class="doc-3a">
     <img src="Images/doc_empreinte_numerique_france.svg" width="350" height="343" loading="lazy"
          alt="L'empreinte carbone du numérique en France en 2022, selon l'ADEME et l'Arcep, par poste : équipements, environ 50 % ; centres de données, environ 46 % ; réseaux, environ 4 %. Le numérique pèse 4,4 % de l'empreinte carbone de la France, soit 29,5 millions de tonnes équivalent CO₂.">
@@ -4215,7 +4612,7 @@ parce que des classes l'utilisent déjà.</p>
   </div>
 
   <!-- Q4 -->
-  <p id="q_auto_27">4) Quelle part de l’impact carbone du numérique vient des <strong>centres de données</strong>&nbsp;?</p>
+  <p id="q_auto_27">4) Quelle part de l’impact carbone du numérique vient des <strong data-relief="n" data-def="Un bâtiment rempli de serveurs, allumés jour et nuit, qu&#x27;il faut alimenter en électricité et refroidir. Le « nuage » où sont rangées tes vidéos et tes photos, ce sont ces bâtiments." data-terme="centre de données">centres de données</strong>&nbsp;?</p>
   <textarea aria-labelledby="q_auto_27" id="auto_27" placeholder="Ta réponse…"></textarea>
   <button class="bouton-correction" onclick="toggleAnswer('corr_qe4')">Voir la correction</button>
   <div class="answer" id="corr_qe4">
@@ -4466,7 +4863,7 @@ parce que des classes l'utilisent déjà.</p>
 <section class="seance-panel" id="s4" role="tabpanel" aria-labelledby="tab-s4" data-titre="Séance 4 — L'argumentaire court">
 <section class="card reprise" data-reprise id="repriseS4">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Un site affiche&nbsp;: «&nbsp;un smartphone, c'est 80 de CO₂&nbsp;».</p>
   <fieldset class="qcm-groupe" id="rp4_1">
@@ -4546,7 +4943,7 @@ parce que des classes l'utilisent déjà.</p>
 
   <h3>5.b – Écrire l'argumentaire</h3>
   <p>Avant d'écrire, fais comme en 2.d&nbsp;: prépare une petite carte mentale, avec une branche positive, une branche négative, et un exemple sur chacune.</p>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cd98ec71e32" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Réponds à la question du panneau en <b>six à huit lignes</b>, <b>une idée par ligne</b> (va à la ligne après chaque idée)&nbsp;:</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cd98ec71e32" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b data-relief="c">Réponds</b> à la question du panneau en <b>six à huit lignes</b>, <b>une idée par ligne</b> (va à la ligne après chaque idée)&nbsp;:</p>
   <button type="button" class="voix-consigne" data-voix="voix/cb5eeb82ddd" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><ul class="liste-consigne">
     <li>ton avis, en une phrase&nbsp;;</li>
     <li>une incidence sur la société, avec un exemple pris aux séances 1 ou 2&nbsp;;</li>
@@ -4656,7 +5053,7 @@ parce que des classes l'utilisent déjà.</p>
     <p><b>Pourquoi finir par ce qu'on ne sait pas&nbsp;?</b> Un argumentaire qui tait ses limites tombe à la première question. <br>En les nommant toi-même, tu montres où s'arrête ce que tu sais, et ce qu'il faudrait vérifier ensuite. <br>C'est la même idée que le chiffre défendable de la séance 3&nbsp;: on dit d'où il vient, de quand il date, et ce qu'il ne couvre pas.</p>
     <p><b>Erreurs fréquentes.</b> Décrire l'objet («&nbsp;il a un bon appareil photo&nbsp;») au lieu de son incidence. <br>Donner le chiffre sans qui ni quand. <br>Écrire un angle mort vague («&nbsp;il y a sûrement d'autres choses&nbsp;») au lieu d'un angle mort précis&nbsp;: un lieu, une date, des personnes.</p>
   </details>
-  <p class="retenir"><b>📌 À retenir&nbsp;:</b> un argumentaire court donne un avis, une incidence avec un exemple, une incidence contraire introduite par un connecteur d'opposition, un chiffre avec sa source et son année, une conclusion nuancée — et sa dernière ligne dit ce qu'il ne sait pas. <br>C'est ce qui le rend honnête, pas faible.</p>
+  <p class="retenir"><b>📌 À retenir&nbsp;:</b> un argumentaire court donne un avis, une incidence avec un exemple, une incidence contraire introduite par un connecteur d'opposition, un chiffre avec sa source et son année, une conclusion nuancée — et sa dernière ligne dit ce qu'il <strong data-relief="v">ne sait pas</strong>. <br>C'est ce qui le rend honnête, pas faible.</p>
   <p class="piege"><b>⚠ Le piège classique&nbsp;:</b> finir par «&nbsp;mon argumentaire est complet&nbsp;» ou par l'avis des autres («&nbsp;certains ne sont pas d'accord&nbsp;»). <br>L'angle mort, c'est ce que toi, tu n'as pas vérifié&nbsp;: un lieu, une date, des personnes qu'on n'a pas entendues.</p>
 </div>
 <script>
@@ -5282,7 +5679,7 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
     <h2>4. Données, sécurité et Python</h2>
 <p class="activite-en-ligne">🌐 <b>Cette activité demande une connexion Internet</b> — le code Python se teste dans un compilateur en ligne (4.a et 4.b).</p>
     <h3>4.a – Programme Python</h3>
-    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ce826ec9eb6" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><strong>Consigne :</strong> Lis le programme ci-dessous&nbsp;: il avertit l’utilisateur si l’<abbr class="sigle" title="adresse d&#x27;une page web" tabindex="0">URL</abbr> ne commence pas par <code>https://</code>. <br>Teste-le avec l’un des compilateurs ci-dessous, puis change la valeur de <code>url</code> et recommence.</p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ce826ec9eb6" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><strong>Consigne :</strong> <b data-relief="c">Lis</b> le programme ci-dessous&nbsp;: il avertit l’utilisateur si l’<abbr class="sigle" title="adresse d&#x27;une page web" tabindex="0">URL</abbr> ne commence pas par <code>https://</code>. <br><b data-relief="c">Teste</b>-le avec l’un des compilateurs ci-dessous, puis change la valeur de <code>url</code> et recommence.</p>
 
   
 <div class="callout" id="compilateurs-python">
@@ -5336,7 +5733,7 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
 
     
    <h3>4.b – Travaux pratiques guidés (11 micro-défis)</h3>
-<p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c502932b8b7" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><strong>Consigne :</strong><br>① Lance un des compilateurs recommandés.<br>② Copie le code de la séquence, si besoin.<br>③ Réalise chaque défi.<br>④ Teste ton programme.<br>⑤ Justifie ton résultat en une ou deux phrases.</p>
+<p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c502932b8b7" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><strong>Consigne :</strong><br>① <b data-relief="c">Lance</b> un des compilateurs recommandés.<br>② <b data-relief="c">Copie</b> le code de la séquence, si besoin.<br>③ Réalise chaque défi.<br>④ <b data-relief="c">Teste</b> ton programme.<br>⑤ <b data-relief="c">Justifie</b> ton résultat en une ou deux phrases.</p>
 
 <!-- D1 -->
 <p id="q_auto_43"><strong>D1 – Commentaires</strong> : ajoute, au début du programme, un commentaire qui explique ce que fait le script (contrôle de l’URL en HTTPS).</p>
@@ -5511,7 +5908,7 @@ else:
   - Ce programme est utile pour sensibiliser à la sécurité sur le web.
   
 <h4>D9-bis — Vérification HTTPS insensible à la casse</h4>
-<p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c9ea65ad9b9" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><strong>Consigne :</strong><br>① Teste le même script avec <code>HTTPS://</code> (majuscules).<br>② Explique pourquoi le résultat reste correct.</p>
+<p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c9ea65ad9b9" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><strong>Consigne :</strong><br>① <b data-relief="c">Teste</b> le même script avec <code>HTTPS://</code> (majuscules).<br>② <b data-relief="c">Explique</b> pourquoi le résultat reste correct.</p>
 
 <button type="button" class="copy-btn" data-copy-target="code-python-d9b">Copier le code</button>
 <div class="code-block"><code id="code-python-d9b">
@@ -5664,7 +6061,7 @@ for u in urls:
   </ul>
 
   <h4>D11-bis — Détection des URL sans schéma</h4>
-<p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c84dda558cf" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><strong>Consigne :</strong> teste avec <code>https://…</code>, <code>http://…</code> et <code>www.exemple.com</code> (sans schéma).</p>
+<p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c84dda558cf" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><strong>Consigne :</strong> <b data-relief="c">teste</b> avec <code>https://…</code>, <code>http://…</code> et <code>www.exemple.com</code> (sans schéma).</p>
 
 <button type="button" class="copy-btn" data-copy-target="code-python-d11b">Copier le code</button>
 <div class="code-block"><code id="code-python-d11b">
@@ -5693,7 +6090,7 @@ for u in urls:
 
 
 <h4>💡 Bonus — Validation “tous cas” (format simple)</h4>
-<p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cc9efa8b81d" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><strong>Consigne :</strong><br>① Teste plusieurs entrées : vide, <code>https://site.fr</code>, <code>http://…</code>, <code>www.site.fr</code>, <code>ftp://…</code>, <code>texte</code>…<br>② Observe les messages et explique.</p>
+<p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cc9efa8b81d" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><strong>Consigne :</strong><br>① <b data-relief="c">Teste</b> plusieurs entrées : vide, <code>https://site.fr</code>, <code>http://…</code>, <code>www.site.fr</code>, <code>ftp://…</code>, <code>texte</code>…<br>② <b data-relief="c">Observe</b> les messages et explique.</p>
 
 <button type="button" class="copy-btn" data-copy-target="code-python-bonus">Copier le code</button>
 <div class="code-block"><code id="code-python-bonus">
