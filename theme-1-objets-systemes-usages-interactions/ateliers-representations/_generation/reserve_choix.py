@@ -23,10 +23,13 @@ CDC = (
 )
 BAC_MENU = ('bc_5e_mots', 'bc_4e_rappel', 'bc_3e_rappel', 'bc_4e_rappel-feux', 'bc_4e_rappel-velos', 'bc_3e_rappel-local')
 BLOC = re.compile(re.escape(DEBUT) + ".*?" + re.escape(FIN) + r"\n?", re.S)
+#: où le bloc était : il se met à jour à sa place. Retiré puis reposé avant </head>, il passait derrière les blocs posés
+#: depuis (démonstration, vérification), et toute la page semblait changée (24/12/2026)
+PLACE = "<!-- reserve-choix : place -->"
 
 def poser(texte):
     """N'ajoute rien aux pages sans les repères exacts des exercices retenus."""
-    texte = BLOC.sub("", texte)
+    texte = BLOC.sub("", BLOC.sub(PLACE, texte, count=1))
     cdc = [f'id="{ident}"' for ident in CDC if f'id="{ident}"' in texte]
     for ident in cdc:
         texte = texte.replace(ident + ' data-reserve-cdc', ident).replace(ident, ident + ' data-reserve-cdc')
@@ -34,13 +37,15 @@ def poser(texte):
     for ident in bac:
         texte = texte.replace(ident + ' data-reserve-bac-menu', ident).replace(ident, ident + ' data-reserve-bac-menu')
     if not (('id="bac_a"' in texte and 'id="bac_c"' in texte) or cdc or bac or 'data-reserve-rappel-station' in texte):
-        return CASES.poser(AIDE.poser(texte))
+        return CASES.poser(AIDE.poser(texte.replace(PLACE, "")))
     styles = (ICI / "reserve_choix.css").read_text(encoding="utf-8")
     scripts = (ICI / "reserve_choix.js").read_text(encoding="utf-8")
     if cdc:
         styles += "\n" + (ICI / "reserve_cdc_dock.css").read_text(encoding="utf-8")
         scripts += "\n" + (ICI / "reserve_cdc_dock.js").read_text(encoding="utf-8")
     bloc = DEBUT + "\n<style>\n" + styles + "</style>\n<script>\n" + scripts + "</script>\n" + FIN + "\n"
+    if PLACE in texte:
+        return CASES.poser(AIDE.poser(texte.replace(PLACE, bloc, 1)))
     cible = "</head>" if "</head>" in texte else "<body>"
     if texte.count(cible) != 1:
         raise ValueError("La réserve attend un </head> ou <body> unique")

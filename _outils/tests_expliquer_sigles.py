@@ -17,6 +17,7 @@ Sur des pages fabriquées, sans navigateur :
 Sortie : 0 tout passe · 1 un échec (n°299 : ce banc lit toujours ses pages fabriquées, il ne peut pas sortir à 2).
 """
 import pathlib
+import html
 import re
 import sys
 
@@ -159,6 +160,29 @@ t("titre puis texte : QCM s'écrit en clair dans le texte, et le titre reçoit l
   and cse.mesurer_source(g11).get("QCM") == "ok", g11)
 t("titre puis texte : relancé, rien ne change ; le texte ne bouge que de l'explication en clair",
   es.infobuller(g11) == g11 and texte(g11) == texte(TITRE).replace("Ce QCM d'", "Ce QCM (questionnaire à choix multiples) d'"))
+
+# 8. Un sigle à deux sens (24/12/2026 : sept pages expliquaient les « codes IP » d'un boîtier par « Internet Protocol »)
+RESEAU, BOITIER = cse.SIGLES["IP"][0], cse.HOMONYMES["IP"][1]
+def titres(src):
+    return [html.unescape(x) for x in re.findall(r'<abbr class="sigle" title="([^"]+)"[^>]*>IP</abbr>', src)]
+DEUX = """<!doctype html><html><head></head><body>
+<div class="seance-panel" id="s1"><p><b>Indice de protection IP</b>&nbsp;: deux chiffres.</p></div>
+<div class="seance-panel" id="s2"><p>Une norme (le même texte pour tous&nbsp;: les codes IP), un label.</p></div>
+<div class="seance-panel" id="s3"><p>Le boîtier est étanche (IP65). Paramètre une adresse IP fixe.</p></div>
+</body></html>"""
+d8 = es.poser_infobulle(DEUX, "IP")[0]
+t("deux sens : l'indice de protection d'un boîtier, les codes IP d'une norme, l'adresse IP d'un réseau",
+  titres(d8) == [BOITIER, BOITIER, RESEAU], titres(d8))
+t("deux sens : « IP veut dire indice de protection » se reconnaît aussi",
+  titres(es.poser_infobulle("<p>L'indice IP65. IP veut dire indice de protection.</p>", "IP")[0]) == [BOITIER])
+FAUX = d8.replace(html.escape(BOITIER, quote=True), html.escape(RESEAU, quote=True))
+t("le contrôle voit une explication donnée dans l'autre sens", len(cse.contresens(FAUX)) == 2 and not cse.contresens(d8),
+  cse.contresens(FAUX))
+t("la correction ne touche que l'explication fausse, et relancée elle ne change rien",
+  es.corriger_contresens(FAUX) == d8 and es.corriger_contresens(d8) == d8)
+RELIEF = '<p>Un <abbr class="sigle" title="objet ou système technique" tabindex="0"><b data-relief="n" data-def="x">OST</b></abbr>.</p>'
+t("un sigle expliqué qui est aussi un mot en relief compte comme expliqué", cse.mesurer_source(RELIEF).get("OST") == "ok",
+  cse.mesurer_source(RELIEF))
 
 print(f"\n{sum(RES)} / {len(RES)}")
 sys.exit(0 if all(RES) else 1)

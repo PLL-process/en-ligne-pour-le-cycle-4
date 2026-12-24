@@ -8,14 +8,16 @@ NOMS=('bc_4e_e5__carac', 'cm_4e_e4__defauts', 'cm_5e_e1__donnees', 'cq_3e_e5__ma
 DEBUT="<!-- verification-cases-mission : debut -->"
 FIN="<!-- verification-cases-mission : fin -->"
 BLOC=re.compile(re.escape(DEBUT)+".*?"+re.escape(FIN)+r"\n?",re.S)
+PLACE="<!-- verification-cases-mission : place -->"
 
 def poser(texte):
-    t=BLOC.sub("",texte)
+    t=BLOC.sub("",BLOC.sub(PLACE,texte,count=1))      # à sa place, s'il y est déjà (24/12/2026)
     ids=[n for n in NOMS if ('name="'+n+'"') in t]
-    if not ids or 'id="donnees-page"' not in t:return t
+    if not ids or 'id="donnees-page"' not in t:return t.replace(PLACE,"")
     cible="</head>" if "</head>" in t else "<body>"
-    if t.count(cible)!=1: raise ValueError("En-tête absent ou ambigu")
+    if PLACE not in t and t.count(cible)!=1: raise ValueError("En-tête absent ou ambigu")
     css=(ICI/"verification_cases.css").read_text(encoding="utf-8")
     js=(ICI/"verification_cases.js").read_text(encoding="utf-8")
     cfg=json.dumps(ids,ensure_ascii=False)
-    return t.replace(cible,f'{DEBUT}\n<style>\n{css}</style>\n<script type="application/json" id="verification-cases-mission-config">{cfg}</script>\n<script>\n{js}</script>\n{FIN}\n'+cible,1)
+    bloc=f'{DEBUT}\n<style>\n{css}</style>\n<script type="application/json" id="verification-cases-mission-config">{cfg}</script>\n<script>\n{js}</script>\n{FIN}\n'
+    return t.replace(PLACE,bloc,1) if PLACE in t else t.replace(cible,bloc+cible,1)

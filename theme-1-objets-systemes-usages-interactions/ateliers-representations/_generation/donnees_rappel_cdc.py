@@ -728,7 +728,7 @@ RAPPELS = [
                                                                      "si la fixation tient au vent.")),
                    dict(bon="Rafales de 250 km/h au moins",
                         sans_unite=("Rafales de 250 au moins", "250 quoi ? Des kilomètres par heure, des mètres par seconde ?"),
-                        unite=("Rafales de 250 m/s au moins", "250 mètres par seconde, c'est 900 km/h : l'unité change tout le "
+                        unite=("Rafales de 250 mètres par seconde au moins", "250 mètres par seconde, c'est 900 km/h : l'unité change tout le "
                                                              "niveau. La mairie parle en kilomètres par heure."),
                         vague="Des rafales très fortes"),
                    dict(bonne="f0", cit="Une sirène qui tombe du poteau en plein cyclone, c'est l'alerte qui se tait",
