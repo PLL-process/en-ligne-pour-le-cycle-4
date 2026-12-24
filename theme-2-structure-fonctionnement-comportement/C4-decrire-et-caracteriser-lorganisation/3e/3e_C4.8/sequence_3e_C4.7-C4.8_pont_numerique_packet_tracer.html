@@ -3555,10 +3555,10 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     <figcaption>De la Martinique à New York, un océan entre deux réseaux. Comment le message passe-t-il de l'un à l'autre ? <br><i>Image générée par IA (Canva).</i></figcaption>
   </figure>
 <p><b>Ta mission d'expert&nbsp;:</b> <br>
-    ① concevoir un schéma à DEUX réseaux reliés par des <b>routeurs</b>&nbsp;; <br>
+    ① concevoir un schéma à DEUX réseaux reliés par des <b data-relief="n" data-def="L&#x27;appareil qui relie deux réseaux et fait passer les messages de l&#x27;un à l&#x27;autre." data-terme="routeur">routeurs</b>&nbsp;; <br>
     ② jouer au poste-frontière avec une <b>table de routage donnée</b>&nbsp;; <br>
     ③ construire le pont dans <b>Cisco Packet Tracer</b>&nbsp;; <br>
-    ④ rapporter les preuves du voyage&nbsp;: ping, <b>tracert</b> et la simulation saut par saut.</p>
+    ④ rapporter les preuves du voyage&nbsp;: ping, <b data-relief="n" data-def="La commande qui montre, routeur après routeur, les étapes d&#x27;un message à l&#x27;aller.">tracert</b> et la simulation saut par saut.</p>
   </div>
   <p class="problematique">Pourquoi un simple commutateur (le boîtier qui relie les appareils d'un même réseau) ne suffit-il plus&nbsp;? <br>Et comment les routeurs et leurs tables font-ils voyager un message de réseau en réseau&nbsp;?</p>
   <div class="exo">
@@ -3878,9 +3878,9 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — à ouvrir avant de vérifier</summary><div class="erreurs"><b>⚠ Erreurs fréquentes&nbsp;:</b> relier les deux commutateurs directement (le pont sans
   postes-frontières ne fonctionne pas)&nbsp;; donner UNE seule adresse au routeur&nbsp;; oublier que la rue-pont est un
   réseau à part entière&nbsp;; supprimer le commutateur «&nbsp;puisqu'il y a un routeur&nbsp;».</div></details>
-  <div class="retenir"><b>📌 À retenir&nbsp;:</b> pour relier deux réseaux&nbsp;: deux rues différentes, un <b>routeur</b>
+  <div class="retenir" data-relief-cache><b>📌 À retenir&nbsp;:</b> pour relier deux réseaux&nbsp;: deux rues différentes, un <b data-relief="n" data-def="L&#x27;appareil qui relie deux réseaux et fait passer les messages de l&#x27;un à l&#x27;autre.">routeur</b>
   à la porte de chaque quartier (deux adresses chacun&nbsp;: le .1 de sa rue + son pied de pont), une <b>rue-pont</b>
-  entre les routeurs, et les commutateurs qui restent dans leur quartier.</div>
+  entre les routeurs, et les <b data-relief="n" data-def="Le boîtier d&#x27;où partent tous les câbles du réseau : il fait passer chaque message vers le bon appareil. En anglais : switch." data-terme="commutateur">commutateurs</b> qui restent dans leur quartier.</div>
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 7 bonnes réponses + TON schéma rédigé et relu à l'aide des trois critères.</div>
 </section>
 
@@ -4019,7 +4019,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — à ouvrir avant de vérifier</summary><div class="erreurs"><b>⚠ Erreurs fréquentes&nbsp;:</b> croire que le routeur «&nbsp;essaie quand même&nbsp;» une rue
   inconnue&nbsp;; confondre la destruction du paquet avec une panne du routeur (c'est la RÈGLE, pas un bug)&nbsp;;
   penser qu'Internet a UNE table centrale unique&nbsp;; oublier que notre table à 1 ligne est un cas d'école minuscule.</div></details>
-  <div class="retenir"><b>📌 À retenir&nbsp;:</b> le routeur applique sa <b>table de routage</b>&nbsp;: ligne trouvée → transmettre,
+  <div class="retenir" data-relief-cache><b>📌 À retenir&nbsp;:</b> le <b data-relief="n" data-def="L&#x27;appareil qui relie deux réseaux et fait passer les messages de l&#x27;un à l&#x27;autre.">routeur</b> applique sa <b data-relief="n" data-def="La liste que le routeur consulte pour savoir où envoyer un message : une ligne par réseau qu&#x27;il sait joindre.">table de routage</b>&nbsp;: ligne trouvée → transmettre,
   réseau connecté → distribuer, rue inconnue → détruire. À l'échelle d'Internet, les tables <strong data-relief="v">ne peuvent plus</strong> s'écrire à la
   main&nbsp;: le <b>protocole de routage</b> — les routeurs qui s'informent mutuellement — devient NÉCESSAIRE.</div>
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 5 bonnes décisions + ta justification rédigée de la nécessité du protocole.</div>
@@ -4250,8 +4250,8 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   adresse saisie mais « On » oublié (triangle rouge — c'est une erreur fréquente)&nbsp;; inverser Next Hop et Network
   dans la route&nbsp;; oublier la passerelle des terminaux (le message ne pourra pas sortir de sa rue)&nbsp;; ne pas sauvegarder
   avant la séance 3.</div></details>
-  <div class="retenir"><b>📌 À retenir&nbsp;:</b> routeur à routeur = câble <b>croisé</b>&nbsp;; prises de routeur à
-  <b>allumer</b> (On = no shutdown)&nbsp;; une <b>route statique</b> = une ligne de table «&nbsp;réseau étranger via
+  <div class="retenir" data-relief-cache><b>📌 À retenir&nbsp;:</b> <b data-relief="n" data-def="L&#x27;appareil qui relie deux réseaux et fait passer les messages de l&#x27;un à l&#x27;autre.">routeur</b> à routeur = câble <b>croisé</b>&nbsp;; prises de routeur à
+  <b>allumer</b> (On = no shutdown)&nbsp;; une <b data-relief="n" data-def="Une ligne de la table de routage écrite à la main : « tel réseau, via tel prochain saut ».">route statique</b> = une ligne de table «&nbsp;réseau étranger via
   prochain saut&nbsp;»&nbsp;; les terminaux reçoivent leur adresse ET leur passerelle.</div>
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 4 bons relevés + tes 5 liaisons vertes + les 2 routes ajoutées dans TON fichier.</div>
 </section>
@@ -4432,8 +4432,8 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — à ouvrir avant de vérifier</summary><div class="erreurs"><b>⚠ Erreurs fréquentes&nbsp;:</b> conclure «&nbsp;panne&nbsp;» sur les 2 premiers timeout (relancer
   d'abord&nbsp;!)&nbsp;; lire le TTL comme un temps en millisecondes&nbsp;; chercher les commutateurs dans le tracert&nbsp;;
   utiliser le ping pour prouver un CHEMIN.</div></details>
-  <div class="retenir"><b>📌 À retenir&nbsp;:</b> premier voyage = échecs normaux possibles (relancer)&nbsp;;
-  <b>TTL</b> = compteur diminué à chaque routeur (ici, 128 au départ de la réponse)&nbsp;; <b>tracert</b> = les étapes à l’aller, dont certaines peuvent ne pas répondre&nbsp;; le bon expert choisit l'outil selon la QUESTION posée.</div>
+  <div class="retenir" data-relief-cache><b>📌 À retenir&nbsp;:</b> premier voyage = échecs normaux possibles (relancer)&nbsp;;
+  <b data-relief="n" data-def="Un compteur porté par chaque message : il diminue de 1 à chaque routeur traversé.">TTL</b> = compteur diminué à chaque <b data-relief="n" data-def="L&#x27;appareil qui relie deux réseaux et fait passer les messages de l&#x27;un à l&#x27;autre.">routeur</b> (ici, 128 au départ de la réponse)&nbsp;; <b>tracert</b> = les étapes à l’aller, dont certaines peuvent ne pas répondre&nbsp;; le bon expert choisit l'outil selon la QUESTION posée.</div>
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 5 bonnes interprétations — et, en version 🅱, tes trois commandes rejouées dans TON fichier.</div>
 </section>
 
@@ -4598,7 +4598,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   la table&nbsp;; croire que le routeur retient le message «&nbsp;en attendant&nbsp;» une route&nbsp;; confondre le
   verdict Successful (aller-retour simulé) avec «&nbsp;fichier sauvegardé&nbsp;»&nbsp;; refaire tout le montage au lieu
   d'utiliser le fichier fourni.</div></details>
-  <div class="retenir"><b>📌 À retenir&nbsp;:</b> l'Event List est le passeport tamponné du message&nbsp;: 6 lignes à l'aller, 5 au retour dans ce relevé. Ces événements <strong data-relief="v">ne correspondent pas tous</strong> à des sauts IP. À chaque frontière, le routeur LIT SA TABLE. Sans table — sans routage — pas de
+  <div class="retenir" data-relief-cache><b>📌 À retenir&nbsp;:</b> l'Event List est le passeport tamponné du message&nbsp;: 6 lignes à l'aller, 5 au retour dans ce relevé. Ces événements <strong data-relief="v">ne correspondent pas tous</strong> à des sauts IP. À chaque frontière, le <b data-relief="n" data-def="L&#x27;appareil qui relie deux réseaux et fait passer les messages de l&#x27;un à l&#x27;autre.">routeur</b> LIT SA TABLE. Sans table — sans routage — pas de
   communication entre réseaux&nbsp;: c'est la justification demandée par le programme, prouvée par l'expérience.</div>
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 4 bonnes réponses + les DEUX expériences du poste-frontière réellement jouées.</div>
 <!-- ep:ep-pont-retour : début -->
