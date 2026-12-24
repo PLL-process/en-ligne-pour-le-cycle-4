@@ -3408,9 +3408,9 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px;background:rgba(255,123,136,.
 <section class="card">
   <h2>📖 Situation déclenchante</h2>
   <div class="declencheur">
-    <p>Lundi matin, le gardien vous attend devant le parking. « La lampe n°3 est restée éteinte toute la nuit —
+    <p><b>Lundi matin</b>, le gardien vous attend devant le parking. « La lampe n°3 est restée éteinte toute la nuit —
     même quand je suis passé dessous. Les deux autres fonctionnent normalement. » Il y a eu un gros orage ce week-end.</p>
-    <p>Le technicien de la mairie ne peut passer que vendredi. Il vous envoie un message : « Vous connaissez ce
+    <p>Le <b>technicien</b> de la mairie ne peut passer que vendredi. Il vous envoie un message : « Vous connaissez ce
     lampadaire mieux que personne — vous l'avez étudié et programmé. Inspectez-le À DISTANCE ET DES YEUX d'abord,
     je vous envoie le protocole de réparation. Et si une pièce est cassée, l'atelier de fabrication de la commune
     peut la refaire. » Votre mission de 5e : <b>repérer</b> ce qui cloche (avec les yeux !), <b>réparer</b> en
@@ -4199,7 +4199,7 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px;background:rgba(255,123,136,.
   <details class="aide" id="defi-preuve-de-reparation">
     <summary>🔎 Défi détective — Un essai vert suffit-il ?</summary>
     <p>Deux équipes ont testé le lampadaire <b>sans passant</b>. Pour ces trois essais, le comportement attendu est : éteint au jour, en veille dans le noir, de nouveau éteint au retour du jour.</p>
-    <table style="width:100%;table-layout:fixed">
+    <div style="overflow-x:auto"><table style="width:100%">
       <caption>Relevés fictifs après réparation</caption>
       <thead><tr><th scope="col">Condition</th><th scope="col">Relevé A</th><th scope="col">Relevé B</th></tr></thead>
       <tbody>
@@ -4207,7 +4207,7 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px;background:rgba(255,123,136,.
         <tr><th scope="row">Obscurité</th><td>En veille</td><td>En veille</td></tr>
         <tr><th scope="row">Retour du jour</th><td>En veille</td><td>Éteint</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p><b>Ta mission :</b> quel relevé confirme le fonctionnement attendu ? Cite la ligne qui départage les deux équipes. Quel autre test ferais-tu pour vérifier la réaction au passage d’un élève ?</p>
     <details class="aide"><summary>Indice : cherche une différence</summary><p>Les deux relevés donnent le même état la nuit. Compare ce qui se passe quand on éclaire de nouveau le capteur.</p></details>
     <details class="correction"><summary>Vérifier ma conclusion</summary><p><b>Le relevé B confirme</b> la réponse attendue à la luminosité : au retour du jour, le lampadaire s’éteint. Dans le relevé A, il reste en veille alors qu’il devrait s’éteindre.</p><p>On n’a vérifié ni la détection d’un passant ni la résistance à la pluie. Pour le passage, on garderait l’obscurité et on comparerait deux essais, sans puis avec un passant : veille dans le premier, pleine puissance dans le second.</p></details>

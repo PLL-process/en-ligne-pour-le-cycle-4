@@ -59,7 +59,7 @@ from urllib.parse import unquote
 
 DEPOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENTREE = "index.html"
-ECARTES = ("_archive-anciennes-versions", "_outils")
+ECARTES = ("_archive-anciennes-versions", "_outils", "_generation")      # `_generation` : fabrication et bancs enseignant (24/12/2026)
 
 #: Les pages qu'aucun chemin n'atteint encore, chacune avec sa raison et ce qui
 #: la débloquera. Cette liste ne doit que RÉTRÉCIR : une entrée s'en retire le
@@ -85,6 +85,10 @@ TOLEREES = {
     "docs/maquettes/animations-reseau/dns_en_detail.html": "maquette n°389, non câblée par décision (11/12)",
     "docs/maquettes/animations-reseau/ping.html": "maquette n°389, non câblée par décision (11/12)",
     "docs/maquettes/animations-reseau/trajet_d_une_page_web.html": "maquette n°389, non câblée par décision (11/12)",
+    # 24/12/2026 (carte blanche, journal du jour) : la planche avant / après de l'audit design du 21/12, faite pour Pascal
+    # (« constater les changements, visuellement de préférence »). Ce n'est pas une page d'élève. Ce qui la débloquera :
+    # son retrait, quand Pascal n'en aura plus l'usage.
+    "docs/audits/design-2026-12-21/AVANT_APRES.html": "planche avant / après de l'audit design, pour Pascal (21/12)",
 }
 
 #: Un lien local vers une page. On lit `href`, `src` et `data` : une séquence

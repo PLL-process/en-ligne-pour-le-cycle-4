@@ -75,7 +75,8 @@ import { fileURLToPath, pathToFileURL } from 'url';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 export const DEPOT = path.dirname(ICI);
-const IGNORES = new Set(['.git', 'node_modules', '_archive-anciennes-versions']);
+// `_generation/` : la fabrication (sources, bancs enseignant), pas des pages d'élève — comme dans hors_ligne/poser.py (24/12/2026)
+const IGNORES = new Set(['.git', 'node_modules', '_archive-anciennes-versions', '_generation']);
 /* Les moules de `_outils/` sont lus : ils FABRIQUENT des pages élèves (même
    raisonnement que controle_contraste_liens.mjs). Le reste de `_outils/` non. */
 const MOULES = ['dnb_gabarit.html', 'gabarits'];

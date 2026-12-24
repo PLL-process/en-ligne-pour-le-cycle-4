@@ -28,6 +28,8 @@ import html, json, pathlib, re, subprocess, sys
 
 ICI = pathlib.Path(__file__).resolve().parent
 RACINE = ICI.parent.parent
+sys.path.insert(0, str(RACINE / "_outils"))
+from couches_posees import nu  # noqa: E402
 CSS = (ICI / "demonstration.css").read_text(encoding="utf-8").strip()
 STYLE = '<style id="demonstration-394">\n%s\n</style>'
 
@@ -128,7 +130,9 @@ def placer(s, d, bloc, ou):
     deb, fin = "<!-- demonstration-394 « %s » : début (poser.py, donnée demonstrations_*.json) -->" % d["id"], "<!-- demonstration-394 « %s » : fin -->" % d["id"]
     entier = deb + "\n" + bloc + "\n" + fin
     if deb in s:
-        i = s.index(deb); j = s.index(fin, i) + len(fin); return s[:i] + entier + s[j:]
+        i = s.index(deb); j = s.index(fin, i) + len(fin)
+        # mêmes mots : le bloc reste, avec les sigles expliqués et les reliefs qu'il a reçus depuis (24/12/2026)
+        return s if nu(s[i:j]) == nu(entier) else s[:i] + entier + s[j:]
     if d.get("correction") is not None:
         m = re.search(r'data-check="%s"' % re.escape(str(d["correction"])), s)
         if not m: raise SystemExit("✘ %s : aucun data-check=%s" % (ou, d["correction"]))

@@ -198,6 +198,17 @@ def main():
         page(avant=PANNEAU + '<div class="activite" id="act1"><h3>Activité 1</h3></div>', corps=""),
         True, "pas de bloc « Prêt·e",
         nom="t1/C3/atelier_bete_a_cornes.html", autres={ATELIER: page(apres=PRET + BONUS)})
+    TP = "t3/atelier-cao/tp_5e_de.html"
+    PANNEAU_TP = PANNEAU.replace("../ateliers-representations/besoin/atelier_4e_besoin.html", "../atelier-cao/tp_5e_de.html")
+    cas("un panneau qui mène au TP du même nom est écarté, non jugé",
+        page(avant=PANNEAU_TP, corps=""), False, "panneau vers un TP",
+        nom="t3/C7/tp_5e_de.html", autres={TP: page(apres=PRET + BONUS)})
+    cas("un panneau vers un TP d'un autre nom est jugé, et refusé",
+        page(avant=PANNEAU_TP, corps=""), True, "pas de bloc « Prêt·e",
+        nom="t3/C7/tp_5e_socle.html", autres={TP: page(apres=PRET + BONUS)})
+    cas("un panneau vers un TP qui n'existe pas est jugé, et refusé",
+        page(avant=PANNEAU_TP, corps=""), True, "pas de bloc « Prêt·e",
+        nom="t3/C7/tp_5e_de.html")
     cas("un lien sans class=\"btn\" vers l'atelier ne fait pas un panneau",
         page(avant=PANNEAU.replace('class="btn" ', ''), corps=""), True, "pas de bloc « Prêt·e",
         nom="t1/C3/atelier_bete_a_cornes.html", autres={ATELIER: page(apres=PRET + BONUS)})

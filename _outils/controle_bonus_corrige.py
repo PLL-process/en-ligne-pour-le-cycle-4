@@ -45,6 +45,9 @@ LIBELLE = re.compile(
     r"(D[ée]fi\b[^<:.]{0,60}|\d{1,2}\s*\.|Citoyen|Technique|New\s*York|Ancrage\b[^<:.]{0,40}|CRCN\b[^<:]{0,40})"
     r"\s*(?:&nbsp;|\s)*[:.—-]?", re.I)
 
+# un défi replié sous son propre titre : « 🔎 Défi détective — … », « 🌍 Micro-défi — … », jamais « Corrigé du défi … »
+DEFI_VOLET = re.compile(r"\W*(?:micro-)?d[ée]fi\b", re.I)
+
 
 def fin_bloc(s, debut, balise):
     """la fin du bloc <balise> ouvert en `debut` (les blocs s'emboîtent)"""
@@ -98,6 +101,18 @@ def lire(bloc):
     """(défis, corrigés d'ensemble, corrigés en tout, nombre annoncé ou None, dispensé)
     défis : [(libellé, a son corrigé)] dans l'ordre de la page"""
     dispense = 'data-sans-corrige="' in bloc
+    # un essai prédit posé dans le Bonus a ses étapes numérotées et sa propre correction : au plus UN défi, s'il se nomme
+    # ainsi (« 🤖 Défi robot — la pince qui écrase »), jamais un défi par étape
+    n_dedans = 0
+
+    def essai(m):
+        nonlocal n_dedans
+        nom = next((NU(x.group(3)) for x in LIBELLE.finditer(m.group(0)) if re.match(r"d[ée]fi\b", x.group(3), re.I)), None)
+        if not nom:
+            return ""
+        n_dedans += 1
+        return "<p><b>%s :</b></p>⟦CORR⟧" % nom
+    bloc = re.sub(r"<!-- ep:([\w-]+) : début -->.*?<!-- ep:\1 : fin -->", essai, bloc, flags=re.S)
     annonce = None
     m = re.search(r"<summary\b[^>]*>([^<]*d[ée]fis?\s+du\s+Bonus[^<]*)</summary>", bloc, re.I)
     if m:
@@ -122,6 +137,16 @@ def lire(bloc):
         if "bonus-replie" in attrs:                      # le volet replié du Bonus : on lit dedans
             i = v.end()
             continue
+        if DEFI_VOLET.match(titre):
+            # un défi replié sous son propre titre (« 🔎 Défi détective — … », « 🌍 Micro-défi — … ») compte comme les
+            # autres ; son corrigé est dedans (24/12/2026 : cinq titres justes étaient dits faux)
+            sortie.append("<p><b>%s :</b></p>" % re.sub(r"^\W*(?:micro-)?d", "D", titre, flags=re.I).replace("<", ""))
+            if any(re.search(r'class="[^"]*\bcorr', x.group(1), re.I) or re.search(r"\bcorrig|\bcorrection", NU(x.group(2)), re.I)
+                   for x in VOLET.finditer(bloc[v.end():fin])):
+                n_dedans += 1
+                sortie.append("⟦CORR⟧")
+            i = fin
+            continue
         if re.search(r'class="[^"]*\bcorr', attrs, re.I) or re.search(r"\bcorrig|\bcorrection|exemple de r[ée]ponse|bonne r[ée]ponse", titre, re.I):
             if re.search(r"\bBonus\b|\bdes\s+(?:\w+\s+)?d[ée]fis\b|exemple de r[ée]ponse|bonne r[ée]ponse", titre, re.I) \
                     and not re.search(r"\bdu\s+d[ée]fi\b", titre, re.I):
@@ -133,8 +158,16 @@ def lire(bloc):
         i = fin
     net = "".join(sortie).replace("</details>", "")
     # un corrigé peut aussi être un bloc que la vérification découvre (<div class="correction-box" hidden>)
-    net, n_blocs = re.subn(r'<(?:div|section|aside)\b[^>]*class="[^"]*\bcorr[^"]*"[^>]*>', "⟦CORR⟧", net)
-    total = ensemble + len(titres) + n_blocs
+    # — tout entier : ses propres « 1. », « 2. » ne sont pas des défis (24/12/2026, algorigrammes de domotique)
+    n_blocs = 0
+    while True:
+        b = re.search(r'<(div|section|aside)\b[^>]*class="[^"]*\bcorr[^"]*"[^>]*>', net)
+        if not b:
+            break
+        f = fin_bloc(net, b.start(), b.group(1))
+        net = net[:b.start()] + "⟦CORR⟧" + net[f if f > 0 else b.end():]
+        n_blocs += 1
+    total = ensemble + len(titres) + n_blocs + n_dedans
     departs = [(m.start(), NU(m.group(3))) for m in LIBELLE.finditer(net)]
     if not departs:                                       # des défis en liste, sans libellé (TP, 5e_C1.3)
         liste = re.search(r"<(ol|ul)\b[^>]*>(.*?)</\1>", net, re.S | re.I)

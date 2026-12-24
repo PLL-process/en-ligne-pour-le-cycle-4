@@ -25,7 +25,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from licence_cc import porte_mention, injecter, MENTION_MD  # noqa: E402
 
-EXCLUS = {"_archive-anciennes-versions", ".git", "node_modules", "__pycache__", "_exports"}
+EXCLUS = {"_archive-anciennes-versions", ".git", "node_modules", "__pycache__", "_exports", "_generation"}   # `_generation` : fabrication, pas une page publiée pour l'élève (24/12/2026)
 
 
 def pages_html(racine):

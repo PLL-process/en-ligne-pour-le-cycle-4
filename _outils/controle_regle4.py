@@ -77,6 +77,12 @@ le bouton QCM) est dans l'atelier, que ce contrôle juge, lui. Garde-fous : la
 cible doit exister, et une page qui porte une activité (`class="activite"`)
 reste jugée.
 
+**Les panneaux vers un TP** (24/12/2026) : la page `tp_*.html` rangée dans le
+dossier d'un code, dont le bouton mène au TP du même nom dans `atelier-cao/`.
+Celle de `5e_C7.2` a passé les 6 Ko en gagnant une phrase, et se voyait
+reprocher de ne pas clore ; le TP qu'elle ouvre close, lui, et il est jugé.
+Même garde-fou : la cible doit exister, sous le même nom.
+
 **Les exceptions nommées**, listées dans TOLEREES avec leur raison.
 
 Usage :
@@ -142,6 +148,8 @@ NAV = re.compile(r"<nav\b[^>]*>.*?</nav>", re.I | re.S)
 #: le bouton d'un panneau vers l'atelier des représentations qu'il annonce
 VERS_ATELIER = re.compile(r'<a\b(?=[^>]*\bclass="[^"]*\bbtn\b)[^>]*\bhref="([^"#?]*ateliers-representations/'
                           r'[^"#?]*/atelier_[^"#?/]*\.html)', re.I)
+#: le bouton d'un panneau vers le TP du même nom, dans l'atelier de CAO
+VERS_TP = re.compile(r'<a\b(?=[^>]*\bclass="[^"]*\bbtn\b)[^>]*\bhref="([^"#?]*atelier-cao/(tp_[^"#?/]*\.html))', re.I)
 ACTIVITE = re.compile(r'class="[^"]*\bactivite\b', re.I)
 BOUTON = re.compile(r'class="[^"]*\b(btn|button)\b', re.I)
 
@@ -187,6 +195,11 @@ def juger(chemin):
         if m and os.path.isfile(os.path.normpath(os.path.join(os.path.dirname(chemin), m.group(1)))):
             return None, "panneau vers un atelier", ("il mène à %s, qui close sur les deux blocs"
                                                      % os.path.basename(m.group(1)))
+    if os.path.basename(rel).startswith("tp_") and "atelier-cao/" not in rel and not ACTIVITE.search(texte):
+        m = VERS_TP.search(texte)
+        if m and m.group(2) == os.path.basename(rel) \
+                and os.path.isfile(os.path.normpath(os.path.join(os.path.dirname(chemin), m.group(1)))):
+            return None, "panneau vers un TP", "il mène au TP du même nom, qui close sur les deux blocs"
     e = ETAPE.search(re.sub(r"<[^>]+>", " ", texte))
     if e and e.group(1) != e.group(2):
         return None, "étape d'une séquence en plusieurs pages", ("elle se déclare « page %s sur "

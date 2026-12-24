@@ -7,6 +7,10 @@ La source est un fichier `_generation/essais_predits/<id>.ep` de la séquence (u
 `<!-- ep:<id> : début -->` et `<!-- ep:<id> : fin -->` (<id> = nom du fichier sans .ep). Une page qui le porte déjà
 le reçoit à jour, à la même place ; sinon il faut un repère (texte qui figure UNE fois dans la page) : le bloc se pose
 juste avant (--avant) ou juste après (--apres). Puis `poser.py` pose le moteur dans la page s'il n'y est pas.
+Un bloc qui dit la même chose que sa source reste tel quel, avec la voix et les reliefs reçus depuis ; un bloc qui perdrait
+ce qu'un autre outil y a posé n'est pas réécrit, sauf avec --perdre-les-couches (24/12/2026, `_outils/couches_posees.py`).
+
+    python3 _outils/essai_predit/inserer.py --verifier      # chaque page dit-elle ce que dit sa source ? (1 si l'une s'écarte)
 """
 import pathlib
 import re
@@ -14,10 +18,51 @@ import sys
 
 ICI = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
+sys.path.insert(0, str(ICI.parent))
+import couches_posees  # noqa: E402
 import poser  # noqa: E402
+
+RACINE = ICI.parent.parent
+BLOC = re.compile(r"<!-- ep:([\w-]+) : début -->\n?(.*?)\n?<!-- ep:\1 : fin -->", re.S)
+
+
+def nu(bloc):
+    """Le texte d'un essai, sans ce que d'autres outils y posent : la voix, les reliefs, les sigles, un film, un objet 3D…"""
+    bloc = re.sub(r"<!-- (film-3d|film-reperes|demonstration-394)\b[^>]*début[^>]*-->.*?<!-- \1\b[^>]*fin[^>]*-->", "", bloc, flags=re.S)
+    i = bloc.find('<details class="o3d-volet"')
+    if i >= 0:
+        n = 0
+        for m in re.finditer(r"<(/?)details\b[^>]*>", bloc[i:]):
+            n += -1 if m.group(1) else 1
+            if n == 0:
+                bloc = bloc[:i] + bloc[i + m.end():]
+                break
+    return re.sub(r">\s+<", "><", couches_posees.nu(bloc)).strip()
+
+
+def verifier():
+    sources = {p.stem: p for p in RACINE.glob("theme-*/**/_generation/essais_predits/*.ep")}
+    lus = ecarts = 0
+    for page in sorted(RACINE.glob("theme-*/**/*.html")):
+        if "_generation" in page.parts:
+            continue
+        for ident, bloc in BLOC.findall(page.read_text(encoding="utf-8", errors="replace")):
+            lus += 1
+            if ident not in sources:
+                ecarts += 1
+                print("  ✘ %s — %s : aucune source %s.ep" % (page.name, ident, ident))
+            elif nu(bloc) != nu(sources[ident].read_text(encoding="utf-8")):
+                ecarts += 1
+                print("  ✘ %s — %s : la page et sa source ne disent plus la même chose" % (page.name, ident))
+    print("%d essai(s) prédit(s) lu(s) dans les pages · %d écart(s)" % (lus, ecarts))
+    return 2 if not lus else 1 if ecarts else 0
 
 
 def main(a):
+    if "--verifier" in a:
+        return verifier()
+    forcer = "--perdre-les-couches" in a
+    a = [x for x in a if x != "--perdre-les-couches"]
     if len(a) < 2:
         print(__doc__); return 2
     page, source = pathlib.Path(a[0]), pathlib.Path(a[1])
@@ -26,7 +71,18 @@ def main(a):
     bloc = debut + "\n" + source.read_text(encoding="utf-8").strip() + "\n" + fin
     html = page.read_text(encoding="utf-8")
     motif = re.compile(re.escape(debut) + r".*?" + re.escape(fin), re.S)
-    if motif.search(html):
+    deja = motif.search(html)
+    if deja:
+        if nu(deja.group(0)) == nu(bloc):
+            bloc = deja.group(0)
+        else:
+            pertes = couches_posees.a_reposer(deja.group(0), bloc)
+            if pertes and not forcer:
+                print("  ⛔ %s : %s pas réécrit, il perdrait — %s. Corriger aussi la page, ou --perdre-les-couches puis reposer."
+                      % (page, ident, " · ".join(pertes)))
+                return 1
+            if pertes:
+                print("  ⚠ %s : à reposer maintenant — %s" % (ident, " · ".join(pertes)))
         html2 = motif.sub(lambda _m: bloc, html, count=1)
     else:
         if len(a) < 4 or a[2] not in ("--avant", "--apres"):

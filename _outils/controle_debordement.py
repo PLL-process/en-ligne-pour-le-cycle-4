@@ -31,7 +31,10 @@ horizontalement sous un point de rupture mobile : `overflow-x:auto` dans un bloc
 `@media (max-width: …px)`. Le sélecteur précis n'est PAS vérifié — `table`, `.voc`,
 `section.card table` comptent également — parce que l'usage du dépôt est un filet unique
 par page qui couvre tous ses tableaux, jamais un filet par classe. Un tableau ≥3 colonnes
-sans un tel bloc nulle part sur sa page est un écart.
+sans un tel bloc nulle part sur sa page est un écart — sauf s'il est posé dans un CADRE qui défile
+à toutes les largeurs (24/12/2026 : les tableaux des versions papier, dans `.repli-defile`) : un
+ancêtre dont une classe porte `overflow-x:auto`, ou dont le style en ligne le dit. La même règle
+posée sur le tableau lui-même, hors de tout @media, ne protège rien : un tableau n'est pas un bloc.
 
 NON mesuré, donc NON couvert, et à juger à l'œil : si une colonne mérite en réalité une
 carte plutôt qu'une position dans un tableau (n°135 documente le critère : « quand chaque
@@ -75,6 +78,20 @@ def a_filet_mobile(style_text: str) -> bool:
     return any(RE_OVERFLOW.search(bloc.group(1)) for bloc in RE_MEDIA_MOBILE.finditer(style_text))
 
 
+def dans_un_cadre_qui_defile(table, style_text: str) -> bool:
+    """Un ancêtre du tableau (jamais le tableau lui-même) défile de côté : par son style en ligne, ou par une règle dont
+    le sélecteur finit par une de ses classes."""
+    for a in table.parents:
+        if a.name in (None, "[document]", "html", "body"):
+            return False
+        if RE_OVERFLOW.search(a.get("style") or ""):
+            return True
+        for c in a.get("class") or []:
+            if re.search(r"\.%s\s*(?:,[^{}]*)?\{[^{}]*overflow-x\s*:\s*auto" % re.escape(c), style_text, re.I):
+                return True
+    return False
+
+
 def colonnes(table) -> int:
     return max((len(tr.find_all(["th", "td"])) for tr in table.find_all("tr")), default=0)
 
@@ -87,7 +104,7 @@ def analyser(chemin: str) -> list:
     ecarts = []
     for t in soupe.find_all("table"):
         n = colonnes(t)
-        if n < TABLE_COLONNES:
+        if n < TABLE_COLONNES or dans_un_cadre_qui_defile(t, style_text):
             continue
         classes = t.get("class") or []
         entete = t.find_previous(["h1", "h2", "h3", "h4", "summary"])

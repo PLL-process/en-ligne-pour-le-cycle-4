@@ -29,8 +29,10 @@ BLOC = re.compile(r"<!--\s*([a-z0-9][^>:«]*?)\s*(?:v\d+\s*)?:?\s*(?:«[^»]*»\
 VOIX = re.compile(r'<button type="button" class="voix-(?:consigne|lent)"[^>]*>.*?</button>', re.S)
 RELIEF = re.compile(r'<(?:b|strong|span)\b[^>]*\bdata-relief="[^>]*>')
 REPONSES = re.compile(r"\n?<!-- questions-394 « [^»]+ » : début.*?<!-- questions-394 « [^»]+ » : fin -->", re.S)
+OBJET3D = re.compile(r'<details class="o3d-volet"')
 #: le nom pour le dire, et l'outil qui repose
 DIRE = {
+    "objets 3D": "objets 3D : %d (_outils/objet3d/realiste/poser_objet.py)",
     "boutons 🔊": "boutons 🔊 : %d (_outils/voix_consignes/poser.py)",
     "mots en relief": "mots en relief : %d (skill mots-en-relief)",
     "questions-394": "réponses justifiées : %d (_outils/demonstration/questions.py)",
@@ -38,10 +40,28 @@ DIRE = {
 }
 
 
+_RELIEF_SPAN = re.compile(r'<span\b[^>]*\bdata-relief="[^>]*>(.*?)</span>', re.S)
+_GRAS = re.compile(r"</?(?:b|strong)\b[^>]*>")
+_SIGLE = re.compile(r'<abbr class="sigle"[^>]*>(.*?)</abbr>', re.S)
+_QCM = re.compile(r"\s*\(questionnaires? à choix multiples\)")      # le seul sigle qu'`infobuller` écrit en clair
+
+
+def nu(bloc):
+    """Un bloc tel que sa source l'écrit : sans la voix, les réponses justifiées, le relief ni les sigles expliqués, sans le
+    gras — depuis les mots en relief (n°398), le gras du fil du texte se règle dans la page. Les repères de la réserve
+    d'étiquettes, posés sur la page entière, et les blancs ne comptent pas non plus. Deux blocs de même `nu` disent la même
+    chose : un poseur laisse alors le bloc de la page, avec ce que les autres outils y ont mis."""
+    bloc = _RELIEF_SPAN.sub(r"\1", REPONSES.sub("", VOIX.sub("", bloc)))
+    for repere in (" data-relief-cache", " data-reserve-cdc", " data-reserve-bac-menu"):
+        bloc = bloc.replace(repere, "")
+    return re.sub(r"\s+", " ", _QCM.sub("", _SIGLE.sub(r"\1", _GRAS.sub("", bloc))))
+
+
 def compter(source):
     """{nom de la couche : combien} dans une page ou un morceau de page."""
     n = collections.Counter(BLOC.findall(source))
     n["boutons 🔊"], n["mots en relief"] = len(VOIX.findall(source)), len(RELIEF.findall(source))
+    n["objets 3D"] = len(OBJET3D.findall(source))
     return +n
 
 
