@@ -746,7 +746,7 @@ function activite(A, E){
   E.push({ t:"depart", titre:nom, n:tete.concat(ress, consigne) });
   /* sur un écran de question, la ressource ne repose pas une question déjà posée ailleurs (une question à la fois,
      règle d'or n°335) : un bloc de la ressource qui porte un champ de réponse reste sur l'écran de départ */
-  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.hasAttribute("data-schema-pour"); });      // un document désigné pour certaines questions ne va qu'à elles
+  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.matches("[data-schema-pour],.roles"); });      // un document désigné pour certaines questions ne va qu'à elles ; « 👥 seul ou à plusieurs » se lit au départ, pas au-dessus de chaque question (24/12/2026)
   var ressBtn = null;
   if (ressQ.length){ ressBtn = el("button", "ms-ressbtn ms-seul"); ressBtn.type = "button"; ressBtn.setAttribute("data-ms", "ress"); A.insertBefore(ressBtn, ress[0].parentNode === A ? ress[0] : kids[i]); }
   var J = 0, figs = [], ressFig = ressQ.some(visuel);
@@ -2796,8 +2796,8 @@ FIN RÉPÉTER</pre><fieldset class="choix"><legend>Coche les deux erreurs princi
     var fl = function (id, d) { g["a-" + id] = el("path", {"class": "fl", d: d, "marker-end": "url(#epstP)"}, svg); };
     if (q === "A") { var defs = el("defs", {}, svg), m = el("marker", {id: "epstP", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto"}, defs); el("path", {d: "M0 0L10 5L0 10z", fill: "#94a3b8"}, m); }
     fl("d1", "M90 92V112"); fl("b1", "M166 144H179"); fl("d2", "M90 174V192"); fl("b2", "M166 224H179"); fl("b3", "M90 254V266");
-    g.o1 = el("text", {"class": "ou", x: 156, y: 123}, svg, "oui"); g.n1 = el("text", {"class": "ou", x: 96, y: 188}, svg, "non");
-    g.o2 = el("text", {"class": "ou", x: 156, y: 203}, svg, "oui"); g.n2 = el("text", {"class": "ou", x: 96, y: 266}, svg, "non");
+    g.o1 = el("text", {"class": "ou", x: 160, y: 123}, svg, "oui"); g.n1 = el("text", {"class": "ou", x: 96, y: 188}, svg, "non");
+    g.o2 = el("text", {"class": "ou", x: 160, y: 203}, svg, "oui"); g.n2 = el("text", {"class": "ou", x: 96, y: 266}, svg, "non");
     var noeud = function (id, forme) { var n = el("g", {}, svg); el(forme[0], forme[1], n).setAttribute("class", "bx"); g[id] = n; return n; };
     g.lire = noeud("lire", ["polygon", {points: "26,58 170,58 154,92 10,92"}]); g.lireTx = el("text", {"class": "tx", x: 90, y: 80}, g.lire, "");
     g.d1 = noeud("d1", ["polygon", {points: "90,114 166,144 90,174 14,144"}]); g.d1a = el("text", {"class": "tx", x: 90, y: 141}, g.d1, ""); g.d1b = el("text", {"class": "tx", x: 90, y: 158}, g.d1, "");

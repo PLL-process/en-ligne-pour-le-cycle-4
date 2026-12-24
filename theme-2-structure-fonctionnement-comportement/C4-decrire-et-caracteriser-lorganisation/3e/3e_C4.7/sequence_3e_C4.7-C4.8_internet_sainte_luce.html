@@ -1229,7 +1229,7 @@ function activite(A, E){
   E.push({ t:"depart", titre:nom, n:tete.concat(ress, consigne) });
   /* sur un écran de question, la ressource ne repose pas une question déjà posée ailleurs (une question à la fois,
      règle d'or n°335) : un bloc de la ressource qui porte un champ de réponse reste sur l'écran de départ */
-  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.hasAttribute("data-schema-pour"); });      // un document désigné pour certaines questions ne va qu'à elles
+  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.matches("[data-schema-pour],.roles"); });      // un document désigné pour certaines questions ne va qu'à elles ; « 👥 seul ou à plusieurs » se lit au départ, pas au-dessus de chaque question (24/12/2026)
   var ressBtn = null;
   if (ressQ.length){ ressBtn = el("button", "ms-ressbtn ms-seul"); ressBtn.type = "button"; ressBtn.setAttribute("data-ms", "ress"); A.insertBefore(ressBtn, ress[0].parentNode === A ? ress[0] : kids[i]); }
   var J = 0, figs = [], ressFig = ressQ.some(visuel);
@@ -5099,7 +5099,7 @@ body.ms details.epingle{display:none!important}
   </details>
   <details class="aide1" id="preuve-latence">
     <summary>⏱ Défi de lecture — Un temps plus long prouve-t-il le passage sous la mer ?</summary>
-    <p>Deux lignes d’une trace fictive indiquent 20 ms et 100 ms pour l’aller-retour. Que peux-tu affirmer sur le temps mesuré ? Peux-tu en déduire le support utilisé ?</p>
+    <p>Deux lignes d’une trace fictive indiquent 20 ms (millisecondes) et 100 ms pour l’aller-retour. Que peux-tu affirmer sur le temps mesuré ? Peux-tu en déduire le support utilisé ?</p>
     <details class="correction"><summary>Vérifier mon raisonnement</summary><p>L’aller-retour du second test est plus long. Cela peut tenir au trajet, à l’accès ou au traitement, mais la trace ne désigne ni un câble ni un trajet géographique. Une étoile indique une sonde restée sans réponse.</p></details>
   </details>
   <p>🔧 <b>Défi Filius :</b> ajoute un 3e réseau à ton montage Filius et fais communiquer les trois — combien de routes possibles maintenant ?</p>

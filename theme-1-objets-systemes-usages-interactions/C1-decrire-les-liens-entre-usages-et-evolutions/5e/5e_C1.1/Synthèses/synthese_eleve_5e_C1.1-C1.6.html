@@ -707,7 +707,7 @@ function activite(A, E){
   E.push({ t:"depart", titre:nom, n:tete.concat(ress, consigne) });
   /* sur un écran de question, la ressource ne repose pas une question déjà posée ailleurs (une question à la fois,
      règle d'or n°335) : un bloc de la ressource qui porte un champ de réponse reste sur l'écran de départ */
-  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.hasAttribute("data-schema-pour"); });      // un document désigné pour certaines questions ne va qu'à elles
+  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.matches("[data-schema-pour],.roles"); });      // un document désigné pour certaines questions ne va qu'à elles ; « 👥 seul ou à plusieurs » se lit au départ, pas au-dessus de chaque question (24/12/2026)
   var ressBtn = null;
   if (ressQ.length){ ressBtn = el("button", "ms-ressbtn ms-seul"); ressBtn.type = "button"; ressBtn.setAttribute("data-ms", "ress"); A.insertBefore(ressBtn, ress[0].parentNode === A ? ress[0] : kids[i]); }
   var J = 0, figs = [], ressFig = ressQ.some(visuel);
@@ -1914,7 +1914,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc pieges">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-7" style="margin-top:0">7. Une mesure vraie peut-elle faire du tort à quelqu'un&nbsp;?</h2>
-  <p>Dans les relevés simulés de Chengdu, à 7 h, la moyenne mardi et jeudi est de 67,8 µg/m³, contre 27,72 les autres jours. La balayeuse passe à cette heure : c'est une hypothèse à tester, pas une cause prouvée.
+  <p>Dans les relevés simulés de Chengdu, à 7 h, la moyenne mardi et jeudi est de 67,8 µg/m³ (microgrammes par mètre cube), contre 27,72 les autres jours. La balayeuse passe à cette heure : c'est une hypothèse à tester, pas une cause prouvée.
   Un seul agent la conduit.</p>
   <div class="chaine">
     <div class="ko"><b>Avec son nom</b>Exact, mais inacceptable&nbsp;: une information sur l'agent n'est pas nécessaire pour étudier le pic.</div>

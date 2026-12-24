@@ -1228,7 +1228,7 @@ function activite(A, E){
   E.push({ t:"depart", titre:nom, n:tete.concat(ress, consigne) });
   /* sur un écran de question, la ressource ne repose pas une question déjà posée ailleurs (une question à la fois,
      règle d'or n°335) : un bloc de la ressource qui porte un champ de réponse reste sur l'écran de départ */
-  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.hasAttribute("data-schema-pour"); });      // un document désigné pour certaines questions ne va qu'à elles
+  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.matches("[data-schema-pour],.roles"); });      // un document désigné pour certaines questions ne va qu'à elles ; « 👥 seul ou à plusieurs » se lit au départ, pas au-dessus de chaque question (24/12/2026)
   var ressBtn = null;
   if (ressQ.length){ ressBtn = el("button", "ms-ressbtn ms-seul"); ressBtn.type = "button"; ressBtn.setAttribute("data-ms", "ress"); A.insertBefore(ressBtn, ress[0].parentNode === A ? ress[0] : kids[i]); }
   var J = 0, figs = [], ressFig = ressQ.some(visuel);
@@ -4486,7 +4486,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
 </fieldset></div>
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e5_3" data-melange="1">
   <legend>Dans la liste d’événements de Packet Tracer, les horodatages vont de 0,000 à 0,010 s. Que peut-on affirmer pour cet aller-retour&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__2" value="que cet aller-retour met 10 ms dans cette simulation"><label for="e5_3__2">que cet aller-retour met 10 ms dans cette simulation</label></div>
+  <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__2" value="que cet aller-retour met 10 millisecondes dans cette simulation"><label for="e5_3__2">que cet aller-retour met 10 millisecondes dans cette simulation</label></div>
   <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__4" value="que le simulateur arrondit tous les temps à zéro"><label for="e5_3__4">que le simulateur arrondit tous les temps à zéro</label></div>
   <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__1" value="que la simulation est truquée pour aller vite"><label for="e5_3__1">que la simulation est truquée pour aller vite</label></div>
   <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__3" value="que le message a raté son voyage aller-retour"><label for="e5_3__3">que le message a raté son voyage aller-retour</label></div>
@@ -4553,7 +4553,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
 <section class="demo dm-questions" id="reponses-e5_2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
 <li><p>Entre 0.002 (R-MQ) et 0.003 (R-NY), que s'est-il passé EXACTEMENT dans R-MQ&nbsp;?</p><p>✅ <b>il a lu sa table et transmis sur la rue-pont</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'enveloppe arrive, R-MQ lit la destination, trouve la ligne de New York et la dépose sur la rue-pont. C'est exactement le geste que tu as fait à la main.</p></li>
-<li><p>Dans la liste d’événements de Packet Tracer, les horodatages vont de 0,000 à 0,010&nbsp;s. Que peut-on affirmer pour cet aller-retour&nbsp;?</p><p>✅ <b>que cet aller-retour met 10&nbsp;ms dans cette simulation</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On soustrait&nbsp;: 0,010 − 0,000 =&nbsp;0,010&nbsp;s, soit 10&nbsp;ms. C'est le temps du logiciel&nbsp;: dans la réalité, le trajet serait plus long.</p></li>
+<li><p>Dans la liste d’événements de Packet Tracer, les horodatages vont de 0,000 à 0,010&nbsp;s. Que peut-on affirmer pour cet aller-retour&nbsp;?</p><p>✅ <b>que cet aller-retour met 10 millisecondes dans cette simulation</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On soustrait&nbsp;: 0,010 − 0,000 =&nbsp;0,010&nbsp;s, soit 10&nbsp;ms (millisecondes). C'est le temps du logiciel&nbsp;: dans la réalité, le trajet serait plus long.</p></li>
 <li><p>Sans sa route, R-MQ détruit le message. Quel lien fais-tu avec le libellé de la compétence («&nbsp;justifier la NÉCESSITÉ…&nbsp;»)&nbsp;?</p><p>✅ <b>sans table, aucune communication entre réseaux</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On enlève une seule chose, la route, et plus rien ne passe. C'est donc elle qui rendait l'échange possible&nbsp;: la voilà, la nécessité.</p></li>
 </ul></section>
 <!-- questions-394 « e5_2 » : fin -->
@@ -5226,7 +5226,7 @@ const CHECKS = {
     let ok=0;
     const att={e5_1:"PC-MQ → Switch-MQ → R-MQ → R-NY → Switch-NY → Serveur-NY",
                e5_2:"il a lu sa table et transmis sur la rue-pont",
-               e5_3:"que cet aller-retour met 10 ms dans cette simulation",
+               e5_3:"que cet aller-retour met 10 millisecondes dans cette simulation",
                e5_4:"sans table, aucune communication entre réseaux"};
     Object.entries(att).forEach(([id,v])=>{ if(val(id)===v) ok++; });
     const e=window.__exp||{};

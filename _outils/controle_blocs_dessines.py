@@ -55,7 +55,8 @@ ARCH = "_archive-anciennes-versions/C7_C9_Creation-conception-realisation-innova
 EN_ATTENTE = {
     # Lot 2 — thème 3 · 3e_C9.2 : fait le 11/12/2026 (six captures réelles de Vittascience, planches retirées)
     # Lot 3 — thème 2 · 5e_C6.1 (le lampadaire)
-    T2 + "sequence_5e_C6.1-C6.3_programmer_lampadaire.html": 1,
+    # la séquence : un seul dessin, montré à côté de chacune des questions qui le lisent (n°331, 22/12/2026) : 13 références
+    T2 + "sequence_5e_C6.1-C6.3_programmer_lampadaire.html": 13,
     T2 + "qcm_5e_C6.1-C6.3_programmer_lampadaire.html": 1,
 }
 

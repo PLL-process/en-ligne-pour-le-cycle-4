@@ -1247,7 +1247,7 @@ function activite(A, E){
   E.push({ t:"depart", titre:nom, n:tete.concat(ress, consigne) });
   /* sur un écran de question, la ressource ne repose pas une question déjà posée ailleurs (une question à la fois,
      règle d'or n°335) : un bloc de la ressource qui porte un champ de réponse reste sur l'écran de départ */
-  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.hasAttribute("data-schema-pour"); });      // un document désigné pour certaines questions ne va qu'à elles
+  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.matches("[data-schema-pour],.roles"); });      // un document désigné pour certaines questions ne va qu'à elles ; « 👥 seul ou à plusieurs » se lit au départ, pas au-dessus de chaque question (24/12/2026)
   var ressBtn = null;
   if (ressQ.length){ ressBtn = el("button", "ms-ressbtn ms-seul"); ressBtn.type = "button"; ressBtn.setAttribute("data-ms", "ress"); A.insertBefore(ressBtn, ress[0].parentNode === A ? ress[0] : kids[i]); }
   var J = 0, figs = [], ressFig = ressQ.some(visuel);
@@ -3478,7 +3478,7 @@ body.ms details.epingle{display:none!important}
 .preuve-reseau li{padding:.32rem 0}
 @media print{.preuve-reseau{background:white;color:black;border-color:#444}}
 </style>
-  <details class="preuve-reseau" id="messages-pas-a-pas">
+  <details class="preuve-reseau" id="messages-un-par-un">
     <summary>🧪 Micro-défi hors ligne : Trois messages reçus, combien de mesures ?</summary>
     <p>Prédis ce que la station réceptrice doit enregistrer. Lis ensuite la file d’arrivée puis explique le trou et le doublon.</p>
     <ol><li>La station reçoit le message <b>417</b>.</li><li>Elle reçoit une deuxième copie du <b>417</b>.</li><li>Elle reçoit <b>419</b>. Pour cet exemple, les numéros se suivent normalement.</li></ol>

@@ -1238,7 +1238,7 @@ function activite(A, E){
   E.push({ t:"depart", titre:nom, n:tete.concat(ress, consigne) });
   /* sur un écran de question, la ressource ne repose pas une question déjà posée ailleurs (une question à la fois,
      règle d'or n°335) : un bloc de la ressource qui porte un champ de réponse reste sur l'écran de départ */
-  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.hasAttribute("data-schema-pour"); });      // un document désigné pour certaines questions ne va qu'à elles
+  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.matches("[data-schema-pour],.roles"); });      // un document désigné pour certaines questions ne va qu'à elles ; « 👥 seul ou à plusieurs » se lit au départ, pas au-dessus de chaque question (24/12/2026)
   var ressBtn = null;
   if (ressQ.length){ ressBtn = el("button", "ms-ressbtn ms-seul"); ressBtn.type = "button"; ressBtn.setAttribute("data-ms", "ress"); A.insertBefore(ressBtn, ress[0].parentNode === A ? ress[0] : kids[i]); }
   var J = 0, figs = [], ressFig = ressQ.some(visuel);
@@ -4424,7 +4424,7 @@ impératif :
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> appliquer, sans en sauter une ligne, le protocole que tu viens
   d'écrire. <b>Compétences :</b> 3e_C8.2 et 3e_C3.4. <b>Production attendue :</b> 10 relevés.</p></details>
   <p>Remonte au banc, mode <b>⟂ flexion</b>. Pour chaque candidat : profilé neuf (↺), montée
-  par paliers. Arrête-toi à <b>100 N exactement</b>, clique sur « Noter une lecture à 100 N », reporte la flèche, puis poursuis jusqu’à la rupture. Ce sont des valeurs du modèle, pas des mesures sur un mât réel.</p>
+  par paliers. Arrête-toi à <b>100 N</b> (newtons) exactement, clique sur « Noter une lecture à 100 N », reporte la flèche, puis poursuis jusqu’à la rupture. Ce sont des valeurs du modèle, pas des mesures sur un mât réel.</p>
   <p id="suiviMats100" class="meta">Lectures à 100 N notées : 0/5.</p>
   <p class="meta"><b>Limite du calcul :</b> le modèle de poutre est utilisé pour les petites déformations. Une flèche simulée de plusieurs centaines de millimètres sur un mât de 2 m donne un ordre de grandeur, pas une mesure au dixième près. Compare-la au seuil du cahier des charges, sans en déduire une mesure réelle.</p>
 
@@ -4595,7 +4595,7 @@ impératif :
     <button class="btn small" id="releves-avis-secours" type="button" aria-pressed="false">Je n’ai pas tous mes relevés : afficher les données de secours</button>
     <table class="releve" aria-describedby="releves-avis-note">
       <caption>Les mesures à lire avant de décider</caption>
-      <thead><tr><th scope="col">Candidat</th><th scope="col">Flèche à 100 N (mm)</th><th scope="col">Charge de rupture (N)</th></tr></thead>
+      <thead><tr><th scope="col">Candidat</th><th scope="col">Flèche à 100 N (newtons), en mm</th><th scope="col">Charge de rupture (N)</th></tr></thead>
       <tbody></tbody>
     </table>
     <noscript><p>JavaScript est désactivé : lis tes dix mesures sur ta fiche de relevé de séance 3.</p></noscript>

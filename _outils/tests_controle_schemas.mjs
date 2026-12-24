@@ -52,6 +52,9 @@ const CAS = {
   // flèche courte (18/12/2026) : une flèche de 6 unités entre deux cadres à 16 unités — une pointe sans trait
   flecheCourte: svg(cadre(20, 120, 140, 60, 'Départ') + cadre(176, 120, 140, 60, 'Arrivée')
     + `<path d="M163 150 H 169" stroke="#336" stroke-width="2" fill="none" marker-end="url(#m)"/>`),
+  // le « oui » d'un losange, dans le coin vide de sa boîte (24/12/2026) ; puis un texte trop long pour son losange
+  losangeOui: svg(`<polygon points="120,60 220,110 120,160 20,110" fill="#eef" stroke="#336"/><text x="120" y="114" text-anchor="middle">Il pleut ?</text><text x="212" y="80">oui</text>` + cadre(260, 85, 130, 50, 'Fermer')),
+  losangeTrop: svg(`<polygon points="120,60 220,110 120,160 20,110" fill="#eef" stroke="#336"/><text x="120" y="114" text-anchor="middle">Le vent dépasse-t-il cinquante kilomètres ?</text>`),
   // un tableau de douze cellules : douze cadres, aucune entité
   grandTableau: svg(Array.from({ length: 12 }, (_, i) => cadre(20 + (i % 4) * 130, 30 + Math.floor(i / 4) * 40, 130, 40, 'Case ' + (i + 1))).join('')),
 };
@@ -78,6 +81,8 @@ t('étiquette à 10 unités de sa flèche : rien', R.etiquettePosee.score === 0,
 t('trois boîtes alignées à 6 % près : ⚠ presque égaux, une paire, aucun ✘', R.presqueEgaux.defauts.filter(d => d.type === 'presque égaux').length === 1 && /2 paire/.test(R.presqueEgaux.defauts.find(d => d.type === 'presque égaux').detail) && R.presqueEgaux.croix === 0, JSON.stringify(R.presqueEgaux.defauts));
 t('FAUX COUPABLE — trois boîtes franchement différentes : rien', R.differents.score === 0, JSON.stringify(R.differents.defauts));
 t('une flèche de 6 unités : ⚠ flèche courte, aucun ✘', R.flecheCourte.defauts.some(d => d.type === 'flèche courte') && R.flecheCourte.croix === 0, JSON.stringify(R.flecheCourte.defauts));
+t('FAUX COUPABLE — le « oui » posé dans le coin vide d\'un losange : aucun ✘', R.losangeOui.croix === 0, JSON.stringify(R.losangeOui.defauts));
+t('un texte plus long que son losange : débordement', types('losangeTrop').includes('débordement'), JSON.stringify(R.losangeTrop.defauts));
 t('les autres schémas propres ne portent ni presque égaux ni flèche courte', ['propre', 'traversee', 'chaines', 'charge', 'neuf', 'tableauAere', 'grandTableau'].every(n => !R[n].defauts.some(d => d.type === 'presque égaux' || d.type === 'flèche courte')), JSON.stringify(['propre', 'traversee', 'chaines', 'charge', 'neuf', 'tableauAere', 'grandTableau'].map(n => [n, R[n].defauts])));
 // ── la charge : une mesure, jamais un défaut ──
 t('schéma propre : 2 entités, 4 mots, pas chargé', R.propre.entites === 2 && R.propre.mots === 4 && R.propre.charge === false, JSON.stringify([R.propre.entites, R.propre.mots, R.propre.charge]));

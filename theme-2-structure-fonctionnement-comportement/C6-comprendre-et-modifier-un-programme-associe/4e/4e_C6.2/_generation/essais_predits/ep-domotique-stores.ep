@@ -124,8 +124,8 @@
     var fl = function (id, d) { g["a-" + id] = el("path", {"class": "fl", d: d, "marker-end": "url(#epstP)"}, svg); };
     if (q === "A") { var defs = el("defs", {}, svg), m = el("marker", {id: "epstP", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto"}, defs); el("path", {d: "M0 0L10 5L0 10z", fill: "#94a3b8"}, m); }
     fl("d1", "M90 92V112"); fl("b1", "M166 144H179"); fl("d2", "M90 174V192"); fl("b2", "M166 224H179"); fl("b3", "M90 254V266");
-    g.o1 = el("text", {"class": "ou", x: 156, y: 123}, svg, "oui"); g.n1 = el("text", {"class": "ou", x: 96, y: 188}, svg, "non");
-    g.o2 = el("text", {"class": "ou", x: 156, y: 203}, svg, "oui"); g.n2 = el("text", {"class": "ou", x: 96, y: 266}, svg, "non");
+    g.o1 = el("text", {"class": "ou", x: 160, y: 123}, svg, "oui"); g.n1 = el("text", {"class": "ou", x: 96, y: 188}, svg, "non");
+    g.o2 = el("text", {"class": "ou", x: 160, y: 203}, svg, "oui"); g.n2 = el("text", {"class": "ou", x: 96, y: 266}, svg, "non");
     var noeud = function (id, forme) { var n = el("g", {}, svg); el(forme[0], forme[1], n).setAttribute("class", "bx"); g[id] = n; return n; };
     g.lire = noeud("lire", ["polygon", {points: "26,58 170,58 154,92 10,92"}]); g.lireTx = el("text", {"class": "tx", x: 90, y: 80}, g.lire, "");
     g.d1 = noeud("d1", ["polygon", {points: "90,114 166,144 90,174 14,144"}]); g.d1a = el("text", {"class": "tx", x: 90, y: 141}, g.d1, ""); g.d1b = el("text", {"class": "tx", x: 90, y: 158}, g.d1, "");

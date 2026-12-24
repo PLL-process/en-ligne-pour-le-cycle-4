@@ -121,6 +121,22 @@ cas("un casier vide déclaré d'avance n'est pas un verrou", () => {
     : `sortie ${r.code} — un casier vide a été pris pour un verrou\n     ${r.sortie.trim().slice(0, 300)}`;
 });
 
+cas("un casier qui ne contient que des vides est vide aussi", () => {
+  const r = lancer({ 'lot/sequence_a.html': page('window.__exp = {"coupure":{"modes":{},"reprise":0},"retraits":{"temoin":null,"verifies":{}}};') });
+  return r.code === 0 ? null : `sortie ${r.code}\n     ${r.sortie.trim().slice(0, 300)}`;
+});
+
+cas('une seule observation au fond d\'un casier suffit à le refuser', () => {
+  const r = lancer({ 'lot/sequence_a.html': page('window.__exp = {"coupure":{"modes":{"brusque":true},"reprise":0}};') });
+  return r.code === 1 ? null : `sortie ${r.code} au lieu de 1`;
+});
+
+cas('une valeur de départ déclarée passe ; une autre valeur de la même clé, non', () => {
+  const a = lancer({ 'lot/sequence_a.html': page('window.__sim = {"phase":"constat"};') });
+  const b = lancer({ 'lot/sequence_a.html': page('window.__sim = {"phase":"fini"};') });
+  return a.code === 0 && b.code === 1 ? null : `sorties ${a.code} et ${b.code} au lieu de 0 et 1`;
+});
+
 cas('un nom autre que __exp est vu aussi (règle n°269)', () => {
   const r = lancer({ 'lot/sequence_a.html': page('window.__simOk = true;') });
   if (r.code !== 1) return `sortie ${r.code} au lieu de 1 — seul __exp serait donc regardé`;

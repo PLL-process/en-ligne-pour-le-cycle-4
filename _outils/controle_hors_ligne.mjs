@@ -41,6 +41,9 @@
  * Un lien vers un OUTIL en ligne (éditeur, compilateur, CAO : voir OUTILS) est
  * accepté si un bloc qui le contient — section, article, .activite — porte un
  * `.activite-en-ligne` parmi ses QUATRE premiers enfants, avant le lien. Un
+ * volet replié (`details`) est un bloc comme un autre ; et une mention qui dit
+ * « du début à la fin », en tête de page, vaut pour toute la page (24/12/2026 :
+ * les TP Onshape). Un
  * lien vers une VIDÉO (voir MEDIAS) est une source s'il est dans une
  * `.ressource` qui porte son `.ressource-repli` (« Si la vidéo ne s'ouvre
  * pas ») ; sinon il est jugé comme un outil. Tout lien peut être déclaré
@@ -201,8 +204,11 @@ export async function mesurerNavigateur(ctx, url) {
     const dom = (h) => { try { return new URL(h).hostname.replace(/^www\./, ''); } catch { return ''; } };
     const dans = (h, liste) => liste.some((d) => h === d || h.endsWith('.' + d));
     const aMention = (a) => {
+      // toute la page se fait en ligne, et elle le dit en tête : la mention vaut pour chaque lien qui suit
+      if ([...document.querySelectorAll('.activite-en-ligne')].some((m) => /du début à la fin/.test(m.textContent) && !m.closest('.activite, section.palier, details')
+        && (m.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING))) return true;
       for (let e = a.parentElement; e; e = e.parentElement) {
-        if (!e.matches('section, article, .activite, main, body')) continue;
+        if (!e.matches('section, article, .activite, details, main, body')) continue;
         // la mention elle-même, ou posée dans un ENCADRÉ (jamais dans un bloc
         // d'activité : la section entière n'est pas « le début » de body — le
         // banc l'a montré, la mention placée après le lien passait par là)

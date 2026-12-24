@@ -1157,7 +1157,7 @@ function activite(A, E){
   E.push({ t:"depart", titre:nom, n:tete.concat(ress, consigne) });
   /* sur un écran de question, la ressource ne repose pas une question déjà posée ailleurs (une question à la fois,
      règle d'or n°335) : un bloc de la ressource qui porte un champ de réponse reste sur l'écran de départ */
-  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.hasAttribute("data-schema-pour"); });      // un document désigné pour certaines questions ne va qu'à elles
+  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.matches("[data-schema-pour],.roles"); });      // un document désigné pour certaines questions ne va qu'à elles ; « 👥 seul ou à plusieurs » se lit au départ, pas au-dessus de chaque question (24/12/2026)
   var ressBtn = null;
   if (ressQ.length){ ressBtn = el("button", "ms-ressbtn ms-seul"); ressBtn.type = "button"; ressBtn.setAttribute("data-ms", "ress"); A.insertBefore(ressBtn, ress[0].parentNode === A ? ress[0] : kids[i]); }
   var J = 0, figs = [], ressFig = ressQ.some(visuel);
@@ -4389,10 +4389,11 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <p>Le graphique dit <b>combien de temps</b>. <br>Il ne dit pas <b>ce que la machine décide</b>. Pour
   cela, il faut écrire le parcours comme une suite d'<b>actions</b> et de <b>tests</b>&nbsp;: c'est
   un <b>algorigramme</b>.</p>
-  <p class="meta">📐 <b>Rappel des formes</b>&nbsp;: un <b>parallélogramme</b> pour ce qui entre
-  ou ce qui sort (lire la carte, afficher, déverrouiller), un <b>rectangle</b> pour un calcul, une attente ou un geste, un
-  <b>losange</b> pour un test (une question à deux sorties, oui et non), un <b>ovale</b> pour le
-  début et la fin. <br>Une flèche qui remonte, c'est une <b>reprise</b>.</p>
+  <figure class="fig" id="act3-formes" data-schema-pour="a3_1 a3_2 a3_3 a3_4 a3_algo" style="width:100%;max-width:23rem;break-inside:avoid">
+    <img src="../../../../_ressources-communes/Images/Ressources%20transversales/quatre-formes-algorigramme.svg" width="350" height="306" alt="Les quatre formes d'un algorigramme. Ovale : le début, la fin. Parallélogramme : ce qui entre ou ce qui sort, par exemple afficher l'heure. Rectangle : calculer, attendre. Losange : un test, avec deux sorties, oui et non.">
+    <figcaption>📐 <b>Rappel des formes.</b> Lire la carte, afficher, déverrouiller&nbsp;: un parallélogramme. Un geste de l'usager&nbsp;: un rectangle.
+    <br>Une flèche qui remonte, c'est une <b>reprise</b>.</figcaption>
+  </figure>
 
   <fieldset class="qcm-groupe" id="a3_1">
   <legend>Dans un algorigramme, avec quelle forme dessines-tu «&nbsp;la carte est-elle reconnue&nbsp;?&nbsp;»&nbsp;?</legend>

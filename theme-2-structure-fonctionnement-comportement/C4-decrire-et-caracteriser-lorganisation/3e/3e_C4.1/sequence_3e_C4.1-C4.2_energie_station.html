@@ -1181,7 +1181,7 @@ function activite(A, E){
   E.push({ t:"depart", titre:nom, n:tete.concat(ress, consigne) });
   /* sur un écran de question, la ressource ne repose pas une question déjà posée ailleurs (une question à la fois,
      règle d'or n°335) : un bloc de la ressource qui porte un champ de réponse reste sur l'écran de départ */
-  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.hasAttribute("data-schema-pour"); });      // un document désigné pour certaines questions ne va qu'à elles
+  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.matches("[data-schema-pour],.roles"); });      // un document désigné pour certaines questions ne va qu'à elles ; « 👥 seul ou à plusieurs » se lit au départ, pas au-dessus de chaque question (24/12/2026)
   var ressBtn = null;
   if (ressQ.length){ ressBtn = el("button", "ms-ressbtn ms-seul"); ressBtn.type = "button"; ressBtn.setAttribute("data-ms", "ress"); A.insertBefore(ressBtn, ress[0].parentNode === A ? ress[0] : kids[i]); }
   var J = 0, figs = [], ressFig = ressQ.some(visuel);
@@ -4445,7 +4445,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       <h4>📝 Version papier — suivre la chaîne d'énergie</h4>
       <p>Sans le script, le dessin n'évolue pas. Garde sa structure : les trajets sont les mêmes, mais la source qui alimente la carte dépend de la situation.</p>
       <div class="repli-regles">
-        <div><h5>Trajet secteur</h5><p>Alimentation secteur (12 V) → basculement (DISTRIBUER) → convertisseur (12 V → 5 V) → carte.</p></div>
+        <div><h5>Trajet secteur</h5><p>Alimentation secteur 12 V (volts) → basculement (DISTRIBUER) → convertisseur (12 V → 5 V) → carte.</p></div>
         <div><h5>Trajet batterie</h5><p>Batterie (12 V) → régulateur de charge → basculement → convertisseur → carte.</p></div>
       </div>
       <p><b>Règles du modèle :</b> il fait nuit ; le panneau ne produit donc pas. Le basculement privilégie le secteur s'il est disponible, sinon choisit la batterie. La réserve initiale est de 100 %. Si la batterie alimente la carte au cours d'un essai, elle perd 3 points de pourcentage dans ce scénario. Sinon, sa réserve reste identique.</p>

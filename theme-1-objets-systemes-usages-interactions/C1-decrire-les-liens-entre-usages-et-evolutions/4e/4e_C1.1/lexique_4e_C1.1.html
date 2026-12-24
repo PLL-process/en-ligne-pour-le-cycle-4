@@ -738,7 +738,7 @@ function activite(A, E){
   E.push({ t:"depart", titre:nom, n:tete.concat(ress, consigne) });
   /* sur un écran de question, la ressource ne repose pas une question déjà posée ailleurs (une question à la fois,
      règle d'or n°335) : un bloc de la ressource qui porte un champ de réponse reste sur l'écran de départ */
-  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.hasAttribute("data-schema-pour"); });      // un document désigné pour certaines questions ne va qu'à elles
+  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.matches("[data-schema-pour],.roles"); });      // un document désigné pour certaines questions ne va qu'à elles ; « 👥 seul ou à plusieurs » se lit au départ, pas au-dessus de chaque question (24/12/2026)
   var ressBtn = null;
   if (ressQ.length){ ressBtn = el("button", "ms-ressbtn ms-seul"); ressBtn.type = "button"; ressBtn.setAttribute("data-ms", "ress"); A.insertBefore(ressBtn, ress[0].parentNode === A ? ress[0] : kids[i]); }
   var J = 0, figs = [], ressFig = ressQ.some(visuel);
@@ -1672,7 +1672,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence_4e_C1.1-C1.3_tsinghua_feux.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 4e_C1.1</h1>
-<p class="sub ms-entete">93 mots de l'ouverture et des séances, puis 33 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">91 mots de l'ouverture et des séances, puis 33 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 <div class="badges ms-entete"><span class="badge niveau">Niveau 4e</span> <span title="Programme 2024 — 4e_C1.1 : Mettre en relation les objets ou systèmes techniques avec leurs usages." class="badge code">4e_C1.1</span></div>
 </header>
 <main>
@@ -1805,7 +1805,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
  </dl>
 </section>
 <section id="seance-s4">
- <h2>📚 Séance 4 — les mots de la séance <span class="compte">· 23 mots</span></h2>
+ <h2>📚 Séance 4 — les mots de la séance <span class="compte">· 21 mots</span></h2>
  <dl>
   <dt>autonomie</dt>
   <dd>Le temps pendant lequel un appareil fonctionne sans être rechargé : l&#x27;autonomie d&#x27;un drone se compte en minutes. <small class="source">Source : Larousse en ligne, « autonomie », sens 5 — https://www.larousse.fr/dictionnaires/francais/autonomie/6779</small></dd>
@@ -1841,16 +1841,12 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dd>Ce qu&#x27;on fait avant, pour éviter qu&#x27;un danger arrive. <small class="source">Source : Larousse en ligne, « prévention », sens 2 — https://www.larousse.fr/dictionnaires/francais/pr%C3%A9vention/63869</small></dd>
   <dt>réglementaire</dt>
   <dd>Qui est fixé par un règlement officiel. <small class="source">Source : Larousse en ligne, « réglementaire », sens 2 — https://www.larousse.fr/dictionnaires/francais/r%C3%A9glementaire/67658</small></dd>
-  <dt>scribe</dt>
-  <dd>Dans une équipe, celui ou celle qui écrit la trace commune. <small class="source">Source : Larousse en ligne, « scribe », sens 3 (« celui qui écrit pour quelqu&#x27;un d&#x27;autre ») — https://www.larousse.fr/dictionnaires/francais/scribe/71621</small></dd>
   <dt>seuil</dt>
   <dd>La limite à partir de laquelle quelque chose se déclenche : au-dessus du seuil, l&#x27;alerte part. <small class="source">Source : Larousse en ligne, « seuil », sens 4 — https://www.larousse.fr/dictionnaires/francais/seuil/72432</small></dd>
   <dt>verbatim</dt>
   <dd>Les mots exacts, recopiés tels quels. <small class="source">Source : Larousse en ligne, « verbatim » (« reproduction intégrale des propos », « compte rendu fidèle ») — https://www.larousse.fr/dictionnaires/francais/verbatim/81475</small></dd>
   <dt>vérifiable</dt>
   <dd>Qu&#x27;on peut vérifier. <small class="source">Source : Larousse en ligne, « vérifiable » — https://www.larousse.fr/dictionnaires/francais/v%C3%A9rifiable/81535</small></dd>
-  <dt>vérificateur</dt>
-  <dd>Personne chargée de vérifier, de contrôler. <small class="source">Source : Larousse en ligne, « vérificateur » — https://www.larousse.fr/dictionnaires/francais/v%C3%A9rificateur/81536</small></dd>
   <dt>vigilance</dt>
   <dd>Une surveillance attentive, qui ne se relâche pas. <small class="source">Source : Larousse en ligne, « vigilance », sens 1 — https://www.larousse.fr/dictionnaires/francais/vigilance/81953</small></dd>
  </dl>

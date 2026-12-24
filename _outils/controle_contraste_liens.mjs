@@ -72,7 +72,7 @@ const RACINE = path.resolve(ICI, '..');
 /** Le minimum lisible pour du texte normal — WCAG 2.1, niveau AA. */
 export const SEUIL = 4.5;
 
-const IGNORES = new Set(['.git', 'node_modules', '_archive-anciennes-versions', '_outils']);
+const IGNORES = new Set(['.git', 'node_modules', '_archive-anciennes-versions', '_outils', '_generation']);   // `_generation` : la fabrication, pas une page d'élève
 
 /* Les GABARITS de `_outils/` sont lus eux aussi, bien qu'un élève n'en ouvre
    aucun : ils FABRIQUENT des pages élèves. `entrainement_dnb_algorigrammes.html`
@@ -388,9 +388,10 @@ return 0;
  * contre « ~ ». Le contrôle ne partait alors pas, n'écrivait rien, et sortait à
  * 0 — c'est ce qui a rendu `controle_impression.mjs` muet trois semaines.
  * Exportée pour que le banc l'interroge dans les deux sens sans rien lancer. */
-export function lanceDirectement(url, argv1) {
+export function lanceDirectement(url, argv1, windows = process.platform === 'win32') {
   if (!argv1) return false;
-  return path.resolve(fileURLToPath(url)) === path.resolve(argv1);
+  const P = windows ? path.win32 : path.posix;      // le banc joue les deux systèmes depuis n'importe lequel (24/12/2026)
+  return P.resolve(fileURLToPath(url, { windows })) === P.resolve(argv1);
 }
 
 if (lanceDirectement(import.meta.url, process.argv[1])) {

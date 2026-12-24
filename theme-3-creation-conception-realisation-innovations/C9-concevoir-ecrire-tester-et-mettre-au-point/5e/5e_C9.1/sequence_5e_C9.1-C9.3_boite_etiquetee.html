@@ -1350,7 +1350,7 @@ function activite(A, E){
   E.push({ t:"depart", titre:nom, n:tete.concat(ress, consigne) });
   /* sur un écran de question, la ressource ne repose pas une question déjà posée ailleurs (une question à la fois,
      règle d'or n°335) : un bloc de la ressource qui porte un champ de réponse reste sur l'écran de départ */
-  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.hasAttribute("data-schema-pour"); });      // un document désigné pour certaines questions ne va qu'à elles
+  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.matches("[data-schema-pour],.roles"); });      // un document désigné pour certaines questions ne va qu'à elles ; « 👥 seul ou à plusieurs » se lit au départ, pas au-dessus de chaque question (24/12/2026)
   var ressBtn = null;
   if (ressQ.length){ ressBtn = el("button", "ms-ressbtn ms-seul"); ressBtn.type = "button"; ressBtn.setAttribute("data-ms", "ress"); A.insertBefore(ressBtn, ress[0].parentNode === A ? ress[0] : kids[i]); }
   var J = 0, figs = [], ressFig = ressQ.some(visuel);
@@ -3644,7 +3644,7 @@ print("2 + 3 =", 2 + 3)
     </figure>
     <p><b>Au geste 4</b>, la fenêtre «&nbsp;Ouvrir&nbsp;» est celle de ton poste&nbsp;: <b>Documents</b> est dans sa colonne de gauche, et le dossier de ta classe dedans — le même chemin qu'ici.</p>
   </details>
-  <details class="gestes-vitta"><summary>Avec Vittascience (facultatif, Internet nécessaire)</summary><p>Ouvre <a href="https://fr.vittascience.com/python/?mode=code&amp;console=bottom" target="_blank" rel="noopener" style="overflow-wrap:anywhere">https://fr.vittascience.com/python/?mode=code&amp;console=bottom</a> (nouvel onglet) : son éditeur s’ouvre en <b>mode code</b>&nbsp;: efface <code>print('Bonjour&nbsp;!')</code>, écris, <b>Exécuter</b> → le <b>crayon</b>, <code>5e-BOITE-TON&nbsp;NOM</code> → la <b>disquette</b>, <b>Télécharger</b> → Téléchargements → Documents › ta classe. <br>Pour reprendre&nbsp;: <b>📂&nbsp;Ouvrir mon .py</b> dans la page (son en-tête est retiré), puis <b>Ctrl&nbsp;+&nbsp;A</b>, <b>Ctrl&nbsp;+&nbsp;C</b> ici et <b>Ctrl&nbsp;+&nbsp;A</b>, <b>Ctrl&nbsp;+&nbsp;V</b> là-bas — son «&nbsp;Ouvrir → Depuis votre appareil&nbsp;» remettrait <code>print('Bonjour&nbsp;!')</code>.</p></details>
+  <details class="gestes-vitta"><summary>Avec Vittascience (facultatif, Internet nécessaire)</summary><p class="activite-en-ligne">🌐 <b>Vittascience demande une connexion Internet.</b> Sans elle, tout se fait dans la page.</p><p>Ouvre <a href="https://fr.vittascience.com/python/?mode=code&amp;console=bottom" target="_blank" rel="noopener" style="overflow-wrap:anywhere">https://fr.vittascience.com/python/?mode=code&amp;console=bottom</a> (nouvel onglet) : son éditeur s’ouvre en <b>mode code</b>&nbsp;: efface <code>print('Bonjour&nbsp;!')</code>, écris, <b>Exécuter</b> → le <b>crayon</b>, <code>5e-BOITE-TON&nbsp;NOM</code> → la <b>disquette</b>, <b>Télécharger</b> → Téléchargements → Documents › ta classe. <br>Pour reprendre&nbsp;: <b>📂&nbsp;Ouvrir mon .py</b> dans la page (son en-tête est retiré), puis <b>Ctrl&nbsp;+&nbsp;A</b>, <b>Ctrl&nbsp;+&nbsp;C</b> ici et <b>Ctrl&nbsp;+&nbsp;A</b>, <b>Ctrl&nbsp;+&nbsp;V</b> là-bas — son «&nbsp;Ouvrir → Depuis votre appareil&nbsp;» remettrait <code>print('Bonjour&nbsp;!')</code>.</p></details>
 </section>
 <section class="card" id="rp-act2">
   <h2>🔎 Séance 2 — Lire et TESTER le programme fourni (5e_C9.1)</h2>
