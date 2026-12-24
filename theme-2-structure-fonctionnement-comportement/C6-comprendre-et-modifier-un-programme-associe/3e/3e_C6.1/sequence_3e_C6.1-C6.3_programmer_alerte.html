@@ -3366,7 +3366,7 @@ body.ms details.epingle{display:none!important}
       <p class="rattrapage">→ pas encore sûr·e ? <a href="../../4e/4e_C6.1/Synthèses/synthese_eleve_4e_C6.1-C6.3.html#tester">relis « Comment modifier le programme sans rien casser ? » dans la synthèse 4e_C6.1 à C6.3</a></p>
     </li>
   </ul>
-  <p class="change"><b>Dans cette séquence&nbsp;:</b> le programme déclenche une <b>alerte cyclonique</b>. <br>Un arrosage raté se rattrape le lendemain ; une alerte ratée, non. <br>Tu vas devoir écrire un programme dont on peut prouver qu'il réagit au bon moment, et pas seulement constater qu'il a l'air de marcher.</p>
+  <p class="change"><b>Dans cette séquence&nbsp;:</b> le programme déclenche une alerte cyclonique. <br>Un arrosage raté se rattrape le lendemain ; une alerte ratée, non. <br>Tu vas devoir écrire un programme dont on peut prouver qu'il réagit au bon moment, et pas seulement constater qu'il a l'air de marcher.</p>
   <p class="filet">Un mot à garder en tête : un programme est une suite de décisions écrites, et une décision oubliée est un comportement imprévisible.</p>
 </section>
 
@@ -3398,12 +3398,12 @@ body.ms details.epingle{display:none!important}
   <p class="simulation-scolaire" data-simulation="1">🧪 <b>Simulation scolaire</b>&nbsp;: le quartier, ses habitants et les seuils de cette séquence sont <b data-relief="v">inventés pour l'exercice</b>.
   <br>La vraie vigilance météo, en Martinique, c'est Météo-France qui la donne&nbsp;: elle ne se décide pas avec un seul <b data-relief="n" data-def="Le capteur qui mesure la vitesse du vent, en km/h.">anémomètre</b>.</p>
   <div class="declencheur">
-    <p><b>La station du club est réparée, sa sirène fonctionne.</b>
+    <p>La station du club est réparée, sa sirène fonctionne.
     <br>Mais à la réunion du quartier (une histoire inventée), une habitante soulève un vrai problème&nbsp;:
     <br>«&nbsp;Votre sirène se déclenche pareil pour une tempête et pour un ouragan.
     <br>Et quand le niveau est orange, rien ne s'allume dehors&nbsp;: on ne sait pas si c'est sérieux.&nbsp;»</p>
     <p>Elle a raison&nbsp;: dans notre maquette, au niveau orange, le message part vers l'application, mais aucun signal lumineux ne s'allume sur place.</p>
-    <p>Le club techno décide d'améliorer la <b>fonctionnalité d'alerte</b>&nbsp;: une alerte graduée — <b data-relief="n" data-def="Une lampe qui tourne ou clignote pour attirer le regard : un actionneur de la station.">gyrophare</b> seul en orange, sirène seule en rouge, les deux en violet.
+    <p>Le club techno décide d'améliorer la fonctionnalité d'alerte&nbsp;: une alerte graduée — <b data-relief="n" data-def="Une lampe qui tourne ou clignote pour attirer le regard : un actionneur de la station.">gyrophare</b> seul en orange, sirène seule en rouge, les deux en violet.
     <br>Pas besoin de changer le matériel (le gyrophare est déjà branché)&nbsp;: tout se joue dans le programme.
     <br>Encore faut-il le comprendre avant de le modifier… et prouver, essais à l'appui, que la nouvelle <b data-relief="n" data-def="Un état précis du programme : version 1 d&#x27;origine, version 1 recalibrée, version 2. Un essai ne vaut que pour la version qu&#x27;il a essayée.">version</b> fonctionne.</p>
   </div>  <figure class="situation-photo">
@@ -3539,7 +3539,7 @@ body.ms details.epingle{display:none!important}
      « Avant de commencer » ; « Voir où j'en suis » renvoie aux rattrapages de ces lignes. -->
 <section class="card" id="billet" aria-labelledby="billet-t">
   <h2 id="billet-t">🎫 Billet d'entrée — trois questions, sans note</h2>
-  <p class="billet-intro">Une question par ligne du bloc « Avant de commencer ». <br><b>Elles ne sont pas notées et ne comptent pas dans ta progression</b> : elles te disent quoi relire avant de te lancer. <br>« Je ne sais pas encore » est une réponse utile.</p>
+  <p class="billet-intro">Une question par ligne du bloc « Avant de commencer ». <br>Elles ne sont pas notées et ne comptent pas dans ta progression : elles te disent quoi relire avant de te lancer. <br>« Je ne sais pas encore » est une réponse utile.</p>
   <fieldset class="qcm-groupe" id="be_1" data-melange="1">
       <legend>Les relevés montrent un comportement différent de celui qu'on attendait, et on a vérifié que le capteur mesure juste. Que cherche-t-on alors ?</legend>
       <div class="qcm-option"><input type="radio" name="be_1" id="be_1__2" value="un capteur défaillant, qu&#x27;il faudra remplacer" data-pourquoi="On a vérifié que le capteur mesure juste : le remplacer ne changera rien. Le programme fait exactement ce qu'on lui a écrit : cherche quelle règle le permet."><label for="be_1__2">un capteur défaillant, qu'il faudra remplacer</label></div>
@@ -4017,8 +4017,8 @@ if gyrophare_actif:               # ④ nouveau bloc de commande
       <p><b>Erreur de message possible&nbsp;:</b> si Python affiche <code>IndentationError</code>, une ligne de branche n'a pas ses 4 espaces — l'indentation EST la structure du programme.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> oublier l'initialisation à False (à 55&nbsp;km/h, Python s'arrête&nbsp;: <code>gyrophare_actif</code> n'existe pas) ; mauvaise indentation (la ligne sort de la branche) ; ajouter gyrophare_actif = True dans la branche ROUGE (relis le cahier des charges&nbsp;: rouge = sirène seule) ; écrire <code>&gt;=</code> au lieu de <code>&gt;</code> (le banc le voit à 118).</div>
-    <div class="retenir" data-relief-cache><b>📌 À retenir :</b> une nouvelle fonctionnalité s'implémente en suivant une <b data-relief="n" data-def="La description précise de ce qu&#x27;on attend d&#x27;un programme ; ici, le cahier des charges et l&#x27;algorigramme de la version 2.">spécification</b> (ici le <b data-relief="n" data-def="Ce que le programme doit faire, écrit avant de le programmer : pour chaque vent, le niveau, la sirène et le gyrophare.">cahier des charges</b> et l'algorigramme) et en imitant les <b>modèles existants</b> du programme (sirene_active).
-    <br>Toujours&nbsp;: initialisation sûre → décision → commande. Puis on <b>exécute</b> pour vérifier.</div>
+    <div class="retenir" data-relief-cache><b>📌 À retenir :</b> une nouvelle fonctionnalité s'implémente en suivant une <b data-relief="n" data-def="La description précise de ce qu&#x27;on attend d&#x27;un programme ; ici, le cahier des charges et l&#x27;algorigramme de la version 2.">spécification</b> (ici le <b data-relief="n" data-def="Ce que le programme doit faire, écrit avant de le programmer : pour chaque vent, le niveau, la sirène et le gyrophare.">cahier des charges</b> et l'algorigramme) et en imitant les modèles existants du programme (sirene_active).
+    <br>Toujours&nbsp;: initialisation sûre → décision → commande. Puis on exécute pour vérifier.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> le banc trouve ton programme conforme au cahier des charges pour les 10 vents (10 / 10).</div>
   </div>
 </section>
@@ -4360,13 +4360,13 @@ message = "Vigilance " + vigilance</pre>
   <h2>📝 Synthèse de la séquence — à retenir</h2>
   <p style="font-size:.88em;color:var(--sub)">Toutes ces notions ont été construites dans les activités 1 à 5.</p>
   <h4>1. La carte d'identité du programme (activités 1-2 — C6.1)</h4>
-  <p>Avant de modifier&nbsp;: identifier les données <b>utilisées</b> (mesures des capteurs, paramètres du concepteur) et <b>produites</b> (états, décisions, messages), puis <b>tracer</b> l'exécution à la main pour prédire les sorties.
+  <p>Avant de modifier&nbsp;: identifier les données <b>utilisées</b> (mesures des capteurs, paramètres du concepteur) et <b>produites</b> (états, décisions, messages), puis <b data-relief="n" data-def="Exécuter un programme à la main, ligne par ligne, en notant la valeur de chaque variable.">tracer</b> l'exécution à la main pour prédire les sorties.
   <br>Les <b>elif</b> s'arrêtent au premier test vrai&nbsp;; l'opérateur <b>&gt;</b> est strict.</p>
   <h4>2. Modifier sans casser (activités 3-4 — C6.3)</h4>
-  <p>Modifier un <b>paramètre</b> = changer une constante nommée (un seul point de modification). <br>Implémenter une <b>nouvelle fonctionnalité</b> = suivre une spécification (algorigramme) en imitant les modèles existants : initialisation sûre (False) → décision (branches, du plus fort au plus faible) → commande (if final). <br>En Python, l'<b>indentation</b> fait partie du langage.</p>
+  <p>Modifier un <b>paramètre</b> = changer une constante nommée (un seul point de modification). <br>Implémenter une <b>nouvelle fonctionnalité</b> = suivre une spécification (algorigramme) en imitant les modèles existants : initialisation sûre (False) → décision (branches, du plus fort au plus faible) → commande (if final). <br>En Python, l'indentation fait partie du langage.</p>
   <h4>3. Valider (activité 5 — C6.3)</h4>
-  <p><b>Plan de tests</b>&nbsp;: des cas qui visent les <b>valeurs frontières</b>&nbsp;; la sortie attendue s'écrit <b data-relief="v">avant</b> d'exécuter, d'après le cahier des charges&nbsp;; puis on exécute la version à valider et on compare, verdict ✔/✘.
-  <br>Un seul ✘ refuse la version&nbsp;; on reteste aussi l'ancien comportement (<b>non-régression</b>).
+  <p><b>Plan de tests</b>&nbsp;: des cas qui visent les <b data-relief="n" data-def="Une valeur égale à un seuil, ou juste à côté : 60 km/h quand le test est « plus de 60 ». C&#x27;est là qu&#x27;un programme se trompe le plus souvent, car &gt; et ≥ n&#x27;y donnent pas le même résultat." data-terme="valeur frontière">valeurs frontières</b>&nbsp;; la sortie attendue s'écrit <b data-relief="v">avant</b> d'exécuter, d'après le cahier des charges&nbsp;; puis on exécute la version à valider et on compare, verdict ✔/✘.
+  <br>Un seul ✘ refuse la version&nbsp;; on reteste aussi l'ancien comportement (<b data-relief="n" data-def="Vérifier, après une modification, que ce qui marchait avant marche encore : on rejoue aussi les anciens essais.">non-régression</b>).
   <br>Un essai ne vaut que pour la version qu'il a essayée&nbsp;: après une modification, on rejoue.</p>
   <h4>🇬🇧 Vocabulaire utile</h4>
   <p class="tag-zone"><span class="tag">donnée d'entrée = input</span><span class="tag">donnée de sortie = output</span><span class="tag">constante = constant</span><span class="tag">seuil = threshold</span><span class="tag">jeu d'essai = test case</span><span class="tag">bogue = bug</span><span class="tag">tracer = to trace</span><span class="tag">indentation = indentation</span></p>
@@ -4423,7 +4423,7 @@ message = "Vigilance " + vigilance</pre>
   <h2>🎁 Bonus (facultatif — hors parcours obligatoire)</h2>
 <details class="bonus-replie"><summary>🎁 Les 4 défis du Bonus — ouvre-les quand tu as fini</summary>
   <p>🐍 <b>Défi Python réel&nbsp;:</b> exécute ta version 2 dans un vrai Python (PyCharm, Thonny ou la console).
-  <br>«&nbsp;💾 Exporter .py&nbsp;» te donne un fichier prêt&nbsp;: il commence par une <b>simulation de la maquette</b> (les deux capteurs, l'envoi, les deux actionneurs), puis ton programme.
+  <br>«&nbsp;💾 Exporter .py&nbsp;» te donne un fichier prêt&nbsp;: il commence par une simulation de la maquette (les deux capteurs, l'envoi, les deux actionneurs), puis ton programme.
   <br>Au lancement, Python te demande le vent, puis la pression&nbsp;: déroule ton plan de tests pour de vrai.</p>
   <pre style="background:#08132c;border-radius:10px;padding:12px;font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace;font-size:.8em;overflow:auto;color:#d7e6ff" data-code-colore="python"># --- Simulation de la maquette (le fichier exporté commence ainsi) ---
 def lire_capteur(nom):
