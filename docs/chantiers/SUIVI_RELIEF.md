@@ -37,7 +37,7 @@ que sur une définition du lot.
 | 2 | `sequence_3e_C5.1-C5.4_sos_station_reparer.html` | 63 | 27 | 6 | — | — | 0 | attend son vocabulaire (`lexique-sequence`) |
 | 2 | `sequence_3e_C6.2_auto_test_station.html` | 53 | 36 | 10 | — | — | 0 | attend son vocabulaire (`lexique-sequence`) |
 | 2 | `sequence_4e_C4.1-C4.9_jardin_connecte.html` | 127 | 56 | 8 | — | — | 0 | attend son vocabulaire (`lexique-sequence`) |
-| 2 | `sequence_4e_C4.1-C4.2-C4.4_book-train.html` | 138 | 48 | 19 | — | — | 0 | attend son vocabulaire (`lexique-sequence`) ; tenue le 24/12 par la session « animations » (#1564) |
+| 2 | `sequence_4e_C4.1-C4.2-C4.4_book-train.html` | 138 | 48 | 20 | — | — | 0 | attend son vocabulaire (`lexique-sequence`) ; tenue le 24/12 par la session « animations » (#1564) |
 | 2 | `sequence_4e_C4.7-C4.9_sos_serre_packet_tracer.html` | 112 | 49 | 6 | — | — | 0 | attend son vocabulaire (`lexique-sequence`) |
 | 2 | `sequence_4e_C5.1-C5.3_depanner_jardin.html` | 20 | 6 | 4 | — | — | 0 | attend son vocabulaire (`lexique-sequence`) |
 | 2 | `sequence_4e_C6.1-C6.3_ajuster_programme_jardin.html` | 49 | 21 | 4 | — | — | 0 | attend son vocabulaire (`lexique-sequence`) |
