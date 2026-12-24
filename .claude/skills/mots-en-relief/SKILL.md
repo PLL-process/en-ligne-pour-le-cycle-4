@@ -167,6 +167,21 @@ ambiguïté — donc, car, parce que, « Sinon, » (l) ; les mots cachés ; la l
 - Lire le bilan de chaque page avant de livrer : il cite chaque notion, chaque vigilance, chaque lien. Puis **relire
   chaque vigilance dans sa phrase** : c'est là qu'un faux positif se voit.
 
+### Ce que la vague a appris (24/12/2026 : 49 séquences, une par PR)
+
+- **Relire dans la phrase, pas dans le bilan** : chaque vigilance, chaque lien, chaque notion posée sur du texte
+  ordinaire. Trois défauts trouvés ainsi — une négation partielle, un encadré « mode d'emploi », la locution « n'a pas
+  besoin de » prise pour la notion « besoin » (`LOCUTIONS` dans l'outil).
+- **Un contrôle rouge se rejoue sur la page d'avant** : toléré seulement s'il donne le même résultat, mot pour mot.
+  Sinon on ne sait pas si la passe l'a causé.
+- **Un banc qui mesure du temps (film, animation) ne se juge pas sur une machine chargée** : le rejouer seul.
+- **Plusieurs dossiers de travail (`git worktree`) : pas de `git stash`**, la pile est commune. Copier la page.
+- **Relire chaque branche telle qu'elle est commitée** avant de pousser : un commit, les fichiers du lot, texte
+  inchangé, nombre de reliefs égal au bilan.
+- **Une PR de thème peut rester ouverte, garde verte, sans aucun rouge** : la fusion automatique avertit et termine en
+  succès quand `main` bouge au même instant. Après une livraison groupée, lire l'état de chaque PR par son numéro.
+- **Un mot souligné (`<u>`) est une insistance** : le coder (souvent une vigilance) ou le retirer ; le contrôle le refuse.
+
 ### Trois attributs de plus (24/12/2026)
 
 - **Au survol de la souris**, la définition s'ouvre ; elle se ferme quand la souris s'éloigne, reste si on clique. Au

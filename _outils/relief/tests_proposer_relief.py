@@ -294,14 +294,18 @@ def rejouer_ne_change_plus_rien():
 
 
 # ------------------------------------------------------------------------------------------------ vague
-def vaguer(corps):
+def pr_voc_avec(entree):
+    return VOC + [entree]
+
+
+def vaguer(corps, voc=None):
     """Joue une vague sur une page écrite dans un dossier temporaire : (code, page écrite, sortie)."""
     with tempfile.TemporaryDirectory() as d:
         chemin = os.path.join(d, "sequence_banc.html")
         with open(chemin, "w", encoding="utf-8") as h:
             h.write(page(corps))
         with open(os.path.join(d, "vocabulaire_banc.json"), "w", encoding="utf-8") as h:
-            json.dump(VOC, h)
+            json.dump(voc or VOC, h)
         sortie = io.StringIO()
         with redirect_stdout(sortie), redirect_stderr(sortie):
             code = pr.main(["vague", chemin])
@@ -369,6 +373,20 @@ def vague_laisse_un_encadre_qui_parle_de_la_page():
     assert code == 0, sortie
     assert "ce qui ne te concerne pas ;" in apres and "demandé, donc rien" in apres, "ni vigilance ni lien dans un mode d'emploi"
     assert '<strong data-relief="v">n\'agit pas</strong>' in apres, "l'encadré suivant, lui, est un savoir"
+
+
+@cas
+def vague_ne_prend_pas_une_locution_pour_la_notion():
+    # 5e_C2.1, 24/12/2026 : « n'a pas besoin d'être visible » avait reçu le relief de la notion « besoin »
+    voc = pr_voc_avec({"mot": "besoin", "formes": ["besoins"], "definition": "Ce qui manque à quelqu'un.", "seance": "s1", "source": "banc"})
+    corps = ('<div class="retenir"><b>À retenir :</b> un interacteur a besoin d\'un lien, pas d\'être visible ; au besoin, on le nomme.</div>\n'
+             '<div class="retenir"><b>À retenir :</b> la bête à cornes exprime le besoin en trois questions.</div>')
+    code, apres, sortie = vaguer(corps, voc)
+    assert code == 0, sortie
+    assert "a besoin d'un lien" in apres and "au besoin, on" in apres, "la locution reste du texte"
+    assert 'exprime le <b data-relief="n" data-def="Ce qui manque à quelqu\'un.">besoin</b> en trois' in apres or \
+           'exprime le <b data-relief="n" data-def="Ce qui manque à quelqu&#x27;un.">besoin</b> en trois' in apres, "la notion, elle, est marquée"
+    assert apres.split("</head>")[1].count('data-relief="n"') == 1
 
 
 @cas
