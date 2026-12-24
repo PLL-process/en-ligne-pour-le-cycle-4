@@ -188,3 +188,27 @@ Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
   Vittascience et que la séquence fait quatre essais ; la page de redirection dit « immédiate ».
 - Les pointes de flèche de l'essai prédit du TP mBot2 sont en unités du dessin (`markerUnits="userSpaceOnUse"`).
 - Bancs : `tests_3e_C9.1.mjs` **96 / 96**, `tests_regle_311_3e_C9.1.mjs` 34 / 34, TP mBot2 104 / 104.
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la séquence pilote du thème 3
+
+Skill `mots-en-relief`, validé par Pascal le 24/12/2026. Aucun mot du texte n'a changé (empreinte du texte identique
+avant et après, vérifiée par `_outils/relief/proposer_relief.py`).
+
+- **Objectifs écrits avant de choisir** — ouverture : savoir ce qu'on va apprendre (variable, types, mise au point) ;
+  séance 1 : dire ce que contient une variable après chaque instruction ; séance 2 : prédire ce que fait `+` selon le
+  type ; séance 3 : trouver les trois familles de bugs ; séance 4 : élaborer, traduire, mettre au point.
+- **Posé** : 18 notions (14 différentes, chacune avec la définition de `vocabulaire_3e_C9.1.json`), 6 vigilances,
+  19 verbes de consigne ; mots cachés dans les 5 encadrés « À retenir » ; une légende repliée sous la carte
+  « Avant de commencer ». 6 gras sans fonction retirés. Aucun lien logique : ces encadrés n'en écrivent pas.
+- **Laissé tel quel** : la carte « Avant de commencer » (posée par `trois_lignes.py` d'après ses données), les blocs
+  entre marqueurs, les mots en capitales, les noms de types du code (`int`, `float`, `str`).
+- `controle_relief.py --strict` : 43 reliefs, 0,7 % du texte, aucun écart ; `poser_relief.py --verifier` : à jour.
+- 48 contrôles, poseurs et bancs rejoués **avant et après** sur la page : mêmes résultats (seule la moyenne de mots par
+  phrase d'un bloc passe de 6,3 à 6,4). Dont : `tests_3e_C9.1.mjs` 96 / 96, `tests_regle_311_3e_C9.1.mjs` 34 / 34,
+  billets 270 combinaisons, squelette, page ouverte à 390 px, zoom à 200 %, voix des consignes (10 boutons, à jour),
+  mode mission, hors-ligne, trois lignes (à jour).
+- Navigateur, 390 px, au doigt : la définition s'ouvre près du mot et se ferme par Échap (le focus revient au mot) ;
+  en mode mission elle passe au-dessus des barres et se ferme par « Suivant » ; « Cacher les mots à retenir » (bouton de
+  44 px de haut), un mot touché → « 1 mot retrouvé sur 2 » ; aucune erreur de script ; 390 px de large.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
