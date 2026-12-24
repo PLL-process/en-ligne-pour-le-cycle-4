@@ -12,7 +12,7 @@
 | Domaines du socle | D1.3 « Les langages mathématiques, scientifiques et informatiques » (lire un diagramme fonctionnel, respecter une norme de représentation, rédiger une justification technique) · D2 « Les méthodes et outils pour apprendre » (binôme, draw.io, fichiers nommés et rangés) · D4 « Les systèmes naturels et les systèmes techniques » (analyse d'un système automatisé réel) |
 | CRCN | **3.4 Programmer** (niv. 2) — lire et construire un algorigramme normalisé · **3.3 Adapter les documents à leur finalité** (niv. 2) — choisir ET justifier un format d'export. Travaillées par les activités, pas par le QCM : le CRCN est le résultat d'une activité authentique, jamais une étiquette (règle d'or n°7) |
 | Logiciels | **draw.io** (installé ou `app.diagrams.net` — aucun compte, aucun envoi de fichier) et **LibreOffice Impress** |
-| Durée | 4 séances de 55 min — 189 min d'activités annoncées (+10 de marge de service) pour 220 disponibles (règle d'or n°23). Passée de 3 à 4 séances le 24/10/2026 : en trois séances, la vidéo et trois activités sans durée écrite (≈ 35 min) faisaient déborder la première séance d'environ 25 min |
+| Durée | 4 séances de 55 min — 194 min d'activités annoncées (+10 de marge de service) pour 220 disponibles (règle d'or n°23). Passée de 3 à 4 séances le 24/10/2026 : en trois séances, la vidéo et trois activités sans durée écrite (≈ 35 min) faisaient déborder la première séance d'environ 25 min |
 
 ## Sous-compétences
 
@@ -51,8 +51,11 @@ nacelle reste-t-elle à plat dans la montée verticale ? Sans connexion, les deu
 **Séance 1 — Décoder le Book Train.** Billet d'entrée et vidéo, puis remise en ordre du trajet d'un livre (act. 1.1),
 tri information / énergie (act. 1.2) et diagramme fonctionnel fonction ↔ solution (act. 1.3).
 
-**Séance 2 — Les deux chaînes, dans draw.io.** Transformations d'énergie bloc par bloc (act. 2.1), chaîne d'énergie
-complétée dans draw.io (act. 2.2), puis chaîne d'information complétée de ses capteurs (act. 2.3).
+**Séance 2 — Les deux chaînes, dans draw.io.** D'abord un exemple résolu sur un autre objet (23/12/2026, environ 5 min) :
+le film « Voyage dans la borne » suit l'information, puis l'énergie, dans une borne de vélos de Hangzhou, et les deux
+chaînes se construisent sous l'image. À projeter, ou seul avec un casque ; le film s'arrête sur une question avant de
+donner le nom des énergies. Puis les transformations d'énergie bloc par bloc (act. 2.1), la chaîne d'énergie complétée dans
+draw.io (act. 2.2), et la chaîne d'information complétée de ses capteurs (act. 2.3).
 
 **Séance 3 — Traduire en algorigramme.** Chaque forme normalisée et son métier (act. 3.1), puis construction
 complète de l'algorigramme du trajet dans draw.io, avec ses deux tests et sa boucle d'attente (act. 3.2),
@@ -66,7 +69,7 @@ remise du livre entrent ou sortent (parallélogrammes) ; les gestes du magasinie
 **Billet de sortie** (28/11/2026, n°330), en fin de séance 4, environ 5 minutes, seul et sans aide : le monte-plats de
 la cantine, un objet neuf. Question 1 (4e_C4.2) : sa chaîne d'énergie — on regarde le moteur qui convertit, et le
 treuil qui change la rotation en translation. Question 2 (CRCN 3.4) : son algorigramme — on regarde les symboles, et
-chaque NON qui revient avant son test. L'activité 4.3 passe de 35 à 30 minutes, et la 4.2 de 15 à 10 minutes (22/12/2026) : S1 46, S2 45, S3 48, S4 50, soit 189 minutes. Le QCM se fait à la maison.
+chaque NON qui revient avant son test. L'activité 4.3 passe de 35 à 30 minutes, et la 4.2 de 15 à 10 minutes (22/12/2026) : S1 46, S2 45, S3 48, S4 50, soit 189 minutes ; depuis le 23/12/2026, l'exemple de la borne porte la séance 2 à 50 min, soit 194. Le QCM se fait à la maison.
 Au QCM, sept questions sur document (22/12/2026) : quatre sur « Les constituants du Book Train, dans le désordre », trois
 (q25 à q27) sur « Le trajet du livre, dans l'ordre », les deux documents écrits par `documents_qcm.py` (n°345). Les figures
 des chaînes, qui portaient le corrigé, n'y sont plus. L'activité 3.2 compte dans la progression (0 / 10).

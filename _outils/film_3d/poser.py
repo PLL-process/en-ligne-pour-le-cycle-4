@@ -92,6 +92,7 @@ def schema(lot, s):
     if not c: return []
     t = re.sub(r'\scontent="[^"]*"', "", (lot / c["svg"]).read_text(encoding="utf-8").strip(), count=1); t = re.sub(r'(<svg\b[^>]*?) width="\d+" height="\d+" style="[^"]*"', r"\1", t, count=1); pref = s["id"] + "-ch-"
     for i in re.findall(r' id="([^"]+)"', t): t = t.replace(' id="%s"' % i, ' id="%s%s"' % (pref, i)).replace("url(#%s)" % i, "url(#%s%s)" % (pref, i))
+    t = t.replace("<svg ", '<svg data-loupe="non" ', 1)                       # toucher un bloc rejoue le film : la loupe de la page ne s'ouvre pas
     t = t.replace('aria-labelledby="t d"', 'aria-labelledby="%st %sd"' % (pref, pref)); la = set(re.findall(r'data-id="([^"]+)"', t)); dits = {m for _, _, l in c["scenes"] for m in l}
     if dits - la or la - dits: raise SystemExit("✘ %s : morceaux du schéma sans dessin %s, ou jamais montrés %s" % (s["objet"], sorted(dits - la), sorted(la - dits)))
     return ['  <figure class="f3d-chaine">', '    <div class="cel" data-cel-nom="%s">' % e(c["nom"]), "    " + t.replace("\n", " "), "    </div>", "    <figcaption>%s</figcaption>" % e(c["legende"]), "  </figure>"]
