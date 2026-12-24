@@ -48233,3 +48233,43 @@ La vérification réelle du repli CAO a montré une seule pointe de flèche à l
 **Et le robot mBot2** (3e C9.1) : une image illisible, à la coupe de la sixième seconde, est remplacée par la suivante. Même durée, même voix.
 
 **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.
+
+### 24/12/2026 — Sentinelle : la casquette du boîtier, un modèle et non une loi universelle (3e C7.7, n°334)
+
+**Avant.** La phrase à recopier dans l'essai de la casquette disait « au-delà de 45°, la buse imprime dans le vide » ; les propositions de l'activité 1, le bilan, les synthèses et le lexique prolongeaient cette généralisation. La version papier était déjà prudente (#1559). Or le modèle du lot est explicite : couche 0,20 mm, cordon 0,45 mm, seuil géométrique de demi-appui à environ 48,4°, profil pédagogique conservateur à 45°.
+
+**Après.** La séquence, la source de l'essai et les synthèses distinguent le profil retenu de la tenue réelle, qui dépend entre autres de la largeur du cordon, de la hauteur de couche et du refroidissement. À 45°, 0,25/0,45 ≈ 56 % d'appui ; à 70°, le décalage 0,55 mm est supérieur à la largeur du cordon, soit aucun appui dans ce modèle. Redessiner la pente évite les supports dans l'essai ; vérifier sur la pièce produite la protection effective du joint. Source constructeur : [Prusa Research, Modeling with 3D printing in mind](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135). Le seuil de 45° du profil, les réponses, identifiants, valeurs sauvegardées, calculs, trois essais et médias sont conservés ; la valeur historique du choix A reste une clé de sauvegarde, son libellé et son accessibilité sont corrigés. Le QCM C7.7 est réservé par Claude (chantier Mission suspendu) : le retour « Au-delà de 45°... » de l'item Surplomb et ses explications connexes lui sont signalés, sans édition.
+
+**Preuves.** Banc ciblé `_generation/essais_predits/banc_limites_casquette.py` : 8/17 avant, 17/17 après. Comparaison HTML des cinq supports : mêmes identifiants, contrôles (valeurs et clés), médias et scripts à l'exception du message textuel de l'atelier dans la séquence ; sources Python syntaxiquement vérifiées. Pas de modification des voix, films, moteurs partagés ni du bloc Mission. Impression physique non testée.
+
+### 24/12/2026 — Claude : la lampe automatique, le presse-papier et le vélo-cargo, les trois derniers films réalistes (n°397)
+
+**Ce qu'ils montrent.** *La lampe automatique* (5e C4.1, atelier des composants, voix de Nicolas) : le soir tombe, la photorésistance laisse passer moins de courant, la carte allume la lampe, la résistance protège la LED. *Le presse-papier* (4e, atelier Onshape, voix de Victoria) : l'octogone extrudé, le profil tourné, le dé tourné deux fois, posé sur sa pointe. *Le vélo-cargo* (5e C3.1, voix de Victoria) : la côte, la batterie, le contrôleur, les bobines qui attirent les aimants ; il faut toujours pédaler.
+
+**Ce qui a été relu.** Deux passages d'un relecteur qui n'avait pas fait les films : deux erreurs bloquantes corrigées avant tout calcul. Dans la lampe, le courant remplissait le fil peu à peu, LED éteinte ; dans le vélo, l'énergie s'arrêtait dans le contrôleur.
+
+**« Cinétique » partout dans la page du vélo-cargo.** Sa voix et sa description disaient « énergie cinétique » depuis le 16/11 (décision de Pascal) ; le dessin et la légende de l'objet 3D disaient encore « mécanique ». Le dessin sort de son générateur (`figure_iso_velo_cargo/build.mjs`), la légende et son banc suivent.
+
+**Trois parties, deux pièces.** Le TP du presse-papier parlait de « trois pièces » : la plinthe et la moulure n'en font qu'une, le socle. Il dit maintenant « trois parties ».
+
+**L'ancien outil s'en va.** Plus aucun film « pièce par pièce » dans le site : `_outils/film_2d/` est retiré, `build_tp.py` pose le film par `_outils/film_3d/poser.py`.
+
+**Le compte.** Douze films réalistes sont en ligne ; le treizième, « Voyage dans la borne », attend l'écoute de Pascal (#1564). **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.
+
+### 24/12/2026 — Claude : « Voyage dans la borne », l'exemple qui ouvre la séance des deux chaînes (4e, Book Train)
+
+**La demande.** Pascal, 23/12, à propos de la borne de Hangzhou (4e C2.1) : fallait-il y parler du lecteur, de la carte, des signaux, « en gros le parcours de la chaîne d'énergie mais aussi celui de la chaîne d'information » ? Le programme place ces notions en C4.1, C4.2 et C4.4 ; Pascal : « il aurait fallu en faire une animation ». D'où un film à sa place : le début de la séance 2 du Book Train, avec un simple lien depuis la page de Hangzhou.
+
+**Le film (68 s).** On entre dans la borne. L'information d'abord, en bleu (voix de Victoria) : la carte sans pile, son numéro écrit avec des 0 et des 1, la carte de commande qui le cherche, l'ordre jusqu'au relais. Puis l'énergie, en orange (voix de Nicolas) : le réseau, l'alimentation, le relais ouvert, la bobine qui attire la lame, le moteur, le pignon et la crémaillère. Il s'arrête une fois : « D'où vient l'énergie qui va soulever la tige ? »
+
+**Le schéma.** Sous l'image, les deux chaînes se construisent bloc par bloc, au moment où la voix en parle ; toucher un bloc rejoue ce moment. L'information en haut, l'énergie en bas, de gauche à droite sur tous les écrans (n°310, n°376). À l'arrêt, le schéma ne montre pas l'énergie : il ne souffle pas la réponse.
+
+**Pourquoi dire « électrique » et « cinétique » avant l'activité 2.1, qui les demande.** C'est un exemple résolu sur un autre objet : l'élève voit la démarche, puis il cherche les énergies du Book Train lui-même. La consigne de la page le dit.
+
+**Ce qui a été relu.** Le registre des preuves (`_outils/film_3d/films/borne_velo/preuves.md`) et deux passages d'un relecteur qui n'avait pas fait le film : une erreur bloquante corrigée (l'énergie avançait dans un circuit ouvert), quatre défauts majeurs, neuf mineurs.
+
+**Ce que ce film a appris à la fabrique.** Un flou de bougé qui traversait une coupe (une image illisible) : corrigé dans `pont.js`, réparé par `assembler.py`. Des étiquettes fantômes : `pont.mjs` redessine et compare. Toucher un bloc du schéma ouvrait la loupe : vu par le banc. Les voix neuves des consignes laissent maintenant une seconde après chaque phrase (référence de Pascal, 23/12, 17 h 42).
+
+**La voix.** Écoutée et validée par Pascal le 24/12/2026 : « Validé ».
+
+**Durées.** Séance 2 : 45 → 50 min ; total 189 → 194 min pour 220. **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.

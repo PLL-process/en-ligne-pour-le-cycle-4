@@ -14,7 +14,7 @@ Demande de Pascal (10/12/2026) : toutes les animations doivent avoir une bande s
 | … sur une page dont la voix est complète | 20 |
 | Pages muettes (aucune voix) | 1 |
 | Pages à voix partielle | 0 |
-| Films dans `Films/` | 56 |
+| Films dans `Films/` | 58 |
 | … sans piste son, à voiser | 0 |
 | … sans piste son, muets voulus (raison au tableau) | 5 |
 | La voix suit le geste (source du lecteur) | oui |
@@ -67,8 +67,8 @@ Demande de Pascal (10/12/2026) : toutes les animations doivent avoir une bande s
 | `pekin_fonctionnement.webm` | oui |
 | `hangzhou_fonctionnement.mp4` | oui |
 | `hangzhou_fonctionnement.webm` | oui |
-| `velo_cargo_pieces.mp4` | oui |
-| `velo_cargo_pieces.webm` | oui |
+| `velo_cargo_fonctionnement.mp4` | oui |
+| `velo_cargo_fonctionnement.webm` | oui |
 | `station-alerte_2d_narre.mp4` | oui |
 | `station-alerte_2d_narre.webm` | oui |
 | `station-alerte_3d.mp4` | muet voulu : film source du générateur et de son banc, plus montré : les pages montrent `station-alerte_3d_narre` (20/12/2026) |
@@ -81,8 +81,10 @@ Demande de Pascal (10/12/2026) : toutes les animations doivent avoir une bande s
 | `jardin_3d.mp4` | muet voulu : film source du générateur et de son banc, plus montré : la page montre `jardin_3d_narre` (20/12/2026) |
 | `jardin_3d_narre.mp4` | oui |
 | `jardin_3d_narre.webm` | oui |
-| `composants_pieces.mp4` | oui |
-| `composants_pieces.webm` | oui |
+| `borne_velo_fonctionnement.mp4` | oui |
+| `borne_velo_fonctionnement.webm` | oui |
+| `composants_fonctionnement.mp4` | oui |
+| `composants_fonctionnement.webm` | oui |
 | `lampadaire_2d_narre.mp4` | oui |
 | `lampadaire_2d_narre.webm` | oui |
 | `lampadaire_fonctionnement.mp4` | oui |
@@ -92,8 +94,8 @@ Demande de Pascal (10/12/2026) : toutes les animations doivent avoir une bande s
 | `adresse_ip_puis_ping.webm` | oui |
 | `gestes_packet_tracer.mp4` | oui |
 | `gestes_packet_tracer.webm` | oui |
-| `presse_papier_pieces.mp4` | oui |
-| `presse_papier_pieces.webm` | oui |
+| `presse_papier_fonctionnement.mp4` | oui |
+| `presse_papier_fonctionnement.webm` | oui |
 | `mbot_fonctionnement.mp4` | oui |
 | `mbot_fonctionnement.webm` | oui |
 | `jardin_fonctionnement.mp4` | oui |
