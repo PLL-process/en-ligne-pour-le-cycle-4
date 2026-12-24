@@ -23,7 +23,8 @@ from poser import att, poser_style, typo  # noqa: E402
 RACINE = pathlib.Path(__file__).resolve().parents[2]
 RAISONS = RACINE / "_outils/demonstration/raisons"
 BLOC = re.compile(r"\n?<!-- questions-394 « [^»]+ » : début.*?<!-- questions-394 « [^»]+ » : fin -->", re.S)
-COR = re.compile(r'<details\b[^>]*class="[^"]*\b(?:correction|corrige|correction-complete)\b[^"]*"[^>]*>\s*<summary[^>]*>(.*?)</summary>', re.S)
+# la classe entière : « repli-correction » (la vérification d'une version papier) n'est pas la correction de l'activité (24/12/2026)
+COR = re.compile(r'<details\b[^>]*class="(?:[^"]*\s)?(?:correction|corrige|correction-complete)(?:\s[^"]*)?"[^>]*>\s*<summary[^>]*>(.*?)</summary>', re.S)
 
 
 def ligne(x):

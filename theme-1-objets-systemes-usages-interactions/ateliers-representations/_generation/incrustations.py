@@ -35,6 +35,7 @@ import moteur  # noqa: E402
 DEPOT = moteur.DEPOT
 sys.path.insert(0, str(DEPOT / "_outils"))
 import aerer_corrections  # noqa: E402
+from couches_posees import COUCHES, a_reposer  # noqa: E402  (la voix, les reliefs, les réponses : posés après coup)
 
 
 def _aerer(contenu):
@@ -221,14 +222,6 @@ def garder_infobulles(ancien, neuf):
     return neuf
 
 
-#: ce que d'autres outils posent dans un bloc déjà écrit : (son nom, ce qui le reconnaît, l'outil qui le repose)
-COUCHES = (
-    ("boutons 🔊", re.compile(r'<button type="button" class="voix-(?:consigne|lent)"[^>]*>.*?</button>', re.S),
-     "_outils/voix_consignes/poser.py"),
-    ("réponses justifiées", re.compile(r"\n?<!-- questions-394 « [^»]+ » : début.*?<!-- questions-394 « [^»]+ » : fin -->", re.S),
-     "_outils/demonstration/questions.py"),
-    ("mots en relief", re.compile(r'<(?:b|strong|span)\b[^>]*\bdata-relief="[^>]*>'), "skill mots-en-relief"),
-)
 _RELIEF = re.compile(r'<span\b[^>]*\bdata-relief="[^>]*>(.*?)</span>', re.S)
 _GRAS = re.compile(r"</?(?:b|strong)\b[^>]*>")
 _SIGLE = re.compile(r'<abbr class="sigle"[^>]*>(.*?)</abbr>', re.S)
@@ -239,23 +232,13 @@ def nu(bloc):
     """Le bloc tel que sa source l'écrit : sans la voix, les réponses justifiées, le relief ni les sigles expliqués, sans le
     gras — depuis les mots en relief (n°398), le gras du fil du texte se règle dans la page. Les repères de la réserve
     d'étiquettes, posés sur la page entière (`build.avec_schema`), et les blancs ne comptent pas non plus."""
-    for _, motif, _ in COUCHES[:2]:
-        bloc = motif.sub("", bloc)
+    for nom, motif, _ in COUCHES:
+        if nom != "mots en relief":          # le relief entoure un mot : la balise part, le mot reste
+            bloc = motif.sub("", bloc)
     bloc = _RELIEF.sub(r"\1", bloc)
     for repere in (" data-relief-cache", " data-reserve-cdc", " data-reserve-bac-menu"):
         bloc = bloc.replace(repere, "")
     return re.sub(r"\s+", " ", _QCM.sub("", _SIGLE.sub(r"\1", _GRAS.sub("", bloc))))
-
-
-def couches(bloc):
-    """{nom de la couche: combien} dans un bloc."""
-    return {nom: len(motif.findall(bloc)) for nom, motif, _ in COUCHES}
-
-
-def a_reposer(ancien, neuf):
-    """Ce que la réécriture d'un bloc lui fait perdre, dit avec l'outil qui le repose ; vide si rien."""
-    avant, apres = couches(ancien), couches(neuf)
-    return ["%s : %d (%s)" % (nom, avant[nom] - apres[nom], outil) for nom, _, outil in COUCHES if avant[nom] > apres[nom]]
 
 
 PERDU = []        # rempli par poser() : (identifiant de l'incrustation, [ce qu'il faut reposer])

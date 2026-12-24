@@ -80,6 +80,32 @@ vieille = suite.replace(R.DEBUT + "\n<style>\n", R.DEBUT + "\n<style>\n/* une vi
 t("un bloc en retard est remis à jour, à la même place", R.poser(vieille) == suite)
 t("aucun repère de travail ne reste dans la page", not any(b.PLACE in R.poser(vieille) for b in (R, R.AIDE, R.CASES)))
 
+# ── un générateur de pages entières : la garde commune (_outils/couches_posees.py) ───────────────────────
+import contextlib  # noqa: E402
+import io  # noqa: E402
+import tempfile  # noqa: E402
+
+import couches_posees as C  # noqa: E402
+
+
+def refus(chemin, neuf, **k):
+    s = io.StringIO()
+    with contextlib.redirect_stdout(s):
+        r = C.refuser(chemin, neuf, **k)
+    return r, s.getvalue()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    p = pathlib.Path(tmp) / "page.html"
+    t("une page qui n'existe pas encore s'écrit", refus(p, "<p>a</p>") == (False, ""))
+    p.write_text("<p>%sLis.</p><p><b data-relief=\"c\">Compare</b></p>" % VOIX, encoding="utf-8")
+    r, dit = refus(p, "<p>Lis.</p><p><b>Compare</b></p>")
+    t("une page qui perdrait sa voix et son relief est refusée, et la raison est dite",
+      r and "boutons 🔊 : 1" in dit and "mots en relief : 1" in dit and "voix_consignes/poser.py" in dit, dit)
+    r, dit = refus(p, "<p>Lis.</p>", forcer=True)
+    t("forcée, elle s'écrit, et l'outil dit quoi reposer", not r and "à reposer maintenant" in dit, dit)
+    t("rien à perdre : pas un mot", refus(p, p.read_text(encoding="utf-8") + "<p>b</p>") == (False, ""))
+
 # ── le dépôt : chaque page qui porte une incrustation est à jour ─────────────────────────
 t("chaque séquence du dépôt porte le texte de sa source (incrustations.py --verifier)", I.main(["", "--verifier"]) == 0)
 

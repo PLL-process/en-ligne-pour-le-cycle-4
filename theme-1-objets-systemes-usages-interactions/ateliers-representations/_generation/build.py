@@ -3,6 +3,7 @@
 
     python3 build.py              # toutes les représentations, les cahiers, les panneaux
     python3 build.py interacteurs # une seule représentation (nom du module sans « donnees_ »)
+    … --perdre-les-couches        # écrire aussi les pages qui y perdraient leur voix, leurs reliefs… (à reposer ensuite)
 
 Écrit, pour chaque représentation <slug> :
   ../<slug>/atelier_<niv>_<slug>.html   une page par niveau servi
@@ -25,6 +26,7 @@ sys.path.insert(0, str(ICI))
 import moteur  # noqa: E402
 sys.path.append(str(moteur.DEPOT / "_outils"))   # en dernier : les modules de ce dossier passent avant
 from expliquer_sigles import infobuller  # noqa: E402  (n°44, décision de Pascal du 22/11/2026)
+import couches_posees  # noqa: E402  (24/12/2026 : ne pas effacer la voix et les reliefs posés après coup)
 import syntheses  # noqa: E402
 
 # Le mode mission (un écran à la fois) se pose par SA source unique, `_outils/mode_mission/poser.py` : une page engendrée
@@ -175,9 +177,15 @@ def ecrire(chemin, contenu, mission=False, epingler=False):
     chemin.parent.mkdir(parents=True, exist_ok=True)
     ancien = chemin.read_text(encoding="utf-8") if chemin.exists() else None
     if ancien != contenu:
+        if couches_posees.refuser(chemin, contenu, forcer="--perdre-les-couches" in sys.argv):
+            REFUSEES.append(chemin)
+            return False
         chemin.write_text(contenu, encoding="utf-8")
         return True
     return False
+
+
+REFUSEES = []        # les pages que la régénération aurait privées de ce que d'autres outils y ont posé
 
 
 def ecrire_images(at):
@@ -348,7 +356,7 @@ def ecrire_panneaux(at):
 
 
 def main(argv):
-    noms = argv[1:] or None
+    noms = [a for a in argv[1:] if not a.startswith("--")] or None
     ats = charger(noms)
     for at in ats:
         preparer(at)
@@ -365,7 +373,9 @@ def main(argv):
         tous = charger()
         n = cahiers.ecrire(tous, cahier, page_niveau, chemins, ecrire)
         print("cahiers : %d page(s)" % n)
-    return 0
+    if REFUSEES:
+        print("⛔ %d page(s) pas écrite(s) : voir plus haut" % len(REFUSEES))
+    return 1 if REFUSEES else 0
 
 
 if __name__ == "__main__":
