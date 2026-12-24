@@ -27,6 +27,7 @@
                  font-size:.82em;font-weight:600;color:var(--sub)}
   .badges .badge.code{color:var(--hl)}
   footer{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}
+  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;overflow-wrap:anywhere}
   @media print{
     body{background:#fff;color:#000;padding:0}
     section{background:#fff;border:1px solid #666;break-inside:avoid}
@@ -35,6 +36,7 @@
        Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
        les 59 lexiques engendrés, et la première régénération l'a effacée (règle n°283). — */
     .compte,.sub{color:#1a6af8}
+    small.source{color:#444}
   }
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
@@ -1664,10 +1666,157 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence_5e_C4.1-C4.8_lampadaire_intelligent.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 5e_C4.1</h1>
-<p class="sub ms-entete">36 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">56 mots de l'ouverture et des séances, puis 36 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 <div class="badges ms-entete"><span class="badge niveau">Niveau 5e</span> <span title="Programme 2024 — 5e_C4.1 : Associer des solutions techniques à une ou des fonctions techniques." class="badge code">5e_C4.1</span> <span title="Programme 2024 — 5e_C4.2 : Identifier des constituants de la chaîne d’énergie d’un objet technique (l’organisation de la chaîne d’énergie étant fournie)." class="badge code">5e_C4.2</span> <span title="Programme 2024 — 5e_C4.3 : Indiquer la nature des énergies en entrée et en sortie des constituants de la chaîne d’énergie." class="badge code">5e_C4.3</span> <span title="Programme 2024 — 5e_C4.4 : Identifier les principaux matériaux constitutifs d’un objet ou système technique." class="badge code">5e_C4.4</span> <span title="Programme 2024 — 5e_C4.5 : Identifier des constituants de la chaîne d’information d’un objet ou système technique (l’organisation de la chaîne d’information étant fournie)." class="badge code">5e_C4.5</span> <span title="Programme 2024 — 5e_C4.6 : Déterminer des descripteurs permettant de décrire des objets sous forme de données en précisant leurs types et leurs formats." class="badge code">5e_C4.6</span> <span title="Programme 2024 — 5e_C4.7 : Identifier les composants qui constituent un réseau local (terminaux, commutateurs, liaisons filaires et sans fil (WiFi)) et sa topologie." class="badge code">5e_C4.7</span> <span title="Programme 2024 — 5e_C4.8 : Justifier la nécessité d’identifier les terminaux pour communiquer sur un réseau local (activité débranchée et vérification par un outil de simulation)." class="badge code">5e_C4.8</span></div>
 </header>
 <main>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 9 mots</span></h2>
+ <dl>
+  <dt>état</dt>
+  <dd>La situation d&#x27;un appareil à un moment donné. Ici, la nuit, le lampadaire est en veille ou à pleine puissance. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « état », sens 5 : « Situation de quelque chose à un moment donné » — https://www.larousse.fr/dictionnaires/francais/%C3%A9tat ; l&#x27;exemple : la séquence, l&#x27;ouverture</small></dd>
+  <dt>hypothèse</dt>
+  <dd>Une explication que tu proposes avant de savoir, et qu&#x27;il faudra vérifier. <small class="source">Source : le vocabulaire de la séquence 5e_C7.1 du site, qui cite : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se</small></dd>
+  <dt>justifier</dt>
+  <dd>Donner la raison, preuve à l&#x27;appui. <small class="source">Source : le vocabulaire de la séquence 5e_C7.1 du site, qui cite : Atelier des représentations « Le besoin » (4e), « Les mots de l&#x27;exercice » de « Le besoin évolue : de l&#x27;arrosoir au système connecté », repris dans l&#x27;activité 5</small></dd>
+  <dt>objet technique</dt>
+  <dd>Un objet fabriqué par l&#x27;être humain pour répondre à un besoin. Ici, le lampadaire solaire du parking du collège. <small class="source">Source : Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10 : « Un objet ou un système technique est un ensemble structuré d&#x27;éléments (composants ou sous-ensembles) qui interagissent entre eux et avec leur environnement pour rendre un service (répondre à un ou à plusieurs besoins) » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/college/cycle-4/17103-guide-daccompagnement-du-programme-de-technologie-c4-mai-2024.pdf ; TLFi (CNRTL), « objet » : « Chose solide, maniable, généralement fabriquée, […] et répond à une certaine destination »</small></dd>
+  <dt>stocker</dt>
+  <dd>Garder de l&#x27;énergie en réserve pour s&#x27;en servir plus tard. Ici, la batterie stocke le jour l&#x27;énergie du panneau solaire, pour la nuit. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>veille</dt>
+  <dd>Un état où l&#x27;objet fonctionne au ralenti pour économiser l&#x27;énergie. Ici, la nuit, le lampadaire éclaire faiblement tant que personne ne passe. <small class="source">Source : la séquence, l&#x27;ouverture (« en veille (faiblement, pour économiser l&#x27;énergie) »)</small></dd>
+  <dt>comparer</dt>
+  <dd>Regarder deux choses côte à côte pour dire ce qu&#x27;elles ont de pareil et ce qu&#x27;elles ont de différent. <small class="source">Source : TLFi (CNRTL), « comparer », sens A (rapprocher pour faire voir les ressemblances et les différences) — https://www.cnrtl.fr/definition/comparer</small></dd>
+  <dt>identifier</dt>
+  <dd>Reconnaître une chose et dire son nom, ou dire à quelle famille elle appartient. <small class="source">Source : TLFi (CNRTL), « identifier », sens C (reconnaître à certains traits ; reconnaître comme appartenant à une catégorie) — https://www.cnrtl.fr/definition/identifier</small></dd>
+  <dt>décrire</dt>
+  <dd>Dire en détail comment est une chose : ce qu&#x27;on voit, ses parties, ce qu&#x27;elle fait. <small class="source">Source : TLFi (CNRTL), « décrire », sens B.1 (représenter en détail, par écrit ou oralement) — https://www.cnrtl.fr/definition/d%C3%A9crire</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 20 mots</span></h2>
+ <dl>
+  <dt>batterie</dt>
+  <dd>Un réservoir d&#x27;énergie que l&#x27;on peut recharger : elle la garde sous forme chimique et rend de l&#x27;énergie électrique. Ici, elle se remplit le jour grâce au panneau solaire et sert la nuit. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>capteur</dt>
+  <dd>L&#x27;élément qui mesure ou détecte ce qui se passe autour de l&#x27;objet, et en fait une information. Ici, l&#x27;un dit au lampadaire s&#x27;il fait nuit, l&#x27;autre si quelqu&#x27;un passe. <small class="source">Source : la séquence, séance 3 (encadré « À retenir »)</small></dd>
+  <dt>capteur de luminosité</dt>
+  <dd>L&#x27;élément qui mesure s&#x27;il fait clair ou sombre. Ici, il indique au lampadaire que la nuit tombe. <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt>carte programmable</dt>
+  <dd>Une petite carte électronique qui suit un programme : elle reçoit des informations et décide quoi faire. Ici, c&#x27;est elle qui envoie l&#x27;ordre d&#x27;allumer la <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr>. <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt>critère</dt>
+  <dd>Ce qui sert à juger : un critère de réussite dit à quoi on reconnaît un travail réussi. <small class="source">Source : le vocabulaire de la séquence 4e_C1.1 du site, qui cite : Larousse en ligne, « critère », sens 1 — https://www.larousse.fr/dictionnaires/francais/crit%C3%A8re/20567</small></dd>
+  <dt>détecteur de mouvement</dt>
+  <dd>Un composant qui repère qu&#x27;un corps chaud (une personne, un animal) bouge devant lui. Ici, c&#x27;est lui qui fait passer le lampadaire de la veille à la pleine puissance. <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt>énergie électrique</dt>
+  <dd>Celle que le courant transporte dans les fils. Ici, elle sort du panneau solaire et arrive à la LED. <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt><abbr class="sigle" title="Function Analysis System Technique, le diagramme des fonctions techniques" tabindex="0">FAST</abbr></dt>
+  <dd>Un schéma qui relie ce que l&#x27;objet doit faire aux éléments qui le font. Il se lit « comment ? » vers la droite et « pourquoi ? » vers la gauche. Le nom vient de l&#x27;anglais Function Analysis System Technique. <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>fonction d&#x27;usage</dt>
+  <dd>Ce à quoi sert l&#x27;objet, pour la personne qui l&#x27;utilise. Elle s&#x27;écrit avec un verbe à l&#x27;infinitif. Dans la bête à cornes, c&#x27;est la réponse à « Dans quel but ? », écrite sans solution. En anglais : use function. <small class="source">Source : le vocabulaire de la séquence 5e_C2.1 du site, qui cite : l&#x27;atelier des représentations « FAST » (le mot « fonction d&#x27;usage ») et l&#x27;atelier « Le besoin » (« le but, écrit avec un verbe à l&#x27;infinitif et sans solution, est la fonction d&#x27;usage de l&#x27;objet »)</small></dd>
+  <dt>fonction technique</dt>
+  <dd>Une action que l&#x27;objet doit faire pour rendre son service : elle s&#x27;écrit avec un verbe à l&#x27;infinitif. Ici : « produire la lumière », « stocker l&#x27;énergie ». <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>galvanisé</dt>
+  <dd>Couvert de zinc pour moins rouiller. En anglais : galvanized. <small class="source">Source : le vocabulaire de la séquence 5e_C7.3 du site</small></dd>
+  <dt>information</dt>
+  <dd>Une donnée (un nombre, un texte, un signal) qu&#x27;un objet garde, traite ou transmet. <small class="source">Source : le vocabulaire de la séquence 5e_C3.1 du site, qui cite : Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10 : « Pour agir, un objet ou un système technique utilise de l’énergie, des informations »</small></dd>
+  <dt>interrupteur</dt>
+  <dd>Un élément qui laisse passer l&#x27;électricité ou la coupe. Ici, un interrupteur commandé allume et éteint la LED sur ordre de la carte. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>LED</dt>
+  <dd>Une petite lampe électronique qui éclaire beaucoup en consommant peu. Le nom vient de l&#x27;anglais ; en français : diode électroluminescente. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>luminosité</dt>
+  <dd>La quantité de lumière qu&#x27;il y a : il fait plus ou moins clair. Ici, le capteur du lampadaire la mesure pour savoir si la nuit tombe. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « luminosité », sens 2 : « selon qu&#x27;elle paraît émettre plus ou moins de lumière » ; exemple : « Luminosité insuffisante pour prendre une photo » — https://www.larousse.fr/dictionnaires/francais/luminosit%C3%A9 ; l&#x27;exemple : la séquence, séance 1</small></dd>
+  <dt>matériau</dt>
+  <dd>Une matière choisie pour fabriquer une pièce, à cause de ses qualités : solide, légère, transparente… Ici : l&#x27;acier galvanisé, l&#x27;aluminium, le polycarbonate, le cuivre. <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>panneau solaire</dt>
+  <dd>Il convertit la lumière en électricité. En anglais : solar panel. <small class="source">Source : le vocabulaire de la séquence 5e_C7.4 du site</small></dd>
+  <dt>solution technique</dt>
+  <dd>L&#x27;élément choisi pour réaliser une action de l&#x27;objet : c&#x27;est un nom, pas un verbe. Ici, la LED est celle qui produit la lumière. <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>tension</dt>
+  <dd>Ce qui pousse le courant électrique dans un circuit. Elle se mesure en volts (V). <small class="source">Source : le vocabulaire de la séquence 5e_C7.4 du site, qui cite : Larousse en ligne, « tension », nom féminin, sens 5 (électricité), synonyme : « différence de potentiel » — https://www.larousse.fr/dictionnaires/francais/tension/77330</small></dd>
+  <dt>verbe à l&#x27;infinitif</dt>
+  <dd>La forme du verbe qu&#x27;on trouve dans le dictionnaire, sans conjugaison : résister, prendre, envoyer, être. <small class="source">Source : la séquence 4e_C4.1 du site (liste « Les mots de cet exercice »)</small></dd>
+ </dl>
+</section>
+<section id="seance-s2">
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 12 mots</span></h2>
+ <dl>
+  <dt>alimenter</dt>
+  <dd>Dans la chaîne d&#x27;énergie : fournir l&#x27;énergie dont le système a besoin pour fonctionner. Ici, c&#x27;est le rôle du régulateur ; la batterie, elle, stocke l&#x27;énergie en réserve. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Cours « La chaîne d’information et la chaîne d’énergie », collège de l&#x27;académie de Guyane (clg-leodate-volmar) : « Alimenter : apporter l’énergie nécessaire au système » — https://clg-leodate-volmar.eta.ac-guyane.fr/IMG/pdf/tp1_cours_exercices_chaines_d_e_nergie_et_information.pdf ; Larousse en ligne, « alimenter », sens 2 : « ce qui est nécessaire à son fonctionnement » — https://www.larousse.fr/dictionnaires/francais/alimenter ; l&#x27;exemple : la séquence, séance 2</small></dd>
+  <dt>chaîne d&#x27;énergie</dt>
+  <dd>Le trajet de l&#x27;énergie, de la source à l&#x27;effet. En anglais : energy chain. <small class="source">Source : le vocabulaire de la séquence 5e_C7.4 du site</small></dd>
+  <dt>chaîne d&#x27;information</dt>
+  <dd>Le trajet de la mesure jusqu&#x27;à l&#x27;ordre. En anglais : information chain. <small class="source">Source : le vocabulaire de la séquence 5e_C7.5 du site</small></dd>
+  <dt>constituant</dt>
+  <dd>Une des pièces dont un objet technique est fait. Ici : le panneau solaire, la batterie, la carte, la LED. <small class="source">Source : la séquence, séance 2</small></dd>
+  <dt>convertir</dt>
+  <dd>Dans la chaîne d&#x27;énergie : transformer une forme d&#x27;énergie en une autre. Ici, le panneau solaire convertit la lumière en électricité, et la LED convertit l&#x27;électricité en lumière. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Cours « La chaîne d’information et la chaîne d’énergie », collège de l&#x27;académie de Guyane (clg-leodate-volmar) : « Convertir : transformer une énergie en une autre nécessaire à l’effet attendu » — https://clg-leodate-volmar.eta.ac-guyane.fr/IMG/pdf/tp1_cours_exercices_chaines_d_e_nergie_et_information.pdf ; Larousse en ligne, « convertir », sens 1 : « Changer, transformer une chose en une chose différente » — https://www.larousse.fr/dictionnaires/francais/convertir ; l&#x27;exemple : la séquence, séance 2</small></dd>
+  <dt>distribuer</dt>
+  <dd>Dans la chaîne d&#x27;énergie : commander le passage de l&#x27;énergie, c&#x27;est-à-dire la laisser passer ou la couper. Ici, c&#x27;est le rôle de l&#x27;interrupteur commandé, qui allume ou éteint la LED. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Cours « La chaîne d’information et la chaîne d’énergie », collège de l&#x27;académie de Guyane (clg-leodate-volmar) : « Distribuer : commander, contrôler et répartir la quantité d’énergie nécessaire » — https://clg-leodate-volmar.eta.ac-guyane.fr/IMG/pdf/tp1_cours_exercices_chaines_d_e_nergie_et_information.pdf ; l&#x27;exemple : la séquence, séance 2</small></dd>
+  <dt>énergie chimique</dt>
+  <dd>Celle qui est gardée en réserve dans une pile ou une batterie. Ici, la batterie du lampadaire en stocke le jour. <small class="source">Source : la séquence, séance 2</small></dd>
+  <dt>énergie lumineuse</dt>
+  <dd>Celle que porte la lumière. Ici, le soleil en envoie sur le panneau, et la LED en produit la nuit. <small class="source">Source : la séquence, séance 2</small></dd>
+  <dt>forme d&#x27;énergie</dt>
+  <dd>L&#x27;aspect sous lequel l&#x27;énergie se présente : lumineuse, électrique, chimique, thermique, cinétique. Ici, le panneau reçoit de l&#x27;énergie lumineuse et fournit de l&#x27;énergie électrique. <small class="source">Source : la séquence, séance 2</small></dd>
+  <dt>simulateur</dt>
+  <dd>Un programme qui imite sur l&#x27;écran le fonctionnement d&#x27;un objet, pour faire des essais sans le matériel. <small class="source">Source : la séquence, séance 2</small></dd>
+  <dt>traiter</dt>
+  <dd>Dans la chaîne d&#x27;information : utiliser les informations pour décider, puis envoyer un ordre à la chaîne d&#x27;énergie. Ici, la carte applique sa règle « SI… ALORS… » pour décider d&#x27;allumer. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Éduscol STI, ressource pédagogique 18030, « Synthèse : Fonctions, solutions, constituants de la chaîne d’information et de la chaîne d’énergie » (cycle 4, 5e) : « traiter ces informations pour transmettre des ordres à la chaîne d’énergie » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/18030/18030-constitution-de-la-ci-et-la-ce.pdf ; l&#x27;exemple : la séquence, séance 2</small></dd>
+  <dt>wattheure</dt>
+  <dd>L&#x27;unité d&#x27;une quantité d&#x27;énergie (Wh). En anglais : watt-hour. <small class="source">Source : le vocabulaire de la séquence 5e_C7.4 du site</small></dd>
+ </dl>
+</section>
+<section id="seance-s3">
+ <h2>📚 Séance 3 — les mots de la séance <span class="compte">· 3 mots</span></h2>
+ <dl>
+  <dt>acquérir</dt>
+  <dd>Dans la chaîne d&#x27;information : prendre des informations, venues de l&#x27;utilisateur ou des capteurs. Ici, les deux capteurs du lampadaire acquièrent la luminosité et la présence d&#x27;un passant. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Académie de Limoges, site Technologie, synthèse « Comment une voiture hybride fonctionne t-elle? » (séquence 21), fonction Acquérir : « prélever des informations issues de l’utilisateur ou des capteurs du système » — https://pedagogie.ac-limoges.fr/techno/IMG/pdf/Synthese_S21_PDF_.pdf ; l&#x27;exemple : la séquence, séance 3</small></dd>
+  <dt>communiquer</dt>
+  <dd>Dans la chaîne d&#x27;information : faire sortir l&#x27;information ou l&#x27;ordre qui vient d&#x27;être décidé. Ici, l&#x27;ordre est envoyé à l&#x27;interrupteur de la LED. <small class="source">Source : la séquence, séance 3 (encadré « À retenir »)</small></dd>
+  <dt>seuil</dt>
+  <dd>La valeur limite à partir de laquelle l&#x27;objet change de comportement. Ici, sous le seuil de nuit, le lampadaire s&#x27;allume. <small class="source">Source : la séquence, séance 3</small></dd>
+ </dl>
+</section>
+<section id="seance-s4">
+ <h2>📚 Séance 4 — les mots de la séance <span class="compte">· 4 mots</span></h2>
+ <dl>
+  <dt>commutateur</dt>
+  <dd>Le boîtier d&#x27;où partent tous les câbles du réseau : il fait passer chaque message vers le bon appareil. En anglais : switch. <small class="source">Source : la séquence, séance 5 (encadré « À retenir »)</small></dd>
+  <dt>descripteur</dt>
+  <dd>Le nom d&#x27;une caractéristique que l&#x27;on enregistre, écrit court, clair et sans espace. Ici : batterie_pct. <small class="source">Source : la séquence, séance 4 (encadré « À retenir »)</small></dd>
+  <dt>donnée</dt>
+  <dd>Un nombre, un texte ou un état qu&#x27;un programme enregistre ou utilise. Ici, le niveau de batterie de chaque lampadaire, noté dans une table. <small class="source">Source : la séquence, séance 4</small></dd>
+  <dt>panne</dt>
+  <dd>Un défaut qui empêche un objet de fonctionner. Ici, le lampadaire L5 a sa LED en panne : il n&#x27;éclaire plus. <small class="source">Source : la séquence, séance 4</small></dd>
+ </dl>
+</section>
+<section id="seance-s5">
+ <h2>📚 Séance 5 — les mots de la séance <span class="compte">· 7 mots</span></h2>
+ <dl>
+  <dt>adresse <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr></dt>
+  <dd>Le numéro d&#x27;un appareil sur le réseau : quatre nombres de 0 à 255 séparés par des points. Deux appareils du même réseau ne doivent jamais avoir le même. IP vient de l&#x27;anglais Internet Protocol. <small class="source">Source : la séquence, séance 5 (encadré « À retenir »)</small></dd>
+  <dt>borne Wi-Fi</dt>
+  <dd>L&#x27;appareil qui relie des appareils au réseau sans fil, par les ondes. <small class="source">Source : la séquence, séance 5 (encadré « À retenir »)</small></dd>
+  <dt>conflit d&#x27;adresses</dt>
+  <dd>Ce qui arrive quand deux appareils du même réseau ont la même adresse IP. <small class="source">Source : la séquence, séance 5 (encadré « À retenir »)</small></dd>
+  <dt>réseau local</dt>
+  <dd>Des appareils reliés entre eux dans un même lieu pour échanger des informations. Ici, celui du collège : ordinateurs, tablettes, imprimantes et serveur. <small class="source">Source : la séquence, séance 5 (encadré « À retenir »)</small></dd>
+  <dt>serveur</dt>
+  <dd>Un ordinateur toujours allumé, qui répond aux demandes des autres appareils : il leur envoie des pages, des vidéos, des messages. <small class="source">Source : le vocabulaire de la séquence 5e_C4.7 du site, qui cite : « Le rôle d&#x27;un terminal, d&#x27;une carte réseau, des liaisons, d&#x27;un commutateur, d&#x27;un routeur, d&#x27;un serveur », fiche de connaissances de l&#x27;académie de Bordeaux (programme 2024)</small></dd>
+  <dt>terminal</dt>
+  <dd>Un appareil au bout du réseau, dont une personne se sert : ordinateur, tablette, imprimante. <small class="source">Source : la séquence, séance 5 (encadré « À retenir »)</small></dd>
+  <dt>topologie en étoile</dt>
+  <dd>La forme d&#x27;un réseau dont tous les câbles partent d&#x27;un même boîtier, le commutateur, comme les branches d&#x27;une étoile. <small class="source">Source : la séquence, séance 5 (encadré « À retenir »)</small></dd>
+ </dl>
+</section>
+<section id="seance-s6">
+ <h2>📚 Séance 6 — les mots de la séance <span class="compte">· 1 mot</span></h2>
+ <dl>
+  <dt>détecteur de présence</dt>
+  <dd>Un élément qui repère qu&#x27;une personne ou un objet est tout près. Ici, dans le défi final, il repère la gourde près du bec. <small class="source">Source : la séquence, séance 6</small></dd>
+ </dl>
+</section>
 <section>
  <h2>C4.1 <span class="compte">· 5 notions</span></h2>
  <dl>
@@ -1691,7 +1840,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dt>Fonction stocker</dt>
   <dd>STOCKER = garder l&#x27;énergie pour plus tard : c&#x27;est le rôle de la batterie.</dd>
   <dt>Lire les branchements</dt>
-  <dd>Le panneau convertit, le régulateur gère la charge, la batterie stocke et l’interrupteur distribue vers les <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr>.</dd>
+  <dd>Le panneau convertit, le régulateur gère la charge, la batterie stocke et l’interrupteur distribue vers les LED.</dd>
   <dt>Pourquoi un interrupteur commandé</dt>
   <dd>DISTRIBUER = laisser passer l&#x27;énergie au bon moment et au bon niveau, sur ordre de la carte.</dd>
   <dt>Remonter la chaîne</dt>
@@ -1782,7 +1931,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </section>
 </main>
 <footer>
-  Chaque ligne provient d'une question de qcm_5e_C4.1-C4.8_lampadaire_intelligent.html. Rien n'a été réécrit ici :
+  Les mots des séances viennent de vocabulaire_5e_C4.1.json : chacun porte sa source, et chacun
+  figure dans le texte de sa séance (ou de l'ouverture, pour les mots de base).
+  Les notions viennent mot pour mot des QCM (qcm_5e_C4.1-C4.8_lampadaire_intelligent.html) : rien n'a été réécrit ici,
   ce lexique rassemble ce que les corrections disaient déjà, une par une.
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>

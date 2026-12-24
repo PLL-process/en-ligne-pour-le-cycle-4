@@ -330,7 +330,7 @@ def vague_pose_ce_qui_est_sur_et_rien_d_autre():
     assert '<div class="retenir" data-relief-cache>' in apres and "<div data-relief-legende></div>" in apres
     assert "<b>souligné</b>" in apres and "<b>sans fil</b>" in apres, "une insistance, un terme : la vague ne juge pas"
     assert "ne tourne pas tout seul.</p>" in apres, "un piège est déjà une vigilance : la vague n'y choisit pas de mots"
-    assert "relief v2 : début" in apres and pr.texte_nu(apres.split("</head>")[1]) == pr.texte_nu(page(corps).split("</head>")[1])
+    assert "relief v3 : début" in apres and pr.texte_nu(apres.split("</head>")[1]) == pr.texte_nu(page(corps).split("</head>")[1])
 
 
 @cas
@@ -415,6 +415,24 @@ def vague_ne_marque_pas_un_mot_pris_dans_un_identifiant():
     assert code == 0, sortie
     assert "capteur_pct est un nombre" in corps_ecrit, "l'identifiant reste entier"
     assert 'le <b data-relief="n" data-def="Il mesure une grandeur.">capteur</b> mesure' in corps_ecrit and corps_ecrit.count('data-relief="n"') == 1
+
+
+@cas
+def vague_ne_prend_pas_un_participe_pour_le_nom():
+    # 5e_C6.1, 24/12/2026 : « les objets programmés » recevait la définition du nom « programme »
+    voc = [{"mot": "mesure", "formes": ["mesure", "mesures"], "seance": "s1", "definition": "Le nombre lu sur un appareil.", "source": "essai"},
+           {"mot": "galvanisé", "formes": ["galvanisé", "galvanisée"], "seance": "s1", "definition": "Recouvert de zinc.", "source": "essai"},
+           {"mot": "justifier", "formes": ["justifier", "justifie"], "seance": "s1", "definition": "Donner la raison.", "source": "essai"}]
+    corps = ('<div class="retenir"><b>À retenir :</b> le courant mesuré dépend de la lampe.</div>\n'
+             '<section><div class="retenir"><b>À retenir :</b> une mesure se note avec son unité ; la tôle galvanisée résiste.</div></section>\n'
+             '<section><div class="retenir"><b>À retenir :</b> un choix justifié se défend.</div></section>')
+    code, apres, sortie = vaguer(corps, voc=voc)
+    corps_ecrit = apres.split("</head>")[1]
+    assert code == 0, sortie
+    assert "le courant mesuré dépend" in corps_ecrit, "le participe « mesuré » n'est pas la notion « mesure »"
+    assert '>mesure</b> se note' in corps_ecrit, "le nom, lui, est marqué"
+    assert '>galvanisée</b>' in corps_ecrit, "un mot du vocabulaire qui est un participe reste reconnu"
+    assert '>justifié</b>' in corps_ecrit, "la forme d'un verbe du vocabulaire reste reconnue"
 
 
 @cas

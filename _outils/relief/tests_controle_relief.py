@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """tests_controle_relief.py — le banc de controle_relief.py et de poser_relief.py (skill mots-en-relief).
@@ -327,14 +328,37 @@ def mot_cle_declare_de_la_sequence():
 
 
 @cas
-def bloc_version_2_au_survol():
+def bloc_version_3_survol_et_boutons_lisibles():
     with tempfile.TemporaryDirectory() as d:
         css, js = p.trouver_sources()
         bloc = p.fabriquer_bloc(css, js)
-        assert "relief v2 : début" in bloc and "mouseover" in bloc and "data-relief-renvoi" in bloc
-        ancienne = page('<p><b data-relief="c">Lis</b></p>').replace("</head>", "<!-- relief v1 : début — x -->\n<style>a{}</style>\n<!-- relief : fin -->\n</head>")
-        nouvelle, etat = p.poser_bloc(ancienne, bloc)
-        assert etat == "mis à jour" and "relief v1" not in nouvelle and nouvelle.count("relief v2 : début") == 1
+        assert "relief v3 : début" in bloc and "mouseover" in bloc and "data-relief-renvoi" in bloc
+        # 24/12/2026 : 13 séquences ne nomment pas --btn ; le gris du système sous le texte clair de la page donnait 1,05:1
+        # … et 3e_C1.5 ne nomme pas --panel2 : sa fiche de définition sortait blanche (Canvas) sous le texte clair, 1,21:1
+        assert not re.search(r"var\(--[\w-]+,\s*(Canvas|CanvasText|Field|FieldText|ButtonFace|ButtonText)\)", bloc), "le repli d'une couleur du relief est une valeur de la palette, jamais une couleur du système"
+        assert "var(--panel2,#0a1b3d)" in bloc and "var(--text,#e4eaf5)" in bloc
+        assert bloc.count("var(--btn,#1d4e89)") == 2 and bloc.count("color: #e4eaf5") == 2      # le bloc resserre la feuille
+        for v in ("1", "2"):
+            ancienne = page('<p><b data-relief="c">Lis</b></p>').replace("</head>", "<!-- relief v%s : début — x -->\n<style>a{}</style>\n<!-- relief : fin -->\n</head>" % v)
+            nouvelle, etat = p.poser_bloc(ancienne, bloc)
+            assert etat == "mis à jour" and "relief v%s" % v not in nouvelle and nouvelle.count("relief v3 : début") == 1
+
+
+@cas
+def definitions_remises_a_jour_sur_demande():
+    # 24/12/2026, 4e_C6.2 : la définition d'« analogique », corrigée dans le vocabulaire, restait l'ancienne dans la page
+    index = {p.cle("capteur"): ("capteur", "Il mesure une grandeur.", "")}
+    source = page('<p>Le <b data-relief="n" data-def="Ancienne définition.">capteur</b>, les <b data-relief="n" data-def="Ancienne." data-terme="capteur">capteurs</b>, '
+                  'le <b data-relief="n" data-def="Écrite à la main.">gyrophare</b>, le <b data-relief="n" data-relief-renvoi>capteur</b>, '
+                  'le <b data-relief="n" data-def="Il mesure une grandeur.">capteur</b>.</p>')
+    meme, posees, _ = p.remplir_definitions(source, index)
+    assert meme == source and posees == [], "sans l'option, une définition déjà posée ne bouge pas"
+    nouvelle, posees, _ = p.remplir_definitions(source, index, rafraichir=True)
+    assert nouvelle.count('data-def="Il mesure une grandeur."') == 3 and "Ancienne" not in nouvelle, nouvelle
+    assert posees == ["capteur", "capteur"], posees
+    assert 'data-def="Écrite à la main.">gyrophare</b>' in nouvelle, "un mot hors du vocabulaire garde sa définition"
+    assert '<b data-relief="n" data-relief-renvoi>capteur</b>' in nouvelle, "un renvoi reste un renvoi"
+    assert 'data-terme="capteur">capteurs</b>' in nouvelle
 
 
 @cas

@@ -212,3 +212,48 @@ qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par 
   squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le vocabulaire de la séquence, et ses notions en relief (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« commence par les vocabulaires du thème 2 »). Skills `lexique-sequence` et `mots-en-relief`.
+
+- **Vocabulaire** (`vocabulaire_5e_C6.1.json`) : 27 mots — ouverture : 7, séance 1 : 8, séance 2 : 5, séance 3 : 4, séance 4 : 3. 0 renvoient au vocabulaire commun, 10 reprennent mot pour mot la définition
+  d'une autre séquence du site (avec sa source), 17 sont définis ici d'après la séquence (encadré ou séance cités).
+- **Lexique** régénéré par `generer_lexique.py` (sortie 0, aucun refus) ; `controle_definition_circulaire.py --strict` : aucune
+  définition qui se définit par elle-même.
+- **Notions en relief** : geste `vague --completer` — 10 posée(s) (algorithme, capteur, donnée, paramètre, programme, prédire, seuil). Chacune relue dans sa phrase, avec la définition
+  qui s'ouvre. Les autres reliefs, la légende et le texte n'ont pas bougé.
+- **Vérifié** : `controle_relief.py --strict` sans écart ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (la définition s'ouvre sous le mot, à 390 px).
+
+Non fait : les mots de consigne sans définition sur le site (comparer, identifier, décrire, relever) ; l'accord mot pour mot
+des synthèses avec ce vocabulaire. Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; « Ok » à 12 h 01 pour commencer par le lampadaire). Skill
+`mots-en-relief`, « Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **45 gras dans le fil du texte.** 34 gardés : 26 sont la réponse d'une correction ; les autres sont un titre ou un libellé de
+  bloc, les trois verbes de la mission (« lire », « traduire en français », « régler ses paramètres »), l'avis « Vittascience
+  demande une connexion Internet » et le nom du concept « structure d'un programme » (sa ligne porte déjà deux notions).
+- **10 retirés** (le mot reste, la balise part) : la première phrase de la situation, la phrase citée du technicien, « capteur
+  étalonné », « éclairement » (écrit une seule fois), « valeur relative », « quand », « combien de temps », le nom du programme
+  du billet de sortie, « arrosage du jardin » et « lampadaire ».
+- **1 notion codée** : « lux », écrit 30 fois dans la séquence. Le mot entre au vocabulaire du lot (28 mots), avec les repères
+  que la page donne ; le lexique est régénéré.
+- **Vérifié** : texte inchangé (empreinte de l'outil) ; `controle_relief.py --strict` sans écart ; bloc et définitions à jour ;
+  lexique à jour, aucune définition circulaire ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ;
+  page ouverte à 390 px ; bancs du lot ; essai au doigt ; l'encart « La lumière se mesure en lux » regardé à 390 px.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 24/12/2026 — Les mots de consigne entrent au lexique
+
+Décision prise sur la carte blanche (Pascal, 24/12/2026, 12 h 33 : « Pour les trois points tu as carte blanche »), troisième point :
+les mots de consigne entrent au lexique. Skill `lexique-sequence`, « mots de niveau 2 » : ce sont eux qui bloquent un élève fragile.
+Quatre verbes — comparer, identifier, décrire, relever — sont définis **une fois**, dans `_outils/vocabulaire_commun.json`
+(source : TLFi, CNRTL) ; chaque lot y renvoie pour ceux que sa page emploie, à la zone de leur première rencontre.
+
+- **Ce lot** : comparer (ouverture, 3 lignes) ; identifier (s1, 2 lignes). Lexique régénéré ; la page de séquence ne change pas.
+- **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.

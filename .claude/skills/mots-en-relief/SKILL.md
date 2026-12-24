@@ -185,6 +185,32 @@ ambiguïté — donc, car, parce que, « Sinon, » (l) ; les mots cachés ; la l
 - **Un mot souligné (`<u>`) est une insistance** : le coder (souvent une vigilance) ou le retirer ; le contrôle le refuse.
 - **Un mot pris dans un nom de colonne ou de variable (`batterie_pct`) n'est pas la notion** : l'outil le passe
   (24/12/2026, 5e_C4.1 — avant, toute la page était refusée à l'application).
+- **Un participe n'est pas le nom** : « les objets programmés » ne reçoit pas la définition de « programme ». L'outil
+  le passe, sauf si le mot du vocabulaire est lui-même un participe (« galvanisé »), un nom en -é ou un verbe en -er.
+- **Une notion posée par la vague se relit avec la définition qui s'ouvre** : la définition doit convenir à CETTE phrase.
+  Un mot du vocabulaire écrit dans un encadré qui parle d'autre chose (la disposition d'un schéma) se retire à la main.
+- **Une définition corrigée dans un vocabulaire ne suit pas toute seule dans la page** : `--definitions` ne remplit que les
+  définitions manquantes. Après la correction : `poser_relief.py <pages> --definitions --rafraichir`. Pour mesurer le site
+  sans rien écrire : les mêmes options avec `--verifier` (code 1 s'il reste une page à reprendre — bloc ou définition).
+- **Qu'une fiche s'ouvre ne dit pas qu'elle se lit** : mesurer dans le navigateur le contraste de la fiche et des boutons
+  du relief sur chaque page reposée (24/12/2026 : 12 pages sous 4,5:1 — une fiche blanche à 1,21:1, onze boutons « Cacher
+  les mots » à 1,05:1 — alors que tous les essais « au doigt » étaient verts). La feuille n'emprunte plus aucune couleur
+  au système : le repli d'une variable que la page ne nomme pas est la valeur de la palette (`_outils/jetons/palette.json`).
+
+### Ce que le tri des gras a appris (24/12/2026 : les trois séquences du lampadaire de 5e)
+
+- **La plupart des gras du fil du texte restent** : ce sont des réponses de correction (176 sur 314 ici). Le tri porte sur
+  le reste ; il retire peu (48), mais ce qu'il retire se voit — les phrases entières en gras de la situation.
+- **Une phrase d'avertissement en gras se réduit à ses mots décisifs** : retirer le gras (`N=-`), puis coder deux à quatre
+  mots en vigilance (`--envelopper "L3411:ne touche jamais=v"`). De même une consigne entière en gras : son verbe en consigne.
+- **Un long message cité n'a pas besoin de gras** : les guillemets suffisent. Une citation courte reste.
+- **Une série parallèle ne se code pas à moitié** : trois verbes de mission, quatre fonctions d'une chaîne. Si les repères
+  (deux notions ou deux consignes par ligne, trois notions nouvelles par écran) ne laissent pas tout coder, la série reste
+  en gras ordinaire, entière.
+- **Un mot en gras, expliqué là et repris ensuite, mérite d'entrer au vocabulaire** (« lux », 30 fois ; « verbe à
+  l'infinitif ») : l'ajouter, régénérer le lexique, puis le coder en notion. Un mot écrit une seule fois (« éclairement »)
+  perd son gras.
+- **Le code de sortie d'un contrôle se lit sans `| tail`** : derrière un tube, c'est celui du dernier maillon.
 
 ### Trois attributs de plus (24/12/2026)
 

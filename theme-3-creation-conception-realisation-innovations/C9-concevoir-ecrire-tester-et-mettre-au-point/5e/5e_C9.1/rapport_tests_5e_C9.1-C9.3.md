@@ -250,3 +250,17 @@ qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par 
   squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **78 gras dans le fil du texte.** 73 gardés, dont 18 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **5 retirés** (le mot reste, la balise part) : « Elles ne comptent pas dans ta progression… », « Coney Island, au bout de la ligne… », « « Le programme est court, il est… », « la variable, une simple boîte étiquetée », « de la page ».
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.

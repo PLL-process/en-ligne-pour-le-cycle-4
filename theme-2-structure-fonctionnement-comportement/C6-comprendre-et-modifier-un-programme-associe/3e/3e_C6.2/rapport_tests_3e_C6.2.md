@@ -102,3 +102,34 @@ qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par 
   squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le vocabulaire de la séquence, et ses notions en relief (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« commence par les vocabulaires du thème 2 »). Skills `lexique-sequence` et `mots-en-relief`.
+
+- **Vocabulaire** (`vocabulaire_3e_C6.2.json`) : 13 mots — ouverture : 5, séance 1 : 4, séance 2 : 4. 0 renvoient au vocabulaire commun, 8 reprennent mot pour mot la définition
+  d'une autre séquence du site (avec sa source), 5 sont définis ici d'après la séquence (encadré ou séance cités).
+- **Lexique** régénéré par `generer_lexique.py` (sortie 0, aucun refus) ; `controle_definition_circulaire.py --strict` : aucune
+  définition qui se définit par elle-même.
+- **Notions en relief** : geste `vague --completer` — 11 posée(s) (algorithme, boucle, comportement, compteur, initialiser, organe). Chacune relue dans sa phrase, avec la définition
+  qui s'ouvre. Les autres reliefs, la légende et le texte n'ont pas bougé.
+- **Vérifié** : `controle_relief.py --strict` sans écart ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (la définition s'ouvre sous le mot, à 390 px).
+
+Non fait : les mots de consigne sans définition sur le site (comparer, identifier, décrire, relever) ; l'accord mot pour mot
+des synthèses avec ce vocabulaire. Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **79 gras dans le fil du texte.** 64 gardés, dont 23 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **12 retirés** (le mot reste, la balise part) : « vérifie », « Il se teste tout seul, tous les… », « nouvelle fonctionnalité », « C'est toi qui vas l'écrire. », « Aucune note », « donnée », « une fois la boucle finie », « avant », « une fois tout testé », « l'ordre et l'indentation portent du sens », « Quelle valeur change », « information exploitable par la personne qui la… ».
+- **3 relief(s) codé(s)**, à leur place ou à la place d'une phrase en gras : 3 vigilances (« totalement indépendant », « l'indentation compte », « que »).
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.

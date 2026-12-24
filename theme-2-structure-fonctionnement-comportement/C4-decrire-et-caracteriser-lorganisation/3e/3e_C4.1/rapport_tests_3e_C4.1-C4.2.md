@@ -161,3 +161,36 @@ qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par 
 - **Déjà rouge avant la passe, même résultat : epingle.** Ces contrôles ont été rejoués sur la page d'avant la passe : même résultat, la passe n'y change rien.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le vocabulaire de la séquence, et ses notions en relief (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« commence par les vocabulaires du thème 2 »). Skills `lexique-sequence` et `mots-en-relief`.
+
+- **Vocabulaire** (`vocabulaire_3e_C4.1.json`) : 28 mots — ouverture : 14, séance 1 : 2, séance 2 : 8, séance 3 : 4. 1 renvoient au vocabulaire commun, 19 reprennent mot pour mot la définition
+  d'une autre séquence du site (avec sa source), 8 sont définis ici d'après la séquence (encadré ou séance cités).
+- **Lexique** régénéré par `generer_lexique.py` (sortie 0, aucun refus) ; `controle_definition_circulaire.py --strict` : aucune
+  définition qui se définit par elle-même.
+- **Notions en relief** : geste `vague --completer` — 14 posée(s) (chaîne d'énergie, contrainte, convertir, courant, dimensionner, distribuer, matériau, wattheure (Wh)). Chacune relue dans sa phrase, avec la définition
+  qui s'ouvre. Les autres reliefs, la légende et le texte n'ont pas bougé.
+- **Vérifié** : `controle_relief.py --strict` sans écart ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (la définition s'ouvre sous le mot, à 390 px).
+- **Déjà rouge avant la passe, même résultat : epingle.** Ces contrôles ont été rejoués sur la page d'avant : même résultat, ce lot n'y change rien.
+
+Non fait : les mots de consigne sans définition sur le site (comparer, identifier, décrire, relever) ; l'accord mot pour mot
+des synthèses avec ce vocabulaire. Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **49 gras dans le fil du texte.** 40 gardés, dont 32 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **8 retirés** (le mot reste, la balise part) : « seule », « la station a bien un petit panneau… », « concevoir l'alimentation AUTONOME de la station », « Elles ne sont pas notées et ne… », « actionneurs de sortie », « Pourquoi la batterie se décharge-t-elle seulement pendant… », « Qu'est-ce qui les distingue ? Réponds avec… », « en série ».
+- **2 relief(s) codé(s)**, à leur place ou à la place d'une phrase en gras : 1 vigilance (« jamais ») ; 1 verbe de consigne (« Réponds »).
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+- **Déjà rouge avant la passe, même résultat : epingle.** Ces contrôles ont été rejoués sur la page d'avant : même résultat, le tri n'y change rien.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.

@@ -27,6 +27,7 @@
                  font-size:.82em;font-weight:600;color:var(--sub)}
   .badges .badge.code{color:var(--hl)}
   footer{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}
+  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;overflow-wrap:anywhere}
   @media print{
     body{background:#fff;color:#000;padding:0}
     section{background:#fff;border:1px solid #666;break-inside:avoid}
@@ -35,6 +36,7 @@
        Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
        les 59 lexiques engendrés, et la première régénération l'a effacée (règle n°283). — */
     .compte,.sub{color:#1a6af8}
+    small.source{color:#444}
   }
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
@@ -1664,14 +1666,74 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence_3e_C4.7-C4.8_pont_numerique_packet_tracer.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 3e_C4.8</h1>
-<p class="sub ms-entete">30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">20 mots de l'ouverture et des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 <div class="badges ms-entete"><span class="badge niveau">Niveau 3e</span> <span title="Programme 2024 — 3e_C4.7 : Identifier et représenter la circulation d’une information dans le réseau Internet." class="badge code">3e_C4.7</span> <span title="Programme 2024 — 3e_C4.8 : Justifier la nécessité d’un protocole de routage pour faire communiquer plusieurs réseaux (activité débranchée, table de routage donnée)." class="badge code">3e_C4.8</span></div>
 </header>
 <main>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 12 mots</span></h2>
+ <dl>
+  <dt>adresse <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr></dt>
+  <dd>Le numéro d&#x27;un appareil sur le réseau : quatre nombres de 0 à 255 séparés par des points. Deux appareils du même réseau ne doivent jamais avoir le même. IP vient de l&#x27;anglais Internet Protocol. <small class="source">Source : le vocabulaire de la séquence 5e_C4.1 du site</small></dd>
+  <dt>commutateur</dt>
+  <dd>Le boîtier d&#x27;où partent tous les câbles du réseau : il fait passer chaque message vers le bon appareil. En anglais : switch. <small class="source">Source : le vocabulaire de la séquence 5e_C4.1 du site</small></dd>
+  <dt>hypothèse</dt>
+  <dd>Une idée qu&#x27;on propose avant de savoir si elle est juste, et qu&#x27;on vérifie ensuite par l&#x27;expérience. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se</small></dd>
+  <dt>Packet Tracer</dt>
+  <dd>Un logiciel qui simule un réseau : on y pose des appareils, on les câble, on les règle et on les teste. <small class="source">Source : la séquence, l&#x27;ouverture</small></dd>
+  <dt>panne</dt>
+  <dd>Un défaut qui empêche un objet de fonctionner. <small class="source">Source : la séquence, l&#x27;ouverture</small></dd>
+  <dt>passerelle</dt>
+  <dd>L&#x27;appareil par lequel on sort du réseau local : c&#x27;est la porte de sortie du réseau. <small class="source">Source : le vocabulaire de la séquence 4e_C4.1 du site</small></dd>
+  <dt>ping</dt>
+  <dd>Un petit message envoyé à un appareil pour vérifier qu&#x27;il répond sur le réseau. <small class="source">Source : le vocabulaire de la séquence 4e_C4.1 du site</small></dd>
+  <dt>routeur</dt>
+  <dd>L&#x27;appareil qui relie deux réseaux et fait passer les messages de l&#x27;un à l&#x27;autre. <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>serveur</dt>
+  <dd>Un ordinateur toujours allumé, qui répond aux demandes des autres appareils : il leur envoie des pages, des vidéos, des messages. <small class="source">Source : le vocabulaire de la séquence 5e_C4.7 du site, qui cite : « Le rôle d&#x27;un terminal, d&#x27;une carte réseau, des liaisons, d&#x27;un commutateur, d&#x27;un routeur, d&#x27;un serveur », fiche de connaissances de l&#x27;académie de Bordeaux (programme 2024)</small></dd>
+  <dt>symptôme</dt>
+  <dd>Ce qu&#x27;on observe, dit sans interpréter. En anglais : symptom. <small class="source">Source : le vocabulaire de la séquence 5e_C5.1 du site, qui cite : le vocabulaire de la séquence 4e_C7.5 du site</small></dd>
+  <dt>table de routage</dt>
+  <dd>La liste que le routeur consulte pour savoir où envoyer un message : une ligne par réseau qu&#x27;il sait joindre. <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>tracert</dt>
+  <dd>La commande qui montre, routeur après routeur, les étapes d&#x27;un message à l&#x27;aller. <small class="source">Source : la séquence, séance 3 (encadré « À retenir »)</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 5 mots</span></h2>
+ <dl>
+  <dt>câble croisé</dt>
+  <dd>Un câble réseau qui relie deux appareils de même sorte, par exemple deux routeurs. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>protocole de routage</dt>
+  <dd>L&#x27;ensemble des règles qui permet aux routeurs de remplir leurs tables tout seuls. <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>réseau local</dt>
+  <dd>Des appareils reliés entre eux dans un même lieu pour échanger des informations. <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt>route statique</dt>
+  <dd>Une ligne de la table de routage écrite à la main : « tel réseau, via tel prochain saut ». <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>terminal</dt>
+  <dd>Un appareil au bout du réseau, dont une personne se sert : ordinateur, tablette, imprimante. <small class="source">Source : le vocabulaire de la séquence 5e_C4.1 du site</small></dd>
+ </dl>
+</section>
+<section id="seance-s2">
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 2 mots</span></h2>
+ <dl>
+  <dt>câble droit</dt>
+  <dd>Le câble réseau ordinaire : il relie un terminal à un commutateur. <small class="source">Source : la séquence, séance 2</small></dd>
+  <dt>prochain saut</dt>
+  <dd>Le routeur suivant, celui auquel on confie le message. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+ </dl>
+</section>
+<section id="seance-s3">
+ <h2>📚 Séance 3 — les mots de la séance <span class="compte">· 1 mot</span></h2>
+ <dl>
+  <dt><abbr class="sigle" title="Time To Live, la durée de vie du paquet" tabindex="0">TTL</abbr></dt>
+  <dd>Un compteur porté par chaque message : il diminue de 1 à chaque routeur traversé. <small class="source">Source : la séquence, séance 3 (encadré « À retenir »)</small></dd>
+ </dl>
+</section>
 <section>
  <h2>C4.7 <span class="compte">· 12 notions</span></h2>
  <dl>
-  <dt>À quoi sert le <abbr class="sigle" title="Time To Live, la durée de vie du paquet" tabindex="0">TTL</abbr></dt>
+  <dt>À quoi sert le TTL</dt>
   <dd>TTL = garde-fou anti-boucle : à zéro, le paquet est détruit.</dd>
   <dt>Commutateur vs routeur</dt>
   <dd>Commutateur = distribuer DANS le réseau. Routeur = franchir la frontière ENTRE réseaux.</dd>
@@ -1740,7 +1802,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </section>
 </main>
 <footer>
-  Chaque ligne provient d'une question de qcm_3e_C4.7-C4.8_pont_numerique.html. Rien n'a été réécrit ici :
+  Les mots des séances viennent de vocabulaire_3e_C4.8.json : chacun porte sa source, et chacun
+  figure dans le texte de sa séance (ou de l'ouverture, pour les mots de base).
+  Les notions viennent mot pour mot des QCM (qcm_3e_C4.7-C4.8_pont_numerique.html) : rien n'a été réécrit ici,
   ce lexique rassemble ce que les corrections disaient déjà, une par une.
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>

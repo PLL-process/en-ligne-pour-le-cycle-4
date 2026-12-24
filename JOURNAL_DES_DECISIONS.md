@@ -48596,3 +48596,123 @@ La vague y lisait le mot « batterie », le proposait en notion, et l'applicatio
 **La correction** (`_outils/relief/proposer_relief.py`) : un mot du vocabulaire collé à un tiret bas, avant ou après,
 est un nom de colonne ou de variable ; la vague le passe. Banc 43 / 43 ; le cas neuf est rouge avec l'outil d'avant
 (42 / 43), vert avec le correctif.
+
+### 24/12/2026 — Claude : un participe n'est pas le nom (n°398, en essai)
+
+**Le défaut**, trouvé en relisant 5e_C6.1 dans la phrase : « tous les objets programmés du quotidien » recevait la
+définition du nom « programme ». L'outil compare les formes sans accent ni « s » final : « programmés » se lisait
+« programme ». Sur `main`, deux cas du même genre existaient, sans gravité (« justifié » pour « justifier », 3e_C7.1 ;
+« interfacé » pour « interfacer », 4e_C7.8) : la forme est celle du verbe du vocabulaire, ils restent.
+
+**La correction** (`_outils/relief/proposer_relief.py`) : un mot écrit en -é, -ée, -és, -ées n'est la notion que si le mot
+du vocabulaire est lui-même un participe (« galvanisé »), un nom en -é (« sécurité ») ou un verbe en -er (« justifier »).
+Banc 44 / 44 ; le cas neuf est rouge avec l'outil d'avant (43 / 44).
+
+### 24/12/2026 — Claude : une définition corrigée dans un vocabulaire doit suivre dans la page (n°398, en essai)
+
+**Le défaut, et c'est le mien** (#1650, 4e_C6.2). Après la relecture dans la phrase, j'ai réécrit la définition
+d'« analogique » dans le vocabulaire ; le lexique a suivi, la page a gardé l'ancienne : `poser_relief.py --definitions`
+ne remplit que les définitions manquantes. Corrigé dans la page par #1652. Mesure sur tout le site, ce jour : 335
+définitions ouvertes dans les pages, un seul écart avec les vocabulaires — celui-là.
+
+**L'outil** (`_outils/relief/poser_relief.py`, banc 39 / 39) : `--definitions --rafraichir` remet à celle du vocabulaire
+une définition déjà posée qui en diffère ; un mot absent du vocabulaire garde la définition écrite à la main ; un renvoi
+reste un renvoi. Avec `--verifier`, rien n'est écrit : code 1 s'il reste une page à reprendre.
+
+**Relevé au passage, à corriger dans un lot du thème 1** : la séquence 5e_C3.1 et sa synthèse élève portent encore le
+bloc « relief v1 » (sans le survol à la souris ni les renvois). Leur PR de pilote a été fusionnée après la version 2 de
+l'outil, avec l'ancien bloc. `poser_relief.py <thèmes> --verifier` : 55 pages à jour, ces 2 pages à reposer.
+
+### 24/12/2026 — Claude : douze pages où le relief ne se lisait pas — fiche blanche, bouton clair sur clair (n°398, en essai)
+
+**Le défaut est le mien**, et il était en ligne depuis la vague de ce matin. La feuille du relief (`_outils/relief/relief.css`)
+prenait une couleur du système quand la page ne nomme pas une variable : `var(--btn, ButtonFace)`, `var(--panel2, Canvas)`.
+Sur une page sombre, cela donne du clair sur du clair.
+
+- **Signalé par la session des animations** (note du fichier des chantiers, en livrant 5e_C3.1) pour les boutons ; trouvé
+  en mesurant pour la fiche.
+- **Mesuré dans le navigateur sur les 57 pages en relief, à 390 px, avant** : 12 pages sous 4,5:1 — le bouton « Cacher les
+  mots à retenir » à 1,05:1 sur onze séquences (3e_C7.1, 3e_C7.4, 3e_C7.8, 4e_C7.1, 4e_C7.4, 4e_C7.8, 5e_C7.1, 5e_C7.4,
+  3e_C8.2, 4e_C8.1, 5e_C8.2), et la fiche de définition de 3e_C1.5, blanche sous un texte clair, à 1,21:1.
+- **Après** : 0 page sous 4,5:1 ; le plus faible est 6,95:1 (bouton), la fiche est à 14,05:1.
+
+**La correction.** Le repli d'une couleur du relief est la valeur de la palette gelée (`--btn` #1d4e89, `--panel2` #0a1b3d,
+`--text` #e4eaf5, `--bg` #050f24, `--input-bg` #173666), jamais une couleur du système ; le banc le refuse désormais
+(39 / 39). Le bloc passe en version 3 et il est reposé sur les 57 pages — dont 5e_C3.1 et sa synthèse élève, restées en
+version 1. Hors du bloc, aucune page ne change (vérifié page par page) ; `controle_relief.py --strict` : aucun écart.
+
+**Pourquoi mes essais ne l'ont pas vu** : l'essai « au doigt » vérifiait que la fiche s'ouvre sous le mot, pas qu'elle se
+lit. Le skill dit maintenant de mesurer le contraste sur chaque page reposée.
+
+**Non corrigé** : le second point de la note (le bouton « Cacher les mots » posé à côté de l'encadré, qui pourrait rester
+sur un autre écran en mode mission). Rejoué sur les 35 pages à mots cachés, écran par écran : chaque encadré a son bouton
+sur le même écran, et le clic cache bien les mots. Le cas vu sur 5e_C3.1 y est contourné par un bloc « retenir-boite » ;
+je ne déplace pas le bouton sans cas qui échoue.
+
+### 24/12/2026 — Claude : les quatorze vocabulaires du thème 2, leurs lexiques et leurs notions en relief (n°398, en essai)
+
+**Ce que Pascal a écrit**, le 24/12 à 09 h 15 : « La suite : commence par les vocabulaires du thème 2, puis le tri des gras ».
+
+**Ce qui est fait.** Les 17 séquences du thème 2 ont un vocabulaire ; 14 n'en avaient pas. 413 mots écrits, rangés par
+séance ; chaque lexique régénéré ; 153 notions posées dans les pages par `vague --completer`, chacune relue dans sa phrase
+avec la définition qui s'ouvre. Une séquence par PR : le lampadaire de 5e (#1645 à #1647), le jardin de 4e (#1648 à #1651),
+la station de 3e (#1655 à #1658), le Book Train (#1659), les deux séquences de réseau (#1660, #1661).
+
+**Décisions prises sur la carte blanche du 05/12/2026**, et leurs raisons :
+- **Par famille d'objet** : un mot garde la même définition d'une séquence à l'autre du même objet.
+- **La page d'abord** : si la séquence explique déjà le mot (liste « Les mots de cet exercice », glose entre parenthèses,
+  encadré « À retenir »), le lexique dit la même chose. Deux vérités pour un mot, c'est pire qu'aucune.
+- **Une définition reprise cite le vocabulaire d'où elle vient**, et la source de celui-ci. Aucun dictionnaire n'est cité
+  sans passer par le lot qui l'a ouvert.
+- **L'exemple d'une autre séquence ne se recopie pas** : un « Ici, … » n'entre que vérifié dans la page du lot.
+- **Rangement** : « Avant de commencer » si l'élève lit le mot dans la situation, la problématique, ses hypothèses ou le
+  rappel ; sinon la première séance où il le lit. Un mot lu seulement dans le référentiel replié, un tableau d'outils ou
+  une aide à trous n'entre pas : l'élève ne le lit pas comme un mot à comprendre.
+- **Un relief de trop se retire** : deux notions posées par la vague ont été retirées à la main (un mot du vocabulaire
+  dans un encadré qui parle de la disposition du schéma, 5e_C4.1 ; un seul de quatre mots parallèles d'une consigne, 3e_C4.3).
+
+**Ce que j'ai dû corriger en route, et qui est dit dans les entrées du jour** : l'outil (un identifiant, un participe, une
+définition corrigée qui ne suivait pas dans la page) ; une définition (« analogique », 4e_C6.2, #1652) ; et le contraste
+de la fiche et des boutons du relief sur douze pages (#1654).
+
+**Preuves sur `main`, ce jour** : `generer_lexique.py` sans refus et `controle_lexique_a_jour.py` à jour pour les 14 lots ;
+`controle_definition_circulaire.py --strict` : aucune définition circulaire ; `controle_relief.py --strict` sur les trois
+thèmes : 426 pages, 57 en relief, 1 001 reliefs, aucun écart ; bloc et définitions à jour partout (413 définitions ouvertes
+dans les pages, aucun écart avec les vocabulaires) ; pour chaque lot, contrôles, bancs et essai au doigt rejoués.
+
+**La fusion automatique corrigée (#1636) a servi pour de bon** : les 14 PR de thème ont été fusionnées par le flux, la
+première (#1645) lue dans son journal d'exécution. Aucune fusion n'a été refusée : le chemin des réessais n'a toujours
+pas été vu en vrai.
+
+**Non fait.** Les mots de consigne sans définition sur le site (comparer, identifier, décrire, relever) : il leur faut une
+source consultée. L'accord mot pour mot des synthèses avec ces vocabulaires (`lexique-sequence`, point 6). **Le tri des
+gras d'insistance n'est pas commencé** : 13 195 gras sans code dans le fil du texte des pages, à reprendre séquence par
+séquence. Relevé sans y toucher : `lexique_3e_C7.7.html` (thème 3) n'est plus ce que le générateur écrit.
+**Non vérifié** : un vrai téléphone, Safari, un lecteur d'écran, l'effet en classe.
+
+### 24/12/2026 — Claude : le tri des gras commence — les trois séquences du lampadaire de 5e (n°398, en essai)
+
+**Ce que Pascal a écrit** : « puis le tri des gras » (09 h 15) ; « Ok » (12 h 01) à « je commence par le lampadaire de 5e ».
+
+**Fait** : 5e_C5.1 (#1664), 5e_C6.1 (#1665), 5e_C4.1 (#1666), une séquence par PR. 314 gras du fil du texte triés un par
+un : 259 gardés, 48 retirés, 15 reliefs codés à leur place ou à la place d'une phrase en gras (5 notions, 7 vigilances,
+3 consignes). Quatre mots de plus aux vocabulaires (« lux » ; « verbe à l'infinitif », « topologie en étoile », « conflit
+d'adresses »), lexiques régénérés. Aucun mot du texte ne change.
+
+**Décisions prises sur la carte blanche du 05/12/2026**, et leurs raisons :
+- **Les réponses des corrections restent en gras** (règle de l'outil) : 176 des 259 gras gardés.
+- **Une phrase entière en gras perd son gras** — première phrase d'une situation, long message cité, question entière — et,
+  si elle avertit ou commande, ses mots décisifs sont codés : « ne touche jamais », « jamais le secteur », « Explique ».
+- **Une série parallèle reste entière en gras ordinaire** quand les repères ne laissent pas tout coder (les trois verbes
+  d'une mission, les fonctions d'une chaîne dans son « À retenir ») : coder un mot sur trois ferait croire qu'il compte plus.
+- **Un mot expliqué sur place et repris ensuite entre au vocabulaire** avant d'être codé ; un mot écrit une seule fois perd
+  son gras.
+
+**Ce que cela change à la mesure** : peu. Dans ces trois pages, le fil du texte garde 82 % de ses gras, parce que ce sont
+surtout des réponses de correction. Le tri allège la lecture là où l'élève lit en premier (situation, consignes, encadrés) ;
+il ne fera pas baisser de beaucoup le compte des gras du site.
+
+**Preuves** : pour chaque séquence, texte inchangé (empreinte de l'outil), `controle_relief.py --strict` sans écart, bloc et
+définitions à jour, lexique à jour, contrôles et bancs du lot rejoués, essai au doigt, passages regardés à 390 px.
+
+**Reste** : 57 séquences. **Non vérifié** : un vrai téléphone, Safari, un lecteur d'écran, l'effet en classe.
