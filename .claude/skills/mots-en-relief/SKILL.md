@@ -185,6 +185,10 @@ ambiguïté — donc, car, parce que, « Sinon, » (l) ; les mots cachés ; la l
 - **Un mot souligné (`<u>`) est une insistance** : le coder (souvent une vigilance) ou le retirer ; le contrôle le refuse.
 - **Un mot pris dans un nom de colonne ou de variable (`batterie_pct`) n'est pas la notion** : l'outil le passe
   (24/12/2026, 5e_C4.1 — avant, toute la page était refusée à l'application).
+- **Un participe n'est pas le nom** : « les objets programmés » ne reçoit pas la définition de « programme ». L'outil
+  le passe, sauf si le mot du vocabulaire est lui-même un participe (« galvanisé »), un nom en -é ou un verbe en -er.
+- **Une notion posée par la vague se relit avec la définition qui s'ouvre** : la définition doit convenir à CETTE phrase.
+  Un mot du vocabulaire écrit dans un encadré qui parle d'autre chose (la disposition d'un schéma) se retire à la main.
 
 ### Trois attributs de plus (24/12/2026)
 

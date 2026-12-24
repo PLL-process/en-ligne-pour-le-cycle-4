@@ -48596,3 +48596,14 @@ La vague y lisait le mot « batterie », le proposait en notion, et l'applicatio
 **La correction** (`_outils/relief/proposer_relief.py`) : un mot du vocabulaire collé à un tiret bas, avant ou après,
 est un nom de colonne ou de variable ; la vague le passe. Banc 43 / 43 ; le cas neuf est rouge avec l'outil d'avant
 (42 / 43), vert avec le correctif.
+
+### 24/12/2026 — Claude : un participe n'est pas le nom (n°398, en essai)
+
+**Le défaut**, trouvé en relisant 5e_C6.1 dans la phrase : « tous les objets programmés du quotidien » recevait la
+définition du nom « programme ». L'outil compare les formes sans accent ni « s » final : « programmés » se lisait
+« programme ». Sur `main`, deux cas du même genre existaient, sans gravité (« justifié » pour « justifier », 3e_C7.1 ;
+« interfacé » pour « interfacer », 4e_C7.8) : la forme est celle du verbe du vocabulaire, ils restent.
+
+**La correction** (`_outils/relief/proposer_relief.py`) : un mot écrit en -é, -ée, -és, -ées n'est la notion que si le mot
+du vocabulaire est lui-même un participe (« galvanisé »), un nom en -é (« sécurité ») ou un verbe en -er (« justifier »).
+Banc 44 / 44 ; le cas neuf est rouge avec l'outil d'avant (43 / 44).

@@ -418,6 +418,24 @@ def vague_ne_marque_pas_un_mot_pris_dans_un_identifiant():
 
 
 @cas
+def vague_ne_prend_pas_un_participe_pour_le_nom():
+    # 5e_C6.1, 24/12/2026 : « les objets programmés » recevait la définition du nom « programme »
+    voc = [{"mot": "mesure", "formes": ["mesure", "mesures"], "seance": "s1", "definition": "Le nombre lu sur un appareil.", "source": "essai"},
+           {"mot": "galvanisé", "formes": ["galvanisé", "galvanisée"], "seance": "s1", "definition": "Recouvert de zinc.", "source": "essai"},
+           {"mot": "justifier", "formes": ["justifier", "justifie"], "seance": "s1", "definition": "Donner la raison.", "source": "essai"}]
+    corps = ('<div class="retenir"><b>À retenir :</b> le courant mesuré dépend de la lampe.</div>\n'
+             '<section><div class="retenir"><b>À retenir :</b> une mesure se note avec son unité ; la tôle galvanisée résiste.</div></section>\n'
+             '<section><div class="retenir"><b>À retenir :</b> un choix justifié se défend.</div></section>')
+    code, apres, sortie = vaguer(corps, voc=voc)
+    corps_ecrit = apres.split("</head>")[1]
+    assert code == 0, sortie
+    assert "le courant mesuré dépend" in corps_ecrit, "le participe « mesuré » n'est pas la notion « mesure »"
+    assert '>mesure</b> se note' in corps_ecrit, "le nom, lui, est marqué"
+    assert '>galvanisée</b>' in corps_ecrit, "un mot du vocabulaire qui est un participe reste reconnu"
+    assert '>justifié</b>' in corps_ecrit, "la forme d'un verbe du vocabulaire reste reconnue"
+
+
+@cas
 def vague_sans_rien_de_sur_ne_touche_pas_la_page():
     corps = "<p>Un texte sans consigne, sans encadré et sans mot du lexique.</p>"
     code, apres, _ = vaguer(corps)
