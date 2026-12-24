@@ -3579,7 +3579,7 @@ body.ms details.epingle{display:none!important}
       <p class="rattrapage">→ pas encore sûr·e ? <a href="../../5e/5e_C4.7/Synthèses/synthese_eleve_5e_C4.7-C4.8.html#partie-3">relis la partie 3 de la synthèse 5e_C4.7 et C4.8, « Comment prouver qu'un message arrive au bon appareil ? »</a></p>
     </li>
   </ul>
-  <p class="change"><b>Dans cette séquence&nbsp;:</b> le réseau existe déjà : on le <b>dépanne</b>. <br>La serre est muette, les câbles sont pourtant branchés — et c'est là qu'on découvre qu'un réseau peut être physiquement connecté et logiquement cassé.</p>
+  <p class="change"><b>Dans cette séquence&nbsp;:</b> le réseau existe déjà : on le dépanne. <br>La serre est muette, les câbles sont pourtant branchés — et c'est là qu'on découvre qu'un réseau peut être physiquement connecté et logiquement cassé.</p>
   <p class="filet">Un mot à garder en tête : une adresse IP est le numéro d'une machine sur un réseau ; deux machines qui ne partagent pas le même réseau ne se parlent pas, même reliées par un fil.</p>
 </section>
 
@@ -3635,9 +3635,9 @@ body.ms details.epingle{display:none!important}
   <h2>🚨 La situation : le capteur de la serre n'a jamais donné signe de vie</h2>
   <div class="declencheur">
     <p><b>Jeudi, 7 h 30&nbsp;:</b> dans la serre du collège, à Sainte-Luce. <br>Le club jardin vient
-    d'installer un <b>capteur d'ambiance</b> flambant neuf (température + humidité). <br>Le serveur de la serre (l'ordinateur qui garde les mesures) doit venir y lire les mesures. <br>Sur le papier, tout est branché. En vrai&nbsp;: <b>aucune mesure n'arrive</b>, et
+    d'installer un <b>capteur d'ambiance</b> flambant neuf (température + humidité). <br>Le serveur de la serre (l'ordinateur qui garde les mesures) doit venir y lire les mesures. <br>Sur le papier, tout est branché. En vrai&nbsp;: aucune mesure n'arrive, et
     l'imprimante qui sort les étiquettes des semis est muette elle aussi. <br>M.</p>
-  <p><b>Firmin, le gestionnaire du réseau</b>,
+  <p>Firmin, le gestionnaire du réseau,
     dépose une boîte sur la table&nbsp;: <em>«&nbsp;Là-dedans, il y a le plan de la serre. <br>Je veux une équipe qui
     me PRÉPARE l'arrivée de ce capteur dans les règles de l'art&nbsp;: un plan d'adressage (la liste qui donne à chaque appareil son adresse sur le réseau), une adresse fixe
     correctement paramétrée — passerelle comprise — et surtout des dépanneurs capables de trouver une panne
@@ -3649,8 +3649,8 @@ body.ms details.epingle{display:none!important}
     <figcaption>La serre, à 7 h 30 : le capteur neuf est branché, et pourtant aucune mesure n'arrive. <br><i>Image générée par IA (Canva).</i></figcaption>
   </figure>
 <p><b>Ta mission d'expert&nbsp;:</b> concevoir le plan d'adressage de la serre, reconstruire son réseau dans
-    <b>Cisco Packet Tracer</b>, donner au capteur son <b>adresse IP fixe</b>, puis jouer les médecins du réseau&nbsp;:
-    deux pannes t'attendent à la clinique, et la <b>simulation</b> devra valider chacun de tes diagnostics.</p>
+    <b>Cisco Packet Tracer</b>, donner au capteur son adresse IP fixe, puis jouer les médecins du réseau&nbsp;:
+    deux pannes t'attendent à la clinique, et la simulation devra valider chacun de tes diagnostics.</p>
   </div>
   <p class="problematique">Comment ajouter un objet connecté à un réseau local — et comment retrouver, avec méthode, la panne qui l'empêche de communiquer&nbsp;?</p>
   <div class="exo">
@@ -3662,7 +3662,7 @@ body.ms details.epingle{display:none!important}
 <section class="card">
   <h2>🧰 Trois façons de vivre l'atelier</h2>
   <div class="versions">
-    <div class="version va"><h4 aria-level="3">🅰 Matériel réel (réseau ISOLÉ)</h4><p>Deux possibilités avec le professeur&nbsp;: ① observer l'étiquette d'un objet connecté réel du collège et y repérer son adresse IP (<b>regarder seulement</b>&nbsp;: on ne touche JAMAIS au réseau pédagogique)&nbsp;; ② le <b>TP réel de 15 min</b> sur un réseau totalement isolé — 2 PC + 1 petit commutateur dédié, JAMAIS reliés au réseau du collège&nbsp;: adresser PC A en 192.168.50.10 et PC B en 192.168.50.20 (masque 255.255.255.0), prouver au ping, puis le professeur provoque une panne (PC B en 192.168.<b>51</b>.20) que l'équipe doit retrouver. <br>C'est exactement le «&nbsp;réseau local déconnecté du réseau pédagogique&nbsp;» du programme.</p></div>
+    <div class="version va"><h4 aria-level="3">🅰 Matériel réel (réseau ISOLÉ)</h4><p>Deux possibilités avec le professeur&nbsp;: ① observer l'étiquette d'un objet connecté réel du collège et y repérer son adresse IP (<b data-relief="v">regarder seulement</b>&nbsp;: on ne touche JAMAIS au réseau pédagogique)&nbsp;; ② le <b>TP réel de 15 min</b> sur un réseau totalement isolé — 2 PC + 1 petit commutateur dédié, JAMAIS reliés au réseau du collège&nbsp;: adresser PC A en 192.168.50.10 et PC B en 192.168.50.20 (masque 255.255.255.0), prouver au ping, puis le professeur provoque une panne (PC B en 192.168.<b>51</b>.20) que l'équipe doit retrouver. <br>C'est exactement le «&nbsp;réseau local déconnecté du réseau pédagogique&nbsp;» du programme.</p></div>
     <div class="version vb"><h4 aria-level="3">🅱 Simulation (le cœur de l'atelier)</h4><p>Construire le réseau de la serre dans <b>Cisco Packet Tracer 8.2</b>, paramétrer l'adresse fixe, provoquer et réparer les deux pannes, valider par la simulation. <br>Toutes les captures de cette page viennent du vrai logiciel, valeurs mesurées comprises.</p></div>
     <div class="version vc"><h4 aria-level="3">🅲 Sans Packet Tracer</h4><p><b>Sur navigateur&nbsp;:</b> joue les essais de la clinique du réseau (activité 4). <b>Sans écran&nbsp;:</b> pars du plan et des transcriptions imprimées, formule une hypothèse, choisis un test, puis rédige le résultat attendu après correction. Le professeur relit cette preuve papier.</p></div>
   </div>
@@ -3800,7 +3800,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <details class="socle-replie" style="grid-column:1/-1"><summary>Le socle commun travaillé</summary><p>D4 «&nbsp;conception, création, réalisation&nbsp;» — tu conçois ton propre plan avant de voir la référence · D2 «&nbsp;coopération&nbsp;» — relecture du plan, croisée si possible.</p></details>
   </div></details>
 
-  <p><b>La règle du jeu (règle d'or de l'atelier)&nbsp;:</b> tu <b>conçois d'abord</b>, tu compares ensuite. <br>Le plan
+  <p><b>La règle du jeu (règle d'or de l'atelier)&nbsp;:</b> tu conçois d'abord, tu compares ensuite. <br>Le plan
   de référence n'apparaît qu'à l'étape de lecture — c'est TA proposition qui compte, même différente de la nôtre,
   tant qu'elle respecte les lois du réseau.</p>
 
@@ -3890,7 +3890,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <figcaption>Le plan de référence — la rue 192.168.20 et ses habitants.</figcaption>
   </figure>
   <p><b>Du dessin au langage informatique&nbsp;:</b> voici exactement le même plan, écrit comme le note un
-  technicien. <br>Sur ta feuille (ou de tête), <b>surligne la partie «&nbsp;rue&nbsp;» et la partie «&nbsp;maison&nbsp;»</b>
+  technicien. <br>Sur ta feuille (ou de tête), <b data-relief="c">surligne</b> la partie «&nbsp;rue&nbsp;» et la partie «&nbsp;maison&nbsp;»
   de chaque adresse&nbsp;: <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">192.168.20&nbsp;|&nbsp;50</span>.</p>
   <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Le plan d'adressage du réseau (il défile de côté)"><table style="border-collapse:collapse;font-size:.9em;min-width:520px">
     <tr style="color:var(--hl)"><th style="text-align:left;padding:4px 12px;border-bottom:1px solid var(--input-bd)">Appareil</th><th style="text-align:left;padding:4px 12px;border-bottom:1px solid var(--input-bd)">Adresse IP</th><th style="text-align:left;padding:4px 12px;border-bottom:1px solid var(--input-bd)">Masque</th><th style="text-align:left;padding:4px 12px;border-bottom:1px solid var(--input-bd)">Passerelle</th></tr>
@@ -3899,7 +3899,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <tr><td style="padding:3px 12px">Capteur-Serre</td><td style="padding:3px 12px;font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">192.168.20.50</td><td style="padding:3px 12px;font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">255.255.255.0</td><td style="padding:3px 12px;font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">192.168.20.1</td></tr>
     <tr><td style="padding:3px 12px">Serveur-Serre</td><td style="padding:3px 12px;font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">192.168.20.100</td><td style="padding:3px 12px;font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">255.255.255.0</td><td style="padding:3px 12px;font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">192.168.20.1</td></tr>
   </table></div>
-  <p style="font-size:.85em;color:var(--sub)">Remarque d'urbaniste&nbsp;: la passerelle 192.168.20.1 est <b>prévue au plan mais non installée</b> dans notre montage
+  <p style="font-size:.85em;color:var(--sub)">Remarque d'urbaniste&nbsp;: la passerelle 192.168.20.1 est prévue au plan mais <strong data-relief="v">non installée</strong> dans notre montage
   d'entraînement — la porte est réservée, la maison n'est pas encore construite. <br>Elle prendra corps en 3e, avec le routeur.</p>
   <fieldset class="qcm-groupe" id="e1_1" data-melange="1">
     <legend>Dans ce plan, quelle adresse complète recevra le capteur d'ambiance&nbsp;?</legend>
@@ -4095,7 +4095,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   </details>
   <details class="binome-replie"><summary>🪜 Choisir le fichier de départ (activité 2 ou 3)</summary>
   <div style="display:grid;gap:.45rem;padding:.65rem .8rem;border:1px solid var(--input-bd);border-radius:.6rem;line-height:1.45">
-    <strong>Ton point de départ dépend du geste à apprendre.</strong>
+    Ton point de départ dépend du geste à apprendre.
     <p style="margin:0"><b>Construire le réseau&nbsp;:</b> suis la recette A→G de l’activité 2, en partant d’un fichier vide.</p>
     <p style="margin:0"><b>Configurer l’adresse du capteur&nbsp;:</b> avec l’accord du professeur, prends ce montage déjà câblé et nommé, sans adresse, puis passe à l’activité 3.</p>
     <a class="btn small" style="min-height:44px;display:inline-flex;align-items:center;justify-self:start;max-width:100%;white-space:normal" href="4e_serre_DEPART.pkt" download>⬇ Télécharger le montage de départ (.pkt)</a>
@@ -4244,7 +4244,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 
   <p><b>Pourquoi une adresse FIXE&nbsp;?</b> Ta tablette, chez toi, reçoit une adresse automatique (DHCP) qui peut
   changer chaque jour — aucune importance, personne ne l'appelle. <br>Mais le capteur de la serre est un
-  <b>objet connecté qu'on doit pouvoir joindre à coup sûr</b>. <br>Le serveur vient chercher ses mesures à une
+  objet connecté qu'on doit pouvoir joindre à coup sûr. <br>Le serveur vient chercher ses mesures à une
   adresse écrite dans le plan. <br>Si l'adresse changeait toute seule, le plan serait faux dès le lendemain. <br>Un objet connecté qu'on doit joindre = une adresse <b>fixe</b> (statique).</p>
 
 <!-- demonstration-394 « methode-adresse-fixe » : début (poser.py, donnée demonstrations_*.json) -->
@@ -4298,12 +4298,12 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
   <div class="retenir" style="border-left-color:var(--warn)"><b>⚠ Premier ping&nbsp;: ne panique pas.</b> Le tout premier
   essai peut perdre 1 ou 2 paquets pendant que le réseau apprend les correspondances d'adresses entre les machines.
-  <b>Relance une deuxième fois le même ping avant de conclure à une panne</b> — nous l'avons vécu dans notre propre session.</div>
+  <b data-relief="c">Relance</b> une deuxième fois le même ping avant de conclure à une panne — nous l'avons vécu dans notre propre session.</div>
 
   <h3>🧪 Preuves n°2 et 3 — la validation du reste du quartier</h3>
   <p>Ensuite seulement, on valide les autres habitants&nbsp;: <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.20.100</span>
   (serveur) puis <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.20.30</span> (imprimante). <br>Voici la transcription
-  exacte de notre session — des <b>valeurs réellement observées pendant notre simulation Packet Tracer</b> (le simulateur
+  exacte de notre session — des valeurs réellement observées pendant notre simulation Packet Tracer (le simulateur
   reproduit la logique du réseau&nbsp;; il ne mesure pas la latence physique d'un vrai câble)&nbsp;:</p>
   <figure class="capture-pt-figure"><img class="capture-pt" src="Images/pt_ping_serveur_imprimante_packet_tracer.png" width="900" height="695" loading="lazy" alt="Le terminal de PC-Prof : ping 192.168.20.100, quatre réponses en moins d'1 ms, TTL=128, 0 % de perte ; puis ping 192.168.20.30, quatre réponses (1 ms, moins d'1 ms, 17 ms, moins d'1 ms), moyenne 4 ms, 0 % de perte."><figcaption>Nos deux pings réels — 4 envoyés, 4 reçus, 0&nbsp;% de perte à chaque fois.</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_ping_serveur_imprimante_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p></figure>
   <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
@@ -4643,9 +4643,9 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 
 <section class="card">
   <h2>🚑 Intervention réelle — trois fichiers en panne, à toi de jouer <span style="font-size:.7em;color:var(--sub)">(~20 min, version 🅱)</span></h2>
-  <p>La clinique t'a entraîné·e&nbsp;: maintenant, le <b>vrai métier</b>. <br>Ton professeur te donne UN de ces trois
-  fichiers — chacun contient la serre avec <b>une panne différente</b>, réellement provoquée et vérifiée dans notre
-  session Packet Tracer (le symptôme au ping a été prouvé pour chacune). <br><b>Tu ne sais pas laquelle tu reçois.</b></p>
+  <p>La clinique t'a entraîné·e&nbsp;: maintenant, le vrai métier. <br>Ton professeur te donne UN de ces trois
+  fichiers — chacun contient la serre avec une panne différente, réellement provoquée et vérifiée dans notre
+  session Packet Tracer (le symptôme au ping a été prouvé pour chacune). <br>Tu ne sais pas laquelle tu reçois.</p>
   <p style="text-align:center">
     <a href="4e_serre_PANNE_A.pkt" download>📦 4e_serre_PANNE_A.pkt</a> &nbsp;·&nbsp;
     <a href="4e_serre_PANNE_B.pkt" download>📦 4e_serre_PANNE_B.pkt</a> &nbsp;·&nbsp;
@@ -4824,7 +4824,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 
   <h3>Le cas réel n°2 — l'imprimante au lien rouge</h3>
   <p>À la séance 3, tu as cherché une panne dans un fichier. <br>Voici, pas à pas, la famille des liens rouges.</p>
-  <p>Deuxième consultation à la clinique&nbsp;: cette fois, <b>l'adresse de l'imprimante est parfaite</b>… et pourtant
+  <p>Deuxième consultation à la clinique&nbsp;: cette fois, l'adresse de l'imprimante est parfaite… et pourtant
   plus rien ne passe. Regarde le montage&nbsp;:</p>
   <figure class="capture-pt-figure">
     <img class="capture-pt plan" src="Images/pt_panne_liaison_imprimante_packet_tracer.png" width="1082" height="1077" loading="lazy" alt="Le montage de la serre dans Packet Tracer, sur le plan des lieux, pendant la panne : la liaison entre l'Imprimante et Switch0 porte des triangles rouges des deux côtés ; les liaisons de PC-Prof, du Serveur-Serre et du Capteur-Serre restent vertes.">
@@ -4861,7 +4861,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <h3>🎬 Compléter la simulation fournie — le contrat de 4e_C4.9</h3>
   <p>M. Firmin te FOURNIT le fichier du réseau réparé&nbsp;:
   <a href="4e_serre_TECHNO-C4.pkt" download>📦 télécharger 4e_serre_TECHNO-C4.pkt</a> (construit et vérifié dans notre
-  session réelle). <br>Ta mission n'est PAS de le reconstruire&nbsp;: c'est d'y <b>ajouter le test qui manque</b> pour
+  session réelle). <br>Ta mission n'est PAS de le reconstruire&nbsp;: c'est d'y ajouter le test qui manque pour
   valider son comportement.</p>
 <!-- demonstration-394 « methode-rallumer-port » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="methode" id="methode-rallumer-port" data-logiciel="Packet Tracer" aria-label="La méthode pas à pas : Triangle rouge : rallumer une prise">
@@ -4986,7 +4986,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   appareil pour le PDU&nbsp;; refaire tout le montage au lieu de COMPLÉTER le fichier fourni.</div>
   <div class="retenir" data-relief-cache><b>📌 À retenir&nbsp;:</b> deux familles de <b data-relief="n" data-def="Un défaut qui empêche un objet de fonctionner. Ici, deux familles : une panne d&#x27;adressage, ou une panne de liaison." data-terme="panne">pannes</b>&nbsp;: <b>adressage</b> (timeout, liens verts) et
   <b>liaison</b> (triangles rouges). Le mode <b>Simulation</b> rejoue le réseau au ralenti&nbsp;: enveloppe ajoutée au fichier
-  fourni + trajet par le <b data-relief="n" data-def="Le boîtier d&#x27;où partent tous les câbles du réseau : il fait passer chaque message vers le bon appareil. En anglais : switch.">commutateur</b> + verdict «&nbsp;Successful&nbsp;» = comportement du réseau <b>validé</b>.</div>
+  fourni + trajet par le <b data-relief="n" data-def="Le boîtier d&#x27;où partent tous les câbles du réseau : il fait passer chaque message vers le bon appareil. En anglais : switch.">commutateur</b> + verdict «&nbsp;Successful&nbsp;» = comportement du réseau validé.</div>
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 6 bonnes réponses — et, en version 🅱, ton enveloppe ajoutée au fichier fourni avec verdict Successful.</div>
 </section>
 
@@ -5020,7 +5020,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <p><b>Ta preuve est complète si</b> elle dit trois choses&nbsp;: le test lancé, le résultat affiché à l'écran, la conclusion.</p>
   </details>
   <div class="retenir"><b>📌 À retenir&nbsp;:</b> la compétence, ce <strong data-relief="v">n'est pas</strong> suivre les 6 étapes de la fiche — c'est
-  <b>choisir soi-même le bon test</b> et fournir une preuve lisible. C'est exactement ce qu'on te demandera sur un
+  choisir soi-même le bon test et fournir une preuve lisible. C'est exactement ce qu'on te demandera sur un
   réseau que tu n'as jamais vu.</div>
 </section>
 <section class="card">
@@ -5039,7 +5039,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <h4 aria-level="3">3. Le dépannage méthodique (activités 4-5)</h4>
   <p>La boucle du dépanneur&nbsp;: <b>symptôme → hypothèse → test → remède → re-test</b>. <br>Deux familles de pannes&nbsp;:
   <b>adressage</b> («&nbsp;Request timed out&nbsp;», liens verts — ex. la mauvaise rue 192.168.<b>21</b>.50) et
-  <b>liaison</b> (triangles <b>rouges</b> — ex. le port sur Off). <br>Le mode <b>Simulation</b> valide le comportement&nbsp;:
+  <b>liaison</b> (triangles rouges — ex. le port sur Off). <br>Le mode <b>Simulation</b> valide le comportement&nbsp;:
   enveloppe, trajet par le commutateur, verdict «&nbsp;Successful&nbsp;».</p>
   <h4 aria-level="3">🇬🇧 Vocabulaire utile</h4>
   <p class="tag-zone"><span class="tag">adresse fixe = static address</span><span class="tag">passerelle = gateway</span><span class="tag">masque = subnet mask</span><span class="tag">dépanner = to troubleshoot</span><span class="tag">panne = failure</span><span class="tag">délai dépassé = timed out</span><span class="tag">simulation = simulation</span></p>
