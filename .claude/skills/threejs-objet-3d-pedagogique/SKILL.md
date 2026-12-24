@@ -1,6 +1,6 @@
 ---
 name: "threejs-objet-3d-pedagogique"
-description: "Objet technique en 3D que l'élève fait tourner dans une page du dépôt (three.js), modèle glTF venu de Blender, qui marche hors ligne et en file://. Pas pour un film (Blender, Remotion), ni un schéma de blocs."
+description: "Objet technique en 3D que l'élève fait tourner dans une page du dépôt (three.js) — rendu réaliste (vraies matières, arêtes adoucies, lumière calculée), coupe, « Interroge-moi », limite de poids pour les ordinateurs du collège, cotes exactes ; marche hors ligne et en file://. Pas pour un film (Blender), ni un schéma de blocs."
 ---
 
 # three.js : l'objet en 3D, que l'élève fait tourner
@@ -11,8 +11,48 @@ Premier usage réel le même jour : le **vélo-cargo de 5e_C3.1** (volet `#vc3dV
 
 **La vue existe déjà, ne pas la refaire** : `_ressources-communes/objet3d/` (amorce, CSS, `objet3d.js`, sources ;
 mode d'emploi dans son `LISEZMOI.md`). Un nouvel objet = un modèle, deux affiches, une figure dans la page, un banc.
-Modèle à suivre : `5e_C3.1/_generation/objet_3d_velo_cargo/` (`generer.py` dans Blender, puis `assembler.py`) et
-`5e_C3.1/tests_objet3d_velo_cargo.py`.
+Modèle à suivre depuis le 24/12/2026 : `_outils/objet3d/objets/jardin/objet.js` et `4e_C9.1/tests_objet3d_jardin.py`.
+
+## Le rendu réaliste : la norme depuis le 24/12/2026
+
+Pascal : « les modèles 3D devraient être réalistes et ultra premium (carte Arduino, sonde réaliste, etc.), c'est valable pour les autres
+animations en 3D ». Les neuf objets du site ont été refaits ainsi. Un objet neuf passe par là, jamais par des boîtes de couleur.
+
+**Le chemin** : écrire `_outils/objet3d/objets/<nom>/objet.js`, puis `python3 _outils/objet3d/realiste/poser_objet.py <nom>` (quatre minutes ;
+`--vite` pour regarder). Le détail des étapes et des options : `_ressources-communes/objet3d/LISEZMOI.md`, « Le rendu réaliste ».
+
+**Ce qui rend un objet vrai** (dans l'ordre de ce que l'œil remarque) :
+1. **La vraie pièce, à ses vraies cotes, en millimètres** : une carte UNO de 68,6 mm avec ses barrettes, son port USB, son quartz ; une sonde et ses
+   deux pistes ; un relais et son bornier. Les pièces déjà dessinées se prennent dans `_outils/film_3d/pieces_vraies.js` (carte, carte d'extension,
+   sonde d'humidité, relais, pompe, batterie, câbles). Agrandir l'électronique dans un grand objet est permis, **et la page le dit**.
+2. **Chaque fil arrive quelque part** : d'une borne à une borne, avec son retour. L'élève doit pouvoir le suivre au doigt ; l'en-tête de `objet.js`
+   écrit ce circuit. Un tuyau, une courroie, une nappe de même.
+3. **Des arêtes adoucies** : rien n'a d'angle vif dans la réalité ; un congé de 0,3 à 2 mm prend la lumière.
+4. **De vraies matières** : un métal est un métal (la vue apporte de quoi se refléter), un plastique est mat, le bois et la terre ont un grain.
+5. **La lumière dans les creux**, calculée d'avance (`cuire.py`) : c'est elle qui pose l'objet au sol et creuse l'intérieur d'un coffret.
+Ni marque, ni logo, ni copie d'un produit du commerce : c'est notre dessin (n°1). Ce qui n'est pas vérifié ne s'écrit pas sur l'objet : une plaque dit une valeur
+sûre, ou rien.
+
+**La limite de poids** (les ordinateurs du collège) : 2,5 Mo par modèle (3,3 Mo une fois écrit en base64 dans son script, chargé au clic), 130 000 triangles, 60 dessins par image ; `emballer.mjs` recommence plus
+léger tant qu'il dépasse, et le banc commun refuse au-delà. Sur un poste lent, la vue baisse seule sa finesse pendant le geste. Rien ne vient d'Internet.
+
+**« 🎯 Interroge-moi »** : posé par la vue dès que la légende nomme trois pièces ; l'élève touche la pièce demandée. Rien n'est noté. Donc une légende
+qui **commence** par le nom de la pièce (« Pompe dans le réservoir »), pas par une phrase.
+
+**Voir dedans** : la coupe d'abord (`coupe` dans `objet.js` et dans la figure) — elle garde chaque pièce à sa place. Une vue éclatée seulement si l'ordre de
+montage est ce qu'on apprend : la figure « pièce par pièce » (skill `anatomy`) la fait déjà, avec sa liste ; ne pas faire les deux dans la même page. Une porte ouverte ou un
+flanc transparent suffisent souvent (station, borne de Pékin).
+
+**Une pièce aux cotes exactes** (TP de CAO) : une constante par cote, les noms et les formules du Variable Studio de l'élève, et le banc relit les cotes
+dans le maillage (`tests_objet3d_presse_papier.py`). S'il faut aussi un fichier à ouvrir dans Onshape ou à imprimer : CadQuery (`pip install cadquery`,
+1,7 Go, à retirer après) écrit STEP et STL. Essayé le 24/12/2026 sur la plinthe du presse-papier : 89,000 × 89,000 × 12,985 mm, relus dans le STEP.
+
+**Ce qu'on n'a pas pris** (suite de skills proposée à Pascal le 24/12/2026, enrichie ici plutôt qu'ajoutée) : charger three.js ou un modèle depuis Internet (le
+site marche en `file://`) ; WebGPU (absent de bien des postes) ; une rotation automatique (n°175).
+
+**Regarder avant de livrer** : la vue de départ, chaque numéro de près, la coupe à trois places du curseur, 390 px. Défauts vus pendant la vague : une plaque noire à la place d'une
+pièce coupée (solide ouvert), des hachures arrêtées en carré, l'ombre au sol restée sous la moitié retirée, des points semés là où une pièce venait de partir, un mot anglais
+traduit de travers sur une carte (« blindage » pour une carte d'extension), la batterie d'un autre robot (1 800 mAh au lieu de 2 500), et un objet de 194 px au téléphone, serré dans quatre cadres.
 
 ## Quel outil pour quoi (skills frères)
 
@@ -23,7 +63,7 @@ Modèle à suivre : `5e_C3.1/_generation/objet_3d_velo_cargo/` (`generer.py` dan
 | un schéma de blocs (chaîne, algorigramme) | le lecteur pas à pas du site |
 
 La 3D s'**ajoute** au schéma, elle ne le remplace pas (n°182) : seulement sur les pages où tourner l'objet apprend
-quelque chose, parce que le moteur pèse 647 Ko.
+quelque chose, parce que le moteur pèse 711 Ko (184 Ko compressé).
 
 ## Ce que la vue doit tenir
 
@@ -56,7 +96,7 @@ Pascal emporte le site sur une clé ou le réseau du collège (`controle_hors_li
 Donc :
 - three.js et le code de la vue sont **un seul script classique**, construit par esbuild (format IIFE) :
   `npx esbuild src/objet3d.js --bundle --minify --format=iife --legal-comments=eof --outfile=objet3d.js`
-  (three 0.187.0 : 647 Ko, 162 Ko compressé). Une seule copie pour tout le site, dans `_ressources-communes/`, avec
+  (three 0.187.0 et la vue : 711 Ko, 184 Ko compressé). Une seule copie pour tout le site, dans `_ressources-communes/`, avec
   sa source et sa commande de construction ; la licence MIT de three.js reste en fin de fichier.
 - Le modèle `.glb` est fourni **en base64 dans un script** (`window.MODELE_X = "…"`, +33 %) et lu par
   `new GLTFLoader().parse(octets, '', ok, ko)`.
@@ -64,7 +104,7 @@ Donc :
   logiciel, sans carte graphique), 5 pastilles, la vue tourne au glisser, à 1 280 et à 390 px, sans défilement de côté.
   Vélo-cargo (5e_C3.1) : 35 tests sur 35 (`tests_objet3d_velo_cargo.py`), modèle 203 Ko, affiches 39 et 18 Ko.
 
-## Le modèle, depuis Blender
+## Le modèle, depuis Blender (la voie d'avant, pour un objet simple)
 
 Export **glTF binaire (.glb)**, Y en haut, modificateurs appliqués, **une pièce = un objet nommé** (la page y accroche
 ses pastilles par `getObjectByName`). Couleurs : celles du schéma (n°120), en matière **non métallique** (Metallic = 0).
@@ -91,7 +131,7 @@ Viser moins de 300 Ko ; pas de texture si une couleur suffit. Le script `generer
 
 ## La coupe, et Blender sans le PC de Pascal (05/12/2026)
 
-Le presse-papier du TP 4e (atelier CAO) est le modèle à suivre pour un objet **qu'on coupe** : option `coupe` de la vue
+Le presse-papier du TP 4e (atelier CAO) est le modèle à suivre pour un objet **qu'on coupe** (`_outils/objet3d/objets/presse_papier/objet.js`) : option `coupe` de la vue
 commune (LISEZMOI § « La coupe »), pièces fermées, hachures dans deux sens. Ses cotes sont **celles du Variable Studio
 de l'élève** (M = 89 mm, φ) et le banc les relit dans le maillage (`tests_objet3d_presse_papier.py`) : un objet 3D d'un
 TP de CAO dit les mêmes nombres que le TP (n°338).
@@ -103,11 +143,10 @@ travaille dans la scène du module. Piège mesuré : la matrice d'un objet vide 
 
 ## Les outils communs (05/12/2026)
 
-Depuis la vague des objets 3D de l'audit (jardin, lampadaire, mBot2, station, bornes, composants), un objet n'écrit
-plus que ses pièces : `_outils/objet3d/` (LISEZMOI) donne l'**établi Blender** (`atelier_blender.py` : matières non
+`_outils/objet3d/` (LISEZMOI) donne aussi l'**établi Blender** (`atelier_blender.py` : matières non
 métalliques, boîte, cylindre, sphère, tube, repères, export), l'**assembleur** (`assembler.py --page --figure --glb` :
-tout est lu dans la figure de la page) et le **banc commun** (`banc_vue.py` : modèle, copies, vue en `file://`, coupe,
-sans WebGL). Le banc du lot n'ajoute que ce qui est propre à l'objet (mots du schéma, place du volet).
+tout est lu dans la figure de la page), la voie d'avant, et le **banc commun** (`banc_vue.py` : modèle, copies, vue en `file://`, coupe,
+sans WebGL, rendu réaliste). Le banc du lot n'ajoute que ce qui est propre à l'objet (mots du schéma, place du volet).
 
 ## Avant de livrer
 

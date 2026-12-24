@@ -99,3 +99,12 @@ de la marque. Aucun modèle 3D, aucune image téléchargée. Polices embarquées
 Nombres du modèle (`_generation/simulab/sonar/model.js`) : vitesse du son dans l'air à 20 °C, 343 m/s (valeur de
 référence de physique) ; mur à 20 cm → 40 cm en 1 166 µs. Supposé, et dit dans la note du labo : l'air de la salle à
 20 °C (à 27 °C, 347 m/s : la mesure change d'environ 1 %). Le son voyage au ralenti à l'écran (1,5 s par trajet).
+
+## L'objet 3D à tourner, refait en rendu réaliste (24/12/2026)
+
+Demande de Pascal du 24/12/2026 : « les modèles 3D devraient être réalistes et ultra premium […] c'est valable pour les autres animations en 3D ». Le modèle
+Blender d'avant et ses deux images (`.png`) ont quitté le site ; ils restent dans l'historique git.
+
+| Fichier | Ce que c'est | Provenance | Licence |
+|---|---|---|---|
+| `Images/mbot_3d_modele.js` (le modèle, 2,6 Mo, chargé au clic seulement) ; `Images/mbot_3d_affiche.webp` · `mbot_3d_affiche_etroite.webp` (l'image fixe, large et étroite) | Robot à deux roues motrices : capteur à ultrasons, boîtier à écran, carte et batterie, moteurs, tous reliés par leurs fils. Notre dessin : ni la carrosserie du produit, ni son logo. Batterie « 3,7 V, 2 500 mAh » : fiche du fabricant, <https://support.makeblock.com/hc/en-us/articles/12739821665687>, lue le 24/12/2026 | Création originale de ce dépôt : pièces dessinées en code (`_outils/objet3d/objets/mbot/objet.js`), d'après le film `_outils/film_3d/films/mbot/` ; sans marque ni logo ; lumière calculée d'avance (`_outils/objet3d/realiste/`) ; vue three.js 0.187.0 (licence MIT, `_ressources-communes/objet3d/`) | CC0, comme les images du dépôt |

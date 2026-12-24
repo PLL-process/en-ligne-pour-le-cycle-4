@@ -344,3 +344,11 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 14 lignes) ; identifier (ouverture, 9 lignes) ; décrire (ouverture, 13 lignes). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+## 24/12/2026 — L'objet 3D à tourner, en rendu réaliste (n°397)
+
+- `python3 tests_objet3d_lampadaire.py` : **78/78**, à 1 280 et 390 px : modèle dans ses limites de poids, rien de chargé avant le clic, page ouverte sans réseau, numéros, « Interroge-moi », zoom, retour, impression, sans WebGL, coupe.
+- `python3 tests_objet3d_composants.py` : **80/80**, à 1 280 et 390 px : modèle dans ses limites de poids, rien de chargé avant le clic, page ouverte sans réseau, numéros, « Interroge-moi », zoom, retour, impression, sans WebGL, coupe.
+- Au téléphone (390 px), l'objet et les films prennent maintenant 352 px de large, quels que soient les cadres autour d'eux.
+
+Non exécuté : une vraie carte graphique, les postes du collège, un vrai téléphone, Firefox, Safari ; l'essai en classe.

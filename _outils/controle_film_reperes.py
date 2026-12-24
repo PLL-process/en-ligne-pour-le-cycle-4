@@ -21,7 +21,7 @@ import sys
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "_outils" / "film_reperes"))
-from detecter import pastilles, pastilles_film3d, pastilles_o3d  # noqa: E402
+from detecter import disque, pastilles, pastilles_film3d, pastilles_o3d  # noqa: E402
 
 
 def main():
@@ -48,7 +48,7 @@ def main():
                 for n, x, y in D[affiche.name]["reperes"]:
                     if n in D[affiche.name].get("estompes", []):
                         continue
-                    if not p or min((x - a) ** 2 + (y - b) ** 2 for a, b in p) > 144:
+                    if (not p or min((x - a) ** 2 + (y - b) ** 2 for a, b in p) > 144) and not disque(affiche, x, y):
                         refus.append(("R3", affiche, "repère %d (%d, %d) hors de toute pastille" % (n, x, y)))
     r = subprocess.run([sys.executable, str(RACINE / "_outils/film_reperes/poser.py"), "--verifier"],
                        capture_output=True, text=True)

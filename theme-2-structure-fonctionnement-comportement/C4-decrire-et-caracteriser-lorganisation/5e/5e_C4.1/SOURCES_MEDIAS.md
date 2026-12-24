@@ -147,3 +147,13 @@ La méthode Packet Tracer de la page reprend, par lien, des captures de 5e_C4.7 
 |---|---|---|---|
 | `../../5e/5e_C4.7/Images/pt_onglets_appareil_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2 : les onglets d'un appareil ; sans retouche ; sans arrière-plan : fenêtre de réglage du logiciel, pas le réseau dessiné (n°389, point 2) | méthode guidée de la page | interface © Cisco Systems, Inc. |
 | `../../5e/5e_C4.7/Images/pt_ping_pc1_cable_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2 : un ping réussi depuis PC0 ; sans retouche ; sans arrière-plan : fenêtre de réglage du logiciel, pas le réseau dessiné (n°389, point 2) | méthode guidée de la page | interface © Cisco Systems, Inc. |
+
+## L'objet 3D à tourner, refait en rendu réaliste (24/12/2026)
+
+Demande de Pascal du 24/12/2026 : « les modèles 3D devraient être réalistes et ultra premium […] c'est valable pour les autres animations en 3D ». Le modèle
+Blender d'avant et ses deux images (`.png`) ont quitté le site ; ils restent dans l'historique git.
+
+| Fichier | Ce que c'est | Provenance | Licence |
+|---|---|---|---|
+| `Images/lampadaire_3d_modele.js` (le modèle, 3,3 Mo, chargé au clic seulement) ; `Images/lampadaire_3d_affiche.webp` · `lampadaire_3d_affiche_etroite.webp` (l'image fixe, large et étroite) | Lampadaire solaire : panneau, tête à LED, détecteur, bras, mât, coffret ; la coupe ouvre le coffret (batterie, régulateur, carte, interrupteur commandé), le mât et la tête. Le mât est raccourci, la page le dit | Création originale de ce dépôt : pièces dessinées en code (`_outils/objet3d/objets/lampadaire/objet.js`), d'après le film `_outils/film_3d/films/lampadaire/` ; sans marque ni logo ; lumière calculée d'avance (`_outils/objet3d/realiste/`) ; vue three.js 0.187.0 (licence MIT, `_ressources-communes/objet3d/`) | CC0, comme les images du dépôt |
+| `Images/composants_3d_modele.js` (le modèle, 2,4 Mo, chargé au clic seulement) ; `Images/composants_3d_affiche.webp` · `composants_3d_affiche_etroite.webp` (l'image fixe, large et étroite) | Quatre composants agrandis sur une planche : LED, résistance à couche, photorésistance, carte électronique ; la coupe montre la puce, la couche en spirale, la piste sensible, les pistes de cuivre | Création originale de ce dépôt : pièces dessinées en code (`_outils/objet3d/objets/composants/objet.js`), d'après le film `_outils/film_3d/films/composants/` ; sans marque ni logo ; lumière calculée d'avance (`_outils/objet3d/realiste/`) ; vue three.js 0.187.0 (licence MIT, `_ressources-communes/objet3d/`) ; photographié, CC0 : bois « Wood 027 » (ambientCG) (lien et auteur : `_outils/film_3d/SOURCES_MEDIAS.md`) | CC0, comme les images du dépôt |

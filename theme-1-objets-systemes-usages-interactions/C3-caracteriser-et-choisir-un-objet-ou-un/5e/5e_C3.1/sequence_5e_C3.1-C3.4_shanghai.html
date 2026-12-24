@@ -3678,9 +3678,9 @@ corrections et les compléments si la page te paraît chargée.</p>
       <p style="font-size:.85em;color:var(--sub)">Voix de synthèse&nbsp;: SIWIS (CC BY 4.0)</p>
     </details>
   </details>
-  <!-- Objet 3D (28/11/2026, skill threejs-objet-3d-pedagogique) : le vélo-cargo S1 que l'élève fait tourner. Modèle
-       simplifié écrit par _generation/objet_3d_velo_cargo/generer.py (Blender), fichiers de la page écrits par
-       assembler.py (modèle en base64, deux affiches) ; vue commune _ressources-communes/objet3d/ (three.js, MIT).
+  <!-- Objet 3D (28/11/2026, skill threejs-objet-3d-pedagogique) : le vélo-cargo S1 que l'élève fait tourner. Rendu
+       réaliste depuis le 24/12/2026 : pièces dans _outils/objet3d/objets/velo_cargo/objet.js, fichiers de la page écrits par
+       _outils/objet3d/realiste/poser_objet.py (modèle en base64, deux affiches) ; vue commune _ressources-communes/objet3d/ (three.js, MIT).
        Placé APRÈS le dessin animé : la légende dit ce que convertit le moteur, la prédiction de la scène 5 est faite.
        Rien ne se charge avant le clic ; l'affiche reste à l'impression et sans WebGL. -->
   <!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
@@ -3724,10 +3724,10 @@ corrections et les compléments si la page te paraît chargée.</p>
     orange, de la batterie jusqu'au moteur.</p>
     <figure class="o3d" id="vc3d" data-o3d-moteur="../../../../_ressources-communes/objet3d/objet3d.js"
      data-o3d-modele="Images/velo_cargo_3d_modele.js" data-o3d-global="MODELE_VELO_CARGO" data-o3d-aide="vc3dAide"
-     data-o3d-options='{"direction":[-0.7,0.5,-1.3],"etiquettes":[{"piece":"batterie","numero":1},{"piece":"controleur","numero":2},{"piece":"moteur","numero":3},{"piece":"cadre","numero":4}]}'>
+     data-o3d-options='{&quot;rendu&quot;: &quot;realiste&quot;, &quot;direction&quot;: [-0.62, 0.42, -1.3], &quot;etiquettes&quot;: [{&quot;piece&quot;: &quot;batterie&quot;, &quot;numero&quot;: 1}, {&quot;piece&quot;: &quot;controleur&quot;, &quot;numero&quot;: 2}, {&quot;piece&quot;: &quot;moteur&quot;, &quot;numero&quot;: 3}, {&quot;piece&quot;: &quot;cadre&quot;, &quot;numero&quot;: 4}]}'>
       <picture>
-        <source media="(max-width: 600px)" srcset="Images/velo_cargo_3d_affiche_etroite.png">
-        <img src="Images/velo_cargo_3d_affiche.png" width="800" height="600" loading="lazy" alt="Le vélo-cargo S1 en modèle simplifié, vu de trois quarts arrière, avec quatre pastilles : 1 sur la batterie jaune, sous le porte-bagages ; 2 sur le contrôleur bleu clair, contre le tube de selle ; 3 sur le moteur violet, au centre de la roue arrière ; 4 sur le cadre. Des câbles orange relient la batterie, le contrôleur et le moteur.">
+        <source media="(max-width: 600px)" srcset="Images/velo_cargo_3d_affiche_etroite.webp">
+        <img src="Images/velo_cargo_3d_affiche.webp" width="800" height="600" loading="lazy" alt="Le vélo-cargo S1 en modèle simplifié, vu de trois quarts arrière, avec quatre pastilles : 1 sur la batterie jaune, sous le porte-bagages ; 2 sur le contrôleur bleu clair, contre le tube de selle ; 3 sur le moteur violet, au centre de la roue arrière ; 4 sur le cadre. Des câbles orange relient la batterie, le contrôleur et le moteur.">
       </picture>
     </figure>
     <button type="button" class="o3d-btn" aria-controls="vc3d" hidden>🔄 Tourner le vélo-cargo en 3D</button>
@@ -6878,7 +6878,7 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"velo_cargo_3d_affiche.png":{"reperes":[[1,1364,482],[2,1057,570],[3,1323,746],[4,865,344]],"taille":[1600,1200]},"velo_cargo_3d_affiche_etroite.png":{"reperes":[[1,638,191],[2,501,231],[3,620,310],[4,414,129]],"taille":[720,540]},"velo_cargo_fonctionnement.jpg":{"reperes":[[1,62,182],[2,556,204],[3,26,574],[4,566,554]]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"velo_cargo_3d_affiche.webp":{"reperes":[[1,1339,419],[2,1009,592],[3,1315,763],[4,839,419]],"taille":[1600,1200]},"velo_cargo_3d_affiche_etroite.webp":{"reperes":[[1,628,163],[2,479,241],[3,617,318],[4,403,163]],"taille":[720,540]},"velo_cargo_fonctionnement.jpg":{"reperes":[[1,62,182],[2,556,204],[3,26,574],[4,566,554]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.
