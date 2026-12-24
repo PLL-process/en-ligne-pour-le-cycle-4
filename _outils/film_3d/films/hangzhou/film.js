@@ -68,9 +68,9 @@ export async function construire(K) {
   const brillant = M2('#ff4d3d'), pene = groupe(pose(cyl(0.074, 0.55, brillant), 0, 2.03, 0), pose(cyl(0.05, 0.06, brillant, 0.074), 0, 1.726, 0), pose(cyl(0.1, 0.04, brillant), 0, 2.29, 0), pose(boite(0.05, 0.36, 0.11, brillant, 0.006), -0.075, 2.12, 0)); for (let i = 0; i < 6; i++) pene.add(pose(boite(0.045, 0.026, 0.1, brillant, 0.005), -0.115, 1.965 + i * 0.0602, 0)); pene.position.x = XL; A.add(pene);
   const dente = (r, n, m) => { const c = []; for (let i = 0; i < n; i++) [[-0.3, 0.84], [-0.15, 1.13], [0.15, 1.13], [0.3, 0.84]].forEach(([u, q]) => { const a = (i + u) / n * PI * 2; c.push([Math.cos(a) * r * q, Math.sin(a) * r * q]); }); const t = [0, 1, 2].map((k) => Array.from({ length: 12 }, (_, i) => { const a = i / 12 * PI * 2, b = k * PI * 2 / 3 + 0.5; return [Math.cos(b) * r * 0.52 + Math.cos(a) * r * 0.17, Math.sin(b) * r * 0.52 + Math.sin(a) * r * 0.17]; })); return extrude(c, 0.08, m, 0.005, t); };
   const pignon = new THREE.Group(); pignon.add(pose(dente(0.115, 12, P('#7a5cf0', 0.35)), 0, 0, -0.04), pose(cyl(0.028, 0.14, acier), 0, 0, 0.01, PI / 2)); pignon.position.set(XL - 0.235, 2.2, 0); A.add(pignon);
-  A.add(pose(cyl(0.165, 0.16, mat.metal('#b9c5da', 0.35)), XL - 0.235, 2.2, -0.16, PI / 2), pose(cyl(0.172, 0.05, P('#7a5cf0', 0.35)), XL - 0.235, 2.2, -0.2, PI / 2)); const hm = pose(halo('#b9a6ff', 0.9, 0.6), XL - 0.235, 2.2, 0.1); A.add(hm);
+  const corpsMoteur = [pose(cyl(0.165, 0.16, mat.metal('#b9c5da', 0.35)), XL - 0.235, 2.2, -0.16, PI / 2), pose(cyl(0.172, 0.05, P('#7a5cf0', 0.35)), XL - 0.235, 2.2, -0.2, PI / 2)]; A.add(...corpsMoteur); const hm = pose(halo('#b9a6ff', 0.9, 0.6), XL - 0.235, 2.2, 0.1); A.add(hm);
   const ressort = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 73 }, (_, i) => { const a = i / 72 * PI * 2 * 5; return new THREE.Vector3(Math.cos(a) * 0.068, i / 72, Math.sin(a) * 0.068); })), 200, 0.012, 8), acier); ressort.castShadow = true; ressort.position.set(XL, 2.31, 0); A.add(ressort);
-  [0, 1].forEach((i) => A.add(tube([[-2.45 + i * 0.03, 0.22, -0.12], [-2.45 + i * 0.03, 1.4, -0.12], [-2.44 + i * 0.03, 2.1, -0.12], [-2.3, 2.23 + i * 0.03, -0.13], [-2.0, 2.23 + i * 0.03, -0.17]], 0.014, P(i ? '#e9eef7' : '#2b3550', 0.5))));
+  const filsVerrou = [0, 1].map((i) => tube([[-2.45 + i * 0.03, 0.22, -0.12], [-2.45 + i * 0.03, 1.4, -0.12], [-2.44 + i * 0.03, 2.1, -0.12], [-2.3, 2.23 + i * 0.03, -0.13], [-2.0, 2.23 + i * 0.03, -0.17]], 0.014, P(i ? '#e9eef7' : '#2b3550', 0.5))); A.add(...filsVerrou);
 
   /* ── le vélo ── */
   const V = new THREE.Group(); sc.add(V); const RY = 0.74, FX = -1.28, RX = 1.36, BB = [0.12, 0.66];
@@ -100,7 +100,7 @@ export async function construire(K) {
 
   /* ── les fils, et ce qui y passe : information et ordres en cyan ── */
   const c1 = [[XB, 2.62, 0.38], [XB - 0.12, 2.6, 0.26], [XB - 0.3, 2.64, 0.24], [XB - 0.38, 2.66, 0.16]], c2 = [[XB - 0.38, 3.12, 0.12], [XB - 0.34, 3.2, 0.2], [XB - 0.18, 3.28, 0.2], [XB, 3.32, 0.2]], c3 = [[XB - 0.36, 2.26, -0.1], [XB - 0.34, 1.7, -0.08], [XB - 0.2, 0.6, 0], [XB + 0.2, 0.2, 0], [-3.2, 0.17, 0], [-2.62, 0.18, -0.06], [-2.44, 0.5, -0.11], [-2.43, 1.5, -0.11], [-2.42, 2.08, -0.11], [-2.25, 2.24, -0.1], [XL - 0.3, 2.22, -0.06]];
-  [[c1, '#7a5cf0'], [c2, '#2b3550'], [c3.slice(0, 5), '#2b3550']].forEach(([c, k]) => { [0, 1].forEach((i) => sc.add(tube(c.map(([x, y, z]) => [x - i * 0.012, y + i * 0.022, z]), 0.013, P(i ? '#e9eef7' : k, 0.5)))); });
+  const fils = [[c1, '#7a5cf0'], [c2, '#2b3550'], [c3.slice(0, 5), '#2b3550']].map(([c, k]) => { const g = groupe([0, 1].map((i) => tube(c.map(([x, y, z]) => [x - i * 0.012, y + i * 0.022, z]), 0.013, P(i ? '#e9eef7' : k, 0.5)))); sc.add(g); return g; });
   const lu = flux(c1, C.info, { n: 4, r: 0.046, vitesse: 0.5, travers: true }), aff = flux(c2, C.info, { n: 4, r: 0.046, vitesse: 0.62, travers: true }), ordre = flux(c3, C.info, { n: 15, r: 0.06, vitesse: 2.6, travers: true }); sc.add(lu, aff, ordre);
   const coule = (f, t, t0, k, v) => { const u = Math.max(0, t - t0), l = f.courbe.getLength(), n = f.children.length; f.maj(u, k); f.children.forEach((p, i) => { p.visible = ((u * v / l + i / n) % 1 + 1) % 1 <= u * v / l; }); };
   const trajet = (t, pts) => { let i = 0; while (i < pts.length - 2 && t >= pts[i + 1][0]) i++; const a = pts[i], b = pts[i + 1], k = lisse((t - a[0]) / (b[0] - a[0])); return a.slice(1).map((v, j) => mix(v, b[j + 1], k)); };
@@ -150,5 +150,7 @@ export async function construire(K) {
     },
     sons: [{ t: lire - 0.05, nom: 'bip', f: 1900, d: 0.13, force: 1.2 }, { t: p1.a + 1.5, nom: 'info', d: p2.a - p1.a - 1.6 }, { t: p1.b - 0.5, nom: 'bon' }, { t: part, nom: 'info', d: 2.2, f: 17, pan: 0.2 }, { t: p3.b - 1.13, nom: 'choc', f: 320 }, { t: p3.b - 0.43, nom: 'choc', f: 300 },
       { t: tourne, nom: 'moteur', d: sorti - tourne, f: 170, montee: 0.2, descente: 0.15 }, { t: sorti - 0.5, nom: 'verrou', d: 0.5, force: 1.2 }, { t: montre, nom: 'bon', force: 0.9 }, { t: tire, nom: 'roule', d: lache - tire + 0.5, f: 3 }, { t: tire, nom: 'chaine', d: lache - tire, f: 9 }],
+    /* pour « Voyage dans la borne » (films/borne_velo) : le même modèle, vu de l'intérieur */
+    reperes: { lire, part, tourne, sorti, montre, tire, lache }, pieces: { socle, XB, LB, XL, YL, YR, MONTE, A, V, pup, dalle, cadre, coinEcran, lecteur, anneau, ha, ond, cm, hc, temoins, coque, colles, capot, capotDec, bouche, voyant, hv, corpsMoteur, filsVerrou, fils, pene, pignon, hm, ressort, langAv, langAr, badge, us, US, lu, aff, ordre, c1, c2, c3, ui, toile, decalque, ecrit, pave, picto, rr, tige, adouci, blanc, jaune, nuit, acier, fonte, noir, dedans, coule },
   };
 }

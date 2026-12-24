@@ -103,6 +103,7 @@ jobs:
   images:
     name: ${{ matrix.lot.film }} ${{ matrix.lot.de }}-${{ matrix.lot.a }}
     needs: [preparer, pont]
+    if: ${{ needs.preparer.outputs.lots != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
@@ -156,12 +157,12 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; pip install -q numpy scipy opencv-python-headless
       - uses: actions/download-artifact@v4
         with: { name: 'pont-${{ matrix.film }}', path: /tmp }
+      - name: Les images déjà calculées par un essai précédent (les nouvelles se posent par-dessus)
+        if: ${{ fromJSON(needs.preparer.outputs.reprise)[fromJSON(needs.preparer.outputs.sources)[matrix.film]] != '' }}
+        uses: actions/download-artifact@v4
+        with: { pattern: 'nu-${{ fromJSON(needs.preparer.outputs.sources)[matrix.film] }}-*', path: /tmp/nu, merge-multiple: true, run-id: '${{ fromJSON(needs.preparer.outputs.reprise)[fromJSON(needs.preparer.outputs.sources)[matrix.film]] }}', github-token: '${{ github.token }}' }
       - uses: actions/download-artifact@v4
         with: { pattern: 'nu-${{ fromJSON(needs.preparer.outputs.sources)[matrix.film] }}-*', path: /tmp/nu, merge-multiple: true }
-      - name: Les images déjà calculées par un essai précédent
-        if: ${{ needs.preparer.outputs.reprise != '' }}
-        uses: actions/download-artifact@v4
-        with: { pattern: 'nu-${{ fromJSON(needs.preparer.outputs.sources)[matrix.film] }}-*', path: /tmp/nu, merge-multiple: true, run-id: '${{ needs.preparer.outputs.reprise }}', github-token: '${{ github.token }}' }
       - name: Voix, bruits, étiquettes, vidéo
         env: { FILM: '${{ matrix.film }}' }
         run: |
