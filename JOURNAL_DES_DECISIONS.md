@@ -48179,3 +48179,13 @@ La vérification réelle du repli CAO a montré une seule pointe de flèche à l
 **Livrables/qualité.** G0 question centrale ; G1 preuves ; G2 scénario et parcours ; G3 storyboard/prototype ; G4 audit et contrôle réel ; G5 publication autorisée et erratum. La note scientifique reste ≥30/35, total ≥85/100 et défauts bloquants/majeurs résolus avec preuve ; le score ne permet jamais une dispense. Schéma JSON et script gate_check.py de contrôle local (aucune publication automatique). Le script vérifie les champs et seuils, pas la vérité des sources ni la réalisation des tests ; une relecture indépendante demeure nécessaire.
 
 **Banc vérifié.** 7/7 validateurs de format Agent Skills ; noms, routage des six spécialistes, portes G0–G5, références locales et exemple JSON vérifiés. 21 tests unitaires du verrou avec cas fictifs ; deux cas rouges corrigés (dérogation à une erreur scientifique majeure ou droit bloquant par statut NON_PERTINENT). Le rapport fictif conforme passe, les cas scientifiques majeurs, droits, preuves manquantes, voix/credits non approuvés et réserves bloquent. Aucun film produit ni audit réel de film revendiqué ; aucune séquence, voix, média, source de film, moteur ou skill préexistant modifié. PR transversale pour fusion manuelle conformément à la n°5.
+
+### 23/12/2026 — Claude : « Pourquoi ça lague ? » redessinée sur le vrai globe (3e C4.7, carte blanche de Pascal)
+
+**Pourquoi.** Même demande que pour Shenzhen (animations à « améliorer de beaucoup »). L'aller-retour était une enveloppe entre deux boîtes : rien ne montrait la distance, la lumière, ni ce qu'est un retard.
+
+**Après.** Un globe vu de l'espace, avec ses vraies côtes (Natural Earth, domaine public) : la lumière part de Sainte-Luce et revient de Paris pendant que le compteur monte à 69 millisecondes ; une loupe montre la lumière qui zigzague dans la fibre ; un trajet possible, plus long, passe par quatre routeurs. Les barres des pays font la course, 20 fois plus lentement que le réel. À l'étape 8, une lampe répond au clic après 20, 100, puis 400 millisecondes, en vraie durée : l'élève voit le retard au lieu de le lire.
+
+**Ce qui ne bouge pas.** Les phrases, la voix SIWIS, les nombres, la prédiction, le moteur commun.
+
+**Contrôle.** Bancs du lot 42 / 42 et 34 / 34 ; lecteur commun ✅ ; `controle_schemas` 0 ✘. Le trajet orange est dit « possible » : ce n'est pas la carte d'un câble. Non vérifié : l'effet sur des élèves, Safari, un vrai téléphone.

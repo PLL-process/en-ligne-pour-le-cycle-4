@@ -165,3 +165,15 @@ Non exécuté : la mesure réelle depuis la salle C1 (le réseau du collège peu
   Un test neuf (5 bis) vérifie que l'activité 1 bis est validée et comptée (progression sur 7).
 - `node tests_regle_311_3e_C4.7.mjs` : **34 / 34**. `banc_generique.mjs` : aucun refus.
 - Le `.pkt` a été lu (sans Packet Tracer) : topologie conforme à la capture, aucune adresse ni route enregistrée.
+
+## 23/12/2026 — l'animation « Pourquoi ça lague ? » redessinée (`#aller-retour-pas-a-pas`)
+
+Dessin engendré par `_generation/aller_retour/dessiner.py` (globe : `carte.json`, écrit par `carte.mjs`). Phrases, voix, étapes, prédiction et nombres inchangés.
+
+- `_outils/animation_scenes/poser.py --verifier` → ce bloc est celui que sa fiche engendre
+- `_outils/lecteur_pas_a_pas/banc_lecteur.py` (ce lot) → 9 étapes à 1 280 et 390 px et sous « moins de mouvement », impression, lien direct : ✅
+- `controle_schemas.mjs` → 0 ✘, 0 ⚠ ; `controle_mouvement.py` → aucune boucle sans fin, repli « moins de mouvement »
+- bancs du lot : 42 / 42 ; n°311 34 / 34
+- étape 4 : la lumière et le compteur avancent à la même vitesse (4,4 s pour 69 millisecondes) ; étapes 6 et 7 : 1 seconde d'image pour 50 millisecondes (20 fois plus lent) ; étape 8 : la lampe répond après 20, 100 et 400 millisecondes, en durée vraie, à l'affichage près (une image d'écran dure 17 millisecondes)
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
