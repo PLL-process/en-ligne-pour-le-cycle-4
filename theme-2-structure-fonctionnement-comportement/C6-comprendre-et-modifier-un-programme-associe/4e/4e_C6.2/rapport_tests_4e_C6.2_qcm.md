@@ -201,3 +201,9 @@ Demande de Pascal du 24/12/2026 (« commence par les vocabulaires du thème 2 »
 
 Non fait : les mots de consigne sans définition sur le site (comparer, identifier, décrire, relever) ; l'accord mot pour mot
 des synthèses avec ce vocabulaire. Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+### 24/12/2026 — correctif : la définition qui s'ouvre sous « analogique »
+
+Après la relecture dans la phrase, la définition d'« analogique » a été réécrite d'après le Document 1 (« il produit une tension
+continue »). Le vocabulaire et le lexique ont suivi ; la page, non : `poser_relief.py --definitions` ne remplit que les définitions
+manquantes. Corrigé ici. Contrôle fait sur tout le site : 335 définitions lues dans les pages, aucun autre écart avec les vocabulaires.
