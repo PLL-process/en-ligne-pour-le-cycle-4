@@ -105,8 +105,7 @@ prudente, ne sert à rien. Et presque aucun ne voit que **retirer le nom ne suff
 dans votre collège il y a une personne réelle qui passe la balayeuse. Si un élève la nomme, c'est
 **exactement le moment de la séquence** : ne le reprenez pas, demandez-lui de relire la publication A.
 
-**Ne transformez pas la séance 5 en leçon de morale** — les trois publications sont **toutes vraies**.
-Si la classe conclut « il ne faut rien publier », la publication B a gagné et l'objectif est manqué.
+**Ne transformez pas la séance 5 en leçon de morale** — les publications rapportent des faits dans le scénario simulé ; C propose une hypothèse à tester. La coïncidence entre pic et nettoyage ne prouve pas la cause. Faire proposer un autre horaire et comparer plusieurs mesures à conditions proches. B est utile pour alerter ; C ouvre un test. Vérifier si les détails permettent encore d'identifier l'agent.
 
 ## Ce que ce lot ne fait pas encore (règle n°47)
 

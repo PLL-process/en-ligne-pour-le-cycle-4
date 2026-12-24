@@ -88,6 +88,7 @@
 | 395 | 🔑 Le losange pose une question ; ses branches donnent les réponses (clé de voûte 16) | Pascal (23/12/2026) — Sentinelle | ✅ Convention didactique, contrôle `_outils/controle_questions_losanges.py` ; pilotes #1531/#1532 |
 | 396 | Une manipulation se réalise seul ou à plusieurs ; les groupes organisent librement leur coopération | Pascal (23/12/2026 : « l’élève peut être amené à travailler seul ») — Sentinelle | ✅ Règle d’or, complément clés 4 et 7 ; `_outils/poser_roles.py` ; consignes, voix et guides alignés |
 | 397 | 🔑 Un film sur un objet le montre en train de fonctionner : une cause, puis son effet ; une pièce n'est nommée qu'au moment où elle agit ; l'image est réaliste, et la page dit qu'elle est calculée (clé de voûte 17) | Pascal (23/12/2026 : « il faudrait absolument montrer comment l'objet fonctionne », « ma référence sont les chaînes scientifiques américaines comme Discovery », « je m'attendais à un film réaliste ») ; écrite par Claude | ✅ En vigueur — `_outils/film_3d/` (chaîne, crédits, `poser.py --verifier`), `_ressources-communes/film3d/` (lecteur), skill `film-3d-comment-ca-marche` ; robot mBot2 (3e C9.1), bornes de Hangzhou (4e C2.1) et de Pékin (3e C2.1) publiés, neuf autres films en calcul |
+| 398 | Un mot en relief dit pourquoi il l'est : peu de mots, quatre fonctions, une forme par fonction | Pascal (23/12/2026 : « Il choisit peu de mots », « Il donne une fonction à chaque relief, avec une forme distincte en plus de la couleur » ; 24/12/2026 : « Oui pour le skill c'est validé ») ; écrite par Claude | 🧪 En essai (n°147) — `_outils/relief/` (`relief.css`, `relief.js`, `poser_relief.py`, `controle_relief.py`, `proposer_relief.py` ; bancs 35 et 32 cas), skill `mots-en-relief` ; départ : 19 170 gras sans fonction dite dans 60 séquences (10,1 % des mots), 0 relief codé ; audit `docs/audits/audit_relief_2026-12-24.md`, suivi `docs/chantiers/SUIVI_RELIEF.md` ; pilote `3e_C9.1` |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -48273,6 +48274,166 @@ La vérification réelle du repli CAO a montré une seule pointe de flèche à l
 **La voix.** Écoutée et validée par Pascal le 24/12/2026 : « Validé ».
 
 **Durées.** Séance 2 : 45 → 50 min ; total 189 → 194 min pour 220. **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.
+
+## 2026-12-24 — Règle d'or n°398 (en essai) : un mot en relief dit pourquoi il l'est (Claude, décision de Pascal)
+
+**Ce que Pascal a demandé.** Le 23/12 : un skill pour « mettre en relief des mots importants », en vérifiant « d'abord ce que la recherche dit du signalement visuel,
+pour fonder le skill sur autre chose que l'esthétique ». Il en a fixé le cœur : « Il choisit peu de mots. Une notion n'est marquée que si elle est indispensable à
+l'objectif, et nouvelle ou réutilisée ensuite », et « Il donne une fonction à chaque relief, avec une forme distincte en plus de la couleur » — notion à retenir, lien
+logique, vigilance, consigne. Le 24/12 : « Oui pour le skill c'est validé », puis « On pourrait le déclencher pour une revue et un audit générale des séquences des
+trois thèmes » et « Tu as carte blanche y compris pour la fusion ».
+
+**L'état d'avant** (mesuré le 24/12 sur `main`, 60 séquences, `proposer_relief.py audit`). 19 170 passages en gras : un mot sur dix. Le même gras sert de titre
+(2 192), de repère en tête de ligne (10 733, dont 2 145 phrases entières), et vit dans le fil du texte (6 245) pour dire une réponse, un libellé de logiciel, une
+notion ou une simple insistance. L'élève ne peut pas savoir lequel retenir. 2 773 mots sont en capitales pour insister. Aucune consigne ne signale son verbe.
+
+> **Règle d'or n°398 (en essai) — Un mot en relief dit pourquoi il l'est. Quatre fonctions, quatre formes : la notion à retenir (gras, trait plein, sa définition
+> s'ouvre au toucher), le lien logique (trait pointillé), la vigilance (encadré), le verbe de la consigne (étiquette pleine). Peu de mots : une notion n'est marquée
+> que si elle est indispensable à l'objectif de l'écran, et nouvelle ou réutilisée ensuite. La forme porte le sens, pas la couleur. Le gras de structure reste du gras.**
+
+**La méthode** (skill `mots-en-relief`, `.claude/skills/mots-en-relief/`)
+- Écrire l'objectif de l'écran ; trier les mots par deux tests (le retrait ; nouvelle ou réutilisée) ; donner sa fonction à chaque relief ; baliser
+  (`data-relief="n|l|v|c"`) ; vérifier. Repères de travail : 4 mots par relief, 3 reliefs par ligne, 3 notions nouvelles par écran, 7 par séance, 10 % des mots.
+- Une notion s'ouvre sur la définition du vocabulaire du lot (`vocabulaire_<lot>.json`), jamais sur une définition inventée dans la page.
+- Un encadré « À retenir » peut cacher ses notions : l'élève les retrouve, puis touche le trou pour vérifier. Imprimé dans cet état, c'est un texte à trous.
+- Le bloc (feuille et script) est écrit dans la page entre deux marqueurs, comme le mode mission : la page reste un seul fichier, lisible sans Internet.
+- **Aucun mot du texte ne change.** L'outil qui applique les décisions compare le texte avant et après, et refuse d'écrire sinon.
+
+**Les outils** (`_outils/relief/`) : `poser_relief.py` (le bloc, les définitions, `--verifier`), `controle_relief.py` (écarts R1 à R11, à juger J1 à J4 ; mesure,
+`--strict` pour un lot), `proposer_relief.py` (audit du gras, propositions numérotées, application des décisions). Bancs : 35 / 35 et 32 / 32 ; quatre mutations de
+l'outil d'application font tomber son banc. Codes de sortie de la n°299.
+
+**Ce que dit la recherche, en trois lignes** (détail et niveaux de preuve : `.claude/skills/mots-en-relief/references/recherche.md`). Signaler l'essentiel aide :
+méta-analyse de Schneider et coll., 2018 (g = 0,53 en rétention, 0,33 en transfert). L'effet tient au relief posé par l'enseignant (Ponce, Mayer et Méndez, 2022) et
+disparaît quand on souligne trop (Lorch, Lorch et Klusewitz, 1995). Le code à quatre formes est une construction à partir de ces résultats : il n'est pas prouvé en
+tant que tel.
+
+**Décisions prises sur la carte blanche du 05/12/2026** (chacune se défait par une PR)
+1. **La règle entre en essai, pas en vigueur.** Aucun élève n'a encore lu une page ainsi balisée ; le contrôle mesure et ne refuse rien sans `--strict`.
+2. **Un pilote par thème avant les vagues.** Thème 3 : `3e_C9.1` (59 mots de vocabulaire, 4 séances), livré dans sa propre PR. Les 25 séquences sans vocabulaire
+   passent d'abord par `lexique-sequence`. Raison : une notion sans définition a la forme d'un mot qui s'ouvre, et ne s'ouvre pas.
+3. **La convention retenue est celle que Pascal a validée le 24/12** (attribut `data-relief`, quatre codes). Une autre session mène un essai voisin sur une synthèse
+   (PR #1563, en brouillon, classes `mr-`, mode « Je me teste ») : je n'ai touché ni à sa page, ni à `_outils/mise_en_relief/`, ni à sa PR. Les deux ne se mêlent pas
+   dans une même page. Son idée « Oui / Pas encore » après chaque mot retrouvé est à étudier pour les mots cachés.
+4. **Les capitales et les phrases en gras en tête de ligne ne sont pas reprises.** Les premières sont du texte (le skill ne réécrit rien, et la voix d'une consigne
+   porte l'empreinte de son texte) ; les secondes relèvent de la n°307. L'audit les compte pour qu'on puisse en décider.
+5. **Les gras posés par un outil se reprennent à la source** (233 dans des blocs à marqueurs ; « exactement le même », 166 fois, dans `poser_versions_etayees.py`).
+6. **Fusion de ce lot transversal par la session**, aux trois conditions du skill `session-autonome` (bancs verts, `chantiers_en_cours.py --verifier` et
+   `qui_touche_quoi.py` à 0, `main` fusionné dans la branche).
+
+**Le pilote `3e_C9.1`, en chiffres** : 19 notions (14 différentes, toutes définies), 6 vigilances, 19 verbes de consigne, 5 encadrés à mots cachés ; 6 gras sans
+fonction retirés ; 0,7 % du texte en relief codé ; 0 écart au contrôle ; 22 contrôles du dépôt rejoués avant et après, mêmes résultats ; essai au doigt à 390 px
+(fiche au-dessus des barres du mode mission, fermée par « Suivant »), 0 erreur de script.
+
+**Pas vérifié** : l'effet sur des élèves ; Safari ; un vrai téléphone ; un lecteur d'écran.
+
+### 24/12/2026 — Sentinelle : Chengdu, mesurer sans accuser (5e C1.1–C1.6, n°334)
+
+**Avant.** L'activité C1.6 appelait le nettoyage mécanique « la cause » du pic, alors que le dossier simulé n'établit qu'une coïncidence horaire. Elle disait 67 µg/m³ pour les deux jours et « 2,5 fois plus élevée ». Le SVG, le QCM et les synthèses reprenaient la confusion. La réponse B, déjà nuancée dans la page (#1499), restait dite inutile dans la synthèse professeur.
+
+**Après.** Recalcul du seul CSV source (`releves_air_chengdu_simules.csv`) : à 7 h, lundi 28, mardi 66,8, mercredi 26, jeudi 68,8, vendredi 26,4, samedi 26,5, dimanche 31,7 µg/m³. Moyennes mardi/jeudi 67,8 et autres jours 27,72 µg/m³ ; rapport 2,4459, soit environ 2,4 fois la moyenne des autres jours. Dans le document, valeurs arrondies ≈68 et ≈28 ; les sept barres affichent les valeurs exactes. A indique un fait sur l'agent et le désigne inutilement ; B donne une observation utile ; C formule la coïncidence et propose de tester un horaire différent. Comparer plusieurs relevés à conditions proches ; pas de donnée de mesure inventée. L'élève apprend aussi que ne pas nommer quelqu'un ne garantit pas l'anonymat : adapter le texte/destinataire si l'agent est identifiable. Références : [Éduscol, raisonner et pratiquer des démarches scientifiques et technologiques](https://eduscol.education.gouv.fr/7077/raisonner-et-pratiquer-des-demarches-scientifiques-et-technologiques) ; [Insee, des chiffres aux causes](https://blog.insee.fr/des-chiffres-aux-causes-l-enquete-commence/).
+
+**Contrôles.** Banc `_generation/essais_predits/banc_chengdu_preuve.py` : 7/18 avant, 18/18 après ; indices, choix et ordre des 30 QCM conservés, les cinq items touchés alignés avec `q.py`; vérification de la syntaxe JS et Python, identifiants, contrôles et médias inchangés sur cinq pages, scripts identiques hors données QCM et message de retour. Les deux SVG sont statiques : régénération du document mobile depuis la source JSON, rendu Inkscape inspecté, contrastes explicites et barres à l'échelle. Aucun film, voix, bloc Mission ou moteur partagé touché. Le vérificateur de réponse écrite reste une aide à la complétude, non un juge automatique de causalité ; relire la démonstration de l'élève. Les exports Éléa globaux, hors périmètre thématique (règle n°5), demandent une régénération séparée ; signalés dans le relais.
+
+### 24/12/2026 — Sentinelle : alignement des exports 5e de Chengdu après #1573 (transversal, n°5)
+
+Les deux outils existants `_outils/export_moodle_xml.mjs` et `_outils/catalogue/banque_parcours.mjs` ont été exécutés sur une arborescence isolée contenant exactement le QCM Chengdu mis à jour, les quatre SVG requis et le catalogue existant. Les 30 questions de Chengdu ont été régénérées ; comparaison par identifiant stable avec chaque banque 5e complète : seules q01 et q27–q30 diffèrent (énoncé/explications, alt et SVG embarqué), les 575 autres sur 580 restent octet pour octet identiques. Pour la banque de révision, l'index du QCM et les 30 rangs d'origine sont conservés ; la clé locale, les propositions, les bonnes réponses et les catégories ne changent pas. XML relu par ElementTree, JS exécuté dans un contexte isolé et comparé structurellement. Aucun import Éléa réel effectué et aucun moteur commun modifié ; publication après fusion manuelle selon règle d'or n°5.
+
+### 24/12/2026 — Claude : mots en relief, les trois séquences pilotes (n°398, en essai)
+
+**La demande.** Pascal, 24/12 : « une revue et un audit générale des séquences des trois thèmes », carte blanche, fusions comprises. L'audit est fusionné (#1571).
+La revue commence par une séquence de 3e par thème, celles qui ont le plus de vocabulaire.
+
+| Séquence | PR | Notions | Liens logiques | Vigilances | Verbes de consigne | « À retenir » à mots cachés | Gras retirés |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `3e_C9.1` Variables et types (thème 3) | #1572 | 18 | 0 | 6 | 19 | 5 | 6 |
+| `3e_C6.1` Programmer l'alerte (thème 2) | #1574 | 12 | 0 | 6 | 17 | 5 | 6 |
+| `3e_C1.1` Robots et drones face aux feux (thème 1) | #1576 | 8 | 1 | 7 | 8 | 5 | 6 |
+
+**Ce qui est pareil dans les trois.** Aucun mot du texte ne change (l'outil compare et refuse d'écrire sinon). Chaque notion s'ouvre sur la définition du
+vocabulaire du lot. Le contrôle ne relève aucun écart. Les contrôles, les poseurs et les bancs du lot, rejoués avant et après sur la page (48 par séquence),
+donnent les mêmes résultats. Au doigt, à 390 px : la définition s'ouvre près du mot, passe au-dessus des barres du mode mission, se ferme par « Suivant ».
+
+**Ce que les pilotes ont appris** (écrit dans le skill)
+- La carte « Avant de commencer » est posée par un outil d'après ses données : la coder à la main la rendait « à reposer ». L'outil l'écarte désormais.
+- Quand la première rencontre d'une notion et son « À retenir » sont dans le même écran, c'est l'encadré qui reçoit le code : il porte les mots cachés.
+- Une notion sans définition propre reste en gras, sans code. Dans `3e_C6.1`, huit sont dans ce cas ; deux (« valeurs frontières », « non-régression ») sont des
+  notions du QCM dont le lexique ne donne que l'« à retenir », qui n'est pas une définition.
+- Les liens logiques sont presque absents des « À retenir » : un seul sur trois séquences. Le raisonnement est dans les corrections, que des outils posent.
+- Les consignes de `3e_C1.1` ne portent pas la classe `consigne` : seules ses quatre reprises ont reçu leurs verbes.
+
+**Décisions prises sur la carte blanche du 05/12/2026**
+1. **Les vagues attendent un passage en classe.** Le skill le prévoit (« pilote, essai en classe, puis les vagues »), et la règle est en essai. Les trois pilotes sont
+   en ligne pour la rentrée ; 57 séquences restent, dans l'ordre du suivi. Se défait en lançant la vague suivante.
+2. **Un groupe « Mots en relief : les trois séquences pilotes » dans l'accès rapide de l'index**, pour les trouver d'un geste.
+3. **Une entrée ajoutée au vocabulaire de `3e_C6.1`** : « constante nommée », tirée de l'« À retenir » de l'activité 3 ; lexique régénéré.
+
+**Ce qui attend, et pourquoi** (`docs/chantiers/SUIVI_RELIEF.md`)
+- 25 séquences sans vocabulaire : `lexique-sequence` d'abord.
+- L'« à retenir » d'une notion de QCM sert de définition dans le lexique : à trancher par Pascal (écrire une vraie définition change la règle « un mot, une seule définition »
+  pour ces mots, ou bien on réécrit l'« à retenir »).
+- Les liens logiques des corrections : dans les sources des blocs de la n°394, un chantier à part.
+- L'essai voisin de l'autre session (PR #1563, classes `mr-`, « Je me teste ») : à fermer ou à convertir, par elle ou par Pascal.
+
+**Pas vérifié** : l'effet sur des élèves ; Safari ; un vrai téléphone ; un lecteur d'écran.
+
+### 24/12/2026 — Claude : mots en relief, le survol, le mot-clé de la séquence, les vraies définitions, la vague (n°398, en essai)
+
+**Ce que Pascal a demandé**, à 06 h 35 puis à 06 h 54 : « "innovation de rupture" devrait faire l'objet d'un traitement particulier car c'est un mot à retenir » ;
+puis, à mes trois questions : « 1 « Innovation de rupture » doit avoir sa définition en survol à la souris, 2 maintenant et 3 écris une vraie définition. »
+
+**Ce qui change dans les outils** (`_outils/relief/`, bancs 38 / 38 et 38 / 38 ; `tests_generer_lexique.py` 34 / 34)
+- **Au survol de la souris, la définition s'ouvre.** Elle se ferme quand la souris s'éloigne, reste si on passe sur elle ou si on clique. Au doigt et au clavier,
+  rien ne change. Essai dans Chromium à 1 280 px : ouverte après 0,2 s, fermée en s'éloignant, gardée après un clic, fermée par Échap ; à 390 px au doigt, comme avant.
+- **`data-relief-cle`, le mot-clé de la séquence** : il se marque partout où il s'enseigne ; le contrôle ne lui applique pas « une fois par écran ».
+- **`data-relief-renvoi`** : une notion écrite dans un bloc que pose un outil prend la définition de la même notion ailleurs dans la page.
+- **`"definition_propre": true`** dans un vocabulaire : l'entrée porte la définition du mot, même s'il est aussi une notion du QCM. Sans cette clé, la garde tient.
+- **Le geste `vague`** de `proposer_relief.py` : il pose seulement ce qui est sûr, vérifie au contrôle, écarte ce qui dépasse les repères.
+
+**Décisions prises sur la carte blanche du 05/12/2026** (chacune se défait par une PR)
+1. **Le survol vaut pour toutes les notions**, pas seulement « innovation de rupture » : une forme, un comportement.
+2. **Un ou deux mots-clés par séquence, pas plus** : au-delà, le contrôle le signale (J5). Sinon plus rien n'est particulier.
+3. **La vague ne pose de vigilance que dans un « À retenir »**, sur un groupe « ne … pas / plus / jamais ». Essai à blanc sur 57 séquences : ailleurs, une négation
+   en gras est trop souvent un réglage (« aucun »), un terme (« sans fil »), une réassurance (« Aucune note ») ou un récit. 155 propositions ramenées à 78.
+4. **La vague ne retire aucun gras.** Juger une insistance demande de lire l'écran ; 2 300 passages restent donc à juger à la main, séquence par séquence.
+5. **Les 25 séquences sans vocabulaire sont reprises quand même** : consignes, vigilances, liens. Leurs notions viendront avec leur vocabulaire.
+6. **Une séquence par PR**, vérifiée une par une : texte inchangé, contrôle sans écart, poseurs à jour, bancs du lot, squelette et page ouverte à 390 px, essai au
+   doigt. Les contrôles qui lisent tout le site sont rejoués une fois avant la vague et une fois après, pas 53 fois.
+
+**Essai à blanc de la vague** (24/12, 57 séquences, pages remises en l'état) : 53 pages modifiées, 4 pages engendrées de `3e_C9.2` sans rien à poser ; 200 notions,
+78 vigilances, 10 liens logiques, 388 verbes de consigne, 103 encadrés à mots cachés ; aucun écart nouveau au contrôle.
+
+**Pas vérifié** : l'effet sur des élèves ; Safari ; un vrai téléphone ; un lecteur d'écran ; le survol avec un stylet.
+
+### 24/12/2026 — Claude : le vélo-cargo de Shanghai, quatrième séquence aux mots en relief (5e C3.1, n°398, en essai)
+
+**Pourquoi ici.** La session des films tenait cette séquence ; elle a donc posé elle-même les reliefs, avec les outils et la règle de l'autre session (#1571).
+
+**Avant, après.** Gras dans le fil du texte : 141 → 92 dans la séquence, 21 → 0 dans la synthèse. En relief : 32 notions, 8 liens logiques, 14 vigilances, 22 verbes de consigne ; sept encadrés dont on peut cacher les mots. Le lot n'avait pas de vocabulaire : il en a un, 19 mots, et son lexique est régénéré. Aucun mot du texte n'a changé.
+
+**Trois règles de choix utiles aux séquences suivantes.** Le mot sur lequel porte une question n'est pas mis en relief : sa définition serait la réponse (« supervision humaine », « capteur »). Une notion marquée dans une question n'a pas d'exemple dans sa fiche. Un mot qui revient dans la phrase d'après ne se cache pas.
+
+**À trancher par Pascal**, dans `_generation/relief/choix_des_mots.md` : « capteur » sans relief, les neuf verbes des aides, les quatre mots de la bête à cornes.
+
+### 24/12/2026 — Claude : mots en relief, deux réglages de la vague avant de la livrer (n°398, en essai)
+
+**Ce que la relecture a montré.** La vague a tourné sur 49 séquences, une branche chacune, rien de livré encore. Avant de
+pousser, chaque vigilance a été relue dans sa phrase. Deux défauts reviennent, tous deux dans l'outil.
+
+**Décisions prises sur la carte blanche du 05/12/2026** (chacune se défait par une PR)
+1. **Le mot qui limite une négation entre dans le relief.** « Ces événements ne correspondent pas tous à des sauts IP »
+   (`3e_C4.8`) : marquer « ne correspondent pas » seul dit le contraire de la phrase. Le relief prend « tous », « toujours »,
+   « forcément », « seulement », « encore »… ; s'il dépasse quatre mots, rien n'est posé dans l'encadré : cela se juge.
+2. **Un encadré « retenir » qui parle de la page n'est pas un savoir.** Les lots C7 rangent sous cette classe le mode
+   d'emploi des parcours : « Le sélecteur en haut de page masque seulement ce qui ne te concerne pas ». Ni vigilance ni
+   lien dans un encadré qui nomme le sélecteur, le haut de la page, « cette page » ou le mode mission.
+
+**Preuves** : `tests_proposer_relief.py` 40 / 40 (deux cas de plus, tous deux rouges avec l'outil d'avant) ;
+`tests_controle_relief.py` 38 / 38. Les séquences touchées par l'un des deux défauts sont rejouées avec l'outil corrigé
+avant d'être livrées ; les autres sont livrées telles qu'elles ont été vérifiées.
+
+**Pour les autres sessions** : ne pas se servir de `git stash` quand plusieurs dossiers de travail (`git worktree`)
+tournent en même temps — la pile est commune, un dossier peut reprendre les changements d'un autre. Copier la page.
 
 ### 24/12/2026 — Claude : le jardin entier et la station entière, deux films réalistes à la place des anciennes maquettes (n°397)
 

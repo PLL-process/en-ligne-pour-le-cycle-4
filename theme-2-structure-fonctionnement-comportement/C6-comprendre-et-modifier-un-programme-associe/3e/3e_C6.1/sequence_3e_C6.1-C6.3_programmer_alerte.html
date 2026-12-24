@@ -2860,6 +2860,402 @@ body.ms details.epingle{display:none!important}
 }
 @media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
+<!-- relief v2 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
+<style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,Canvas) !important;background: var(--text,CanvasText) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,Canvas);color: var(--text,CanvasText);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,ButtonFace);color: var(--text,ButtonText);font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,ButtonFace);color: var(--text,ButtonText);font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,Field);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
+<script>
+/*! relief.js — les mots en relief (skill mots-en-relief). SOURCE UNIQUE : posée dans les pages par
+   poser_relief.py, entre deux marqueurs. Ne pas la modifier dans une page.
+
+   Ce que fait ce script, et rien d'autre :
+     1. une notion (data-relief="n" avec data-def) se touche, se survole à la souris ou s'ouvre au clavier : sa
+        définition s'affiche près du mot ; une notion marquée data-relief-renvoi prend la définition de la même notion
+        ailleurs dans la page (un bloc écrit par un outil ne porte pas la définition : il renvoie) ;
+     2. un emplacement [data-relief-legende] reçoit la légende des formes que la page emploie ;
+     3. une zone [data-relief-cache] reçoit le bouton « Cacher les mots à retenir » (les notions deviennent des trous
+        que l'élève retrouve, puis touche pour vérifier).
+   Sans ce script, la page reste entière : les formes sont posées par la feuille de style seule.
+   Aucun réseau, aucun stockage, aucune dépendance ; fonctionne hors ligne et en file://. */
+(function () {
+  "use strict";
+  if (window.Relief) return;
+
+  var doc = document;
+  var NOTION = '[data-relief="n"]';
+  var NOTION_DEFINIE = '[data-relief="n"][data-def]';
+  var NOTION_OUVRABLE = NOTION_DEFINIE + ',[data-relief="n"][data-relief-renvoi]';
+  var SURVOL = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+  var COMMANDES = "a[href],button,label,summary,select,option,textarea,input";
+  var LEGENDE = [
+    ["n", "mot à retenir", "touche-le ou survole-le : sa définition s’ouvre"],
+    ["l", "donc", "un mot qui relie deux idées"],
+    ["v", "n’est pas", "attention, piège"],
+    ["c", "Compare", "ce que tu dois faire"]
+  ];
+  var fiche = null, parties = null, ouvertPar = null, popover = false, audio = null, attente = 0;
+  var parSurvol = false, minuterie = 0;
+
+  function cleDe(el) {
+    return (el.getAttribute("data-terme") || el.textContent).replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  /* la notion qui porte la définition : elle-même, ou la même notion ailleurs dans la page */
+  function sourceDe(el) {
+    if (el.hasAttribute("data-def")) return el;
+    if (!el.hasAttribute("data-relief-renvoi")) return null;
+    var cle = cleDe(el), liste = doc.querySelectorAll(NOTION_DEFINIE);
+    for (var i = 0; i < liste.length; i++) if (cleDe(liste[i]) === cle) return liste[i];
+    return null;
+  }
+  function annulerMinuterie() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = 0; }
+  }
+
+  function zoneEteinte(el) {
+    var z = el.closest("[data-relief-zone]");
+    return !!z && z.getAttribute("data-relief-zone") === "aucun";
+  }
+  function dansUneCommande(el) {
+    var c = el.parentElement && el.parentElement.closest(COMMANDES);
+    return !!c;
+  }
+  function estNatif(el) {
+    return el.tagName === "A" || el.tagName === "BUTTON";
+  }
+  function rendreTouchable(el) {
+    if (el.hasAttribute("data-relief-pret")) return;
+    el.setAttribute("data-relief-pret", "");
+    if (estNatif(el)) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+  }
+
+  /* ---------- 1. La définition au toucher ---------- */
+
+  function preparer(racine) {
+    var liste = racine.querySelectorAll ? racine.querySelectorAll(NOTION_OUVRABLE) : [];
+    for (var i = 0; i < liste.length; i++) {
+      var el = liste[i];
+      if (el.hasAttribute("data-relief-pret") || zoneEteinte(el) || dansUneCommande(el) || !sourceDe(el)) continue;
+      rendreTouchable(el);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function creer(nom, classe, texte) {
+    var el = doc.createElement(nom);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    return el;
+  }
+
+  function creerFiche() {
+    fiche = creer("div", "relief-fiche");
+    fiche.id = "relief-fiche";
+    fiche.setAttribute("role", "dialog");
+    fiche.setAttribute("tabindex", "-1");
+    parties = {
+      mot: creer("strong", "relief-fiche-mot"),
+      def: creer("p", "relief-fiche-def"),
+      ex: creer("p", "relief-fiche-ex"),
+      ecouter: creer("button", "relief-fiche-ecouter", "🔊 Écouter"),
+      fermer: creer("button", "relief-fiche-fermer", "✕")
+    };
+    parties.ecouter.type = "button";
+    parties.fermer.type = "button";
+    parties.fermer.setAttribute("aria-label", "Fermer la définition");
+    fiche.appendChild(parties.mot);
+    fiche.appendChild(parties.def);
+    fiche.appendChild(parties.ex);
+    fiche.appendChild(parties.ecouter);
+    fiche.appendChild(parties.fermer);
+    /* popover « manual » : la fiche passe au-dessus des barres fixes (mode mission), et c'est ce script qui décide
+       quand elle se ferme — un second toucher sur le même mot la referme au lieu de la rouvrir. */
+    popover = typeof fiche.showPopover === "function";
+    if (popover) fiche.setAttribute("popover", "manual");
+    parties.ecouter.addEventListener("click", ecouter);
+  }
+
+  function remplir(el) {
+    var source = sourceDe(el) || el;
+    var mot = el.getAttribute("data-terme") || source.getAttribute("data-terme") || el.textContent.replace(/\s+/g, " ").trim();
+    var ex = source.getAttribute("data-ex");
+    var son = source.getAttribute("data-audio");
+    parties.mot.textContent = mot;
+    parties.def.textContent = source.getAttribute("data-def");
+    parties.ex.textContent = "";
+    parties.ex.hidden = !ex;
+    if (ex) {
+      parties.ex.appendChild(creer("b", "", "Exemple : "));
+      parties.ex.appendChild(doc.createTextNode(ex));
+    }
+    parties.ecouter.hidden = !son;
+    parties.ecouter.setAttribute("data-src", son || "");
+    fiche.setAttribute("aria-label", "Définition : " + mot);
+  }
+
+  function ecouter() {
+    var src = parties.ecouter.getAttribute("data-src");
+    if (!src) return;
+    if (audio) { audio.pause(); audio = null; }
+    try {
+      audio = new Audio(src);
+      audio.addEventListener("error", function () { parties.ecouter.hidden = true; });
+      var lecture = audio.play();
+      if (lecture && lecture.catch) lecture.catch(function () { parties.ecouter.hidden = true; });
+    } catch (e) { parties.ecouter.hidden = true; }
+  }
+
+  function placer() {
+    attente = 0;
+    if (!ouvertPar || !fiche) return;
+    var r = ouvertPar.getBoundingClientRect();
+    var largeur = doc.documentElement.clientWidth, hauteur = window.innerHeight, marge = 8;
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > hauteur) { fermer(false); return; }
+    var fw = fiche.offsetWidth, fh = fiche.offsetHeight;
+    var x = Math.max(marge, Math.min(r.left, largeur - fw - marge));
+    var dessous = r.bottom + marge, dessus = r.top - fh - marge;
+    var y = (dessous + fh <= hauteur - marge || dessus < marge) ? dessous : dessus;
+    y = Math.max(marge, Math.min(y, hauteur - fh - marge));
+    fiche.style.left = Math.round(x) + "px";
+    fiche.style.top = Math.round(y) + "px";
+  }
+  function replacer() {
+    if (ouvertPar && !attente) attente = window.requestAnimationFrame(placer);
+  }
+
+  function ouvrir(el, auClavier) {
+    if (!fiche) creerFiche();
+    if (ouvertPar) fermer(false);
+    remplir(el);
+    /* dans un <dialog> ouvert en modal, le reste de la page est inerte : la fiche loge dans le dialogue */
+    var hote = el.closest("dialog[open]") || doc.body;
+    if (fiche.parentNode !== hote) hote.appendChild(fiche);
+    ouvertPar = el;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "true");
+    el.setAttribute("aria-controls", fiche.id);
+    fiche.classList.add("relief-ouverte");
+    if (popover) {
+      try { fiche.showPopover(); } catch (e) { popover = false; fiche.removeAttribute("popover"); }
+    }
+    placer();
+    if (auClavier) fiche.focus({ preventScroll: true });
+  }
+
+  function fermer(rendreLeFocus) {
+    annulerMinuterie();
+    if (!ouvertPar) return;
+    var el = ouvertPar;
+    ouvertPar = null;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "false");
+    if (audio) { audio.pause(); audio = null; }
+    fiche.classList.remove("relief-ouverte");
+    if (popover) { try { fiche.hidePopover(); } catch (e) { /* déjà fermée */ } }
+    if (rendreLeFocus && el.focus) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- 2. La légende ---------- */
+
+  function poserLegendes(racine) {
+    var places = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-legende]:not([data-relief-pret])") : [];
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      place.setAttribute("data-relief-pret", "");
+      var volet = creer("details", "relief-legende");
+      if (place.getAttribute("data-relief-legende") === "ouverte") volet.open = true;
+      volet.appendChild(creer("summary", "", "🔎 Les mots en relief"));
+      var liste = creer("ul");
+      for (var j = 0; j < LEGENDE.length; j++) {
+        var code = LEGENDE[j][0];
+        if (!doc.querySelector('[data-relief="' + code + '"]')) continue;
+        var ligne = creer("li");
+        var exemple = creer("span", "", LEGENDE[j][1]);
+        exemple.setAttribute("data-relief", code);
+        ligne.appendChild(exemple);
+        ligne.appendChild(creer("span", "", LEGENDE[j][2]));
+        liste.appendChild(ligne);
+      }
+      if (!liste.children.length) continue;
+      volet.appendChild(liste);
+      place.appendChild(volet);
+    }
+  }
+
+  /* ---------- 3. Les mots cachés ---------- */
+
+  function notionsDe(zone) {
+    return zone.querySelectorAll(NOTION);
+  }
+  function estCachee(el) {
+    return !!el.closest(".relief-masque") && !el.classList.contains("relief-revele");
+  }
+  function compter(zone) {
+    var mots = notionsDe(zone), trouves = 0;
+    for (var i = 0; i < mots.length; i++) if (mots[i].classList.contains("relief-revele")) trouves++;
+    var compte = zone.reliefBarre.querySelector(".relief-cache-compte");
+    if (!zone.classList.contains("relief-masque")) compte.textContent = "";
+    else if (trouves === mots.length) compte.textContent = "Tous les mots sont retrouvés : " + trouves + " sur " + mots.length + ".";
+    else compte.textContent = trouves + (trouves > 1 ? " mots retrouvés" : " mot retrouvé") + " sur " + mots.length;
+  }
+  function liberer(el) {
+    el.removeAttribute("aria-label");
+    if (el.hasAttribute("data-relief-prete")) {
+      el.removeAttribute("data-relief-prete");
+      el.removeAttribute("data-relief-pret");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("role");
+      if (el.hasAttribute("data-def") && el.parentNode) preparer(el.parentNode);
+    }
+  }
+  function basculer(zone) {
+    var cacher = !zone.classList.contains("relief-masque");
+    var mots = notionsDe(zone), barre = zone.reliefBarre;
+    if (ouvertPar) fermer(false);
+    zone.classList.toggle("relief-masque", cacher);
+    for (var i = 0; i < mots.length; i++) {
+      var el = mots[i];
+      el.classList.remove("relief-revele");
+      if (cacher) {
+        if (!el.hasAttribute("data-relief-pret") && !dansUneCommande(el)) {
+          rendreTouchable(el);
+          el.setAttribute("data-relief-prete", "");
+        }
+        el.setAttribute("aria-label", "mot caché");
+      } else liberer(el);
+    }
+    var bouton = barre.querySelector(".relief-cache-bouton");
+    bouton.textContent = cacher ? "👁 Montrer tous les mots" : "🙈 Cacher les mots à retenir";
+    bouton.setAttribute("aria-pressed", cacher ? "true" : "false");
+    barre.querySelector(".relief-cache-aide").hidden = !cacher;
+    compter(zone);
+  }
+  function reveler(el) {
+    var zone = el.closest(".relief-masque");
+    el.classList.add("relief-revele");
+    liberer(el);
+    if (zone && zone.reliefBarre) compter(zone);
+  }
+  function poserCaches(racine) {
+    var zones = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-cache]:not([data-relief-pret])") : [];
+    for (var i = 0; i < zones.length; i++) {
+      var zone = zones[i];
+      if (!notionsDe(zone).length || zoneEteinte(zone) || !zone.parentNode) continue;
+      zone.setAttribute("data-relief-pret", "");
+      var barre = creer("div", "relief-cache-barre");
+      var bouton = creer("button", "relief-cache-bouton", "🙈 Cacher les mots à retenir");
+      bouton.type = "button";
+      bouton.setAttribute("aria-pressed", "false");
+      var compte = creer("span", "relief-cache-compte");
+      compte.setAttribute("aria-live", "polite");
+      var aide = creer("p", "relief-cache-aide",
+        "Retrouve chaque mot dans ta tête, ou écris-le sur une feuille de brouillon. Puis touche le trou pour vérifier.");
+      aide.hidden = true;
+      barre.appendChild(bouton);
+      barre.appendChild(compte);
+      barre.appendChild(aide);
+      zone.parentNode.insertBefore(barre, zone);
+      zone.reliefBarre = barre;
+      bouton.addEventListener("click", basculer.bind(null, zone));
+    }
+  }
+
+  /* ---------- Écoutes : une seule de chaque, pour toute la page (un écran recopié par le mode mission marche aussi) ---------- */
+
+  doc.addEventListener("click", function (e) {
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    var notion = cible.closest(NOTION);
+    if (notion && estCachee(notion)) { e.preventDefault(); reveler(notion); return; }
+    if (fiche && fiche.contains(cible)) {
+      if (cible.closest(".relief-fiche-fermer")) fermer(true);
+      return;
+    }
+    if (notion && notion.hasAttribute("data-relief-pret") && !zoneEteinte(notion) && sourceDe(notion)) {
+      e.preventDefault(); /* un lien vers le lexique reste le repli sans script ; avec le script, la fiche suffit */
+      annulerMinuterie();
+      /* ouverte par le survol : le clic la garde ouverte (elle ne se fermera plus quand la souris s'éloigne) */
+      if (ouvertPar === notion && parSurvol) { parSurvol = false; return; }
+      if (ouvertPar === notion) fermer(false); else ouvrir(notion, false);
+      return;
+    }
+    if (ouvertPar) fermer(false);
+  });
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ouvertPar) { fermer(true); return; }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var cible = e.target;
+    if (!cible || !cible.matches || !cible.matches(NOTION) || estNatif(cible)) return;
+    if (estCachee(cible)) { e.preventDefault(); reveler(cible); return; }
+    if (!cible.hasAttribute("data-relief-pret") || !sourceDe(cible)) return;
+    e.preventDefault();
+    annulerMinuterie();
+    if (ouvertPar === cible && !parSurvol) fermer(true); else { ouvrir(cible, true); parSurvol = false; }
+  });
+
+  /* À la souris seulement (un écran tactile n'a pas de survol) : la définition s'ouvre quand le pointeur s'arrête sur
+     le mot, et se referme quand il le quitte — sauf s'il passe sur la fiche, ou si un clic l'a gardée ouverte. */
+  doc.addEventListener("mouseover", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    if (fiche && fiche.contains(cible)) { annulerMinuterie(); return; }
+    var notion = cible.closest(NOTION);
+    if (!notion || !notion.hasAttribute("data-relief-pret") || zoneEteinte(notion) || estCachee(notion) || !sourceDe(notion)) return;
+    annulerMinuterie();
+    if (ouvertPar === notion) return;
+    if (ouvertPar && !parSurvol) return; /* une fiche gardée ouverte par un clic ne se remplace pas au passage */
+    minuterie = setTimeout(function () {
+      minuterie = 0;
+      if (ouvertPar && !parSurvol) return;
+      ouvrir(notion, false);
+      parSurvol = true;
+    }, 180);
+  });
+  doc.addEventListener("mouseout", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target, vers = e.relatedTarget;
+    if (!cible || !cible.closest) return;
+    if (!cible.closest(NOTION) && !(fiche && fiche.contains(cible))) return;
+    if (vers && ((fiche && fiche.contains(vers)) || (ouvertPar && ouvertPar.contains(vers)))) return;
+    annulerMinuterie();
+    if (ouvertPar && parSurvol) minuterie = setTimeout(function () { minuterie = 0; if (parSurvol) fermer(false); }, 260);
+  });
+
+  window.addEventListener("scroll", replacer, true);
+  window.addEventListener("resize", replacer);
+
+  function appliquer(racine) {
+    racine = racine || doc;
+    preparer(racine);
+    poserLegendes(racine);
+    poserCaches(racine);
+  }
+
+  function demarrer() {
+    appliquer(doc);
+    /* ce qu'un autre script ajoute plus tard (écran de mission recopié, correction dépliée) est préparé à son tour */
+    if (window.MutationObserver && doc.body) {
+      new MutationObserver(function (lots) {
+        for (var i = 0; i < lots.length; i++) {
+          var ajouts = lots[i].addedNodes;
+          for (var j = 0; j < ajouts.length; j++) {
+            var noeud = ajouts[j];
+            if (noeud.nodeType !== 1 || noeud === fiche || (fiche && fiche.contains(noeud))) continue;
+            if (noeud.matches && noeud.matches(NOTION_DEFINIE)) preparer(noeud.parentNode || doc);
+            appliquer(noeud);
+          }
+        }
+      }).observe(doc.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.Relief = { version: "2", appliquer: appliquer, fermer: function () { fermer(false); } };
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+})();
+</script>
+<!-- relief : fin -->
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -2952,6 +3348,7 @@ body.ms details.epingle{display:none!important}
     <br>Après chaque exercice, compare avec la correction.</li>
   </ul>
 </section>
+<div data-relief-legende></div>
 <section class="card rappel-spiralaire" aria-labelledby="rap-spi">
   <h2 id="rap-spi">&#128260; Avant de commencer : ce que je vérifie</h2>
   <p class="verif-consigne"><button type="button" class="voix-consigne" data-voix="voix/cd676a0201c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
@@ -2969,7 +3366,7 @@ body.ms details.epingle{display:none!important}
       <p class="rattrapage">→ pas encore sûr·e ? <a href="../../4e/4e_C6.1/Synthèses/synthese_eleve_4e_C6.1-C6.3.html#tester">relis « Comment modifier le programme sans rien casser ? » dans la synthèse 4e_C6.1 à C6.3</a></p>
     </li>
   </ul>
-  <p class="change"><b>Dans cette séquence&nbsp;:</b> le programme déclenche une <b>alerte cyclonique</b>. <br>Un arrosage raté se rattrape le lendemain ; une alerte ratée, non. <br>Tu vas devoir écrire un programme dont on peut <b>prouver</b> qu'il réagit au bon moment, et pas seulement constater qu'il a l'air de marcher.</p>
+  <p class="change"><b>Dans cette séquence&nbsp;:</b> le programme déclenche une <b>alerte cyclonique</b>. <br>Un arrosage raté se rattrape le lendemain ; une alerte ratée, non. <br>Tu vas devoir écrire un programme dont on peut prouver qu'il réagit au bon moment, et pas seulement constater qu'il a l'air de marcher.</p>
   <p class="filet">Un mot à garder en tête : un programme est une suite de décisions écrites, et une décision oubliée est un comportement imprévisible.</p>
 </section>
 
@@ -2998,17 +3395,17 @@ body.ms details.epingle{display:none!important}
 
 <section class="card">
   <h2>📖 Situation déclenchante</h2>
-  <p class="simulation-scolaire" data-simulation="1">🧪 <b>Simulation scolaire</b>&nbsp;: le quartier, ses habitants et les seuils de cette séquence sont <b>inventés pour l'exercice</b>.
-  <br>La vraie vigilance météo, en Martinique, c'est Météo-France qui la donne&nbsp;: elle ne se décide pas avec un seul anémomètre.</p>
+  <p class="simulation-scolaire" data-simulation="1">🧪 <b>Simulation scolaire</b>&nbsp;: le quartier, ses habitants et les seuils de cette séquence sont <b data-relief="v">inventés pour l'exercice</b>.
+  <br>La vraie vigilance météo, en Martinique, c'est Météo-France qui la donne&nbsp;: elle ne se décide pas avec un seul <b data-relief="n" data-def="Le capteur qui mesure la vitesse du vent, en km/h.">anémomètre</b>.</p>
   <div class="declencheur">
     <p><b>La station du club est réparée, sa sirène fonctionne.</b>
     <br>Mais à la réunion du quartier (une histoire inventée), une habitante soulève un vrai problème&nbsp;:
     <br>«&nbsp;Votre sirène se déclenche pareil pour une tempête et pour un ouragan.
     <br>Et quand le niveau est orange, rien ne s'allume dehors&nbsp;: on ne sait pas si c'est sérieux.&nbsp;»</p>
-    <p>Elle a raison&nbsp;: <b>dans notre maquette</b>, au niveau orange, le message part vers l'application, mais aucun signal lumineux ne s'allume sur place.</p>
-    <p>Le club techno décide d'améliorer la <b>fonctionnalité d'alerte</b>&nbsp;: une alerte <b>graduée</b> — gyrophare seul en orange, sirène seule en rouge, les deux en violet.
-    <br>Pas besoin de changer le matériel (le gyrophare est déjà branché)&nbsp;: tout se joue dans le <b>programme</b>.
-    <br>Encore faut-il le comprendre avant de le modifier… et prouver, essais à l'appui, que la nouvelle version fonctionne.</p>
+    <p>Elle a raison&nbsp;: dans notre maquette, au niveau orange, le message part vers l'application, mais aucun signal lumineux ne s'allume sur place.</p>
+    <p>Le club techno décide d'améliorer la <b>fonctionnalité d'alerte</b>&nbsp;: une alerte graduée — <b data-relief="n" data-def="Une lampe qui tourne ou clignote pour attirer le regard : un actionneur de la station.">gyrophare</b> seul en orange, sirène seule en rouge, les deux en violet.
+    <br>Pas besoin de changer le matériel (le gyrophare est déjà branché)&nbsp;: tout se joue dans le programme.
+    <br>Encore faut-il le comprendre avant de le modifier… et prouver, essais à l'appui, que la nouvelle <b data-relief="n" data-def="Un état précis du programme : version 1 d&#x27;origine, version 1 recalibrée, version 2. Un essai ne vaut que pour la version qu&#x27;il a essayée.">version</b> fonctionne.</p>
   </div>  <figure class="situation-photo">
     <img src="Images/synthese_station_alerte.png" width="1536" height="1024" loading="lazy"
          alt="Illustration de la station d'alerte sur le toit du collège : un mât avec anémomètre, girouette, panneau solaire, sirène, gyrophare et antenne, face à la mer.">
@@ -3062,7 +3459,7 @@ body.ms details.epingle{display:none!important}
     <tr><td>mBlock 5 / Vittascience (versions 🅰 et 🅱)</td><td>Le même algorithme, refait en blocs : sur la maquette Arduino de la station, ou en simulation.</td><td>Python sur ordinateur (Bonus)</td></tr>
   </table>
   <p style="font-size:.85em;color:var(--sub)">Le langage est Python, en vrai.
-  <br>Le banc d'essai de la page exécute <b>un passage</b> du programme, comme une mesure de la station&nbsp;: il ne remplace pas l'essai sur la maquette (version 🅰).</p>
+  <br>Le <b data-relief="n" data-def="L&#x27;outil de la page qui exécute ton programme sur des vents inventés et compare ses sorties au cahier des charges.">banc d'essai</b> de la page exécute un passage du programme, comme une mesure de la station&nbsp;: il ne remplace pas l'essai sur la maquette (version 🅰).</p>
 </section>
 
 <section class="card">
@@ -3076,7 +3473,7 @@ body.ms details.epingle{display:none!important}
     <div class="version vc"><h3>🅲 Sans matériel</h3>
       <p>Tout est dans cette page.
       <br>CodeLab Techno pour modifier le programme, son banc d'essai pour l'exécuter.
-      <br>Tes prévisions écrites avant d'exécuter (activité 5)&nbsp;: la méthode professionnelle, machine ou pas.</p></div>
+      <br>Tes <b data-relief="n" data-def="La sortie attendue, écrite AVANT d&#x27;exécuter, d&#x27;après le cahier des charges." data-terme="prévision">prévisions</b> écrites avant d'exécuter (activité 5)&nbsp;: la méthode professionnelle, machine ou pas.</p></div>
   </div>
 </section>
 </details>
@@ -3253,7 +3650,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 8 réponses + 2 numéros de lignes relevés dans la version 1 d'origine.</div>
       <div><b>Ressources :</b> la version 1 d'origine du programme, juste ici (ses numéros de ligne ne bougent pas) + le schéma à compléter (le schéma complet est dans la correction).</div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c07616f3c00" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Lis la version 1 d'origine du programme, juste en dessous.<br>② Pour chaque donnée, dis d'où vient sa valeur.<br>③ Relève les deux lignes demandées.<br><button class="btn small ghost" type="button" data-hl="6-7">✨ Surligner les lignes 6-7</button> <button class="btn small ghost" type="button" data-hl="21-24">✨ Surligner les lignes 21-24</button></div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c07616f3c00" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① <b data-relief="c">Lis</b> la version 1 d'origine du programme, juste en dessous.<br>② Pour chaque donnée, dis d'où vient sa valeur.<br>③ <b data-relief="c">Relève</b> les deux lignes demandées.<br><button class="btn small ghost" type="button" data-hl="6-7">✨ Surligner les lignes 6-7</button> <button class="btn small ghost" type="button" data-hl="21-24">✨ Surligner les lignes 21-24</button></div>
 <div class="programme-fige" data-version="v1" aria-label="La version 1 d'origine du programme, sous tes yeux"></div>
     <div class="rappel-besoin" id="rappel-quatre-mots"><b>📌 Rappel — lire un programme avec quatre mots</b>
     <br>Une donnée <b>utilisée</b> est soit une <b>mesure</b> (le capteur fournit 95&nbsp;km/h), soit un <b>paramètre</b> (le concepteur a choisi 90).
@@ -3363,7 +3760,7 @@ body.ms details.epingle{display:none!important}
       <p><b>Pourquoi c'est crucial&nbsp;:</b> modifier un programme sans connaître ses données, c'est risquer de casser une donnée dont une autre partie du système a besoin (le message part vers l'application&nbsp;!).</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> classer <code>SEUIL_OURAGAN</code> comme une mesure (aucun capteur ne fournit 118&nbsp;: c'est un réglage) ; classer <code>vigilance</code> en «&nbsp;utilisée&nbsp;» parce qu'elle sert dans le message (elle est d'abord PRODUITE, puis relue) ; croire que toute mesure lue change l'alerte.</div>
-    <div class="retenir"><b>📌 À retenir :</b> avant toute modification, on établit la <b>carte d'identité</b> du programme&nbsp;: données <b>utilisées</b> (mesures des capteurs, paramètres du concepteur) et données <b>produites</b> (états, décisions, messages).
+    <div class="retenir" data-relief-cache><b>📌 À retenir :</b> avant toute modification, on établit la <b>carte d'identité</b> du programme&nbsp;: données <b>utilisées</b> (<b data-relief="n" data-def="Une valeur fournie par un capteur, au moment où il la lit : le vent de 95 km/h." data-terme="mesure">mesures</b> des capteurs, <b data-relief="n" data-def="Une valeur de réglage choisie par le concepteur, écrite une fois en tête du programme : le seuil de 90 km/h." data-terme="paramètre">paramètres</b> du concepteur) et données <b>produites</b> (états, décisions, messages).
     <br>C'est la compétence C6.1 — le préalable de toute modification sûre.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 10 réponses justes sur 10.</div>
   </div>
@@ -3376,7 +3773,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 2 traces d'exécution + 1 justification.</div>
       <div><b>Ressources :</b> la version 1 d'origine, juste sous la consigne — <button class="btn small ghost" type="button" data-hl="12-19">✨ Surligner les lignes 12-19</button></div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ccaed7c314b" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Pour chaque situation, suis la version 1 d'origine ligne à ligne, dans ta tête ou sur une feuille de brouillon.<br>② Donne les valeurs produites.<br>③ Après «&nbsp;Vérifier&nbsp;», compare ta trace au chemin suivi par la machine.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ccaed7c314b" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Pour chaque situation, suis la version 1 d'origine ligne à ligne, dans ta tête ou sur une feuille de brouillon.<br>② <b data-relief="c">Donne</b> les valeurs produites.<br>③ Après «&nbsp;Vérifier&nbsp;», compare ta trace au chemin suivi par la machine.</div>
 <div class="programme-fige" data-version="v1" aria-label="La version 1 d'origine du programme, sous tes yeux"></div>
     <div class="exo">
       <p><b>Situation A :</b> <code>vent_kmh = 95</code></p>
@@ -3433,7 +3830,7 @@ body.ms details.epingle{display:none!important}
       <br>Le chemin suivi, pas à pas, est sous «&nbsp;Vérifier&nbsp;».</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> répondre « violette » en B (confondre &gt; et ≥) ; oublier qu'après un test vrai, les <code>elif</code> suivants sont ignorés ; tracer de tête sans noter les valeurs.</div>
-    <div class="retenir"><b>📌 À retenir :</b> <b>tracer</b> = exécuter le programme à la main pour prédire ses sorties. Les <b>valeurs frontières</b> (égalité aux seuils) sont les cas à tracer en priorité — l'opérateur &gt; est strict, ≥ ne l'est pas.</div>
+    <div class="retenir" data-relief-cache><b>📌 À retenir :</b> <b data-relief="n" data-def="Exécuter un programme à la main, ligne par ligne, en notant la valeur de chaque variable.">tracer</b> = exécuter le programme à la main pour prédire ses sorties. Les <b data-relief="n" data-def="Une valeur égale à un seuil, ou juste à côté : 60 km/h quand le test est « plus de 60 ». C&#x27;est là qu&#x27;un programme se trompe le plus souvent, car &gt; et ≥ n&#x27;y donnent pas le même résultat." data-terme="valeur frontière">valeurs frontières</b> (égalité aux seuils) sont les cas à tracer en priorité — l'opérateur &gt; est strict, ≥ <strong data-relief="v">ne l'est pas</strong>.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 3 réponses justes, et une justification écrite que tu compares à la correction (elle sera relue par ton professeur).</div>
   </div>
 </section>
@@ -3444,7 +3841,7 @@ body.ms details.epingle{display:none!important}
 <div class="seance-panel" id="s2" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ccd533fc0a9" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers le rappel.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ccd533fc0a9" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers le rappel.</p>
   <p class="reprise-duree">⏱ 3 min · cette reprise ne compte pas dans tes étoiles&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Deux lignes du programme de la station&nbsp;:</p>
   <pre class="reprise-doc" data-code-colore="python">SEUIL_ROUGE = 90
@@ -3501,7 +3898,7 @@ elif vent_kmh &gt; 50:
       <div><b>Production attendue :</b> le seuil modifié dans CodeLab + l'effet prédit.</div>
       <div><b>Ressources :</b> CodeLab — <button class="btn small ghost" type="button" data-hl="2-4">✨ Surligner les lignes 2-4</button></div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cd947e820dc" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> le club fixe son seuil expérimental&nbsp;: le seuil orange passe de 50 à <b>60&nbsp;km/h</b> (un réglage inventé pour l'exercice).<br>① Dans le programme de la station, <b>modifie la ligne 2</b> en conséquence.<br>② Réponds aux questions.<br>Ton programme devient la <b>version 1 recalibrée</b>&nbsp;: le gyrophare viendra à l'activité 4.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cd947e820dc" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> le club fixe son seuil expérimental&nbsp;: le seuil orange passe de 50 à <b>60&nbsp;km/h</b> (un réglage inventé pour l'exercice).<br>① Dans le programme de la station, <b>modifie la ligne 2</b> en conséquence.<br>② <b data-relief="c">Réponds</b> aux questions.<br>Ton programme devient la <b>version 1 recalibrée</b>&nbsp;: le gyrophare viendra à l'activité 4.</div>
 <div class="codelab-ici" aria-label="Le programme de la station, sous tes yeux"></div>
     <div class="exo">
       <fieldset class="qcm-groupe" id="d3_1" data-melange="1">
@@ -3540,7 +3937,7 @@ elif vent_kmh &gt; 50:
       <br>C'est aussi pour cela que la ligne s'appelle SEUIL_ORANGE et pas x.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> modifier le 50 dans le test au lieu de la constante ; répondre « orange » sans re-tracer avec la nouvelle valeur.</div>
-    <div class="retenir"><b>📌 À retenir :</b> <b>modifier un paramètre</b> = changer une valeur SANS toucher à la structure. Les <b>constantes nommées</b> rendent la modification sûre : un seul endroit à changer, un effet prévisible qu'on vérifie par une trace.</div>
+    <div class="retenir" data-relief-cache><b>📌 À retenir :</b> <b>modifier un paramètre</b> = changer une valeur <strong data-relief="v">SANS toucher</strong> à la structure. Les <b data-relief="n" data-def="Une valeur de réglage rangée une seule fois sous un nom en majuscules, en tête du programme : SEUIL_ORANGE = 50. Pour la changer, il n&#x27;y a qu&#x27;un endroit à modifier." data-terme="constante nommée">constantes nommées</b> rendent la modification sûre : un seul endroit à changer, un effet prévisible qu'on vérifie par une trace.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> le banc lit <code>SEUIL_ORANGE = 60</code> dans ton programme et le voit envoyer «&nbsp;Vigilance verte&nbsp;» à 55&nbsp;km/h, + 2 réponses justes.</div>
   </div>
 
@@ -3552,7 +3949,7 @@ elif vent_kmh &gt; 50:
       <div><b>Production attendue :</b> ta version 2 dans CodeLab, essayée par le banc sur 10 vents.</div>
       <div><b>Ressources :</b> le cahier des charges et l'algorigramme ci-dessus — c'est TA spécification.</div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c8105c91335" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Relis le cahier des charges de la version 2&nbsp;: le tableau et l'algorigramme, ci-dessus.<br>② Complète TON programme pour qu'il le respecte. Le gyrophare suit le même modèle que la sirène&nbsp;: au repos au départ, décidé dans les branches, commandé à la fin.<br>③ Clique sur «&nbsp;▶ Essayer mon programme&nbsp;».<br>Le banc l'exécute sur dix vents inventés&nbsp;: il compare ses sorties au cahier des charges.<br>⚠ Respecte l'indentation (4 espaces)&nbsp;: en Python, elle fait partie du langage&nbsp;!</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c8105c91335" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① <b data-relief="c">Relis</b> le cahier des charges de la version 2&nbsp;: le tableau et l'algorigramme, ci-dessus.<br>② <b data-relief="c">Complète</b> TON programme pour qu'il le respecte. Le gyrophare suit le même modèle que la sirène&nbsp;: au repos au départ, décidé dans les branches, commandé à la fin.<br>③ <b data-relief="c">Clique</b> sur «&nbsp;▶ Essayer mon programme&nbsp;».<br>Le banc l'exécute sur dix vents inventés&nbsp;: il compare ses sorties au cahier des charges.<br>⚠ Respecte l'indentation (4 espaces)&nbsp;: en Python, elle fait partie du langage&nbsp;!</div>
 <div class="codelab-ici" aria-label="Le programme de la station, sous tes yeux"></div>
     <details class="etayage guide-a4"><summary>🪜 Je veux être guidé·e&nbsp;: où écrire les ajouts&nbsp;?</summary>
       <p>Le niveau attendu est <b>exactement le même</b>&nbsp;: ces repères retirent l'obstacle de la recherche, pas l'exigence.</p>
@@ -3620,7 +4017,7 @@ if gyrophare_actif:               # ④ nouveau bloc de commande
       <p><b>Erreur de message possible&nbsp;:</b> si Python affiche <code>IndentationError</code>, une ligne de branche n'a pas ses 4 espaces — l'indentation EST la structure du programme.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> oublier l'initialisation à False (à 55&nbsp;km/h, Python s'arrête&nbsp;: <code>gyrophare_actif</code> n'existe pas) ; mauvaise indentation (la ligne sort de la branche) ; ajouter gyrophare_actif = True dans la branche ROUGE (relis le cahier des charges&nbsp;: rouge = sirène seule) ; écrire <code>&gt;=</code> au lieu de <code>&gt;</code> (le banc le voit à 118).</div>
-    <div class="retenir"><b>📌 À retenir :</b> une nouvelle fonctionnalité s'implémente en suivant une <b>spécification</b> (ici le cahier des charges et l'algorigramme) et en imitant les <b>modèles existants</b> du programme (sirene_active).
+    <div class="retenir" data-relief-cache><b>📌 À retenir :</b> une nouvelle fonctionnalité s'implémente en suivant une <b data-relief="n" data-def="La description précise de ce qu&#x27;on attend d&#x27;un programme ; ici, le cahier des charges et l&#x27;algorigramme de la version 2.">spécification</b> (ici le <b data-relief="n" data-def="Ce que le programme doit faire, écrit avant de le programmer : pour chaque vent, le niveau, la sirène et le gyrophare.">cahier des charges</b> et l'algorigramme) et en imitant les <b>modèles existants</b> du programme (sirene_active).
     <br>Toujours&nbsp;: initialisation sûre → décision → commande. Puis on <b>exécute</b> pour vérifier.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> le banc trouve ton programme conforme au cahier des charges pour les 10 vents (10 / 10).</div>
   </div>
@@ -3632,7 +4029,7 @@ if gyrophare_actif:               # ④ nouveau bloc de commande
 <div class="seance-panel" id="s3" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ccd533fc0a9" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers le rappel.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ccd533fc0a9" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers le rappel.</p>
   <p class="reprise-duree">⏱ 3 min · cette reprise ne compte pas dans tes étoiles&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Le club a changé une seule ligne&nbsp;: <code>SEUIL_ORANGE = 50</code> est devenu <code>SEUIL_ORANGE = 60</code>. Le reste ne change pas&nbsp;:</p>
   <pre class="reprise-doc" data-code-colore="python">vigilance = "verte"
@@ -3672,7 +4069,7 @@ message = "Vigilance " + vigilance</pre>
       <div><b>Production attendue :</b> 6 prévisions écrites avant d'exécuter, le journal d'essai de ta version (10 vents), le diagnostic d'un bug.</div>
       <div><b>Ressources :</b> le cahier des charges de la version 2 (rappelé ici), TON programme dans CodeLab et son banc d'essai, le plan de tests de la version 1 (le schéma complet est dans la correction).</div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cc8dce9e43e" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) D'après le cahier des charges, écris tes six prévisions sans rouvrir tes essais de la séance 2. On prévoit AVANT de relancer le banc.<br>b) Exécute ta version sur le banc.<br>Compare ce qu'elle fait à tes prévisions.<br>c) Analyse le plan de tests de la version 1 et le bug de la copie B.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cc8dce9e43e" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) D'après le cahier des charges, écris tes six prévisions sans rouvrir tes essais de la séance 2. On prévoit AVANT de relancer le banc.<br>b) <b data-relief="c">Exécute</b> ta version sur le banc.<br><b data-relief="c">Compare</b> ce qu'elle fait à tes prévisions.<br>c) <b data-relief="c">Analyse</b> le plan de tests de la version 1 et le bug de la copie B.</div>
 <div class="codelab-ici" aria-label="Le programme de la station, sous tes yeux"></div>
   <table class="refs exigences">
     <caption>📋 Cahier des charges de la version 2 — un seul message par mesure de vent (km/h entiers)</caption>
@@ -3806,8 +4203,8 @@ message = "Vigilance " + vigilance</pre>
       <br>Verdict ✔/✘ pour chaque essai&nbsp;; un seul ✘ suffit à refuser la version.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> répondre «&nbsp;orange&nbsp;» pour 60, ou «&nbsp;rouge&nbsp;» pour 90 (oublier que «&nbsp;plus de&nbsp;» exclut l'égalité) ; répondre «&nbsp;violette&nbsp;» pour 118 ; croire qu'un vieux 10 / 10 vaut encore après une modification ; choisir des jeux d'essai loin des seuils «&nbsp;pour faire varié&nbsp;».</div>
-    <div class="retenir"><b>📌 À retenir :</b> <b>valider</b> = <b>prévoir</b> d'après le cahier des charges, <b>exécuter</b> la version à valider sur les mêmes cas, <b>comparer</b>.
-    <br>Les cas visent les <b>valeurs frontières</b>. Une modification n'est terminée que lorsque TOUS les essais passent — y compris ceux des anciennes fonctions (non-régression) — et un essai ne vaut que pour la version qu'il a essayée.</div>
+    <div class="retenir" data-relief-cache><b>📌 À retenir :</b> <b>valider</b> = <b>prévoir</b> d'après le cahier des charges, <b>exécuter</b> la <b data-relief="n" data-def="Un état précis du programme : version 1 d&#x27;origine, version 1 recalibrée, version 2. Un essai ne vaut que pour la version qu&#x27;il a essayée.">version</b> à valider sur les mêmes cas, <b>comparer</b>.
+    <br>Les cas visent les <b data-relief="n" data-def="Une valeur égale à un seuil, ou juste à côté : 60 km/h quand le test est « plus de 60 ». C&#x27;est là qu&#x27;un programme se trompe le plus souvent, car &gt; et ≥ n&#x27;y donnent pas le même résultat." data-terme="valeur frontière">valeurs frontières</b>. Une modification n'est terminée que lorsque TOUS les essais passent — y compris ceux des anciennes fonctions (<b data-relief="n" data-def="Vérifier, après une modification, que ce qui marchait avant marche encore : on rejoue aussi les anciens essais.">non-régression</b>) — et un essai <strong data-relief="v">ne vaut que pour</strong> la version qu'il a essayée.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 6 prévisions justes, 2 réponses justes au diagnostic, et le banc trouve ta version actuelle conforme pour les 10 vents.</div>
   </div>
 
@@ -3819,7 +4216,7 @@ message = "Vigilance " + vigilance</pre>
       <div><b>Production attendue :</b> 6 réponses, sans rouvrir les corrections, puis 3 explications écrites, comme au brevet.</div>
       <div><b>Ressources :</b> uniquement le programme ci-dessous — c'est volontaire !</div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c9422811779" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> la bouée houlographe (souviens-toi !) embarque ce programme.<br>① Lis-le.<br>② Réponds aux questions.<br>③ Explique trois réponses par écrit, sans propositions.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c9422811779" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> la bouée houlographe (souviens-toi !) embarque ce programme.<br>① <b data-relief="c">Lis</b>-le.<br>② <b data-relief="c">Réponds</b> aux questions.<br>③ <b data-relief="c">Explique</b> trois réponses par écrit, sans propositions.</div>
     <div class="programme-ici" aria-label="Le programme de la bouée, sous tes yeux">
       <pre style="background:#08132c;border-radius:10px;padding:12px;font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace;font-size:.85em;overflow:auto;color:#d7e6ff" data-code-colore="python"><span style="display:inline-block;min-width:1.6em;margin-right:10px;text-align:right;color:#5b7bb8;user-select:none">1</span>SEUIL_HOULE = 4
 <span style="display:inline-block;min-width:1.6em;margin-right:10px;text-align:right;color:#5b7bb8;user-select:none">2</span>hauteur_m = lire_capteur("houlographe")
@@ -3968,7 +4365,7 @@ message = "Vigilance " + vigilance</pre>
   <h4>2. Modifier sans casser (activités 3-4 — C6.3)</h4>
   <p>Modifier un <b>paramètre</b> = changer une constante nommée (un seul point de modification). <br>Implémenter une <b>nouvelle fonctionnalité</b> = suivre une spécification (algorigramme) en imitant les modèles existants : initialisation sûre (False) → décision (branches, du plus fort au plus faible) → commande (if final). <br>En Python, l'<b>indentation</b> fait partie du langage.</p>
   <h4>3. Valider (activité 5 — C6.3)</h4>
-  <p><b>Plan de tests</b>&nbsp;: des cas qui visent les <b>valeurs frontières</b>&nbsp;; la sortie attendue s'écrit <b>avant</b> d'exécuter, d'après le cahier des charges&nbsp;; puis on exécute la version à valider et on compare, verdict ✔/✘.
+  <p><b>Plan de tests</b>&nbsp;: des cas qui visent les <b>valeurs frontières</b>&nbsp;; la sortie attendue s'écrit <b data-relief="v">avant</b> d'exécuter, d'après le cahier des charges&nbsp;; puis on exécute la version à valider et on compare, verdict ✔/✘.
   <br>Un seul ✘ refuse la version&nbsp;; on reteste aussi l'ancien comportement (<b>non-régression</b>).
   <br>Un essai ne vaut que pour la version qu'il a essayée&nbsp;: après une modification, on rejoue.</p>
   <h4>🇬🇧 Vocabulaire utile</h4>
@@ -4042,7 +4439,7 @@ def activer_gyrophare():
   <br>Puis essaie-la sur quatre couples inventés&nbsp;: (130&nbsp;km/h, 1010&nbsp;hPa, c'est-à-dire hectopascals), (130&nbsp;km/h, 960&nbsp;hPa), (70&nbsp;km/h, 960&nbsp;hPa), (70&nbsp;km/h, 1010&nbsp;hPa).
   <br>Pour chacun, dis si l'alerte part. Ta règle en rate-t-elle une qui partait avant&nbsp;? Ajouter un ET peut faire manquer un vent fort.</p>
   <p>🤖 <b>Défi mBot2&nbsp;:</b> transpose l'alerte graduée sur le mBot2&nbsp;: LED orange, rouge ou violette selon la distance mesurée par l'ultrason.
-  <br>Attention&nbsp;: ici, le danger monte quand la distance <b>diminue</b> (un obstacle proche). Les comparaisons changent de sens (<code>&lt;</code>), et les seuils sont en centimètres.</p>
+  <br>Attention&nbsp;: ici, le danger monte quand la distance <b data-relief="v">diminue</b> (un obstacle proche). Les comparaisons changent de sens (<code>&lt;</code>), et les seuils sont en centimètres.</p>
   <p>♿ <b>Défi accessibilité&nbsp;:</b> en orange, le signal est seulement lumineux&nbsp;; en rouge, seulement sonore.
   <br>Qui pourrait manquer notre signal rouge&nbsp;? Propose une sortie complémentaire, et l'essai qui prouve qu'elle se déclenche au bon niveau.
   <br>Respecter la consigne et rendre l'alerte utile à tous, ce sont deux questions différentes.</p>
