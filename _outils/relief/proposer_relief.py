@@ -103,6 +103,13 @@ LIENS_SURS = {"donc", "car", "parce que", "parce qu", "puisque", "puisqu", "c'es
 #: une négation partielle : « ne correspondent pas TOUS », « n'est pas TOUJOURS ». Marquer « ne … pas » seul dirait le
 #: contraire de la phrase : le mot qui limite entre dans le relief, ou il n'y a pas de relief (vague du 24/12/2026)
 LIMITE_DE_NEGATION = re.compile(r"\s+(tous|toutes|tout|toujours|forcément|forcement|seulement|uniquement|encore|vraiment)(?![\wÀ-ÿ])", re.I)
+#: un mot du lexique pris dans une locution n'est pas la notion : « un interacteur n'a pas BESOIN d'être visible »
+#: (5e_C2.1, relevé à la relecture de la vague du 24/12/2026), « au besoin », « si besoin ». Clé : le mot du lexique ;
+#: valeur : ce qui le précède dans la phrase quand il n'est pas la notion
+LOCUTIONS = {"besoin": re.compile(
+    r"(?:(?<![\wÀ-ÿ])(?:avoir|ai|as|a|avons|avez|ont|avais|avait|avaient|aura|auront|eu|ayant)\s+"
+    r"(?:(?:pas|plus|jamais|vraiment|toujours|encore|aussi|souvent|donc)\s+)*"
+    r"|(?<![\wÀ-ÿ])(?:au|si|sans|en cas de)\s+)$", re.I)}
 #: un encadré « retenir » qui parle de la page elle-même (« Le sélecteur en haut de page masque seulement ce qui ne te
 #: concerne pas ») est un mode d'emploi, pas un savoir : la vague n'y pose ni vigilance ni lien
 MODE_D_EMPLOI = re.compile(r"sélecteur|en haut de (?:la |cette )?page|mode mission|\bcette page\b", re.I)
@@ -374,6 +381,10 @@ def lire(source, index=None):
                     i += 1
                     continue
                 mot, d, f, k = trouve
+                locution = LOCUTIONS.get(mot.lower())
+                if locution and locution.search(brut[:d]):
+                    i += k          # « n'a pas besoin de » : la locution, pas la notion — et elle ne compte pas comme rencontre
+                    continue
                 if (zone == "à retenir" or mot not in vues_page) and "\n" not in brut[d:f]:
                     notions.append(dict(lieu, pos=pos + d, adresse=adresse(source, pos + d, brut[d:f]), mot=mot, texte=brut[d:f],
                                         ligne=source.count("\n", 0, pos + d) + 1, premiere=mot not in vues_page,

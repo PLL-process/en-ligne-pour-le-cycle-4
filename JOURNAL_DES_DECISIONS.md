@@ -48452,3 +48452,57 @@ tournent en même temps — la pile est commune, un dossier peut reprendre les c
 **Retiré.** Les deux films Blender et l'affiche de la station. L'affiche du jardin reste : 4e C6.1 la montre. Les films en 2D restent aussi, sous les nouveaux.
 
 **Dans 3e C4.3**, deux films réalistes se suivent : la station entière, puis « De près : comment la station mesure le vent ». **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.
+
+### 24/12/2026 — Claude : mots en relief, la vague sur 49 séquences (n°398, en essai)
+
+**Ce que Pascal a demandé**, le 24/12 à 06 h 54 : reprendre les autres séquences « maintenant », sans attendre un passage en classe.
+
+**Ce qui est en ligne.** 49 séquences, une par PR (#1586 à #1634), toutes fusionnées. Avec les trois pilotes et le vélo-cargo
+de Shanghai (#1580, session des films), 53 des 60 pages de séquence portent des reliefs codés. La vague a posé 198 notions,
+74 vigilances, 10 liens logiques, 355 verbes de consigne, et le bouton « Cacher les mots à retenir » sur 101 encadrés.
+Thème 1 : 12 séquences · thème 2 : 13 · thème 3 : 24. Aucun mot du texte ne change ; aucun gras n'est retiré.
+
+**Ce qui reste.** 1 955 gras d'insistance à juger à la main, séquence par séquence (`docs/chantiers/SUIVI_RELIEF.md`).
+21 des 49 séquences n'ont pas de vocabulaire : elles ont leurs consignes et leurs vigilances, pas de notions
+(`lexique-sequence` d'abord). Trois séquences ne sont pas reprises — le jardin connecté (`4e_C4.1`), la station
+(`3e_C4.3`, `3e_C5.1`) — parce que la session des films les tient. Les quatre pages engendrées de `3e_C9.2` se reprennent à leur source.
+
+**Décisions prises sur la carte blanche du 05/12/2026** (chacune se défait par une PR)
+1. **Chaque vigilance, chaque lien, chaque notion posée sur du texte ordinaire a été relu dans sa phrase** avant de livrer.
+   Deux défauts de l'outil corrigés d'abord (#1584) ; un troisième ici : « un interacteur n'a pas besoin d'être visible »
+   (`5e_C2.1`) avait reçu le relief de la notion « besoin ». Relief retiré à la main ; l'outil connaît maintenant la
+   locution « avoir besoin de », « au besoin », « si besoin » (`LOCUTIONS`, un cas de banc, rouge avec l'outil d'avant).
+2. **Le seul mot souligné du site devient une vigilance** : « — avant de toucher au banc » (`4e_C9.1`, refusé par le
+   contrôle R11). C'est le piège de la consigne : écrire l'attendu après avoir vu le résultat.
+3. **Un contrôle rouge n'est toléré que s'il donne exactement le même résultat sur la page d'avant.** Rejoués avant et
+   après, identiques : l'épingle « à mettre à jour » (`3e_C4.1`, `5e_C7.1`, `5e_C7.5`, `3e_C8.1`), la carte « trois
+   lignes » « à reposer » (`3e_C7.8`, `5e_C7.1`, `5e_C7.5`), un cas de banc de QCM (`5e_C1.5` 33 / 34, `3e_C7.3` et
+   `3e_C7.7` 34 / 35 — connus de la session « carte blanche » en suspens). Je n'y ai pas touché : ce sont d'autres outils.
+4. **Quatre PR de thème fusionnées à la main, garde verte** (#1601, #1607, #1623, #1631). Voir le constat ci-dessous.
+
+**Constat pour Pascal — la fusion automatique peut échouer sans rien dire.** Quand plusieurs PR de thème arrivent ensemble,
+`fusion-auto-themes.yml` se voit refuser une fusion (main vient de bouger), écrit un simple avertissement — « fusion
+refusée (conflit ou règle de main) — à regarder » — et **termine en succès**. La PR reste ouverte, garde verte, sans
+aucun rouge nulle part. Quatre fois sur 49 ici. Je les ai trouvées en relisant chaque PR par son numéro, pas par les
+notifications ; puis fusionnées par l'API, sur le commit que la garde avait validé. Le correctif est dans `.github/`
+(réessayer deux ou trois fois avant d'avertir) : ce dossier est à Pascal, je n'y touche pas.
+
+**Deux erreurs de ma part, corrigées avant de livrer.**
+- Trois lots lancés en même temps sur une machine à deux cœurs : un banc de film, qui mesure des instants, est sorti
+  24 / 25 sur le Book Train, et j'ai écrit dans son rapport « rouge avant la passe ». Rejoué au calme : 25 / 25, sur
+  `main` comme sur la branche, deux fois. La phrase était fausse ; elle a été retirée avant la PR (#1634).
+  Un banc qui mesure du temps ne se juge pas sur une machine chargée.
+- Le premier lanceur se servait de `git stash` dans trois dossiers de travail à la fois : la pile est commune.
+  Aucun mélange n'a eu lieu — chaque branche a été relue telle qu'elle est commitée (un commit, les fichiers du lot,
+  texte inchangé, nombre de reliefs égal au bilan) — mais le second lanceur copie la page au lieu d'empiler.
+
+**Relevé sur `main`, sans y toucher** : la séquence `3e_C1.5` n'a pas de balise `viewport` — sur un téléphone elle
+s'affiche à 980 px de large, donc toute petite. C'est la seule des 60.
+
+**Preuves (24/12/2026)** : `controle_relief.py --strict` sur les trois thèmes, après la vague : 426 pages lues, 54 avec un
+relief codé, 821 reliefs, aucun écart. `tests_proposer_relief.py` 41 / 41, `tests_controle_relief.py` 38 / 38. Par
+séquence : contrôle strict, bloc à jour, voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes, squelette,
+page ouverte, bancs du lot, essai au doigt à 390 px (définition, mode mission, 0 erreur de script). Les 49 fusions lues
+une par une dans l'API.
+
+**Pas vérifié** : l'effet sur des élèves ; Safari ; un vrai téléphone ; un lecteur d'écran ; le survol avec un stylet.
