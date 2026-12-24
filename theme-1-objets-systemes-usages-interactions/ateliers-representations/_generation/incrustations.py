@@ -35,7 +35,7 @@ import moteur  # noqa: E402
 DEPOT = moteur.DEPOT
 sys.path.insert(0, str(DEPOT / "_outils"))
 import aerer_corrections  # noqa: E402
-from couches_posees import COUCHES, a_reposer  # noqa: E402  (la voix, les reliefs, les réponses : posés après coup)
+from couches_posees import REPONSES, VOIX, a_reposer  # noqa: E402  (la voix, les réponses, les reliefs : posés après coup)
 
 
 def _aerer(contenu):
@@ -232,9 +232,7 @@ def nu(bloc):
     """Le bloc tel que sa source l'écrit : sans la voix, les réponses justifiées, le relief ni les sigles expliqués, sans le
     gras — depuis les mots en relief (n°398), le gras du fil du texte se règle dans la page. Les repères de la réserve
     d'étiquettes, posés sur la page entière (`build.avec_schema`), et les blancs ne comptent pas non plus."""
-    for nom, motif, _ in COUCHES:
-        if nom != "mots en relief":          # le relief entoure un mot : la balise part, le mot reste
-            bloc = motif.sub("", bloc)
+    bloc = REPONSES.sub("", VOIX.sub("", bloc))
     bloc = _RELIEF.sub(r"\1", bloc)
     for repere in (" data-relief-cache", " data-reserve-cdc", " data-reserve-bac-menu"):
         bloc = bloc.replace(repere, "")

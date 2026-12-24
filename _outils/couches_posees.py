@@ -12,36 +12,44 @@ Pour un générateur, avant d'écrire une page :
     if couches_posees.refuser(chemin, nouveau_contenu, forcer="--perdre-les-couches" in sys.argv):
         continue            # la page n'est pas écrite ; la raison est affichée
 
-`refuser` compare la page déjà écrite et la nouvelle, couche par couche. Rien à perdre : il ne dit rien, la page s'écrit.
+`refuser` compare la page déjà écrite et la nouvelle, couche par couche : la voix, les reliefs, et tout bloc posé entre deux
+marqueurs « <!-- nom … début … --> », quel que soit l'outil. Rien à perdre : il ne dit rien, la page s'écrit.
 Avec `forcer`, la page s'écrit, et l'outil dit ce qu'il faut reposer ensuite.
 
     python3 _outils/couches_posees.py <page.html> …      # ce que porte une page, couche par couche
 """
+import collections
 import pathlib
 import re
 import sys
 
-#: ce que d'autres outils posent dans une page déjà écrite : (son nom, ce qui le reconnaît, l'outil qui le repose)
-COUCHES = (
-    ("boutons 🔊", re.compile(r'<button type="button" class="voix-(?:consigne|lent)"[^>]*>.*?</button>', re.S),
-     "_outils/voix_consignes/poser.py"),
-    ("réponses justifiées", re.compile(r"\n?<!-- questions-394 « [^»]+ » : début.*?<!-- questions-394 « [^»]+ » : fin -->", re.S),
-     "_outils/demonstration/questions.py"),
-    ("démonstrations", re.compile(r"\n?<!-- demonstration-394 « [^»]+ » : début.*?<!-- demonstration-394 « [^»]+ » : fin -->", re.S),
-     "_outils/demonstration/poser.py"),
-    ("mots en relief", re.compile(r'<(?:b|strong|span)\b[^>]*\bdata-relief="[^>]*>'), "skill mots-en-relief"),
-)
+#: un bloc posé par un outil du dépôt se reconnaît à ses marqueurs : « <!-- nom … début … --> »
+BLOC = re.compile(r"<!--\s*([a-z0-9][^>:«]*?)\s*(?:v\d+\s*)?:?\s*(?:«[^»]*»\s*)?:?\s*(?:début|debut)\b[^>]*-->")
+#: ce qui se pose sans marqueur, au fil du texte
+VOIX = re.compile(r'<button type="button" class="voix-(?:consigne|lent)"[^>]*>.*?</button>', re.S)
+RELIEF = re.compile(r'<(?:b|strong|span)\b[^>]*\bdata-relief="[^>]*>')
+REPONSES = re.compile(r"\n?<!-- questions-394 « [^»]+ » : début.*?<!-- questions-394 « [^»]+ » : fin -->", re.S)
+#: le nom pour le dire, et l'outil qui repose
+DIRE = {
+    "boutons 🔊": "boutons 🔊 : %d (_outils/voix_consignes/poser.py)",
+    "mots en relief": "mots en relief : %d (skill mots-en-relief)",
+    "questions-394": "réponses justifiées : %d (_outils/demonstration/questions.py)",
+    "demonstration-394": "démonstrations : %d (_outils/demonstration/poser.py)",
+}
 
 
 def compter(source):
     """{nom de la couche : combien} dans une page ou un morceau de page."""
-    return {nom: len(motif.findall(source)) for nom, motif, _ in COUCHES}
+    n = collections.Counter(BLOC.findall(source))
+    n["boutons 🔊"], n["mots en relief"] = len(VOIX.findall(source)), len(RELIEF.findall(source))
+    return +n
 
 
 def a_reposer(ancien, neuf):
     """Ce que `neuf` n'a plus et que `ancien` avait, dit avec l'outil qui le repose ; vide si rien."""
-    avant, apres = compter(ancien), compter(neuf)
-    return ["%s : %d (%s)" % (nom, avant[nom] - apres[nom], outil) for nom, _, outil in COUCHES if avant[nom] > apres[nom]]
+    manque = compter(ancien) - compter(neuf)
+    ordre = list(DIRE) + sorted(set(manque) - set(DIRE))
+    return [DIRE.get(nom, "bloc « %s » : %%d" % nom.replace("%", "%%")) % manque[nom] for nom in ordre if manque[nom]]
 
 
 def refuser(chemin, neuf, forcer=False):

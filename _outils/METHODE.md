@@ -262,7 +262,10 @@ Clé localStorage `qcm_<codes>_<slug>`.
    main, JAMAIS fusionnés manuellement. On régénère, toujours sur un arbre à
    jour de main : `python _outils/build_audit.py` puis
    `python _outils/make_index.py`. En cas de conflit : prendre n'importe
-   quelle version puis régénérer.
+   quelle version puis régénérer. **Pages élèves engendrées** : leur générateur
+   passe par `_outils/couches_posees.py` avant d'écrire — il refuse d'effacer
+   ce qu'un autre outil y a posé depuis (voix, reliefs, démonstrations…) et le
+   nomme (24/12/2026). Un nouveau générateur de pages l'appelle aussi.
 3. **Avant livraison** : rebaser sur le main du jour, RE-régénérer, tester,
    commiter. Une PR = un lot, fusion rapide, branche supprimée.
 4. **Main est protégé** : tout passe par PR + contrôle `perimetre` vert.

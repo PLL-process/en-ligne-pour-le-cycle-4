@@ -62,8 +62,8 @@ t("source changée : le nouveau texte arrive", "suffisent." in apres and "Une <a
 t("source changée : l'infobulle du sigle passe dans le nouveau bloc", '<abbr class="sigle" title="diode"' in apres, apres)
 t("source changée : la voix, les réponses et les reliefs à reposer sont nommés, avec leur outil",
   len(I.PERDU) == 1 and I.PERDU[0][0] == "essai" and len(I.PERDU[0][1]) == 3
-  and "boutons 🔊 : 1" in I.PERDU[0][1][0] and "réponses justifiées : 1" in I.PERDU[0][1][1]
-  and "mots en relief : 2" in I.PERDU[0][1][2], I.PERDU)
+  and "boutons 🔊 : 1" in I.PERDU[0][1][0] and "mots en relief : 2" in I.PERDU[0][1][1]
+  and "réponses justifiées : 1" in I.PERDU[0][1][2], I.PERDU)
 
 # un mot changé dans une phrase déjà habillée se voit : l'habillage ne cache pas un vrai retard
 t("un mot de la source qui change n'est jamais pris pour de l'habillage",
@@ -104,6 +104,9 @@ with tempfile.TemporaryDirectory() as tmp:
       r and "boutons 🔊 : 1" in dit and "mots en relief : 1" in dit and "voix_consignes/poser.py" in dit, dit)
     r, dit = refus(p, "<p>Lis.</p>", forcer=True)
     t("forcée, elle s'écrit, et l'outil dit quoi reposer", not r and "à reposer maintenant" in dit, dit)
+    p.write_text("<!-- transfert t1 v1 début --><section>x</section><!-- transfert t1 v1 fin -->", encoding="utf-8")
+    r, dit = refus(p, "<section>y</section>")
+    t("un bloc posé entre deux marqueurs compte, quel que soit l'outil", r and "bloc « transfert t1 » : 1" in dit, dit)
     t("rien à perdre : pas un mot", refus(p, p.read_text(encoding="utf-8") + "<p>b</p>") == (False, ""))
 
 # ── le dépôt : chaque page qui porte une incrustation est à jour ─────────────────────────
