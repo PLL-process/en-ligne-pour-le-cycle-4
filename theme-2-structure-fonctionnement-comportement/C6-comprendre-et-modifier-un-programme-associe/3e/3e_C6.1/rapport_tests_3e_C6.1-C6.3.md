@@ -303,3 +303,14 @@ avant et après, vérifiée par `_outils/relief/proposer_relief.py`).
   barres, fermée par « Suivant » ; mots cachés (« 1 mot retrouvé sur 2 ») ; aucune erreur de script ; 390 px de large.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+### 24/12/2026, suite — deux vraies définitions, et la définition au survol (demandes de Pascal)
+
+Pascal, 24/12 : « écris une vraie définition » ; « sa définition en survol à la souris ».
+- `vocabulaire_3e_C6.1.json` : « valeur frontière » (séance 1) et « non-régression » (séance 3) reçoivent une définition
+  propre (`"definition_propre": true` : l'« à retenir » du QCM reste, plus bas dans le lexique). Lexique régénéré.
+- La séquence : « valeurs frontières » (deux « À retenir ») et « non-régression » deviennent des notions ; 15 notions en tout.
+- Bloc du relief en version 2 : la définition s'ouvre aussi au survol de la souris.
+- `controle_relief.py --strict` : 38 reliefs, aucun écart ; poseurs à jour (voix, hors-ligne, mode mission, trois lignes) ;
+  bancs du lot 60 / 60, 56 contrôles, 34 / 34 ; à la souris (1 280 px) : ouverte au survol, fermée en s'éloignant, gardée
+  après un clic ; au doigt (390 px) et en mode mission : comme avant ; 0 erreur de script.
