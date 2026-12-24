@@ -106,6 +106,10 @@ LIMITE_DE_NEGATION = re.compile(r"\s+(tous|toutes|tout|toujours|forcément|force
 #: un mot du lexique pris dans une locution n'est pas la notion : « un interacteur n'a pas BESOIN d'être visible »
 #: (5e_C2.1, relevé à la relecture de la vague du 24/12/2026), « au besoin », « si besoin ». Clé : le mot du lexique ;
 #: valeur : ce qui le précède dans la phrase quand il n'est pas la notion
+# Les formes se comparent sans accent : « programmés » se lit comme « programmes ». Un participe n'est la notion que si
+# le mot du vocabulaire est lui-même un participe (« galvanisé »), un nom en -é (« sécurité ») ou un verbe (« justifier »).
+PARTICIPE = re.compile(r"ée?s?$")
+PARTICIPE_OU_VERBE = re.compile(r"(ée?s?|er)$")          # seul un verbe en -er donne un participe en -é
 LOCUTIONS = {"besoin": re.compile(
     r"(?:(?<![\wÀ-ÿ])(?:avoir|ai|as|a|avons|avez|ont|avais|avait|avaient|aura|auront|eu|ayant)\s+"
     r"(?:(?:pas|plus|jamais|vraiment|toujours|encore|aussi|souvent|donc)\s+)*"
@@ -383,6 +387,9 @@ def lire(source, index=None):
                 mot, d, f, k = trouve
                 if brut[max(0, d - 1):d] == "_" or brut[f:f + 1] == "_":
                     i += k          # « batterie_pct » : un nom de colonne ou de variable, pas le mot « batterie » (5e_C4.1, 24/12/2026)
+                    continue
+                if PARTICIPE.search(brut[d:f].lower()) and not PARTICIPE_OU_VERBE.search(mot.lower()):
+                    i += k          # « les objets programmés » : le participe, pas la notion « programme » (5e_C6.1, 24/12/2026)
                     continue
                 locution = LOCUTIONS.get(mot.lower())
                 if locution and locution.search(brut[:d]):
