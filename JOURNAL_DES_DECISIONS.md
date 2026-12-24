@@ -48648,3 +48648,44 @@ lit. Le skill dit maintenant de mesurer le contraste sur chaque page reposée.
 sur un autre écran en mode mission). Rejoué sur les 35 pages à mots cachés, écran par écran : chaque encadré a son bouton
 sur le même écran, et le clic cache bien les mots. Le cas vu sur 5e_C3.1 y est contourné par un bloc « retenir-boite » ;
 je ne déplace pas le bouton sans cas qui échoue.
+
+### 24/12/2026 — Claude : les quatorze vocabulaires du thème 2, leurs lexiques et leurs notions en relief (n°398, en essai)
+
+**Ce que Pascal a écrit**, le 24/12 à 09 h 15 : « La suite : commence par les vocabulaires du thème 2, puis le tri des gras ».
+
+**Ce qui est fait.** Les 17 séquences du thème 2 ont un vocabulaire ; 14 n'en avaient pas. 413 mots écrits, rangés par
+séance ; chaque lexique régénéré ; 153 notions posées dans les pages par `vague --completer`, chacune relue dans sa phrase
+avec la définition qui s'ouvre. Une séquence par PR : le lampadaire de 5e (#1645 à #1647), le jardin de 4e (#1648 à #1651),
+la station de 3e (#1655 à #1658), le Book Train (#1659), les deux séquences de réseau (#1660, #1661).
+
+**Décisions prises sur la carte blanche du 05/12/2026**, et leurs raisons :
+- **Par famille d'objet** : un mot garde la même définition d'une séquence à l'autre du même objet.
+- **La page d'abord** : si la séquence explique déjà le mot (liste « Les mots de cet exercice », glose entre parenthèses,
+  encadré « À retenir »), le lexique dit la même chose. Deux vérités pour un mot, c'est pire qu'aucune.
+- **Une définition reprise cite le vocabulaire d'où elle vient**, et la source de celui-ci. Aucun dictionnaire n'est cité
+  sans passer par le lot qui l'a ouvert.
+- **L'exemple d'une autre séquence ne se recopie pas** : un « Ici, … » n'entre que vérifié dans la page du lot.
+- **Rangement** : « Avant de commencer » si l'élève lit le mot dans la situation, la problématique, ses hypothèses ou le
+  rappel ; sinon la première séance où il le lit. Un mot lu seulement dans le référentiel replié, un tableau d'outils ou
+  une aide à trous n'entre pas : l'élève ne le lit pas comme un mot à comprendre.
+- **Un relief de trop se retire** : deux notions posées par la vague ont été retirées à la main (un mot du vocabulaire
+  dans un encadré qui parle de la disposition du schéma, 5e_C4.1 ; un seul de quatre mots parallèles d'une consigne, 3e_C4.3).
+
+**Ce que j'ai dû corriger en route, et qui est dit dans les entrées du jour** : l'outil (un identifiant, un participe, une
+définition corrigée qui ne suivait pas dans la page) ; une définition (« analogique », 4e_C6.2, #1652) ; et le contraste
+de la fiche et des boutons du relief sur douze pages (#1654).
+
+**Preuves sur `main`, ce jour** : `generer_lexique.py` sans refus et `controle_lexique_a_jour.py` à jour pour les 14 lots ;
+`controle_definition_circulaire.py --strict` : aucune définition circulaire ; `controle_relief.py --strict` sur les trois
+thèmes : 426 pages, 57 en relief, 1 001 reliefs, aucun écart ; bloc et définitions à jour partout (413 définitions ouvertes
+dans les pages, aucun écart avec les vocabulaires) ; pour chaque lot, contrôles, bancs et essai au doigt rejoués.
+
+**La fusion automatique corrigée (#1636) a servi pour de bon** : les 14 PR de thème ont été fusionnées par le flux, la
+première (#1645) lue dans son journal d'exécution. Aucune fusion n'a été refusée : le chemin des réessais n'a toujours
+pas été vu en vrai.
+
+**Non fait.** Les mots de consigne sans définition sur le site (comparer, identifier, décrire, relever) : il leur faut une
+source consultée. L'accord mot pour mot des synthèses avec ces vocabulaires (`lexique-sequence`, point 6). **Le tri des
+gras d'insistance n'est pas commencé** : 13 195 gras sans code dans le fil du texte des pages, à reprendre séquence par
+séquence. Relevé sans y toucher : `lexique_3e_C7.7.html` (thème 3) n'est plus ce que le générateur écrit.
+**Non vérifié** : un vrai téléphone, Safari, un lecteur d'écran, l'effet en classe.
