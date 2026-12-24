@@ -9,7 +9,7 @@
 un film sans `temps.json` n'est pas encore posé. Facultatifs dans `film.json` :
 - `"page"` peut être une liste (le même film dans plusieurs pages) ; `"lot"` dit alors dans quel dossier vivent ses fichiers ;
 - `"titre_volet"`, `"vignette"` (le moment, compté depuis 0, dont l'image illustre le volet : plusieurs films d'une page doivent se distinguer), `"ouvert"`,
-  `"groupe"` (plusieurs films dans une page : un seul volet ouvert à la fois), `"suite"` (pas le premier de la page) ;
+  `"groupe"` (plusieurs films dans une page : un seul volet ouvert à la fois), `"suite"` (true : pas le premier de la page ; ou la liste des pages où un autre film charge déjà le lecteur commun) ;
 - `"legende"`, `"rond"`, `"jumeau"` : la liste des numéros, ce que montre la loupe, le même film en 2D, quand la page ne les porte pas déjà ;
 - `"chaine"` : un schéma qui se construit avec le film : `"svg"` (dessiné par un générateur, chaque morceau porte `data-id`), `"nom"`, `"legende"`, `"scenes"` = [[phrase, secondes après son début, [morceaux]], …] ;
 - dans `question` : `"arret": [phrase, "a" ou "b", secondes]` cale l'arrêt sur un geste ; sans `"c"` (les réponses), l'élève répond dans son cahier.
@@ -23,7 +23,7 @@ e = html.escape
 # Ce qui vient d'ailleurs dans l'image : le mot du code → ce qu'il désigne (liens, auteurs, licences : SOURCES_MEDIAS.md de ce dossier)
 EMPRUNTS = [("colorful_studio_1k", "lieu « Colorful Studio »"), ("large_corridor_1k", "lieu « Large Corridor »"), ("the_sky_is_on_fire_2k", "ciel « The Sky Is On Fire »"), ("abandoned_tank_farm_02_2k", "lieu « Abandoned Tank Farm 02 »"),
             ("moonless_golf_1k", "nuit « Moonless Golf »"), ("apartment.exr", "lieu « Lebombo »"), ("WoodFloor041", "parquet « Wood Floor 041 »"), ("Wood027_2K", "bois « Wood 027 »"), (r"mat\.bois\(", "bois « Wood 027 »"),
-            (r'"nom": "stone"', "sol « Marble 012 »"), (r'"nom": "paving"', "pavés « Paving Stones 070 »"), (r'"nom": "grass"|\'herbe\'', "herbe « Grass 004 »"), ("sandstone_cracks_2k", "terre « Sandstone Cracks »"), (r"'carton'|mat\.carton\(", "carton « Paper 001 »"),
+            (r'"nom": "stone"', "sol « Marble 012 »"), (r'"nom": "paving"', "pavés « Paving Stones 070 »"), (r'"nom": "grass"|\'herbe\'', "herbe « Grass 004 »"), ("sandstone_cracks_2k", "terre « Sandstone Cracks »"), (r"'beton'", "béton « Sandstone Cracks »"), (r"'carton'|mat\.carton\(", "carton « Paper 001 »"),
             ("chair.shell-stacking", "chaise « School Chair 01 »"), ("shelf.steel-frame", "étagère « Steel Frame Shelves 02 »"), ("table.coffee-industrial", "table « Industrial Coffee Table »"), ("plant.floor-02", "plante « Potted Plant 02 »"), ("plant.floor-tall", "plante « Potted Plant 01 »")]
 PERSONNE = re.compile(r"personne\('\w+'")
 
@@ -103,15 +103,15 @@ def schema(lot, s):
 def bloc(dossier, s, page):
     T = json.loads((dossier / "temps.json").read_text(encoding="utf-8")); lot, N = noms(s); ici = (RACINE / page).parent; vers = lambda d: os.path.relpath(d, ici).replace(os.sep, "/"); com = vers(RACINE / "_ressources-communes/film3d")
     if ici != lot: N = {k: vers(lot) + "/" + v for k, v in N.items()}
-    M = moments(s, T); n = len(M); sec = round(T["video"]); i = s["id"]
+    M = moments(s, T); n = len(M); sec = round(T["video"]); i = s["id"]; suite = page in s["suite"] if isinstance(s.get("suite"), list) else s.get("suite")
     vue = lambda k: '<span class="f3d-vue"><img data-loupe="non" src="%s" alt="" width="%d" height="211" loading="lazy" style="transform:translateX(-%s%%)"></span>' % (N["bande"], 300 * n, ("%.4f" % (100 * k / n)).rstrip("0").rstrip("."))
-    L = [DEBUT] + ([] if s.get("suite") else ['<link rel="stylesheet" href="%s/film3d.css">' % com]) + ['<details class="o3d-film f3d-volet" id="%s-film-volet"%s%s>' % (i, ' name="%s"' % s["groupe"] if s.get("groupe") else "", " open" if s.get("ouvert") else ""),
+    L = [DEBUT] + ([] if suite else ['<link rel="stylesheet" href="%s/film3d.css">' % com]) + ['<details class="o3d-film f3d-volet" id="%s-film-volet"%s%s>' % (i, ' name="%s"' % s["groupe"] if s.get("groupe") else "", " open" if s.get("ouvert") else ""),
          '  <summary>%s<span>🎬 %s <small>Film en 3D, %d secondes, avec la voix.</small></span></summary>' % (vue(s.get("vignette", 0)), e(s.get("titre_volet", "Comment ça marche ?")), sec), '  <div class="f3d%s"><div class="f3d-grille">' % (" f3d-avec-chaine" if s.get("chaine") else ""), '  <figure class="o3d-film-ecran f3d-ecran">',
          '    <video id="%s-film" controls playsinline preload="none" width="1200" height="844" poster="%s"' % (i, N["affiche"]), '      aria-label="%s">' % e("Film en 3D de %d secondes, avec la voix : %s. À la fin, toutes les pièces sont nommées." % (sec, s["resume"])),
          '      <source src="%s" type="video/webm">' % N["webm"], '      <source src="%s" type="video/mp4">' % N["mp4"], '      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,%s" srclang="fr" label="Français" default>' % base64.b64encode(vtt(T).encode("utf-8")).decode("ascii"), "    </video>", "  </figure>",
          '  <div class="f3d-sous" hidden>', '    <p class="f3d-texte" lang="fr"></p>', '    <div class="f3d-cote">', '    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s\'arrête.</p>', '    <ul class="f3d-bande">']
     for k, (t, a, b) in enumerate(M): L.append('      <li><button type="button" data-de="%s" data-a="%s">%s<b>%s</b></button></li>' % (a, b, vue(k), e(t)))
-    L += ["    </ul>", '    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>', "    </div>"] + (['    <p class="f3d-note">ℹ️ %s</p>' % e(s["note"])] if s.get("note") else []) + ['    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>', "  </div>", *schema(lot, s), '  <script type="application/json" class="f3d-donnees">%s</script>' % json.dumps(donnees(s, T), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), *(["  </div>", *nombres(s), "  </div>"] if nombres(s) else ["  </div></div>"]), "</details>"] + ([] if s.get("suite") else ['<script src="%s/film3d.js" defer></script>' % com]) + [FIN]
+    L += ["    </ul>", '    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>', "    </div>"] + (['    <p class="f3d-note">ℹ️ %s</p>' % e(s["note"])] if s.get("note") else []) + ['    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>', "  </div>", *schema(lot, s), '  <script type="application/json" class="f3d-donnees">%s</script>' % json.dumps(donnees(s, T), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), *(["  </div>", *nombres(s), "  </div>"] if nombres(s) else ["  </div></div>"]), "</details>"] + ([] if suite else ['<script src="%s/film3d.js" defer></script>' % com]) + [FIN]
     return "\n".join(L)
 
 

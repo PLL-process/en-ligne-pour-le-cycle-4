@@ -63,7 +63,8 @@ class Banc:
         self.t("banc commun des films : " + derniere, r.returncode == 0, "\n".join(l for l in r.stdout.splitlines() if "✘" in l) or r.stderr[:600])
 
     def dans_la_page(self, pages_a4, au_papier="caché", activite=None, montre_au_papier=None):
-        """pages_a4 : le nombre de pages imprimées avant le film, à ne pas dépasser ; montre_au_papier : ce qui reste alors visible du bloc (sélecteur)"""
+        """pages_a4 : le nombre de pages imprimées avant le film, à ne pas dépasser ; au_papier : « caché », « montré » (`montre_au_papier` dit alors
+        quel morceau reste, un sélecteur) ou None (le bloc est dans une séance fermée)"""
         volet = "#%s-film-volet" % self.ids[0]
 
         def films(d):
@@ -93,7 +94,9 @@ class Banc:
                     p.emulate_media(media="print")
                     p.wait_for_timeout(400)
                     affiche = p.evaluate("(b) => getComputedStyle(document.getElementById(b)).display", self.bloc)
-                    if au_papier == "caché":
+                    if au_papier is None:
+                        pass                                  # le bloc est dans une séance fermée : le papier ne la montre pas
+                    elif au_papier == "caché":
                         self.t("à l'impression : le bloc est caché", affiche == "none", affiche)
                     else:
                         reste = p.evaluate("""([b, s]) => { const z = document.getElementById(b), r = [...z.querySelectorAll(s)];
