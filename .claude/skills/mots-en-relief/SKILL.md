@@ -160,6 +160,8 @@ ambiguïté — donc, car, parce que, « Sinon, » (l) ; les mots cachés ; la l
 - **Sans vocabulaire, pas de notion** : la séquence reçoit ses consignes, ses vigilances et ses liens ; les notions
   viennent après `lexique-sequence`.
 - **Elle ne repasse pas sur une page triée à la main** (une page qui porte déjà un relief).
+- **Quand le vocabulaire d'un lot arrive après la vague** (`lexique-sequence`) : `… vague <page> --completer` ajoute les
+  notions, et elles seules. Les reliefs déjà posés et la légende ne bougent pas ; les repères et le contrôle s'appliquent.
 - **Le mot qui limite une négation entre dans le relief** : « ne correspondent pas **tous** », « n'est pas **toujours** ».
   Marquer « ne … pas » seul dirait le contraire de la phrase. Au-delà de quatre mots, rien n'est posé : cela se juge.
 - **Un encadré « retenir » qui parle de la page** (« Le sélecteur en haut de page masque seulement ce qui ne te concerne

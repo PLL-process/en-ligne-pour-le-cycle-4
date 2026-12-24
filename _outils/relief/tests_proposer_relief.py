@@ -298,7 +298,7 @@ def pr_voc_avec(entree):
     return VOC + [entree]
 
 
-def vaguer(corps, voc=None):
+def vaguer(corps, voc=None, options=()):
     """Joue une vague sur une page écrite dans un dossier temporaire : (code, page écrite, sortie)."""
     with tempfile.TemporaryDirectory() as d:
         chemin = os.path.join(d, "sequence_banc.html")
@@ -308,7 +308,7 @@ def vaguer(corps, voc=None):
             json.dump(voc or VOC, h)
         sortie = io.StringIO()
         with redirect_stdout(sortie), redirect_stderr(sortie):
-            code = pr.main(["vague", chemin])
+            code = pr.main(["vague", chemin] + list(options))
         with open(chemin, encoding="utf-8") as h:
             return code, h.read(), sortie.getvalue()
 
@@ -387,6 +387,22 @@ def vague_ne_prend_pas_une_locution_pour_la_notion():
     assert 'exprime le <b data-relief="n" data-def="Ce qui manque à quelqu\'un.">besoin</b> en trois' in apres or \
            'exprime le <b data-relief="n" data-def="Ce qui manque à quelqu&#x27;un.">besoin</b> en trois' in apres, "la notion, elle, est marquée"
     assert apres.split("</head>")[1].count('data-relief="n"') == 1
+
+
+@cas
+def vague_complete_une_page_deja_reprise_quand_son_vocabulaire_arrive():
+    # 24/12/2026 : 24 séquences reprises sans vocabulaire ; leurs notions viennent après lexique-sequence
+    corps = (CARTE + '\n<div data-relief-legende></div>\n<div class="consigne"><b>Consigne :</b> <b data-relief="c">compare</b> les deux montages.</div>\n'
+             '<div class="retenir"><b>À retenir :</b> le capteur mesure, donc la carte décide. Il n\'agit pas sur le moteur.</div>')
+    code, apres, sortie = vaguer(corps)
+    assert code == 0 and "déjà reprise" in sortie and 'data-relief="n"' not in apres.split("</head>")[-1], "sans l'option, la vague ne repasse pas"
+    code, apres, sortie = vaguer(corps, options=["--completer"])
+    corps_ecrit = apres.split("</head>")[1]
+    assert code == 0, sortie
+    assert 'le <b data-relief="n" data-def="Il mesure une grandeur.">capteur</b> mesure, donc la carte' in corps_ecrit, "la notion est ajoutée"
+    assert 'data-relief="l"' not in corps_ecrit and 'data-relief="v"' not in corps_ecrit, "et elle seule : ni lien ni vigilance"
+    assert corps_ecrit.count('<b data-relief="c">compare</b>') == 1 and corps_ecrit.count("data-relief-legende") == 1, "ce qui était posé ne bouge pas"
+    assert pr.texte_nu(corps_ecrit) == pr.texte_nu(page(corps).split("</head>")[1])
 
 
 @cas

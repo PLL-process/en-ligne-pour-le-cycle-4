@@ -945,14 +945,24 @@ def geste_vague(args):
     with open(page, encoding="utf-8") as f:
         source0 = f.read()
     if re.search(r"\bdata-relief\s*=\s*[\"'][nlvc][\"']", re.sub(r"<script\b.*?</script\s*>|<style\b.*?</style\s*>|<!--.*?-->", "", source0, flags=re.S)):
-        print("%s : déjà reprise (elle porte des reliefs) — une vague ne repasse pas sur une page triée à la main." % os.path.basename(page))
-        return 0
+        if not getattr(args, "completer", False):
+            print("%s : déjà reprise (elle porte des reliefs) — une vague ne repasse pas sur une page triée à la main." % os.path.basename(page))
+            return 0
+        deja_reprise = True
+    else:
+        deja_reprise = False
     index, fichiers = vocabulaire_pour(page, args.vocabulaire)
     avant = mesurer_html(source0)
     deja = {(e["regle"], e["message"]) for e in avant["ecarts"]}
     r = lire(source0, index)
     choisis = choisir(r, index)
     legende = ligne_de_la_legende(source0)
+    if deja_reprise:
+        # --completer : le vocabulaire du lot vient d'être écrit (lexique-sequence). On ajoute les notions, et elles seules ;
+        # les reliefs déjà posés ne bougent pas, la légende non plus.
+        choisis = [c for c in choisis if c["code"] == "n"]
+        if "data-relief-legende" in source0:
+            legende = 0
     ecartes, essais, neufs, sans_cache = [], 0, [], set()
     while True:
         essais += 1
@@ -1067,6 +1077,8 @@ def main(argv=None):
     w.add_argument("page")
     w.add_argument("--vocabulaire", action="append")
     w.add_argument("--json", help="écrire le bilan de la page")
+    w.add_argument("--completer", action="store_true",
+                   help="sur une page déjà reprise : ajouter les notions d'un vocabulaire neuf, et elles seules")
     args = ap.parse_args(argv)
     if not args.geste:
         ap.print_help(sys.stderr)
