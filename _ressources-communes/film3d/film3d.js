@@ -127,7 +127,14 @@
     /* ── un lien direct vers le film l'ouvre (n°359) ── */
     var volet = boite.closest("details");
     function parLien() { if (volet && location.hash === "#" + volet.id && !volet.open) { volet.open = true; volet.scrollIntoView({ block: "start" }); } }
-    parLien(); window.addEventListener("hashchange", parLien);
+    /* en mode mission, une barre reste en haut : le film visé par le lien se pose dessous, pas derrière */
+    function sousLaBarre() {
+      var but = location.hash.length > 1 && D.getElementById(location.hash.slice(1)), t = D.querySelector(".ms-tete"); if (!but || !(but === volet || but.contains(boite)) || !t || !t.getClientRects().length) return;
+      var b = t.getBoundingClientRect().bottom, y = but.getBoundingClientRect().top; if (y < b) window.scrollBy(0, y - b - 10);
+    }
+    function plusTard() { [80, 600].forEach(function (ms) { setTimeout(sousLaBarre, ms); }); }
+    if (D.readyState === "complete") plusTard(); else window.addEventListener("load", plusTard);
+    parLien(); window.addEventListener("hashchange", function () { parLien(); plusTard(); });
   }
 
   function tout() { [].forEach.call(D.querySelectorAll(".f3d"), monter); }

@@ -48199,3 +48199,19 @@ La vérification réelle du repli CAO a montré une seule pointe de flèche à l
 **Ce qui ne bouge pas.** Les phrases, la voix SIWIS, les nombres, la prédiction, le moteur commun.
 
 **Contrôle.** Bancs du lot 42 / 42 et 34 / 34 ; lecteur commun ✅ ; `controle_schemas` 0 ✘. Le trajet orange est dit « possible » : ce n'est pas la carte d'un câble. Non vérifié : l'effet sur des élèves, Safari, un vrai téléphone.
+
+### 24/12/2026 — Claude : « Voyage dans la borne », l'exemple qui ouvre la séance des deux chaînes (4e, Book Train)
+
+**La demande.** Pascal, 23/12, à propos de la borne de Hangzhou (4e C2.1) : fallait-il y parler du lecteur, de la carte, des signaux, « en gros le parcours de la chaîne d'énergie mais aussi celui de la chaîne d'information » ? Le programme place ces notions en C4.1, C4.2 et C4.4 ; Pascal : « il aurait fallu en faire une animation ». D'où un film à sa place : le début de la séance 2 du Book Train, avec un simple lien depuis la page de Hangzhou.
+
+**Le film (68 s).** On entre dans la borne. L'information d'abord, en bleu (voix de Victoria) : la carte sans pile, son numéro écrit avec des 0 et des 1, la carte de commande qui le cherche, l'ordre jusqu'au relais. Puis l'énergie, en orange (voix de Nicolas) : le réseau, l'alimentation, le relais ouvert, la bobine qui attire la lame, le moteur, le pignon et la crémaillère. Il s'arrête une fois : « D'où vient l'énergie qui va soulever la tige ? »
+
+**Le schéma.** Sous l'image, les deux chaînes se construisent bloc par bloc, au moment où la voix en parle ; toucher un bloc rejoue ce moment. L'information en haut, l'énergie en bas, de gauche à droite sur tous les écrans (n°310, n°376). À l'arrêt, le schéma ne montre pas l'énergie : il ne souffle pas la réponse.
+
+**Pourquoi dire « électrique » et « cinétique » avant l'activité 2.1, qui les demande.** C'est un exemple résolu sur un autre objet : l'élève voit la démarche, puis il cherche les énergies du Book Train lui-même. La consigne de la page le dit.
+
+**Ce qui a été relu.** Le registre des preuves (`_outils/film_3d/films/borne_velo/preuves.md`) et deux passages d'un relecteur qui n'avait pas fait le film : une erreur bloquante corrigée (l'énergie avançait dans un circuit ouvert), quatre défauts majeurs, neuf mineurs.
+
+**Ce que ce film a appris à la fabrique.** Un flou de bougé qui traversait une coupe (une image illisible) : corrigé dans `pont.js`, réparé par `assembler.py`. Des étiquettes fantômes : `pont.mjs` redessine et compare. Toucher un bloc du schéma ouvrait la loupe : vu par le banc. Les voix neuves des consignes laissent maintenant une seconde après chaque phrase (référence de Pascal, 23/12, 17 h 42).
+
+**Durées.** Séance 2 : 45 → 50 min ; total 189 → 194 min pour 220. **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.
