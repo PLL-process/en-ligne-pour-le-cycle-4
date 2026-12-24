@@ -48737,4 +48737,6 @@ définitions à jour, lexique à jour, contrôles et bancs du lot rejoués, essa
 
 **Retiré.** Les huit anciens générateurs Blender et les affiches `.png`, remplacés ; ils restent dans l'historique git. La source d'un objet est maintenant `_outils/objet3d/objets/<nom>/objet.js`.
 
+**Un contrôle corrigé.** `controle_film_reperes.py` refusait dix-neuf numéros bien placés (dix-huit étaient déjà en ligne, sur la station) : il ne voyait plus une pastille touchée par un trait blanc ou posée devant une porte blanche. Il regarde maintenant à l'endroit même ; son banc, `tests_controle_film_reperes.py`, vérifie aussi qu'il refuse encore un numéro décalé.
+
 **Vérifié.** Les neuf bancs, dans les vraies pages, à 1 280 et 390 px : jardin 68/68, station 68/68, lampadaire 78/78, composants 80/80, robot 68/68, Hangzhou 78/78, Pékin 78/78, vélo-cargo 70/70, presse-papier 89/89. **Pas vérifié** : une vraie carte graphique, les postes du collège, un vrai téléphone, Firefox, Safari, l'effet sur des élèves.

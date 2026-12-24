@@ -52,6 +52,31 @@ def pastilles_o3d(chemin):
     return out
 
 
+def disque(chemin, x, y, ecart=12):
+    """Vrai si (x, y) tombe, à `ecart` px près, au centre d'une pastille : un disque clair, qui porte son chiffre, fermé par un anneau
+    sombre. Se lit sur place (24/12/2026) : un trait blanc qui part de la pastille, ou une porte blanche derrière elle, la cachait à la
+    recherche par taches ; dix-neuf repères justes étaient refusés."""
+    a = np.asarray(Image.open(chemin).convert("RGB")).astype(int)
+    H, W = a.shape[:2]
+    clair, sombre = a.min(2) > 200, a.sum(2) < 300
+    angles = np.linspace(0, 2 * np.pi, 72, endpoint=False)
+    cos, sin = np.cos(angles), np.sin(angles)
+
+    def part(masque, cx, cy, r):
+        xs, ys = np.rint(cx + r * cos).astype(int), np.rint(cy + r * sin).astype(int)
+        dedans = (xs >= 0) & (xs < W) & (ys >= 0) & (ys < H)
+        return masque[ys[dedans], xs[dedans]].mean() if dedans.sum() > 40 else 0.0
+
+    for dx in range(-ecart, ecart + 1, 2):
+        for dy in range(-ecart, ecart + 1, 2):
+            if dx * dx + dy * dy > ecart * ecart:
+                continue
+            for r in range(9, 52):
+                if part(clair, x + dx, y + dy, 0.86 * r) >= 0.9 and max(part(sombre, x + dx, y + dy, r + k) for k in (1, 2, 3)) >= 0.75:
+                    return True
+    return False
+
+
 def main(argv):
     if not argv:
         print(__doc__)
