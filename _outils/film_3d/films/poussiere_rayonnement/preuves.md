@@ -47,8 +47,9 @@ Film posé en : 5e_C1.1 (activité 1).
 12. Dernière image : 1 la source scellée, 2 la bande de papier filtre, 3 le dépôt de poussière (la dernière tache, sortie de la tête), 4 le compteur.
 13. Aucun nombre à l'écran ; ni durée, ni prix ; ni « radioactif », ni les mots que l'activité demande. Personne ne touche la source, rien ne parle de danger.
 
-## La relecture indépendante
+## Relecture indépendante (24/12/2026)
 
-| Date | Relecteur | Verdict | Ce qui a changé |
-|---|---|---|---|
-| | | | |
+Par un relecteur qui n'a pas fait le film (planche, code, page, registre). **Aucune erreur bloquante, aucune phrase à changer.** Corrigé ensuite :
+- le titre « Moins de rayonnement » dans la bande d'images était la réponse à la question : il dit maintenant « Le compteur mesure », et sa vignette ne montre plus la barre ;
+- la note dit que la tache aussi est très grossie (en vrai, un rond gris sans épaisseur visible : environ 0,1 µm, calculé avec les nombres de ce registre), et que « tache » et « dépôt » désignent la même chose ;
+- la barre « rayonnement reçu » reste une demi-seconde de plus au trait « papier propre ».

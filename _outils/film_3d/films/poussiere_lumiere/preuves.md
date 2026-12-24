@@ -26,7 +26,10 @@ Film à poser en : 5e_C1.1, activité 1 (appareil P1).
 7. Moins de trois éclats par seconde, et petits : pas de clignotement gênant.
 8. Jamais deux grains à la fois dans le faisceau (vérifié image par image). Dernière image : aucun grain dedans, les quatre numéros de la page, caméra immobile.
 
-## La relecture indépendante
+## Relecture indépendante (24/12/2026)
 
-| Date | Relecteur | Verdict | Ce qui a changé |
-|---|---|---|---|
+Par un relecteur qui n'a pas fait le film (planche, code, page, registre). **Aucune erreur bloquante, aucune phrase à changer.** Corrigé ensuite :
+- le capteur brillait en cyan quand on le nommait, et des tirets couraient du capteur vers le faisceau : l'élève aurait cru qu'il éclaire. Il ne brille plus que lorsqu'il reçoit un éclat ; les tirets sont blancs et immobiles ;
+- la note distingue les grains du rayon de soleil (qu'on voit) des poussières fines (bien plus petites), et dit pourquoi le tracé et le nombre diffèrent ;
+- la vignette « Un grain arrive » montrait déjà l'éclat : elle montre maintenant le grain au-dessus du faisceau ;
+- « le même grain » accompagne le rond pointillé ; l'étiquette du faisceau pointe le faisceau, plus le tube noir ; les noms en minuscules, comme dans la page.
