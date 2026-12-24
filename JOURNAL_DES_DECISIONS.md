@@ -48179,3 +48179,13 @@ La vérification réelle du repli CAO a montré une seule pointe de flèche à l
 **Livrables/qualité.** G0 question centrale ; G1 preuves ; G2 scénario et parcours ; G3 storyboard/prototype ; G4 audit et contrôle réel ; G5 publication autorisée et erratum. La note scientifique reste ≥30/35, total ≥85/100 et défauts bloquants/majeurs résolus avec preuve ; le score ne permet jamais une dispense. Schéma JSON et script gate_check.py de contrôle local (aucune publication automatique). Le script vérifie les champs et seuils, pas la vérité des sources ni la réalisation des tests ; une relecture indépendante demeure nécessaire.
 
 **Banc vérifié.** 7/7 validateurs de format Agent Skills ; noms, routage des six spécialistes, portes G0–G5, références locales et exemple JSON vérifiés. 21 tests unitaires du verrou avec cas fictifs ; deux cas rouges corrigés (dérogation à une erreur scientifique majeure ou droit bloquant par statut NON_PERTINENT). Le rapport fictif conforme passe, les cas scientifiques majeurs, droits, preuves manquantes, voix/credits non approuvés et réserves bloquent. Aucun film produit ni audit réel de film revendiqué ; aucune séquence, voix, média, source de film, moteur ou skill préexistant modifié. PR transversale pour fusion manuelle conformément à la n°5.
+
+### 23/12/2026 — Claude : deux animations de Shenzhen redessinées (5e C2.1, carte blanche de Pascal)
+
+**Pourquoi.** Pascal, 23/12 : des animations à « améliorer de beaucoup » ; « il faudrait absolument montrer comment l'objet fonctionne ». La pluie tenait en une goutte et un rectangle bleu ; l'angle, en deux carrés et un point jaune : la phrase disait tout, l'image n'expliquait rien.
+
+**Après.** *La pluie* : une averse tombe sur les deux bornes, le lecteur est en coupe ; sur la tête plate l'eau monte, passe par le joint, le témoin devient rouge ; sur la tête inclinée elle glisse et tombe au sol, le témoin reste vert. *L'angle* : la borne est coupée, le bras arrive, l'image se rapproche du contact ; avec la même force, la peau s'enfonce sur un point ou épouse l'arrondi (un sommet, contre un arc calculé). La moitié dont la phrase ne parle pas s'efface.
+
+**Ce qui ne bouge pas.** Les phrases, la voix SIWIS, les étapes, la prédiction, le moteur commun. Les dessins sortent d'un script (`dessiner.py`), jamais retouchés à la main. Chaque mouvement joue un nombre fini de fois ; sous « moins de mouvement », l'étape montre son image finale.
+
+**Contrôle.** Bancs du lot 158 / 158 et 34 / 34 ; lecteur commun ✅ ; `controle_schemas` 0 ✘. Non vérifié : l'effet sur des élèves, Safari, un vrai téléphone.
