@@ -1769,7 +1769,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <h1>📌 Synthèse élève — Dépanner le lampadaire</h1>
 <p class="pb">Observer la panne, réparer selon le protocole, refabriquer la pièce à l'atelier.</p>
 <div class="badges ligne-comp"><span class="badge niveau">Niveau 5e</span> <span title="Programme 2024 — 5e_C5.1 : Repérer visuellement une pièce défectueuse." class="badge code">5e_C5.1</span> <span title="Programme 2024 — 5e_C5.2 : Réaliser une réparation en suivant un protocole fourni." class="badge code">5e_C5.2</span> <span title="Programme 2024 — 5e_C5.3 : Découvrir les procédés de réalisation présents dans un atelier de fabrication collaboratif." class="badge code">5e_C5.3</span></div>
-<div class="toolbar"><button class="btn" onclick="window.print()">🖨 Imprimer (2 pages A4)</button></div>
+<div class="toolbar"><button class="btn" onclick="window.print()">🖨 Imprimer (2 pages A4)</button><p class="mr-barre" aria-live="polite"></p></div>
 
 <!-- ══ La carte « Ce que je dois retenir » (règle d'or n°316) ══ -->
 <section class="carte" aria-labelledby="carte-titre">
@@ -1804,6 +1804,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <a href="#partie-7"><span class="q">🎯 7. Quelle est la démarche complète&nbsp;?</span>
       <span class="r">Cinq étapes pour tous les objets&nbsp;; la dernière est toujours le test.</span></a>
   </div>
+  <p class="mr-legende">Pour lire&nbsp;: <span><b class="mr-mot">surligné</b>, un mot à savoir</span> · <span><span class="mr-lien">souligné</span>, le lien entre deux idées</span> · <span>⚠️ une erreur à éviter</span></p>
 </section>
 
 <!-- ══ 1 ══ -->
@@ -1817,8 +1818,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div class="ko"><b>Zone 5&nbsp;: voyant du coffret</b>Éteint au lieu de vert.</div>
     <div><b>Zone 1&nbsp;: panneau solaire</b>Sale, à nettoyer, mais pas coupable.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: l'<b>inspection visuelle</b>, c'est examiner l'objet <b>zone par
-  zone</b>, <b>sans démonter</b>. Tu compares chaque zone à son <b>état normal</b>&nbsp;: un écart est une <b>anomalie</b>.</p>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: l'<b class="mr-mot">inspection visuelle</b>, c'est examiner l'objet zone par
+  zone, sans démonter. Tu compares chaque zone à son <b class="mr-mot">état normal</b>&nbsp;: un écart est une <b class="mr-mot">anomalie</b>.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: accuser la première saleté venue. Les lampes n°1 et n°2 ont un panneau
   aussi sale, et elles marchent.</p>
 </div>
@@ -1834,8 +1835,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><b class="sy">Le symptôme</b>La lampe est restée éteinte toute la nuit.</div>
     <div><b class="hy">La cause</b>Le câble du capteur, sorti de sa borne.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: dans le carnet, tu notes des <b>faits</b>, pas des avis. Le
-  <span class="sy">symptôme</span> est ce que tu constates&nbsp;; la <span class="hy">cause</span> est ce qui le provoque.</p>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: dans le carnet, tu notes des faits, <span class="mr-lien">pas</span> des avis. Le
+  <b class="mr-mot sy">symptôme</b> est ce que tu constates&nbsp;; la <b class="mr-mot hy">cause</b> est ce qui le provoque.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire que «&nbsp;la lampe est éteinte&nbsp;» est la cause. C'est le
   symptôme&nbsp;: la cause reste à trouver.</p>
 </div>
@@ -1853,8 +1854,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><b>5. Réalimenter</b>Le voyant repasse au vert.</div>
     <div class="ok"><b>6. Tester</b>Capteur caché&nbsp;: la lampe passe en veille.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: un <b>protocole</b> est une suite d'étapes <b>ordonnées</b>, écrite par
-  quelqu'un qui connaît l'objet et ses dangers. Tu le suis <b>dans l'ordre</b>, de la coupure jusqu'au <b>test</b>.</p>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: un <b class="mr-mot">protocole</b> est une suite d'étapes ordonnées, écrite par
+  quelqu'un qui connaît l'objet et ses dangers. Tu le suis dans l'ordre, de la coupure jusqu'au test.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: rebrancher avant d'avoir coupé l'alimentation. Même en 12&nbsp;V (volts),
   jamais les mains dans un circuit alimenté.</p>
 </div>
@@ -1870,8 +1871,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div class="ok"><b>Tester ✔</b>Cacher le capteur imite la nuit.</div>
     <div class="ko"><b>Voyant toujours éteint&nbsp;?</b>Tu t'arrêtes et tu inspectes.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: réparer, c'est traiter la <b>cause racine</b>, pas seulement la
-  conséquence. Seul le <b>test</b> final <b>prouve</b> que la réparation a réussi.</p>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: réparer, c'est traiter la <b class="mr-mot">cause racine</b>, <span class="mr-lien">pas seulement</span> la
+  conséquence. Seul le test final prouve que la réparation a réussi.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: toucher au secteur 230&nbsp;V (volts) comme à la lampe de 12&nbsp;V. Le
   secteur est un danger mortel&nbsp;: adulte qualifié seulement.</p>
 </div>
@@ -1887,9 +1888,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><b>🔩 La perceuse à colonne</b>Elle <strong>enlève</strong> la matière&nbsp;: des trous droits, bien guidés.</div>
     <div><b>🪚 L'établi de façonnage</b>Il <strong>enlève</strong> un peu de matière&nbsp;: limer, poncer, finir.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: il y a deux <b>familles</b> de procédés&nbsp;: <b>ajouter</b> de la
-  matière, comme l'imprimante 3D, ou en <b>enlever</b>, comme la découpeuse laser. Le poste se choisit d'après la
-  <b>pièce</b> à faire.</p>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: il y a deux familles de procédés&nbsp;: <b class="mr-mot" data-mot="procédé additif">ajouter</b> de la
+  matière, comme l'imprimante 3D, ou en <b class="mr-mot" data-mot="procédé par enlèvement">enlever</b>, comme la découpeuse laser. Le poste se choisit <span class="mr-lien">d'après</span> la
+  pièce à faire.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: demander le capot à la découpeuse laser. Elle ne fait que du plat, et le
   capot est en volume.</p>
 </div>
@@ -1904,8 +1905,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div class="ok"><b>En PETG</b>Un plastique qui supporte le soleil et la pluie.</div>
     <div class="ok"><b>En sécurité</b>Lunettes, cheveux attachés, autorisation et adulte présent.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: un <b>atelier de fabrication</b> refait une pièce <b>introuvable</b>, au
-  lieu de jeter l'objet entier. Le <b>fablab</b> est <b>partagé</b>&nbsp;: habitants et écoles y fabriquent et réparent.</p>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: un atelier de fabrication refait une pièce introuvable, <span class="mr-lien">au
+  lieu de</span> jeter l'objet entier. Le <b class="mr-mot">fablab</b> est partagé&nbsp;: habitants et écoles y fabriquent et réparent.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: jeter tout le lampadaire pour un capot de quelques grammes. Réparer
   coûte moins cher, et cela évite un déchet.</p>
 </div>
@@ -1922,8 +1923,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><b>4. Refabriquer</b>Si une pièce manque.</div>
     <div class="ok"><b>5. Tester</b>La preuve que l'objet remarche.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: la démarche du dépanneur vaut pour <b>tous les objets</b>. Elle se
-  termine <b>toujours par un test</b>&nbsp;: c'est la preuve que l'objet remarche.</p>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: la démarche du dépanneur vaut pour tous les objets. Elle se
+  termine toujours par un <b class="mr-mot">test</b>&nbsp;: <span class="mr-lien">c'est la preuve que</span> l'objet remarche.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: démonter tout de suite. Le feu se regarde d'abord&nbsp;: support cassé,
   contacts verdis.</p>
 </div>
@@ -1942,6 +1943,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><dt>protocole <span class="en">— procedure</span></dt><dd>les étapes à suivre, dans l'ordre.</dd></div>
     <div><dt>TBT <span class="en">— extra-low voltage</span></dt><dd>très basse tension, ici 12&nbsp;V (volts).</dd></div>
     <div><dt>cause racine <span class="en">— root cause</span></dt><dd>la cause d'origine, à traiter.</dd></div>
+    <div><dt>test <span class="en">— test</span></dt><dd>l'essai final&nbsp;: il prouve que la réparation a réussi.</dd></div>
     <div><dt>procédé <span class="en">— process</span></dt><dd>la manière de fabriquer une pièce.</dd></div>
     <div><dt>procédé additif <span class="en">— additive process</span></dt><dd>on ajoute la matière.</dd></div>
     <div><dt>procédé par enlèvement <span class="en">— subtractive process</span></dt><dd>on retire de la matière.</dd></div>
@@ -2464,5 +2466,108 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<!-- mise-en-relief v1 : début — source unique : _outils/mise_en_relief/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Trois signes, trois rôles : le mot à savoir (surligné), le lien entre deux idées (souligné), l'erreur à éviter (l'encadré ⚠️ de la page). */
+.mr-mot{font-weight:700;color:#fff;padding:.04em .22em;border-radius:4px;background:rgba(255,214,107,.20);box-shadow:inset 0 -2px 0 var(--warn,#ffd66b);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mr-mot.sy{color:var(--warn,#ffd66b)}.mr-mot.hy{color:#d9b3f7}
+.mr-lien{font-style:italic;text-decoration:underline dotted 2px var(--hl,#61dafb);text-underline-offset:4px}
+.mr-legende{font-size:.85em;color:var(--sub,#9bbefc);text-align:center;margin:8px 0 0;line-height:1.7}
+.mr-legende>span{white-space:nowrap;margin:0 .5em}
+.mr-barre{margin:8px 0 0;text-align:center;font-size:.95em}
+.mr-barre:empty{display:none}
+/* « Je me teste » : le mot se cache, l'élève le dit, puis touche la case pour vérifier */
+.mr-case{display:inline-block;min-width:7.5em;min-height:1.9em;padding:.12em .7em;margin:.12em .1em;border:2px dashed var(--warn,#ffd66b);border-radius:8px;background:#0a1b3d;color:var(--warn,#ffd66b);font:inherit;font-weight:700;line-height:1.3;text-align:center;cursor:pointer;vertical-align:baseline}
+.mr-case:hover{background:#13305f}
+.mr-case:focus-visible,.mr-oui:focus-visible,.mr-non:focus-visible,.mr-refaire:focus-visible,.mr-relire:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.mr-cache,.mr-replie{display:none!important}
+.mr-voile{color:transparent!important;background:rgba(255,214,107,.16);border-radius:6px;-webkit-user-select:none;user-select:none}
+.mr-voile *{visibility:hidden}
+.mr-su::after{content:" ✔";color:var(--ok,#81fba1);font-weight:700}
+.mr-arevoir::after{content:" ↻";color:var(--warn,#ffd66b);font-weight:700}
+.mr-suite{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0 0;min-height:44px}
+.mr-suite[hidden]{display:none}
+.mr-suite b{color:#fff}
+.mr-oui,.mr-non,.mr-refaire,.mr-relire{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--border,#274a8a);background:var(--panel2,#0a1b3d);color:var(--text,#e4eaf5);font:inherit;font-weight:600;cursor:pointer}
+.mr-oui{border-color:var(--ok,#81fba1)}.mr-non,.mr-refaire{border-color:var(--warn,#ffd66b)}
+.mr-compte{margin-left:auto;font-size:.9em;color:var(--sub,#9bbefc)}
+.btn[aria-pressed="true"].mr-bouton{background:var(--warn,#ffd66b);color:#0a1b3d}
+@media print{
+  .mr-mot{color:#000!important;background:#fff1b8!important;box-shadow:inset 0 -2px 0 #000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mr-lien{text-decoration-color:#000}
+  .mr-legende{color:#000}
+  .mr-suite,.mr-barre,.mr-bouton{display:none!important}
+  .mr-actif .carte{display:none!important}   /* la fiche à trous : les sept phrases et le lexique, sur une page, avec la place d'écrire */
+  .mr-actif .retenir{line-height:2.1}
+  .mr-voile{background:none;border-bottom:1.5px dotted #000;border-radius:0}
+  .mr-case{border:0;border-bottom:1.5px dotted #000;border-radius:0;background:none;color:transparent;min-width:11em;min-height:0}   /* la fiche à trous */
+}
+</style>
+<script>
+(function () {
+  "use strict";
+  var D = document, mots = [].slice.call(D.querySelectorAll(".retenir .mr-mot")), barre = D.querySelector(".mr-barre"), outils = D.querySelector(".toolbar"); if (!mots.length || !barre || !outils) return;
+  function cle(s) { return s.toLowerCase().replace(/[\s\u00a0]+/g, " ").trim(); }
+  function el(b, c, t) { var x = D.createElement(b); if (c) x.className = c; if (t) x.textContent = t; return x; }
+  var actif = false, etat = [], cases = [], aussi = [], pieds = [];
+
+  /* le même mot, au lexique et dans le titre de la partie, se cache et revient en même temps : sinon la case ne teste rien */
+  function dansTitre(h, k) {
+    var L = []; if (!h) return L;
+    [].slice.call(h.childNodes).forEach(function (n) {
+      if (n.nodeType !== 3) return; var t = n.nodeValue.replace(/\u00a0/g, " "), j = t.toLowerCase().indexOf(k); if (j < 0) return;
+      var s = el("span", "", n.nodeValue.substr(j, k.length)); h.insertBefore(D.createTextNode(n.nodeValue.slice(0, j)), n); h.insertBefore(s, n); n.nodeValue = n.nodeValue.slice(j + k.length); L.push(s);
+    });
+    return L;
+  }
+  mots.forEach(function (m, i) {
+    var k = cle(m.getAttribute("data-mot") || m.textContent); aussi[i] = dansTitre(m.closest(".bloc").querySelector("h2"), cle(m.textContent));
+    [].forEach.call(D.querySelectorAll("dl.lexique dt"), function (dt) { var n = dt.firstChild; if (n && n.nodeType === 3 && cle(n.nodeValue) === k) aussi[i].push(dt); });
+  });
+  var reponses = [].slice.call(D.querySelectorAll(".cartes .r"));
+
+  function compte() { var s = 0, r = 0; etat.forEach(function (e) { if (e === "su") s++; if (e === "revoir") r++; }); return { su: s, revoir: r, reste: etat.filter(function (e) { return e === "cache" || e === "vu"; }).length }; }
+  function peindre() {
+    var c = compte();
+    mots.forEach(function (m, i) {
+      var cache = actif && etat[i] === "cache"; m.classList.toggle("mr-cache", cache); cases[i].hidden = !cache; cases[i].style.display = cache ? "" : "none";
+      m.classList.toggle("mr-su", actif && etat[i] === "su"); m.classList.toggle("mr-arevoir", actif && etat[i] === "revoir");
+      aussi[i].forEach(function (x) { x.classList.toggle("mr-voile", cache); if (cache) x.setAttribute("aria-hidden", "true"); else x.removeAttribute("aria-hidden"); });
+    });
+    reponses.forEach(function (r) { r.classList.toggle("mr-cache", actif && c.reste > 0); });
+    pieds.forEach(function (p) { p.hidden = !actif; if (!actif || !p.mr_fini()) p.mr_relu = false; p.mr_reste.forEach(function (x) { x.classList.toggle("mr-replie", actif && !p.mr_relu); }); });
+  }
+  function dire(pied, i, dernier) {
+    pied.textContent = ""; var c = compte();
+    if (i >= 0) {
+      pied.appendChild(D.createTextNode("« ")); pied.appendChild(el("b", "", mots[i].textContent)); pied.appendChild(D.createTextNode(" » : tu l'avais ?"));
+      [["mr-oui", "✔ Oui", "su"], ["mr-non", "↻ Pas encore", "revoir"]].forEach(function (x) { var b = el("button", x[0], x[1]); b.type = "button"; b.addEventListener("click", function () { etat[i] = x[2]; peindre(); suite(i); }); pied.appendChild(b); });
+    } else if (c.reste || !dernier) pied.appendChild(D.createTextNode(pied.mr_fini() ? "Partie terminée." : "Dis le mot dans ta tête, puis touche la case pour vérifier."));
+    else {
+      pied.appendChild(D.createTextNode(c.revoir ? "Tu as tout vérifié. Il reste " + c.revoir + (c.revoir > 1 ? " mots" : " mot") + " à revoir : relis " + (c.revoir > 1 ? "leur partie" : "sa partie") + ", puis recommence." : "Tu retrouves tous les mots. Explique maintenant une partie à voix haute, sans lire."));
+      if (c.revoir) { var b = el("button", "mr-refaire", "↻ Refaire " + (c.revoir > 1 ? "ces " + c.revoir + " mots" : "ce mot")); b.type = "button"; b.addEventListener("click", function () { var p = -1; etat = etat.map(function (e, k) { if (e === "revoir" && p < 0) p = k; return e === "revoir" ? "cache" : e; }); peindre(); pieds.forEach(function (x) { dire(x, -1); }); if (p >= 0) cases[p].focus(); }); pied.appendChild(b); }
+    }
+    if (i < 0 && pied.mr_fini() && !pied.mr_relu) { var l = el("button", "mr-relire", "👁 Relire l'exemple et le piège"); l.type = "button"; l.addEventListener("click", function () { pied.mr_relu = true; peindre(); dire(pied, -1, dernier); var x = pied.mr_reste[0]; if (x) { x.tabIndex = -1; x.focus({ preventScroll: true }); } }); pied.appendChild(l); }
+    pied.appendChild(el("span", "mr-compte", "✔ " + c.su + " su" + (c.su > 1 ? "s" : "") + " · ↻ " + c.revoir + " à revoir · " + mots.length + " mots"));
+  }
+  function suite(i) {
+    pieds.forEach(function (p) { dire(p, -1, p === pieds[mots[i].mr_pied]); });
+    var k, n = mots.length; for (k = 1; k <= n; k++) { var j = (i + k) % n; if (etat[j] === "cache" && cases[j].offsetParent) { cases[j].focus({ preventScroll: cases[j].closest(".bloc") === mots[i].closest(".bloc") }); return; } }
+    var r = pieds[mots[i].mr_pied].querySelector(".mr-refaire,.mr-relire"); if (r) r.focus({ preventScroll: true });
+  }
+  mots.forEach(function (m, i) {
+    var c = el("button", "mr-case", "?"); c.type = "button"; c.setAttribute("aria-label", "Mot caché " + (i + 1) + " sur " + mots.length + " : dis-le, puis touche pour vérifier"); c.style.display = "none"; m.parentNode.insertBefore(c, m); cases[i] = c; etat[i] = "clair";
+    var boite = m.closest(".retenir"), p = boite.nextElementSibling; if (!p || !p.classList.contains("mr-suite")) { p = el("p", "mr-suite"); p.setAttribute("aria-live", "polite"); p.hidden = true; p.mr_reste = [].filter.call(boite.parentNode.children, function (x) { return x !== boite && !/^(H2|A)$/.test(x.tagName); }); boite.parentNode.insertBefore(p, boite.nextSibling); p.mr_mots = []; p.mr_fini = function () { return this.mr_mots.every(function (k) { return etat[k] === "su" || etat[k] === "revoir"; }); }; pieds.push(p); }
+    p.mr_mots.push(i); m.mr_pied = pieds.indexOf(p);
+    c.addEventListener("click", function () { etat[i] = "vu"; peindre(); dire(p, i); var o = p.querySelector(".mr-oui"); if (o) o.focus({ preventScroll: true }); });
+  });
+  var bouton = el("button", "btn mr-bouton", "🙈 Je me teste : cacher les mots à savoir"); bouton.type = "button"; bouton.setAttribute("aria-pressed", "false"); outils.insertBefore(D.createTextNode(" "), barre); outils.insertBefore(bouton, barre);
+  bouton.addEventListener("click", function () {
+    actif = !actif; D.body.classList.toggle("mr-actif", actif); etat = mots.map(function () { return actif ? "cache" : "clair"; }); bouton.setAttribute("aria-pressed", String(actif)); bouton.textContent = actif ? "👁 Montrer tous les mots" : "🙈 Je me teste : cacher les mots à savoir";
+    barre.textContent = actif ? mots.length + " mots sont cachés. Lis la phrase, dis le mot, touche la case. Rien n'est noté ni enregistré ; tu peux aussi imprimer la fiche à trous." : ""; peindre(); pieds.forEach(function (p) { dire(p, -1); });
+  });
+})();
+</script>
+<!-- mise-en-relief v1 : fin -->
 </body>
 </html>
