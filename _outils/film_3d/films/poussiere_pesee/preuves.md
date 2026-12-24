@@ -31,8 +31,8 @@ Film posé en : 5e_C1.1, activité 1 (appareil P2). Sources lues le 24/12/2026.
 8. Image de la question : le filtre est sur le plateau, la cage est fermée, l'écran n'affiche aucun nombre.
 9. Dernière image : le filtre pesé reste sur la balance (100 020 µg), un filtre neuf est dans le tuyau, la pompe tourne. Aucun volume d'air, ni m³, ni litres.
 
-## La relecture indépendante
+## Relecture indépendante (24/12/2026)
 
-| Date | Relecteur | Verdict | Ce qui a changé |
-|---|---|---|---|
-| | | | |
+Par un relecteur qui n'a pas fait le film (planche, code, page, registre). **Aucune erreur bloquante, aucune phrase à changer.** Corrigé ensuite :
+- la loupe laissait croire qu'une loupe de classe suffit : le bandeau « Très grossi » y est aussi, et la note dit « même à la loupe » ;
+- « la pompe » est de nouveau nommée quand la voix dit qu'elle continue ; « + 20 µg » reste à l'image jusqu'à « de gramme » ; « filtre neuf » dit que celui du tuyau n'est pas celui de la balance.

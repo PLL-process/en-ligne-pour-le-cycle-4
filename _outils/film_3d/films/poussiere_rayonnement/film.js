@@ -225,7 +225,7 @@ export function construire(K) {
     dessus(t) {
       const L = (n, texte, p, dx, dy, a, b, q) => calque(1, () => E.etiquette(n, texte, p, dx, dy, pendant(t, a, b, 0.35), q)), k = va(t, FIN - 0.75, FIN - 0.1);
       L(2, 'la bande de papier filtre', aB, -90, -150, P2.a + 0.55, CS - 0.02); L(1, 'la source scellée', aS, 130, -190, P2.a + 3.9, CR - 0.02);
-      barre(jauge(t), t < CD ? pendant(t, P3.a + 5.0, CA - 0.02, 0.3) : t < CE ? va(t, CM - 0.02, CM + 0.14) : pendant(t, AVANCE + 0.15, NEUVE - 0.05, 0.3), t < CD ? va(t, P3.a + 5.75, P3.a + 6.1) : 1, t < CE ? va(t, CM + 0.3, CM + 0.7) : 0.6); L(4, 'le compteur', aC, -120, -60, P3.a + 5.35, CA - 0.02, VIOLET);
+      barre(jauge(t), t < CD ? pendant(t, P3.a + 5.0, CA - 0.02, 0.3) : t < CE ? va(t, CM - 0.02, CM + 0.14) : pendant(t, AVANCE + 0.15, NEUVE + 0.5, 0.3), t < CD ? va(t, P3.a + 5.75, P3.a + 6.1) : 1, t < CE ? va(t, CM + 0.3, CM + 0.7) : 0.6); L(4, 'le compteur', aC, -120, -60, P3.a + 5.35, CA - 0.02, VIOLET);
       nom('la pompe', aP, 84, -138, pendant(t, CA + 0.35, CT - 0.02, 0.25)); L(3, 'le dépôt', aD, -150, -130, P6.a + 1.95, P7.a - 0.1);
       pendule(10, mix(10, 50, va(t, P5.a - 0.15, P5.b + 0.25)), pendant(t, P5.a - 0.45, CM, 0.3)); pendule(50, mix(57, 60, lisse((t - CF - 0.1) / (LEVE - CF - 0.1))), pendant(t, CF, ARRIVE + 0.2, 0.25), Math.exp(-Math.max(0, t - LEVE) / 0.25) * (t > LEVE ? 1 : 0));
       if (k > 0.01) [[1, 'la source scellée', aS, 10, -120, 0], [2, 'la bande de papier filtre', aB2, -260, -190, 0.12], [3, 'le dépôt de poussière', aD2, 140, -85, 0.24], [4, 'le compteur', aC2, 30, 120, 0.36]].forEach(([n, texte, p, dx, dy, r]) => calque(1, () => E.etiquette(n, texte, p, dx, dy, va(t, FIN - 0.8 + r, FIN - 0.35 + r)))); },
