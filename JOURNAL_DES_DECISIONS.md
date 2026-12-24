@@ -48544,3 +48544,27 @@ Les quatre fusions lues une par une dans l'API.
 d'abord, les notions ensuite) ; les liens logiques des corrections, à coder dans les sources des outils.
 
 **Pas vérifié** : l'effet sur des élèves ; Safari ; un vrai téléphone ; un lecteur d'écran.
+
+### 24/12/2026 — Claude : la fusion automatique réessaie, et échoue si le refus tient (PROPOSÉ, à fusionner par Pascal)
+
+**Ce que Pascal a écrit**, le 24/12 à 08 h 37, en citant le constat de la vague : « fusion-auto-themes.yml se voit refuser
+une fusion, écrit un simple avertissement et termine en succès Claude à la priorité. » Puis : « Pour le reste tu as carte blanche ».
+
+**Ce que j'en ai fait.** Le correctif est écrit, prouvé, et posé dans une PR que je **ne fusionne pas** : `.github/` reste à
+Pascal même sur carte blanche (`session-autonome`), et sa phrase peut se lire de deux façons — « Claude s'en occupe, en
+priorité » ou « quand le flux échoue, Claude a la main ». Tout est prêt ; il reste un mot à dire.
+
+**Le correctif** (`.github/workflows/fusion-auto-themes.yml`, 38 lignes)
+- Une fusion refusée est **réessayée quatre fois**, à 15, 30, 45 et 60 s, toujours sur le commit que la garde a validé
+  (`--match-head-commit`). Entre deux essais la PR est relue : déjà fusionnée, fermée, ou un commit arrivé → on s'arrête.
+- Si le refus tient, ou s'il y a un conflit, **le flux échoue** (rouge), avec une erreur qui nomme la PR.
+  Un avertissement dans un flux vert ne se voit pas : c'est ainsi que #1601, #1607, #1623 et #1631 sont restées ouvertes.
+- Aucune garde ne change : garde verte, contrôle « perimetre » réussi, aucun autre contrôle en cours, ni brouillon,
+  ni fork, ni étiquette `attendre-Pascal`, ni branche hors thème.
+
+**Preuve** : `_outils/tests_fusion_auto_themes.py` (neuf) extrait le script du flux et le joue avec un faux `gh`, sans
+rien toucher sur GitHub : 13 / 13 sur le flux corrigé ; 8 / 13 sur le flux d'avant (une seule tentative, code 0 quand
+le refus tient). Les sept cas « aucune fusion » passent sur les deux : les gardes sont intactes.
+
+**Pas vérifié** : le flux corrigé sur GitHub. Il ne s'exécute que depuis `main` : la preuve réelle sera la première PR
+de thème fusionnée après lui.
