@@ -189,6 +189,9 @@ ambiguïté — donc, car, parce que, « Sinon, » (l) ; les mots cachés ; la l
   le passe, sauf si le mot du vocabulaire est lui-même un participe (« galvanisé »), un nom en -é ou un verbe en -er.
 - **Une notion posée par la vague se relit avec la définition qui s'ouvre** : la définition doit convenir à CETTE phrase.
   Un mot du vocabulaire écrit dans un encadré qui parle d'autre chose (la disposition d'un schéma) se retire à la main.
+- **Une définition corrigée dans un vocabulaire ne suit pas toute seule dans la page** : `--definitions` ne remplit que les
+  définitions manquantes. Après la correction : `poser_relief.py <pages> --definitions --rafraichir`. Pour mesurer le site
+  sans rien écrire : les mêmes options avec `--verifier` (code 1 s'il reste une page à reprendre — bloc ou définition).
 
 ### Trois attributs de plus (24/12/2026)
 

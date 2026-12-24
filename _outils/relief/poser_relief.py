@@ -19,6 +19,8 @@ CE QUE FAIT LE SCRIPT
 
     python3 poser_relief.py <page.html> […]                    # poser ou mettre à jour le bloc
     python3 poser_relief.py <page.html> --definitions           # et remplir les définitions manquantes
+    python3 poser_relief.py <pages> --definitions --rafraichir  # après une définition corrigée dans un vocabulaire
+    python3 poser_relief.py <pages> --definitions --rafraichir --verifier   # le dire sans rien écrire (code 1)
     python3 poser_relief.py <dossier> --motif 'sequence*.html' --verifier
     python3 poser_relief.py <page.html> --vocabulaire mots.json --definitions
 
@@ -136,14 +138,28 @@ def vocabulaire_commun_de(page):
     return None
 
 
-def remplir_definitions(source, index):
-    """(page, notions définies ici, notions restées sans définition)."""
+def remplir_definitions(source, index, rafraichir=False):
+    """(page, notions définies ici, notions restées sans définition).
+
+    rafraichir : une définition déjà posée est remise à celle du vocabulaire quand le mot y figure et qu'elle en diffère
+    (24/12/2026, 4e_C6.2 : une définition corrigée dans le vocabulaire restait l'ancienne dans la page)."""
     posees, manquantes = [], []
 
     def une(m):
         balise, attrs, _, dedans = m.groups()
-        if re.search(r"\bdata-def\s*=\s*([\"'])(?!\s*\1)", attrs) or re.search(r"\bdata-relief-renvoi\b", attrs):
-            return m.group(0)   # déjà définie, ou « renvoi » : la définition est portée par la même notion ailleurs dans la page
+        if re.search(r"\bdata-relief-renvoi\b", attrs):
+            return m.group(0)   # « renvoi » : la définition est portée par la même notion ailleurs dans la page
+        deja = re.search(r"\bdata-def\s*=\s*([\"'])(?!\s*\1)(.*?)\1", attrs, re.S)
+        if deja:
+            if not rafraichir:
+                return m.group(0)   # déjà définie
+            terme = re.search(r"\bdata-terme\s*=\s*([\"'])(.*?)\1", attrs, re.S)
+            entree = index.get(cle(terme.group(2) if terme else dedans))
+            if not entree or html.unescape(deja.group(2)).strip() == entree[1].strip():
+                return m.group(0)   # un mot hors du vocabulaire garde la définition écrite à la main
+            attrs = attrs[:deja.start()] + 'data-def="%s"' % html.escape(entree[1], quote=True) + attrs[deja.end():]
+            posees.append(entree[0])
+            return "<%s%s>%s</%s>" % (balise, attrs, dedans, balise)
         terme = re.search(r"\bdata-terme\s*=\s*([\"'])(.*?)\1", attrs, re.S)
         mot_lu = html.unescape(re.sub(r"<[^>]+>", " ", dedans)).strip()
         entree = index.get(cle(terme.group(2) if terme else dedans))
@@ -176,6 +192,8 @@ def main(argv=None):
     ap.add_argument("--vocabulaire", action="append", default=[], help="un fichier de vocabulaire de plus (répétable)")
     ap.add_argument("--sources", help="dossier de relief.css et relief.js")
     ap.add_argument("--forcer", action="store_true", help="poser le bloc même dans une page sans relief")
+    ap.add_argument("--rafraichir", action="store_true",
+                    help="avec --definitions : remettre à celle du vocabulaire une définition déjà posée qui en diffère")
     ap.add_argument("--strict", action="store_true", help="avec --definitions : code 1 si une notion reste sans définition")
     try:
         args = ap.parse_args(argv)
@@ -214,10 +232,11 @@ def main(argv=None):
             except (OSError, ValueError) as e:
                 print("Vocabulaire illisible pour %s : %s" % (page, e), file=sys.stderr)
                 return 2
-            nouvelle, posees, manquantes = remplir_definitions(nouvelle, index)
+            nouvelle, posees, manquantes = remplir_definitions(nouvelle, index, args.rafraichir)
             if posees:
-                notes.append("%d définition%s posée%s (%s)" % (len(posees), "s" if len(posees) > 1 else "",
-                                                             "s" if len(posees) > 1 else "", ", ".join(posees)))
+                notes.append("%d définition%s %s (%s)" % (len(posees), "s" if len(posees) > 1 else "",
+                                                          "à poser ou à remettre à jour" if args.verifier else "posée%s ou remise%s à jour" % (("s", "s") if len(posees) > 1 else ("", "")),
+                                                          ", ".join(posees)))
             if manquantes:
                 sans_definition += len(manquantes)
                 notes.append("SANS définition dans le vocabulaire : %s" % ", ".join("« %s »" % m for m in manquantes))
