@@ -10,7 +10,7 @@ Reprendre une page, c'est donc TRIER son gras : celui qui structure reste, celui
 fonctions reçoit son code, celui qui insiste seulement redevient du texte. Ce script prépare ce tri ; il ne le
 fait pas à la place de l'auteur (n°277 : une heuristique se trompe dans les deux sens).
 
-TROIS GESTES
+QUATRE GESTES
   audit      compte le gras de chaque page : structure, repère de tête de ligne, fil du texte ; où il se trouve
              (consigne, à retenir, piège, correction, aide, geste d'un logiciel…) ; ce qui est dans un bloc posé
              par un outil (à ne pas reprendre à la main) ; les écrans où plus de 10 % des mots sont en gras.
@@ -22,6 +22,12 @@ TROIS GESTES
              d'une consigne, la première rencontre d'une notion ; #2 = le deuxième « donc » lu sur la ligne). AUCUN MOT DU TEXTE NE CHANGE : seules des balises b, strong, span et
              l'attribut data-relief bougent ; le script le vérifie et refuse d'écrire sinon.
 
+  vague      pour reprendre beaucoup de pages : applique SEULEMENT ce qui est sûr — le verbe en tête d'une ligne de
+             consigne, un mot du vocabulaire du lot dans un « À retenir » ou déjà en gras à sa première rencontre, une
+             négation courte, un connecteur sans ambiguïté — dans les repères du skill, pose le bloc et les définitions,
+             vérifie au contrôle et écarte ce qui dépasse. Ne retire aucun gras : une insistance se juge à la main.
+             Une page déjà triée à la main n'est pas reprise.
+
 PÉRIMÈTRE (n°47)
   Texte lu : celui du contrôle (controle_relief.py, même lecteur). Un gras est « dans un bloc d'outil » quand il
   est entre deux marqueurs « <!-- nom : début … --> » et « <!-- nom : fin --> » : ce bloc vient d'une source
@@ -31,7 +37,8 @@ PÉRIMÈTRE (n°47)
 
     python3 _outils/relief/proposer_relief.py audit <pages ou dossiers…> [--motif 'sequence*.html'] [--json f] [--md f] [--suivi f]
     python3 _outils/relief/proposer_relief.py proposer <page.html> [--vocabulaire v.json] [--tsv f]
-    python3 _outils/relief/proposer_relief.py appliquer <page.html> [--changer "…"] [--envelopper "…"] [--tsv f] [--essai]
+    python3 _outils/relief/proposer_relief.py appliquer <page.html> [--changer "…"] [--envelopper "…"] [--coder "…"] [--tsv f] [--essai]
+    python3 _outils/relief/proposer_relief.py vague <page.html> [--json bilan.json]
 
 CODES DE SORTIE (n°299) : 0 fait · 1 refus (le texte changerait, une décision ne trouve pas son mot) · 2 erreur
 d'usage ou aucune page lue.
@@ -47,7 +54,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from controle_relief import Lecteur, MOT, jetons, mesurer_html, pages_de, propre  # noqa: E402
+from controle_relief import Lecteur, MOT, SEUILS, jetons, mesurer_html, pages_de, propre  # noqa: E402
 from poser_relief import lire_vocabulaire, vocabulaire_commun_de     # noqa: E402
 
 BLOC_OUTIL = re.compile(r"<!--\s*([^\s:>][^:>]*?)\s*:\s*début\b.*?-->", re.S)
@@ -88,6 +95,11 @@ POSES_AILLEURS = {"exactement le même": "_outils/poser_versions_etayees.py"}
 #: un bloc sans marqueurs, écrit par un outil d'après un fichier de données : son --verifier compare la page à ce
 #: qu'il poserait, à l'octet (24/12/2026 : la carte « Avant de commencer » de 3e_C9.1 sortait « à reposer »)
 CLASSES_POSEES = {"trois-lignes": "trois_lignes.py (données trois_lignes_<lot>.json)"}
+RETENIR = re.compile(r"^(retenir|a-retenir)$")
+RETENIR_OU_PIEGE = re.compile(r"^(retenir|a-retenir|piege|pieges)$")
+#: « n'est pas », « ne change jamais », « ne le décide pas » : la négation et ce qu'elle nie, quatre mots au plus
+NEGATION_GROUPE = re.compile(r"(?<![\wÀ-ÿ])(?:[nN]['’]|[nN]e\s+)(?:[\wÀ-ÿ'’-]+\s+){0,2}?[\wÀ-ÿ'’-]+\s+(?:pas|plus|jamais)(?![\wÀ-ÿ])")
+LIENS_SURS = {"donc", "car", "parce que", "parce qu", "puisque", "puisqu", "c'est pourquoi", "c’est pourquoi", "sinon"}
 TITRE_PAR_CLASSE = re.compile(r"(?:^|-)(titre|title|legende|chapeau|badge|etiquette|pastille|num)(?:-|$)")
 LIBELLE = re.compile(r"^\s*(?:[«\"“]|[^\w\sÀ-ÿ(])")   # commence par un guillemet, un pictogramme, un symbole
 CAPITALES = re.compile(r"(?<![\wÀ-ÿ])[A-ZÀ-ÖØ-Þ]{4,}(?![\wÀ-ÿ])")
@@ -122,7 +134,7 @@ class LecteurSource(Lecteur):
         cadre = self.pile[-1]
         a = {k: (v or "") for k, v in attrs}
         parent = self.pile[-2]
-        cadre["anc"] = parent.get("anc", ()) + ((balise, tuple(a.get("class", "").lower().split()), a.get("id", "")),)
+        cadre["anc"] = parent.get("anc", ()) + ((balise, tuple(a.get("class", "").lower().split()), a.get("id", ""), self.getpos()[0]),)
         if len(self.gras) > nb_gras:
             g = self.gras[-1]
             brut = self.get_starttag_text() or ""
@@ -180,11 +192,16 @@ def blocs_outil(source):
 
 
 def classe_posee(anc):
-    return next((CLASSES_POSEES[c] for _, classes, _ in anc for c in classes if c in CLASSES_POSEES), "")
+    return next((CLASSES_POSEES[c] for a in anc for c in a[1] if c in CLASSES_POSEES), "")
+
+
+def ligne_du_bloc(anc, motif):
+    """La ligne où s'ouvre l'ancêtre le plus proche dont une classe porte le motif (0 s'il n'y en a pas)."""
+    return next((a[3] for a in reversed(anc) if any(motif.search(c) for c in a[1])), 0)
 
 
 def zone_de(anc):
-    for balise, classes, _ in reversed(anc):
+    for balise, classes in ((a[0], a[1]) for a in reversed(anc)):
         for nom, motif in ZONES:
             if any(motif.search(c) for c in classes):
                 return nom
@@ -260,13 +277,16 @@ def lire(source, index=None):
             continue
         anc = getattr(g, "anc", ())
         debut = getattr(g, "src_debut", (None, 0))[0]
-        titre = any(TITRE_PAR_CLASSE.search(c) for _, classes, _ in anc[-2:] for c in classes)
+        titre = any(TITRE_PAR_CLASSE.search(c) for a in anc[-2:] for c in a[1])
         position = "structure" if (g.structure or g.interdit or titre) else ("tête" if g.avant < 3 else "fil")
         e = {"ligne": g.ligne, "texte": re.sub(r"\s+", " ", g.texte).strip(), "mots": g.nb, "position": position,
              "zone": zone_de(anc), "bloc": dans_bloc(debut) or classe_posee(anc), "seance": seances.get(id(g.seance), 0),
              "ecran": g.ecran.titre or g.ecran.nom, "debut": getattr(g, "src_debut", None),
              "fin": getattr(g, "src_fin", None), "nu": getattr(g, "nu", False), "balise": g.balise,
-             "proposition": "=", "raison": ""}
+             "proposition": "=", "raison": "", "ecran_ligne": g.ecran.ligne,
+             "seance_ligne": g.seance.ligne if g.seance is not None else 0, "visible": (id(g.unite), g.segment),
+             "retenir_ligne": ligne_du_bloc(anc, RETENIR), "bloc_ligne": ligne_du_bloc(anc, RETENIR_OU_PIEGE),
+             "attributs": not getattr(g, "nu", False)}
         e["avant"], e["apres"] = contexte(g)
         if position != "structure":
             gras_ecran[id(g.ecran)] += g.nb
@@ -291,7 +311,8 @@ def lire(source, index=None):
                 liste.append({"ligne": z.ligne, "ecran": z.titre or z.nom or "ligne %d" % z.ligne, "part": round(part, 1), "mots": z.mots})
 
     # candidats en texte ordinaire : verbe d'une consigne (c), mot du vocabulaire (n), lien logique d'un « À retenir » (l)
-    verbes, notions, liens, capitales = [], [], [], 0
+    verbes, notions, liens, vigilances, capitales = [], [], [], [], 0
+    blocs_vus = set()
     vues_page = set(deja_n)
     debut_de_ligne = {}
     for texte, g, unite, pos, anc, cadre, segment in lecteur.flux:
@@ -306,10 +327,20 @@ def lire(source, index=None):
         fin = source.find("<", pos)
         brut = source[pos:fin if fin != -1 else len(source)]
         ligne = source.count("\n", 0, pos) + 1
+        lieu = {"ecran_ligne": cadre["ecran"].ligne, "seance_ligne": cadre["seance"].ligne if cadre["seance"] is not None else 0,
+                "visible": (id(unite), segment), "retenir_ligne": ligne_du_bloc(anc, RETENIR),
+                "bloc_ligne": ligne_du_bloc(anc, RETENIR_OU_PIEGE), "zone": zone}
+        if zone in ("à retenir", "piège") and lieu["bloc_ligne"] not in blocs_vus:
+            m = NEGATION_GROUPE.search(brut)
+            if m and "&" not in m.group(0) and "\n" not in m.group(0) and len(MOT.findall(m.group(0))) <= 4:
+                blocs_vus.add(lieu["bloc_ligne"])   # une vigilance par encadré : la première
+                vigilances.append(dict(lieu, pos=pos + m.start(), adresse=adresse(source, pos + m.start(), m.group(0)), texte=m.group(0),
+                                       ligne=source.count("\n", 0, pos + m.start()) + 1, contexte=propre(texte, 70)))
         if zone == "consigne" and tete:
             m = re.match(r"\s*(?:[①-⑳]|\d+[.)])?\s*([A-Za-zÀ-ÿ]+)", brut)
             if m and m.group(1).lower() in VERBES_CONSIGNE:
-                verbes.append({"adresse": adresse(source, pos + m.start(1), m.group(1)), "contexte": propre(texte, 70)})
+                verbes.append(dict(lieu, pos=pos + m.start(1), adresse=adresse(source, pos + m.start(1), m.group(1)), texte=m.group(1),
+                                   ligne=source.count("\n", 0, pos + m.start(1)) + 1, contexte=propre(texte, 70)))
         if zone in ("à retenir", "ouverture", "cours", "texte", "consigne", "volet", "piège") and index:
             mots = mots_bruts(brut)
             i = 0
@@ -329,20 +360,21 @@ def lire(source, index=None):
                     i += 1
                     continue
                 mot, d, f, k = trouve
-                if zone == "à retenir" or mot not in vues_page:
-                    notions.append({"adresse": adresse(source, pos + d, brut[d:f]), "mot": mot, "zone": zone,
-                                    "premiere": mot not in vues_page, "seance": seances.get(id(cadre["seance"]), 0),
-                                    "contexte": propre(texte, 70)})
+                if (zone == "à retenir" or mot not in vues_page) and "\n" not in brut[d:f]:
+                    notions.append(dict(lieu, pos=pos + d, adresse=adresse(source, pos + d, brut[d:f]), mot=mot, texte=brut[d:f],
+                                        ligne=source.count("\n", 0, pos + d) + 1, premiere=mot not in vues_page,
+                                        seance=seances.get(id(cadre["seance"]), 0), contexte=propre(texte, 70)))
                 vues_page.add(mot)
                 i += k
         if zone == "à retenir":
             for m in CONNECTEUR.finditer(brut):
                 if m.group(1).lower() in ("si", "alors") and not re.search(r"\bsi\b.*\balors\b", brut, re.I):
                     continue
-                liens.append({"adresse": adresse(source, pos + m.start(1), m.group(1)), "contexte": propre(texte, 70)})
+                liens.append(dict(lieu, pos=pos + m.start(1), adresse=adresse(source, pos + m.start(1), m.group(1)), texte=m.group(1),
+                                  ligne=source.count("\n", 0, pos + m.start(1)) + 1, contexte=propre(texte, 70)))
     total = sum(z.mots for z in lecteur.ecrans)
-    return {"mots": total, "gras": gras, "charges": charges, "charges_fil": charges_fil, "liens": liens,
-            "verbes": verbes, "notions": notions, "capitales": capitales, "seances": len(lecteur.seances),
+    return {"source": source, "mots": total, "gras": gras, "charges": charges, "charges_fil": charges_fil, "liens": liens,
+            "verbes": verbes, "notions": notions, "vigilances": vigilances, "capitales": capitales, "seances": len(lecteur.seances),
             "ecrans": sum(1 for z in lecteur.ecrans if z.mots >= 40), "blocs": blocs}
 
 
@@ -383,6 +415,9 @@ def proposer(e, index, deja_n, deja_retenir):
             e["proposition"], e["raison"] = "n", "vocabulaire du lot, première rencontre en gras"
             return
         e["proposition"], e["raison"] = "-", "notion déjà marquée plus haut : une fois suffit"
+        return
+    if NEGATION.search(texte) and zone in ("correction", "aide"):
+        e["raison"] = "négation dans une %s : c'est une réponse ou un indice, pas un piège signalé" % zone
         return
     if NEGATION.search(texte):
         if e["mots"] <= 4:
@@ -645,6 +680,9 @@ def geste_appliquer(args):
     index, _ = vocabulaire_pour(page, args.vocabulaire)
     tout, liste = lister(page, source, index)
     decisions = {i: ("=" if e["proposition"] == "?" else e["proposition"]) for i, e in enumerate(liste, 1)}
+    if (args.changer or "").strip() == "rien":   # ne rien changer aux gras listés : seules les adresses données agissent
+        decisions = {i: "=" for i in decisions}
+        args.changer = ""
     for bout in (args.changer or "").replace(",", " ").split():
         m = re.fullmatch(r"(\d+)(?:-(\d+))?=([nvc=\-])", bout)
         if not m:
@@ -705,6 +743,21 @@ def geste_appliquer(args):
             return 1
         e = memes[rang - 1]
         edits += [(e["debut"][0], e["debut"][1], ""), (e["fin"][0], e["fin"][1], "")]
+    # coder un gras tel qu'il est, par son adresse (où qu'il soit dans la ligne) : L<ligne>:<texte>=<code>
+    for bout in args.coder or []:
+        m = re.fullmatch(r"L(\d+):(.+?)(?:#(\d+))?=([nvc])", bout.strip())
+        if not m:
+            print("Codage illisible : « %s » (attendu L3436:tracer=n)" % bout, file=sys.stderr)
+            return 2
+        nl, mot, rang, code = int(m.group(1)), m.group(2), int(m.group(3) or 1), m.group(4)
+        memes = [e for e in tout["gras"] if e["ligne"] == nl and e["texte"] == mot and e["debut"] and e["fin"] and not e["bloc"]]
+        if len(memes) < rang:
+            print("Refus : pas de gras « %s » à la ligne %d." % (mot, nl), file=sys.stderr)
+            return 1
+        (d0, l0) = memes[rang - 1]["debut"]
+        ouvrante = source[d0:d0 + l0]
+        if "data-relief" not in ouvrante:
+            edits.append((d0, l0, ouvrante[:-1].rstrip() + ' data-relief="%s">' % code))
     # mots cachés : l'encadré « À retenir » qui s'ouvre sur cette ligne reçoit data-relief-cache
     for nl in args.cacher or []:
         nl = int(str(nl).lstrip("L"))
@@ -745,6 +798,221 @@ def geste_appliquer(args):
     return 0
 
 
+# ---------------------------------------------------------------------------------------------------------- vague
+ZONES_DE_NOTION = ("texte", "cours", "consigne", "ouverture", "volet", "piège")
+#: 24/12/2026, essai à blanc sur 57 séquences : hors des « À retenir », une négation en gras est trop souvent un
+#: réglage (« aucun »), un terme (« sans fil »), une réassurance (« Aucune note ») ou un récit. Une vigilance ne se pose
+#: seule que dans un « À retenir », sur un groupe « ne … pas / plus / jamais ». Le reste se juge à la main.
+
+
+def choisir(r, index):
+    """Les décisions d'une vague : seulement ce qui est sûr, dans les repères du skill. Une liste de candidats retenus.
+
+    Sûr : le verbe en tête d'une ligne de consigne (c) ; un mot du vocabulaire du lot dans un « À retenir », ou déjà
+    en gras à sa première rencontre (n) ; une négation courte déjà en gras, ou la première d'un « À retenir » ou d'un
+    piège (v) ; un connecteur sans ambiguïté dans un « À retenir » (l). Rien n'est retiré : une insistance se juge."""
+    candidats = []
+    rang_gras = collections.Counter()
+    for e in r["gras"]:
+        rang_gras[(e["ligne"], e["texte"])] += 1
+        if e["bloc"] or not e["debut"] or not e["fin"] or e["position"] == "structure":
+            continue
+        base = dict(e, pos=e["debut"][0], fin_pos=e["fin"][0] + e["fin"][1], sorte="gras",
+                    adresse="L%d:%s#%d" % (e["ligne"], e["texte"], rang_gras[(e["ligne"], e["texte"])]))
+        entree = index.get(" ".join(jetons(e["texte"]))) if e["mots"] <= 4 else None
+        if entree and e["zone"] == "à retenir":
+            candidats.append(dict(base, code="n", cle=entree[0], priorite=2))
+        elif entree and e["position"] == "fil" and e["proposition"] == "n" and e["zone"] in ZONES_DE_NOTION:
+            candidats.append(dict(base, code="n", cle=entree[0], priorite=3))
+        elif e["zone"] == "à retenir" and e["mots"] <= 4 and NEGATION_GROUPE.search(e["texte"]):
+            candidats.append(dict(base, code="v", cle=None, priorite=4))
+    for c in r["verbes"]:
+        candidats.append(dict(c, code="c", cle=None, priorite=1, sorte="texte", fin_pos=c["pos"] + len(c["texte"])))
+    for c in r["notions"]:
+        if c["zone"] == "à retenir":
+            candidats.append(dict(c, code="n", cle=c["mot"], priorite=2, sorte="texte", fin_pos=c["pos"] + len(c["texte"])))
+    for c in r["vigilances"]:
+        if c["zone"] != "à retenir":
+            continue   # un « piège » est déjà un encadré de vigilance : y choisir les mots du piège est un jugement
+        candidats.append(dict(c, code="v", cle=None, priorite=5, sorte="texte", fin_pos=c["pos"] + len(c["texte"])))
+    for c in r["liens"]:
+        # « SI / SINON / RÉPÉTER » sont des mots d'algorithme, pas des liens du discours : « Sinon, » seulement en tête de phrase
+        if c["texte"].lower() == "sinon" and not (c["texte"] == "Sinon" and source_suit(r, c) == ","):
+            continue
+        if c["texte"].lower() in LIENS_SURS:
+            candidats.append(dict(c, code="l", cle=None, priorite=6, sorte="texte", fin_pos=c["pos"] + len(c["texte"])))
+
+    choisis, pris = [], []
+    par_ligne, notions_ligne, consignes_ligne, liens_ligne = (collections.Counter() for _ in range(4))
+    vigilances_ecran, vigilances_bloc, notions_bloc = collections.Counter(), collections.Counter(), collections.Counter()
+    cles_ecran = collections.defaultdict(set)
+    for c in sorted(candidats, key=lambda c: (c["priorite"], c["pos"])):
+        v, code = c["visible"], c["code"]
+        if any(c["pos"] < f and d < c["fin_pos"] for d, f in pris):
+            continue                                              # deux reliefs ne se chevauchent pas
+        if par_ligne[v] >= SEUILS["ligne"]:
+            continue
+        if code == "n" and (notions_ligne[v] >= SEUILS["notions_ligne"] or c["cle"] in cles_ecran[c["ecran_ligne"]]
+                            or (c["retenir_ligne"] and notions_bloc[c["retenir_ligne"]] >= SEUILS["cache"])):
+            continue
+        if code == "c" and consignes_ligne[v] >= SEUILS["consignes_ligne"]:
+            continue
+        if code == "v" and (vigilances_ecran[c["ecran_ligne"]] >= SEUILS["vigilances_ecran"]
+                            or (c["bloc_ligne"] and vigilances_bloc[c["bloc_ligne"]] >= 1)):
+            continue
+        if code == "l" and liens_ligne[v] >= 1:
+            continue
+        par_ligne[v] += 1
+        if code == "n":
+            notions_ligne[v] += 1
+            cles_ecran[c["ecran_ligne"]].add(c["cle"])
+            if c["retenir_ligne"]:
+                notions_bloc[c["retenir_ligne"]] += 1
+        elif code == "c":
+            consignes_ligne[v] += 1
+        elif code == "v":
+            vigilances_ecran[c["ecran_ligne"]] += 1
+            if c["bloc_ligne"]:
+                vigilances_bloc[c["bloc_ligne"]] += 1
+        else:
+            liens_ligne[v] += 1
+        pris.append((c["pos"], c["fin_pos"]))
+        choisis.append(c)
+
+    # notions NOUVELLES : la première marque de chaque notion dans la page ; 3 par écran, 7 par séance
+    while True:
+        vues, par_ecran, par_seance = set(), collections.defaultdict(list), collections.defaultdict(list)
+        for c in sorted((c for c in choisis if c["code"] == "n"), key=lambda c: c["pos"]):
+            if c["cle"] not in vues:
+                vues.add(c["cle"])
+                par_ecran[c["ecran_ligne"]].append(c)
+                if c["seance_ligne"]:
+                    par_seance[c["seance_ligne"]].append(c)
+        trop = next((cs for cs in par_ecran.values() if len(cs) > SEUILS["notions_ecran"]), None) \
+            or next((cs for cs in par_seance.values() if len(cs) > SEUILS["notions_seance"]), None)
+        if not trop:
+            break
+        a_retirer = max(trop, key=lambda c: (c["priorite"], c["pos"]))   # d'abord une première rencontre, la plus tardive
+        choisis = [c for c in choisis if not (c["code"] == "n" and c["cle"] == a_retirer["cle"] and c["pos"] >= a_retirer["pos"]
+                                              and c["ecran_ligne"] == a_retirer["ecran_ligne"])]
+    return sorted(choisis, key=lambda c: c["pos"])
+
+
+def source_suit(r, c):
+    """Le caractère qui suit un candidat dans la source."""
+    return r["source"][c["fin_pos"] if "fin_pos" in c else c["pos"] + len(c["texte"])][:1] if r.get("source") else ""
+
+
+def ligne_de_la_legende(source):
+    """La ligne qui ferme la carte « Avant de commencer » : la légende se pose juste après. 0 si la page n'a pas la carte."""
+    m = re.search(r"<section\b[^>]*\bclass\s*=\s*[\"'][^\"']*\btrois-lignes\b", source)
+    if not m:
+        return 0
+    f = source.find("</section>", m.end())
+    return source.count("\n", 0, f) + 1 if f != -1 else 0
+
+
+def geste_vague(args):
+    import contextlib
+    import io
+    import poser_relief
+    page = args.page
+    with open(page, encoding="utf-8") as f:
+        source0 = f.read()
+    if re.search(r"\bdata-relief\s*=\s*[\"'][nlvc][\"']", re.sub(r"<script\b.*?</script\s*>|<style\b.*?</style\s*>|<!--.*?-->", "", source0, flags=re.S)):
+        print("%s : déjà reprise (elle porte des reliefs) — une vague ne repasse pas sur une page triée à la main." % os.path.basename(page))
+        return 0
+    index, fichiers = vocabulaire_pour(page, args.vocabulaire)
+    avant = mesurer_html(source0)
+    deja = {(e["regle"], e["message"]) for e in avant["ecarts"]}
+    r = lire(source0, index)
+    choisis = choisir(r, index)
+    legende = ligne_de_la_legende(source0)
+    ecartes, essais, neufs, sans_cache = [], 0, [], set()
+    while True:
+        essais += 1
+        with open(page, "w", encoding="utf-8") as f:
+            f.write(source0)
+        if not choisis:
+            break
+        caches = sorted({c["retenir_ligne"] for c in choisis if c["code"] == "n" and c["retenir_ligne"]} - sans_cache)
+        ns = argparse.Namespace(page=page, vocabulaire=args.vocabulaire, changer="rien", retirer=None, tsv=None, essai=False,
+                                coder=["%s=%s" % (c["adresse"], c["code"]) for c in choisis if c["sorte"] == "gras"],
+                                envelopper=["%s=%s" % (c["adresse"], c["code"]) for c in choisis if c["sorte"] == "texte"],
+                                cacher=["L%d" % n for n in caches], legende_apres=("L%d" % legende) if legende else None)
+        tampon = io.StringIO()
+        with contextlib.redirect_stdout(tampon), contextlib.redirect_stderr(tampon):
+            code = geste_appliquer(ns)
+            if code == 0:
+                poser_relief.main([page, "--definitions"] + [x for v in (args.vocabulaire or []) for x in ("--vocabulaire", v)])
+        if code != 0:
+            with open(page, "w", encoding="utf-8") as f:
+                f.write(source0)
+            print("%s : REFUS de l'application — %s" % (os.path.basename(page), tampon.getvalue().strip().splitlines()[-1][:200]), file=sys.stderr)
+            return 1
+        with open(page, encoding="utf-8") as f:
+            ecrite = f.read()
+        apres = mesurer_html(ecrite)
+        # le contrôle parle des lignes de la page ÉCRITE : le bloc posé dans l'en-tête et la légende les ont décalées
+        en_tete = ecrite.count("\n") - source0.count("\n") - (1 if legende else 0)
+
+        def origine(n):
+            n -= en_tete
+            return n - 1 if legende and n > legende else n
+        neufs = [dict(e, ligne=origine(e["ligne"])) for e in apres["ecarts"] if (e["regle"], e["message"]) not in deja]
+        if not neufs or essais > 60:
+            break
+        e = neufs[0]
+        if e["regle"] == "R10" and "sans notion" in e["message"] and e["ligne"] not in sans_cache:
+            sans_cache.add(e["ligne"])   # deux encadrés sur une même ligne de la source : le bouton irait au mauvais
+            continue
+        code_vise = "v" if "vigilance" in e["message"] else ("c" if e["regle"] == "R8" else None)
+        if e["regle"] == "R3":
+            visés = [c for c in choisis if c["ecran_ligne"] == e["ligne"] and c["code"] == (code_vise or "n")]
+        elif e["regle"] == "R9":
+            visés = [c for c in choisis if c["seance_ligne"] == e["ligne"] and c["code"] == "n"]
+        elif e["regle"] == "R10":
+            visés = [c for c in choisis if c["retenir_ligne"] == e["ligne"] and c["code"] == "n"]
+        else:
+            visés = [c for c in choisis if c["ligne"] == e["ligne"] and (code_vise is None or c["code"] == code_vise)] \
+                or [c for c in choisis if abs(c["ligne"] - e["ligne"]) <= 3]
+        if not visés:
+            break
+        perdu = max(visés, key=lambda c: (c["priorite"], c["pos"]))
+        ecartes.append((perdu["code"], perdu["texte"], e["regle"]))
+        choisis = [c for c in choisis if c is not perdu]
+    if neufs:
+        with open(page, "w", encoding="utf-8") as f:
+            f.write(source0)
+        print("%s : NON REPRISE — un écart reste que la vague ne sait pas lever : %s l. %d %s"
+              % (os.path.basename(page), neufs[0]["regle"], neufs[0]["ligne"], neufs[0]["message"][:160]), file=sys.stderr)
+        return 1
+    par_code = collections.defaultdict(list)
+    for c in choisis:
+        par_code[c["code"]].append(c["texte"] if c["code"] != "n" else c["cle"])
+    compte = collections.Counter(c["code"] for c in choisis)
+    juger_ = sum(1 for e in r["gras"] if e["position"] == "fil" and not e["bloc"] and e["proposition"] == "?")
+    bilan = {"page": page, "lot": nom_lot(page), "vocabulaire": len({v[0] for v in index.values()}) if fichiers else 0,
+             "n": compte["n"], "l": compte["l"], "v": compte["v"], "c": compte["c"], "notions": sorted(set(par_code["n"])),
+             "vigilances": par_code["v"], "liens": par_code["l"], "verbes": sorted(set(x.lower() for x in par_code["c"])),
+             "caches": len({c["retenir_ligne"] for c in choisis if c["code"] == "n" and c["retenir_ligne"]} - sans_cache),
+             "contextes": [(c["code"], c["zone"], c["priorite"], re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>?", "", source0[max(0, c["pos"] - 70):c["pos"]])))[-55:]
+                            + "【" + c["texte"] + "】" + re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>?", "", source0[c["fin_pos"]:c["fin_pos"] + 60])))[:40])
+                           for c in choisis if c["code"] != "c"],
+             "legende": bool(legende), "ecartes": ecartes, "a_juger": juger_, "essais": essais,
+             "ecarts_avant": len(avant["ecarts"]), "modifiee": bool(choisis)}
+    print("%s — n %d · l %d · v %d · c %d · %d « À retenir » à mots cachés · légende %s · %d gras restent à juger%s"
+          % (bilan["lot"], bilan["n"], bilan["l"], bilan["v"], bilan["c"], bilan["caches"], "posée" if legende else "ABSENTE (pas de carte d'ouverture)",
+             juger_, (" · écartés pour tenir les repères : %d" % len(ecartes)) if ecartes else ""))
+    for titre, cle_ in (("notions", "notions"), ("vigilances", "vigilances"), ("liens", "liens"), ("verbes", "verbes")):
+        if bilan[cle_]:
+            print("   %-10s %s" % (titre, " · ".join(bilan[cle_])[:420]))
+    if args.json:
+        with open(args.json, "w", encoding="utf-8") as f:
+            json.dump(bilan, f, ensure_ascii=False, indent=1)
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Audit du gras, propositions de relief, application des décisions.")
     sous = ap.add_subparsers(dest="geste")
@@ -762,19 +1030,24 @@ def main(argv=None):
     x = sous.add_parser("appliquer")
     x.add_argument("page")
     x.add_argument("--vocabulaire", action="append")
-    x.add_argument("--changer", help='décisions qui corrigent la proposition : "12=n 13=- 14== 20-25=-"')
+    x.add_argument("--changer", help='décisions qui corrigent la proposition : "12=n 13=- 14== 20-25=-" ; "rien" garde tous les gras listés')
     x.add_argument("--envelopper", action="append", help='coder un mot qui n\'est pas en gras : "L1234:donc=l"')
     x.add_argument("--retirer", action="append", help='retirer un gras hors liste (parmi les trois premiers mots d\'une ligne) : "L3120:types"')
+    x.add_argument("--coder", action="append", help='coder un gras tel qu\'il est, où qu\'il soit dans sa ligne : "L3436:tracer=n"')
     x.add_argument("--cacher", nargs="*", help="lignes des encadrés « À retenir » qui reçoivent les mots cachés : L3367 L3470")
     x.add_argument("--legende-apres", dest="legende_apres", help="poser l'emplacement de la légende après cette ligne : L3003")
     x.add_argument("--tsv", help="écrire le relevé des décisions")
     x.add_argument("--essai", action="store_true", help="tout vérifier, ne rien écrire")
+    w = sous.add_parser("vague")
+    w.add_argument("page")
+    w.add_argument("--vocabulaire", action="append")
+    w.add_argument("--json", help="écrire le bilan de la page")
     args = ap.parse_args(argv)
     if not args.geste:
         ap.print_help(sys.stderr)
         return 2
     try:
-        return {"audit": geste_audit, "proposer": geste_proposer, "appliquer": geste_appliquer}[args.geste](args)
+        return {"audit": geste_audit, "proposer": geste_proposer, "appliquer": geste_appliquer, "vague": geste_vague}[args.geste](args)
     except OSError as e:
         print("Lecture impossible : %s" % e, file=sys.stderr)
         return 2

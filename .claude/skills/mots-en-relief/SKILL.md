@@ -143,6 +143,37 @@ python3 _outils/relief/controle_relief.py <page.html> --strict --detail
   `python3 _outils/voix_consignes/poser.py --verifier <page>` le confirme.
 - Garder la ligne de commande dans la description de la PR : elle dit chaque décision, et se rejoue.
 
+### La vague : reprendre beaucoup de pages (Pascal, 24/12/2026 : « maintenant »)
+
+```bash
+python3 _outils/relief/proposer_relief.py vague <page.html> --json bilan.json
+```
+
+La vague pose **seulement ce qui est sûr**, dans les repères, puis le bloc et les définitions, et vérifie au contrôle :
+le verbe en tête d'une ligne de consigne (c) ; un mot du vocabulaire du lot dans un « À retenir », ou déjà en gras à sa
+première rencontre (n) ; dans un « À retenir », le premier groupe « ne … pas / plus / jamais » (v) et un connecteur sans
+ambiguïté — donc, car, parce que, « Sinon, » (l) ; les mots cachés ; la légende sous la carte d'ouverture.
+
+- **Elle ne retire aucun gras et ne juge aucune insistance** : ce tri reste à faire à la main, page par page.
+- **Hors d'un « À retenir », elle ne pose aucune vigilance.** Essai à blanc du 24/12 sur 57 séquences : une négation en
+  gras y est trop souvent un réglage (« aucun »), un terme (« sans fil »), une réassurance (« Aucune note »), un récit.
+- **Sans vocabulaire, pas de notion** : la séquence reçoit ses consignes, ses vigilances et ses liens ; les notions
+  viennent après `lexique-sequence`.
+- **Elle ne repasse pas sur une page triée à la main** (une page qui porte déjà un relief).
+- Lire le bilan de chaque page avant de livrer : il cite chaque notion, chaque vigilance, chaque lien.
+
+### Trois attributs de plus (24/12/2026)
+
+- **Au survol de la souris**, la définition s'ouvre ; elle se ferme quand la souris s'éloigne, reste si on clique. Au
+  doigt et au clavier, rien ne change. C'est le bloc (version 2) : `poser_relief.py` le met à jour dans une page.
+- **`data-relief-cle`** : le mot-clé de la séquence — le mot du programme, « innovation de rupture » en `3e_C1.1`. Il se
+  marque partout où il s'enseigne ; le contrôle ne lui applique pas « une fois par écran » (R5). Un ou deux par séquence.
+- **`data-relief-renvoi`** : dans un bloc écrit par un outil (la carte « Avant de commencer »), la notion ne porte pas
+  sa définition ; elle prend celle de la même notion ailleurs dans la page. Le relief s'écrit alors dans les données de
+  l'outil (`trois_lignes_<lot>.json`), avec `data-terme`, et l'outil repose son bloc.
+- **Une vraie définition pour une notion de QCM** : dans `vocabulaire_<lot>.json`, `"definition_propre": true` dit que
+  l'entrée porte la définition du mot ; l'« à retenir » du QCM reste ce qu'il est, plus bas dans le lexique.
+
 ### Ce que les trois pilotes ont appris (24/12/2026 : `3e_C9.1`, `3e_C6.1`, `3e_C1.1`)
 
 - **La carte « Avant de commencer » ne se touche pas.** Elle est posée par `trois_lignes.py` d'après ses données, sans
@@ -166,7 +197,7 @@ python3 _outils/relief/controle_relief.py <page.html> --strict --detail
 ## Dans le dépôt
 
 - Outils : `_outils/relief/` — `relief.css`, `relief.js`, `poser_relief.py`, `controle_relief.py`, `proposer_relief.py`,
-  bancs `tests_controle_relief.py` (35 cas) et `tests_proposer_relief.py` (34 cas).
+  bancs `tests_controle_relief.py` (38 cas) et `tests_proposer_relief.py` (38 cas).
 - Règle d'or **n°398, en essai** (journal, 24/12/2026). Audit des 60 séquences : `docs/audits/audit_relief_2026-12-24.md`.
   Suivi, séquence par séquence : `docs/chantiers/SUIVI_RELIEF.md` (engendré par `proposer_relief.py audit … --suivi`).
 - Une séquence par PR (`fable/theme-N/relief-<lot>`), qui ne contient que la page, et le vocabulaire du lot s'il change.

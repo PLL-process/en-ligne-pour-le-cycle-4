@@ -26,7 +26,10 @@ Mesuré, donc établi — un ÉCART :
   R3  trop de relief dans un écran : plus de 10 % de ses mots (écrans d'au moins 40 mots), plus de 3 notions
       nouvelles, ou plus de 2 vigilances.
   R4  notion sans définition (data-def absent ou vide) : elle a la forme d'un mot qui s'ouvre et ne s'ouvre pas.
-  R5  même notion marquée deux fois dans le même écran.
+      Une notion data-relief-renvoi prend la définition de la même notion ailleurs dans la page (bloc écrit par un
+      outil) : écart seulement si aucune ne la définit.
+  R5  même notion marquée deux fois dans le même écran — sauf le mot-clé déclaré de la séquence (data-relief-cle :
+      le mot du programme, marqué partout où il s'enseigne ; plus de deux mots-clés dans une page : à juger, J5).
   R6  relief mal placé : dans un titre, un bouton, un lien, un résumé de volet, une barre de navigation, une
       proposition de QCM (le relief y soufflerait la réponse), du code, ou dans un autre relief.
   R7  code inconnu : data-relief ne vaut ni n, ni l, ni v, ni c.
@@ -340,10 +343,21 @@ def mesurer_html(source, seuils=None, mots_max=None):
             ecart("R6", m.ligne, "relief dans un autre relief : %s" % cite)
         elif m.interdit:
             ecart("R6", m.ligne, "relief dans %s : %s" % (m.interdit, cite))
-        if m.code == "n" and not m.attrs.get("data-def", "").strip():
-            ecart("R4", m.ligne, "notion sans définition (data-def) : %s" % cite)
         if m.code == "n":
             m.cle = tuple(jetons(m.attrs.get("data-terme") or m.texte))
+
+    # R4 — une notion s'ouvre sur une définition : la sienne, ou celle de la même notion ailleurs dans la page (renvoi)
+    definies = {m.cle for m in reliefs if m.code == "n" and getattr(m, "cle", None) and m.attrs.get("data-def", "").strip()}
+    for m in reliefs:
+        if m.code != "n" or not hasattr(m, "cle") or m.attrs.get("data-def", "").strip():
+            continue
+        cite = "« %s »" % propre(m.texte)
+        if "data-relief-renvoi" in m.attrs:
+            if m.cle not in definies:
+                ecart("R4", m.ligne, "renvoi sans définition dans la page (data-relief-renvoi) : %s — aucune autre notion « %s » n'est définie"
+                      % (cite, " ".join(m.cle)))
+        else:
+            ecart("R4", m.ligne, "notion sans définition (data-def) : %s" % cite)
 
     valides = [m for m in reliefs if m.code in CODES and not m.imbrique]
 
@@ -415,7 +429,8 @@ def mesurer_html(source, seuils=None, mots_max=None):
                   % (len(vigilances), nom_ecran(z), s["vigilances_ecran"]))
         vues = {}
         for m in rs:
-            if m.code == "n" and m.cle:
+            # le mot-clé déclaré de la séquence (data-relief-cle) se marque partout où il s'enseigne : R5 ne le compte pas
+            if m.code == "n" and m.cle and "data-relief-cle" not in m.attrs:
                 vues.setdefault(m.cle, []).append(m)
         for cle, ms in vues.items():
             if len(ms) > 1:
@@ -463,6 +478,10 @@ def mesurer_html(source, seuils=None, mots_max=None):
                 exemples.append("l. %d « %s »" % (g.ligne, propre(g.texte, 32)))
     if fil:
         juger("J3", 0, "%s sans code dans le fil du texte (%s) : %s" % (pl(fil, "gras", "gras"), pl(mots_fil, "mot"), " · ".join(exemples)))
+    cles_declarees = {m.cle for m in valides if m.code == "n" and getattr(m, "cle", None) and "data-relief-cle" in m.attrs}
+    if len(cles_declarees) > 2:
+        juger("J5", 0, "%d mots-clés déclarés (data-relief-cle) : %s — un ou deux par séquence, sinon plus rien n'est particulier"
+              % (len(cles_declarees), ", ".join("« %s »" % " ".join(c) for c in sorted(cles_declarees))))
     if lecteur.italiques:
         juger("J4", 0, "%s (<i>, <em>) : à éviter pour les élèves qui lisent mal" % pl(lecteur.italiques, "italique"))
 
