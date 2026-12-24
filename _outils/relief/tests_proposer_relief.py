@@ -99,6 +99,17 @@ def bloc_sans_fin_n_avale_pas_la_page():
     assert not r["blocs"] and not r["gras"][0]["bloc"]
 
 
+@cas
+def carte_posee_par_un_outil_sans_marqueurs():
+    corps = ('<section class="card trois-lignes"><ul><li>Ce que tu vas voir ici : le <b>capteur</b> et la suite.</li></ul></section>'
+             + PHRASE)
+    r = pr.lire(page(corps), index())
+    fil_ = [(e["texte"], e["proposition"], bool(e["bloc"])) for e in r["gras"] if e["position"] == "fil"]
+    assert fil_ == [("capteur", "·", True), ("capteur", "n", False)], fil_
+    code, apres, _ = jouer(corps)
+    assert code == 0 and "voir ici : le <b>capteur</b> et" in apres, "la carte reste telle que ses données la posent"
+
+
 # ------------------------------------------------------------------------------------------------ propositions
 @cas
 def notion_a_la_premiere_rencontre_puis_retrait():

@@ -85,6 +85,9 @@ LOGICIEL = re.compile(r"(Ctrl|Alt|Maj|Entrée|Échap|\.\w{2,4}\b|→|›|>|Fichi
 NOMBRE = re.compile(r"\d")
 #: un gras écrit par un poseur sans marqueurs : il se reprend dans la source du poseur, pas dans la page
 POSES_AILLEURS = {"exactement le même": "_outils/poser_versions_etayees.py"}
+#: un bloc sans marqueurs, écrit par un outil d'après un fichier de données : son --verifier compare la page à ce
+#: qu'il poserait, à l'octet (24/12/2026 : la carte « Avant de commencer » de 3e_C9.1 sortait « à reposer »)
+CLASSES_POSEES = {"trois-lignes": "trois_lignes.py (données trois_lignes_<lot>.json)"}
 TITRE_PAR_CLASSE = re.compile(r"(?:^|-)(titre|title|legende|chapeau|badge|etiquette|pastille|num)(?:-|$)")
 LIBELLE = re.compile(r"^\s*(?:[«\"“]|[^\w\sÀ-ÿ(])")   # commence par un guillemet, un pictogramme, un symbole
 CAPITALES = re.compile(r"(?<![\wÀ-ÿ])[A-ZÀ-ÖØ-Þ]{4,}(?![\wÀ-ÿ])")
@@ -176,6 +179,10 @@ def blocs_outil(source):
     return blocs
 
 
+def classe_posee(anc):
+    return next((CLASSES_POSEES[c] for _, classes, _ in anc for c in classes if c in CLASSES_POSEES), "")
+
+
 def zone_de(anc):
     for balise, classes, _ in reversed(anc):
         for nom, motif in ZONES:
@@ -256,7 +263,7 @@ def lire(source, index=None):
         titre = any(TITRE_PAR_CLASSE.search(c) for _, classes, _ in anc[-2:] for c in classes)
         position = "structure" if (g.structure or g.interdit or titre) else ("tête" if g.avant < 3 else "fil")
         e = {"ligne": g.ligne, "texte": re.sub(r"\s+", " ", g.texte).strip(), "mots": g.nb, "position": position,
-             "zone": zone_de(anc), "bloc": dans_bloc(debut), "seance": seances.get(id(g.seance), 0),
+             "zone": zone_de(anc), "bloc": dans_bloc(debut) or classe_posee(anc), "seance": seances.get(id(g.seance), 0),
              "ecran": g.ecran.titre or g.ecran.nom, "debut": getattr(g, "src_debut", None),
              "fin": getattr(g, "src_fin", None), "nu": getattr(g, "nu", False), "balise": g.balise,
              "proposition": "=", "raison": ""}
@@ -293,7 +300,7 @@ def lire(source, index=None):
         tete = cle_ligne not in debut_de_ligne
         if g is None or g.avant >= 3:
             debut_de_ligne[cle_ligne] = True
-        if g is not None or pos is None or cadre["relief"] is not None or cadre["interdit"] or cadre["structure"] or dans_bloc(pos):
+        if g is not None or pos is None or cadre["relief"] is not None or cadre["interdit"] or cadre["structure"] or dans_bloc(pos) or classe_posee(anc):
             continue
         zone = zone_de(anc)
         fin = source.find("<", pos)
