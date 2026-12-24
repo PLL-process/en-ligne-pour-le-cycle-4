@@ -4,6 +4,7 @@ details.o3d-film.f3d-volet{margin:12px 0;padding:0;border:0;background:none}   /
 .f3d-volet>summary::-webkit-details-marker{display:none}
 .f3d-volet>summary::after{content:"▸";margin-left:auto;font-size:1.3em;color:var(--hl,#61dafb)}
 .f3d-volet[open]>summary::after{content:"▾"}
+details.o3d-film.f3d-volet>summary::before{content:none}   /* la page a parfois sa propre flèche : une seule suffit */
 .f3d-volet>summary:hover{border-color:var(--hl,#61dafb)}
 .f3d-volet>summary:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 .f3d-volet>summary small{display:block;font-size:.88em;font-weight:400;color:var(--sub,#9bbefc)}
@@ -92,7 +93,7 @@ details.o3d-film.f3d-volet{margin:12px 0;padding:0;border:0;background:none}   /
 .f3d-avec-chaine .f3d-chaine{order:3}
 .f3d-avec-chaine .f3d-cote{order:4}
 .f3d-avec-chaine .f3d-note{order:5}
-@container (max-width:910px){.f3d-chaine svg{width:1094px;max-width:none}}   /* plus petit texte : 12 px ; le cadre (.cel) défile de côté (n°376) */
+@container (max-width:819px){.f3d-chaine svg{width:984px;max-width:none}}   /* plus petit texte : 12 px ; le cadre (.cel) défile de côté (n°376) */
 @container (min-width:760px){
   .f3d-avec-chaine .f3d-grille{--f3d-h:min(42vh,460px);display:grid;grid-template-columns:minmax(0,calc(var(--f3d-h)*1.4218)) minmax(240px,1fr);justify-content:stretch}
   .f3d-avec-chaine .f3d-ecran{grid-column:1;grid-row:1/span 3}

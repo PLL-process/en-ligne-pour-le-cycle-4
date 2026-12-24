@@ -547,30 +547,33 @@ def borne_velo():
         'la change en énergie cinétique de translation, pour soulever le pêne : le vélo est libre.', H, W)
     d.parts.clear()                                  # le titre reste dans <title> : la page le dit déjà au-dessus du film
 
+    def dire(x, y, texte, couleur, ancre='middle'):  # 20 px : au moins 10 px à l'écran dès que la page donne 820 px au schéma
+        d.text(x, y, texte, couleur, 20, anchor=ancre, role='flow')
+
     def morceau(nom, *gestes):
         d.parts.append('<g data-id="%s">' % nom)
         for g in gestes: g()
         d.parts.append('</g>')
     yi, ye = 34, 262                                 # le haut des blocs d'information, puis d'énergie
     ai, ae = yi + 38, ye + 38                        # la ligne des flèches
-    d.text(20, yi + 74, 'INFORMATION', CYAN, 22, True, anchor='start'); d.text(20, yi + 100, 'elle décide', CYAN, 19, anchor='start')
-    d.text(20, ye + 74, 'ÉNERGIE', ORANGE, 22, True, anchor='start'); d.text(20, ye + 100, 'elle agit', ORANGE, 19, anchor='start')
-    morceau('carte', lambda: d.arrow([(20, ai), (220, ai)], CYAN, 'Ta carte :\nle n° 27', 20, ai - 47, lanchor='start'))
+    d.text(20, yi + 74, 'INFORMATION', CYAN, 22, True, anchor='start'); d.text(20, yi + 102, 'elle décide', CYAN, 20, anchor='start')
+    d.text(20, ye + 74, 'ÉNERGIE', ORANGE, 22, True, anchor='start'); d.text(20, ye + 102, 'elle agit', ORANGE, 20, anchor='start')
+    morceau('carte', lambda: d.arrow([(20, ai), (220, ai)], CYAN), lambda: dire(20, ai - 45, 'Ta carte :\nle n° 27', CYAN, 'start'))
     morceau('acquerir', lambda: d.block(230, yi, 'ACQUÉRIR', 'Lecteur de carte', CYAN, w=230, csize=20))
-    morceau('numero', lambda: d.arrow([(466, ai), (610, ai)], CYAN, 'n° 27, écrit\navec 0 et 1', 538, ai - 47))
+    morceau('numero', lambda: d.arrow([(466, ai), (610, ai)], CYAN), lambda: dire(538, ai - 45, 'n° 27, écrit\navec 0 et 1', CYAN))
     morceau('traiter', lambda: d.block(620, yi, 'TRAITER', 'Carte de commande\net liste des abonnés', VIOLET, w=230, csize=20))
-    morceau('oui', lambda: d.arrow([(856, ai), (1000, ai)], CYAN, 'abonné :\noui', 928, ai - 47))
+    morceau('oui', lambda: d.arrow([(856, ai), (1000, ai)], CYAN), lambda: dire(928, ai - 45, 'abonné :\noui', CYAN))
     morceau('communiquer', lambda: d.block(1010, yi, 'COMMUNIQUER', 'Ordre au relais\nÉcran de la borne', GREEN, w=230, csize=20))
     xe, le = [230, 570, 910, 1250], 200
-    morceau('ordre', lambda: d.arrow([(1246, ai), (1290, ai), (1290, 208), (xe[1] + le / 2, 208), (xe[1] + le / 2, ye - 10)], GREEN,
-                                     'Ordre :\nlibérer le vélo', 1306, ai + 40, dashed=True, lanchor='start'))
-    morceau('reseau', lambda: d.arrow([(20, ae), (xe[0] - 10, ae)], ORANGE, 'Réseau électrique :\nénergie électrique', 20, ae - 47, lanchor='start'))
+    morceau('ordre', lambda: d.arrow([(1246, ai), (1290, ai), (1290, 208), (xe[1] + le / 2, 208), (xe[1] + le / 2, ye - 10)], GREEN, dashed=True),
+            lambda: dire(1306, ai + 40, 'Ordre :\nlibérer le vélo', GREEN, 'start'))
+    morceau('reseau', lambda: d.arrow([(20, ae), (xe[0] - 10, ae)], ORANGE), lambda: dire(20, ae - 45, 'Réseau électrique :\nénergie électrique', ORANGE, 'start'))
     for i, (nom, f, comp, col) in enumerate([('alimenter', 'ALIMENTER', 'Alimentation', YELLOW), ('distribuer', 'DISTRIBUER', 'Relais', CYAN),
                                              ('convertir', 'CONVERTIR', 'Moteur électrique', VIOLET), ('transmettre', 'TRANSMETTRE', 'Pignon\net crémaillère', GREEN)]):
         morceau(nom, lambda: d.block(xe[i], ye, f, comp, col, w=le, csize=20))
     for nom, i, lab in (('electrique', 0, 'énergie\nélectrique'), ('passe', 1, 'énergie\nélectrique'), ('rotation', 2, 'énergie cinétique\nde rotation')):
-        morceau(nom, lambda: d.arrow([(xe[i] + le + 6, ae), (xe[i + 1] - 10, ae)], ORANGE, lab, xe[i] + le + 68, ae - 47))
-    morceau('action', lambda: d.arrow([(xe[3] + le + 6, ae), (W - 20, ae)], ORANGE, 'énergie cinétique\nde translation', xe[3] + le + 84, ae - 47),
+        morceau(nom, lambda: d.arrow([(xe[i] + le + 6, ae), (xe[i + 1] - 10, ae)], ORANGE), lambda: dire(xe[i] + le + 68, ae - 45, lab, ORANGE))
+    morceau('action', lambda: d.arrow([(xe[3] + le + 6, ae), (W - 20, ae)], ORANGE), lambda: dire(xe[3] + le + 88, ae - 45, 'énergie cinétique\nde translation', ORANGE),
             lambda: d.text(W - 98, ae + 40, 'Soulever le pêne :\nle vélo est libre', WHITE, 20, True))
     d.save(C4 / '4e/4e_C4.1_book-train/Images/chaines_borne-velo.svg')
 
