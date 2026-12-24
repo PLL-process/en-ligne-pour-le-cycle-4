@@ -236,8 +236,14 @@
   .tpa-jauge-fond{fill:#1a2a44}
   .tpa-jauge{fill:#c68ef2}
   .tpa-dessin .tpa-heure-cachee{opacity:0;transition:opacity .4s}
+  /* les trois films réalistes, avant l'animation (24/12/2026) : trois volets engendrés par _outils/film_3d/poser.py ; ici, seulement leur cadre */
+  .appareils3d{margin:12px 0;padding:10px 14px 12px;border:1px solid #274a8a;border-left:4px solid #61dafb;border-radius:12px;background:#0a1b3d}
+  .appareils3d h4{margin:2px 0 4px}
+  .appareils3d>p{margin:4px 0 10px}
+  @media(max-width:620px){.appareils3d{margin:12px -10px;padding:8px 8px 10px}}
+  @media print{.appareils3d{display:none!important}}
   /* sous le dessin */
-  /* les trois appareils en 3D (26/11/2026) : aux étapes 2, 5 et 8, un film court prend la place du dessin */
+  /* les trois appareils en 3D (26/11/2026 ; films réalistes le 24/12/2026) : aux étapes 2, 5 et 8, un extrait du film prend la place du dessin */
   .tpa-scene{position:relative}
   .tpa-3d{position:absolute;inset:0;margin:0 auto;max-width:640px}
   .tpa-3d video{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px;background:#071633;cursor:pointer}
@@ -4003,6 +4009,142 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <p>Le <b>µg</b> (microgramme) est un <b>millionième de gramme</b> — un grain de sable pèse déjà
     1&nbsp;000&nbsp;µg. <br>Le <b>m³</b> est un cube d'un mètre de côté, à peu près l'air d'une cabine de douche.</p>
   </div>
+  <!-- trois appareils : films réalistes (_outils/film_3d/, 24/12/2026), lisibles sans Internet (n°305) ; à l'impression, la bande p3Bande3d les remplace -->
+  <section class="appareils3d" id="appareils-3d" aria-labelledby="appareils3dTitre">
+    <h4 aria-level="3" id="appareils3dTitre">🎥 Les trois appareils, en marche</h4>
+    <p>Ouvre les trois films, l'un après l'autre. <br>Dans chacun, cherche&nbsp;: <b>qu'est-ce qui change quand il y a plus de poussière&nbsp;?</b></p>
+<!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<link rel="stylesheet" href="../../../../_ressources-communes/film3d/film3d.css">
+<details class="o3d-film f3d-volet" id="appareil3d_lumiere-film-volet" name="appareils-3d">
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_lumiere_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><span>🎬 P1 · Par la lumière <small>Film en 3D, 48 secondes, avec la voix.</small></span></summary>
+  <div class="f3d"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="appareil3d_lumiere-film" controls playsinline preload="none" width="1200" height="844" poster="Images/poussiere_lumiere_fonctionnement.jpg"
+      aria-label="Film en 3D de 48 secondes, avec la voix : dans une salle de classe sombre, la poussière ne brille que dans un rayon de soleil ; dans la cour, un ventilateur aspire l&#x27;air dans un petit boîtier blanc ; dedans, une lampe envoie un fin faisceau, et chaque grain qui le traverse renvoie un éclat vers un capteur de lumière placé sur le côté ; plus l&#x27;air est chargé de poussière, plus les éclats se suivent. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/poussiere_lumiere_fonctionnement.webm" type="video/webm">
+      <source src="Films/poussiere_lumiere_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuOTAwIC0tPiAwMDowMDowNS4yNzgKQ2V0dGUgcG91c3Npw6hyZSwgdHUgbmUgbGEgdm9pcyBxdWUgZGFucyBsZSByYXlvbiBkZSBzb2xlaWwuIFBvdXJxdW9pID8KCjAwOjAwOjA2LjM0NyAtLT4gMDA6MDA6MDkuNDA0CkNoYXF1ZSBncmFpbiByZW52b2llIHVuIHBldSBkZSBsdW1pw6hyZSB2ZXJzIHRvbiDFk2lsLgoKMDA6MDA6MTAuNDA0IC0tPiAwMDowMDoxNi44MTgKQ2UgcGV0aXQgYXBwYXJlaWwgdXRpbGlzZSBsYSBtw6ptZSBhc3R1Y2UuIFVuIHZlbnRpbGF0ZXVyIGFzcGlyZSBsJ2FpciBkZSBsYSBjb3VyLgoKMDA6MDA6MTcuODk2IC0tPiAwMDowMDoyNC4yMTEKRGVkYW5zLCB1bmUgbGFtcGUgZW52b2llIHVuIGZpbiBmYWlzY2VhdS4gTGUgY2FwdGV1ciBkZSBsdW1pw6hyZSwgbHVpLCBlc3Qgc3VyIGxlIGPDtHTDqS4KCjAwOjAwOjI1LjI3MCAtLT4gMDA6MDA6MjkuNTU4CkRhbnMgbCdhaXIgcHJvcHJlLCBpbCBuZSByZcOnb2l0IHByZXNxdWUgcmllbi4gVW4gZ3JhaW4gYXJyaXZlLgoKMDA6MDA6MzAuNTc4IC0tPiAwMDowMDozNS4wOTEKVW4gw6ljbGF0ICEgTGUgZ3JhaW4gYSByZW52b3nDqSBkZSBsYSBsdW1pw6hyZSB2ZXJzIGxlIGNhcHRldXIuCgowMDowMDozNi4wOTEgLS0+IDAwOjAwOjQwLjYyNwpVbiBncmFpbiwgdW4gw6ljbGF0LiBMJ2FwcGFyZWlsIGxlcyBjb21wdGUgc2FucyBzJ2FycsOqdGVyLgoKMDA6MDA6NDEuNjI3IC0tPiAwMDowMDo0NC41NjQKUGx1cyBpbCB5IGEgZCfDqWNsYXRzLCBwbHVzIGwnYWlyIGVzdCBjaGFyZ8OpIGRlIHBvdXNzacOocmUuCg==" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="0.6" data-a="6.0"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_lumiere_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>Un rayon de soleil</b></button></li>
+      <li><button type="button" data-de="6.05" data-a="10.05"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_lumiere_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-16.6667%)"></span><b>Un grain de près</b></button></li>
+      <li><button type="button" data-de="10.1" data-a="17.55"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_lumiere_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><b>L&#x27;air entre</b></button></li>
+      <li><button type="button" data-de="17.6" data-a="24.92"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_lumiere_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>Lampe et capteur</b></button></li>
+      <li><button type="button" data-de="24.97" data-a="35.74"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_lumiere_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-66.6667%)"></span><b>Un grain arrive</b></button></li>
+      <li><button type="button" data-de="35.79" data-a="47.46"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_lumiere_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-83.3333%)"></span><b>L&#x27;appareil compte</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">ℹ️ Dans l&#x27;appareil, les grains sont grossis : en vrai, ils sont bien plus petits que ceux du rayon de soleil. Le faisceau est dessiné : dans l&#x27;air propre, on ne le verrait pas. Le mouvement est ralenti. Le tracé montre les derniers éclats ; le nombre les compte tous.</p>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <script type="application/json" class="f3d-donnees">{"voix":[[0.9,5.278,[["Cette",0.9],["poussière,",1.12],["tu",1.76],["ne",1.92],["la",2.08],["vois",2.24],["que",2.56],["dans",2.72],["le",2.88],["rayon",3.04],["de",3.44],["soleil.",3.6],["Pourquoi ?",4.71]]],[6.347,9.404,[["Chaque",6.35],["grain",6.65],["renvoie",7.05],["un",7.69],["peu",7.85],["de",8.01],["lumière",8.17],["vers",8.57],["ton",8.89],["œil.",9.21]]],[10.404,16.818,[["Ce",10.4],["petit",10.46],["appareil",10.94],["utilise",11.74],["la",12.3],["même",12.38],["astuce.",12.7],["Un",14.13],["ventilateur",14.37],["aspire",15.25],["l'air",15.81],["de",16.29],["la",16.37],["cour.",16.53]]],[17.896,24.211,[["Dedans,",17.9],["une",18.52],["lampe",18.76],["envoie",19.24],["un",19.8],["fin",19.88],["faisceau.",20.2],["Le",21.48],["capteur",21.64],["de",22.28],["lumière,",22.36],["lui,",23.0],["est",23.32],["sur",23.48],["le",23.64],["côté.",23.8]]],[25.27,29.558,[["Dans",25.27],["l'air",25.27],["propre,",25.73],["il",26.13],["ne",26.29],["reçoit",26.45],["presque",26.93],["rien.",27.41],["Un",28.41],["grain",28.73],["arrive.",29.21]]],[30.578,35.091,[["Un",30.58],["éclat !",30.8],["Le",32.06],["grain",32.3],["a",32.7],["renvoyé",32.86],["de",33.5],["la",33.58],["lumière",33.74],["vers",34.14],["le",34.46],["capteur.",34.54]]],[36.091,40.627,[["Un",36.09],["grain,",36.23],["un",36.79],["éclat.",37.11],["L'appareil",38.43],["les",39.31],["compte",39.47],["sans",39.87],["s'arrêter.",40.11]]],[41.627,44.564,[["Plus",41.63],["il",41.69],["y",41.85],["a",41.93],["d'éclats,",42.09],["plus",42.89],["l'air",43.05],["est",43.45],["chargé",43.53],["de",43.93],["poussière.",44.09]]]],"question":{"t":30.28,"titre":"Que va-t-il se passer ?","q":"Un grain va traverser le faisceau. Que va recevoir le capteur de lumière ?","c":["Rien du tout","Un éclat de lumière","L'image du grain"],"bon":1,"fin":30.93,"dit":"Le grain renvoie la lumière dans toutes les directions : un peu arrive au capteur, sur le côté."}}</script>
+  </div>
+  <div class="f3d-nums">
+    <p><b>Les numéros de l'image</b></p>
+    <ol class="f3d-liste">
+      <li>la lampe</li>
+      <li>le faisceau de lumière</li>
+      <li>l&#x27;air et ses grains de poussière</li>
+      <li>le capteur de lumière</li>
+    </ol>
+  </div>
+  </div>
+</details>
+<script src="../../../../_ressources-communes/film3d/film3d.js" defer></script>
+<!-- film-3d v1 : fin -->
+<!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<details class="o3d-film f3d-volet" id="appareil3d_pesee-film-volet" name="appareils-3d">
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_pesee_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><span>🎬 P2 · Par la pesée <small>Film en 3D, 45 secondes, avec la voix.</small></span></summary>
+  <div class="f3d"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="appareil3d_pesee-film" controls playsinline preload="none" width="1200" height="844" poster="Images/poussiere_pesee_fonctionnement.jpg"
+      aria-label="Film en 3D de 45 secondes, avec la voix : par la fenêtre ouverte, la cour du collège paraît vide, mais une loupe y montre des grains de poussière ; une pince pose un filtre blanc tout neuf sur une balance de précision, la cage de verre se referme, l&#x27;écran affiche 100 000 µg ; le filtre est serré entre deux bagues, en travers d&#x27;un tuyau transparent ; l&#x27;hélice de la pompe démarre, puis l&#x27;air de la cour entre sous un petit chapeau, dehors, et file dans le tuyau ; très grossi, le filtre est un fouillis de fibres blanches : l&#x27;air passe, les grains restent accrochés ; le jour, la nuit et le matin défilent à la fenêtre pendant que la petite aiguille de la pendule fait deux tours ; le filtre, à peine plus gris qu&#x27;un filtre neuf, revient sur la balance ; à la fin, un filtre neuf a pris sa place et l&#x27;air passe de nouveau. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/poussiere_pesee_fonctionnement.webm" type="video/webm">
+      <source src="Films/poussiere_pesee_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuOTAwIC0tPiAwMDowMDowNC4zNjUKVW5lIHBvdXNzacOocmUgdHJvcCBmaW5lIHBvdXIgdGVzIHlldXgsIGVzdC1jZSBxdWUgw6dhIHNlIHDDqHNlID8KCjAwOjAwOjA1LjM2NSAtLT4gMDA6MDA6MDcuOTUxCkQnYWJvcmQsIG9uIHDDqHNlIHVuIGZpbHRyZSB0b3V0IG5ldWYuCgowMDowMDowOC45NTEgLS0+IDAwOjAwOjEzLjM4NQpPbiBsZSBwbGFjZSBkYW5zIHVuIHR1eWF1LiBVbmUgcG9tcGUgYXNwaXJlIGwnYWlyIGRlIGxhIGNvdXIuCgowMDowMDoxNC41MTcgLS0+IDAwOjAwOjE5LjQxOApMJ2FpciB0cmF2ZXJzZSBsZSBmaWx0cmUuIExlcyBncmFpbnMsIGV1eCwgcmVzdGVudCBhY2Nyb2Now6lzLgoKMDA6MDA6MjAuNDE4IC0tPiAwMDowMDoyNS42NzcKTGUgam91ciwgbGEgbnVpdCwgbGEgcG9tcGUgY29udGludWUuIFZpbmd0LXF1YXRyZSBoZXVyZXMgcGFzc2VudC4KCjAwOjAwOjI2Ljc1MyAtLT4gMDA6MDA6MzEuMDYzCsOAIGwnxZNpbCwgbGUgZmlsdHJlIG4nYSBwcmVzcXVlIHBhcyBjaGFuZ8OpLiBPbiBsZSByZXDDqHNlLgoKMDA6MDA6MzIuMjUxIC0tPiAwMDowMDozOC4yMDcKVW4gdG91dCBwZXRpdCBwZXUgcGx1cyBsb3VyZCAhIFZpbmd0IG1pbGxpb25pw6htZXMgZGUgZ3JhbW1lIDogdm9pbMOgIGxhIHBvdXNzacOocmUuCgowMDowMDozOS4yMDcgLS0+IDAwOjAwOjQyLjQ1NQpJbCByZXN0ZSB1bmUgcXVlc3Rpb24gOiBlbGxlIMOpdGFpdCBkYW5zIGNvbWJpZW4gZCdhaXIgPwo=" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="0.6" data-a="5.02"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_pesee_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>L&#x27;air paraît vide</b></button></li>
+      <li><button type="button" data-de="5.07" data-a="8.6"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_pesee_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-16.6667%)"></span><b>Un filtre tout neuf</b></button></li>
+      <li><button type="button" data-de="8.65" data-a="14.17"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_pesee_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><b>La pompe aspire</b></button></li>
+      <li><button type="button" data-de="14.22" data-a="20.07"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_pesee_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>Dans le filtre</b></button></li>
+      <li><button type="button" data-de="20.12" data-a="26.4"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_pesee_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-66.6667%)"></span><b>Un jour, une nuit</b></button></li>
+      <li><button type="button" data-de="26.45" data-a="38.86"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_pesee_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-83.3333%)"></span><b>On le repèse</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">ℹ️ Les grains sont grossis : en vrai, ils sont trop petits pour être vus un par un, même à la loupe. L&#x27;air est dessiné en traits bleus : en vrai, tu ne le vois pas. Vingt-quatre heures passent en quelques secondes.</p>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <script type="application/json" class="f3d-donnees">{"voix":[[0.9,4.365,[["Une",0.9],["poussière",1.04],["trop",1.6],["fine",1.92],["pour",2.16],["tes",2.32],["yeux,",2.56],["est-ce",2.96],["que",3.36],["ça",3.52],["se",3.84],["pèse ?",4.0]]],[5.365,7.951,[["D'abord,",5.37],["on",5.98],["pèse",6.15],["un",6.62],["filtre",6.74],["tout",7.27],["neuf.",7.58]]],[8.951,13.385,[["On",8.95],["le",8.95],["place",9.09],["dans",9.49],["un",9.65],["tuyau.",9.81],["Une",11.02],["pompe",11.42],["aspire",11.82],["l'air",12.38],["de",12.86],["la",12.94],["cour.",13.1]]],[14.517,19.418,[["L'air",14.52],["traverse",14.98],["le",15.62],["filtre.",15.78],["Les",17.04],["grains,",17.36],["eux,",18.0],["restent",18.4],["accrochés.",18.8]]],[20.418,25.677,[["Le",20.42],["jour,",20.64],["la",21.2],["nuit,",21.44],["la",22.0],["pompe",22.24],["continue.",22.8],["Vingt-quatre",24.14],["heures",24.94],["passent.",25.34]]],[26.753,31.063,[["À",26.75],["l'œil,",26.75],["le",27.37],["filtre",27.53],["n'a",28.01],["presque",28.33],["pas",28.73],["changé.",28.89],["On",30.04],["le",30.28],["repèse.",30.44]]],[32.251,38.207,[["Un",32.25],["tout",32.47],["petit",32.71],["peu",33.11],["plus",33.35],["lourd !",33.51],["Vingt",34.72],["millionièmes",35.28],["de",36.16],["gramme :",36.32],["voilà",36.88],["la",37.44],["poussière.",37.6]]],[39.207,42.455,[["Il",39.21],["reste",39.27],["une",39.75],["question :",39.99],["elle",40.55],["était",40.95],["dans",41.27],["combien",41.43],["d'air ?",41.99]]]],"question":{"t":31.95,"titre":"Que va-t-il se passer ?","q":"On repose le filtre sur la balance. Que va-t-elle afficher ?","c":["La même masse qu'au début","Un tout petit peu plus","Un tout petit peu moins"],"bon":1,"fin":33.15,"dit":"Les grains restés sur le filtre ont une masse : la balance affiche un tout petit peu plus."}}</script>
+  </div>
+  <div class="f3d-nums">
+    <p><b>Les numéros de l'image</b></p>
+    <ol class="f3d-liste">
+      <li>l&#x27;air aspiré, avec ses grains</li>
+      <li>le filtre</li>
+      <li>la pompe</li>
+      <li>la balance</li>
+    </ol>
+  </div>
+  </div>
+</details>
+<!-- film-3d v1 : fin -->
+<!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<details class="o3d-film f3d-volet" id="appareil3d_rayonnement-film-volet" name="appareils-3d">
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_rayonnement_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><span>🎬 P3 · Par le rayonnement <small>Film en 3D, 51 secondes, avec la voix.</small></span></summary>
+  <div class="f3d"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="appareil3d_rayonnement-film" controls playsinline preload="none" width="1200" height="844" poster="Images/poussiere_rayonnement_fonctionnement.jpg"
+      aria-label="Film en 3D de 51 secondes, avec la voix : dans une cabine de mesure, une bande de papier blanc passe d&#x27;une bobine à l&#x27;autre à travers une petite tête transparente ; au-dessus, une source fermée dans sa capsule de métal envoie sans arrêt des points violets vers le bas ; six sur dix environ traversent le papier et arrivent au compteur, placé dessous ; une pompe tire l&#x27;air à travers la bande, et ses grains s&#x27;y posent : une tache grise s&#x27;épaissit ; il n&#x27;arrive plus que trois points sur dix, puis moins encore, et la barre « rayonnement reçu » descend sous le trait « papier propre » ; sur un petit écran, la barre « poussière déposée » monte ; enfin la bande avance d&#x27;un cran : du papier blanc arrive sous la source, et la barre « rayonnement reçu » remonte au trait. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/poussiere_rayonnement_fonctionnement.webm" type="video/webm">
+      <source src="Films/poussiere_rayonnement_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuOTAwIC0tPiAwMDowMDowNS45NTgKU2FucyBsYW1wZSBldCBzYW5zIGJhbGFuY2UsIGNldHRlIG1hY2hpbmUgbWVzdXJlIGxhIHBvdXNzacOocmUuIENvbW1lbnQgPwoKMDA6MDA6MDcuMDYwIC0tPiAwMDowMDoxMy4yMDQKQXUgbWlsaWV1LCB1bmUgYmFuZGUgZGUgcGFwaWVyIGZpbHRyZS4gQXUtZGVzc3VzLCB1bmUgc291cmNlLCBzY2VsbMOpZSBkYW5zIHNhIGNhcHN1bGUuCgowMDowMDoxNC4yNDMgLS0+IDAwOjAwOjIwLjYyMQpFbGxlIGVudm9pZSB1biByYXlvbm5lbWVudCBpbnZpc2libGUuIFVuZSBwYXJ0aWUgdHJhdmVyc2UgbGUgcGFwaWVyLCBqdXNxdSdhdSBjb21wdGV1ci4KCjAwOjAwOjIxLjYyMSAtLT4gMDA6MDA6MjYuOTcyCkVuc3VpdGUsIHVuZSBwb21wZSBhc3BpcmUgbCdhaXIuIExlcyBncmFpbnMgc2UgcG9zZW50IHN1ciBsYSBiYW5kZS4KCjAwOjAwOjI4LjAwNyAtLT4gMDA6MDA6MzAuNzU2Ck1pbnV0ZSBhcHLDqHMgbWludXRlLCBsYSB0YWNoZSBzJ8OpcGFpc3NpdC4KCjAwOjAwOjMxLjc1NiAtLT4gMDA6MDA6MzUuNjE3Ck1vaW5zIGRlIHJheW9ubmVtZW50ICEgTGEgcG91c3Npw6hyZSBlbiBhcnLDqnRlIHVuZSBwYXJ0aWUuCgowMDowMDozNi42MTcgLS0+IDAwOjAwOjQyLjIwNApQbHVzIGxhIHRhY2hlIGVzdCDDqXBhaXNzZSwgbW9pbnMgaWwgZW4gcGFzc2UuIExhIG1hY2hpbmUgZW4gZMOpZHVpdCBsYSBtYXNzZS4KCjAwOjAwOjQzLjIwNCAtLT4gMDA6MDA6NDcuNzg2CkNoYXF1ZSBoZXVyZSwgbGEgYmFuZGUgYXZhbmNlIDogZHUgcGFwaWVyIHByb3ByZSwgZXQgdW5lIG5vdXZlbGxlIG1lc3VyZS4K" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="6.76" data-a="13.89"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_rayonnement_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>La bande, la source</b></button></li>
+      <li><button type="button" data-de="13.94" data-a="21.27"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_rayonnement_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-16.6667%)"></span><b>Un rayonnement invisible</b></button></li>
+      <li><button type="button" data-de="21.32" data-a="27.66"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_rayonnement_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><b>Les grains se posent</b></button></li>
+      <li><button type="button" data-de="27.71" data-a="31.41"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_rayonnement_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>La tache s&#x27;épaissit</b></button></li>
+      <li><button type="button" data-de="31.46" data-a="42.85"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_rayonnement_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-66.6667%)"></span><b>Le compteur mesure</b></button></li>
+      <li><button type="button" data-de="42.9" data-a="50.69"><span class="f3d-vue"><img data-loupe="non" src="Images/poussiere_rayonnement_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-83.3333%)"></span><b>Du papier propre</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">ℹ️ Le rayonnement est invisible : ici, il est dessiné en points violets. Les grains et la tache (le dépôt) sont très grossis : en vrai, la tache est un rond gris, sans épaisseur visible. La différence aussi est grossie : en vrai, il manque moins d&#x27;un rayon sur cent, et le compteur le voit.</p>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <script type="application/json" class="f3d-donnees">{"voix":[[0.9,5.958,[["Sans",0.9],["lampe",1.12],["et",1.6],["sans",1.76],["balance,",2.08],["cette",2.64],["machine",2.96],["mesure",3.44],["la",4.0],["poussière.",4.08],["Comment ?",5.48]]],[7.06,13.204,[["Au",7.06],["milieu,",7.12],["une",7.76],["bande",7.84],["de",8.24],["papier",8.32],["filtre.",8.96],["Au-dessus,",10.18],["une",11.06],["source,",11.22],["scellée",11.7],["dans",12.42],["sa",12.5],["capsule.",12.66]]],[14.243,20.621,[["Elle",14.24],["envoie",14.46],["un",15.02],["rayonnement",15.18],["invisible.",15.74],["Une",17.4],["partie",17.8],["traverse",18.2],["le",18.76],["papier,",18.92],["jusqu'au",19.48],["compteur.",20.12]]],[21.621,26.972,[["Ensuite,",21.62],["une",22.32],["pompe",22.56],["aspire",23.12],["l'air.",23.76],["Les",24.99],["grains",25.23],["se",25.71],["posent",25.79],["sur",26.27],["la",26.43],["bande.",26.59]]],[28.007,30.756,[["Minute",28.01],["après",28.39],["minute,",28.87],["la",29.51],["tache",29.67],["s'épaissit.",30.07]]],[31.756,35.617,[["Moins",31.76],["de",31.94],["rayonnement !",32.22],["La",33.62],["poussière",33.78],["en",34.42],["arrête",34.66],["une",35.14],["partie.",35.3]]],[36.617,42.204,[["Plus",36.62],["la",36.76],["tache",37.08],["est",37.4],["épaisse,",37.64],["moins",38.2],["il",38.6],["en",38.76],["passe.",38.92],["La",40.2],["machine",40.36],["en",40.92],["déduit",41.16],["la",41.64],["masse.",41.8]]],[43.204,47.786,[["Chaque",43.2],["heure,",43.58],["la",44.06],["bande",44.22],["avance :",44.7],["du",45.26],["papier",45.5],["propre,",46.06],["et",46.54],["une",46.78],["nouvelle",46.94],["mesure.",47.34]]]],"question":{"t":31.46,"titre":"Que va-t-il se passer ?","q":"La tache de poussière s'est épaissie. Que va mesurer le compteur ?","c":["Plus de rayonnement","Autant de rayonnement","Moins de rayonnement"],"bon":2,"fin":32.66,"dit":"La poussière arrête une partie du rayonnement : il en arrive moins au compteur."}}</script>
+  </div>
+  <div class="f3d-nums">
+    <p><b>Les numéros de l'image</b></p>
+    <ol class="f3d-liste">
+      <li>la source scellée</li>
+      <li>la bande de papier filtre</li>
+      <li>le dépôt de poussière</li>
+      <li>le compteur</li>
+    </ol>
+  </div>
+  </div>
+</details>
+<!-- film-3d v1 : fin -->
+  </section>
   <!-- trois_principes_pas_a_pas : début
        Animation pas à pas des trois principes (demande de Pascal du 25/10/2026) : elle remplace À L'ÉCRAN les trois
        schémas fixes de la planche, qui restent dans la page et s'impriment (classe « tpa-actif » posée par le script ;
@@ -4012,7 +4154,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
        (Piper, voix SIWIS, CC BY 4.0, voir SOURCES_MEDIAS.md), engendrés par _generation/voix_trois_principes/generer.py ;
        la voix locale du navigateur ne sert que de secours. Lecteur repris de celui du vélo-cargo (5e_C3.1). -->
   <div class="tpa" id="trois-principes-pas-a-pas" data-scene="1" hidden>
-    <p class="tpa-intro">🎬 <b>Les trois principes, en animation.</b> Avance étape par étape avec «&nbsp;Suivant&nbsp;», ou laisse-la se dérouler avec «&nbsp;Regarder&nbsp;».</p>
+    <p class="tpa-intro">✏️ <b>Les mêmes appareils, en schéma.</b> Avance étape par étape avec «&nbsp;Suivant&nbsp;», ou laisse-la se dérouler avec «&nbsp;Regarder&nbsp;».</p>
     <nav class="tpa-chapitres" data-lpp="chapitres" aria-label="Aller à une partie de l'animation">
       <button type="button" data-aller="1">La fonction</button>
       <button type="button" data-aller="2" class="c1">P1 · lumière</button>
@@ -4149,12 +4291,12 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 </g>
 <text data-legende-unites="ligne" x="240" y="323.2" text-anchor="middle" font-size="17" fill="#3d4b66" font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">Unités : µg/m³ (microgrammes par mètre cube)</text></svg>
       <!-- trois_appareils_3d : début — aux étapes 2, 5 et 8, l'appareil en 3D prend la place du dessin (demande de
-           Pascal du 26/11/2026). Films et affiches : Films/ et Images/trois-principes_*_3d.jpg, engendrés par
-           _generation/films_trois_appareils/ (Blender). Le film se joue une fois, à l'arrivée sur l'étape ou d'un geste,
-           et s'arrête sur l'image complète (n°175, n°176) ; sous « mouvement réduit », seule cette image est montrée.
-           Aucun son, aucun réseau (n°305) ; rien n'est demandé au serveur avant l'étape. -->
+           Pascal du 26/11/2026). Depuis le 24/12/2026 : un extrait muet du film réaliste de l'appareil (les mêmes fichiers que
+           dans le bloc #appareils-3d, aucune copie). Il se joue une fois, à l'arrivée sur l'étape ou d'un geste, puis rend
+           l'image complète, avec ses numéros (n°175, n°176) ; sous « mouvement réduit », seule cette image est montrée.
+           Aucun réseau (n°305) ; rien n'est demandé au serveur avant l'étape. -->
       <figure class="tpa-3d" id="tpa3d" hidden>
-        <video id="tpa3dFilm" muted controls playsinline preload="none" width="960" height="676" data-loupe="non"></video>
+        <video id="tpa3dFilm" muted playsinline preload="none" width="1200" height="844" data-loupe="non"></video>
       </figure>
       <!-- trois_appareils_3d : fin -->
       <div class="tpa-final" id="tpaFinal" hidden>
@@ -4212,7 +4354,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <div class="tpa-outils">
       <button type="button" class="btn small ghost" id="tpaLentille" aria-pressed="false" hidden>🧽 Salir la lentille</button>
       <button type="button" class="btn small ghost" id="tpa3dBouton" aria-pressed="true" hidden>✏️ Voir le schéma</button>
-      <button type="button" class="btn small ghost" id="tpa3dSon" hidden>🔊 Revoir le film avec le son</button>
+      <a class="btn small ghost" id="tpa3dEntier" href="#appareil3d_lumiere-film-volet" hidden>🎬 Voir le film entier, avec la voix</a>
     </div>
     <div class="tpa-3d-legende" id="tpa3dLegende" hidden>
       <ol class="tpa-3d-liste" id="tpa3dListe" role="list"></ol>
@@ -6392,56 +6534,57 @@ majEssentiel(); majProgress(); majHyp();
   var dessin = $t("tpaDessin"), final = $t("tpaFinal");
   var bLentille = $t("tpaLentille"), noteSale = $t("tpaNoteSale");
 
-  // ── Les trois appareils en 3D : à la première étape de chaque principe, un film court prend la place du dessin ──
+  // ── Les trois appareils en 3D : à la première étape de chaque principe, un extrait du film prend la place du dessin ──
   // Les adresses sont écrites en entier (pas fabriquées par le script) : les contrôles de liens et de médias les lisent.
-  // « l » : la légende des pastilles numérotées du film, avec les mots du schéma ; « n » : ce que le modèle simplifie ;
-  // « d » : la description du film pour un lecteur d'écran.
+  // « de », « a » : l'extrait, en secondes du film ; « entier » : le volet du film complet ; « l » : la légende des numéros,
+  // avec les mots du schéma ; « n » : ce que le modèle simplifie ; « d » : la description pour un lecteur d'écran.
   var TROIS_D = {
-    2: {f: "p1_lumiere", mp4: "Films/trois-principes_p1_lumiere_narre.mp4", webm: "Films/trois-principes_p1_lumiere_narre.webm",
-        affiche: "Images/trois-principes_p1_lumiere_3d.jpg",
+    2: {mp4: "Films/poussiere_lumiere_fonctionnement.mp4", webm: "Films/poussiere_lumiere_fonctionnement.webm",
+        affiche: "Images/poussiere_lumiere_fonctionnement.jpg", de: 17.6, a: 24.6, entier: "#appareil3d_lumiere-film-volet",
         l: ["la lampe", "le faisceau de lumière", "l'air et ses grains de poussière", "le capteur de lumière"],
-        n: "les grains sont grossis. En vrai, ils sont trop petits pour être vus.",
-        d: "Film en 3D, de 17 secondes, qui parle : il se joue sans le son sous la voix de l’étape, « Revoir le film avec le son » donne sa voix. Un boîtier blanc est fixé à un poteau ; l'air y entre par le haut avec ses grains de poussière. La façade devient transparente : à l'intérieur, une lampe envoie un faisceau de lumière ; les grains qui traversent le faisceau brillent ; un capteur est posé sur le côté, sous le faisceau."},
-    5: {f: "p2_pesee", mp4: "Films/trois-principes_p2_pesee_narre.mp4", webm: "Films/trois-principes_p2_pesee_narre.webm",
-        affiche: "Images/trois-principes_p2_pesee_3d.jpg",
-        l: ["l'air aspiré, avec ses grains", "le filtre", "la pompe"],
-        n: "les grains sont grossis, et les 24 heures passent en quelques secondes.",
-        d: "Film en 3D, de 17 secondes, qui parle : il se joue sans le son sous la voix de l’étape, « Revoir le film avec le son » donne sa voix. Un tuyau transparent posé sur un socle ; au bout, une pompe dont l'hélice tourne. L'air entre par l'autre bout avec ses grains de poussière ; les grains s'arrêtent sur un filtre rond placé en travers du tuyau, qui se couvre peu à peu."},
-    8: {f: "p3_rayonnement", mp4: "Films/trois-principes_p3_rayonnement_narre.mp4", webm: "Films/trois-principes_p3_rayonnement_narre.webm",
-        affiche: "Images/trois-principes_p3_rayonnement_3d.jpg",
+        n: "les grains sont grossis, et le faisceau est dessiné. En vrai, dans l'air propre, on ne le verrait pas.",
+        d: "Extrait muet du film en 3D, 7 secondes : dans un boîtier sombre, une lampe s'allume et envoie un fin faisceau de lumière ; un capteur de lumière est placé sur le côté, sous le faisceau. Puis l'appareil entier, avec ses quatre numéros."},
+    5: {mp4: "Films/poussiere_pesee_fonctionnement.mp4", webm: "Films/poussiere_pesee_fonctionnement.webm",
+        affiche: "Images/poussiere_pesee_fonctionnement.jpg", de: 20, a: 25.9, entier: "#appareil3d_pesee-film-volet",
+        l: ["l'air aspiré, avec ses grains", "le filtre", "la pompe", "la balance"],
+        n: "l'air est dessiné en traits bleus, et les 24 heures passent en quelques secondes.",
+        d: "Extrait muet du film en 3D, 6 secondes : l'air de la cour entre dans un tuyau transparent, traverse un filtre blanc serré entre deux bagues, puis une pompe ; la nuit tombe, le jour revient, la petite aiguille de la pendule tourne. Puis l'appareil entier et la balance, avec leurs quatre numéros."},
+    8: {mp4: "Films/poussiere_rayonnement_fonctionnement.mp4", webm: "Films/poussiere_rayonnement_fonctionnement.webm",
+        affiche: "Images/poussiere_rayonnement_fonctionnement.jpg", de: 14, a: 20.9, entier: "#appareil3d_rayonnement-film-volet",
         l: ["la source scellée", "la bande de papier filtre", "le dépôt de poussière", "le compteur"],
         n: "le rayonnement est invisible. Ici, il est dessiné en points violets.",
-        d: "Film en 3D, de 17 secondes, qui parle : il se joue sans le son sous la voix de l’étape, « Revoir le film avec le son » donne sa voix. Une bande de papier filtre est tendue entre deux rouleaux. Au-dessus, une source dans sa capsule envoie un rayonnement, dessiné en points violets, vers un compteur placé sous la bande. Un tuyau dépose de la poussière sur la bande : la tache grandit, et de moins en moins de points la traversent."}
+        d: "Extrait muet du film en 3D, 7 secondes : une source, scellée dans sa capsule de métal, envoie des points violets vers le bas ; une partie traverse la bande de papier et arrive au compteur, placé dessous. Puis l'appareil entier, avec ses quatre numéros."}
   };
-  var vue3d = $t("tpa3d"), film = $t("tpa3dFilm"), b3d = $t("tpa3dBouton"), bSon = $t("tpa3dSon");
-  /* Chantier « animations uniformes » (20/12/2026) : chaque film parle (`_narre`, sous-titres écrits ici). À l'étape,
-     il se joue muet sous la voix de l'étape ; « 🔊 Revoir le film avec le son » arrête la voix de l'étape et relance le
-     film avec la sienne (une seule voix à la fois : décision 2 du suivi du chantier). */
-  var PISTES = {"p1_lumiere": "<track kind=\"captions\" src=\"data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMzAwIC0tPiAwMDowMDowNi4yMDcKVW4gYm/DrnRpZXIgZXN0IGZpeMOpIMOgIHVuIHBvdGVhdSA7IGwnYWlyIHkgZW50cmUgcGFyIGxlIGhhdXQsIGF2ZWMgc2VzIGdyYWlucyBkZSBwb3Vzc2nDqHJlLgoKMDA6MDA6MDYuNzAwIC0tPiAwMDowMDoxMC4zMzIKw4AgbCdpbnTDqXJpZXVyLCB1bmUgbGFtcGUgZW52b2llIHVuIGZhaXNjZWF1IGRlIGx1bWnDqHJlLgoKMDA6MDA6MTAuODAwIC0tPiAwMDowMDoxNS4zNTAKTGVzIGdyYWlucyBxdWkgdHJhdmVyc2VudCBsZSBmYWlzY2VhdSBicmlsbGVudCwgZXQgbGUgY2FwdGV1ciByZcOnb2l0IGNldHRlIGx1bWnDqHJlLgo=\" srclang=\"fr\" label=\"Français\">", "p2_pesee": "<track kind=\"captions\" src=\"data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMzAwIC0tPiAwMDowMDowNC44ODEKTCdhaXIgZW50cmUgZGFucyBsZSB0dXlhdSBhdmVjIHNlcyBncmFpbnMgZGUgcG91c3Npw6hyZSA6IGxhIHBvbXBlIGwnYXNwaXJlLgoKMDA6MDA6MDUuNDAwIC0tPiAwMDowMDowOS4zNjUKTGVzIGdyYWlucyBzJ2FycsOqdGVudCBzdXIgbGUgZmlsdHJlIHJvbmQsIHBsYWPDqSBlbiB0cmF2ZXJzIGR1IHR1eWF1LgoKMDA6MDA6MDkuOTAwIC0tPiAwMDowMDoxMi44OTYKTGUgZmlsdHJlIHNlIGNvdXZyZSBwZXUgw6AgcGV1IGRlIHBvdXNzacOocmUuCg==\" srclang=\"fr\" label=\"Français\">", "p3_rayonnement": "<track kind=\"captions\" src=\"data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMzAwIC0tPiAwMDowMDowNC40MzMKVW5lIGJhbmRlIGRlIHBhcGllciBmaWx0cmUgZXN0IHRlbmR1ZSBlbnRyZSBkZXV4IHJvdWxlYXV4LgoKMDA6MDA6MDQuOTAwIC0tPiAwMDowMDowOS43MTMKTGEgc291cmNlIGVudm9pZSB1biByYXlvbm5lbWVudCwgZGVzc2luw6kgZW4gcG9pbnRzIHZpb2xldHMsIHZlcnMgbGUgY29tcHRldXIuCgowMDowMDoxMC4yMDAgLS0+IDAwOjAwOjE0LjQ2OQpMYSBwb3Vzc2nDqHJlIHNlIGTDqXBvc2Ugc3VyIGxhIGJhbmRlIDogZGUgbW9pbnMgZW4gbW9pbnMgZGUgcG9pbnRzIGxhIHRyYXZlcnNlbnQuCg==\" srclang=\"fr\" label=\"Français\">"};
+  var vue3d = $t("tpa3d"), film = $t("tpa3dFilm"), b3d = $t("tpa3dBouton"), entier3d = $t("tpa3dEntier");
   var legende3d = $t("tpa3dLegende"), liste3d = $t("tpa3dListe"), note3d = $t("tpa3dNote");
-  var en3d = false, pose3d = "";
+  var en3d = false, pose3d = 0, fin3d = null;            // fin3d : où l'extrait s'arrête ; null, rien ne se joue
   function jouer3d(){
-    if (calme.matches) return;                           // sous « mouvement réduit » : l'image complète, sans film
-    try { film.currentTime = 0; } catch (e) {}
+    var a = TROIS_D[scene];
+    if (calme.matches || !a) return;                     // sous « mouvement réduit » : l'image complète, sans film
+    fin3d = a.a;
+    try { film.currentTime = a.de; } catch (e) {}        // avant le chargement, c'est l'instant de départ
     var essai = film.play();
     if (essai && essai.catch) essai.catch(function(){}); // film illisible ici : son affiche reste, c'est l'image complète
   }
+  film.addEventListener("loadedmetadata", function(){ var a = TROIS_D[scene]; if (fin3d !== null && a && film.currentTime < a.de - .3) film.currentTime = a.de; });
+  film.addEventListener("timeupdate", function(){        // à la fin de l'extrait, l'affiche revient : l'appareil entier, avec ses numéros
+    if (fin3d !== null && film.currentTime >= fin3d) { fin3d = null; film.pause(); film.load(); }
+  });
   function montrer3d(oui, jouer){
     var a = TROIS_D[scene];
     en3d = !!(a && oui);
-    vue3d.hidden = !en3d; legende3d.hidden = !en3d; b3d.hidden = !a;
+    vue3d.hidden = !en3d; legende3d.hidden = !en3d; b3d.hidden = !a; entier3d.hidden = !en3d;
     if (en3d) dessin.setAttribute("aria-hidden", "true"); else dessin.removeAttribute("aria-hidden");
     if (a) {
       b3d.setAttribute("aria-pressed", String(en3d));
       b3d.textContent = en3d ? "✏️ Voir le schéma" : "🎥 Voir l'appareil en 3D";
+      entier3d.setAttribute("href", a.entier);
     }
-    bSon.hidden = !en3d;
-    if (!en3d) { film.pause(); return; }
-    film.muted = true;
-    if (pose3d !== a.f) {
-      pose3d = a.f;
+    if (!en3d) { fin3d = null; film.pause(); return; }
+    if (pose3d !== scene) {
+      pose3d = scene; fin3d = null;
       film.poster = a.affiche;
-      film.innerHTML = '<source src="' + a.mp4 + '" type="video/mp4"><source src="' + a.webm + '" type="video/webm">' + (PISTES[a.f] || "");
+      film.innerHTML = '<source src="' + a.mp4 + '" type="video/mp4"><source src="' + a.webm + '" type="video/webm">';
       film.setAttribute("aria-label", a.d);
       liste3d.innerHTML = a.l.map(function(x){ return "<li>" + x + "</li>"; }).join("");
       note3d.textContent = a.n;
@@ -6450,14 +6593,9 @@ majEssentiel(); majProgress(); majHyp();
     if (jouer) jouer3d();
   }
   b3d.addEventListener("click", function(){ if (lpp) lpp.arreter(); montrer3d(!en3d, true); });
-  bSon.addEventListener("click", function(){
-    if (lpp) lpp.arreter();
-    film.muted = false;
-    try { film.currentTime = 0; } catch (e) {}
-    var essai = film.play(); if (essai && essai.catch) essai.catch(function(){});
-  });
-  film.addEventListener("volumechange", function(){ if (!film.muted && lpp) lpp.arreter(); });   // le son ouvert par les commandes
-  film.addEventListener("click", jouer3d);               // toucher le film le rejoue
+  // une seule voix à la fois : le film entier a la sienne, celle de l'étape se tait
+  entier3d.addEventListener("click", function(){ if (lpp) lpp.arreter(); fin3d = null; film.pause(); film.load(); });
+  film.addEventListener("click", jouer3d);               // toucher l'image rejoue l'extrait
   var chapitres = bloc.querySelectorAll("[data-aller]");
 
   // ── Scène 1 : des grains qui flottent dans le mètre cube ──

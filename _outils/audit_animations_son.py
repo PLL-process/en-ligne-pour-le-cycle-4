@@ -37,9 +37,6 @@ MARQUEUR = "VOIX-AU-GESTE"
 # ou ne sont plus montrés. Chaque exception porte sa raison ; un film neuf n'y entre que par une décision écrite au journal
 # (11/12/2026 + 18/12/2026, suite 8). Ce qui n'y figure pas reste compté comme film sans son.
 MUETS_VOULUS = (
-    ("5e_C1.1/Films/trois-principes_p1_lumiere.", "film source, plus montré : la page montre `trois-principes_p1_lumiere_narre` (20/12/2026)"),
-    ("5e_C1.1/Films/trois-principes_p2_pesee.", "film source, plus montré : la page montre `trois-principes_p2_pesee_narre` (20/12/2026)"),
-    ("5e_C1.1/Films/trois-principes_p3_rayonnement.", "film source, plus montré : la page montre `trois-principes_p3_rayonnement_narre` (20/12/2026)"),
 )
 
 

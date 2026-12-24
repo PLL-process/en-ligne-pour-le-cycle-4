@@ -24,7 +24,7 @@ touchables — #1348, #1351, #1352).
    l'étape pendant le film (une seule voix à la fois) ; le texte de l'étape reste affiché.
 3. **Objets 3D** : « refaire en Manim » = un **film 2D court, narré**, « pièce par pièce », posé dans le volet de
    l'objet, à côté de la vue qu'on fait tourner (la vue reste : on ne la remplace pas).
-4bis. **Trois principes (5e_C1.1)** : leur version 2D existe déjà — le schéma animé du lecteur pas à pas, dans le même cadre ; pas de film Manim en double (vague 6 lui donne l'esthétique commune).
+4bis. **Trois principes (5e_C1.1)** — refaits en films réalistes le 24/12/2026 (n°397), un extrait muet dans le lecteur : leur version 2D existe déjà — le schéma animé du lecteur pas à pas, dans le même cadre ; pas de film Manim en double (vague 6 lui donne l'esthétique commune).
 4. **Animations pas à pas** : l'esthétique commune passe par une feuille commune du lecteur
    (`_outils/lecteur_pas_a_pas/lecteur.css`) quand c'est possible, sinon page par page ; les voix restent.
 
