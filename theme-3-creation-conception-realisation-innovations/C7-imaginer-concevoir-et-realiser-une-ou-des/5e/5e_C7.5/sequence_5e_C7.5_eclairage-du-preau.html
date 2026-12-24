@@ -3513,7 +3513,7 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
   <h2>📖 Situation déclenchante</h2>
   <div class="declencheur"><p>Le préau du collège n'a pas d'éclairage. <br>À 17 h en janvier, les élèves qui
 attendent le bus sont dans le noir. <br>Le principal a acheté un kit : une carte, un capteur de
-luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électroluminescente : une petite lampe), et le câble qui va avec. <br><b>Tout est là. Rien n'est monté.</b></p>
+luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électroluminescente : une petite lampe), et le câble qui va avec. <br>Tout est là. Rien n'est monté.</p>
 <p>Le programme, lui, est déjà écrit et déjà chargé dans la carte : personne ne le modifiera. <br>Il attend son capteur sur une entrée précise, et sa DEL sur une sortie précise.</p></div>
   <figure class="situation-photo">
     <img src="Images/situation_preau_noir.png" width="1536" height="1024" loading="lazy"
@@ -3537,10 +3537,10 @@ luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électrolu
   <h2>⚡ Sécurité — à lire avant de toucher quoi que ce soit</h2>
   <div class="danger">
     <p><b>Très basse tension uniquement.</b><br>Tout ce que tu manipules ici fonctionne en 5 V (volts) :
-    la carte, le shield, le capteur, la DEL. <b>Aucun élève ne manipule le secteur</b> — ni la
+    la carte, le shield, le capteur, la DEL. <strong data-relief="v">Aucun élève ne manipule</strong> le secteur — ni la
     prise murale, ni le câble d'un adaptateur branché. <br>L'énergie arrive par le câble <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> relié
     à un ordinateur, et c'est le professeur qui branche l'adaptateur s'il y en a un.</p>
-    <p><b>On branche hors tension.</b><br>Le câble USB se relie <b>en dernier</b>, quand tous les
+    <p><b>On branche hors tension.</b><br>Le câble USB se relie <b data-relief="v">en dernier</b>, quand tous les
     modules sont en place. <br>Brancher un module sur une carte déjà alimentée, c'est risquer de
     l'abîmer — et sur une carte de collège, ça se voit rarement tout de suite.</p>
   </div>
@@ -3553,8 +3553,8 @@ luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électrolu
     <li><b>🅰 Avec le matériel</b> — la carte, le Base Shield et les deux modules Grove, en
       vrai. <br>Les connecteurs Grove sont détrompés : on ne peut pas les brancher à l'envers. <br>C'est le <em>choix du port</em> qui reste à faire, et c'est là que ça se joue.</li>
     <li><b>🅱 Avec l'établi de cette page</b> — il fonctionne hors ligne, sans rien installer,
-      et il permet ce que le matériel réel permet mal en classe : <b>retirer un constituant
-      d'un montage qui marchait</b> pour voir exactement ce que ça casse.</li>
+      et il permet ce que le matériel réel permet mal en classe : retirer un constituant
+      d'un montage qui marchait pour voir exactement ce que ça casse.</li>
     <li><b>🅲 Sans écran (débranché)</b> — À plusieurs, les élèves représentent les quatre fonctions et font circuler les cartes « mesure », « décision », « action ». Seul, représente chaque fonction par une carte distincte et fais circuler les trois cartes de message dans le bon ordre. Retire une fonction et observe ce que la chaîne ne peut plus faire, sans une seule pile.</li>
   </ul>
 </section>
@@ -3564,7 +3564,7 @@ luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électrolu
      « Avant de commencer » ; « Voir où j'en suis » renvoie aux rattrapages de ces lignes. -->
 <section class="card" id="billet" aria-labelledby="billet-t">
   <h2 id="billet-t">🎫 Billet d'entrée — trois questions, sans note</h2>
-  <p class="billet-intro">Une question par ligne du bloc « Avant de commencer ». <br><b>Elles ne sont pas notées et ne comptent pas dans ta progression</b> : elles te disent quoi relire avant de te lancer. <br>« Je ne sais pas encore » est une réponse utile.</p>
+  <p class="billet-intro">Une question par ligne du bloc « Avant de commencer ». <br>Elles ne sont pas notées et ne comptent pas dans ta progression : elles te disent quoi relire avant de te lancer. <br>« Je ne sais pas encore » est une réponse utile.</p>
   <fieldset class="qcm-groupe" id="be_1">
       <legend>Que fait-on avant de brancher ou de débrancher un module sur la carte ?</legend>
       <div class="qcm-option"><input type="radio" name="be_1" id="be_1__1" value="on laisse tout branché pour voir l&#x27;effet" data-pourquoi="Brancher sous tension peut abîmer le module ou la carte. On coupe d'abord."><label for="be_1__1">on laisse tout branché pour voir l'effet</label></div>
@@ -3695,7 +3695,7 @@ luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électrolu
 <section class="outil-commun" id="outilEtabli" aria-label="L'établi Grove">
 <div id="etabli">
   <div class="etabli">
-    <p style="font-size:.92em;color:var(--sub);margin:0 0 8px"><b>L'établi : place chaque constituant sur un port, puis teste. L'établi ne dit jamais « ça ne marche pas » — il dit pourquoi.</b></p>
+    <p style="font-size:.92em;color:var(--sub);margin:0 0 8px">L'établi : place chaque constituant sur un port, puis teste. L'établi ne dit jamais « ça ne marche pas » — il dit pourquoi.</p>
 
     <div class="chaine">
       <div class="fct" id="f_acquerir"><b>Acquérir</b><span>prendre la mesure</span></div>
@@ -3735,7 +3735,7 @@ SINON
 
 <section class="card" id="act0">
   <h2>🧩 Activité 0 — Quatre fonctions, pas cinq ⏱ ~15 min</h2>
-  <p>Un prototype qui fonctionne tient <b>quatre fonctions</b> en même temps :
+  <p>Un prototype qui fonctionne tient quatre fonctions en même temps :
   acquérir, traiter, convertir, alimenter. <br>Le kit contient cinq objets. L'un d'eux ne tient
   aucune de ces quatre fonctions — et il est pourtant indispensable.</p>
   <div class="exo">
@@ -3956,7 +3956,7 @@ SINON
 <section class="card" id="act3">
   <h2>🔒 Activité 3 — L'ordre du montage ⏱ ~20 min</h2>
   <p>Sur l'établi, l'ordre n'a pas d'importance : rien ne chauffe et rien ne casse.
-  <b>Sur la table, si.</b> Voici les cinq gestes du montage réel, dans le désordre. <br>Donne à chacun son rang.</p>
+  <b data-relief="v">Sur la table, si.</b> Voici les cinq gestes du montage réel, dans le désordre. <br>Donne à chacun son rang.</p>
   <div class="exo">
 
     <fieldset class="qcm-groupe" id="a3o3" data-melange="1">
@@ -4034,12 +4034,12 @@ SINON
 
 <section class="card" id="reinvestissement">
   <h2>🔄 REFAIRE — Réinvestissement ⏱ ~7 min</h2>
-<p>Le principal est content, et il en veut plus : <b>l'éclairage doit aussi
-  s'allumer la nuit quand quelqu'un passe</b>, même si le capteur de luminosité n'y suffit pas. <br>On te fournit un capteur de mouvement Grove : sortie numérique, 12 mA (milliampères).</p>
+<p>Le principal est content, et il en veut plus : l'éclairage doit aussi
+  s'allumer la nuit quand quelqu'un passe, même si le capteur de luminosité n'y suffit pas. <br>On te fournit un capteur de mouvement Grove : sortie numérique, 12 mA (milliampères).</p>
   <p>Écris, en quelques lignes : <b>quel type de port</b> tu lui donnes et pourquoi, <b>quelle
   fonction</b> il tient, et ce que devient le <b>courant total</b> demandé au câble USB.</p>
   <textarea aria-label="Je choisirais … parce que …" id="reinv" rows="4" placeholder="Je choisirais … parce que …"></textarea>
-<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Je donne au capteur de mouvement un port … (numérique / analogique), parce que sa sortie … »</li><li>« Il tient la fonction … : il … »</li><li>« Le courant total demandé au câble USB devient … mA (milliampères) : il reste … sous les 500 mA. »</li></ul></details>
+<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est le même : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Je donne au capteur de mouvement un port … (numérique / analogique), parce que sa sortie … »</li><li>« Il tient la fonction … : il … »</li><li>« Le courant total demandé au câble USB devient … mA (milliampères) : il reste … sous les 500 mA. »</li></ul></details>
   <button class="btn check" data-check="4" type="button">✅ Vérifier le réinvestissement</button>
   <div class="feedback" id="fb4"></div>
   <details class="correction"><summary>📖 Correction</summary><div>
@@ -4125,16 +4125,16 @@ SINON
   <h2>🎁 Bonus (facultatif — hors parcours obligatoire)</h2>
 <details class="bonus-replie"><summary>🎁 Le défi du Bonus : la panne qui ne se voit pas — ouvre-le quand tu as fini</summary>
   <p><a class="lien-outil" data-outil-ici href="#etabli">Ouvre ici l’établi Grove</a>.</p>
-  <p>Sur l'établi, monte <b>volontairement</b> le capteur sur A1 au lieu de A0, tout le reste
+  <p>Sur l'établi, monte volontairement le capteur sur A1 au lieu de A0, tout le reste
   étant juste, et teste. Puis note la phrase exacte que l'établi te répond.</p>
   <p>Cette panne-là est la plus traître de toutes : rien ne chauffe, rien ne fume, aucune
   DEL rouge ne s'allume. <br>Le prototype a l'air parfaitement monté et il ne fait rien.
-  <br><b>Comment un dépanneur peut-il la trouver ?</b> Écris ta méthode en deux lignes —
+  <br>Comment un dépanneur peut-il la trouver ? Écris ta méthode en deux lignes —
   et compare avec ce que tu feras en 4e, en dépannage.</p>
 
   <p><label for="bonusRep"><b>✍ Ma réponse au Bonus</b> (facultatif — enregistrée avec ton travail) :</label></p>
   <textarea id="bonusRep" data-save rows="4" placeholder="Le défi que j'ai choisi, et ce que j'ai trouvé…"></textarea>
-<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Pour trouver la panne sans démonter, le dépanneur commence par … »</li><li>« Puis il vérifie … , parce que … »</li><li>« En 4e, je ferai la même chose avec une hypothèse de panne, puis un test qui … »</li></ul></details>
+<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est le même : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Pour trouver la panne sans démonter, le dépanneur commence par … »</li><li>« Puis il vérifie … , parce que … »</li><li>« En 4e, je ferai la même chose avec une hypothèse de panne, puis un test qui … »</li></ul></details>
   <details class="correction"><summary>✅ Corrigé du Bonus — le capteur sur A1</summary><div>
     <p><b>La phrase exacte de l'établi :</b> « ✘ Le programme lit A0, et Capteur de luminosité Grove est sur A1 : l'ordre et la
     mesure se croisent sans se rencontrer. Le branchement et le programme doivent dire la même chose. »</p>
@@ -4163,7 +4163,7 @@ SINON
   <textarea aria-label="Ce que je sais faire maintenant, et ce qui me résiste encore…" id="bilan" rows="3" placeholder="Ce que je sais faire maintenant, et ce qui me résiste encore…"></textarea>
     <label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label>
     <textarea id="bilanFlou" data-flou rows="2" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
-<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Au départ, je pensais qu'un prototype rate parce que … . »</li><li>« Maintenant je sais qu'il peut rater même complet, parce que … (le port / l'ordre des gestes / …). »</li><li>« Ce qui me résiste encore : … »</li></ul></details>
+<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est le même : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Au départ, je pensais qu'un prototype rate parce que … . »</li><li>« Maintenant je sais qu'il peut rater même complet, parce que … (le port / l'ordre des gestes / …). »</li><li>« Ce qui me résiste encore : … »</li></ul></details>
   <p style="margin-top:12px"><b>Comment j'ai travaillé :</b> <label for="bilanMeta">où as-tu hésité en choisissant un port, et quel diagnostic de l'établi t'a le plus surpris ?</label></p>
   <input id="bilanMeta" placeholder="J'ai hésité sur… / ce qui m'a surpris, c'est…">
   <p style="margin-top:12px"><b>Je me positionne sur 5e_C7.5 :</b></p>
