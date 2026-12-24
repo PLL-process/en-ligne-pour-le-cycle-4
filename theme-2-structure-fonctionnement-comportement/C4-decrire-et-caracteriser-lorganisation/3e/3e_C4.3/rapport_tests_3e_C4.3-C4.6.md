@@ -259,3 +259,19 @@ Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en cl
 `tests_station_3d.py` est sorti 23 / 24 sur la page d'après (24 / 24 sur la page d'avant). Rejoué au calme : 24 / 24,
 quatre fois sur la page d'après, trois fois sur la page d'avant. Le cas tombé n'avait pas été relevé ; le lanceur le
 note désormais. La passe ne touche ni l'objet 3D ni son script : seulement l'en-tête et treize verbes de consigne.
+
+## 24/12/2026 — Le vocabulaire de la séquence, et ses notions en relief (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« commence par les vocabulaires du thème 2 »). Skills `lexique-sequence` et `mots-en-relief`.
+
+- **Vocabulaire** (`vocabulaire_3e_C4.3.json`) : 37 mots — ouverture : 17, séance 1 : 12, séance 2 : 3, séance 3 : 4, séance 4 : 1. 1 renvoient au vocabulaire commun, 18 reprennent mot pour mot la définition
+  d'une autre séquence du site (avec sa source), 18 sont définis ici d'après la séquence (encadré ou séance cités).
+- **Lexique** régénéré par `generer_lexique.py` (sortie 0, aucun refus) ; `controle_definition_circulaire.py --strict` : aucune
+  définition qui se définit par elle-même.
+- **Notions en relief** : geste `vague --completer` — 14 posée(s) (acquérir, booléen, can, chaîne d'information, descripteur, donnée, donnée typée, format, grandeur physique, signal, transmission, échantillonner). Chacune relue dans sa phrase, avec la définition
+  qui s'ouvre. Les autres reliefs, la légende et le texte n'ont pas bougé.
+- **Vérifié** : `controle_relief.py --strict` sans écart ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (la définition s'ouvre sous le mot, à 390 px).
+
+Non fait : les mots de consigne sans définition sur le site (comparer, identifier, décrire, relever) ; l'accord mot pour mot
+des synthèses avec ce vocabulaire. Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
