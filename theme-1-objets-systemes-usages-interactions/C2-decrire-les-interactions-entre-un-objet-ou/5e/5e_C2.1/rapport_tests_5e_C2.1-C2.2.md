@@ -221,3 +221,15 @@ Exécuté : banc 152 / 152 ; n°311 34 / 34 ; `controle_question_seule.py --stri
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 23/12/2026 — deux animations redessinées : la pluie (`#pluie-borne-inclinee-pas-a-pas`), l'angle (`#angle-arrondi-pas-a-pas`)
+
+Dessins engendrés par `_generation/anim_pluie/dessiner.py` et `_generation/anim_angle/dessiner.py`. Phrases, voix, étapes et prédiction inchangées.
+
+- `_outils/animation_scenes/poser.py --verifier` → 14 animations lues, chaque bloc est celui que sa fiche engendre (avant : 1 en retard, `anim_sainte_luce`, un commentaire, reposée)
+- `_outils/lecteur_pas_a_pas/banc_lecteur.py` (ce lot) → 9 animations parcourues à 1 280 et 390 px et sous « moins de mouvement », impression, lien direct : ✅
+- `controle_schemas.mjs` → 0 ✘ ; `controle_mouvement.py` → aucune boucle sans fin, repli « moins de mouvement » partout
+- bancs du lot : 158 / 158 ; n°311 34 / 34
+- chaque étape regardée en marche et sans mouvement, à 1 366 et 390 px
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe. Le dessin montre le principe, sans mesure : la flaque et le creux de la peau sont grossis.

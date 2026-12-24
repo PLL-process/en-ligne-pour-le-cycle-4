@@ -43,7 +43,13 @@ Copie, octet pour octet, de `theme-2-structure-fonctionnement-comportement/C4-de
 
 ## Animation « Pourquoi ça lague ? L'aller-retour d'un message » (04/12/2026)
 
-Dessin original du lot (Fable), tracé à la main dans `_generation/aller_retour/dessin.svg` et posé dans la page par `_outils/animation_scenes/poser.py`. Aucun média extérieur, aucune image, aucune police chargée. Licence du dépôt (CC BY-NC-SA 4.0).
+Dessin original du lot (Fable), **redessiné le 23/12/2026** par `_generation/aller_retour/dessiner.py` et posé dans la page par `_outils/animation_scenes/poser.py`. Aucune image, aucune police chargée. Licence du dépôt (CC BY-NC-SA 4.0), sauf les contours du globe :
+
+| Donnée empruntée | Origine | Licence |
+|---|---|---|
+| Contours des terres du globe (`_generation/aller_retour/carte.json`, étapes 1 à 5) | **Natural Earth** 4.1.0 (`land-110m`, et les îles de `land-50m`), par le paquet npm `world-atlas` 2.0.2 ; simplifiés et projetés (globe vu de l'espace, d3-geo 3.1.1) par `carte.mjs` | données : domaine public (naturalearthdata.com, « Terms of use ») ; paquet : ISC |
+| L'arc de Sainte-Luce à Paris | calculé sur la sphère (6 857 km) | — |
+| Le trajet orange de l'étape 5 | **un trajet possible**, dessiné pour montrer le détour (par les îles Vierges, la Floride, New York et la pointe de l'Angleterre) ; ce n'est pas la carte d'un câble réel | — |
 
 | Donnée | Valeur montrée | Source |
 |---|---|---|
