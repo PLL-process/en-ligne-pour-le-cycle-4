@@ -107,9 +107,14 @@ def oiseaux(d=4, **_):
         for q in range(m): du = .05 + .06 * H.random(); u = T(du); c = np.sin(2 * np.pi * f * u + 5 * np.sin(2 * np.pi * (24 + 14 * H.random()) * u) + 2 * np.pi * (H.random() - .35) * 15000 * u * u) * np.sin(np.pi * u / du) ** 1.3 * (.5 + .5 * H.random()); i = int((a + q * .115) * R); c = c[: max(0, len(x) - i)]; x[i:i + len(c)] += c
         a += .8 + 1.1 * H.random()
     return x
+def sirene(d=8, f0=150, f1=430, montee=1.2, periode=4.4, creux=0.7, recul=99, reste=0.35, descente=1.8, **_):
+    """une sirène à moteur, basse : la hauteur monte avec la vitesse, ondule, puis retombe ; après `recul` secondes, on s'en éloigne (il en reste `reste`)"""
+    t = T(d); k = 1 - np.exp(-3.2 * np.clip(t / montee, 0, None)); onde = 1 - (1 - creux) * (.5 - .5 * np.cos(2 * np.pi * np.clip(t - montee, 0, None) / periode)); chute = np.clip((t - (d - descente)) / descente, 0, 1)
+    ph = 2 * np.pi * np.cumsum((f0 + (f1 - f0) * k * onde) * (1 - .55 * chute ** 1.3)) / R; x = sum(np.sin(n * ph + n) / n ** 1.4 for n in (1, 2, 3, 4, 5)); loin = np.clip((t - recul) / 1.2, 0, 1); loin = loin * loin * (3 - 2 * loin)
+    return filtre(x, 120, 1500) * np.minimum(1, t / (.7 * montee)) ** 1.2 * (1 - chute) ** 1.2 * (1 - (1 - reste) * loin)
 # niveau de chaque bruit (dB, crête) quand force = 1 ; la voix culmine vers -2 dB
 NIVEAU = dict(souffle=-21, clac=-13, verrou=-14, moteur=-25, pompe=-25, eau=-22, goutte=-20, bip=-22, bon=-21, ping=-21, vent=-22, pluie=-25, imprime=-23, papier=-22, choc=-17, tic=-20, roule=-25, chaine=-27,
-              trace=-25, pas=-24, frotte=-21, allume=-22, nuit=-34, grave=-21, info=-30, energie=-27, oiseaux=-33)
+              trace=-25, pas=-24, frotte=-21, allume=-22, nuit=-34, grave=-21, info=-30, energie=-27, oiseaux=-33, sirene=-27)
 GAIN = 7                                                                                             # tous les bruits, plus ou moins fort (dB)
 
 

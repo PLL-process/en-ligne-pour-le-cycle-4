@@ -5,44 +5,91 @@
  "id": "vue-station-alerte",
  "decor": {
   "env": "the_sky_is_on_fire_2k.hdr",
-  "tourne": -60,
-  "force": 1.35,
+  "tourne": -107,
+  "force": 0.55,
   "soleil": {
-   "dir": [
-    -0.75,
-    0.42,
-    0.55
-   ],
-   "force": 3.2,
-   "angle": 2.5,
-   "couleur": "#ffd9b0"
+   "film": true,
+   "gain": 1.0,
+   "angle": 28
   },
+  "lampes_gain": 34.0,
   "sol": {
    "tex": "ambientcg512",
-   "nom": "paving",
-   "taille": 3.0,
-   "tourne": 8,
+   "nom": "stone",
+   "taille": 9.0,
+   "tourne": 14,
    "rug": [
-    0.45,
-    0.9
+    0.05,
+    0.42
    ],
-   "relief": 0.9,
-   "plan": 160
+   "relief": 0.3,
+   "plan": 22,
+   "teinte": "#9aa1a8"
   },
   "echelle": 0.1,
   "diaph": 0.03,
-  "expo": 1.05,
-  "contraste": 1.28,
-  "sature": 1.3
+  "expo": 1.1,
+  "contraste": 1.25,
+  "sature": 1.2,
+  "fond": 0.6
  },
- "resume": "",
- "etapes": [],
+ "resume": "sur le toit du collège, au crépuscule, le vent forcit et la pluie arrive : l'anémomètre accélère, la girouette pivote face au vent, l'auget du pluviomètre bascule, la pression baisse ; dans le coffret, une barre « vent » dépasse le trait du seuil d'alerte ; un contact ferme deux circuits : la sirène, tournée vers les maisons, hurle, et le gyrophare balaie le toit ; des ondes partent de l'antenne vers les maisons, puis toutes les fenêtres s'éteignent d'un coup ; la station continue sur sa batterie, et la petite LED verte de sa porte reste allumée",
+ "etapes": [
+  {
+   "titre": "Le vent forcit",
+   "phrases": [
+    1,
+    1
+   ],
+   "image": 8.0
+  },
+  {
+   "titre": "La pluie, la pression",
+   "phrases": [
+    2,
+    2
+   ],
+   "image": 13.3
+  },
+  {
+   "titre": "Le seuil d'alerte",
+   "phrases": [
+    3,
+    3
+   ],
+   "image": 24.7
+  },
+  {
+   "titre": "La sirène hurle",
+   "phrases": [
+    4,
+    4
+   ],
+   "image": 28.1
+  },
+  {
+   "titre": "Par radio",
+   "phrases": [
+    5,
+    5
+   ],
+   "image": 35.6
+  },
+  {
+   "titre": "Le quartier s'éteint",
+   "phrases": [
+    6,
+    6
+   ],
+   "image": 38.3
+  }
+ ],
  "question": {
   "apres": 3,
   "q": "Le vent vient de dépasser le seuil d'alerte. Que va faire la station ?",
   "c": [
    "Attendre que le vent se calme",
-   "Donner l'alerte",
+   "Faire du bruit et de la lumière",
    "S'éteindre pour se protéger"
   ],
   "bon": 1,
@@ -51,7 +98,7 @@
    "a",
    -0.2
   ],
-  "dit": "Le vent dépasse le seuil : la station donne l'alerte."
+  "dit": "Le vent dépasse le seuil : la station prévient le quartier, avec du bruit et de la lumière."
  },
  "phrases": [
   {
@@ -112,7 +159,7 @@
    ]
   }
  ],
- "note": "",
+ "note": "Tu regardes un modèle simplifié, en accéléré : en vrai, la pression met des heures à baisser. Le vent, la pluie, le son et les ondes sont dessinés. Le contact, sans numéro, est un interrupteur que le microcontrôleur commande ; dans les activités, les deux ne font qu'un. Le courant revient par le fil noir, autant qu'il en est parti. Dans la séquence « Station d'alerte », l'anémomètre donne une tension qui monte avec le vent.",
  "fin": 3.6,
  "duree": 49.659
 }
