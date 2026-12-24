@@ -48233,3 +48233,11 @@ La vérification réelle du repli CAO a montré une seule pointe de flèche à l
 **Et le robot mBot2** (3e C9.1) : une image illisible, à la coupe de la sixième seconde, est remplacée par la suivante. Même durée, même voix.
 
 **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.
+
+### 24/12/2026 — Sentinelle : la casquette du boîtier, un modèle et non une loi universelle (3e C7.7, n°334)
+
+**Avant.** La phrase à recopier dans l'essai de la casquette disait « au-delà de 45°, la buse imprime dans le vide » ; les propositions de l'activité 1, le bilan, les synthèses et le lexique prolongeaient cette généralisation. La version papier était déjà prudente (#1559). Or le modèle du lot est explicite : couche 0,20 mm, cordon 0,45 mm, seuil géométrique de demi-appui à environ 48,4°, profil pédagogique conservateur à 45°.
+
+**Après.** La séquence, la source de l'essai et les synthèses distinguent le profil retenu de la tenue réelle, qui dépend entre autres de la largeur du cordon, de la hauteur de couche et du refroidissement. À 45°, 0,25/0,45 ≈ 56 % d'appui ; à 70°, le décalage 0,55 mm est supérieur à la largeur du cordon, soit aucun appui dans ce modèle. Redessiner la pente évite les supports dans l'essai ; vérifier sur la pièce produite la protection effective du joint. Source constructeur : [Prusa Research, Modeling with 3D printing in mind](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135). Le seuil de 45° du profil, les réponses, identifiants, valeurs sauvegardées, calculs, trois essais et médias sont conservés ; la valeur historique du choix A reste une clé de sauvegarde, son libellé et son accessibilité sont corrigés. Le QCM C7.7 est réservé par Claude (chantier Mission suspendu) : le retour « Au-delà de 45°... » de l'item Surplomb et ses explications connexes lui sont signalés, sans édition.
+
+**Preuves.** Banc ciblé `_generation/essais_predits/banc_limites_casquette.py` : 8/17 avant, 17/17 après. Comparaison HTML des cinq supports : mêmes identifiants, contrôles (valeurs et clés), médias et scripts à l'exception du message textuel de l'atelier dans la séquence ; sources Python syntaxiquement vérifiées. Pas de modification des voix, films, moteurs partagés ni du bloc Mission. Impression physique non testée.
