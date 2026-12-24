@@ -238,3 +238,15 @@ Le corrigé renvoie à la barrière (le `>= 0` la laisse levée à zéro place).
   débordement) ; `tests_regle_311_5e_C9.1.mjs` : 34 / 34.
 - Captures regardées à 390 et 1 280 px, barrière levée et baissée.
 - Non vérifié : l'impression de la page avec la barrière (les trois boutons sont masqués à l'impression).
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la vague
+
+Demande de Pascal du 24/12/2026 (« maintenant »). Geste `vague` de `_outils/relief/proposer_relief.py` : il pose seulement ce
+qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par l'outil).
+
+- **Posé** : 11 notion(s) — attendu, frontière, guillemets, instruction, prédire, table de suivi, tester, variable, éditeur, étiquette ; 1 vigilance(s) ; 0 lien(s) logique(s) ; 11 verbe(s) de consigne ; 6 encadré(s) « À retenir » à mots cachés ; une légende repliée sous la carte « Avant de commencer ».
+- **Reste à juger à la main** : 5 gras d'insistance dans le fil du texte ; les vigilances hors des « À retenir ».
+- **Vérifié** : `controle_relief.py --strict` sans écart nouveau ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes à jour ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
