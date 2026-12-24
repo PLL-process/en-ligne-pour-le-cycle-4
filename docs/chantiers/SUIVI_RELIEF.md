@@ -10,7 +10,7 @@ l'outil n'a pas de proposition (insistance, phrase entière) ; « reliefs » = c
 Une séquence sans vocabulaire (`vocabulaire_<lot>.json`) attend le skill `lexique-sequence` : une notion ne s'ouvre
 que sur une définition du lot.
 
-**60 séquences — 53 avec un relief codé, 7 sans.**
+**60 séquences — 56 avec un relief codé, 4 sans.**
 
 | Thème | Séquence | À trier | dont à juger | Verbes de consigne | Vocabulaire (mots) | Reliefs codés | Écarts | État |
 |---|---|---:|---:|---:|---:|---|---:|---|
@@ -32,11 +32,11 @@ que sur une définition du lot.
 | 2 | `sequence_3e_C6.1-C6.3_programmer_alerte.html` | 61 | 20 | 0 | 18 | n 15 · l 0 · v 6 · c 17 | 0 | fait le 24/12 (#1574) — pilote du thème 2 ; 8 notions restent en gras faute de définition (rapport du lot) |
 | 2 | `sequence_5e_C4.7-C4.8_reseau_local_packet_tracer.html` | 127 | 67 | 0 | 8 | n 0 · l 0 · v 1 · c 12 | 0 | fait le 24/12 (#1597) — vague ; 67 gras à juger à la main |
 | 2 | `sequence_3e_C4.1-C4.2_energie_station.html` | 38 | 8 | 0 | — | n 1 · l 0 · v 0 · c 4 | 0 | fait le 24/12 (#1606) — vague ; 8 gras à juger à la main ; notions après `lexique-sequence` |
-| 2 | `sequence_3e_C4.3-C4.6_station_alerte_cyclonique.html` | 110 | 44 | 13 | — | — | 0 | non reprise : tenue le 24/12 par la session « animations » (film) — à faire après elle, par `vague` |
+| 2 | `sequence_3e_C4.3-C4.6_station_alerte_cyclonique.html` | 110 | 44 | 0 | — | n 0 · l 0 · v 0 · c 13 | 0 | fait le 24/12 (#1637) — vague, après la session des films ; 44 gras à juger à la main ; notions après `lexique-sequence` |
 | 2 | `sequence_3e_C4.7-C4.8_pont_numerique_packet_tracer.html` | 80 | 31 | 0 | — | n 0 · l 0 · v 2 · c 4 | 0 | fait le 24/12 (#1607) — vague ; 31 gras à juger à la main ; notions après `lexique-sequence` |
-| 2 | `sequence_3e_C5.1-C5.4_sos_station_reparer.html` | 63 | 27 | 6 | — | — | 0 | non reprise : tenue le 24/12 par la session « animations » (film) — à faire après elle, par `vague` |
+| 2 | `sequence_3e_C5.1-C5.4_sos_station_reparer.html` | 63 | 27 | 0 | — | n 0 · l 0 · v 0 · c 6 | 0 | fait le 24/12 (#1639) — vague, après la session des films ; 27 gras à juger à la main ; notions après `lexique-sequence` |
 | 2 | `sequence_3e_C6.2_auto_test_station.html` | 52 | 35 | 0 | — | n 0 · l 0 · v 3 · c 10 | 0 | fait le 24/12 (#1609) — vague ; 35 gras à juger à la main ; notions après `lexique-sequence` |
-| 2 | `sequence_4e_C4.1-C4.9_jardin_connecte.html` | 125 | 54 | 8 | — | — | 0 | non reprise : tenue le 24/12 par la session « animations » (film) — à faire après elle, par `vague` |
+| 2 | `sequence_4e_C4.1-C4.9_jardin_connecte.html` | 125 | 54 | 0 | — | n 0 · l 0 · v 0 · c 8 | 0 | fait le 24/12 (#1638) — vague, après la session des films ; 54 gras à juger à la main ; notions après `lexique-sequence` |
 | 2 | `sequence_4e_C4.1-C4.2-C4.4_book-train.html` | 136 | 45 | 0 | — | n 0 · l 0 · v 1 · c 20 | 0 | fait le 24/12 (#1634) — vague ; 45 gras à juger à la main ; notions après `lexique-sequence` |
 | 2 | `sequence_4e_C4.7-C4.9_sos_serre_packet_tracer.html` | 111 | 48 | 0 | — | n 0 · l 0 · v 1 · c 6 | 0 | fait le 24/12 (#1590) — vague ; 48 gras à juger à la main ; notions après `lexique-sequence` |
 | 2 | `sequence_4e_C5.1-C5.3_depanner_jardin.html` | 20 | 6 | 0 | — | n 0 · l 0 · v 1 · c 4 | 0 | fait le 24/12 (#1598) — vague ; 6 gras à juger à la main ; notions après `lexique-sequence` |

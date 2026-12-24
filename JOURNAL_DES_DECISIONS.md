@@ -48507,6 +48507,44 @@ une par une dans l'API.
 
 **Pas vérifié** : l'effet sur des élèves ; Safari ; un vrai téléphone ; un lecteur d'écran ; le survol avec un stylet.
 
+### 24/12/2026 — Claude : mots en relief, les trois dernières séquences ; 3e_C1.5 lisible sur un téléphone (n°398, en essai)
+
+**Ce que Pascal a écrit**, le 24/12 à 08 h 37 : « Pour le reste tu as carte blanche ». (Sur la fusion automatique : entrée à part,
+dans la PR #1636, que je ne fusionne pas.)
+
+**Ce qui est en ligne**
+- **Le jardin connecté et la station** (`4e_C4.1` #1638, `3e_C4.3` #1637, `3e_C5.1` #1639), libérés par la session des
+  films : 27 verbes de consigne en étiquette et la légende. Ces lots n'ont pas de vocabulaire : pas de notion, et leurs
+  « À retenir » n'ont pas donné de vigilance sûre. **56 des 60 pages de séquence portent des reliefs** — toutes celles
+  écrites à la main ; les quatre pages engendrées de `3e_C9.2` se reprennent à leur source.
+- **`3e_C1.5` se lit sur un téléphone** (#1640). Seule des 60 séquences sans balise `viewport` : 980 px de large sur un
+  écran de 390 px, un texte de 13,6 px rendu à 5 px environ. Une ligne dans l'en-tête. Mesuré à 390 px : 5 onglets et
+  34 écrans du mode mission sans aucun débordement ; poseurs à jour ; bancs du lot 23 / 23, 34 / 34, 48 / 48.
+
+**Décisions prises sur la carte blanche du 05/12/2026** (chacune se défait par une PR)
+1. **Livrer ces trois séquences une à une**, en lisant la fusion de chacune dans l'API avant d'ouvrir la suivante : tant
+   que le correctif de la fusion automatique n'est pas sur `main`, des PR ouvertes ensemble peuvent rester en plan.
+2. **Corriger `3e_C1.5` sans attendre** : c'est un défaut pour l'élève, d'une ligne, mesurable avant et après.
+
+**Un rouge qui ne s'est pas reproduit, dit tel quel.** Au premier passage de `3e_C4.3`, `tests_station_3d.py` est sorti
+23 / 24 sur la page d'après, 24 / 24 sur la page d'avant, pendant que la machine jouait un autre banc. Rejoué au calme :
+24 / 24, quatre fois sur la page d'après, trois fois sur la page d'avant, puis une fois encore dans la vérification
+complète. Le cas tombé n'avait pas été relevé — mon lanceur ne gardait que la dernière ligne ; il garde maintenant les
+lignes « ✘ ». Je ne sais donc pas lequel des 24 cas est sensible à la charge : à la session des films de le dire.
+
+**Trois défauts de mon banc d'essai au doigt, pas des pages** : une capture sur un bloc sans hauteur ; un mot marqué
+présent deux fois quand la page recopie un bloc (épingle) ; à 390 px, le volet épinglé ouvert de force et le bouton
+flottant « Mode mission » recouvraient le mot à toucher. Chacun arrêtait l'essai « en panne », jamais « vert ».
+
+**Preuves (24/12/2026)** : `controle_relief.py --strict` sur les trois thèmes : 426 pages lues, 57 avec un relief codé,
+848 reliefs, aucun écart. Par séquence : poseurs, squelette, page ouverte, bancs du lot, essai au doigt à 390 px.
+Les quatre fusions lues une par une dans l'API.
+
+**Reste, libre** : 1 955 + 125 gras d'insistance à juger à la main ; 24 séquences sans vocabulaire (`lexique-sequence`
+d'abord, les notions ensuite) ; les liens logiques des corrections, à coder dans les sources des outils.
+
+**Pas vérifié** : l'effet sur des élèves ; Safari ; un vrai téléphone ; un lecteur d'écran.
+
 ### 24/12/2026 — Claude : la fusion automatique réessaie, et échoue si le refus tient (PROPOSÉ, à fusionner par Pascal)
 
 **Ce que Pascal a écrit**, le 24/12 à 08 h 37, en citant le constat de la vague : « fusion-auto-themes.yml se voit refuser
