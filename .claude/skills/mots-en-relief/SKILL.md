@@ -160,7 +160,12 @@ ambiguïté — donc, car, parce que, « Sinon, » (l) ; les mots cachés ; la l
 - **Sans vocabulaire, pas de notion** : la séquence reçoit ses consignes, ses vigilances et ses liens ; les notions
   viennent après `lexique-sequence`.
 - **Elle ne repasse pas sur une page triée à la main** (une page qui porte déjà un relief).
-- Lire le bilan de chaque page avant de livrer : il cite chaque notion, chaque vigilance, chaque lien.
+- **Le mot qui limite une négation entre dans le relief** : « ne correspondent pas **tous** », « n'est pas **toujours** ».
+  Marquer « ne … pas » seul dirait le contraire de la phrase. Au-delà de quatre mots, rien n'est posé : cela se juge.
+- **Un encadré « retenir » qui parle de la page** (« Le sélecteur en haut de page masque seulement ce qui ne te concerne
+  pas ») est un mode d'emploi, pas un savoir : ni vigilance ni lien. Relevé le 24/12 dans les lots C7.
+- Lire le bilan de chaque page avant de livrer : il cite chaque notion, chaque vigilance, chaque lien. Puis **relire
+  chaque vigilance dans sa phrase** : c'est là qu'un faux positif se voit.
 
 ### Trois attributs de plus (24/12/2026)
 

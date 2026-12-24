@@ -100,6 +100,12 @@ RETENIR_OU_PIEGE = re.compile(r"^(retenir|a-retenir|piege|pieges)$")
 #: « n'est pas », « ne change jamais », « ne le décide pas » : la négation et ce qu'elle nie, quatre mots au plus
 NEGATION_GROUPE = re.compile(r"(?<![\wÀ-ÿ])(?:[nN]['’]|[nN]e\s+)(?:[\wÀ-ÿ'’-]+\s+){0,2}?[\wÀ-ÿ'’-]+\s+(?:pas|plus|jamais)(?![\wÀ-ÿ])")
 LIENS_SURS = {"donc", "car", "parce que", "parce qu", "puisque", "puisqu", "c'est pourquoi", "c’est pourquoi", "sinon"}
+#: une négation partielle : « ne correspondent pas TOUS », « n'est pas TOUJOURS ». Marquer « ne … pas » seul dirait le
+#: contraire de la phrase : le mot qui limite entre dans le relief, ou il n'y a pas de relief (vague du 24/12/2026)
+LIMITE_DE_NEGATION = re.compile(r"\s+(tous|toutes|tout|toujours|forcément|forcement|seulement|uniquement|encore|vraiment)(?![\wÀ-ÿ])", re.I)
+#: un encadré « retenir » qui parle de la page elle-même (« Le sélecteur en haut de page masque seulement ce qui ne te
+#: concerne pas ») est un mode d'emploi, pas un savoir : la vague n'y pose ni vigilance ni lien
+MODE_D_EMPLOI = re.compile(r"sélecteur|en haut de (?:la |cette )?page|mode mission|\bcette page\b", re.I)
 TITRE_PAR_CLASSE = re.compile(r"(?:^|-)(titre|title|legende|chapeau|badge|etiquette|pastille|num)(?:-|$)")
 LIBELLE = re.compile(r"^\s*(?:[«\"“]|[^\w\sÀ-ÿ(])")   # commence par un guillemet, un pictogramme, un symbole
 CAPITALES = re.compile(r"(?<![\wÀ-ÿ])[A-ZÀ-ÖØ-Þ]{4,}(?![\wÀ-ÿ])")
@@ -330,12 +336,20 @@ def lire(source, index=None):
         lieu = {"ecran_ligne": cadre["ecran"].ligne, "seance_ligne": cadre["seance"].ligne if cadre["seance"] is not None else 0,
                 "visible": (id(unite), segment), "retenir_ligne": ligne_du_bloc(anc, RETENIR),
                 "bloc_ligne": ligne_du_bloc(anc, RETENIR_OU_PIEGE), "zone": zone}
-        if zone in ("à retenir", "piège") and lieu["bloc_ligne"] not in blocs_vus:
+        mode_d_emploi = zone == "à retenir" and bool(MODE_D_EMPLOI.search(texte) or MODE_D_EMPLOI.search(brut))
+        if zone in ("à retenir", "piège") and lieu["bloc_ligne"] not in blocs_vus and not mode_d_emploi:
             m = NEGATION_GROUPE.search(brut)
-            if m and "&" not in m.group(0) and "\n" not in m.group(0) and len(MOT.findall(m.group(0))) <= 4:
-                blocs_vus.add(lieu["bloc_ligne"])   # une vigilance par encadré : la première
-                vigilances.append(dict(lieu, pos=pos + m.start(), adresse=adresse(source, pos + m.start(), m.group(0)), texte=m.group(0),
-                                       ligne=source.count("\n", 0, pos + m.start()) + 1, contexte=propre(texte, 70)))
+            groupe = m.group(0) if m else ""
+            limite = LIMITE_DE_NEGATION.match(brut, m.end()) if m else None
+            if limite:
+                groupe = brut[m.start():limite.end()]
+            if m and "&" not in groupe and "\n" not in groupe:
+                if len(MOT.findall(groupe)) <= 4:
+                    blocs_vus.add(lieu["bloc_ligne"])   # une vigilance par encadré : la première
+                    vigilances.append(dict(lieu, pos=pos + m.start(), adresse=adresse(source, pos + m.start(), groupe), texte=groupe,
+                                           ligne=source.count("\n", 0, pos + m.start()) + 1, contexte=propre(texte, 70)))
+                elif limite:
+                    blocs_vus.add(lieu["bloc_ligne"])   # négation partielle de plus de 4 mots : elle se juge à la main, rien n'est posé ici
         if zone == "consigne" and tete:
             m = re.match(r"\s*(?:[①-⑳]|\d+[.)])?\s*([A-Za-zÀ-ÿ]+)", brut)
             if m and m.group(1).lower() in VERBES_CONSIGNE:
@@ -366,7 +380,7 @@ def lire(source, index=None):
                                         seance=seances.get(id(cadre["seance"]), 0), contexte=propre(texte, 70)))
                 vues_page.add(mot)
                 i += k
-        if zone == "à retenir":
+        if zone == "à retenir" and not mode_d_emploi:
             for m in CONNECTEUR.finditer(brut):
                 if m.group(1).lower() in ("si", "alors") and not re.search(r"\bsi\b.*\balors\b", brut, re.I):
                     continue

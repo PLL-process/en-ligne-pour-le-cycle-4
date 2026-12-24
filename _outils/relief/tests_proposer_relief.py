@@ -347,6 +347,31 @@ def vague_ne_repasse_pas_sur_une_page_triee_a_la_main():
 
 
 @cas
+def vague_garde_le_mot_qui_limite_une_negation():
+    # « ne correspondent pas tous » : marquer « ne correspondent pas » seul dirait le contraire de la phrase
+    corps = ('<div class="retenir"><b>À retenir :</b> ces événements ne correspondent pas tous à des sauts.</div>\n'
+             '<div class="retenir"><b>À retenir :</b> ce défaut ne se voit pas toujours à l\'œil. La carte n\'agit pas seule.</div>')
+    code, apres, sortie = vaguer(corps)
+    assert code == 0, sortie
+    assert '<strong data-relief="v">ne correspondent pas tous</strong> à des sauts' in apres
+    assert "ne se voit pas toujours à l'œil" in apres, "cinq mots : une négation partielle trop longue se juge à la main"
+    assert "n'agit pas seule" in apres and apres.split("</head>")[1].count('data-relief="v"') == 1, \
+        "et l'encadré ne reçoit pas à la place la négation suivante, qui n'est pas le piège"
+
+
+@cas
+def vague_laisse_un_encadre_qui_parle_de_la_page():
+    # relevé le 24/12/2026 sur les lots C7 : la classe « retenir » sert aussi au mode d'emploi des parcours
+    corps = ('<div class="retenir"><b>Aucun parcours ne retire de question.</b> Le sélecteur en haut de page masque seulement\n'
+             'ce qui ne te concerne pas ; tout reste demandé, donc rien ne se perd.</div>\n'
+             '<div class="retenir"><b>À retenir :</b> le capteur n\'agit pas sur le moteur.</div>')
+    code, apres, sortie = vaguer(corps)
+    assert code == 0, sortie
+    assert "ce qui ne te concerne pas ;" in apres and "demandé, donc rien" in apres, "ni vigilance ni lien dans un mode d'emploi"
+    assert '<strong data-relief="v">n\'agit pas</strong>' in apres, "l'encadré suivant, lui, est un savoir"
+
+
+@cas
 def vague_sans_rien_de_sur_ne_touche_pas_la_page():
     corps = "<p>Un texte sans consigne, sans encadré et sans mot du lexique.</p>"
     code, apres, _ = vaguer(corps)
