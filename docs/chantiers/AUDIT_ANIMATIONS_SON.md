@@ -14,9 +14,9 @@ Demande de Pascal (10/12/2026) : toutes les animations doivent avoir une bande s
 | … sur une page dont la voix est complète | 20 |
 | Pages muettes (aucune voix) | 1 |
 | Pages à voix partielle | 0 |
-| Films dans `Films/` | 56 |
+| Films dans `Films/` | 53 |
 | … sans piste son, à voiser | 0 |
-| … sans piste son, muets voulus (raison au tableau) | 3 |
+| … sans piste son, muets voulus (raison au tableau) | 0 |
 | La voix suit le geste (source du lecteur) | oui |
 | Pages qui parlent mais pas au geste | 0 |
 
@@ -42,15 +42,12 @@ Demande de Pascal (10/12/2026) : toutes les animations doivent avoir une bande s
 
 | Film | Piste son |
 |---|---|
-| `trois-principes_p1_lumiere.mp4` | muet voulu : film source, plus montré : la page montre `trois-principes_p1_lumiere_narre` (20/12/2026) |
-| `trois-principes_p1_lumiere_narre.mp4` | oui |
-| `trois-principes_p1_lumiere_narre.webm` | oui |
-| `trois-principes_p2_pesee.mp4` | muet voulu : film source, plus montré : la page montre `trois-principes_p2_pesee_narre` (20/12/2026) |
-| `trois-principes_p2_pesee_narre.mp4` | oui |
-| `trois-principes_p2_pesee_narre.webm` | oui |
-| `trois-principes_p3_rayonnement.mp4` | muet voulu : film source, plus montré : la page montre `trois-principes_p3_rayonnement_narre` (20/12/2026) |
-| `trois-principes_p3_rayonnement_narre.mp4` | oui |
-| `trois-principes_p3_rayonnement_narre.webm` | oui |
+| `poussiere_lumiere_fonctionnement.mp4` | oui |
+| `poussiere_lumiere_fonctionnement.webm` | oui |
+| `poussiere_pesee_fonctionnement.mp4` | oui |
+| `poussiere_pesee_fonctionnement.webm` | oui |
+| `poussiere_rayonnement_fonctionnement.mp4` | oui |
+| `poussiere_rayonnement_fonctionnement.webm` | oui |
 | `frein_disque_fonctionnement.mp4` | oui |
 | `frein_disque_fonctionnement.webm` | oui |
 | `frein_patins_fonctionnement.mp4` | oui |
