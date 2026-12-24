@@ -406,6 +406,18 @@ def vague_complete_une_page_deja_reprise_quand_son_vocabulaire_arrive():
 
 
 @cas
+def vague_ne_marque_pas_un_mot_pris_dans_un_identifiant():
+    # 5e_C4.1, 24/12/2026 : « batterie_pct » faisait proposer « batterie », que l'application refusait ensuite en bloc
+    corps = ('<div class="retenir"><b>À retenir :</b> capteur_pct est un nombre entier, écrit sans espace.</div>\n'
+             '<section><div class="retenir"><b>À retenir :</b> le capteur mesure.</div></section>')
+    code, apres, sortie = vaguer(corps)
+    corps_ecrit = apres.split("</head>")[1]
+    assert code == 0, sortie
+    assert "capteur_pct est un nombre" in corps_ecrit, "l'identifiant reste entier"
+    assert 'le <b data-relief="n" data-def="Il mesure une grandeur.">capteur</b> mesure' in corps_ecrit and corps_ecrit.count('data-relief="n"') == 1
+
+
+@cas
 def vague_sans_rien_de_sur_ne_touche_pas_la_page():
     corps = "<p>Un texte sans consigne, sans encadré et sans mot du lexique.</p>"
     code, apres, _ = vaguer(corps)

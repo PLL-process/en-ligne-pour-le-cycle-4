@@ -183,6 +183,8 @@ ambiguïté — donc, car, parce que, « Sinon, » (l) ; les mots cachés ; la l
 - **Une PR de thème peut rester ouverte, garde verte, sans aucun rouge** : la fusion automatique avertit et termine en
   succès quand `main` bouge au même instant. Après une livraison groupée, lire l'état de chaque PR par son numéro.
 - **Un mot souligné (`<u>`) est une insistance** : le coder (souvent une vigilance) ou le retirer ; le contrôle le refuse.
+- **Un mot pris dans un nom de colonne ou de variable (`batterie_pct`) n'est pas la notion** : l'outil le passe
+  (24/12/2026, 5e_C4.1 — avant, toute la page était refusée à l'application).
 
 ### Trois attributs de plus (24/12/2026)
 

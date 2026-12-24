@@ -48586,3 +48586,13 @@ notions du vocabulaire, et elles seules ; les reliefs posés, la légende et le 
 le lampadaire (5e), le jardin (4e), la station (3e), puis les réseaux — pour qu'un mot garde la même définition d'une
 séquence à l'autre. Une définition reprise d'un autre lot garde sa source ; une définition neuve dit ce que dit la
 séquence, et cite l'encadré ou la séance d'où elle vient. Aucun dictionnaire n'est cité sans avoir été ouvert.
+
+### 24/12/2026 — Claude : un mot pris dans un identifiant n'est pas une notion (n°398, en essai)
+
+**Le défaut**, trouvé en complétant 5e_C4.1 : l'encadré « À retenir » écrit « batterie_pct est un nombre entier ».
+La vague y lisait le mot « batterie », le proposait en notion, et l'application refusait ensuite **toute la page**
+(« batterie » se lit 0 fois dans la ligne). Aucune page n'a été abîmée : l'outil refuse en bloc.
+
+**La correction** (`_outils/relief/proposer_relief.py`) : un mot du vocabulaire collé à un tiret bas, avant ou après,
+est un nom de colonne ou de variable ; la vague le passe. Banc 43 / 43 ; le cas neuf est rouge avec l'outil d'avant
+(42 / 43), vert avec le correctif.
