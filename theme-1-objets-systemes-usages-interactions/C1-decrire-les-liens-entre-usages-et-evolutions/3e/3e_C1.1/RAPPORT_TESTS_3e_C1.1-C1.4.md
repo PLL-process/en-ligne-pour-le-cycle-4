@@ -131,3 +131,16 @@ C'est le mot du programme (3e_C1.1). Il est maintenant une notion à deux endroi
 définition). Non fait, à décider : le coder aussi dans l'encadré « Quatre mots », où il est défini (le contrôle refuse
 la même notion deux fois dans un écran), et dans la carte « Avant de commencer » (posée par un outil).
 `controle_relief.py --strict` : 25 reliefs, aucun écart ; la batterie rejouée donne les mêmes résultats ; banc du lot 54 / 54.
+
+### 24/12/2026, suite — « innovation de rupture », mot-clé de la séquence, définition au survol (demande de Pascal)
+
+Pascal, 24/12, 06 h 54 : « « Innovation de rupture » doit avoir sa définition en survol à la souris ».
+- Le mot est une notion à ses quatre endroits : la carte « Avant de commencer » (première lecture), la capsule « Je
+  révise en 3 minutes », l'encadré « Quatre mots » où il est défini, l'encadré « À retenir » de l'activité 1.
+- Il est déclaré mot-clé de la séquence (`data-relief-cle`) : le contrôle ne lui applique pas « une fois par écran ».
+- Dans la carte, posée par `trois_lignes.py`, la notion renvoie à sa définition (`data-relief-renvoi`) ; les données
+  `trois_lignes_3e_C1.1.json` portent le relief, et la carte est « à jour ».
+- Bloc du relief en version 2 : la définition de toute notion s'ouvre au survol de la souris.
+- `controle_relief.py --strict` : 27 reliefs, aucun écart ; poseurs à jour ; `tests_3e_C1.1-C1.4_tsinghua.py` 54 / 54,
+  `tests_regle_311_3e_C1.1.mjs` 34 / 34 ; à la souris (1 280 px), sur le mot de la carte : ouverte au survol, gardée en
+  passant sur elle, fermée en s'éloignant, gardée après un clic ; au doigt (390 px) et en mode mission : comme avant.
