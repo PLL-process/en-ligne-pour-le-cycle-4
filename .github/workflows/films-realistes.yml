@@ -3,6 +3,7 @@ name: Films réalistes (calcul des images)
 # Ne vit que sur la branche fable/rendu-films : ni `main`, ni le site, ni les contrôles des thèmes ne changent.
 # Un film = environ 1 100 images. Elles sont partagées entre plusieurs machines, puis assemblées avec la voix et les bruits.
 # Pour lancer : modifier _outils/film_3d/rendu/commande.json et pousser. Résultat : _outils/film_3d/rendu/<film>/film.mp4 (et .webm, .jpg).
+# Un message qui contient [assembler] ne passe pas dans la file : il refait seulement les étiquettes, la voix et la vidéo d'un film déjà calculé (« "reprise" : "faits": "tous" »).
 # Un message de commit qui contient [voix] ne calcule aucune image : il fabrique la voix (voix.json, voix_kyutai.py), résultat dans rendu/voix/.
 on:
   push:
@@ -11,7 +12,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: films-realistes${{ contains(github.event.head_commit.message, '[voix]') && '-voix' || '' }}
+  group: films-realistes${{ contains(github.event.head_commit.message, '[voix]') && '-voix' || contains(github.event.head_commit.message, '[assembler]') && '-assembler' || '' }}
   cancel-in-progress: false
 env:
   ACTIFS: /tmp/actifs
