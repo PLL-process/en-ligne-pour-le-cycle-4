@@ -370,3 +370,19 @@ Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
   maintenant le geste de l'élève). Règle 311 34 / 34, vue 3D 35 / 35.
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la vague
+
+Demande de Pascal du 24/12/2026 (« maintenant »). Geste `vague` de `_outils/relief/proposer_relief.py` : il pose seulement ce
+qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par l'outil).
+
+- **Posé** : 18 notion(s) — algorigramme, boucle, broche, cas nominal, constante, distribuer, entrée, exécuter, jeu d'essais, maillon, mise au point, plage horaire, programme, relais, réinvestir, terminal ; 4 vigilance(s) ; 0 lien(s) logique(s) ; 17 verbe(s) de consigne ; 7 encadré(s) « À retenir » à mots cachés ; une légende repliée sous la carte « Avant de commencer ».
+- **Reste à juger à la main** : 95 gras d'insistance dans le fil du texte ; les vigilances hors des « À retenir ».
+- **Vérifié** : `controle_relief.py --strict` sans écart nouveau ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+**Un geste à la main, en plus de la vague** : dans la consigne de l'activité 3, « <u>avant</u> de toucher au banc » était
+souligné — la seule mise en relief par soulignement du site, que le contrôle refusait (R11). Le mot dit le piège (écrire
+l'attendu après avoir vu le résultat) : il est codé en vigilance, `<strong data-relief="v">avant</strong>`. Le texte ne change pas.
