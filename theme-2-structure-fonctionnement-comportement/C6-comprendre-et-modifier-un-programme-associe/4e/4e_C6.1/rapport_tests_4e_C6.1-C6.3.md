@@ -96,3 +96,16 @@ Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la vague
+
+Demande de Pascal du 24/12/2026 (« maintenant »). Geste `vague` de `_outils/relief/proposer_relief.py` : il pose seulement ce
+qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par l'outil).
+
+- **Posé** : 0 notion(s) ; 0 vigilance(s) ; 0 lien(s) logique(s) ; 4 verbe(s) de consigne ; 0 encadré(s) « À retenir » à mots cachés ; une légende repliée sous la carte « Avant de commencer ».
+- **Pas de notion** : le lot n'a pas de vocabulaire (`vocabulaire_<lot>.json`). À écrire avec `lexique-sequence`, puis à coder.
+- **Reste à juger à la main** : 20 gras d'insistance dans le fil du texte ; les vigilances hors des « À retenir ».
+- **Vérifié** : `controle_relief.py --strict` sans écart nouveau ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes à jour ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
