@@ -57,7 +57,7 @@ o += ['<defs><linearGradient id="plCiel" x1="0" y1="0" x2="0" y2="1"><stop offse
  '<linearGradient id="plEau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6f4ff"/><stop offset=".45" stop-color="#61cdf5"/><stop offset="1" stop-color="#2585c7"/></linearGradient>',
  '<radialGradient id="plLueur"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient></defs>',
  '<g id="plNuit"><rect width="400" height="340" fill="url(#plCiel)"/>' + "".join('<circle cx="%d" cy="%d" r="%d" fill="url(#plLueur)" opacity="%.2f"/>' % c for c in ((18, 238, 15, .7), (31, 252, 9, .9), (199, 232, 13, .7), (212, 250, 19, .55), (188, 262, 8, .9), (224, 226, 7, .8), (384, 236, 17, .65), (393, 262, 10, .8))) + '',
- '<rect y="%d" width="400" height="%d" fill="url(#plSol)"/><path d="M0 %dH400" stroke="#7d9bd6" stroke-width="1.500" opacity=".7"/><rect x="62" y="%d" width="86" height="34" fill="#8ba1c0" opacity=".10"/><rect x="254" y="%d" width="86" height="34" fill="#8ba1c0" opacity=".10"/></g>' % (SOL - 2, 42, SOL - 2, SOL, SOL)]
+ '<rect y="%d" width="400" height="%d" fill="url(#plSol)"/><path d="M0 %dH400" stroke="#7d9bd6" stroke-width="1.500" opacity=".7"/></g>' % (SOL - 2, 42, SOL - 2)]
 # les deux bornes
 o += ['<g id="plG">', '<rect x="66" y="190" width="78" height="%d" fill="url(#plMetal)"/><rect x="60" y="%d" width="90" height="7" rx="2" fill="#5a7092"/>' % (SOL - 194, SOL - 6), '<rect x="40" y="150" width="130" height="46" rx="7" fill="url(#plTete)" stroke="#a9bcd8" stroke-width="1.200"/>',
       '<g transform="translate(105 149)">', *lecteur("g"), "</g>",
