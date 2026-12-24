@@ -141,3 +141,10 @@ Captures à 390 px dans `_generation/captures_cle378/` (le vélo avant ; la séa
 
 **Non fait** : la voix des consignes (n°379, sur le poste de Pascal) ; la séance 4 en classe ; le classeur de
 progression de 5e (non modifié).
+
+## 24/12/2026 — Le lampadaire qui marche, en film réaliste (n°397)
+
+- `python3 tests_lampadaire_3d_depanner.py` (réécrit) : **20 / 20**, dont le banc commun des films **70 / 70** (deux pages, 1 366 et 390 px).
+- Séquence 36 / 36, cle378 11 / 11, règle 311 34 / 34. Page imprimée : toujours trois pages A4.
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
