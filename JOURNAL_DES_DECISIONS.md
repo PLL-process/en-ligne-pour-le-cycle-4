@@ -48241,3 +48241,17 @@ La vérification réelle du repli CAO a montré une seule pointe de flèche à l
 **Après.** La séquence, la source de l'essai et les synthèses distinguent le profil retenu de la tenue réelle, qui dépend entre autres de la largeur du cordon, de la hauteur de couche et du refroidissement. À 45°, 0,25/0,45 ≈ 56 % d'appui ; à 70°, le décalage 0,55 mm est supérieur à la largeur du cordon, soit aucun appui dans ce modèle. Redessiner la pente évite les supports dans l'essai ; vérifier sur la pièce produite la protection effective du joint. Source constructeur : [Prusa Research, Modeling with 3D printing in mind](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135). Le seuil de 45° du profil, les réponses, identifiants, valeurs sauvegardées, calculs, trois essais et médias sont conservés ; la valeur historique du choix A reste une clé de sauvegarde, son libellé et son accessibilité sont corrigés. Le QCM C7.7 est réservé par Claude (chantier Mission suspendu) : le retour « Au-delà de 45°... » de l'item Surplomb et ses explications connexes lui sont signalés, sans édition.
 
 **Preuves.** Banc ciblé `_generation/essais_predits/banc_limites_casquette.py` : 8/17 avant, 17/17 après. Comparaison HTML des cinq supports : mêmes identifiants, contrôles (valeurs et clés), médias et scripts à l'exception du message textuel de l'atelier dans la séquence ; sources Python syntaxiquement vérifiées. Pas de modification des voix, films, moteurs partagés ni du bloc Mission. Impression physique non testée.
+
+### 24/12/2026 — Claude : la lampe automatique, le presse-papier et le vélo-cargo, les trois derniers films réalistes (n°397)
+
+**Ce qu'ils montrent.** *La lampe automatique* (5e C4.1, atelier des composants, voix de Nicolas) : le soir tombe, la photorésistance laisse passer moins de courant, la carte allume la lampe, la résistance protège la LED. *Le presse-papier* (4e, atelier Onshape, voix de Victoria) : l'octogone extrudé, le profil tourné, le dé tourné deux fois, posé sur sa pointe. *Le vélo-cargo* (5e C3.1, voix de Victoria) : la côte, la batterie, le contrôleur, les bobines qui attirent les aimants ; il faut toujours pédaler.
+
+**Ce qui a été relu.** Deux passages d'un relecteur qui n'avait pas fait les films : deux erreurs bloquantes corrigées avant tout calcul. Dans la lampe, le courant remplissait le fil peu à peu, LED éteinte ; dans le vélo, l'énergie s'arrêtait dans le contrôleur.
+
+**« Cinétique » partout dans la page du vélo-cargo.** Sa voix et sa description disaient « énergie cinétique » depuis le 16/11 (décision de Pascal) ; le dessin et la légende de l'objet 3D disaient encore « mécanique ». Le dessin sort de son générateur (`figure_iso_velo_cargo/build.mjs`), la légende et son banc suivent.
+
+**Trois parties, deux pièces.** Le TP du presse-papier parlait de « trois pièces » : la plinthe et la moulure n'en font qu'une, le socle. Il dit maintenant « trois parties ».
+
+**L'ancien outil s'en va.** Plus aucun film « pièce par pièce » dans le site : `_outils/film_2d/` est retiré, `build_tp.py` pose le film par `_outils/film_3d/poser.py`.
+
+**Le compte.** Douze films réalistes sont en ligne ; le treizième, « Voyage dans la borne », attend l'écoute de Pascal (#1564). **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.
