@@ -532,6 +532,49 @@ def book_deux_chaines():
     page.write_text(html, encoding='utf-8')
 
 
+def borne_velo():
+    """La borne de vélos de Hangzhou, vue de l'intérieur (24/12/2026) : les deux chaînes que le film « Voyage dans la borne »
+    construit sous lui, bloc par bloc (`_outils/film_3d/films/borne_velo/film.json`, clé « chaine »). L'exemple travaillé qui ouvre
+    la séance 2 du Book Train : un autre objet, les mêmes sept fonctions. Même disposition que le Book Train (n°6, 310, 376),
+    mais basse, pour tenir à l'écran en même temps que le film. Chaque morceau porte `data-id` : le lecteur du film
+    (`_ressources-communes/film3d/film3d.js`) le montre quand la voix en parle ; sans JavaScript, tout est là."""
+    W, H = 1640, 420
+    d = Diagram('La borne de vélos : l’information (en haut) commande l’énergie (en bas)',
+        CONVENTION + ' En haut, de gauche à droite, la chaîne d’information : la carte de l’élève donne le numéro 27 ; ACQUÉRIR (lecteur de carte) ; '
+        'TRAITER (carte de commande, avec la liste des abonnés) ; COMMUNIQUER (ordre au relais, écran). L’ordre « libérer le vélo » descend de COMMUNIQUER et '
+        'arrive sur DISTRIBUER. En bas, de gauche à droite, la chaîne d’énergie : le réseau électrique apporte de l’énergie électrique ; ALIMENTER (alimentation) ; '
+        'DISTRIBUER (relais) ; CONVERTIR (moteur électrique) change l’énergie électrique en énergie cinétique de rotation ; TRANSMETTRE (pignon et crémaillère) '
+        'la change en énergie cinétique de translation, pour soulever le pêne : le vélo est libre.', H, W)
+    d.parts.clear()                                  # le titre reste dans <title> : la page le dit déjà au-dessus du film
+
+    def morceau(nom, *gestes):
+        d.parts.append('<g data-id="%s">' % nom)
+        for g in gestes: g()
+        d.parts.append('</g>')
+    yi, ye = 34, 262                                 # le haut des blocs d'information, puis d'énergie
+    ai, ae = yi + 38, ye + 38                        # la ligne des flèches
+    d.text(20, yi + 74, 'INFORMATION', CYAN, 22, True, anchor='start'); d.text(20, yi + 100, 'elle décide', CYAN, 19, anchor='start')
+    d.text(20, ye + 74, 'ÉNERGIE', ORANGE, 22, True, anchor='start'); d.text(20, ye + 100, 'elle agit', ORANGE, 19, anchor='start')
+    morceau('carte', lambda: d.arrow([(20, ai), (220, ai)], CYAN, 'Ta carte :\nle n° 27', 20, ai - 47, lanchor='start'))
+    morceau('acquerir', lambda: d.block(230, yi, 'ACQUÉRIR', 'Lecteur de carte', CYAN, w=230, csize=20))
+    morceau('numero', lambda: d.arrow([(466, ai), (610, ai)], CYAN, 'n° 27, écrit\navec 0 et 1', 538, ai - 47))
+    morceau('traiter', lambda: d.block(620, yi, 'TRAITER', 'Carte de commande\net liste des abonnés', VIOLET, w=230, csize=20))
+    morceau('oui', lambda: d.arrow([(856, ai), (1000, ai)], CYAN, 'abonné :\noui', 928, ai - 47))
+    morceau('communiquer', lambda: d.block(1010, yi, 'COMMUNIQUER', 'Ordre au relais\nÉcran de la borne', GREEN, w=230, csize=20))
+    xe, le = [230, 570, 910, 1250], 200
+    morceau('ordre', lambda: d.arrow([(1246, ai), (1290, ai), (1290, 208), (xe[1] + le / 2, 208), (xe[1] + le / 2, ye - 10)], GREEN,
+                                     'Ordre :\nlibérer le vélo', 1306, ai + 40, dashed=True, lanchor='start'))
+    morceau('reseau', lambda: d.arrow([(20, ae), (xe[0] - 10, ae)], ORANGE, 'Réseau électrique :\nénergie électrique', 20, ae - 47, lanchor='start'))
+    for i, (nom, f, comp, col) in enumerate([('alimenter', 'ALIMENTER', 'Alimentation', YELLOW), ('distribuer', 'DISTRIBUER', 'Relais', CYAN),
+                                             ('convertir', 'CONVERTIR', 'Moteur électrique', VIOLET), ('transmettre', 'TRANSMETTRE', 'Pignon\net crémaillère', GREEN)]):
+        morceau(nom, lambda: d.block(xe[i], ye, f, comp, col, w=le, csize=20))
+    for nom, i, lab in (('electrique', 0, 'énergie\nélectrique'), ('passe', 1, 'énergie\nélectrique'), ('rotation', 2, 'énergie cinétique\nde rotation')):
+        morceau(nom, lambda: d.arrow([(xe[i] + le + 6, ae), (xe[i + 1] - 10, ae)], ORANGE, lab, xe[i] + le + 68, ae - 47))
+    morceau('action', lambda: d.arrow([(xe[3] + le + 6, ae), (W - 20, ae)], ORANGE, 'énergie cinétique\nde translation', xe[3] + le + 84, ae - 47),
+            lambda: d.text(W - 98, ae + 40, 'Soulever le pêne :\nle vélo est libre', WHITE, 20, True))
+    d.save(C4 / '4e/4e_C4.1_book-train/Images/chaines_borne-velo.svg')
+
+
 def circuit_eau(d, y, etapes):
     """Le circuit d'eau, à part : l'eau est de la matière, pas de l'énergie (n°310, piège 4)."""
     d.section(y, 'CIRCUIT D’EAU — trajet de la matière, distinct des flèches d’énergie', CYAN)
@@ -724,7 +767,7 @@ def ventilateur():
     d.save(C4 / '5e/5e_C4.1/Images/chaine_ventilateur_corrige.svg')
 
 
-FIGURES = {f.__name__: f for f in (lampadaire, jardin, gabarit, gabarit_muet, gabarit_corrige, station, ecall, trois_cas, book, jardin_programme, arrosage, barriere, book_deux_chaines, volet, ventilateur)}
+FIGURES = {f.__name__: f for f in (lampadaire, jardin, gabarit, gabarit_muet, gabarit_corrige, station, ecall, trois_cas, book, jardin_programme, arrosage, barriere, book_deux_chaines, borne_velo, volet, ventilateur)}
 
 if __name__=='__main__':
     import sys
