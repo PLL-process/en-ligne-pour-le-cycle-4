@@ -88,6 +88,7 @@
 | 395 | 🔑 Le losange pose une question ; ses branches donnent les réponses (clé de voûte 16) | Pascal (23/12/2026) — Sentinelle | ✅ Convention didactique, contrôle `_outils/controle_questions_losanges.py` ; pilotes #1531/#1532 |
 | 396 | Une manipulation se réalise seul ou à plusieurs ; les groupes organisent librement leur coopération | Pascal (23/12/2026 : « l’élève peut être amené à travailler seul ») — Sentinelle | ✅ Règle d’or, complément clés 4 et 7 ; `_outils/poser_roles.py` ; consignes, voix et guides alignés |
 | 397 | 🔑 Un film sur un objet le montre en train de fonctionner : une cause, puis son effet ; une pièce n'est nommée qu'au moment où elle agit ; l'image est réaliste, et la page dit qu'elle est calculée (clé de voûte 17) | Pascal (23/12/2026 : « il faudrait absolument montrer comment l'objet fonctionne », « ma référence sont les chaînes scientifiques américaines comme Discovery », « je m'attendais à un film réaliste ») ; écrite par Claude | ✅ En vigueur — `_outils/film_3d/` (chaîne, crédits, `poser.py --verifier`), `_ressources-communes/film3d/` (lecteur), skill `film-3d-comment-ca-marche` ; robot mBot2 (3e C9.1), bornes de Hangzhou (4e C2.1) et de Pékin (3e C2.1) publiés, neuf autres films en calcul |
+| 398 | Un mot en relief est rare, et sa forme dit pourquoi il est là : à retenir, lien logique, piège, consigne | Pascal (skill « mots-en-relief » ajouté à son compte le 24/12/2026 ; « Validé, continue ») ; écrite au dépôt par Claude | 🧪 En essai — `_outils/relief/` (`poser_relief.py`, `controle_relief.py --strict`), skill `mots-en-relief` ; pilote : 5e C3.1 |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -48273,3 +48274,17 @@ La vérification réelle du repli CAO a montré une seule pointe de flèche à l
 **La voix.** Écoutée et validée par Pascal le 24/12/2026 : « Validé ».
 
 **Durées.** Séance 2 : 45 → 50 min ; total 189 → 194 min pour 220. **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.
+
+## 2026-12-24 — Règle d'or n°398, en essai : un mot en relief est rare, et sa forme dit pourquoi il est là (Claude, skill de Pascal)
+
+> **Règle d'or n°398 (en essai) — Un mot n'est mis en relief que s'il est nécessaire à l'objectif de l'écran, et sa forme dit ce que l'élève en fait :
+> le retenir (gras souligné, sa définition s'ouvre au toucher), suivre le raisonnement (pointillé), éviter une erreur (encadré), agir (étiquette).
+> Rien n'est mis en relief « pour insister ».**
+
+**Pourquoi.** Mesure du 23/12/2026 sur les 60 séquences : un mot sur dix est en gras, et le même gras sert à cinq choses. L'élève ne peut pas savoir lequel retenir.
+
+**D'où elle vient.** Le skill « mots-en-relief », que Pascal a ajouté à son compte le 24/12/2026, juste avant son « Validé, continue ». Il remplace l'essai de la veille sur une synthèse (#1563, jamais fusionné).
+
+**Comment.** Les outils du skill sont copiés dans `_outils/relief/` ; `poser_relief.py` écrit le bloc dans la page, `controle_relief.py` mesure les excès. Aucun mot du texte ne change. Aucun relief dans une proposition de QCM, un cahier des charges à compléter, un schéma ou du code.
+
+**Ce que la recherche ne dit pas.** Que ce code à quatre formes fait mieux apprendre. D'où l'essai : une séquence pilote (5e C3.1), la classe, puis les autres, une par une, si Pascal le décide.
