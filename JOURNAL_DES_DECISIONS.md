@@ -48377,6 +48377,34 @@ donnent les mêmes résultats. Au doigt, à 390 px : la définition s'ouvre prè
 
 **Pas vérifié** : l'effet sur des élèves ; Safari ; un vrai téléphone ; un lecteur d'écran.
 
+### 24/12/2026 — Claude : mots en relief, le survol, le mot-clé de la séquence, les vraies définitions, la vague (n°398, en essai)
+
+**Ce que Pascal a demandé**, à 06 h 35 puis à 06 h 54 : « "innovation de rupture" devrait faire l'objet d'un traitement particulier car c'est un mot à retenir » ;
+puis, à mes trois questions : « 1 « Innovation de rupture » doit avoir sa définition en survol à la souris, 2 maintenant et 3 écris une vraie définition. »
+
+**Ce qui change dans les outils** (`_outils/relief/`, bancs 38 / 38 et 38 / 38 ; `tests_generer_lexique.py` 34 / 34)
+- **Au survol de la souris, la définition s'ouvre.** Elle se ferme quand la souris s'éloigne, reste si on passe sur elle ou si on clique. Au doigt et au clavier,
+  rien ne change. Essai dans Chromium à 1 280 px : ouverte après 0,2 s, fermée en s'éloignant, gardée après un clic, fermée par Échap ; à 390 px au doigt, comme avant.
+- **`data-relief-cle`, le mot-clé de la séquence** : il se marque partout où il s'enseigne ; le contrôle ne lui applique pas « une fois par écran ».
+- **`data-relief-renvoi`** : une notion écrite dans un bloc que pose un outil prend la définition de la même notion ailleurs dans la page.
+- **`"definition_propre": true`** dans un vocabulaire : l'entrée porte la définition du mot, même s'il est aussi une notion du QCM. Sans cette clé, la garde tient.
+- **Le geste `vague`** de `proposer_relief.py` : il pose seulement ce qui est sûr, vérifie au contrôle, écarte ce qui dépasse les repères.
+
+**Décisions prises sur la carte blanche du 05/12/2026** (chacune se défait par une PR)
+1. **Le survol vaut pour toutes les notions**, pas seulement « innovation de rupture » : une forme, un comportement.
+2. **Un ou deux mots-clés par séquence, pas plus** : au-delà, le contrôle le signale (J5). Sinon plus rien n'est particulier.
+3. **La vague ne pose de vigilance que dans un « À retenir »**, sur un groupe « ne … pas / plus / jamais ». Essai à blanc sur 57 séquences : ailleurs, une négation
+   en gras est trop souvent un réglage (« aucun »), un terme (« sans fil »), une réassurance (« Aucune note ») ou un récit. 155 propositions ramenées à 78.
+4. **La vague ne retire aucun gras.** Juger une insistance demande de lire l'écran ; 2 300 passages restent donc à juger à la main, séquence par séquence.
+5. **Les 25 séquences sans vocabulaire sont reprises quand même** : consignes, vigilances, liens. Leurs notions viendront avec leur vocabulaire.
+6. **Une séquence par PR**, vérifiée une par une : texte inchangé, contrôle sans écart, poseurs à jour, bancs du lot, squelette et page ouverte à 390 px, essai au
+   doigt. Les contrôles qui lisent tout le site sont rejoués une fois avant la vague et une fois après, pas 53 fois.
+
+**Essai à blanc de la vague** (24/12, 57 séquences, pages remises en l'état) : 53 pages modifiées, 4 pages engendrées de `3e_C9.2` sans rien à poser ; 200 notions,
+78 vigilances, 10 liens logiques, 388 verbes de consigne, 103 encadrés à mots cachés ; aucun écart nouveau au contrôle.
+
+**Pas vérifié** : l'effet sur des élèves ; Safari ; un vrai téléphone ; un lecteur d'écran ; le survol avec un stylet.
+
 ### 24/12/2026 — Claude : le vélo-cargo de Shanghai, quatrième séquence aux mots en relief (5e C3.1, n°398, en essai)
 
 **Pourquoi ici.** La session des films tenait cette séquence ; elle a donc posé elle-même les reliefs, avec les outils et la règle de l'autre session (#1571).

@@ -293,6 +293,66 @@ def rejouer_ne_change_plus_rien():
         assert open(chemin, encoding="utf-8").read() == une and une.count("data-relief") == 1
 
 
+# ------------------------------------------------------------------------------------------------ vague
+def vaguer(corps):
+    """Joue une vague sur une page écrite dans un dossier temporaire : (code, page écrite, sortie)."""
+    with tempfile.TemporaryDirectory() as d:
+        chemin = os.path.join(d, "sequence_banc.html")
+        with open(chemin, "w", encoding="utf-8") as h:
+            h.write(page(corps))
+        with open(os.path.join(d, "vocabulaire_banc.json"), "w", encoding="utf-8") as h:
+            json.dump(VOC, h)
+        sortie = io.StringIO()
+        with redirect_stdout(sortie), redirect_stderr(sortie):
+            code = pr.main(["vague", chemin])
+        with open(chemin, encoding="utf-8") as h:
+            return code, h.read(), sortie.getvalue()
+
+
+CARTE = '<section class="card trois-lignes"><ul><li>Ce que tu vas apprendre ici.</li></ul></section>'
+
+
+@cas
+def vague_pose_ce_qui_est_sur_et_rien_d_autre():
+    corps = (CARTE + '\n<div class="consigne"><b>Consigne :</b> compare les deux montages, puis note ton avis.</div>\n'
+             '<p>Dans ce récit du club, un mot est <b>souligné</b> pour insister, et le wifi est <b>sans fil</b>.</p>\n'
+             '<p class="piege">Le piège : croire que le moteur ne tourne pas tout seul.</p>\n'
+             '<div class="retenir"><b>À retenir :</b> le capteur mesure, donc la carte décide. Il n\'agit pas sur le moteur.</div>')
+    code, apres, sortie = vaguer(corps)
+    assert code == 0, sortie
+    assert '<b data-relief="c">compare</b> les deux' in apres
+    assert 'le <b data-relief="n" data-def="Il mesure une grandeur.">capteur</b> mesure, <span data-relief="l">donc</span>' in apres
+    assert 'Il <strong data-relief="v">n\'agit pas</strong> sur le moteur' in apres
+    assert '<div class="retenir" data-relief-cache>' in apres and "<div data-relief-legende></div>" in apres
+    assert "<b>souligné</b>" in apres and "<b>sans fil</b>" in apres, "une insistance, un terme : la vague ne juge pas"
+    assert "ne tourne pas tout seul.</p>" in apres, "un piège est déjà une vigilance : la vague n'y choisit pas de mots"
+    assert "relief v2 : début" in apres and pr.texte_nu(apres.split("</head>")[1]) == pr.texte_nu(page(corps).split("</head>")[1])
+
+
+@cas
+def vague_tient_les_reperes_et_les_mots_d_algorithme():
+    corps = ('<div class="retenir"><b>À retenir :</b> un capteur, puis la table de suivi, puis un autre capteur encore, '
+             'avec les mots SI et SINON du programme. Sinon, rien ne marche.</div>')
+    code, apres, _ = vaguer(corps)
+    corps_ecrit = apres.split("</head>")[1]   # le bloc de l'en-tête cite lui-même data-relief="n"
+    assert code == 0 and corps_ecrit.count('data-relief="n"') == 2, "deux notions par ligne, la même pas deux fois dans l'écran"
+    assert "et SINON du programme" in apres and '<span data-relief="l">Sinon</span>, rien' in apres
+
+
+@cas
+def vague_ne_repasse_pas_sur_une_page_triee_a_la_main():
+    corps = '<div class="retenir">Le <b data-relief="n" data-def="x">capteur</b> mesure, donc la carte décide.</div>'
+    code, apres, sortie = vaguer(corps)
+    assert code == 0 and "déjà reprise" in sortie and 'data-relief="l"' not in apres
+
+
+@cas
+def vague_sans_rien_de_sur_ne_touche_pas_la_page():
+    corps = "<p>Un texte sans consigne, sans encadré et sans mot du lexique.</p>"
+    code, apres, _ = vaguer(corps)
+    assert code == 0 and apres == page(corps)
+
+
 # ------------------------------------------------------------------------------------------------ audit
 @cas
 def audit_compte_et_codes_de_sortie():

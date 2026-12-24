@@ -39,7 +39,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from controle_relief import jetons, pages_de  # noqa: E402  (même dossier : une seule façon de comparer les mots)
 
-VERSION = "1"
+VERSION = "2"   # 24/12/2026 : la définition s'ouvre aussi au survol de la souris ; une notion peut renvoyer à sa sœur
 DEBUT = ("<!-- relief v%s : début — engendré par poser_relief.py (skill mots-en-relief). "
          "Ne pas le modifier dans la page. -->" % VERSION)
 FIN = "<!-- relief : fin -->"
@@ -142,8 +142,8 @@ def remplir_definitions(source, index):
 
     def une(m):
         balise, attrs, _, dedans = m.groups()
-        if re.search(r"\bdata-def\s*=\s*([\"'])(?!\s*\1)", attrs):
-            return m.group(0)
+        if re.search(r"\bdata-def\s*=\s*([\"'])(?!\s*\1)", attrs) or re.search(r"\bdata-relief-renvoi\b", attrs):
+            return m.group(0)   # déjà définie, ou « renvoi » : la définition est portée par la même notion ailleurs dans la page
         terme = re.search(r"\bdata-terme\s*=\s*([\"'])(.*?)\1", attrs, re.S)
         mot_lu = html.unescape(re.sub(r"<[^>]+>", " ", dedans)).strip()
         entree = index.get(cle(terme.group(2) if terme else dedans))
