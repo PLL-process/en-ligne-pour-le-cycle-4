@@ -307,3 +307,30 @@ Demande de Pascal du 24/12/2026 (« commence par les vocabulaires du thème 2 »
 
 Non fait : les mots de consigne sans définition sur le site (comparer, identifier, décrire, relever) ; l'accord mot pour mot
 des synthèses avec ce vocabulaire. Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; « Ok » à 12 h 01 pour commencer par le lampadaire). Skill
+`mots-en-relief`, « Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **200 gras dans le fil du texte.** 166 gardés : 99 sont la réponse d'une correction, 12 sont dans une question (un relief
+  soufflerait), les autres sont des libellés (titres de bloc, noms de logiciel et de machine, étiquettes du schéma FAST
+  « Comment ? », « Pourquoi ? », « ou »), les mots d'un exemple démontré dans une aide, et les verbes des deux chaînes dans
+  leurs « À retenir » (alimenter, stocke, distribuer, convertir, TRAITER, COMMUNIQUER) : les coder dépasserait le repère de deux
+  notions par ligne, ils restent en gras ordinaire. De même « matériaux », « descripteur », « type », « format », « commutateur »,
+  « borne Wi-Fi », « serveur » et « topologie en étoile ».
+- **28 retirés** (le mot reste, la balise part) : la première phrase de la situation, « lampadaires solaires intelligents »,
+  les insistances du cours sur le FAST (« nom », « plusieurs », « deux », « compare », « dans la situation », « faire »,
+  « élément ») et leur reprise en séance 6, deux consignes entières, « nature », « points », « seul le dernier nombre change »,
+  « solution », « identification unique », le nom de l'objet du billet de sortie, et trois mots du bilan.
+- **9 reliefs codés** : trois notions (« diagramme FAST », « verbe à l'infinitif », « conflit d'adresses »), une quatrième en
+  réduisant « adresse IP unique » à « adresse IP » ; trois vigilances (« seulement quand quelqu'un passe », « intrus »,
+  « après ») ; deux verbes de consigne à la place d'une consigne entière en gras (« Range », « Pose »).
+- **Vocabulaire** : trois mots de plus (53) — « verbe à l'infinitif », « topologie en étoile », « conflit d'adresses » ; « diagramme
+  FAST » devient une forme de « FAST ». Lexique régénéré.
+- **Vérifié** : texte inchangé (empreinte de l'outil) ; `controle_relief.py --strict` sans écart (trois décisions revues pour
+  tenir les repères : R2, R3, R5) ; bloc et définitions à jour ; lexique à jour, aucune définition circulaire ; voix, hors-ligne,
+  mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt ; la
+  situation et l'ouverture du FAST regardées à 390 px.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
