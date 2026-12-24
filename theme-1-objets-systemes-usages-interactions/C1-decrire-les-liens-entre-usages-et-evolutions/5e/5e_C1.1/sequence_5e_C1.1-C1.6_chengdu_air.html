@@ -240,12 +240,13 @@
   .appareils3d{margin:12px 0;padding:10px 14px 12px;border:1px solid #274a8a;border-left:4px solid #61dafb;border-radius:12px;background:#0a1b3d}
   .appareils3d h4{margin:2px 0 4px}
   .appareils3d>p{margin:4px 0 10px}
-  @media(max-width:620px){.appareils3d{margin:12px -10px;padding:8px 8px 10px}}
+  @media screen and (max-width:600px){.appareils3d{margin:12px 0;padding:0;border:0;background:none}}   /* au téléphone, les volets prennent toute la largeur : pas de cadre dans un cadre */
   @media print{.appareils3d{display:none!important}}
   /* sous le dessin */
   /* les trois appareils en 3D (26/11/2026 ; films réalistes le 24/12/2026) : aux étapes 2, 5 et 8, un extrait du film prend la place du dessin */
   .tpa-scene{position:relative}
-  .tpa-3d{position:absolute;inset:0;margin:0 auto;max-width:640px}
+  .tpa-scene>.tpa-3d{position:absolute;inset:0 0 auto;margin:0 auto;max-width:640px;aspect-ratio:480/337.4}   /* deux classes : le bloc des numéros touchables (.fr-cadre) la remettait en « relative », le film tombait sous le dessin */
+  .tpa-scene .fr-cadre:not(.fr-arret)+.fr-aide{visibility:hidden}   /* « Film arrêté… » : seulement quand il l'est, sans que la page bouge */
   .tpa-3d video{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px;background:#071633;cursor:pointer}
   .tpa-3d-legende{margin:8px 4px 0;font-size:.92em}
   .tpa-3d-liste{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-style:none;counter-reset:tpa3d}
@@ -254,6 +255,8 @@
     background:#fff;color:#0b1b39;font-weight:700;font-size:.85em}
   .tpa-3d-note{margin:6px 0 0;color:var(--sub);font-size:.95em}
   .tpa-outils{text-align:center;margin:6px 0 0}
+  .tpa-outils a.btn{display:inline-block;text-decoration:none;margin:4px 0}
+  .tpa-outils a.btn[hidden]{display:none}
   .tpa-outils .btn[aria-pressed="true"]{border-color:#ffd66b;color:#ffd66b}
   .tpa-note{margin:6px 4px 0;padding:6px 10px;border-left:3px solid #ffd66b;background:rgba(255,214,107,.08);border-radius:0 8px 8px 0;font-size:.9em}
   .tpa-titre{margin:10px 4px 0;color:var(--sub);font-weight:600;font-size:.9em}
@@ -7830,7 +7833,7 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"trois-principes_p1_lumiere_3d.jpg":{"reperes":[[1,237,204],[2,627,255],[3,357,430],[4,714,416]]},"trois-principes_p2_pesee_3d.jpg":{"reperes":[[1,60,186],[2,479,123],[3,718,91]]},"trois-principes_p3_rayonnement_3d.jpg":{"reperes":[[1,567,137],[2,247,279],[3,572,332],[4,571,503]]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"poussiere_lumiere_fonctionnement.jpg":{"reperes":[[1,78,141],[2,612,180],[3,560,108],[4,661,518]]},"poussiere_pesee_fonctionnement.jpg":{"reperes":[[1,94,149],[2,505,214],[3,790,507],[4,32,262]]},"poussiere_rayonnement_fonctionnement.jpg":{"reperes":[[1,500,145],[2,32,155],[3,640,250],[4,506,548]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.

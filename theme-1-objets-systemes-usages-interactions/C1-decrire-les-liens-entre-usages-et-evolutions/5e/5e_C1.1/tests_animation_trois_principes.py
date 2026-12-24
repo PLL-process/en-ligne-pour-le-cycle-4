@@ -289,11 +289,12 @@ with sync_playwright() as p:
     ETAT_3D = """() => { const v = document.getElementById('tpa3dFilm'), f = document.getElementById('tpa3d'), l = document.getElementById('tpa3dEntier'); return {
       film: !f.hidden && f.getBoundingClientRect().height > 100, legende: [...document.querySelectorAll('#tpa3dListe li')].map(l => l.textContent),
       legendeVisible: !document.getElementById('tpa3dLegende').hidden, note: document.getElementById('tpa3dNote').textContent,
-      bouton: document.getElementById('tpa3dBouton').hidden ? '' : document.getElementById('tpa3dBouton').textContent, entier: l.hidden ? '' : l.getAttribute('href'),
+      bouton: document.getElementById('tpa3dBouton').hidden ? '' : document.getElementById('tpa3dBouton').textContent, entier: l.offsetHeight ? l.getAttribute('href') : '',
       source: v.querySelector('source') ? v.querySelector('source').getAttribute('src') : '', affiche: v.getAttribute('poster') || '',
       description: (v.getAttribute('aria-label') || '').length, dessinCache: document.getElementById('tpaDessin').getAttribute('aria-hidden'),
       numeros: [...f.querySelectorAll('.fr-rep')].map(b => b.getAttribute('aria-label')), arret: f.classList.contains('fr-arret'),
-      temps: v.currentTime, enPause: v.paused, muet: v.muted, boucle: v.loop }; }"""
+      temps: v.currentTime, enPause: v.paused, muet: v.muted, boucle: v.loop,
+      ecart: (() => { const a = f.getBoundingClientRect(), b = document.getElementById('tpaDessin').getBoundingClientRect(); return Math.max(Math.abs(a.top - b.top), Math.abs(a.left - b.left), Math.abs(a.width - b.width), Math.abs(a.height - b.height)); })() }; }"""
     ctx, pg, erreurs, demandes = ouvrir()
     e1 = pg.evaluate(ETAT_3D)
     t("3D, à l'ouverture : aucun film demandé, le lecteur est vide, rien de joué",
@@ -308,6 +309,7 @@ with sync_playwright() as p:
           e["film"] and e["source"] == "Films/poussiere_%s_fonctionnement.mp4" % nom and e["affiche"] == "Images/poussiere_%s_fonctionnement.jpg" % nom
           and e["description"] > 80 and len(e["legende"]) == 4 and e["legendeVisible"] and len(e["note"]) > 20
           and e["dessinCache"] == "true" and e["bouton"] == "✏️ Voir le schéma" and e["entier"] == "#appareil3d_%s-film-volet" % nom, str(e))
+        t("3D, étape %d : le film couvre le dessin, au pixel près (écart %.0f px) : rien ne bouge dans la page" % (n, e["ecart"]), e["ecart"] <= 3, str(e["ecart"]))
         t("3D, étape %d : l'extrait se joue, muet, à partir de %.1f s (%.1f)" % (n, de, e["temps"]), not e["enPause"] and e["muet"] and de - 0.1 <= e["temps"] <= a, str(e))
         pg.wait_for_function("() => { const v = document.getElementById('tpa3dFilm'); return v.paused && v.currentTime === 0; }", timeout=20000)
         pg.wait_for_timeout(300)

@@ -299,3 +299,12 @@ Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur 
   bancs du lot ; essai au doigt.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 24/12/2026 — Les trois appareils en films réalistes (n°397)
+
+- `python3 tests_trois_appareils_3d.py` (nouveau) : **26 / 26**, dont 105 / 105 au banc commun des films, à 1 366 et 390 px.
+- `python3 tests_animation_trois_principes.py` (contrôles « 3D » réécrits : extraits des films, le film couvre le dessin au pixel près) : **75 / 75**.
+- `python3 tests_5e_C1.1_chengdu.py` : **46 / 46** ; `node tests_regle_311_5e_C1.1.mjs` : **34 / 34**.
+- Page imprimée : toujours quatre pages A4 ; la bande des trois appareils sur fond clair n'a pas changé.
+
+Non exécuté : un vrai téléphone, Firefox, Safari, les postes du collège ; l'essai en classe.
