@@ -30,7 +30,8 @@ emprunté) et `_ressources-communes/film3d/LISEZMOI.md` (le lecteur de la page).
 9. **La voix** : Nicolas ou Victoria, en alternance ; écouter à la machine, puis **faire écouter à Pascal avant de publier**. Demander avant de dépenser des crédits.
 10. **Les bruits** (`sons` dans `film.js`) : un par geste, à l'instant du geste.
 11. **Poser** (`poser.py`), reposer les repères (`film_reperes/poser.py`), écrire la ligne des médias (elle est engendrée : la relire).
-12. **Essayer dans la page** : `banc_films.mjs <objet>` (une image de la bande, la question, « À toi de raconter », à 1366 et 390 px), puis le mode mission.
+12. **Essayer dans la page** : `banc_films.mjs <objet>` (une image de la bande, la question, « À toi de raconter », à 1366 et 390 px) ; puis `banc_page.py`,
+    appelé par le banc de la séquence (modèle : `5e_C4.1/tests_lampadaire_3d.py`) : place, silence à l'ouverture, impression, mode mission.
 
 **Quand le film suit une chaîne d'information ou d'énergie** : `film.json` › `chaine` fait construire le schéma sous l'image, bloc par bloc, au moment où la voix
 en parle (modèle : `films/borne_velo/`). La figure sort de `_outils/regenerer_chaines_energie.py`, chaque morceau porte son `data-id`. Règles n°310 et n°376.

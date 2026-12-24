@@ -227,8 +227,9 @@ const run = async () => {
   ok("activité 1 : deux étapes de chaîne à compléter, dessinées (six fonctions, puis sept flèches)",
      await page.evaluate(() => { const c = [...document.querySelectorAll("#act1 .cac.cac-pret:not(.cac-corrige)")]; return c.length === 2 && c[0].querySelectorAll(".cac-case").length === 6 && c[1].querySelectorAll(".cac-case").length === 7; }));
   /* le geste de l'élève : toucher l'étiquette, puis sa case — la réponse s'écrit dans le groupe de boutons radio */
-  await page.locator('#act1 .cac >> nth=0').locator('.cac-lab[data-v="ACQUÉRIR"]').click();
+  // la case d'abord : ses propositions apparaissent (22/12/2026, propositions en fondu), puis l'étiquette
   await page.locator('#act1 .cac >> nth=0').locator('.cac-case[data-cle="acquerir.fonction"]').click();
+  await page.locator('#act1 .cac >> nth=0').locator('.cac-lab[data-v="ACQUÉRIR"]').click();
   ok("activité 1 : une étiquette posée dans le schéma coche la réponse du groupe", (await page.inputValue("#a1_1")) === "ACQUÉRIR", await page.inputValue("#a1_1"));
   for (const [id, v] of [["a1_2","TRAITER"],["a1_3","COMMUNIQUER"],["a1_4","CONVERTIR"],["a1_6","ALIMENTER"],
                          ["a1_f1","Mesures"],["a1_f2","Ordre"],["a1_f3","Message"],["a1_f4","Énergie électrique"],["a1_f5","Énergie électrique"],["a1_f6","Énergie cinétique"],["a1_f7","Eau"]])
@@ -465,8 +466,8 @@ const run = async () => {
   /* avant de programmer : les deux chaînes du lampadaire, cinq étiquettes (19/11/2026, la preuve sur un objet nouveau) */
   ok("act. 6 · les deux chaînes du lampadaire : un schéma à compléter, cinq cases, sept étiquettes dont deux leurres",
      await page.evaluate(() => { const c = document.querySelector("#act6 .cac.cac-pret:not(.cac-corrige)"); return !!c && c.querySelectorAll(".cac-case").length === 5 && c.querySelectorAll(".cac-lab").length === 7; }));
-  await page.locator('#act6 .cac:not(.cac-corrige) .cac-lab[data-v="CONVERTIR"]').click();
   await page.locator('#act6 .cac:not(.cac-corrige) .cac-case[data-cle="convertir.fonction"]').click();
+  await page.locator('#act6 .cac:not(.cac-corrige) .cac-lab[data-v="CONVERTIR"]').click();
   ok("act. 6 · une étiquette posée sur la lampe coche son groupe", (await page.inputValue("#a6_c2")) === "CONVERTIR", await page.inputValue("#a6_c2"));
   await bonne("a6_q1");
   await page.fill("#a6_just", "J'allume à 20 et j'éteins à 60, soit une bande de 40 points, parce que la luminosité varie beaucoup au crépuscule : nuages, phares, reflets.");
