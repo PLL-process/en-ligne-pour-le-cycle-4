@@ -9,16 +9,16 @@ gardés dans `textures_cc0/` (voir plus bas). Chaque lot nomme les siens dans so
 |---|---|---|---|---|
 | Lieu « Colorful Studio » | <https://polyhaven.com/a/colorful_studio> | Poly Haven | CC0 | robot |
 | Lieu « Large Corridor » | <https://polyhaven.com/a/large_corridor> | Poly Haven | CC0 | Pékin, composants |
-| Ciel « The Sky Is On Fire » | <https://polyhaven.com/a/the_sky_is_on_fire> | Poly Haven | CC0 | Hangzhou, station |
-| Lieu « Abandoned Tank Farm 02 » | <https://polyhaven.com/a/abandoned_tank_farm_02> | Poly Haven | CC0 | jardin, vélo-cargo, lampadaire, trois freins |
+| Ciel « The Sky Is On Fire » | <https://polyhaven.com/a/the_sky_is_on_fire> | Poly Haven | CC0 | Hangzhou, station, station entière, borne |
+| Lieu « Abandoned Tank Farm 02 » | <https://polyhaven.com/a/abandoned_tank_farm_02> | Poly Haven | CC0 | jardin, jardin entier, vélo-cargo, lampadaire, trois freins |
 | Nuit « Moonless Golf » | <https://polyhaven.com/a/moonless_golf> | Poly Haven | CC0 | lampadaire |
 | Lieu « Lebombo » (le fichier « apartment » de `@pmndrs/assets`, nommé ainsi par la documentation de drei) | <https://polyhaven.com/a/lebombo> | Poly Haven | CC0 | presse-papier |
 | Parquet « Wood Floor 041 » | <https://ambientcg.com/view?id=WoodFloor041> | ambientCG | CC0 | robot |
-| Bois « Wood 027 » | <https://ambientcg.com/view?id=Wood027> | ambientCG | CC0 | composants, presse-papier, jardin |
-| Sol « Marble 012 » | <https://ambientcg.com/view?id=Marble012> | ambientCG | CC0 | Pékin |
+| Bois « Wood 027 » | <https://ambientcg.com/view?id=Wood027> | ambientCG | CC0 | composants, presse-papier, jardin, jardin entier |
+| Sol « Marble 012 » | <https://ambientcg.com/view?id=Marble012> | ambientCG | CC0 | Pékin, station entière |
 | Pavés « Paving Stones 070 » | <https://ambientcg.com/view?id=PavingStones070> | ambientCG | CC0 | Hangzhou, station |
-| Herbe « Grass 004 » | <https://ambientcg.com/view?id=Grass004> | ambientCG | CC0 | jardin, vélo-cargo, lampadaire, trois freins |
-| Terre « Sandstone Cracks » | <https://polyhaven.com/a/sandstone_cracks> | Poly Haven | CC0 | jardin |
+| Herbe « Grass 004 » | <https://ambientcg.com/view?id=Grass004> | ambientCG | CC0 | jardin, jardin entier, vélo-cargo, lampadaire, trois freins |
+| Terre « Sandstone Cracks » | <https://polyhaven.com/a/sandstone_cracks> | Poly Haven | CC0 | jardin, jardin entier, station entière |
 | Carton « Paper 001 » | <https://ambientcg.com/view?id=Paper001> | ambientCG | CC0 | robot |
 | Chaise « School Chair 01 » | <https://polyhaven.com/a/SchoolChair_01> | Ethan Place | CC0 | robot |
 | Étagère « Steel Frame Shelves 02 » | <https://polyhaven.com/a/steel_frame_shelves_02> | James Ray Cock | CC0 | robot |

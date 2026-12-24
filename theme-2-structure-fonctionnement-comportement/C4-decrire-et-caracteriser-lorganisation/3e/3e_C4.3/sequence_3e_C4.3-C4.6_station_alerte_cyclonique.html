@@ -89,17 +89,13 @@
   .s3d{background:var(--panel2);border:1px solid var(--border);border-left:4px solid var(--hl);border-radius:12px;
     padding:12px 16px;margin:14px 0}
   .s3d-titre{margin:0 0 6px;color:var(--title);font-size:1.05em}
-  .s3d-duree{display:inline-block;font-weight:400;font-size:.85em;color:var(--sub);margin-left:4px}
   .s3d-regarder{margin:0 0 10px}
   .s3d-ecran{margin:0;max-width:720px;background:#071633;border:1px solid var(--border);border-radius:10px;overflow:hidden}
   .s3d-ecran video{display:block;width:100%;height:auto;aspect-ratio:960/676;cursor:pointer}
-  .s3d-outils{margin:10px 0 0}
-  .s3d-outils .btn{min-height:44px}
   .s3d-legende{margin-top:10px}
   .s3d-legende summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
   .s3d-liste{margin:4px 0 0;padding-left:2.2em;columns:2;column-gap:24px}
   .s3d-liste li{margin:3px 0;break-inside:avoid}
-  .s3d-note{margin:8px 0 0;font-size:.9em;color:var(--sub)}
   @media (max-width:560px){.s3d{padding:12px 10px}.s3d-liste{columns:1}}
   @media print{.s3d{display:none!important}}   /* à l'impression : le schéma annoté et la fiche A4 de la figure suffisent */
   .retenir{background:rgba(129,251,161,.08);border:1px solid #2f6b40;border-radius:10px;padding:10px 14px;margin:10px 0}
@@ -3745,20 +3741,43 @@ body.ms details.epingle{display:none!important}
       <div><b>Ressources :</b> schéma annoté ci-dessous.</div>
     </div></details>
     <object class="figure" data="Images/station_alerte_annotee.svg" type="image/svg+xml" aria-label="Schéma annoté de la station d'alerte cyclonique : anémomètre, panneau solaire, pluviomètre, antenne, boîtier électronique, sirène">Schéma annoté de la station (SVG)</object>
-    <!-- la station en 3D : film du lot (_generation/film_station/), lisible sans Internet (n°305) -->
+    <!-- la station entière : film réaliste (_outils/film_3d/films/station_alerte/), lisible sans Internet (n°305) -->
     <section class="s3d" id="station-3d" aria-labelledby="s3dTitre">
-      <h4 aria-level="4" class="s3d-titre" id="s3dTitre">🎥 La station quand le vent se lève <span class="s3d-duree">film en 3D, 28 secondes, avec la voix</span></h4>
+      <h4 aria-level="4" class="s3d-titre" id="s3dTitre">🎥 La station quand le vent se lève</h4>
       <p class="s3d-regarder"><b>Regarde</b> ce que fait chaque pièce quand le vent forcit&nbsp;: <br>ce qui bouge, ce qui s'allume, ce qui envoie un signal.</p>
-      <figure class="s3d-ecran">
-        <video id="s3dFilm" controls playsinline preload="none" width="960" height="676"
-          poster="Images/station-alerte_3d.jpg"
-          aria-label="Film de 28 secondes, en 3D, avec la voix et les sous-titres : la station d'alerte sur le toit du collège. Le vent se lève et la pluie tombe : l'anémomètre tourne de plus en plus vite, la girouette se tourne vers le vent. Puis le gyrophare clignote, la sirène sonne et l'antenne émet. Le coffret s'ouvre : dans un rond, on voit de près la batterie, le régulateur, le fusible, le convertisseur, le microcontrôleur, le baromètre et le module radio.">
-          <source src="Films/station-alerte_3d_narre.mp4" type="video/mp4">
-          <source src="Films/station-alerte_3d_narre.webm" type="video/webm">
-          <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNDAwIC0tPiAwMDowMDowNC4yMjMKTGUgdmVudCBzZSBsw6h2ZSBldCBsYSBwbHVpZSB0b21iZSBzdXIgbGUgdG9pdCBkdSBjb2xsw6hnZS4KCjAwOjAwOjA0LjgwMCAtLT4gMDA6MDA6MDkuODI5CkwnYW7DqW1vbcOodHJlIHRvdXJuZSBkZSBwbHVzIGVuIHBsdXMgdml0ZSA7IGxhIGdpcm91ZXR0ZSBzZSB0b3VybmUgdmVycyBsZSB2ZW50LgoKMDA6MDA6MTIuMDAwIC0tPiAwMDowMDoxOS4wMDYKTCdhbGVydGUgcGFydCA6IGxlIGd5cm9waGFyZSBjbGlnbm90ZSwgbGEgc2lyw6huZSBzb25uZSwgZXQgbCdhbnRlbm5lIGVudm9pZSB1biBtZXNzYWdlIHJhZGlvLgoKMDA6MDA6MTkuNjAwIC0tPiAwMDowMDoyNi4zMDcKTGUgY29mZnJldCBzJ291dnJlIDogb24geSB2b2l0IGxlIG1pY3JvY29udHLDtGxldXIsIGxlIG1vZHVsZSByYWRpbywgbGEgYmF0dGVyaWUgZXQgbGUgcsOpZ3VsYXRldXIuCg==" srclang="fr" label="Français" default>
-        </video>
-      </figure>
-      <p class="s3d-outils"><button type="button" class="btn" id="s3dJouer">▶ Lancer avec le son (28 secondes)</button></p>
+<!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<details class="o3d-film f3d-volet" id="vue-station-alerte-film-volet" open>
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/station_alerte_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><span>🎬 Comment ça marche ? <small>Film en 3D, 50 secondes, avec la voix.</small></span></summary>
+  <div class="f3d"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="vue-station-alerte-film" controls playsinline preload="none" width="1200" height="844" poster="Images/station_alerte_fonctionnement.jpg"
+      aria-label="Film en 3D de 50 secondes, avec la voix : sur le toit du collège, au crépuscule, le vent forcit et la pluie arrive : l&#x27;anémomètre accélère, la girouette pivote face au vent, l&#x27;auget du pluviomètre bascule, la pression baisse ; dans le coffret, une barre « vent » dépasse le trait du seuil d&#x27;alerte ; un contact ferme deux circuits : la sirène, tournée vers les maisons, hurle, et le gyrophare balaie le toit ; des ondes partent de l&#x27;antenne vers les maisons, puis toutes les fenêtres s&#x27;éteignent d&#x27;un coup ; la station continue sur sa batterie, et la petite LED verte de sa porte reste allumée. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/station_alerte_fonctionnement.webm" type="video/webm">
+      <source src="Films/station_alerte_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuOTAwIC0tPiAwMDowMDowNC44OTIKVW4gY3ljbG9uZSBhcHByb2NoZS4gUXVpIHZhIHByw6l2ZW5pciB0b3V0IGxlIHF1YXJ0aWVyID8KCjAwOjAwOjA1Ljg5MiAtLT4gMDA6MDA6MTEuMTUxCkwnYW7DqW1vbcOodHJlIHRvdXJuZSBkZSBwbHVzIGVuIHBsdXMgdml0ZS4gTGEgZ2lyb3VldHRlIGZhaXQgZmFjZSBhdSB2ZW50LgoKMDA6MDA6MTIuMTUxIC0tPiAwMDowMDoxNy43MzkKTGUgcGx1dmlvbcOodHJlIGNvbXB0ZSBsYSBwbHVpZS4gTGUgYmFyb23DqHRyZSwgbHVpLCB2b2l0IGxhIHByZXNzaW9uIGNodXRlci4KCjAwOjAwOjE4LjczOSAtLT4gMDA6MDA6MjQuMTYxCkxlcyBtZXN1cmVzIGFycml2ZW50IGF1IG1pY3JvY29udHLDtGxldXIuIElsIGNvbXBhcmUgbGUgdmVudCBhdSBzZXVpbCBkJ2FsZXJ0ZS4KCjAwOjAwOjI1LjE2MSAtLT4gMDA6MDA6MjkuODAwClNldWlsIGTDqXBhc3PDqSAhIExhIHNpcsOobmUgaHVybGUsIGxlIGd5cm9waGFyZSB0b3VybmUuCgowMDowMDozMS42MDAgLS0+IDAwOjAwOjM1LjY3MgpJbnRlcm5ldCBlc3QgY291cMOpID8gTCdhbGVydGUgcGFydCBxdWFuZCBtw6ptZSwgcGFyIHJhZGlvLgoKMDA6MDA6MzYuNjcyIC0tPiAwMDowMDo0MS42MDgKTCfDqWxlY3RyaWNpdMOpIGF1c3NpID8gTGEgc3RhdGlvbiBhIHNhIGJhdHRlcmllLCBxdWUgbGUgc29sZWlsIHJlY2hhcmdlLgoKMDA6MDA6NDIuNjQ1IC0tPiAwMDowMDo0Ni4wNTkKRHUgdmVudCDDoCBsYSBzaXLDqG5lLCBjaGFxdWUgcGnDqGNlIGEgZmFpdCBzYSBwYXJ0Lgo=" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="5.59" data-a="11.8"><span class="f3d-vue"><img data-loupe="non" src="Images/station_alerte_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>Le vent forcit</b></button></li>
+      <li><button type="button" data-de="11.85" data-a="18.39"><span class="f3d-vue"><img data-loupe="non" src="Images/station_alerte_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-16.6667%)"></span><b>La pluie, la pression</b></button></li>
+      <li><button type="button" data-de="18.44" data-a="24.81"><span class="f3d-vue"><img data-loupe="non" src="Images/station_alerte_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><b>Le seuil d&#x27;alerte</b></button></li>
+      <li><button type="button" data-de="24.86" data-a="31.25"><span class="f3d-vue"><img data-loupe="non" src="Images/station_alerte_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>La sirène hurle</b></button></li>
+      <li><button type="button" data-de="31.3" data-a="36.32"><span class="f3d-vue"><img data-loupe="non" src="Images/station_alerte_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-66.6667%)"></span><b>Par radio</b></button></li>
+      <li><button type="button" data-de="36.37" data-a="42.3"><span class="f3d-vue"><img data-loupe="non" src="Images/station_alerte_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-83.3333%)"></span><b>Le quartier s&#x27;éteint</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">ℹ️ Modèle simplifié, en accéléré : en vrai, la pression met des heures à baisser. Le vent, la pluie, le son et les ondes sont dessinés. Le contact est un interrupteur que le microcontrôleur commande : dans les activités, les deux ne font qu&#x27;un. Le fil noir est le retour du courant.</p>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <script type="application/json" class="f3d-donnees">{"voix":[[0.9,4.892,[["Un",0.9],["cyclone",0.9],["approche.",1.44],["Qui",3.0],["va",3.32],["prévenir",3.56],["tout",4.04],["le",4.28],["quartier ?",4.36]]],[5.892,11.151,[["L'anémomètre",5.89],["tourne",6.91],["de",7.31],["plus",7.39],["en",7.63],["plus",7.79],["vite.",8.03],["La",9.21],["girouette",9.37],["fait",10.25],["face",10.49],["au",10.81],["vent.",10.97]]],[12.151,17.739,[["Le",12.15],["pluviomètre",12.15],["compte",13.17],["la",13.49],["pluie.",13.65],["Le",14.87],["baromètre,",15.03],["lui,",15.99],["voit",16.31],["la",16.63],["pression",16.79],["chuter.",17.27]]],[18.739,24.161,[["Les",18.74],["mesures",18.74],["arrivent",19.28],["au",19.68],["microcontrôleur.",19.92],["Il",21.82],["compare",22.14],["le",22.54],["vent",22.7],["au",23.1],["seuil",23.18],["d'alerte.",23.58]]],[25.161,29.8,[["Seuil",25.16],["dépassé !",25.54],["La",27.12],["sirène",27.28],["hurle,",27.92],["le",28.4],["gyrophare",28.56],["tourne.",29.44]]],[31.6,35.672,[["Internet",31.6],["est",32.14],["coupé ?",32.3],["L'alerte",33.42],["part",34.14],["quand",34.28],["même,",34.62],["par",35.1],["radio.",35.34]]],[36.672,41.608,[["L'électricité",36.67],["aussi ?",37.53],["La",38.76],["station",38.92],["a",39.32],["sa",39.48],["batterie,",39.64],["que",40.28],["le",40.44],["soleil",40.52],["recharge.",40.92]]],[42.645,46.059,[["Du",42.65],["vent",42.78],["à",43.1],["la",43.26],["sirène,",43.43],["chaque",44.14],["pièce",44.55],["a",45.03],["fait",45.18],["sa",45.5],["part.",45.66]]]],"question":{"t":24.86,"titre":"Que va-t-il se passer ?","q":"Le vent vient de dépasser le seuil d'alerte. Que va faire la station ?","c":["Attendre que le vent se calme","Faire du bruit et de la lumière","S'éteindre pour se protéger"],"bon":1,"fin":24.96,"dit":"Le vent dépasse le seuil : la station prévient le quartier, avec du bruit et de la lumière."}}</script>
+  </div></div>
+</details>
+<!-- film-3d v1 : fin -->
       <details class="s3d-legende">
         <summary>Les numéros de l'image : ceux de la figure « pièce par pièce »</summary>
         <ol class="s3d-liste">
@@ -3769,7 +3788,9 @@ body.ms details.epingle{display:none!important}
         <li value="5">le panneau solaire</li>
         <li value="6">le pluviomètre</li>
         <li value="7">la sirène</li>
+        <li value="8">le câble de la sirène</li>
         <li value="9">le coffret</li>
+        <li value="10">la LED d'alimentation, sur la porte</li>
         <li value="11">le mât</li>
         <li value="12">le module radio</li>
         <li value="13">le baromètre</li>
@@ -3779,12 +3800,11 @@ body.ms details.epingle{display:none!important}
         <li value="17">le régulateur de charge</li>
         <li value="18">la batterie 12 V</li>
         </ol>
-        <p class="s3d-note">🔍 <b>Modèle simplifié, en 3D</b> : le vent, la pluie, le son et les ondes radio sont dessinés. <br>Le temps est accéléré. <br>Dans le rond, le coffret est ouvert, vu de près.</p>
       </details>
       <!-- le même film en 2D, dessiné avec Manim (3e_C4.3/_generation/film_station_2d/) — chantier « animations uniformes », 20/12/2026 -->
       <details class="s3d-legende" id="station-2d">
-        <summary>🎬 Le même film en 2D, en schéma (29 secondes, avec la voix)</summary>
-        <p>Les mêmes pièces, dessinées à plat, avec les mêmes numéros que la légende ci-dessus.</p>
+        <summary>🎬 La même station en 2D, en schéma (29 secondes, avec la voix)</summary>
+        <p>Les mêmes pièces, dessinées à plat, avec les mêmes numéros (le 8 et le 10 n'y sont pas).</p>
         <figure class="s3d-ecran">
           <video id="s2dFilm" controls playsinline preload="none" width="960" height="676"
             poster="Images/station-alerte_2d.jpg"
@@ -3795,21 +3815,6 @@ body.ms details.epingle{display:none!important}
           </video>
         </figure>
       </details>
-      <script>
-      /* La station en 3D : rien n'est demandé au réseau avant « Lancer » (preload="none") ;
-         le film se joue une fois, quand l'élève le demande, et s'arrête sur son image complète. */
-      (function () {
-        var film = document.getElementById("s3dFilm"), bouton = document.getElementById("s3dJouer");
-        if (!film || !bouton) return;
-        function lancer() {
-          try { film.currentTime = 0; } catch (e) {}
-          var essai = film.play();
-          if (essai && essai.catch) essai.catch(function () {});
-        }
-        bouton.addEventListener("click", lancer);   /* le film a ses commandes (il parle) : un toucher sur l'image les montre */
-        film.addEventListener("ended", function () { bouton.textContent = "↻ Revoir le film"; });
-      })();
-      </script>
     </section>
     <details class="figure-objet approfondissement pp-ecran" id="a1-figure-station"><summary>🔍 La station en vrai, pièce par pièce&nbsp;: ouvre son coffret (figure à manipuler)</summary>
       <p>Le schéma montre les éléments de la station. <br>La figure les montre à leur place, sur la vraie station, avec ce que cache le coffret.</p>
@@ -3822,7 +3827,7 @@ body.ms details.epingle{display:none!important}
 <!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
 <link rel="stylesheet" href="../../../../_ressources-communes/film3d/film3d.css">
 <details class="o3d-film f3d-volet" id="vue-station-3d-film-volet">
-  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/station_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><span>🎬 Comment ça marche ? <small>Film en 3D, 44 secondes, avec la voix.</small></span></summary>
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/station_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><span>🎬 De près : comment la station mesure le vent <small>Film en 3D, 44 secondes, avec la voix.</small></span></summary>
   <div class="f3d"><div class="f3d-grille">
   <figure class="o3d-film-ecran f3d-ecran">
     <video id="vue-station-3d-film" controls playsinline preload="none" width="1200" height="844" poster="Images/station_fonctionnement.jpg"
@@ -5875,7 +5880,7 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"station-alerte_2d.jpg":{"reperes":[[1,162,84],[2,521,87],[3,471,198],[4,496,242],[5,217,295],[6,262,172],[7,268,333],[9,280,417],[11,382,486],[12,782,189],[13,705,187],[14,714,242],[15,672,305],[16,836,301],[17,788,351],[18,688,351]]},"station-alerte_3d.jpg":{"reperes":[[1,126,80],[2,404,59],[3,409,213],[4,366,306],[5,95,239],[6,113,180],[7,300,355],[9,334,491],[11,318,557],[12,849,213],[13,549,214],[14,795,298],[15,550,362],[16,857,361],[17,849,469],[18,570,484]]},"station_3d_affiche.png":{"reperes":[[1,591,152],[2,1051,139],[3,788,486],[4,778,700]],"taille":[1600,1200]},"station_3d_affiche_etroite.png":{"reperes":[[1,291,43],[2,498,37],[3,379,193],[4,375,289]],"taille":[720,540]},"station_fonctionnement.jpg":{"reperes":[[1,73,86],[2,816,86],[3,682,276],[4,718,410]]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"station-alerte_2d.jpg":{"reperes":[[1,162,84],[2,521,87],[3,471,198],[4,496,242],[5,217,295],[6,262,172],[7,268,333],[9,280,417],[11,382,486],[12,782,189],[13,705,187],[14,714,242],[15,672,305],[16,836,301],[17,788,351],[18,688,351]]},"station_3d_affiche.png":{"reperes":[[1,591,152],[2,1051,139],[3,788,486],[4,778,700]],"taille":[1600,1200]},"station_3d_affiche_etroite.png":{"reperes":[[1,291,43],[2,498,37],[3,379,193],[4,375,289]],"taille":[720,540]},"station_alerte_fonctionnement.jpg":{"reperes":[[1,50,74],[2,448,56],[6,50,184],[13,554,138],[14,734,111],[18,577,534],[16,929,352],[4,410,342],[12,901,172],[3,472,160],[15,487,303],[17,877,514],[5,50,288],[9,424,520],[10,427,405],[11,376,598],[8,50,512],[7,50,392]]},"station_fonctionnement.jpg":{"reperes":[[1,73,86],[2,816,86],[3,682,276],[4,718,410]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.

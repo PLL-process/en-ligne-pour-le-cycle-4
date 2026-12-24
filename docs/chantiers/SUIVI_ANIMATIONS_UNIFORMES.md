@@ -33,8 +33,8 @@ touchables — #1348, #1351, #1352).
 | Vague | Quoi | Pages | État |
 |---|---|---|---|
 | 0 | Pilote lampadaire | 5e_C4.1 | ✔ (#1348, #1351, #1352) |
-| 1 | Jardin : film 3D narré + film Manim 2D | 4e_C4.1 (4e_C6.1 ne montre que l'affiche) | ✔ (#1354) — voix validées (#1358) |
-| 2 | Station : film 3D narré + film Manim 2D | 3e_C4.3, 3e_C5.1 | ✔ (#1355) — voix validées (#1358) |
+| 1 | Jardin : film 3D narré + film Manim 2D | 4e_C4.1 (4e_C6.1 ne montre que l'affiche) | ✔ (#1354) — voix validées (#1358) ; film 3D remplacé par un film réaliste le 24/12/2026 (n°397) |
+| 2 | Station : film 3D narré + film Manim 2D | 3e_C4.3, 3e_C5.1 | ✔ (#1355) — voix validées (#1358) ; film 3D remplacé par un film réaliste le 24/12/2026 (n°397) |
 | 3 | Trois freins : voix « où regarder » + 3 films Manim | 5e_C1.2 | ✔ (branche `fable/animations-uniformes-vague3`) |
 | 4 | Trois principes : voix (3 films narrés) ; leur 2D est le schéma animé du lecteur, restylé en vague 6 | 5e_C1.1 | ✔ (branche `fable/animations-uniformes-vague4`) |
 | 5 | Objets 3D : un film Manim narré par objet (9) | 3e_C2.1, 4e_C2.1, 5e_C3.1, 3e_C4.3, 5e_C4.1 ×2, TP CAO 4e, 3e_C9.1, 4e_C9.1 | ✔ (branche `fable/animations-uniformes-vague5`) |
