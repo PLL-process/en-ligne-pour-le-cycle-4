@@ -27,10 +27,13 @@ from embreex.mesh_construction import TriangleMesh
 
 ICI = Path(__file__).resolve().parent
 ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-ap.add_argument("sortie", type=Path); ap.add_argument("--rayons", type=int, default=384); ap.add_argument("--max", type=int, default=150000)
-ap.add_argument("--finesse", type=float, default=0.10, help="écart de lumière qui fait couper une arête"); ap.add_argument("--sol-px", type=int, default=512)
+ap.add_argument("sortie", type=Path); ap.add_argument("--rayons", type=int); ap.add_argument("--max", type=int)
+ap.add_argument("--finesse", type=float, help="écart de lumière qui fait couper une arête"); ap.add_argument("--sol-px", type=int)
 a = ap.parse_args()
-B = json.loads((a.sortie / "brut.json").read_text(encoding="utf-8")); BIN = (a.sortie / "brut.bin").read_bytes()
+B = json.loads((a.sortie / "brut.json").read_text(encoding="utf-8"))
+for k, v in {"rayons": 384, "max": 150000, "finesse": 0.10, "sol_px": 512, **(B.get("cuisson") or {})}.items():      # ce que l'objet demande (`cuisson`), sauf si la commande dit autre chose
+    if getattr(a, k) is None: setattr(a, k, v)
+BIN = (a.sortie / "brut.bin").read_bytes()
 TABLE = json.loads((ICI / "matieres.json").read_text(encoding="utf-8")); FAM, GEN = TABLE["familles"], TABLE["genres"]
 ECH = float(B.get("echelle") or 1); t0 = time.time()
 lire = lambda q, t, n: None if q is None else np.frombuffer(BIN, t, q[1], q[0]).reshape(-1, n)
@@ -59,7 +62,7 @@ def ranger(k, m):
     if m.get("i_map") or m.get("i_bump") or m.get("i_normal"):                              # une image dessinée (carte, étiquette)
         for q in ("i_map", "i_bump", "i_normal", "i_rug", "i_met", "i_alpha"):
             if m.get(q): d[q] = m[q]["i"]
-        d.update(bs=m["bs"], at=m["at"], o=m["o"], t=m["t"], ordre=m["ordre"]); return "%s-%s" % (f, m.get("i_map", m.get("i_bump", m.get("i_normal")))["i"]), d
+        d.update(bs=m["bs"], at=m["at"], o=m["o"], t=m["t"], ordre=m["ordre"], **({"px": rg["px"]} if rg.get("px") else {})); return "%s-%s" % (f, m.get("i_map", m.get("i_bump", m.get("i_normal")))["i"]), d
     return f + ("" if d["cote"] == 1 else "-2"), d
 
 
@@ -138,7 +141,7 @@ if COUPE:                                                                     # 
     NC = norme(np.array(COUPE, float)); co = np.array([[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]) @ NC; DC = (co.min() + co.max()) / 2; dire("coupe : %d morceaux fermés" % len(SOLIDES))
 
 # ───────────── la scène d'embree : ce qui fait de l'ombre ─────────────
-transp = np.array([l["d"]["base"] in ("clair", "eau") for l in lots]); double = np.array([l["d"]["cote"] == 2 for l in lots]); rho = np.array([np.clip(np.array(l["m"]["c"]) * (moyenne_image(l["d"].get("i_map") or l["d"].get("image")) if l["d"].get("i_map") or l["d"].get("image") else 1), 0, 0.92) for l in lots])
+transp = np.array([l["d"]["base"] in ("clair", "eau") or bool(l["d"].get("t")) for l in lots]); double = np.array([l["d"]["cote"] == 2 for l in lots]); rho = np.array([np.clip(np.array(l["m"]["c"]) * (moyenne_image(l["d"].get("i_map") or l["d"].get("image")) if l["d"].get("i_map") or l["d"].get("image") else 1), 0, 0.92) for l in lots])
 rho[[l["d"]["base"] == "lueur" and not l["d"].get("image") for l in lots]] = 0.3
 occ = ~transp[TL]; OT, OL = T[occ].copy(), TL[occ]; OP = VP.copy(); ORHO = np.clip(VT[OT].mean(1), 0, 0.92); img = np.array([bool(l["d"].get("i_map") or l["d"].get("image")) for l in lots])[OL]; ORHO[img] = rho[OL][img]; ONG = norme(np.cross(OP[OT[:, 1]] - OP[OT[:, 0]], OP[OT[:, 2]] - OP[OT[:, 0]])); ON = VN.copy(); ODB = double[OL]
 
@@ -147,7 +150,7 @@ def scene(tri):
     s = rtcs.EmbreeScene(); TriangleMesh(s, OP.astype(np.float32), tri.astype(np.int32)); return s
 
 
-SC = scene(OT)
+SC = scene(OT); ENTIER = OT
 # la lumière : un ciel de studio (clair en haut, une grande boîte à lumière du côté de la principale), un sol clair, et la principale
 D0 = norme(np.array(B["direction"], float)); az = np.array([D0[0], 0, D0[2]]); az = norme(az) if np.linalg.norm(az) > 1e-3 else np.array([0, 0, 1.0])
 if B.get("lumiere"): LUM = norme(np.array(B["lumiere"], float))
@@ -290,7 +293,7 @@ if COUPE:                                                                     # 
 K_LUM = 1.25; dire("lumière : moyenne %.2f, de %.2f à %.2f, %.0f s" % (lum.mean(), *np.percentile(lum.mean(1), [1, 99]), time.time() - t0))
 
 # ───────────── l'ombre au sol, et d'où l'on voit chaque numéro ─────────────
-sortie = {"pieces": {}, "familles": familles, "direction": B["direction"], "lumiere": [round(float(x), 4) for x in LUM], "k": K_LUM, "dessous": B.get("dessous", 1), "echelle": ECH, "rayon": round(R, 4)}
+sortie = {"pieces": {}, "vues": B.get("vues"), "familles": familles, "direction": B["direction"], "lumiere": [round(float(x), 4) for x in LUM], "k": K_LUM, "dessous": B.get("dessous", 1), "echelle": ECH, "rayon": round(R, 4)}
 if SOL is not None:
     from PIL import Image
     ombre = np.clip(GRILLE.mean(2) / E_SOL_LIBRE, 0, 1); ombre = ombre ** (1 / 2.2)                          # le navigateur mélange les couleurs telles qu'on les voit, pas en lumière
@@ -301,7 +304,7 @@ NLA, NLO = 32, 64; la = (np.arange(NLA) + 0.5) / NLA * np.pi; lo_ = (np.arange(N
 
 def vu(nom, p):
     """Un bit par direction (32 hauteurs × 64 tours) : 1 = une autre pièce cache ce numéro."""
-    autres = OT[piece_tri != nom]
+    autres = ENTIER[piece_tri != nom]                                            # l'objet entier, même si la figure a une coupe
     if not len(autres): return base64.b64encode(bytes(NLA * NLO // 8)).decode()
     r = scene(autres).run((np.array(p, np.float32) + DIR * np.float32(0.012 * R)), DIR, query="OCCLUDED"); return base64.b64encode(np.packbits(r >= 0).tobytes()).decode()
 

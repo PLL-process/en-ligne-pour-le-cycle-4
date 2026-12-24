@@ -15,12 +15,17 @@
          echelle: 1,                                           // combien d'unités de la scène pour 10 cm (1 si on ne dit rien) : règle la taille du bois, du grain…
          lumiere: [x, y, z],                                   // facultatif : d'où vient la lumière (sinon : au-dessus de l'épaule gauche)
          dessous: false,                                       // facultatif : l'élève ne passe pas sous le sol (l'objet n'a pas de fond, il n'y a rien à y voir)
+         leger: 0.0006,                                        // facultatif : retirer ce qui ne change pas la forme de plus que cela (alleger.mjs ; un écart par genre se dit aussi)
+         cuisson: { finesse: 0.13 },                           // facultatif : les réglages de cuire.py pour cet objet (moins fin = moins de triangles)
+         vues: { carte: [0.1, 0.1, 1], sonde: { de: [0.3, 0.5, 1], k: 0.8, vers: [x, y, z] } },      // facultatif : quand on touche ce numéro, d'où la vue
+                                                               //   regarde la pièce ; k < 1 : de plus près ; vers : le point visé (sinon le milieu de la pièce)
          coupe: [0, 0, 1] };                                   // facultatif : la `normale` de la coupe de la figure ; l'intérieur est alors gardé, et éclairé comme ouvert
      }
    K = le kit des films (`_outils/film_3d/kit.js` : mat.*, boite, tube, carte…), plus S (scène), W, H et K.film(nom, { t }).
    `/pieces_vraies.js`, `/kit.js`, `/films/<nom>/film.js` s'importent comme dans un film ; `/objet/…` est le dossier de <objet.js>.
    Ce qui ne part pas : halos, perles, étiquettes (`userData.graphique`), sprites, lignes, personnes (corps à os), sol et décor du film,
    tout ce qui est invisible. Le `genre` d'une matière (kit.js) choisit sa vraie texture dans cuire.py ; `reglage` l'affine.
+   `reglage.px` d'une matière à image : sa taille au plus dans le .glb (une carte cachée sous une autre n'a pas besoin de 2 048 points).
    Il faut `three` (THREE_DIR), playwright ; ACTIFS=<dossier> si l'objet charge un modèle photographié. */
 import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const ICI = path.dirname(fileURLToPath(import.meta.url)), FILM3D = path.resolve(ICI, '../../film_3d'), arg = process.argv.slice(2), [OBJET, OUT] = arg.filter((x) => !x.startsWith('--')).map((x) => path.resolve(x));
@@ -51,7 +56,8 @@ const finir = async (code) => { await b.close(); srv.close(); process.exit(code)
 if (await p.evaluate(() => window.pret) !== true) await finir(1);
 if (arg.includes('--arbre')) { console.log(await p.evaluate(() => window.arbre())); await finir(0); }
 const { json, morceaux, images } = await p.evaluate(() => window.lu());
-fs.mkdirSync(path.join(OUT, 'images'), { recursive: true }); fs.writeFileSync(path.join(OUT, 'brut.bin'), Buffer.concat(morceaux.map((m) => Buffer.from(m, 'base64')))); fs.writeFileSync(path.join(OUT, 'brut.json'), JSON.stringify(json));
+let bin = Buffer.concat(morceaux.map((m) => Buffer.from(m, 'base64'))); if (json.leger) { const r = await (await import('./alleger.mjs')).alleger(json, bin, json.leger); bin = r.bin; console.log(`  allégé : ${r.avant} → ${r.apres} triangles`); }
+fs.rmSync(path.join(OUT, 'images'), { recursive: true, force: true }); fs.mkdirSync(path.join(OUT, 'images'), { recursive: true }); fs.writeFileSync(path.join(OUT, 'brut.bin'), bin); fs.writeFileSync(path.join(OUT, 'brut.json'), JSON.stringify(json));
 for (const [k, v] of Object.entries(images)) fs.writeFileSync(path.join(OUT, 'images', k + '.png'), Buffer.from(v, 'base64'));
 const n = (l) => l.reduce((s, q) => s + q.i[1] / 3, 0); for (const [nom, q] of Object.entries(json.pieces)) console.log(`  ${nom.padEnd(12)} ${String(n(q.lots)).padStart(7)} triangles · ${q.lots.length} matières${q.repere ? '' : nom === 'decor' ? '' : '  (sans repère !)'}`);
 console.log(`✔ exporté : ${n(Object.values(json.pieces).flatMap((q) => q.lots))} triangles, ${Object.keys(json.matieres).length} matières, ${Object.keys(images).length} images, ${((Date.now() - t0) / 1000).toFixed(1)} s → ${OUT}`); await finir(erreur);

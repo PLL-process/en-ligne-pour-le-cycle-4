@@ -98,11 +98,11 @@ reflectedLight.directDiffuse += dos * lum.a * .55 * directionalLights[0].color *
 // Le plastique clair se fonce sur ses bords (on y voit plus d'épaisseur) : il se lit sur un fond clair comme sur un fond sombre.
 const FRAG_CLAIR = `
 float face = abs(dot(normalize(normal), normalize(vViewPosition)));
-float voile = mix(uClair.x, uClair.y, pow(1. - face, uClair.z));
+float voile = mix(uClair.x, uClair.y, pow(clamp(1. - face, 0., 1.), uClair.z));
 #ifdef EAU
 voile = 0.; totalSpecular *= .12 + .88 * smoothstep(.3, .9, vHaut);
 #else
-float bord = pow(1. - face, uClair.z);
+float bord = pow(clamp(1. - face, 0., 1.), uClair.z);
 totalDiffuse *= mix(vec3(1.), diffuseColor.rgb * .32, bord); totalSpecular *= 1. - .72 * bord;
 #endif
 vec4 sortie = vec4(totalDiffuse * voile + totalSpecular, voile);
@@ -174,7 +174,7 @@ export function creerRealiste(boite, scene, camera, options) {
     vec3 v=min(y/max(b,1e-4),1.);v=mix(1.055*pow(v,vec3(1./2.4))-.055,v*12.92,vec3(lessThanEqual(v,vec3(.0031308))));
     float g=(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)*grain/255.;gl_FragColor=vec4(clamp(v*b+g*step(.001,b),0.,1.),clamp(b+g*step(.001,b),0.,1.));}`,
   {t: {value: null}, k: {value: 1}, grain: {value: force === 'haute' ? 0 : 1}, toneMappingExposure: {value: rendu.toneMappingExposure}}, {blending: THREE.NoBlending});
-  const plus = passe('void main(){gl_FragColor=min(texture2D(t,u),vec4(24.));}', {t: {value: null}, k: {value: 1}},
+  const plus = passe('void main(){vec4 c=texture2D(t,u);gl_FragColor=all(lessThan(abs(c),vec4(1e5)))?min(c,vec4(24.)):vec4(0.);}', {t: {value: null}, k: {value: 1}},
     {blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, transparent: true});
   const tirer = (m, vers) => { quad.material = m; rendu.setRenderTarget(vers); const a = rendu.autoClear; rendu.autoClear = false; rendu.render(quad, plat); rendu.autoClear = a; };
   const montrer = (texture, k) => { fin.uniforms.t.value = texture; fin.uniforms.k.value = k; tirer(fin, null); };
@@ -225,7 +225,7 @@ export function creerRealiste(boite, scene, camera, options) {
     if (!simple && N > 1) attente = setTimeout(affiner, 160);
   };
   let large = 4, haute = 3;
-  const taille = (l, h) => { large = l; haute = h; posee = 0; tailler(finesse); };
+  const taille = (l, h) => { large = l; haute = h; posee = 0; tailler(finesse); dernier = -1e9; };      // changer de taille n'est pas un geste : image fine tout de suite
   const tailler = (f) => {
     if (f === posee) return; posee = f;
     rendu.setPixelRatio(f); rendu.setSize(large, haute); if (direct) return;
@@ -315,7 +315,7 @@ export function creerRealiste(boite, scene, camera, options) {
     refaireOmbre() { ombreFausse = true; },
     ouvrir(oui) { uniformes.uOuvert.value = oui ? 1 : 0; },                // la coupe : la lumière de l'objet ouvert (COLOR_1)
     solides,
-    etat: () => ({simple, direct, finesse, geste, logiciel, affine: simple || N < 2 || passes >= N, dessins: rendu.info.render.calls, triangles: rendu.info.render.triangles, programmes: rendu.info.programs.length}),
+    etat: () => ({simple, direct, finesse, geste, logiciel, affine: simple ? posee === finesse : N < 2 || passes >= N, dessins: rendu.info.render.calls, triangles: rendu.info.render.triangles, programmes: rendu.info.programs.length}),
   };
 }
 

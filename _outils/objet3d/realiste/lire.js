@@ -38,7 +38,7 @@ export function lire(o, S) {
   racines.forEach((r) => r.traverse(prendre));
   for (const L of Object.values(par)) { if (!L.I.length) continue; pieces[L.nom].lots.push({ m: L.m, p: range(new Float32Array(L.P)), n: range(new Float32Array(L.N)), u: L.uv ? range(new Float32Array(L.U)) : null, c: L.vc ? range(new Float32Array(L.C)) : null, i: range(new Uint32Array(L.I)), ...(L.plat ? { plat: 1 } : {}) }); }
   for (const n in pieces) if (!pieces[n].lots.length) { if (n !== 'decor') throw new Error(`la pièce « ${n} » n'a aucun triangle visible à cet instant`); delete pieces[n]; }
-  return { json: { pieces, matieres, direction: o.direction || [1, 0.45, 1.1], sol: o.sol === undefined ? 0 : o.sol, echelle: o.echelle || 1, lumiere: o.lumiere || null, coupe: o.coupe || null, dessous: o.dessous === false ? 0 : 1 }, morceaux, images };
+  return { json: { pieces, matieres, direction: o.direction || [1, 0.45, 1.1], sol: o.sol === undefined ? 0 : o.sol, echelle: o.echelle || 1, lumiere: o.lumiere || null, coupe: o.coupe || null, leger: o.leger || null, vues: o.vues || null, cuisson: o.cuisson || null, dessous: o.dessous === false ? 0 : 1 }, morceaux, images };
 }
 
 /** l'arbre d'une scène : « 9.0.3 » = sc.children[9].children[0].children[3] ; pour retrouver un morceau de film */

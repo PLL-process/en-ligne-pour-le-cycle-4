@@ -6,6 +6,7 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {CSS2DRenderer, CSS2DObject} from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import {creerRealiste, lireCache} from './realiste.src.js';
+import {brancherGestes} from './gestes.src.js';
 
 function versOctets(b64) {
   const bin = atob(b64); const out = new Uint8Array(bin.length);
@@ -172,9 +173,10 @@ function monter(boite, options) {
   controles.enablePan = false;                                      // l'élève tourne et zoome, il ne perd pas l'objet
   // une pastille dont la pièce est cachée par une autre (le bac, vu de face) s'estompe : elle ne désigne plus la
   // mauvaise pièce ; quatre rayons par image, seulement quand l'élève bouge la vue
-  const etiquettes = [], rayon = new THREE.Raycaster(); let modele = null, coupe = null;
+  const etiquettes = [], rayon = new THREE.Raycaster(); let modele = null, coupe = null, gestes = null;      // gestes : s'approcher, se faire interroger, zoomer tout près (réaliste ; gestes.src.js)
   const appartient = (o, piece) => { for (; o; o = o.parent) if (o === piece) return true; return false; };
   const dessiner = () => {
+    if (gestes) gestes.recentrer();
     for (const {objet, piece, cache} of etiquettes) {
       const vers = objet.position.clone().sub(camera.position), dist = vers.length();
       if (cache && !(coupe && coupe.actif())) { objet.element.classList.toggle('o3d-cachee', cache(vers.negate())); objet.element.classList.remove('o3d-coupee'); continue; }
@@ -186,11 +188,12 @@ function monter(boite, options) {
     if (coupe && coupe.actif()) coupe.regler();       // le zoom change l'échelle : les hachures gardent leur écart
     if (reel) reel.dessiner(); else rendu.render(scene, camera);
     etiq.render(scene, camera);
+    if (gestes) gestes.suivre();
   };
   const taille = () => {
     const l = boite.clientWidth, h = boite.clientHeight;
     camera.aspect = l / h; camera.updateProjectionMatrix();
-    if (reel) reel.taille(l, h); else rendu.setSize(l, h);
+    if (reel) { reel.taille(l, h); boite.classList.toggle('o3d-petite', l < 330); } else rendu.setSize(l, h);      // sur un petit écran, des numéros plus petits (ils se touchent aussi large)
     etiq.setSize(l, h); dessiner();
   };
   new ResizeObserver(taille).observe(boite);
@@ -200,13 +203,13 @@ function monter(boite, options) {
     const inertie = controles.enableDamping;
     controles.enableDamping = false; controles.update(); controles.reset(); controles.enableDamping = inertie;
   };
+  const retour = () => (gestes ? gestes.revenir() : revenir()), approche = k => { if (gestes) gestes.auClavier(k > 1); if (k > 1) controles.dollyOut(k); else controles.dollyIn(1 / k); };
   // au clavier (la vue reçoit le focus quand elle s'ouvre) : flèches pour tourner, + et − pour zoomer, 0 pour revenir
   boite.addEventListener('keydown', e => {
     const pas = Math.PI / 12;
     const gestes = {ArrowLeft: () => controles.rotateLeft(pas), ArrowRight: () => controles.rotateLeft(-pas),
       ArrowUp: () => controles.rotateUp(pas), ArrowDown: () => controles.rotateUp(-pas),
-      '+': () => controles.dollyOut(1.15), '=': () => controles.dollyOut(1.15), '-': () => controles.dollyIn(1.15),
-      '0': revenir, Home: revenir};
+      '+': () => approche(1.15), '=': () => approche(1.15), '-': () => approche(1 / 1.15), '0': retour, Home: retour};
     if (!gestes[e.key] || e.altKey || e.ctrlKey || e.metaKey) return;
     e.preventDefault(); gestes[e.key](); dessiner();
   });
@@ -253,15 +256,16 @@ function monter(boite, options) {
         pastille.setAttribute('aria-hidden', 'true');                // la légende est écrite dans la page
         porteur.appendChild(pastille);
         const o = new CSS2DObject(porteur); o.position.copy(ancre); scene.add(o);
-        etiquettes.push({objet: o, piece, cache: reel && repere && repere.userData.cache ? lireCache(repere.userData.cache) : null});
+        etiquettes.push({objet: o, piece, numero: e.numero, pastille, vue: repere && repere.userData.vue, cache: reel && repere && repere.userData.cache ? lireCache(repere.userData.cache) : null});
       }
       if (reel && gltf.scene.userData.dessous === 0) controles.maxPolarAngle = THREE.MathUtils.degToRad(87);      // posé au sol, sans rien à voir dessous
       cadrer(gltf.scene);
       if (options.coupe) coupe = preparerCoupe(scene, gltf.scene, options.coupe, () =>
         boite.clientHeight / (2 * camera.position.distanceTo(controles.target) * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2)), reel && reel.solides);
       if (!reel) taille(); else if (reel.jauger(taille)) controles.enableDamping = false;      // poste lent : l'inertie coûterait des dizaines d'images
+      if (reel) gestes = brancherGestes({boite, camera, controles, scene, modele, etiquettes, dessiner, remettre: revenir, calme, lent: () => reel.etat().simple, depart: controles.getDistance()});
       const ombre = () => { if (reel) { reel.refaireOmbre(); reel.ouvrir(coupe.actif()); } };      // la moitié retirée ne fait plus d'ombre, la lumière entre
-      ok({dessiner, controles, revenir: () => { revenir(); dessiner(); }, etat: reel ? reel.etat : null,
+      ok(boite.objet3d = {dessiner, controles, revenir: () => { retour(); if (!gestes) dessiner(); }, gestes, etat: reel ? reel.etat : null,
         coupe: coupe ? {activer: (oui) => { coupe.activer(oui); ombre(); dessiner(); }, placer: (v) => { coupe.placer(v); ombre(); dessiner(); },
           actif: coupe.actif} : null});
     };
