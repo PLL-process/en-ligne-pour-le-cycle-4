@@ -48607,3 +48607,18 @@ définition du nom « programme ». L'outil compare les formes sans accent ni «
 **La correction** (`_outils/relief/proposer_relief.py`) : un mot écrit en -é, -ée, -és, -ées n'est la notion que si le mot
 du vocabulaire est lui-même un participe (« galvanisé »), un nom en -é (« sécurité ») ou un verbe en -er (« justifier »).
 Banc 44 / 44 ; le cas neuf est rouge avec l'outil d'avant (43 / 44).
+
+### 24/12/2026 — Claude : une définition corrigée dans un vocabulaire doit suivre dans la page (n°398, en essai)
+
+**Le défaut, et c'est le mien** (#1650, 4e_C6.2). Après la relecture dans la phrase, j'ai réécrit la définition
+d'« analogique » dans le vocabulaire ; le lexique a suivi, la page a gardé l'ancienne : `poser_relief.py --definitions`
+ne remplit que les définitions manquantes. Corrigé dans la page par #1652. Mesure sur tout le site, ce jour : 335
+définitions ouvertes dans les pages, un seul écart avec les vocabulaires — celui-là.
+
+**L'outil** (`_outils/relief/poser_relief.py`, banc 39 / 39) : `--definitions --rafraichir` remet à celle du vocabulaire
+une définition déjà posée qui en diffère ; un mot absent du vocabulaire garde la définition écrite à la main ; un renvoi
+reste un renvoi. Avec `--verifier`, rien n'est écrit : code 1 s'il reste une page à reprendre.
+
+**Relevé au passage, à corriger dans un lot du thème 1** : la séquence 5e_C3.1 et sa synthèse élève portent encore le
+bloc « relief v1 » (sans le survol à la souris ni les renvois). Leur PR de pilote a été fusionnée après la version 2 de
+l'outil, avec l'ancien bloc. `poser_relief.py <thèmes> --verifier` : 55 pages à jour, ces 2 pages à reposer.

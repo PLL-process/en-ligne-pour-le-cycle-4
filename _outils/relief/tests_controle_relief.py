@@ -338,6 +338,23 @@ def bloc_version_2_au_survol():
 
 
 @cas
+def definitions_remises_a_jour_sur_demande():
+    # 24/12/2026, 4e_C6.2 : la définition d'« analogique », corrigée dans le vocabulaire, restait l'ancienne dans la page
+    index = {p.cle("capteur"): ("capteur", "Il mesure une grandeur.", "")}
+    source = page('<p>Le <b data-relief="n" data-def="Ancienne définition.">capteur</b>, les <b data-relief="n" data-def="Ancienne." data-terme="capteur">capteurs</b>, '
+                  'le <b data-relief="n" data-def="Écrite à la main.">gyrophare</b>, le <b data-relief="n" data-relief-renvoi>capteur</b>, '
+                  'le <b data-relief="n" data-def="Il mesure une grandeur.">capteur</b>.</p>')
+    meme, posees, _ = p.remplir_definitions(source, index)
+    assert meme == source and posees == [], "sans l'option, une définition déjà posée ne bouge pas"
+    nouvelle, posees, _ = p.remplir_definitions(source, index, rafraichir=True)
+    assert nouvelle.count('data-def="Il mesure une grandeur."') == 3 and "Ancienne" not in nouvelle, nouvelle
+    assert posees == ["capteur", "capteur"], posees
+    assert 'data-def="Écrite à la main.">gyrophare</b>' in nouvelle, "un mot hors du vocabulaire garde sa définition"
+    assert '<b data-relief="n" data-relief-renvoi>capteur</b>' in nouvelle, "un renvoi reste un renvoi"
+    assert 'data-terme="capteur">capteurs</b>' in nouvelle
+
+
+@cas
 def definitions_depuis_le_vocabulaire():
     index = {p.cle("capteur"): ("capteur", "Composant qui mesure une grandeur & l'envoie.", "Le capteur de lumière du lampadaire."),
              p.cle("capteurs"): ("capteur", "Composant qui mesure une grandeur & l'envoie.", "")}
