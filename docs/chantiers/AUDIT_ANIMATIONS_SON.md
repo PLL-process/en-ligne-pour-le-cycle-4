@@ -14,9 +14,9 @@ Demande de Pascal (10/12/2026) : toutes les animations doivent avoir une bande s
 | … sur une page dont la voix est complète | 20 |
 | Pages muettes (aucune voix) | 1 |
 | Pages à voix partielle | 0 |
-| Films dans `Films/` | 58 |
+| Films dans `Films/` | 56 |
 | … sans piste son, à voiser | 0 |
-| … sans piste son, muets voulus (raison au tableau) | 5 |
+| … sans piste son, muets voulus (raison au tableau) | 3 |
 | La voix suit le geste (source du lecteur) | oui |
 | Pages qui parlent mais pas au geste | 0 |
 
@@ -71,16 +71,14 @@ Demande de Pascal (10/12/2026) : toutes les animations doivent avoir une bande s
 | `velo_cargo_fonctionnement.webm` | oui |
 | `station-alerte_2d_narre.mp4` | oui |
 | `station-alerte_2d_narre.webm` | oui |
-| `station-alerte_3d.mp4` | muet voulu : film source du générateur et de son banc, plus montré : les pages montrent `station-alerte_3d_narre` (20/12/2026) |
-| `station-alerte_3d_narre.mp4` | oui |
-| `station-alerte_3d_narre.webm` | oui |
+| `station_alerte_fonctionnement.mp4` | oui |
+| `station_alerte_fonctionnement.webm` | oui |
 | `station_fonctionnement.mp4` | oui |
 | `station_fonctionnement.webm` | oui |
 | `jardin_2d_narre.mp4` | oui |
 | `jardin_2d_narre.webm` | oui |
-| `jardin_3d.mp4` | muet voulu : film source du générateur et de son banc, plus montré : la page montre `jardin_3d_narre` (20/12/2026) |
-| `jardin_3d_narre.mp4` | oui |
-| `jardin_3d_narre.webm` | oui |
+| `jardin_entier_fonctionnement.mp4` | oui |
+| `jardin_entier_fonctionnement.webm` | oui |
 | `borne_velo_fonctionnement.mp4` | oui |
 | `borne_velo_fonctionnement.webm` | oui |
 | `composants_fonctionnement.mp4` | oui |

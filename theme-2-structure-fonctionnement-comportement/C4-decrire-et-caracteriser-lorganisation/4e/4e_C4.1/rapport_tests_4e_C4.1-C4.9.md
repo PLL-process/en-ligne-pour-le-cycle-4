@@ -273,3 +273,11 @@ premier rendu complet : des ondes violettes et une batterie verte, couleurs que 
 - la lecture du film sur les postes du collège, sous Safari et sur tablette ;
 - que le film soit clair pour un élève de 4e : cela se regarde en classe ;
 - le rendu lui-même n'est pas rejoué ici (l'espace de travail n'a pas de carte graphique).
+
+## 24/12/2026 — Le jardin entier en film réaliste (n°397)
+
+- `python3 tests_jardin_3d.py` (réécrit) : **25 / 25**, dont le banc commun des films, à 1 366 et 390 px.
+- `node tests_4e_C4.1-C4.9.mjs` : **75 / 75** ; `node tests_regle_311_4e_C4.1.mjs` : **34 / 34**.
+- Page imprimée : toujours trois pages A4.
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.

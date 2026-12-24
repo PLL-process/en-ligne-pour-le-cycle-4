@@ -40,8 +40,6 @@ MUETS_VOULUS = (
     ("5e_C1.1/Films/trois-principes_p1_lumiere.", "film source, plus montré : la page montre `trois-principes_p1_lumiere_narre` (20/12/2026)"),
     ("5e_C1.1/Films/trois-principes_p2_pesee.", "film source, plus montré : la page montre `trois-principes_p2_pesee_narre` (20/12/2026)"),
     ("5e_C1.1/Films/trois-principes_p3_rayonnement.", "film source, plus montré : la page montre `trois-principes_p3_rayonnement_narre` (20/12/2026)"),
-    ("3e_C4.3/Films/station-alerte_3d.", "film source du générateur et de son banc, plus montré : les pages montrent `station-alerte_3d_narre` (20/12/2026)"),
-    ("4e_C4.1/Films/jardin_3d.", "film source du générateur et de son banc, plus montré : la page montre `jardin_3d_narre` (20/12/2026)"),
 )
 
 

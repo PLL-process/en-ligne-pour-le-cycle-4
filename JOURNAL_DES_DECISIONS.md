@@ -48434,3 +48434,21 @@ avant d'être livrées ; les autres sont livrées telles qu'elles ont été vér
 
 **Pour les autres sessions** : ne pas se servir de `git stash` quand plusieurs dossiers de travail (`git worktree`)
 tournent en même temps — la pile est commune, un dossier peut reprendre les changements d'un autre. Copier la page.
+
+### 24/12/2026 — Claude : le jardin entier et la station entière, deux films réalistes à la place des anciennes maquettes (n°397)
+
+**La demande.** Pascal, 23/12 : « Prendre aussi ce qu'il y a de meilleur pour nos vidéos présentes dans les séquences et modifions les pour un excellent résultat ». Deux films de décembre montraient encore des maquettes sur fond bleu nuit : le jardin (4e C4.1) et la station (3e C4.3, repris par 3e C5.1).
+
+**Le jardin (45 s, voix de Victoria).** Trois bacs, une seule pompe : comment arroser seulement celui qui a soif ? Les capteurs mesurent, la carte compare au seuil (40 %, celui de la page), un relais claque, l'électrovanne du bac C s'ouvre. Le film s'arrête : « La pompe va démarrer : où ira l'eau ? » L'ancien film ne dessinait qu'une électrovanne pour les trois bacs.
+
+**La station (50 s, voix de Nicolas).** Du vent jusqu'à la sirène : l'anémomètre, la girouette, le pluviomètre, le baromètre, puis le seuil. L'arrêt : « Le vent vient de dépasser le seuil d'alerte. Que va faire la station ? » Internet coupé, électricité coupée : elle prévient quand même. La dernière image porte les dix-huit numéros de la figure « pièce par pièce » ; il en manquait deux, le câble de la sirène (8) et la LED (10), les deux pièces de l'enquête de 3e C5.1.
+
+**Ce que les films ne disent pas** (n°177). Ni les fonctions (acquérir, traiter, distribuer…), ni les formes d'énergie, ni la vitesse du seuil : ce sont les réponses des activités. Les bancs le vérifient.
+
+**La relecture indépendante.** Aucune erreur bloquante. Corrigé avant le calcul : des perles d'énergie qui passaient dans un vide à l'intérieur des relais ; l'ouverture de l'électrovanne, montrée trop vite ; un trait qui semblait faire passer l'énergie du soleil par le microcontrôleur ; la LED absente de la porte ; le gyrophare branché sur le fusible de la sirène, alors que la page dit que ce fusible « ne protège que la sirène ».
+
+**La voix d'abord.** Pour la première fois, la voix a été enregistrée avant l'image, et chaque geste tombe sur son mot (`voix_dialogue.py caler`). Pascal a écouté les deux brouillons le 24/12 : « Whaow, Parfait, Validées ».
+
+**Retiré.** Les deux films Blender et l'affiche de la station. L'affiche du jardin reste : 4e C6.1 la montre. Les films en 2D restent aussi, sous les nouveaux.
+
+**Dans 3e C4.3**, deux films réalistes se suivent : la station entière, puis « De près : comment la station mesure le vent ». **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.

@@ -1,213 +1,84 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Banc de la station d'alerte en 3D (3e_C4.3, activité 1, bloc #station-3d) — film, affiche, page, impression.
+"""Banc des films de la station entière (3e_C4.3, activité 1, bloc #station-3d) : le film réaliste, puis la même station en 2D.
 
     python3 tests_station_3d.py
 
-Ce qu'il vérifie : les trois fichiers (film .mp4 et .webm, affiche), leur forme et leur poids ;
-que le film fait 7 s, 960 × 676, 24 images/s, sans son ; que sa dernière image est son affiche (règle d'or n°176) ;
-les scripts de fabrication ; que les numéros des pastilles et de la légende sont ceux de la figure « pièce par pièce »,
-avec ses mots (n°348) ; dans la page : le bloc posé après le schéma annoté et avant la figure, le lecteur (muet, sans
-boucle ni lecture automatique, `preload="none"`) ; dans Chromium : rien de demandé ni joué à l'ouverture, un film joué
-une fois jusqu'à son image complète, aucun débordement à 390 px, le mode mission, le « mouvement réduit », aucune
-ressource distante, zéro erreur JavaScript ; à l'impression : le bloc caché, et pas une page de plus qu'avant
-le bloc (cinq).
-Ce qu'il NE vérifie PAS : que le film soit juste et clair pour un élève (cela se regarde, en classe) ; sa lecture sur
-les postes du collège, sous Safari ou sur tablette (seul Chromium tourne ici) ; l'impression hors Chromium.
-Codes de sortie : 0 tout passe, 1 un contrôle échoue, 2 un outil manque (ffmpeg, ffprobe, Pillow, Playwright).
+Refait le 24/12/2026 : le film « Comment ça marche ? » (du vent jusqu'à l'alerte) a remplacé le film Blender de 28 s (03/12/2026).
+Ce qu'il vérifie : la place du bloc (après le schéma annoté, avant la figure à manipuler) ; plus aucun fichier de l'ancien film ; les
+dix-huit numéros de la légende sont ceux de la dernière image et de la figure « pièce par pièce », avec ses mots (n°348) ; le bloc ne
+nomme aucune des quatre fonctions, ni la vitesse du seuil : ce sont les réponses de l'activité (n°177) ; les deux films réalistes de
+la page se distinguent par leur titre, et le lecteur commun n'est chargé qu'une fois ; le film lui-même, par le banc commun ; le film
+en 2D ; dans Chromium : silence à l'ouverture, 390 et 1 280 px, « mouvement réduit », impression (cinq pages, comme avant), mode
+mission, épinglé.
+Ce qu'il NE vérifie PAS : que le film soit clair pour un élève (cela se regarde, en classe) ; sa lecture sur les postes du collège,
+sous Safari ou sur tablette (seul Chromium tourne ici).
+Codes de sortie : 0 tout passe, 1 un contrôle échoue, 2 un outil manque (node, ffmpeg, Playwright).
 """
-import ast
+import base64
 import html as H
-import importlib.util
 import json
 import pathlib
 import re
-import shutil
 import subprocess
 import sys
-import tempfile
 
 ICI = pathlib.Path(__file__).resolve().parent
 DEPOT = ICI.parents[3]
-GEN = ICI / "_generation" / "film_station"
-COMMUN = DEPOT / "_ressources-communes" / "blender-atelier"
-PAGE = ICI / "sequence_3e_C4.3-C4.6_station_alerte_cyclonique.html"
-FIGURE = ICI / "station_en_pieces.html"
-MP4, WEBM = ICI / "Films" / "station-alerte_3d.mp4", ICI / "Films" / "station-alerte_3d.webm"
-JPG = ICI / "Images" / "station-alerte_3d.jpg"
-PAGES_AVANT = 5                          # pages A4 de la séquence imprimée, mesurées sur main avant le bloc (28/11/2026)
-res = []
+sys.path.insert(0, str(DEPOT / "_outils" / "film_3d"))
+from banc_page import Banc  # noqa: E402
 
-try:
-    from PIL import Image, ImageChops, ImageStat
-    from playwright.sync_api import sync_playwright
-except ImportError as e:
-    print("outil manquant :", e)
-    sys.exit(2)
-if not (shutil.which("ffmpeg") and shutil.which("ffprobe")):
-    print("outil manquant : ffmpeg et ffprobe")
-    sys.exit(2)
+b = Banc(ICI / "sequence_3e_C4.3-C4.6_station_alerte_cyclonique.html", "station-3d", ["station_alerte"])
+t = b.t
+b.pose(apres='data="Images/station_alerte_annotee.svg"', avant='id="a1-figure-station"')
+anciens = [f.name for d in ("Films", "Images") for f in (ICI / d).glob("station-alerte_3d*")]
+t("les fichiers de l'ancien film sont partis, et la page n'en parle plus",
+  not anciens and not re.search(r"station-alerte_3d|s3dFilm|s3dJouer", b.html), str(anciens))
+t("le lecteur commun des films n'est chargé qu'une fois", b.html.count("film3d/film3d.js") == 1 == b.html.count("film3d/film3d.css"),
+  "%d script(s), %d feuille(s)" % (b.html.count("film3d/film3d.js"), b.html.count("film3d/film3d.css")))
+titres = [H.unescape(x) for x in re.findall(r"<span>🎬 (.*?) <small>", b.html)]
+t("deux films réalistes dans la page, deux titres différents", len(titres) == 2 == len(set(titres)), str(titres))
+b.commun()
+
+# les numéros : ceux de la dernière image et de la figure « pièce par pièce », avec ses mots (n°348)
+legende = [(int(n), H.unescape(m)) for n, m in re.findall(r'<li value="(\d+)">([^<]+)</li>', b.dedans)]
+image = json.loads((DEPOT / "_outils/film_reperes/reperes.json").read_text(encoding="utf-8")).get("station_alerte_fonctionnement.jpg", {}).get("reperes", [])
+t("légende : dix-huit numéros, rangés dans l'ordre, ceux de la dernière image du film",
+  [n for n, _ in legende] == list(range(1, 19)) == sorted(r[0] for r in image), "%s / %s" % ([n for n, _ in legende], sorted(r[0] for r in image)))
+figure = dict((int(n), re.sub(r"<[^>]+>", "", H.unescape(m)).strip()) for n, m in
+              re.findall(r"<li><b>(\d{1,2})</b> <span><strong>(.+?)</strong>", (ICI / "station_en_pieces.html").read_text(encoding="utf-8")))
 
 
-def t(nom, ok, detail=""):
-    res.append((nom, bool(ok)))
-    print(("✔" if ok else "✘"), nom, "" if ok else detail)
+def norme(m):
+    return re.sub(r"^(l'|le |la |les )", "", m.lower()).split(" (")[0].strip()[:9]
 
 
-# 1 · les fichiers
-presents = all(p.exists() for p in (MP4, WEBM, JPG))
-t("film .mp4 et .webm et affiche présents, de bonne forme",
-  presents and MP4.read_bytes()[4:8] == b"ftyp" and WEBM.read_bytes()[:4] == b"\x1a\x45\xdf\xa3"
-  and JPG.read_bytes()[:2] == b"\xff\xd8")
-if presents:
-    t("moins de 600 Ko par film, 100 Ko pour l'affiche",
-      MP4.stat().st_size < 600_000 and WEBM.stat().st_size < 600_000 and JPG.stat().st_size < 100_000,
-      "%d %d %d" % tuple(p.stat().st_size for p in (MP4, WEBM, JPG)))
-    for chemin, codec in ((MP4, "h264"), (WEBM, "vp9")):
-        r = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-show_entries",
-                            "stream=codec_type,codec_name,width,height,pix_fmt,r_frame_rate,nb_read_frames", "-of", "json",
-                            str(chemin)], capture_output=True, text=True)
-        flux = json.loads(r.stdout or "{}").get("streams", [])
-        v = [s for s in flux if s.get("codec_type") == "video"]
-        t("%s : %s, 960 × 676, 24 images/s, 216 images (9 s), sans son" % (chemin.suffix, codec),
-          len(flux) == 1 and v and v[0]["codec_name"] == codec and (v[0]["width"], v[0]["height"]) == (960, 676)
-          and v[0]["pix_fmt"] == "yuv420p" and v[0]["r_frame_rate"] == "24/1" and v[0].get("nb_read_frames") == "216",
-          str(flux))
-    with tempfile.TemporaryDirectory() as tmp:
-        fin = pathlib.Path(tmp) / "fin.png"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(MP4), "-vf", "select=eq(n\\,215)", "-frames:v", "1", str(fin)])
-        ecart = 255.0
-        if fin.exists():
-            a, b = Image.open(fin).convert("RGB"), Image.open(JPG).convert("RGB")
-            ecart = sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 3 if a.size == b.size else 255.0
-        t("la dernière image du film est son affiche (n°176)", ecart < 4.0, "écart moyen %.1f" % ecart)
-
-# 2 · les scripts de fabrication
-for p in (GEN / "generer.py", GEN / "habiller.py", COMMUN / "atelier.py", COMMUN / "composer.py"):
-    try:
-        ast.parse(p.read_text(encoding="utf-8"))
-        ok = True
-    except (OSError, SyntaxError):
-        ok = False
-    t("script %s présent et lisible par Python" % p.name, ok)
-t("assembler.sh présent, il encode les trois fichiers de la page",
-  (GEN / "assembler.sh").exists() and all(m in (GEN / "assembler.sh").read_text(encoding="utf-8")
-                                          for m in ("libx264", "libvpx-vp9", "station-alerte_3d.jpg")))
-r = subprocess.run([sys.executable, str(GEN / "habiller.py")], capture_output=True, text=True)
-t("habiller.py sans argument : sa notice et le code 2", r.returncode == 2 and "habiller.py" in r.stdout)
-_spec = importlib.util.spec_from_file_location("habiller_station", GEN / "habiller.py")
-habiller = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(habiller)
-numeros = [p[0] for p in habiller.PLAN["pastilles"]]
-
-# 3 · les numéros et les mots de la figure (n°348)
-mots_figure = dict((int(n), H.unescape(m).strip()) for n, m in
-                   re.findall(r"<li><b>(\d{1,2})</b> <span><strong>([^<]+)</strong>", FIGURE.read_text(encoding="utf-8")))
-html = PAGE.read_text(encoding="utf-8")
-debut = html.find('<section class="s3d" id="station-3d"')
-bloc = html[debut:html.find("</section>", debut)]
-legende = [(int(n), H.unescape(m)) for n, m in re.findall(r'<li value="(\d+)">([^<]+)</li>', bloc)]
-t("légende de la page : les numéros des pastilles, rangés dans l'ordre", [n for n, _ in legende] == sorted(numeros),
-  "%s / %s" % ([n for n, _ in legende], sorted(numeros)))
-def _norm(m):
-    return re.sub(r"^(l'|le |la |les )", "", m.lower()).split(" (")[0].strip()
 t("chaque numéro dit le même mot que la figure « pièce par pièce »",
-  len(mots_figure) >= 16 and all(_norm(mots_figure.get(n, "?"))[:9] == _norm(m)[:9] for n, m in legende),
-  str([(n, m, mots_figure.get(n)) for n, m in legende if _norm(mots_figure.get(n, "?"))[:9] != _norm(m)[:9]]))
+  len(figure) >= 18 and all(norme(figure.get(n, "?")) == norme(m) for n, m in legende),
+  str([(n, m, figure.get(n)) for n, m in legende if norme(figure.get(n, "?")) != norme(m)]))
+texte = H.unescape(re.sub(r"<script[^>]*>.*?</script>|<[^>]+>", " ", b.dedans, flags=re.S)) + " ".join(H.unescape(x) for x in re.findall(r'aria-label="([^"]+)"', b.dedans))
+souffle = re.findall(r"\b(?:acqui\w*|acquér\w*|trait(?:er|e|ent)|communiqu\w*|aliment(?:er|e|ent)|118|km/h)\b", texte, re.I)
+t("le bloc ne souffle ni une des quatre fonctions ni la vitesse du seuil : ce sont des réponses (n°177)", not souffle, str(souffle))
 
-# 4 · la page, lue comme un texte
-t("un seul bloc #station-3d", html.count('id="station-3d"') == 1 and debut > 0)
-t("posé après le schéma annoté et avant la figure à manipuler",
-  html.find('data="Images/station_alerte_annotee.svg"') < debut < html.find('id="a1-figure-station"'))
-v = (re.search(r"<video[^>]*>", bloc) or re.search("", "")).group(0)
-t("le lecteur : controls, playsinline, preload=\"none\", une affiche ; ni muet, ni autoplay, ni loop (le film parle)",
-  " muted" not in v and all(m in v for m in (" controls", " playsinline", 'preload="none"', 'poster="Images/station-alerte_3d.jpg"'))
-  and "autoplay" not in bloc and " loop" not in bloc, v)
-t("deux sources écrites en entier : .mp4 puis .webm, et elles existent",
-  re.search(r'<source src="Films/station-alerte_3d_narre\.mp4" type="video/mp4">\s*<source src="Films/station-alerte_3d_narre\.webm" '
-            r'type="video/webm">', bloc) and (ICI / "Films" / "station-alerte_3d_narre.mp4").exists() and (ICI / "Films" / "station-alerte_3d_narre.webm").exists())
-t("le film est décrit (aria-label) : ce qu'on y voit, sans dire à quoi sert chaque pièce",
-  re.search(r'aria-label="Film de 28 secondes[^"]{200,}"', v) and not re.search(r"acqu|trait|communiqu|aliment", v, re.I), v[:200])
-
-# 5 · dans Chromium
-ETAT = """() => { const v = document.getElementById('s3dFilm'), b = document.getElementById('s3dJouer');
-  const r = b.getBoundingClientRect();
-  return { enPause: v.paused, temps: v.currentTime, fini: v.ended, boucle: v.loop, bouton: b.textContent, haut: r.height,
-           deborde: document.documentElement.scrollWidth - document.documentElement.clientWidth } }"""
+# la même station en 2D
+deux = b.dedans[b.dedans.find('id="station-2d"'):]
+v = (re.search(r"<video[^>]*>", deux) or re.search("", "")).group(0)
+t("film en 2D : controls, playsinline, preload=\"none\", une affiche ; ni muet, ni autoplay, ni loop (n°387)",
+  all(m in v for m in (" controls", " playsinline", 'preload="none"', 'poster="Images/station-alerte_2d.jpg"'))
+  and " muted" not in v and "autoplay" not in deux and " loop" not in deux, v)
+sources = re.findall(r'<source src="(Films/station-alerte_2d_narre\.(?:mp4|webm))"', deux)
 
 
-def ouvrir(b, largeur=390, calme=False):
-    ctx = b.new_context(viewport={"width": largeur, "height": 844}, reduced_motion="reduce" if calme else "no-preference")
-    pg = ctx.new_page()
-    demandes, erreurs = [], []
-    pg.on("request", lambda r: demandes.append(r.url))
-    pg.on("pageerror", lambda e: erreurs.append(str(e)))
-    pg.goto(PAGE.as_uri())
-    pg.wait_for_timeout(900)
-    return ctx, pg, demandes, erreurs
+def son(f):
+    return "audio" in subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", str(f)],
+                                     capture_output=True, text=True).stdout
 
 
-def films(demandes):
-    return [u.rsplit("/", 1)[-1] for u in demandes if "/Films/" in u and not u.endswith(".vtt")]
+t("film en 2D : .mp4 puis .webm, qui existent et qui parlent",
+  sources == ["Films/station-alerte_2d_narre.mp4", "Films/station-alerte_2d_narre.webm"] and all((ICI / s).exists() and son(ICI / s) for s in sources), str(sources))
+piste = re.search(r'<track kind="captions" src="data:text/vtt;charset=utf-8;base64,([^"]+)" srclang="fr"', deux)
+t("film en 2D : ses sous-titres français, écrits dans la page, sont la copie exacte du fichier .vtt",
+  piste and base64.b64decode(piste.group(1)).decode("utf-8") == (ICI / "Films/station-alerte_2d_narre.fr.vtt").read_text(encoding="utf-8"))
 
-
-with sync_playwright() as p:
-    b = p.chromium.launch()
-    ctx, pg, demandes, erreurs = ouvrir(b)
-    e = pg.evaluate(ETAT)
-    t("à l'ouverture : aucun film demandé, rien ne joue", not films(demandes) and e["enPause"] and e["temps"] == 0)
-    t("à 390 px : le bouton fait 44 px de haut au moins ; aucun débordement", e["haut"] >= 44 and e["deborde"] <= 0, str(e))
-    pg.locator("#station-3d").scroll_into_view_if_needed()
-    pg.click("#s3dJouer")
-    pg.wait_for_timeout(29300)
-    e = pg.evaluate(ETAT)
-    t("« Lancer avec le son » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (28,3 s ; chantier « animations uniformes », 20/12/2026)",
-      e["fini"] and not e["boucle"] and abs(e["temps"] - 28.29) < 0.3 and e["bouton"].startswith("↻"), str(e))
-    t("seul le .mp4 est demandé", set(films(demandes)) == {"station-alerte_3d_narre.mp4"}, str(films(demandes)))
-    pg.click("#s3dJouer")
-    pg.wait_for_timeout(700)
-    e = pg.evaluate(ETAT)
-    t("« Revoir le film » le relance depuis le début", not e["enPause"] and 0 < e["temps"] < 2, str(e))
-    t("aucune ressource distante, aucune erreur JavaScript",
-      not [u for u in demandes if u.startswith(("http://", "https://"))] and not erreurs, str(erreurs)[:300])
-    ctx.close()
-
-    ctx, pg, demandes, erreurs = ouvrir(b, largeur=1280)
-    e = pg.evaluate(ETAT)
-    t("à 1 280 px : aucun débordement, rien ne joue", e["deborde"] <= 0 and e["enPause"] and not films(demandes))
-    pg.emulate_media(media="print")
-    pg.wait_for_timeout(400)
-    t("à l'impression : le bloc est caché (le schéma annoté et la fiche A4 de la figure suffisent)",
-      pg.evaluate("getComputedStyle(document.getElementById('station-3d')).display") == "none")
-    pdf = pg.pdf(format="A4")
-    pages = len(re.findall(rb"/Type\s*/Page[^s]", pdf))
-    t("à l'impression : pas une page de plus qu'avant le bloc (%d)" % PAGES_AVANT, 0 < pages <= PAGES_AVANT, "%d pages" % pages)
-    ctx.close()
-
-    ctx, pg, demandes, erreurs = ouvrir(b, calme=True)
-    e = pg.evaluate(ETAT)
-    t("« mouvement réduit » : l'affiche (l'image complète) est montrée, aucun film ne part seul",
-      e["enPause"] and not films(demandes) and not erreurs)
-    ctx.close()
-
-    ctx, pg, demandes, erreurs = ouvrir(b)
-    bouton = pg.get_by_role("button", name=re.compile("Mode mission"))
-    vu, ou = False, ""
-    if bouton.count():
-        bouton.first.click()
-        pg.wait_for_timeout(600)
-        for _ in range(20):
-            vu = pg.evaluate("() => { const r = document.getElementById('station-3d').getBoundingClientRect(); return r.height > 200 }")
-            if vu or not pg.locator("#msSuiv").count():
-                break
-            pg.click("#msSuiv")
-            pg.wait_for_timeout(250)
-        ou = pg.evaluate("() => (document.getElementById('msOu') || {}).textContent || ''")
-    t("mode mission : le bloc se montre avec l'activité 1 (« Décoder la station »), sans erreur",
-  vu and "Décoder la station" in ou and not erreurs, ou)
-    ctx.close()
-    b.close()
-
-ok = sum(1 for _, v in res if v)
-print("\n%d / %d tests passés" % (ok, len(res)))
-sys.exit(0 if ok == len(res) else 1)
+b.dans_la_page(pages_a4=5, activite="Décoder la station")
+b.fin()

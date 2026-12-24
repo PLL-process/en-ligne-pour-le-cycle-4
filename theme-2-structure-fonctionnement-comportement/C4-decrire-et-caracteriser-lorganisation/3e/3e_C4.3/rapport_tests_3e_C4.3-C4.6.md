@@ -233,3 +233,11 @@ Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
 - Séquence 29 / 29, règle 311 34 / 34, vue 3D 35 / 35, film de la station entière 29 / 29.
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — La station entière en film réaliste (n°397)
+
+- `python3 tests_station_3d.py` (réécrit) : **24 / 24**, dont le banc commun des films, à 1 366 et 390 px ; `python3 tests_objet3d_station.py` : **35 / 35**.
+- `node tests_3e_C4.3-C4.6.mjs` : **29 / 29** ; `node tests_regle_311_3e_C4.3.mjs` : **34 / 34**.
+- Page imprimée : toujours cinq pages A4.
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.

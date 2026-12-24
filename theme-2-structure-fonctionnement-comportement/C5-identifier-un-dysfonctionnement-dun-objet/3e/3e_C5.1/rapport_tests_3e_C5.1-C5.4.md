@@ -202,3 +202,11 @@ Lancé dans cette session, avec Chromium, le 22/12/2026.
   18 / 18, quatre pages à l'impression.
 
 Non vérifié : un vrai téléphone, l'essai en classe, l'écoute des voix.
+
+## 24/12/2026 — La station entière en film réaliste (n°397)
+
+- `python3 tests_station_3d_sos.py` (réécrit) : **20 / 20**.
+- `node tests_3e_C5.1-C5.4.mjs` : **39 / 39** ; `node tests_regle_311_3e_C5.1.mjs` : **34 / 34**.
+- Page imprimée : toujours quatre pages A4.
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
