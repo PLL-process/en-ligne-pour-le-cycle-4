@@ -48233,3 +48233,17 @@ La vérification réelle du repli CAO a montré une seule pointe de flèche à l
 **Et le robot mBot2** (3e C9.1) : une image illisible, à la coupe de la sixième seconde, est remplacée par la suivante. Même durée, même voix.
 
 **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.
+
+### 24/12/2026 — Claude : la lampe automatique, le presse-papier et le vélo-cargo, les trois derniers films réalistes (n°397)
+
+**Ce qu'ils montrent.** *La lampe automatique* (5e C4.1, atelier des composants, voix de Nicolas) : le soir tombe, la photorésistance laisse passer moins de courant, la carte allume la lampe, la résistance protège la LED. *Le presse-papier* (4e, atelier Onshape, voix de Victoria) : l'octogone extrudé, le profil tourné, le dé tourné deux fois, posé sur sa pointe. *Le vélo-cargo* (5e C3.1, voix de Victoria) : la côte, la batterie, le contrôleur, les bobines qui attirent les aimants ; il faut toujours pédaler.
+
+**Ce qui a été relu.** Deux passages d'un relecteur qui n'avait pas fait les films : deux erreurs bloquantes corrigées avant tout calcul. Dans la lampe, le courant remplissait le fil peu à peu, LED éteinte ; dans le vélo, l'énergie s'arrêtait dans le contrôleur.
+
+**« Cinétique » partout dans la page du vélo-cargo.** Sa voix et sa description disaient « énergie cinétique » depuis le 16/11 (décision de Pascal) ; le dessin et la légende de l'objet 3D disaient encore « mécanique ». Le dessin sort de son générateur (`figure_iso_velo_cargo/build.mjs`), la légende et son banc suivent.
+
+**Trois parties, deux pièces.** Le TP du presse-papier parlait de « trois pièces » : la plinthe et la moulure n'en font qu'une, le socle. Il dit maintenant « trois parties ».
+
+**L'ancien outil s'en va.** Plus aucun film « pièce par pièce » dans le site : `_outils/film_2d/` est retiré, `build_tp.py` pose le film par `_outils/film_3d/poser.py`.
+
+**Le compte.** Douze films réalistes sont en ligne ; le treizième, « Voyage dans la borne », attend l'écoute de Pascal (#1564). **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.

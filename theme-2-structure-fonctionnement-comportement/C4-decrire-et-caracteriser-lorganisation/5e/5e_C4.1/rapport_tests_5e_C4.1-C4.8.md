@@ -271,3 +271,10 @@ Le bouton « 🐢 Plus lent » porte un nom accessible qui commence par son text
 - Page imprimée : toujours six pages A4.
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — La lampe automatique en film réaliste, atelier des composants (n°397)
+
+- `python3 tests_objet3d_composants.py` : **47 / 47** (le film dans sa page, à 1 366 et 390 px, l'impression, le mode mission).
+- Séquence 74 / 74, QCM 25 / 25, cle378 9 / 9, règle 311 34 / 34, Smart City Lab 35 / 35, vues 3D 23 / 23 et 45 / 45.
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.

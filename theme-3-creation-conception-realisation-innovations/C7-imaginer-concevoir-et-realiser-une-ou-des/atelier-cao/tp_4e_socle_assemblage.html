@@ -2313,29 +2313,50 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <span class="badge code">Onshape</span><span class="badge theme">Thème 3</span><span title="Programme 2024 — 4e_C7.2 : Proposer et fabriquer une solution pour ajouter une nouvelle fonction à un objet ou système technique (croquis, schéma, graphique, algorithme, modélisation)." class="badge code">4e_C7.2</span> <span title="Programme 2024 — 4e_C7.6 : Modifier une forme à l’aide d’une modélisation." class="badge code">4e_C7.6</span><span class="badge theme">3 séances</span><span class="badge theme">Nombre d'or</span></div>
 <p class="saved-note" data-note="poste-partage" style="text-align:center;margin:6px auto 12px;font-size:.88em">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra où tu en es.<br>Quand tu as fini, clique sur «&nbsp;🗑 Tout effacer&nbsp;», en haut de la page.</p>
 <div class="attendu objet-fini"><b>🎯 Ce que tu vas construire&nbsp;:</b><figure class="capture"><img src="Images/dsp_R9_presse_papier.png" alt="Le presse-papier fini : le dé doré posé sur sa pointe, au sommet du socle à huit côtés couleur pierre."><figcaption>Capture d'écran d'Onshape.<br>Ton presse-papier fini&nbsp;: le dé tient sur sa pointe, dans le creux de son socle à huit côtés.</figcaption></figure></div>
+<!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<link rel="stylesheet" href="../../../_ressources-communes/film3d/film3d.css">
+<details class="o3d-film f3d-volet" id="pp3d-film-volet">
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/presse_papier_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><span>🎬 Comment ça marche ? <small>Film en 3D, 43 secondes, avec la voix.</small></span></summary>
+  <div class="f3d"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="pp3d-film" controls playsinline preload="none" width="1200" height="844" poster="Images/presse_papier_fonctionnement.jpg"
+      aria-label="Film en 3D de 43 secondes, avec la voix : un coup de vent emporte des feuilles ; un presse-papier se construit : un octogone extrudé, un profil qui tourne autour d&#x27;un axe, un dé tourné deux fois puis posé sur sa pointe ; les feuilles restent là. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/presse_papier_fonctionnement.webm" type="video/webm">
+      <source src="Films/presse_papier_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDEuMDQ3IC0tPiAwMDowMDowNC4xNDgKU2FucyBsdWksIHVuIGNvdXAgZGUgdmVudCwgZXQgdGVzIGZldWlsbGVzIHMnZW52b2xlbnQgIQoKMDA6MDA6MDYuMjU1IC0tPiAwMDowMDoxMi41MjYKTGEgcGxpbnRoZSA6IHVuIG9jdG9nb25lIGVzcXVpc3PDqSwgcHVpcyBleHRydWTDqS4gSWwgcHJlbmQgZGUgbCfDqXBhaXNzZXVyLgoKMDA6MDA6MTQuMzk1IC0tPiAwMDowMDoxOC45NDMKTGEgbW91bHVyZSA6IHVuIHByb2ZpbCB0b3VybmUgYXV0b3VyIGRlIGwnYXhlLCBldCBsYSBmb3JtZSBhcHBhcmHDrnQuCgowMDowMDoyMC45NDUgLS0+IDAwOjAwOjI0LjI1MQpQbGludGhlIGV0IG1vdWx1cmUgbmUgZm9udCBxdSd1bmUgcGnDqGNlIDogbGUgc29jbGUuCgowMDowMDoyNi40MDggLS0+IDAwOjAwOjMwLjE3MwpMZSBkw6kgOiBkZXV4IHJvdGF0aW9ucywgZXQgaWwgc2UgZHJlc3NlIHN1ciBzYSBwb2ludGUuCgowMDowMDozMS45MTAgLS0+IDAwOjAwOjM1LjI2MgpUdSBsZSBwb3NlcyA6IHNhIHBvaW50ZSBlbnRyZSBkYW5zIGxlIGNyZXV4IGR1IHNvY2xlLgoKMDA6MDA6MzYuMzA2IC0tPiAwMDowMDozOC45NDQKTGUgdmVudCBwZXV0IHNvdWZmbGVyIDogdGVzIGZldWlsbGVzIHJlc3RlbnQgbMOgLgo=" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="5.1" data-a="13.26"><span class="f3d-vue"><img data-loupe="non" src="Images/presse_papier_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>La plinthe</b></button></li>
+      <li><button type="button" data-de="13.31" data-a="20.59"><span class="f3d-vue"><img data-loupe="non" src="Images/presse_papier_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-16.6667%)"></span><b>La moulure</b></button></li>
+      <li><button type="button" data-de="20.64" data-a="25.29"><span class="f3d-vue"><img data-loupe="non" src="Images/presse_papier_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><b>Le socle</b></button></li>
+      <li><button type="button" data-de="25.34" data-a="31.56"><span class="f3d-vue"><img data-loupe="non" src="Images/presse_papier_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>Le dé tourne</b></button></li>
+      <li><button type="button" data-de="31.61" data-a="35.96"><span class="f3d-vue"><img data-loupe="non" src="Images/presse_papier_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-66.6667%)"></span><b>Tu le poses</b></button></li>
+      <li><button type="button" data-de="36.01" data-a="42.75"><span class="f3d-vue"><img data-loupe="non" src="Images/presse_papier_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-83.3333%)"></span><b>Le vent souffle</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">ℹ️ Dans le film, le creux du socle est déjà là. Dans le TP, tu le creuses à l&#x27;étape 9, avec la pointe du dé. Les feuilles restent là si l&#x27;objet est assez lourd : tu le vérifieras à l&#x27;étape 12.</p>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <script type="application/json" class="f3d-donnees">{"voix":[[1.047,4.148,[["Sans",1.05],["lui,",1.27],["un",1.67],["coup",1.83],["de",2.15],["vent,",2.31],["et",2.63],["tes",2.73],["feuilles",3.03],["s'envolent !",3.59]]],[6.255,12.526,[["La",6.26],["plinthe :",6.4],["un",7.2],["octogone",7.52],["esquissé,",8.48],["puis",9.2],["extrudé.",9.52],["Il",11.05],["prend",11.37],["de",11.61],["l'épaisseur.",11.77]]],[14.395,18.943,[["La",14.39],["moulure :",14.53],["un",15.49],["profil",15.73],["tourne",16.21],["autour",16.69],["de",17.01],["l'axe,",17.09],["et",17.65],["la",17.81],["forme",17.97],["apparaît.",18.29]]],[20.945,24.251,[["Plinthe",20.95],["et",21.33],["moulure",21.49],["ne",22.13],["font",22.21],["qu'une",22.45],["pièce :",22.85],["le",23.49],["socle.",23.73]]],[26.408,30.173,[["Le",26.41],["dé :",26.63],["deux",27.19],["rotations,",27.67],["et",28.31],["il",28.55],["se",28.71],["dresse",28.79],["sur",29.43],["sa",29.59],["pointe.",29.75]]],[31.91,35.262,[["Tu",31.91],["le",32.05],["poses :",32.21],["sa",32.85],["pointe",33.17],["entre",33.73],["dans",34.13],["le",34.21],["creux",34.37],["du",34.77],["socle.",34.85]]],[36.306,38.944,[["Le",36.31],["vent",36.31],["peut",36.53],["souffler :",36.77],["tes",37.57],["feuilles",37.89],["restent",38.37],["là.",38.77]]]],"question":{"t":25.34,"titre":"Que va-t-on faire ?","q":"Le dé arrive bien à plat. Il doit tenir sur sa pointe.","c":["Le couper","Le tourner deux fois","Le coller"],"bon":1,"fin":31.24,"dit":"Deux rotations suffisent : le dé se dresse sur sa pointe."}}</script>
+  </div></div>
+</details>
+<script src="../../../_ressources-communes/film3d/film3d.js" defer></script>
+<!-- film-3d v1 : fin -->
 <details class="o3d-volet" id="pp3dVolet">
 <summary>🔄 Ton presse-papier en 3D — fais-le tourner, coupe-le en deux</summary>
-<p>Fais tourner le presse-papier. Retrouve les trois pièces numérotées. Puis appuie sur <b>✂️ Voir en coupe</b>&nbsp;: tu verras l'empreinte, le creux où la pointe du dé s'enfonce.</p>
+<p>Fais tourner le presse-papier. Retrouve les trois parties numérotées. Puis appuie sur <b>✂️ Voir en coupe</b>&nbsp;: tu verras l'empreinte, le creux où la pointe du dé s'enfonce.</p>
 <figure class="o3d" id="pp3d" data-o3d-moteur="../../../_ressources-communes/objet3d/objet3d.js" data-o3d-modele="Images/presse_papier_3d_modele.js" data-o3d-global="MODELE_PRESSE_PAPIER" data-o3d-aide="pp3dAide" data-o3d-options='{&quot;direction&quot;: [0.62, 0.5, 1], &quot;etiquettes&quot;: [{&quot;piece&quot;: &quot;plinthe&quot;, &quot;numero&quot;: 1}, {&quot;piece&quot;: &quot;moulure&quot;, &quot;numero&quot;: 2}, {&quot;piece&quot;: &quot;de&quot;, &quot;numero&quot;: 3}], &quot;coupe&quot;: {&quot;normale&quot;: [0, 0, 1], &quot;hachures&quot;: 0.0025, &quot;aide&quot;: &quot;La matière coupée est hachurée, comme sur un dessin technique : le socle dans un sens, le dé dans l&#x27;autre. En haut du socle, le creux en pointe, c&#x27;est l&#x27;empreinte : la pointe du dé s&#x27;y enfonce d&#x27;environ 5 mm (penetr), avec 0,25 mm de jeu tout autour.&quot;}}'>
 <picture><source media="(max-width: 600px)" srcset="Images/presse_papier_3d_affiche_etroite.png"><img src="Images/presse_papier_3d_affiche.png" width="800" height="600" loading="lazy" data-loupe="non" alt="Le presse-papier en modèle simplifié, vu de trois quarts : la plinthe octogonale couleur pierre, la moulure ronde au-dessus, et le dé doré posé sur sa pointe. Trois pastilles : 1 sur la plinthe, 2 sur la moulure, 3 sur le dé."></picture>
 </figure>
 <button type="button" class="o3d-btn" aria-controls="pp3d" hidden>🔄 Tourner le presse-papier en 3D</button>
 <p class="o3d-aide" id="pp3dAide">Fais glisser pour tourner&nbsp;; molette ou deux doigts pour zoomer. Au clavier&nbsp;: flèches pour tourner, + et − pour zoomer, 0 pour revenir au départ.</p>
 <ol class="o3d-legende"><li><b>La plinthe</b>&nbsp;: l'octogone de 89 mm d'un côté plat à l'autre (<code>#M</code>), épais d'environ 13 mm (<code>#Hsocle</code>), ses huit angles arrondis (<code>#Rsocle</code>).</li><li><b>La moulure</b>&nbsp;: ton profil, tourné autour de l'axe&nbsp;; son dessus est à 19 mm.</li><li><b>Le dé</b> de 55 mm (<code>#C</code>), dressé sur sa pointe&nbsp;: il monte d'environ 55,8 mm et s'enfonce d'environ 5 mm (<code>#penetr</code>) dans l'empreinte.</li></ol>
-<!-- film-pieces v1 : début — chantier « animations uniformes » ; engendré par _outils/film_2d/objets.py -->
-<details class="o3d-film" id="pp3d-film-volet">
-  <summary>🎬 Les pièces, une à une (film en 2D, 9 secondes, avec la voix)</summary>
-  <figure class="o3d-film-ecran" style="margin:6px 0">
-    <video id="pp3d-film" controls playsinline preload="none" width="960" height="676" style="width:100%;height:auto;border-radius:10px"
-      poster="Images/presse_papier_pieces.jpg"
-      aria-label="Film de 9 secondes, avec la voix et les sous-titres : l'image de l'objet ; un anneau entoure chaque pièce à son tour, et le bandeau dit son numéro et son nom. À la fin, toutes les pièces sont entourées.">
-      <source src="Films/presse_papier_pieces.mp4" type="video/mp4">
-      <source src="Films/presse_papier_pieces.webm" type="video/webm">
-      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNTAwIC0tPiAwMDowMDowMi4yNzgKTnVtw6lybyAxIDogbGEgcGxpbnRoZS4KCjAwOjAwOjAyLjczMCAtLT4gMDA6MDA6MDQuNTk4Ck51bcOpcm8gMiA6IGxhIG1vdWx1cmUuCgowMDowMDowNS4wNTAgLS0+IDAwOjAwOjA2LjYwNQpOdW3DqXJvIDMgOiBsZSBkw6kuCg==" srclang="fr" label="Français" default>
-    </video>
-  </figure>
-</details>
-<!-- film-pieces v1 : fin -->
 <p class="o3d-note">C'est un modèle simplifié, calculé avec les mêmes variables que ton Variable Studio&nbsp;: ce n'est pas une capture d'Onshape.</p>
 </details>
 <p class="legende-badges">🧭 <b>Comment lire ce TP.</b> En clair, <b>ce que tu fais</b>.
@@ -3131,7 +3152,7 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"presse_papier_3d_affiche.png":{"reperes":[[1,676,1002],[2,723,861],[3,747,484]],"taille":[1600,1200]},"presse_papier_3d_affiche_etroite.png":{"reperes":[[1,329,425],[2,350,361],[3,361,192]],"taille":[720,540]},"presse_papier_pieces.jpg":{"reperes":[[1,458,455],[2,488,366],[3,503,129]]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"presse_papier_3d_affiche.png":{"reperes":[[1,676,1002],[2,723,861],[3,747,484]],"taille":[1600,1200]},"presse_papier_3d_affiche_etroite.png":{"reperes":[[1,329,425],[2,350,361],[3,361,192]],"taille":[720,540]},"presse_papier_fonctionnement.jpg":{"reperes":[[1,127,540],[2,77,369],[3,698,136]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.

@@ -82,8 +82,8 @@ la page (n°119, n°178), ligne dans `SOURCES_MEDIAS.md` (script, version de Man
 
 - `_outils/film_narre/narrer.py` : pose les phrases Piper sur un film (`--fixe` pour un rendu Manim ; sinon ralenti
   avec interpolation et dernière image d'origine tenue, n°176), écrit `.mp4`, `.webm`, `.fr.vtt`.
-- `_outils/film_2d/piece_par_piece.py` + `objets.py` : le film « pièce par pièce » qui parle d'un objet 3D, posé sous
-  sa légende, numéros touchables (n°392).
+- **Retiré le 24/12/2026** : le film « pièce par pièce » d'un objet 3D (`_outils/film_2d/`). Un film montre l'objet qui marche : skill
+  `film-3d-comment-ca-marche` (clé de voûte n°397).
 - Exemples de films 2D dessinés : `5e_C4.1/_generation/film_lampadaire_2d/`, `4e_C4.1/_generation/film_jardin_2d/`,
   `3e_C4.3/_generation/film_station_2d/`, `5e_C1.2/_generation/films_freins_2d/` (trois scènes, une classe par frein).
 - Suivi et recette : `docs/chantiers/SUIVI_ANIMATIONS_UNIFORMES.md`.
