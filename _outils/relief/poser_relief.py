@@ -41,7 +41,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from controle_relief import jetons, pages_de  # noqa: E402  (même dossier : une seule façon de comparer les mots)
 
-VERSION = "2"   # 24/12/2026 : la définition s'ouvre aussi au survol de la souris ; une notion peut renvoyer à sa sœur
+VERSION = "3"   # 24/12/2026 : les boutons du relief se lisent aussi là où la page ne nomme pas --btn (v2 : survol, renvoi)
 DEBUT = ("<!-- relief v%s : début — engendré par poser_relief.py (skill mots-en-relief). "
          "Ne pas le modifier dans la page. -->" % VERSION)
 FIN = "<!-- relief : fin -->"
