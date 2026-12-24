@@ -39,7 +39,23 @@
         <text class="t" x="168" y="244" style="text-anchor:middle">mesures, l'une après l'autre →</text>
       </svg>
     </div>
-    <p class="ep-sansjs">Sans le script, les deux journées ne se jouent pas. Journée A : 30, 32, 34, 36, 38, puis 40 % (la pompe s'allume sous 35 et ne reçoit plus d'ordre ensuite). Journée B : 50, 48, 46, 44, 42, puis 40 % (la pompe s'éteint au-dessus de 45 et ne reçoit plus d'ordre ensuite). Écris l'état de la pompe à chaque mesure.</p>
+    <style>
+      #ep-jardin-memoire .ep-sansjs[hidden]{display:none!important}
+      #ep-jardin-memoire .ep-sansjs{font-style:normal;max-width:760px;margin:12px auto;line-height:1.55}
+      #ep-jardin-memoire .ep-sansjs h4{margin:0 0 8px;color:var(--text,#e4eaf5)}
+      #ep-jardin-memoire .repli-defile{overflow-x:auto;margin:8px 0}
+      #ep-jardin-memoire .repli-table{width:100%;border-collapse:collapse;font-size:.95em}
+      #ep-jardin-memoire .repli-table th,#ep-jardin-memoire .repli-table td{padding:7px;border:1px solid var(--border,#64748b);text-align:left;overflow-wrap:anywhere}
+      #ep-jardin-memoire .repli-correction{margin:12px 0 0;padding:9px;border:1px solid var(--border,#64748b);border-radius:8px}
+      #ep-jardin-memoire .repli-correction summary{cursor:pointer;font-weight:700}
+      #act5-memoire:has(#ep-jardin-memoire .ep-sansjs:not([hidden])) > .ep-question-ecrite[data-ep="ep-jardin-memoire"]{display:none!important}
+      #ep-jardin-memoire:has(.ep-sansjs:not([hidden])) .ep-scene{display:none!important}
+      @media print{#ep-jardin-memoire .ep-sansjs h4{color:#000}#ep-jardin-memoire .repli-table th,#ep-jardin-memoire .repli-table td{border-color:#777}}
+    </style>
+    <noscript><style>#s4.seance-panel{display:block!important}#ep-jardin-memoire .ep-scene{display:none!important}#act5-memoire > .ep-question-ecrite[data-ep="ep-jardin-memoire"]{display:none!important}</style></noscript>
+    <div class="ep-sansjs" id="epjm-repli">
+      <h4>📝 Version papier — comparer deux journées</h4><p>Sans le script, utilise les mesures du tableau. Règle : H &lt; 35 % → allumer ; H &gt; 45 % → éteindre ; sinon, garder l’état précédent.</p><p>Pour chaque journée, prévois l’état à 40 %. Puis suis la règle dans l’ordre des six mesures et note l’état de la pompe. Le premier relevé suffit à déterminer son état initial.</p><div class="repli-defile"><table class="repli-table"><caption>Mes deux journées</caption><thead><tr><th scope="col">Mesure</th><th scope="col">A : H (%)</th><th scope="col">A : pompe</th><th scope="col">B : H (%)</th><th scope="col">B : pompe</th></tr></thead><tbody><tr><th scope="row">1</th><td>30</td><td>……</td><td>50</td><td>……</td></tr><tr><th scope="row">2</th><td>32</td><td>……</td><td>48</td><td>……</td></tr><tr><th scope="row">3</th><td>34</td><td>……</td><td>46</td><td>……</td></tr><tr><th scope="row">4</th><td>36</td><td>……</td><td>44</td><td>……</td></tr><tr><th scope="row">5</th><td>38</td><td>……</td><td>42</td><td>……</td></tr><tr><th scope="row">6</th><td>40</td><td>……</td><td>40</td><td>……</td></tr></tbody></table></div><p><b>Justifie :</b> Pourquoi les états à 40 % peuvent-ils différer ? Quelle est la règle à 35 % et à 45 % pile ?</p><details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>Journée A : 30, 32, 34 % imposent allumer ; 36, 38 et 40 % gardent cet état. 40 % : allumée. Journée B : 50, 48, 46 % imposent éteindre ; 44, 42 et 40 % gardent cet état. 40 % : éteinte. Entre 35 et 45 inclus, aucun ordre ne change l’état de la pompe : elle garde l’état précédent. C’est l’hystérésis.</p></details>
+    </div>
     <input type="hidden" id="ep-jardin-memoire-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
   </figure>

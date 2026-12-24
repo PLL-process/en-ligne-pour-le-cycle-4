@@ -48133,3 +48133,49 @@ qui le lance ensemble demande un réseau correct.
 **Après.** Les deux courbes sont conservées. Batteries : lire puis calculer deux instants, distinguer W et Wh, préciser que 0 W après arrêt n'efface pas les Wh cumulés et ne renseigne pas sur la capacité. Rafale : lire les sept instants, repérer ceux qui sont effectivement mesurés à pas de 60 s puis de 10 s et comparer au seuil strict de 90 km/h ; une rafale plus brève pourrait encore passer entre deux mesures. Dans les deux cas, tableau vierge, raisonnement explicite, correction repliée, accès natif sans JavaScript et masquage de l'écrit normal/résultats anticipés seulement au repli. La question et les simulations ordinaires, leurs corrections et les blocs voisins restent inchangés.
 
 **Contrôle.** 8/29 assertions statiques avant, 29/29 sur les sources et 29/29 sur les HTML après. 39 blocs script identiques, aucun média, bloc Mission, ressource commune ni autre séquence modifiés. Le précédent repli de la station nuit reste inchangé. Banc enseignant local sandbox sans scripts pour vérifier le déploiement réel ; aucun test navigateur ou matériel revendiqué avant cette vérification.
+
+### 23/12/2026 — Sentinelle : repli papier du Pont numérique et du trou du lampadaire (T2, n°177 / n°394)
+
+**Avant.** Pont : le dessin statique annonçait que le serveur avait reçu la demande et que la réponse était perdue ; le repli répétait le résultat. Trou : la planche était incomplète sans JS (les couches de la pièce 2 sont générées par le moteur), les compteurs annonçaient les copeaux et les couches.
+
+**Après.** Pont : le plan et ses tables restent visibles ; états finaux et résultat du paquet masqués au seul repli. L'élève trace séparément l'aller et le retour, applique la règle du routeur, explique le délai dépassé avec la mesure au serveur ou l'Event List. Trou : deux planches vectorielles originales et accessibles représentent début, mi-parcours et fin, y compris quatre puis huit couches ; l'élève classe le procédé à partir des indices, choisit une preuve. Dans les deux cas, tableau vierge, correction repliée, accès natif directement au repli et question interactive masquée seulement quand le repli est visible. Les scènes interactives, voix, films réservés, questions et autres blocs restent inchangés.
+
+**Contrôle.** 7/30 assertions statiques avant, 30/30 sources et 30/30 HTML après ; tous les scripts sont intacts. Nouveau banc enseignant sandbox sur les deux pages réelles, à vérifier après publication. Aucun média, bloc Mission, moteur commun, QCM ou autre séquence modifié.
+
+### 23/12/2026 — Sentinelle : comparer les attentes de Hangzhou sans script (T1, n°177 / n°394)
+
+**Avant.** L'écran statique présentait les deux vélos retirés, les chronomètres et le résultat de comparaison ; la consigne de repli livrait intégralement la conclusion.
+
+**Après.** Le repli est un relevé fictif, clairement distingué de l'expérience réelle en temps mesuré : six observations (trois par borne), deux durées à calculer, tableau de comparaison des informations, verbatim V12 de Feng au point d'usage et proposition d'exigence argumentée. La correction est repliée ; la scène et l'écrit normal sont masqués uniquement lors du repli, accessible directement sans JS. Le chronomètre réel et ses refus de retrait anticipé, les questions, aides, voix validée #1548 et le film Claude #1554 restent inchangés.
+
+**Contrôle.** 3/15 assertions statiques avant, 15/15 source et 15/15 HTML après ; tous les scripts, voix et blocs hors repli à l'identique, sauf lien natif sans JS. Banc sandbox pour vérification réelle après déploiement. Aucun média, composant commun ou bloc Mission modifié.
+
+### 23/12/2026 — Sentinelle : cinq replis papier pour comparer, mesurer et raisonner (T3, n°177 / n°394)
+
+**Avant.** L'hystérésis n'avait pas de courbes sans JS ; le texte donnait le résultat. Les photos de la pince, de l'écho et de la casquette, ainsi que les rappels des questions, révélaient des constats avant de les déduire. Le test à 15 cm pouvait être reconstruit avec son code mais sans tableau autonome ni correction séparée.
+
+**Après.** Jardin : six mesures de deux journées et maintien d'état, y compris à 35 et 45 % pile. Pince : lecture saturée du capteur et prévision des trois configurations, barrer les forces hypothétiques après arrêt, garde de saturation avant décision dans le modèle uniquement. mBot : trajet aller-retour et deux seuils (même mesure), puis tests à 14, 15 et 16 cm avec le code au point d'usage et distinction stricte/inclusive. Casquette : deux cordons à la même échelle, calcul du recouvrement, trois configurations, conséquence des supports ; le modèle à deux angles ne prouve pas une limite universelle de 45°. Chaque repli possède une consigne papier, des cases vierges, une justification, un corrigé replié et un lien natif sans JS ; les états finaux et écrits interactifs sont masqués uniquement lors du repli.
+
+**Contrôle.** 17/75 statique avant, 75/75 sur les sources et 75/75 sur les trois HTML après. 71 scripts identiques, voix, films de Claude, scènes et questions ordinaires, QCM et autres blocs préservés (hors seuls liens natifs sans JS). Nouveau banc enseignant sandbox pour les cinq activités, à vérifier après déploiement. Aucun média, composant commun ou bloc Mission modifié.
+
+### 23/12/2026 — Sentinelle : deux préparations sans script pour les gestes CAO (T3, n°81 / n°394)
+
+**Avant.** Dans le TP du dé, le SVG superposait les groupes face et coupe quand JavaScript était absent. Dans le TP du socle, le dessin principal montrait la zone commune, mais la loupe affichait « aucun jeu » tandis qu'une cote pointait vers une paroi déjà collée au dé.
+
+**Après.** Repli CAO du dé : deux vues distinctes à la même échelle (face seule, puis coupe ouverte dans un détail natif après prévision), avec des alternatives accessibles adaptées. Socle : vue neutre de la zone commune en coupe, sans loupe incohérente, préparation du choix outil/cible et du jeu, repère de vérification distinct. L'élève réalise toujours le vrai geste dans Onshape ; aucune question écrite artificielle introduite, conformément au n°81. La préparation seule ne nécessite pas JavaScript, l'utilisation du logiciel Onshape exige Internet.
+
+**Contrôle.** 9/27 statique avant, 27/27 sources et 27/27 HTML après ; sources .ep reposées à l'identique du nouveau fragment dans les deux TP. Les scripts, éléments de film de Claude, voix, ressources et instructions logicielles restent strictement inchangés hors fragments. Banc enseignant sandbox pour les deux TP réels, à vérifier après déploiement. Aucun média, composant commun ou bloc Mission modifié.
+
+### 23/12/2026 — Sentinelle : dernier contrôle visuel des cotes du dé (T3)
+
+La vérification réelle du repli CAO a montré une seule pointe de flèche à l'extrémité de chacun des deux diamètres, parce que les deux segments étaient dans un même chemin SVG. Séparation en deux chemins indépendants avec marqueur début et fin chacun, dans le SVG interactif et sa vue papier. Deux assertions dédiées passent sur la source et la pose HTML (14/16 avant, 16/16 après). Dimensions, profondeur, mise en page, texte, scripts et films inchangés.
+
+### 23/12/2026 — Sentinelle : studio documentaire pédagogique en sept skills (décision validée par Pascal)
+
+**Décision à 20 h 04.** Pascal a validé la fusion du meilleur des deux architectures proposées : showrunner, preuves scientifiques, scénario, réalisation visuelle, postproduction, didactique cycle 4, audit indépendant. Zéro erreur scientifique majeure, même si le score total dépasse 85/100. Ce dispositif complète le socle, notamment la n°397 ; aucune nouvelle règle d'or numérotée, aucun changement des règles existantes ou de leur registre.
+
+**Sept dossiers nouveaux dans .claude/skills/** : studio-doc-showrunner (G0 à G5, routage, contrat de passation), studio-doc-preuves (registre des affirmations et sources), studio-doc-scenario (script minuté et causalité), studio-doc-visuel (storyboard, invariants, prototype), studio-doc-postproduction (écoute, sous-titres, droits, publication et erratum), studio-doc-didactique-cycle4 (prédire, manipuler, vérifier, transférer, inclusion), studio-doc-audit (relecture indépendante et verrou mécanique). Ils renvoient à bible-cinema, film-3d-comment-ca-marche, film-reperes-touchables, licences-medias-education et aux skills du site sans les remplacer. Les prises Nicolas et Victoria et la seconde de silence après la phrase restent les références approuvées ; ne modifier ni films/voix réservés à Claude ni moteurs, ni dépenser de nouveaux crédits sans aval explicite.
+
+**Livrables/qualité.** G0 question centrale ; G1 preuves ; G2 scénario et parcours ; G3 storyboard/prototype ; G4 audit et contrôle réel ; G5 publication autorisée et erratum. La note scientifique reste ≥30/35, total ≥85/100 et défauts bloquants/majeurs résolus avec preuve ; le score ne permet jamais une dispense. Schéma JSON et script gate_check.py de contrôle local (aucune publication automatique). Le script vérifie les champs et seuils, pas la vérité des sources ni la réalisation des tests ; une relecture indépendante demeure nécessaire.
+
+**Banc vérifié.** 7/7 validateurs de format Agent Skills ; noms, routage des six spécialistes, portes G0–G5, références locales et exemple JSON vérifiés. 21 tests unitaires du verrou avec cas fictifs ; deux cas rouges corrigés (dérogation à une erreur scientifique majeure ou droit bloquant par statut NON_PERTINENT). Le rapport fictif conforme passe, les cas scientifiques majeurs, droits, preuves manquantes, voix/credits non approuvés et réserves bloquent. Aucun film produit ni audit réel de film revendiqué ; aucune séquence, voix, média, source de film, moteur ou skill préexistant modifié. PR transversale pour fusion manuelle conformément à la n°5.
