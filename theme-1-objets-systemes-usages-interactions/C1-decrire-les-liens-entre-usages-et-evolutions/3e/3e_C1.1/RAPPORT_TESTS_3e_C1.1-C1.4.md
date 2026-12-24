@@ -122,3 +122,12 @@ avant et après, vérifiée par `_outils/relief/proposer_relief.py`).
   de script ; 390 px de large.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+### 24/12/2026, suite — « innovation de rupture », mot à retenir (demande de Pascal)
+
+Pascal, 24/12 : « "innovation de rupture" devrait faire l'objet d'un traitement particulier car c'est un mot à retenir ».
+C'est le mot du programme (3e_C1.1). Il est maintenant une notion à deux endroits : la capsule « 🎒 Je révise en
+3 minutes » (codé ce jour) et l'encadré « À retenir » de l'activité 1 (« rupture », mot caché, qui s'ouvre sur la même
+définition). Non fait, à décider : le coder aussi dans l'encadré « Quatre mots », où il est défini (le contrôle refuse
+la même notion deux fois dans un écran), et dans la carte « Avant de commencer » (posée par un outil).
+`controle_relief.py --strict` : 25 reliefs, aucun écart ; la batterie rejouée donne les mêmes résultats ; banc du lot 54 / 54.
