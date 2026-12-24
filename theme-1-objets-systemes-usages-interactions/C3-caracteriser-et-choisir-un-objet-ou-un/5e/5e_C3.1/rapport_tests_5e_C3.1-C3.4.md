@@ -119,3 +119,12 @@ Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
 - `python3 tests_5e_C3.1-C3.4_shanghai.py` : **37 / 37** ; `node tests_regle_311_5e_C3.1.mjs` : **27 / 27**.
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — Les mots en relief, séquence et synthèse élève (n°398, en essai)
+
+- `python3 tests_mots_en_relief_5e_C3.1.py --pose` : **37 / 37** (390 px au doigt, 1 280 px à la souris ; page complète et mode mission ; clavier ; impression). Sans `--pose`, 33 / 33.
+- `controle_relief.py --strict` : aucun écart. Aucun mot du texte n'a changé, pas une page A4 de plus.
+- Les autres suites, comme avant : 37 / 37, 35 / 35, 27 / 27, 24 / 24.
+- Le choix des mots, écran par écran : `_generation/relief/choix_des_mots.md`.
+
+Non exécuté : un vrai téléphone, Firefox, Safari, un lecteur d'écran ; l'essai en classe.

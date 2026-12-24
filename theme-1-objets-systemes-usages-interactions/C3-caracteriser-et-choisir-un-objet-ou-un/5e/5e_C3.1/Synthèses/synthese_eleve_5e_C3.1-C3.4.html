@@ -6,7 +6,7 @@
 <title>Synthèse élève — Shanghai : quel véhicule pour le dernier kilomètre ? (5e_C3.1 à C3.4)</title>
 <style>
   :root{--bg:#050f24;--panel:#0d2347;--panel2:#0a1b3d;--border:#274a8a;--title:#81aaff;--sub:#9bbefc;--head:#c68ef2;
-        --text:#e4eaf5;--hl:#61dafb;--ok:#81fba1;--warn:#ffd66b;--err:#ff7b88;--ene:#ffb454}
+        --text:#e4eaf5;--hl:#61dafb;--ok:#81fba1;--warn:#ffd66b;--err:#ff7b88;--ene:#ffb454;--btn:#1d4e89;--input-bg:#173666}
   *{box-sizing:border-box}
   body{background:var(--bg);color:var(--text);margin:0;padding:14px 18px 40px;line-height:1.5;font-size:.95em;
        font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif}
@@ -1766,6 +1766,345 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<!-- relief v1 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
+<style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,Canvas) !important;background: var(--text,CanvasText) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,Canvas);color: var(--text,CanvasText);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,ButtonFace);color: var(--text,ButtonText);font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,ButtonFace);color: var(--text,ButtonText);font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,Field);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
+<script>
+/*! relief.js — les mots en relief (skill mots-en-relief). SOURCE UNIQUE : posée dans les pages par
+   poser_relief.py, entre deux marqueurs. Ne pas la modifier dans une page.
+
+   Ce que fait ce script, et rien d'autre :
+     1. une notion (data-relief="n" avec data-def) se touche ou s'ouvre au clavier : sa définition s'affiche près du mot ;
+     2. un emplacement [data-relief-legende] reçoit la légende des formes que la page emploie ;
+     3. une zone [data-relief-cache] reçoit le bouton « Cacher les mots à retenir » (les notions deviennent des trous
+        que l'élève retrouve, puis touche pour vérifier).
+   Sans ce script, la page reste entière : les formes sont posées par la feuille de style seule.
+   Aucun réseau, aucun stockage, aucune dépendance ; fonctionne hors ligne et en file://. */
+(function () {
+  "use strict";
+  if (window.Relief) return;
+
+  var doc = document;
+  var NOTION = '[data-relief="n"]';
+  var NOTION_DEFINIE = '[data-relief="n"][data-def]';
+  var COMMANDES = "a[href],button,label,summary,select,option,textarea,input";
+  var LEGENDE = [
+    ["n", "mot à retenir", "touche-le : sa définition s’ouvre"],
+    ["l", "donc", "un mot qui relie deux idées"],
+    ["v", "n’est pas", "attention, piège"],
+    ["c", "Compare", "ce que tu dois faire"]
+  ];
+  var fiche = null, parties = null, ouvertPar = null, popover = false, audio = null, attente = 0;
+
+  function zoneEteinte(el) {
+    var z = el.closest("[data-relief-zone]");
+    return !!z && z.getAttribute("data-relief-zone") === "aucun";
+  }
+  function dansUneCommande(el) {
+    var c = el.parentElement && el.parentElement.closest(COMMANDES);
+    return !!c;
+  }
+  function estNatif(el) {
+    return el.tagName === "A" || el.tagName === "BUTTON";
+  }
+  function rendreTouchable(el) {
+    if (el.hasAttribute("data-relief-pret")) return;
+    el.setAttribute("data-relief-pret", "");
+    if (estNatif(el)) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+  }
+
+  /* ---------- 1. La définition au toucher ---------- */
+
+  function preparer(racine) {
+    var liste = racine.querySelectorAll ? racine.querySelectorAll(NOTION_DEFINIE) : [];
+    for (var i = 0; i < liste.length; i++) {
+      var el = liste[i];
+      if (el.hasAttribute("data-relief-pret") || zoneEteinte(el) || dansUneCommande(el)) continue;
+      rendreTouchable(el);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function creer(nom, classe, texte) {
+    var el = doc.createElement(nom);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    return el;
+  }
+
+  function creerFiche() {
+    fiche = creer("div", "relief-fiche");
+    fiche.id = "relief-fiche";
+    fiche.setAttribute("role", "dialog");
+    fiche.setAttribute("tabindex", "-1");
+    parties = {
+      mot: creer("strong", "relief-fiche-mot"),
+      def: creer("p", "relief-fiche-def"),
+      ex: creer("p", "relief-fiche-ex"),
+      ecouter: creer("button", "relief-fiche-ecouter", "🔊 Écouter"),
+      fermer: creer("button", "relief-fiche-fermer", "✕")
+    };
+    parties.ecouter.type = "button";
+    parties.fermer.type = "button";
+    parties.fermer.setAttribute("aria-label", "Fermer la définition");
+    fiche.appendChild(parties.mot);
+    fiche.appendChild(parties.def);
+    fiche.appendChild(parties.ex);
+    fiche.appendChild(parties.ecouter);
+    fiche.appendChild(parties.fermer);
+    /* popover « manual » : la fiche passe au-dessus des barres fixes (mode mission), et c'est ce script qui décide
+       quand elle se ferme — un second toucher sur le même mot la referme au lieu de la rouvrir. */
+    popover = typeof fiche.showPopover === "function";
+    if (popover) fiche.setAttribute("popover", "manual");
+    parties.ecouter.addEventListener("click", ecouter);
+  }
+
+  function remplir(el) {
+    var mot = el.getAttribute("data-terme") || el.textContent.replace(/\s+/g, " ").trim();
+    var ex = el.getAttribute("data-ex");
+    var son = el.getAttribute("data-audio");
+    parties.mot.textContent = mot;
+    parties.def.textContent = el.getAttribute("data-def");
+    parties.ex.textContent = "";
+    parties.ex.hidden = !ex;
+    if (ex) {
+      parties.ex.appendChild(creer("b", "", "Exemple : "));
+      parties.ex.appendChild(doc.createTextNode(ex));
+    }
+    parties.ecouter.hidden = !son;
+    parties.ecouter.setAttribute("data-src", son || "");
+    fiche.setAttribute("aria-label", "Définition : " + mot);
+  }
+
+  function ecouter() {
+    var src = parties.ecouter.getAttribute("data-src");
+    if (!src) return;
+    if (audio) { audio.pause(); audio = null; }
+    try {
+      audio = new Audio(src);
+      audio.addEventListener("error", function () { parties.ecouter.hidden = true; });
+      var lecture = audio.play();
+      if (lecture && lecture.catch) lecture.catch(function () { parties.ecouter.hidden = true; });
+    } catch (e) { parties.ecouter.hidden = true; }
+  }
+
+  function placer() {
+    attente = 0;
+    if (!ouvertPar || !fiche) return;
+    var r = ouvertPar.getBoundingClientRect();
+    var largeur = doc.documentElement.clientWidth, hauteur = window.innerHeight, marge = 8;
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > hauteur) { fermer(false); return; }
+    var fw = fiche.offsetWidth, fh = fiche.offsetHeight;
+    var x = Math.max(marge, Math.min(r.left, largeur - fw - marge));
+    var dessous = r.bottom + marge, dessus = r.top - fh - marge;
+    var y = (dessous + fh <= hauteur - marge || dessus < marge) ? dessous : dessus;
+    y = Math.max(marge, Math.min(y, hauteur - fh - marge));
+    fiche.style.left = Math.round(x) + "px";
+    fiche.style.top = Math.round(y) + "px";
+  }
+  function replacer() {
+    if (ouvertPar && !attente) attente = window.requestAnimationFrame(placer);
+  }
+
+  function ouvrir(el, auClavier) {
+    if (!fiche) creerFiche();
+    if (ouvertPar) fermer(false);
+    remplir(el);
+    /* dans un <dialog> ouvert en modal, le reste de la page est inerte : la fiche loge dans le dialogue */
+    var hote = el.closest("dialog[open]") || doc.body;
+    if (fiche.parentNode !== hote) hote.appendChild(fiche);
+    ouvertPar = el;
+    el.setAttribute("aria-expanded", "true");
+    el.setAttribute("aria-controls", fiche.id);
+    fiche.classList.add("relief-ouverte");
+    if (popover) {
+      try { fiche.showPopover(); } catch (e) { popover = false; fiche.removeAttribute("popover"); }
+    }
+    placer();
+    if (auClavier) fiche.focus({ preventScroll: true });
+  }
+
+  function fermer(rendreLeFocus) {
+    if (!ouvertPar) return;
+    var el = ouvertPar;
+    ouvertPar = null;
+    el.setAttribute("aria-expanded", "false");
+    if (audio) { audio.pause(); audio = null; }
+    fiche.classList.remove("relief-ouverte");
+    if (popover) { try { fiche.hidePopover(); } catch (e) { /* déjà fermée */ } }
+    if (rendreLeFocus && el.focus) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- 2. La légende ---------- */
+
+  function poserLegendes(racine) {
+    var places = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-legende]:not([data-relief-pret])") : [];
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      place.setAttribute("data-relief-pret", "");
+      var volet = creer("details", "relief-legende");
+      if (place.getAttribute("data-relief-legende") === "ouverte") volet.open = true;
+      volet.appendChild(creer("summary", "", "🔎 Les mots en relief"));
+      var liste = creer("ul");
+      for (var j = 0; j < LEGENDE.length; j++) {
+        var code = LEGENDE[j][0];
+        if (!doc.querySelector('[data-relief="' + code + '"]')) continue;
+        var ligne = creer("li");
+        var exemple = creer("span", "", LEGENDE[j][1]);
+        exemple.setAttribute("data-relief", code);
+        ligne.appendChild(exemple);
+        ligne.appendChild(creer("span", "", LEGENDE[j][2]));
+        liste.appendChild(ligne);
+      }
+      if (!liste.children.length) continue;
+      volet.appendChild(liste);
+      place.appendChild(volet);
+    }
+  }
+
+  /* ---------- 3. Les mots cachés ---------- */
+
+  function notionsDe(zone) {
+    return zone.querySelectorAll(NOTION);
+  }
+  function estCachee(el) {
+    return !!el.closest(".relief-masque") && !el.classList.contains("relief-revele");
+  }
+  function compter(zone) {
+    var mots = notionsDe(zone), trouves = 0;
+    for (var i = 0; i < mots.length; i++) if (mots[i].classList.contains("relief-revele")) trouves++;
+    var compte = zone.reliefBarre.querySelector(".relief-cache-compte");
+    if (!zone.classList.contains("relief-masque")) compte.textContent = "";
+    else if (trouves === mots.length) compte.textContent = "Tous les mots sont retrouvés : " + trouves + " sur " + mots.length + ".";
+    else compte.textContent = trouves + (trouves > 1 ? " mots retrouvés" : " mot retrouvé") + " sur " + mots.length;
+  }
+  function liberer(el) {
+    el.removeAttribute("aria-label");
+    if (el.hasAttribute("data-relief-prete")) {
+      el.removeAttribute("data-relief-prete");
+      el.removeAttribute("data-relief-pret");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("role");
+      if (el.hasAttribute("data-def") && el.parentNode) preparer(el.parentNode);
+    }
+  }
+  function basculer(zone) {
+    var cacher = !zone.classList.contains("relief-masque");
+    var mots = notionsDe(zone), barre = zone.reliefBarre;
+    if (ouvertPar) fermer(false);
+    zone.classList.toggle("relief-masque", cacher);
+    for (var i = 0; i < mots.length; i++) {
+      var el = mots[i];
+      el.classList.remove("relief-revele");
+      if (cacher) {
+        if (!el.hasAttribute("data-relief-pret") && !dansUneCommande(el)) {
+          rendreTouchable(el);
+          el.setAttribute("data-relief-prete", "");
+        }
+        el.setAttribute("aria-label", "mot caché");
+      } else liberer(el);
+    }
+    var bouton = barre.querySelector(".relief-cache-bouton");
+    bouton.textContent = cacher ? "👁 Montrer tous les mots" : "🙈 Cacher les mots à retenir";
+    bouton.setAttribute("aria-pressed", cacher ? "true" : "false");
+    barre.querySelector(".relief-cache-aide").hidden = !cacher;
+    compter(zone);
+  }
+  function reveler(el) {
+    var zone = el.closest(".relief-masque");
+    el.classList.add("relief-revele");
+    liberer(el);
+    if (zone && zone.reliefBarre) compter(zone);
+  }
+  function poserCaches(racine) {
+    var zones = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-cache]:not([data-relief-pret])") : [];
+    for (var i = 0; i < zones.length; i++) {
+      var zone = zones[i];
+      if (!notionsDe(zone).length || zoneEteinte(zone) || !zone.parentNode) continue;
+      zone.setAttribute("data-relief-pret", "");
+      var barre = creer("div", "relief-cache-barre");
+      var bouton = creer("button", "relief-cache-bouton", "🙈 Cacher les mots à retenir");
+      bouton.type = "button";
+      bouton.setAttribute("aria-pressed", "false");
+      var compte = creer("span", "relief-cache-compte");
+      compte.setAttribute("aria-live", "polite");
+      var aide = creer("p", "relief-cache-aide",
+        "Retrouve chaque mot dans ta tête, ou écris-le sur une feuille de brouillon. Puis touche le trou pour vérifier.");
+      aide.hidden = true;
+      barre.appendChild(bouton);
+      barre.appendChild(compte);
+      barre.appendChild(aide);
+      zone.parentNode.insertBefore(barre, zone);
+      zone.reliefBarre = barre;
+      bouton.addEventListener("click", basculer.bind(null, zone));
+    }
+  }
+
+  /* ---------- Écoutes : une seule de chaque, pour toute la page (un écran recopié par le mode mission marche aussi) ---------- */
+
+  doc.addEventListener("click", function (e) {
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    var notion = cible.closest(NOTION);
+    if (notion && estCachee(notion)) { e.preventDefault(); reveler(notion); return; }
+    if (fiche && fiche.contains(cible)) {
+      if (cible.closest(".relief-fiche-fermer")) fermer(true);
+      return;
+    }
+    if (notion && notion.hasAttribute("data-def") && notion.hasAttribute("data-relief-pret") && !zoneEteinte(notion)) {
+      e.preventDefault(); /* un lien vers le lexique reste le repli sans script ; avec le script, la fiche suffit */
+      if (ouvertPar === notion) fermer(false); else ouvrir(notion, false);
+      return;
+    }
+    if (ouvertPar) fermer(false);
+  });
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ouvertPar) { fermer(true); return; }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var cible = e.target;
+    if (!cible || !cible.matches || !cible.matches(NOTION) || estNatif(cible)) return;
+    if (estCachee(cible)) { e.preventDefault(); reveler(cible); return; }
+    if (!cible.hasAttribute("data-def") || !cible.hasAttribute("data-relief-pret")) return;
+    e.preventDefault();
+    if (ouvertPar === cible) fermer(true); else ouvrir(cible, true);
+  });
+
+  window.addEventListener("scroll", replacer, true);
+  window.addEventListener("resize", replacer);
+
+  function appliquer(racine) {
+    racine = racine || doc;
+    preparer(racine);
+    poserLegendes(racine);
+    poserCaches(racine);
+  }
+
+  function demarrer() {
+    appliquer(doc);
+    /* ce qu'un autre script ajoute plus tard (écran de mission recopié, correction dépliée) est préparé à son tour */
+    if (window.MutationObserver && doc.body) {
+      new MutationObserver(function (lots) {
+        for (var i = 0; i < lots.length; i++) {
+          var ajouts = lots[i].addedNodes;
+          for (var j = 0; j < ajouts.length; j++) {
+            var noeud = ajouts[j];
+            if (noeud.nodeType !== 1 || noeud === fiche || (fiche && fiche.contains(noeud))) continue;
+            if (noeud.matches && noeud.matches(NOTION_DEFINIE)) preparer(noeud.parentNode || doc);
+            appliquer(noeud);
+          }
+        }
+      }).observe(doc.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.Relief = { version: "1", appliquer: appliquer, fermer: function () { fermer(false); } };
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+})();
+</script>
+<!-- relief : fin -->
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../../index.html">⌂ Accueil</a><a href="../sequence_5e_C3.1-C3.4_shanghai.html">← Séquence</a></nav>
@@ -1775,6 +2114,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <p class="pb">Caractériser, mesurer, comparer : choisir la solution qui répond au besoin.</p>
 <div class="badges ligne-comp"><span class="badge niveau">Niveau 5e</span> <span title="Programme 2024 — 5e_C3.1 : Repérer pour un objet ou système technique les matériaux, les sources et les formes d’énergies, le traitement de l’information." class="badge code">5e_C3.1</span> <span title="Programme 2024 — 5e_C3.2 : Identifier les étapes du cycle de vie d’un objet ou système technique influencées par les choix de matériaux et d’énergie." class="badge code">5e_C3.2</span> <span title="Programme 2024 — 5e_C3.3 : Choisir un objet ou système technique parmi plusieurs propositions en vue de répondre à un besoin." class="badge code">5e_C3.3</span> <span title="Programme 2024 — 5e_C3.4 : Mesurer et comparer une performance d’un objet ou système technique à partir d’un protocole fourni." class="badge code">5e_C3.4</span></div>
 <div class="toolbar"><button class="btn" onclick="window.print()">🖨 Imprimer (2 pages A4)</button></div>
+<div data-relief-legende></div>
 
 <!-- ══ La carte « Ce que je dois retenir » (règle d'or n°316) ══ -->
 <section class="carte" aria-labelledby="carte-titre">
@@ -1809,7 +2149,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </section>
 
 <!-- ══ 1 ══ -->
-<div class="bloc savoir">
+<section class="bloc savoir" aria-labelledby="partie-1">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-1" style="margin-top:0">1. Comment décrire un objet technique&nbsp;?</h2>
   <p>À Shanghai, trois véhicules à batterie peuvent livrer les colis. Voici le vélo-cargo S1, entrée par entrée&nbsp;:</p>
@@ -1820,18 +2160,19 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   </div>
   <p>Le plus lourd consomme le plus&nbsp;: 165&nbsp;Wh (wattheures) par kilomètre pour la fourgonnette de 1&nbsp;350&nbsp;kg.
   Le vélo-cargo de 48&nbsp;kg en consomme 18.</p>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: un objet technique se décrit par ses <b class="mat">matériaux</b>, son
-  <b class="ene">énergie</b> et le traitement de l'<b class="inf">information</b>. La <b>source</b> dit d'où vient l'énergie&nbsp;;
-  la <b>forme</b> dit sous quel aspect elle circule.</p>
+  <p class="retenir" data-relief-cache>🧠 <b>À retenir</b>&nbsp;: un objet technique se décrit par ses <span class="mat">matériaux</span>, son
+  <span class="ene">énergie</span> et le traitement de l'<span class="inf">information</span>.
+  <br>La <b data-relief="n" data-terme="source d'énergie" data-def="D&#x27;où vient l&#x27;énergie." data-ex="une batterie, un panneau solaire.">source</b> dit d'où vient l'énergie&nbsp;;
+  la <b data-relief="n" data-terme="forme d'énergie" data-def="L&#x27;aspect sous lequel l&#x27;énergie circule." data-ex="électrique, cinétique (celle du mouvement).">forme</b> dit sous quel aspect elle circule.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: répondre «&nbsp;batterie&nbsp;» quand on demande la forme. La batterie est la
   source&nbsp;; «&nbsp;électrique&nbsp;» est la forme.</p>
-  <p>📝 <b>Cinétique ou mécanique&nbsp;?</b> Moteur → <b>cinétique</b>&nbsp;: il en sort un mouvement.<br>
-  Vérin → <b>mécanique</b>&nbsp;: il pousse ou soulève une charge, donc mouvement + hauteur.<br>
+  <p>📝 <b>Cinétique ou mécanique&nbsp;?</b> Moteur → cinétique&nbsp;: il en sort un mouvement.<br>
+  Vérin → mécanique&nbsp;: il pousse ou soulève une charge, donc mouvement + hauteur.<br>
   Énergie mécanique = cinétique + potentielle (la hauteur)&nbsp;: les deux mots se disent.</p>
-</div>
+</section>
 
 <!-- ══ 2 ══ -->
-<div class="bloc savoir">
+<section class="bloc savoir" aria-labelledby="partie-2">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-2" style="margin-top:0">2. Où nos choix pèsent-ils dans la vie d'un véhicule&nbsp;?</h2>
   <p>Le cycle de vie du vélo-cargo compte cinq étapes. Trois données du tableau en touchent trois, bordées de vert&nbsp;:</p>
@@ -1842,33 +2183,35 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div class="ok"><b>4. Utilisation</b>18&nbsp;Wh (wattheures) par kilomètre, chaque jour, pendant 8&nbsp;ans.</div>
     <div class="ok"><b>5. Fin de vie</b>Réparable à 8 sur 10&nbsp;: la fin de vie recule.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: le <b>cycle de vie</b> va de l'<b>extraction</b> de la matière à la
-  <b>fin de vie</b>. Sur un véhicule lourd qui roule des années, c'est l'<b>utilisation</b> qui pèse le plus.
-  Sur un objet léger, comme un vélo électrique, c'est souvent la <b>fabrication</b>.</p>
-  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire au «&nbsp;zéro émission&nbsp;». Il ne vaut que pendant l'utilisation&nbsp;:
+  <p class="retenir" data-relief-cache>🧠 <b>À retenir</b>&nbsp;: le <b data-relief="n" data-def="Les étapes d&#x27;un objet, de l&#x27;extraction à la fin de vie.">cycle de vie</b> va de l'extraction de la matière à la
+  fin de vie.
+  <br>Sur un véhicule lourd qui roule des années, c'est l'<b data-relief="n" data-def="Tout le temps où l&#x27;objet sert.">utilisation</b> qui pèse le plus.
+  <br>Sur un objet léger, comme un vélo électrique, c'est souvent la <b data-relief="n" data-def="La matière devient des pièces, puis un objet, dans une usine.">fabrication</b>.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire au «&nbsp;zéro émission&nbsp;». Il <strong data-relief="v">ne vaut que</strong> pendant l'utilisation&nbsp;:
   extraire la matière et fabriquer la batterie ont un coût.</p>
-</div>
+</section>
 
 <!-- ══ 3 ══ -->
-<div class="bloc faire">
+<section class="bloc faire" aria-labelledby="partie-3">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-3" style="margin-top:0">3. Comment mesurer pour pouvoir comparer&nbsp;?</h2>
   <p>Le protocole fourni mesure la distance de freinage des trois véhicules. Il garde tout identique, sauf le véhicule&nbsp;:</p>
   <div class="chaine">
     <div><b>La même charge</b>Changer la charge, c'est changer deux choses à la fois.</div>
-    <div><b>Le même sol sec</b>Sinon, tu compares le sol, pas les véhicules.</div>
+    <div><b>Le même sol sec</b><span data-relief="l">Sinon</span>, tu compares le sol, pas les véhicules.</div>
     <div><b>La même vitesse</b>15&nbsp;km/h au départ, pour tous.</div>
     <div><b>Trois essais</b>Une mesure seule peut être ratée&nbsp;: tu gardes la moyenne.</div>
   </div>
   <p>Le robot de 95&nbsp;kg s'arrête en 1,6&nbsp;m&nbsp;; la fourgonnette de 1&nbsp;350&nbsp;kg, en 5,8&nbsp;m.</p>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: un <b>protocole</b> fixe les <b>conditions</b> avant de mesurer&nbsp;: entre deux
-  essais, la seule différence est celle que tu mesures. Tu fais <b>trois essais</b> et tu gardes la <b>moyenne</b>.</p>
+  <p class="retenir" data-relief-cache>🧠 <b>À retenir</b>&nbsp;: un <b data-relief="n" data-def="La suite précise des gestes pour mesurer, toujours de la même façon.">protocole</b> fixe les <b data-relief="n" data-def="Ce qui entoure un essai et peut changer son résultat." data-terme="conditions de mesure" data-ex="la charge, le sol, la vitesse de départ.">conditions</b> avant de mesurer&nbsp;: entre deux
+  essais, la seule différence est celle que tu mesures.
+  <br>Tu fais trois essais et tu gardes la <b data-relief="n" data-def="Le total des essais divisé par leur nombre.">moyenne</b>.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: dire que la masse explique l'écart. Les freins et les pneus changent aussi&nbsp;:
-  deux colonnes qui varient ensemble ne prouvent pas une cause.</p>
-</div>
+  deux colonnes qui varient ensemble <strong data-relief="v">ne prouvent pas</strong> une cause.</p>
+</section>
 
 <!-- ══ 4 ══ -->
-<div class="bloc savoir">
+<section class="bloc savoir" aria-labelledby="partie-4">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-4" style="margin-top:0">4. Comment choisir le bon véhicule&nbsp;?</h2>
   <p>Le cahier des charges du centre logistique pose quatre exigences&nbsp;:</p>
@@ -1883,14 +2226,14 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div class="ko"><b>Fourgonnette ✘</b>Ruelles&nbsp;: 2 sur 5. Elle porte pourtant 650&nbsp;kg.</div>
     <div class="ko"><b>Robot ✘</b>Pluie&nbsp;: 2 sur 5. Il est pourtant parfait dans les ruelles.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: tu écris le <b>cahier des charges</b> avant de choisir. Une <b>exigence</b>
-  est remplie ou non&nbsp;: un véhicule qui en rate <b>une seule</b> est écarté.</p>
+  <p class="retenir" data-relief-cache>🧠 <b>À retenir</b>&nbsp;: tu écris le <b data-relief="n" data-def="La liste des exigences que la solution doit remplir.">cahier des charges</b> avant de choisir. Une <b data-relief="n" data-def="Ce qu&#x27;il faut atteindre, avec son seuil : au moins 80 kg.">exigence</b>
+  est remplie ou non&nbsp;: un véhicule qui en rate <strong data-relief="v">une seule</strong> est écarté.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: écarter le cas pile sur le seuil. «&nbsp;Au moins 3&nbsp;» accepte 3&nbsp;: le
   vélo-cargo passe.</p>
-</div>
+</section>
 
 <!-- ══ 5 ══ -->
-<div class="bloc savoir">
+<section class="bloc savoir" aria-labelledby="partie-5">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-5" style="margin-top:0">5. La bonne solution est-elle la même pour tout le monde&nbsp;?</h2>
   <p>Le centre change de besoin. La réponse change avec lui&nbsp;:</p>
@@ -1899,11 +2242,11 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><b>400&nbsp;kg sur 150&nbsp;km, hors du centre</b>La fourgonnette&nbsp;: elle seule porte 650&nbsp;kg et roule 210&nbsp;km.</div>
     <div><b>Le même service en Martinique</b>Pluie, sel, relief&nbsp;: tu revois d'abord le cahier des charges.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: une solution n'est jamais bonne <b>dans l'absolu</b>&nbsp;: elle est bonne
-  <b>pour un besoin</b>. Une bonne recommandation dit aussi sa <b>limite</b>.</p>
+  <p class="retenir" data-relief-cache>🧠 <b>À retenir</b>&nbsp;: une solution <strong data-relief="v">n'est jamais bonne</strong> dans l'absolu&nbsp;: elle est bonne
+  pour un <b data-relief="n" data-def="Ce qui manque à quelqu&#x27;un, ou ce qui lui est nécessaire. C&#x27;est le point de départ de tout objet technique : on fabrique ou on choisit un objet parce que quelqu&#x27;un en a besoin.">besoin</b>. Une bonne recommandation dit aussi sa <b data-relief="n" data-def="Le cas où la solution choisie ne convient pas.">limite</b>.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: chercher «&nbsp;la meilleure solution&nbsp;» avant d'avoir écrit le besoin.
   Sans cahier des charges, «&nbsp;meilleure&nbsp;» ne veut rien dire.</p>
-</div>
+</section>
 
 <!-- ══ Les mots ══ -->
 <div class="bloc mots">

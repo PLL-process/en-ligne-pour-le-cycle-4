@@ -48405,3 +48405,12 @@ puis, à mes trois questions : « 1 « Innovation de rupture » doit avoir sa d�
 
 **Pas vérifié** : l'effet sur des élèves ; Safari ; un vrai téléphone ; un lecteur d'écran ; le survol avec un stylet.
 
+### 24/12/2026 — Claude : le vélo-cargo de Shanghai, quatrième séquence aux mots en relief (5e C3.1, n°398, en essai)
+
+**Pourquoi ici.** La session des films tenait cette séquence ; elle a donc posé elle-même les reliefs, avec les outils et la règle de l'autre session (#1571).
+
+**Avant, après.** Gras dans le fil du texte : 141 → 92 dans la séquence, 21 → 0 dans la synthèse. En relief : 32 notions, 8 liens logiques, 14 vigilances, 22 verbes de consigne ; sept encadrés dont on peut cacher les mots. Le lot n'avait pas de vocabulaire : il en a un, 19 mots, et son lexique est régénéré. Aucun mot du texte n'a changé.
+
+**Trois règles de choix utiles aux séquences suivantes.** Le mot sur lequel porte une question n'est pas mis en relief : sa définition serait la réponse (« supervision humaine », « capteur »). Une notion marquée dans une question n'a pas d'exemple dans sa fiche. Un mot qui revient dans la phrase d'après ne se cache pas.
+
+**À trancher par Pascal**, dans `_generation/relief/choix_des_mots.md` : « capteur » sans relief, les neuf verbes des aides, les quatre mots de la bête à cornes.
