@@ -668,10 +668,7 @@ d'or »), mis en œuvre sur la carte blanche de Pascal du 05/12/2026.
 
 | Fichier | Ce que c'est | Provenance | Licence |
 |---|---|---|---|
-| `Images/presse_papier_3d_modele.js` | le modèle 3D (glTF binaire en base64) : plinthe, moulure, dé ; trois repères de pastilles | **original**, écrit par `_generation/objet_3d_presse_papier/generer.py` dans Blender 5.3 (module `bpy`) avec les cotes du Variable Studio du TP (M = 89 mm, φ) et le dé de `de_55_calottes.py` | CC BY-NC-SA 4.0 (dépôt) |
-| `Images/presse_papier_3d_affiche.png` (800 × 600, ×2) | l'image fixe : la vue de départ, pastilles comprises, fond transparent | **original**, rendu par la vue commune `objet3d.js` dans Chromium (`assembler.py`) | CC BY-NC-SA 4.0 |
 | `Films/presse_papier_fonctionnement.webm` · `.mp4` · `.fr.vtt` ; `Images/presse_papier_fonctionnement.jpg` (affiche = dernière image, n°176) ; `Images/presse_papier_fonctionnement_bande.jpg` (la bande d'images) | Le film « Comment ça marche ? » : un coup de vent emporte des feuilles ; un presse-papier se construit : un octogone extrudé, un profil qui tourne autour d'un axe, un dé tourné deux fois puis posé sur sa pointe ; les feuilles restent là. Voix, bruits de l'objet, mots sous le film, arrêt « Que va-t-il se passer ? » ; numéros touchables (n°392) | Création originale de ce dépôt : modèle, mouvements et caméra écrits en code (`_outils/film_3d/films/presse_papier/`), mis en scène avec three.js 0.180.0 (licence MIT, absent de la page), images calculées avec Blender Cycles ; photographiés, CC0 (Poly Haven, ambientCG) : lieu « Lebombo », bois « Wood 027 » (liens et auteurs : `_outils/film_3d/SOURCES_MEDIAS.md`) ; bruits calculés (`_outils/film_3d/bruitage.py`), aucun son emprunté ; voix de synthèse « Victoria » (ElevenLabs, par vidIQ), choisie par Pascal le 23/12/2026 | Images et bruits : CC0, comme les images du dépôt ; voix : fabriquée pour ce site avec le compte vidIQ de Pascal, dont les conditions en permettent la publication sans crédit obligatoire |
-| `Images/presse_papier_3d_affiche_etroite.png` (360 × 270, ×2) | la même, pour les écrans de 600 px et moins | idem | CC BY-NC-SA 4.0 |
 
 Aucun modèle tiers, aucune capture d'Onshape (la page le dit : « ce n'est pas une capture d'Onshape »). Le moteur 3D
 (three.js 0.187.0, licence MIT) est commun au site : `_ressources-communes/objet3d/`.
@@ -681,3 +678,12 @@ Aucun modèle tiers, aucune capture d'Onshape (la page le dit : « ce n'est pas 
 | Fichier | Nature | Auteur | Licence | Où |
 |---|---|---|---|---|
 | `Images/tp3e_casquette_coupe.svg` | Schéma en coupe, dessiné à la main en SVG pour la correction du palier « À toi — la casquette anti-pluie » : débord de 5 mm, retour de 2 mm, nervure dans la gorge. Ce n'est pas une capture d'Onshape. | Pascal Gouacide (dessin produit avec Claude) | CC BY-NC-SA 4.0, comme le site | `tp_3e_boitier_etanche.html`, correction du palier 8 |
+
+## L'objet 3D à tourner, refait en rendu réaliste (24/12/2026)
+
+Demande de Pascal du 24/12/2026 : « les modèles 3D devraient être réalistes et ultra premium […] c'est valable pour les autres animations en 3D ». Le modèle
+Blender d'avant et ses deux images (`.png`) ont quitté le site ; ils restent dans l'historique git.
+
+| Fichier | Ce que c'est | Provenance | Licence |
+|---|---|---|---|
+| `Images/presse_papier_3d_modele.js` (le modèle, 1,1 Mo, chargé au clic seulement) ; `Images/presse_papier_3d_affiche.webp` · `presse_papier_3d_affiche_etroite.webp` (l'image fixe, large et étroite) | Presse-papier du TP 4e, tel qu'il sort de l'imprimante 3D : plinthe, moulure, dé, aux cotes du Variable Studio (M = 89 mm, φ), relues dans le modèle par `tests_objet3d_presse_papier.py` | Création originale de ce dépôt : pièces dessinées en code (`_outils/objet3d/objets/presse_papier/objet.js`), d'après le film `_outils/film_3d/films/presse_papier/` ; sans marque ni logo ; lumière calculée d'avance (`_outils/objet3d/realiste/`) ; vue three.js 0.187.0 (licence MIT, `_ressources-communes/objet3d/`) | CC0, comme les images du dépôt |

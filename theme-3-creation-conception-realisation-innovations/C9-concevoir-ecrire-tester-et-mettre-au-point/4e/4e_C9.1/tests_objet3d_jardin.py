@@ -1,4 +1,4 @@
-"""Contrôle du modèle et de la manipulation réelle en Chromium, hors réseau."""
+"""Contrôle du modèle, de la manipulation et des trois gestes (s'approcher, zoomer, « Interroge-moi »), en Chromium, hors réseau."""
 from pathlib import Path
 import sys
 ici = Path(__file__).resolve().parent
@@ -9,7 +9,7 @@ from banc_vue import Banc
 if __name__ == "__main__":
     b = Banc()
     page = ici / 'sequence_4e_C9_jardin-programme.html'
-    modele = ici / "_generation/objet_3d_jardin/jardin.glb"
-    b.modele(modele, ['bac', 'sonde', 'reservoir', 'pompe', 'tuyau', 'carte', 'relais'], page, "vue-jardin-3d")
+    # rendu réaliste : la source du modèle est _outils/objet3d/objets/jardin/objet.js ; la page en porte le seul exemplaire
+    b.modele(None, ['bac', 'sonde', 'reservoir', 'pompe', 'tuyau', 'carte', 'relais'], page, "vue-jardin-3d")
     b.vue(page, "vue-jardin-3d", "vue-jardin-3d-volet", 7)
     sys.exit(b.fin())

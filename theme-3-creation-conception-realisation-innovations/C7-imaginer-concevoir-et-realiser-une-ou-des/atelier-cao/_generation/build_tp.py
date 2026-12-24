@@ -516,7 +516,8 @@ def construire(scenario_path: pathlib.Path, sortie_ailleurs=None) -> pathlib.Pat
     # L'objet fini en 3D (champ facultatif `objet_3d`, 05/12/2026 — audit « Ultra-premium total », C) : sous
     # l'image de l'objet fini, un volet REPLIÉ (n°378) où l'élève fait tourner l'objet et le coupe. La vue commune
     # (_ressources-communes/objet3d/) ne charge rien avant le clic ; l'affiche est l'image fixe (impression, sans
-    # WebGL). Les fichiers du modèle et des affiches sont écrits par _generation/objet_3d_<nom>/assembler.py.
+    # WebGL). Les fichiers du modèle et des affiches sont écrits par
+    # _outils/objet3d/realiste/poser_objet.py <nom> (rendu réaliste, 24/12/2026).
     o3 = s.get("objet_3d") or {}
     tete_3d = ""
     if o3:
@@ -527,7 +528,7 @@ def construire(scenario_path: pathlib.Path, sortie_ailleurs=None) -> pathlib.Pat
                 raise SystemExit("« objet_3d » : champ manquant ou vide : %s" % k)
         for k in ("modele", "affiche", "affiche_etroite"):
             if not (D / o3[k]).exists():
-                raise SystemExit("« objet_3d » vise un fichier qui n'existe pas : %s (lancer assembler.py)" % (D / o3[k]))
+                raise SystemExit("« objet_3d » vise un fichier qui n'existe pas : %s (lancer poser_objet.py)" % (D / o3[k]))
         # relatif au dossier de l'atelier, où vit la page (comme le lien d'accueil « ../../../index.html ») : une
         # génération ailleurs (verif_chaine.py compare dans un dossier temporaire) doit écrire la même page
         commun = os.path.relpath(D.parents[2] / "_ressources-communes" / "objet3d", D).replace(os.sep, "/")
@@ -543,8 +544,8 @@ def construire(scenario_path: pathlib.Path, sortie_ailleurs=None) -> pathlib.Pat
             '<button type="button" class="o3d-btn" aria-controls="%(id)s" hidden>%(bouton)s</button>\n'
             '<p class="o3d-aide" id="%(id)sAide">Fais glisser pour tourner&nbsp;; molette ou deux doigts pour zoomer. '
             'Au clavier&nbsp;: flèches pour tourner, + et − pour zoomer, 0 pour revenir au départ.</p>\n'
-            '<ol class="o3d-legende">%(legende)s</ol>\n<p class="o3d-note">C\'est un modèle simplifié, calculé avec '
-            'les mêmes variables que ton Variable Studio&nbsp;: ce n\'est pas une capture d\'Onshape.</p>\n</details>\n'
+            '<ol class="o3d-legende">%(legende)s</ol>\n<p class="o3d-note">C\'est ton objet tel qu\'il sortirait d\'une imprimante 3D, calculé avec '
+            'les mêmes variables que ton Variable Studio&nbsp;: ni une photo, ni une capture d\'Onshape.</p>\n</details>\n'
             % {"id": oid, "resume": esc(o3["resume"]), "consigne": esc(o3["consigne"]), "commun": commun,
                "modele": esc(o3["modele"]), "glob": esc(o3["global"]),
                "opts": html.escape(json.dumps(o3["options"], ensure_ascii=False), quote=True),

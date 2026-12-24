@@ -99,3 +99,12 @@ Copie, octet pour octet, de `theme-2-structure-fonctionnement-comportement/C5-id
 ## Captures partagées (22/12/2026, règle n°394, tableur)
 
 La méthode « Faire chercher la réponse par une formule » reprend, par lien, deux captures de LibreOffice Calc de 5e_C1.1 (saisie et résultat d'une formule). LibreOffice est un logiciel libre (MPL 2.0). La légende dit que le fichier montré est un autre. Le cadre jaune est posé par la page, pas dans le fichier.
+
+## L'objet 3D à tourner, refait en rendu réaliste (24/12/2026)
+
+Demande de Pascal du 24/12/2026 : « les modèles 3D devraient être réalistes et ultra premium […] c'est valable pour les autres animations en 3D ». Le modèle
+Blender d'avant et ses deux images (`.png`) ont quitté le site ; ils restent dans l'historique git.
+
+| Fichier | Ce que c'est | Provenance | Licence |
+|---|---|---|---|
+| `Images/station_3d_modele.js` (le modèle, 2,6 Mo, chargé au clic seulement) ; `Images/station_3d_affiche.webp` · `station_3d_affiche_etroite.webp` (l'image fixe, large et étroite) | Station d'alerte cyclonique : anémomètre, girouette, mât, boîtier ouvert où tout est branché (carte UNO, baromètre, batterie, fusible, convertisseur). Le mât est raccourci, la page le dit | Création originale de ce dépôt : pièces dessinées en code (`_outils/objet3d/objets/station/objet.js`), d'après le film `_outils/film_3d/films/station/` ; sans marque ni logo ; lumière calculée d'avance (`_outils/objet3d/realiste/`) ; vue three.js 0.187.0 (licence MIT, `_ressources-communes/objet3d/`) | CC0, comme les images du dépôt |
