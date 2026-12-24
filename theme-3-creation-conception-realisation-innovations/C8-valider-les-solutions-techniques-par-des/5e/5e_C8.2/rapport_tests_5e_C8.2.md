@@ -227,3 +227,18 @@ qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par 
   squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **50 gras dans le fil du texte.** 35 gardés, dont 20 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **14 retirés** (le mot reste, la balise part) : « matière », « Elles ne sont pas notées et ne… », « Casse au moins deux éprouvettes de matériaux… », « simulateur », « Aucune manipulation électrique dans cette séquence :… », « simulées », « le même », « au moment de la rupture », « le même », « Écris les trois premières lignes de ce… », « le même », « le même », « le même », « le même ».
+- **4 relief(s) codé(s)**, à leur place ou à la place d'une phrase en gras : 2 vigilances (« à l'arrêt », « Aucune manipulation électrique ») ; 2 verbes de consigne (« Casse », « Écris »).
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
