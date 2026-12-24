@@ -41,10 +41,10 @@ que sur une définition du lot.
 | 2 | `sequence_4e_C5.1-C5.3_depanner_jardin.html` | 20 | 6 | 0 | 25 | n 7 · l 0 · v 1 · c 4 | 0 | fait le 24/12 (#1598) — vague ; 6 gras à juger à la main ; vocabulaire et notions le 24/12 (#1648) |
 | 2 | `sequence_4e_C6.1-C6.3_ajuster_programme_jardin.html` | 49 | 20 | 0 | 30 | n 9 · l 0 · v 0 · c 4 | 0 | fait le 24/12 (#1600) — vague ; 20 gras à juger à la main ; vocabulaire et notions le 24/12 (#1649) |
 | 2 | `sequence-jardin-connecte-arrosage-automatique.html` | 102 | 20 | 0 | 44 | n 7 · l 0 · v 0 · c 14 | 0 | fait le 24/12 (#1601) — vague ; 25 gras à juger à la main ; vocabulaire et notions le 24/12 (#1650) |
-| 2 | `sequence_5e_C4.1-C4.8_lampadaire_intelligent.html` | 181 | 49 | 0 | 53 | n 19 · l 0 · v 1 · c 16 | 0 | fait le 24/12 (#1596) — vague ; 78 gras à juger à la main ; vocabulaire et notions le 24/12 (#1647) |
+| 2 | `sequence_5e_C4.1-C4.8_lampadaire_intelligent.html` | 150 | 20 | 0 | 56 | n 23 · l 0 · v 4 · c 18 | 0 | fait le 24/12 (#1596) — vague ; vocabulaire et notions le 24/12 (#1647) ; gras triés à la main le 24/12 (#1666) |
 | 2 | `sequence_5e_C4.7-C4.8_reseau_local_packet_tracer.html` | 127 | 67 | 0 | 8 | n 0 · l 0 · v 1 · c 12 | 0 | fait le 24/12 (#1597) — vague ; 67 gras à juger à la main |
-| 2 | `sequence_5e_C5.1-C5.3_depanner_lampadaire.html` | 37 | 8 | 0 | 26 | n 6 · l 0 · v 0 · c 12 | 0 | fait le 24/12 (#1599) — vague ; 8 gras à juger à la main ; vocabulaire et notions le 24/12 (#1645) |
-| 2 | `sequence_5e_C6.1-C6.3_programmer_lampadaire.html` | 34 | 13 | 0 | 31 | n 10 · l 0 · v 0 · c 6 | 0 | fait le 24/12 (#1602) — vague ; 13 gras à juger à la main ; vocabulaire et notions le 24/12 (#1646) |
+| 2 | `sequence_5e_C5.1-C5.3_depanner_lampadaire.html` | 30 | 2 | 0 | 26 | n 6 · l 0 · v 4 · c 13 | 0 | fait le 24/12 (#1599) — vague ; vocabulaire et notions le 24/12 (#1645) ; gras triés à la main le 24/12 (#1664) |
+| 2 | `sequence_5e_C6.1-C6.3_programmer_lampadaire.html` | 24 | 4 | 0 | 32 | n 11 · l 0 · v 0 · c 6 | 0 | fait le 24/12 (#1602) — vague ; vocabulaire et notions le 24/12 (#1646) ; gras triés à la main le 24/12 (#1665) |
 | 3 | `sequence_3e_C7_capteur-confort-ny.html` | 217 | 90 | 0 | 30 | n 21 · l 0 · v 2 · c 6 | 0 | fait le 24/12 (#1622) — vague ; 90 gras à juger à la main |
 | 3 | `sequence_3e_C7.3_boitier-de-la-station.html` | 100 | 29 | 0 | 21 | n 2 · l 0 · v 0 · c 6 | 0 | fait le 24/12 (#1610) — vague ; 29 gras à juger à la main |
 | 3 | `sequence_3e_C7.4_energie-de-la-station.html` | 47 | 17 | 0 | 22 | n 4 · l 1 · v 1 · c 5 | 0 | fait le 24/12 (#1611) — vague ; 17 gras à juger à la main |

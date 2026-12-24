@@ -48689,3 +48689,30 @@ source consultée. L'accord mot pour mot des synthèses avec ces vocabulaires (`
 gras d'insistance n'est pas commencé** : 13 195 gras sans code dans le fil du texte des pages, à reprendre séquence par
 séquence. Relevé sans y toucher : `lexique_3e_C7.7.html` (thème 3) n'est plus ce que le générateur écrit.
 **Non vérifié** : un vrai téléphone, Safari, un lecteur d'écran, l'effet en classe.
+
+### 24/12/2026 — Claude : le tri des gras commence — les trois séquences du lampadaire de 5e (n°398, en essai)
+
+**Ce que Pascal a écrit** : « puis le tri des gras » (09 h 15) ; « Ok » (12 h 01) à « je commence par le lampadaire de 5e ».
+
+**Fait** : 5e_C5.1 (#1664), 5e_C6.1 (#1665), 5e_C4.1 (#1666), une séquence par PR. 314 gras du fil du texte triés un par
+un : 259 gardés, 48 retirés, 15 reliefs codés à leur place ou à la place d'une phrase en gras (5 notions, 7 vigilances,
+3 consignes). Quatre mots de plus aux vocabulaires (« lux » ; « verbe à l'infinitif », « topologie en étoile », « conflit
+d'adresses »), lexiques régénérés. Aucun mot du texte ne change.
+
+**Décisions prises sur la carte blanche du 05/12/2026**, et leurs raisons :
+- **Les réponses des corrections restent en gras** (règle de l'outil) : 176 des 259 gras gardés.
+- **Une phrase entière en gras perd son gras** — première phrase d'une situation, long message cité, question entière — et,
+  si elle avertit ou commande, ses mots décisifs sont codés : « ne touche jamais », « jamais le secteur », « Explique ».
+- **Une série parallèle reste entière en gras ordinaire** quand les repères ne laissent pas tout coder (les trois verbes
+  d'une mission, les fonctions d'une chaîne dans son « À retenir ») : coder un mot sur trois ferait croire qu'il compte plus.
+- **Un mot expliqué sur place et repris ensuite entre au vocabulaire** avant d'être codé ; un mot écrit une seule fois perd
+  son gras.
+
+**Ce que cela change à la mesure** : peu. Dans ces trois pages, le fil du texte garde 82 % de ses gras, parce que ce sont
+surtout des réponses de correction. Le tri allège la lecture là où l'élève lit en premier (situation, consignes, encadrés) ;
+il ne fera pas baisser de beaucoup le compte des gras du site.
+
+**Preuves** : pour chaque séquence, texte inchangé (empreinte de l'outil), `controle_relief.py --strict` sans écart, bloc et
+définitions à jour, lexique à jour, contrôles et bancs du lot rejoués, essai au doigt, passages regardés à 390 px.
+
+**Reste** : 57 séquences. **Non vérifié** : un vrai téléphone, Safari, un lecteur d'écran, l'effet en classe.
