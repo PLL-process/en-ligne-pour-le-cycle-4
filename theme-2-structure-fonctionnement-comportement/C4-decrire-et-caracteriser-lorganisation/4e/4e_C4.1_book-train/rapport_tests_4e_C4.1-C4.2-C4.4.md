@@ -305,3 +305,13 @@ Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle, dr
 - navigateur 390 px :  console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — « Voyage dans la borne », l'exemple qui ouvre la séance 2 (n°397, n°310, n°376)
+
+- `python3 tests_voyage_dans_la_borne.py` (neuf) : **25 / 25**, dont le banc commun des films **45 / 45** (question à l'instant prévu,
+  schéma qui se construit et ne souffle pas la réponse, bande d'images, mots, dernière image = affiche), à 1 366 et 390 px.
+- `node tests_4e_C4.1-C4.2-C4.4_book-train.mjs` : **49 / 49** ; `node tests_regle_311_4e_C4.1_book-train.mjs` : **38 / 38**.
+- Page de Hangzhou (4e_C2.1), un lien de plus : 66 / 66, 45 / 45, 34 / 34.
+- Le film a été relu deux fois par un relecteur qui ne l'avait pas fait (`_outils/film_3d/films/borne_velo/preuves.md`).
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
