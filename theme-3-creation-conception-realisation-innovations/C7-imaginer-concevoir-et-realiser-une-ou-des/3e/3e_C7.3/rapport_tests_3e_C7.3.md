@@ -233,3 +233,20 @@ qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par 
   squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script). Banc(s) rouge(s) avant aussi : tests_3e_C7.3_qcm.mjs .
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **148 gras dans le fil du texte.** 123 gardés, dont 63 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **21 retirés** (le mot reste, la balise part) : « personne », « Aucun ne passe. », « chlorure d'hydrogène », « très basse tension », « secteur », « déplacer un seuil », « Elles ne sont pas notées et ne… », « Complète ces deux lignes du cahier des… », « colonne par colonne », « extérieures », « deux », « Le banc des matériaux : six candidats,… », « retirer », « un seul seuil déplacé à la fois », « et de son procédé de mise en… », « le même », « le même », « avant », « le même », « le même », « le même ».
+- **6 relief(s) codé(s)**, à leur place ou à la place d'une phrase en gras : 1 notion (« verbe à l'infinitif ») ; 4 vigilances (« qu'un seul », « et », « aucune », « un seul seuil ») ; 1 verbe de consigne (« Complète »).
+- **Vocabulaire** : « verbe à l'infinitif ». Lexique régénéré.
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+- **Déjà rouge avant la passe, même résultat : tests_3e_C7.3_qcm.mjs.** Ces contrôles ont été rejoués sur la page d'avant : même résultat, le tri n'y change rien.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
