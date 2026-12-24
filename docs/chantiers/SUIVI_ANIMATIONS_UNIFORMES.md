@@ -61,3 +61,6 @@ films des séquences ont leur version 2D (Manim) ou leur schéma animé ; chaque
 les numéros se touchent partout (n°392) ; les animations pas à pas ont le rythme des films (×1,3) et le cadre et le
 bandeau des films 2D. Outils : `_outils/film_narre/narrer.py`, `_outils/film_2d/` (`piece_par_piece.py`, `objets.py`).
 Un film neuf suit la recette ci-dessus ; un objet 3D neuf : `python3 _outils/film_2d/objets.py <figure-id>`.
+
+**Depuis le 24/12/2026** : les films « pièce par pièce » ont quitté le site, avec `_outils/film_2d/`. Chaque objet 3D a son film réaliste
+« Comment ça marche ? » (clé de voûte n°397, `_outils/film_3d/`, skill `film-3d-comment-ca-marche`).

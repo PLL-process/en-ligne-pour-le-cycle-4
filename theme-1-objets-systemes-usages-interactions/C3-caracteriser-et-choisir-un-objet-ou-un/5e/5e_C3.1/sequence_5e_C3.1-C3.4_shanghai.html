@@ -3228,12 +3228,12 @@ corrections et les compléments si la page te paraît chargée.</p>
 <g data-des="6" style="--i:2" class="vpp-c3"><rect x="415" y="400" width="110" height="44" rx="8"/><text class="vpp-function" x="470" y="427">CONVERTIR</text>
 <text x="470" y="470">Moteur dans</text>
 <text x="470" y="489">le moyeu arrière</text>
-<path class="vpp-fleche" d="M530 422H605M597 416L605 422L597 428"/><path class="flux" d="M530 422H605" stroke-width="6" aria-hidden="true"/><text class="vpp-energy" x="570" y="370">Énergie</text><text class="vpp-energy" x="570" y="388">mécanique</text>
+<path class="vpp-fleche" d="M530 422H605M597 416L605 422L597 428"/><path class="flux" d="M530 422H605" stroke-width="6" aria-hidden="true"/><text class="vpp-energy" x="570" y="370">Énergie</text><text class="vpp-energy" x="570" y="388">cinétique</text>
 </g>
 <g data-des="6" style="--i:3" class="vpp-c4"><rect x="615" y="400" width="110" height="44" rx="8"/><text class="vpp-function" x="670" y="427">TRANSMETTRE</text>
 <text x="670" y="470">Liaison du moteur</text>
 <text x="670" y="489">à la roue</text>
-<path class="vpp-fleche" d="M730 422H805M797 416L805 422L797 428"/><path class="flux" d="M730 422H805" stroke-width="6" aria-hidden="true"/><text class="vpp-energy" x="770" y="370">Énergie</text><text class="vpp-energy" x="770" y="388">mécanique</text>
+<path class="vpp-fleche" d="M730 422H805M797 416L805 422L797 428"/><path class="flux" d="M730 422H805" stroke-width="6" aria-hidden="true"/><text class="vpp-energy" x="770" y="370">Énergie</text><text class="vpp-energy" x="770" y="388">cinétique</text>
 <text class="vpp-action" x="770" y="467">Déplacer</text>
 <text class="vpp-action" x="770" y="486">le vélo et</text>
 <text class="vpp-action" x="770" y="505">sa charge</text>
@@ -3286,7 +3286,42 @@ corrections et les compléments si la page te paraît chargée.</p>
        assembler.py (modèle en base64, deux affiches) ; vue commune _ressources-communes/objet3d/ (three.js, MIT).
        Placé APRÈS le dessin animé : la légende dit ce que convertit le moteur, la prédiction de la scène 5 est faite.
        Rien ne se charge avant le clic ; l'affiche reste à l'impression et sans WebGL. -->
-  <details class="o3d-volet" id="vc3dVolet">
+  <!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<link rel="stylesheet" href="../../../../_ressources-communes/film3d/film3d.css">
+<details class="o3d-film f3d-volet" id="vc3d-film-volet">
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/velo_cargo_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><span>🎬 Comment ça marche ? <small>Film en 3D, 43 secondes, avec la voix.</small></span></summary>
+  <div class="f3d"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="vc3d-film" controls playsinline preload="none" width="1200" height="844" poster="Images/velo_cargo_fonctionnement.jpg"
+      aria-label="Film en 3D de 43 secondes, avec la voix : un cycliste pédale sur un vélo-cargo chargé ; dans la côte, il force ; la batterie, le contrôleur et le moteur de la roue arrière prennent le relais, son effort baisse. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/velo_cargo_fonctionnement.webm" type="video/webm">
+      <source src="Films/velo_cargo_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDEuMDQ3IC0tPiAwMDowMDowMy43MDUKVHUgcMOpZGFsZXMgOiBsYSBjaGHDrm5lIGZhaXQgdG91cm5lciBsYSByb3VlLgoKMDA6MDA6MDQuNjA1IC0tPiAwMDowMDowOC4zOTgKVW5lIGPDtHRlICEgTGUgdsOpbG8gcmFsZW50aXQuIFF1aSB2YSB0J2FpZGVyID8KCjAwOjAwOjEwLjczOSAtLT4gMDA6MDA6MTMuNTcwCkxhIGJhdHRlcmllIGVudm9pZSBsJ8OpbmVyZ2llIGRhbnMgbGUgY8OiYmxlIG9yYW5nZS4KCjAwOjAwOjE2LjY3NyAtLT4gMDA6MDA6MjAuNDc2ClBsdXMgdHUgYXBwdWllcywgcGx1cyBsZSBjb250csO0bGV1ciBkZSBwdWlzc2FuY2UgZW52b2llIGQnw6luZXJnaWUuCgowMDowMDoyMi40MDYgLS0+IDAwOjAwOjI4LjU2NApBdSBjZW50cmUgZGUgbGEgcm91ZSwgbGUgbW90ZXVyLiBTZXMgYm9iaW5lcyBhdHRpcmVudCBsZXMgYWltYW50cyA6IMOnYSB0b3VybmUuCgowMDowMDoyOS41NzIgLS0+IDAwOjAwOjM0LjAyNgpMZSBtb3RldXIgdCdhaWRlLCBldCDDp2EgbW9udGUuIE1haXMgdHUgZG9pcyB0b3Vqb3VycyBww6lkYWxlciAhCgowMDowMDozNi4wNDcgLS0+IDAwOjAwOjM4LjgyMwpMZSBjYWRyZSBlbiBhbHVtaW5pdW0gcG9ydGUgdG91dGVzIGxlcyBwacOoY2VzLgo=" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="0.75" data-a="4.25"><span class="f3d-vue"><img data-loupe="non" src="Images/velo_cargo_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>Tu pédales</b></button></li>
+      <li><button type="button" data-de="4.3" data-a="8.95"><span class="f3d-vue"><img data-loupe="non" src="Images/velo_cargo_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-16.6667%)"></span><b>Une côte !</b></button></li>
+      <li><button type="button" data-de="9.0" data-a="14.96"><span class="f3d-vue"><img data-loupe="non" src="Images/velo_cargo_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><b>La batterie envoie</b></button></li>
+      <li><button type="button" data-de="15.01" data-a="21.78"><span class="f3d-vue"><img data-loupe="non" src="Images/velo_cargo_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>Le contrôleur dose</b></button></li>
+      <li><button type="button" data-de="21.83" data-a="29.22"><span class="f3d-vue"><img data-loupe="non" src="Images/velo_cargo_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-66.6667%)"></span><b>Le moteur tourne</b></button></li>
+      <li><button type="button" data-de="29.27" data-a="34.58"><span class="f3d-vue"><img data-loupe="non" src="Images/velo_cargo_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-83.3333%)"></span><b>Ça monte</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">ℹ️ Modèle simplifié. Pour monter, il faut toujours la même force : le moteur en fournit une part. Le capteur d&#x27;effort (les techniciens disent « capteur de couple ») mesure si tu appuies fort ou non : tous les vélos électriques n&#x27;en ont pas.</p>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <script type="application/json" class="f3d-donnees">{"voix":[[1.047,3.705,[["Tu",1.05],["pédales :",1.19],["la",1.99],["chaîne",2.23],["fait",2.71],["tourner",2.95],["la",3.35],["roue.",3.51]]],[4.605,8.398,[["Une",4.6],["côte !",4.82],["Le",5.69],["vélo",5.93],["ralentit.",6.49],["Qui",7.49],["va",7.81],["t'aider ?",7.97]]],[10.739,13.57,[["La",10.74],["batterie",10.74],["envoie",11.28],["l'énergie",11.76],["dans",12.4],["le",12.48],["câble",12.64],["orange.",13.2]]],[16.677,20.476,[["Plus",16.68],["tu",16.74],["appuies,",16.98],["plus",17.78],["le",18.02],["contrôleur",18.1],["de",18.74],["puissance",18.82],["envoie",19.46],["d'énergie.",19.94]]],[22.406,28.564,[["Au",22.41],["centre",22.55],["de",22.95],["la",23.11],["roue,",23.27],["le",23.75],["moteur.",23.99],["Ses",25.38],["bobines",25.7],["attirent",26.34],["les",26.9],["aimants :",27.06],["ça",27.78],["tourne.",28.1]]],[29.572,34.026,[["Le",29.57],["moteur",29.57],["t'aide,",30.03],["et",30.59],["ça",30.91],["monte.",31.07],["Mais",32.17],["tu",32.41],["dois",32.57],["toujours",32.89],["pédaler !",33.37]]],[36.047,38.823,[["Le",36.05],["cadre",36.05],["en",36.51],["aluminium",36.67],["porte",37.63],["toutes",37.95],["les",38.19],["pièces.",38.35]]]],"question":{"t":29.27,"titre":"Que va-t-il se passer ?","q":"Le moteur fait tourner la roue avec toi. Et ton effort ?","c":["Il augmente","Il ne change pas","Il diminue"],"bon":2,"fin":33.65,"dit":"Le moteur t'aide : tu forces moins, mais tu pédales toujours."}}</script>
+  </div></div>
+</details>
+<script src="../../../../_ressources-communes/film3d/film3d.js" defer></script>
+<!-- film-3d v1 : fin -->
+<details class="o3d-volet" id="vc3dVolet">
     <summary>🔄 Le vélo-cargo S1 en 3D — retrouve les pièces sur l'objet</summary>
     <p>Fais tourner le vélo-cargo S1. Retrouve sur l'objet les quatre pièces numérotées, puis suis le câble
     orange, de la batterie jusqu'au moteur.</p>
@@ -3304,23 +3339,9 @@ corrections et les compléments si la page te paraît chargée.</p>
     <ol class="o3d-legende">
       <li><b>La batterie</b>, sous le porte-bagages arrière. Fonction ALIMENTER&nbsp;: elle stocke de l'énergie chimique et fournit de l'énergie électrique.</li>
       <li><b>Le contrôleur de puissance</b>, contre le tube de selle. Fonction DISTRIBUER&nbsp;: il envoie l'énergie électrique au moteur.</li>
-      <li><b>Le moteur dans le moyeu arrière</b>. Fonction CONVERTIR&nbsp;: il convertit l'énergie électrique en énergie mécanique.</li>
+      <li><b>Le moteur dans le moyeu arrière</b>. Fonction CONVERTIR&nbsp;: il convertit l'énergie électrique en énergie cinétique, celle du mouvement.</li>
       <li><b>Le cadre en aluminium</b>, léger et résistant&nbsp;: il porte toutes les pièces.</li>
     </ol>
-<!-- film-pieces v1 : début — chantier « animations uniformes » ; engendré par _outils/film_2d/objets.py -->
-<details class="o3d-film" id="vc3d-film-volet">
-  <summary>🎬 Les pièces, une à une (film en 2D, 14 secondes, avec la voix)</summary>
-  <figure class="o3d-film-ecran" style="margin:6px 0">
-    <video id="vc3d-film" controls playsinline preload="none" width="960" height="676" style="width:100%;height:auto;border-radius:10px"
-      poster="Images/velo_cargo_pieces.jpg"
-      aria-label="Film de 14 secondes, avec la voix et les sous-titres : l'image de l'objet ; un anneau entoure chaque pièce à son tour, et le bandeau dit son numéro et son nom. À la fin, toutes les pièces sont entourées.">
-      <source src="Films/velo_cargo_pieces.mp4" type="video/mp4">
-      <source src="Films/velo_cargo_pieces.webm" type="video/webm">
-      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNTAwIC0tPiAwMDowMDowMi4xNDYKTnVtw6lybyAxIDogbGEgYmF0dGVyaWUuCgowMDowMDowMi42MDAgLS0+IDAwOjAwOjA1LjIzNgpOdW3DqXJvIDIgOiBsZSBjb250csO0bGV1ciBkZSBwdWlzc2FuY2UuCgowMDowMDowNS42ODAgLS0+IDAwOjAwOjA4LjY0MgpOdW3DqXJvIDMgOiBsZSBtb3RldXIgZGFucyBsZSBtb3lldSBhcnJpw6hyZS4KCjAwOjAwOjA5LjA5MCAtLT4gMDA6MDA6MTEuNzk0Ck51bcOpcm8gNCA6IGxlIGNhZHJlIGVuIGFsdW1pbml1bS4K" srclang="fr" label="Français" default>
-    </video>
-  </figure>
-</details>
-<!-- film-pieces v1 : fin -->
     <p style="font-size:.85em;color:var(--sub)">Les câbles orange portent l'énergie électrique. C'est un modèle simplifié,
     dessiné pour la séquence&nbsp;: ce n'est ni une photo, ni un vélo du commerce.</p>
   </details>
@@ -6451,7 +6472,7 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"velo_cargo_3d_affiche.png":{"reperes":[[1,1364,482],[2,1057,570],[3,1323,746],[4,865,344]],"taille":[1600,1200]},"velo_cargo_3d_affiche_etroite.png":{"reperes":[[1,638,191],[2,501,231],[3,620,310],[4,414,129]],"taille":[720,540]},"velo_cargo_pieces.jpg":{"reperes":[[1,675,243],[2,436,312],[3,643,449],[4,286,135]]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"velo_cargo_3d_affiche.png":{"reperes":[[1,1364,482],[2,1057,570],[3,1323,746],[4,865,344]],"taille":[1600,1200]},"velo_cargo_3d_affiche_etroite.png":{"reperes":[[1,638,191],[2,501,231],[3,620,310],[4,414,129]],"taille":[720,540]},"velo_cargo_fonctionnement.jpg":{"reperes":[[1,62,182],[2,556,204],[3,26,574],[4,566,554]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.
