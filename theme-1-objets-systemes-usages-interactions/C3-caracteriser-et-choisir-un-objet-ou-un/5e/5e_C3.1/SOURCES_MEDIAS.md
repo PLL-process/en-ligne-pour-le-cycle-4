@@ -194,11 +194,17 @@ marque, aucun vélo du commerce (n°1). Couleurs et mots de la chaîne d'énergi
 
 | Fichier | Ce qu'il est | Provenance | Droits | Où |
 |---|---|---|---|---|
-| `_generation/objet_3d_velo_cargo/velo_cargo.glb` | Le modèle 3D, glTF binaire, 203 Ko : treize pièces nommées (batterie, contrôleur, moteur, cadre, câbles…) et quatre repères de pastilles, matières non métalliques, sans texture. | **Engendré** par `_generation/objet_3d_velo_cargo/generer.py`, lancé dans Blender 5.1.1 sur le poste de Pascal (connecteur Blender, 28/11/2026) | CC0 1.0 | source |
-| `Images/velo_cargo_3d_modele.js` | Le même modèle en base64 dans un script classique (`window.MODELE_VELO_CARGO`) : une page ouverte en `file://` ne lit pas un `.glb`. 271 Ko, chargé au clic seulement. | `assembler.py`, octet pour octet (vérifié par `tests_objet3d_velo_cargo.py`) | CC0 1.0 | volet 3D |
-| `Images/velo_cargo_3d_affiche.png` · `Images/velo_cargo_3d_affiche_etroite.png` | L'image fixe montrée avant le clic, à l'impression et sans WebGL : la vue de départ elle-même, pastilles 1 à 4 comprises, fond transparent. 1600 × 1200 (écrans larges) et 720 × 540 (600 px et moins), 256 couleurs. | Rendue par `objet3d.js` dans Chromium, par `assembler.py` | CC0 1.0 | volet 3D |
 | `Films/velo_cargo_fonctionnement.webm` · `.mp4` · `.fr.vtt` ; `Images/velo_cargo_fonctionnement.jpg` (affiche = dernière image, n°176) ; `Images/velo_cargo_fonctionnement_bande.jpg` (la bande d'images) | Le film « Comment ça marche ? » : un cycliste pédale sur un vélo-cargo chargé ; dans la côte, il force ; la batterie, le contrôleur et le moteur de la roue arrière prennent le relais, son effort baisse. Voix, bruits de l'objet, mots sous le film, arrêt « Que va-t-il se passer ? » ; numéros touchables (n°392) | Création originale de ce dépôt : modèle, mouvements et caméra écrits en code (`_outils/film_3d/films/velo_cargo/`), mis en scène avec three.js 0.180.0 (licence MIT, absent de la page), images calculées avec Blender Cycles ; photographiés, CC0 (Poly Haven, ambientCG) : lieu « Abandoned Tank Farm 02 », herbe « Grass 004 » ; personne MakeHuman (CC0), gestes captés par l'université Carnegie-Mellon (CMU) (liens et auteurs : `_outils/film_3d/SOURCES_MEDIAS.md`) ; bruits calculés (`_outils/film_3d/bruitage.py`), aucun son emprunté ; voix de synthèse « Victoria » (ElevenLabs, par vidIQ), choisie par Pascal le 23/12/2026 | Images et bruits : CC0, comme les images du dépôt ; voix : fabriquée pour ce site avec le compte vidIQ de Pascal, dont les conditions en permettent la publication sans crédit obligatoire |
 
 **Le moteur de la vue** : three.js 0.187.0 (licence MIT, notice en fin de `objet3d.js`), assemblé par esbuild 0.24.2 en un
-seul script ; aucun fichier ne vient du réseau. Pour refaire : le modèle dans Blender (`generer.py`, voir son en-tête), puis
-`python3 _generation/objet_3d_velo_cargo/assembler.py`, puis `python3 tests_objet3d_velo_cargo.py`.
+seul script ; aucun fichier ne vient du réseau. Pour refaire :
+`python3 _outils/objet3d/realiste/poser_objet.py velo_cargo`, puis `python3 tests_objet3d_velo_cargo.py`.
+
+## L'objet 3D à tourner, refait en rendu réaliste (24/12/2026)
+
+Demande de Pascal du 24/12/2026 : « les modèles 3D devraient être réalistes et ultra premium […] c'est valable pour les autres animations en 3D ». Le modèle
+Blender d'avant et ses deux images (`.png`) ont quitté le site ; ils restent dans l'historique git.
+
+| Fichier | Ce que c'est | Provenance | Licence |
+|---|---|---|---|
+| `Images/velo_cargo_3d_modele.js` (le modèle, 2,8 Mo, chargé au clic seulement) ; `Images/velo_cargo_3d_affiche.webp` · `velo_cargo_3d_affiche_etroite.webp` (l'image fixe, large et étroite) | Vélo-cargo S1 : batterie jaune, contrôleur bleu clair, moteur violet et câble orange, aux couleurs de la chaîne d'énergie ; cadre, chaîne, freins, caisse et colis | Création originale de ce dépôt : pièces dessinées en code (`_outils/objet3d/objets/velo_cargo/objet.js`), d'après le film `_outils/film_3d/films/velo_cargo/` ; sans marque ni logo ; lumière calculée d'avance (`_outils/objet3d/realiste/`) ; vue three.js 0.187.0 (licence MIT, `_ressources-communes/objet3d/`) ; photographié, CC0 : carton « Paper 001 » (ambientCG) (lien et auteur : `_outils/film_3d/SOURCES_MEDIAS.md`) | CC0, comme les images du dépôt |

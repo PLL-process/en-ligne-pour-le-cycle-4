@@ -73,6 +73,8 @@ details.o3d-film.f3d-volet>summary::before{content:none}   /* la page a parfois 
 .f3d-plat video{display:block;width:100%!important;height:auto;border-radius:10px}
 .f3d-juste{border-left-color:var(--ok,#81fba1)}
 .f3d-autre{border-left-color:var(--warn,#ffd66b)}
+/* au téléphone, le film prend toute la largeur de l'écran, quels que soient les cadres de la page autour de lui (il n'avait plus que 229 px sur 390 dans certaines) */
+@media screen and (max-width:600px){details.o3d-film.f3d-volet{margin-inline:calc(50% - 50vw + 10px)}details.o3d-film.f3d-volet[open]{padding:8px;border:1px solid var(--border,#274a8a);border-radius:14px;background:var(--panel,#0d2347)}}
 @media (max-width:480px){.f3d-bande{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.f3d-bande b{font-size:.86em;padding:6px 3px 7px}.f3d-texte{font-size:1.12em;padding:9px 10px}}
 @media print{.f3d-volet>summary,.f3d-ecran,.f3d-texte,.f3d-question,.f3d-bilan,.f3d-raconte,.f3d-mots,.f3d-aide{display:none!important}.f3d-bande button{border-color:#94a3b8;break-inside:avoid}}
 /* un schéma qui se construit avec le film (facultatif) : le film un peu plus petit, les mots à côté, le schéma dessous, les images ensuite */

@@ -8,7 +8,7 @@ coupe. Une seule copie pour tout le site.
 |---|---|---|
 | `objet3d-amorce.js` | 2 Ko : branche le bouton de chaque figure ; charge le reste au clic | avec la page (`defer`) |
 | `objet3d.css` | la figure, l'affiche, les pastilles, le bouton, l'impression | avec la page |
-| `objet3d.js` | three.js 0.187.0 + la vue (694 Ko, 180 Ko compressé), **un script classique** | au clic seulement |
+| `objet3d.js` | three.js 0.187.0 + la vue (711 Ko, 184 Ko compressé), **un script classique** | au clic seulement |
 | `source/` | `objet3d.src.js` (la vue), `realiste.src.js` (le rendu réaliste), `gestes.src.js` (ses trois gestes), `package.json`, `construire.sh` | jamais (sources) |
 
 Ne pas modifier `objet3d.js` à la main : modifier `source/objet3d.src.js`, puis `sh source/construire.sh` (npm, esbuild).
@@ -53,6 +53,8 @@ pour tourner, + et − pour zoomer, 0 pour revenir au départ.</p>
   devient « ↺ Revenir à la vue de départ ». Le focus passe à la vue, qui se tourne aussi au clavier.
 - **Sans WebGL** : pas de bouton, l'affiche reste, l'aide le dit. **À l'impression** : l'affiche.
 - Rien ne tourne seul ; rendu à la demande ; sous « moins de mouvement », pas d'inertie ; pas de déplacement latéral.
+- **Au téléphone** (600 px et moins), le volet `details.o3d-volet` prend toute la largeur de l'écran, quels que soient les cadres autour de lui
+  (`margin-inline:calc(50% - 50vw + 10px)`) : il faut donc des cadres centrés, et aucun parent en `overflow:hidden`. Le volet d'un film fait de même.
 
 ## La coupe (05/12/2026 — presse-papier du TP 4e, atelier CAO)
 

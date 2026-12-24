@@ -20,6 +20,7 @@ La légende, la consigne et le texte alternatif sont à relire à la main ; à l
 Il s'arrête si une pièce numérotée de la page manque à l'objet. LOURD=<commande> : passe devant chaque étape lourde (une file d'attente).
 Sortie : 0 fait · 1 une étape a échoué (rien n'est posé au-delà)."""
 import argparse
+import fcntl
 import html
 import json
 import os
@@ -108,6 +109,7 @@ anciennes = [Path(f[k]) for k in ("large", "etroite") if Path(f[k]).suffix != ".
 if a_faire("affiches"):
     print("5 · affiches"); lignes = faire([sys.executable, "affiches.py", "--page", page, "--figure", figure]); (travail / "reperes.json").write_text(next(x for x in reversed(lignes) if x.startswith("{")), encoding="utf-8")
 if a_faire("numeros"):
+    verrou = open("/tmp/objet3d_reperes.verrou", "w"); fcntl.flock(verrou, fcntl.LOCK_EX)          # deux objets posés en même temps : chacun son tour sur reperes.json
     print("6 · numéros"); neufs = json.loads((travail / "reperes.json").read_text(encoding="utf-8")); R = DEPOT / "_outils" / "film_reperes" / "reperes.json"; tous = json.loads(R.read_text(encoding="utf-8")); suite = {}
     for k, v in tous.items():                                              # à leur place d'avant : la différence se relit
         n = Path(k).with_suffix(".webp").name if Path(k).suffix in (".png", ".webp") else k

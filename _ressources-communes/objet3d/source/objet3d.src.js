@@ -8,6 +8,10 @@ import {CSS2DRenderer, CSS2DObject} from 'three/examples/jsm/renderers/CSS2DRend
 import {creerRealiste, lireCache} from './realiste.src.js';
 import {brancherGestes} from './gestes.src.js';
 
+// La limite de la coupe se lit au dedans du triangle, même sur un bord adouci, dans toutes les matières (et dans le pochoir des bouchons) :
+// sans cela, des points restent là où une pièce est partie.
+for (const k of ['clipping_planes_pars_vertex', 'clipping_planes_pars_fragment']) THREE.ShaderChunk[k] = THREE.ShaderChunk[k].replace('varying vec3 vClipPosition', 'centroid varying vec3 vClipPosition');
+
 function versOctets(b64) {
   const bin = atob(b64); const out = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
@@ -34,7 +38,7 @@ function hachures(hexa, sens) {
   g.strokeStyle = 'rgba(20,24,36,.8)'; g.lineWidth = 9;
   for (let k = -64; k <= 128; k += 32) {
     g.beginPath();
-    if (sens < 0) { g.moveTo(k, 0); g.lineTo(k + 64, 64); } else { g.moveTo(k, 64); g.lineTo(k + 64, 0); }
+    if (sens < 0) { g.moveTo(k - 16, -16); g.lineTo(k + 80, 80); } else { g.moveTo(k - 16, 80); g.lineTo(k + 80, -16); }      // plus loin que le carreau : le trait ne s'interrompt pas d'un carreau à l'autre
     g.stroke();
   }
   const t = new THREE.CanvasTexture(c);
@@ -51,7 +55,7 @@ function preparerCoupe(scene, modele, opt, pxParUnite, solides) {
   const boite = new THREE.Box3().setFromObject(modele);
   const coins = [];
   for (const x of [boite.min.x, boite.max.x]) for (const y of [boite.min.y, boite.max.y]) for (const z of [boite.min.z, boite.max.z]) coins.push(n.dot(new THREE.Vector3(x, y, z)));
-  const bas = Math.min(...coins), hautN = Math.max(...coins);
+  const bas = Math.min(...coins), hautN = Math.max(...coins), milieu = boite.getCenter(new THREE.Vector3());
   const taille = boite.getSize(new THREE.Vector3()).length() * 1.2;
   const pieces = [], visibles = [];
   // rendu réaliste : une pièce a aussi des faces ouvertes (étiquettes, feuilles) ; le modèle apporte à part ses morceaux fermés
@@ -91,16 +95,31 @@ function preparerCoupe(scene, modele, opt, pxParUnite, solides) {
     bouchon.onAfterRender = r => r.clearStencil();
     groupe.add(bouchon); bouchons.push(bouchon);
   });
+  const sol = scene.getObjectByName('_sol'); if (sol) visibles.push(sol);      // l'ombre au sol se coupe aussi : sous la moitié retirée, elle ferait une tache noire
   visibles.forEach(m => { m.renderOrder += pieces.length + 2; });
   let actif = false, t = 0.5;
   const regler = () => {                          // la texture fait deux traits : un carreau = 24 px à l'écran
     const r = taille * (pxParUnite() || 1) / 24;
     textures.forEach(x => x.repeat.set(r, r));
   };
+  // une face plate exactement dans le plan ne laisse que des miettes (points, bouts de bord) : le plan s'en écarte d'un rien, du côté où il est
+  let plats = null; const RIEN = (hautN - bas) * 0.0015;
+  const facesPlates = () => {
+    const vues = new Set(), v = new THREE.Vector3();
+    pieces.forEach(({geo}) => { const q = geo.attributes.position, ix = geo.index, nb = ix ? ix.count : q.count, h = (i) => n.dot(v.fromBufferAttribute(q, ix ? ix.getX(i) : i));
+      for (let i = 0; i + 2 < nb; i += 3) { const a = h(i); if (Math.abs(h(i + 1) - a) < RIEN / 20 && Math.abs(h(i + 2) - a) < RIEN / 20) vues.add(Math.round(a / RIEN * 8)); } });
+    return [...vues].map(k => k * RIEN / 8).sort((a, b) => a - b);
+  };
+  const ecarter = (c) => {
+    if (!actif) return c;
+    if (!plats) plats = facesPlates();
+    for (let k = 0; k < 4; k++) { let f = null; for (const x of plats) if (Math.abs(x - c) < RIEN && (f === null || Math.abs(x - c) < Math.abs(f - c))) f = x; if (f === null) break; c = f + (c < f ? -1.02 : 1.02) * RIEN; }
+    return c;
+  };
   const poser = () => {
     regler();
-    plan.constant = bas + (hautN - bas) * t;
-    const p = plan.coplanarPoint(new THREE.Vector3());
+    plan.constant = ecarter(bas + (hautN - bas) * t);
+    const p = plan.projectPoint(milieu, new THREE.Vector3());      // au droit de l'objet, pas de l'origine : le bouchon le couvre en entier
     bouchons.forEach(b => { b.position.copy(p); b.lookAt(p.clone().sub(plan.normal)); });   // face au côté retiré, donc à la caméra
   };
   const activer = (oui) => {
@@ -181,7 +200,8 @@ function monter(boite, options) {
       const vers = objet.position.clone().sub(camera.position), dist = vers.length();
       if (cache && !(coupe && coupe.actif())) { objet.element.classList.toggle('o3d-cachee', cache(vers.negate())); objet.element.classList.remove('o3d-coupee'); continue; }
       rayon.set(camera.position, vers.normalize()); rayon.far = dist;
-      const t = modele ? rayon.intersectObject(modele, true)[0] : null;
+      // ce que la coupe a retiré ne cache plus rien, une vitre non plus
+      const t = modele ? rayon.intersectObject(modele, true).find(h => !(coupe && coupe.retiree(h.point)) && !(reel && [].concat(h.object.material)[0].transparent)) : null;
       objet.element.classList.toggle('o3d-cachee', !!t && t.distance < dist - 0.03 && !appartient(t.object, piece));
       objet.element.classList.toggle('o3d-coupee', !!coupe && coupe.retiree(objet.position));
     }

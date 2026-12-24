@@ -3,7 +3,19 @@
 Né le 05/12/2026, pour la vague des objets 3D de l'audit « Ultra-premium total »
 (`docs/chantiers/SUIVI_AUDIT_ULTRA_PREMIUM.md`). Skill : `threejs-objet-3d-pedagogique`. La **vue** que l'élève fait
 tourner est ailleurs, une seule pour tout le site : `_ressources-communes/objet3d/` (son `LISEZMOI.md` dit les
-options : direction, pastilles, coupe). Ici, les trois outils qui **fabriquent** un objet et le **vérifient**.
+options : direction, pastilles, coupe, rendu réaliste). Ici, les outils qui **fabriquent** un objet et le **vérifient**.
+
+**Depuis le 24/12/2026, un objet se fait en rendu réaliste** (Pascal : « réalistes et ultra premium […] valable pour les autres animations en 3D ») :
+
+| Quoi | Où |
+|---|---|
+| la source d'un objet : ses pièces, ses numéros, sa vue de départ, sa coupe | `objets/<nom>/objet.js` (`objets/outils.js` : ce que plusieurs partagent) |
+| tout fabriquer et poser dans la page, en une commande | `realiste/poser_objet.py <nom>` |
+| les pièces déjà dessinées (carte UNO, sonde, relais, pompe, câbles…) | `../film_3d/pieces_vraies.js` |
+| le banc commun | `banc_vue.py` : `Banc().modele(None, [pièces], page, "<figure>")`, puis `.vue(…)` |
+
+Le mode d'emploi : `_ressources-communes/objet3d/LISEZMOI.md`, « Le rendu réaliste ». Les neuf objets du site sont faits ainsi ; leurs anciens
+générateurs Blender (`_generation/objet_3d_<nom>/`) sont partis avec eux (ils restent dans l'historique git). La suite de cette page décrit la voie d'avant, qui marche encore, pour un objet simple.
 
 | Outil | Rôle |
 |---|---|

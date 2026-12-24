@@ -128,3 +128,10 @@ Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
 - Le choix des mots, écran par écran : `_generation/relief/choix_des_mots.md`.
 
 Non exécuté : un vrai téléphone, Firefox, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — L'objet 3D à tourner, en rendu réaliste (n°397)
+
+- `python3 tests_objet3d_velo_cargo.py` : **70/70**, à 1 280 et 390 px : modèle dans ses limites de poids, rien de chargé avant le clic, page ouverte sans réseau, numéros, « Interroge-moi », zoom, retour, impression, sans WebGL.
+- Au téléphone (390 px), l'objet et les films prennent maintenant 352 px de large, quels que soient les cadres autour d'eux.
+
+Non exécuté : une vraie carte graphique, les postes du collège, un vrai téléphone, Firefox, Safari ; l'essai en classe.
