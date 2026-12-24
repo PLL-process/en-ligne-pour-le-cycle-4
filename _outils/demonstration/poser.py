@@ -182,7 +182,7 @@ def main(a):
     tout = "--verifier-tout" in a; verif = tout or "--verifier" in a
     fiches = [pathlib.Path(x) for x in a if not x.startswith("--")]
     if tout:
-        fiches = [RACINE / x for x in subprocess.check_output(["git", "-C", str(RACINE), "ls-files", "-z", "--cached", "--others", "--exclude-standard", "*demonstrations_*.json"]).decode().split("\0") if x and "_archive" not in x]
+        fiches = [RACINE / x for x in subprocess.check_output(["git", "-C", str(RACINE), "ls-files", "-z", "--cached", "--others", "--exclude-standard", "*demonstrations_*.json"]).decode().split("\0") if x and "_archive" not in x and (RACINE / x).is_file()]   # une donnée retirée, pas encore indexée, n'est plus à poser
     if not fiches: print("⛔ aucune donnée lue"); return 2
     ko = 0
     for f in fiches:

@@ -3,7 +3,7 @@ const {pathToFileURL}=require('node:url');const fs=require('node:fs');const asse
 const dir=process.env.STATION_DIR||__dirname;let checks=0;
 function ok(v,s){assert.ok(v,s);checks++}function eq(a,b){assert.equal(a,b);checks++}
 (async()=>{let b=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']});
-for(const f of fs.readdirSync(dir).filter(x=>x.endsWith('_station_alerte_cyclonique.html')||x.endsWith('station_1_besoin-et-algorithme.html'))){
+for(const f of fs.readdirSync(dir).filter(x=>x==='sequence_3e_C9.2-C8.3_station_alerte_cyclonique.html'||x.endsWith('station_1_besoin-et-algorithme.html'))){
  for(const w of [390,768,1024,1280])for(const mission of [false,true]){
  console.log(f,w,mission);
  const p=await b.newPage({offline:true,viewport:{width:w,height:1024},hasTouch:w<=1024});const errors=[];p.setDefaultTimeout(4500);p.on('pageerror',e=>errors.push(e.message));

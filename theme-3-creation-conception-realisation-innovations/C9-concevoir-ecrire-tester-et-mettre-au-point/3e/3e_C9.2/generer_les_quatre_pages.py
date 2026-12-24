@@ -99,6 +99,21 @@ _spec_num = importlib.util.spec_from_file_location("verification_numerique", _ra
 NOMBRE = importlib.util.module_from_spec(_spec_num)
 _spec_num.loader.exec_module(NOMBRE)
 
+# la feuille des démonstrations (n°394) et le bloc des mots en relief (n°398) : la page entière les porte loin de sa première
+# feuille de style, et la découpe ne les prenait pas ; posés ici par leur source unique (24/12/2026)
+_spec_dm = importlib.util.spec_from_file_location("poser_demonstration", _racine / "_outils" / "demonstration" / "poser.py")
+DEMONSTRATION = importlib.util.module_from_spec(_spec_dm); _spec_dm.loader.exec_module(DEMONSTRATION)
+_spec_rl = importlib.util.spec_from_file_location("poser_relief", _racine / "_outils" / "relief" / "poser_relief.py")
+RELIEF = importlib.util.module_from_spec(_spec_rl); _spec_rl.loader.exec_module(RELIEF)
+
+
+def poser_relief(page):
+    """Le bloc des mots en relief, avant <body> : les quatre pages n'écrivent pas leur </head> (facultatif en HTML)."""
+    if not RELIEF.PORTE_UN_RELIEF.search(RELIEF.HORS_TEXTE.sub("", page)):
+        return page
+    return page.replace("<body>", RELIEF.fabriquer_bloc(*RELIEF.trouver_sources()) + "<body>", 1)
+
+
 SRC = LOT / "sequence_3e_C9.2-C8.3_station_alerte_cyclonique.html"
 L = io.open(SRC, encoding="utf-8").read().split("\n")
 
@@ -326,6 +341,14 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
 """
 
 # ───────────────────── corrections du script commun ─────────────────────
+def une_fois(js, ancien, nouveau, partout=False):
+    """Une correction qui ne trouve plus sa ligne le dit : le 22/12/2026, `simSetVent(v)` est devenue `simSetVent(v, mesureEleve)`
+    dans la page entière, le remplacement ne faisait plus rien, et la page 1, sans banc, aurait levé une erreur (24/12/2026)."""
+    if js.count(ancien) != 1 and not (partout and ancien in js):
+        raise SystemExit("corriger_script : %d fois « %s » dans la page entière, une seule attendue" % (js.count(ancien), ancien[:70]))
+    return js.replace(ancien, nouveau)
+
+
 def corriger_script(js, page):
     # 1) collect() FUSIONNE au lieu de remplacer : sans cela, sauvegarder en
     #    page 2 effacerait les réponses de la page 1 (perte silencieuse).
@@ -345,12 +368,12 @@ def corriger_script(js, page):
     js = js.replace(ancien, nouveau)
 
     # 2) window.__valid doit repartir du stockage, pas d'un objet vide
-    js = js.replace('window.__exp = window.__exp || {};',
-                    'window.__exp = window.__exp || {};\nwindow.__valid = window.__valid || {};')
+    js = une_fois(js, 'window.__exp = window.__exp || {};',
+                  'window.__exp = window.__exp || {};\nwindow.__valid = window.__valid || {};', partout=True)
 
     # 3) le billet d'entrée n'existe qu'en page 1
-    js = js.replace('$("btnBillet").addEventListener("click", ()=>{',
-                    'if($("btnBillet")) $("btnBillet").addEventListener("click", ()=>{')
+    js = une_fois(js, '$("btnBillet").addEventListener("click", ()=>{',
+                  'if($("btnBillet")) $("btnBillet").addEventListener("click", ()=>{')
 
     # 4) les onglets sont devenus des liens : plus de bascule de panneaux
     ancien_tabs = js[js.index('/* ══════ Onglets séances ══════ */'):js.index("/* ══════ Le banc d'essai de la station ══════")]
@@ -371,17 +394,15 @@ def corriger_script(js, page):
 
     # 6) le banc n'est pas sur toutes les pages : ses fonctions et ses
     #    branchements ne touchent le DOM que s'il est là.
-    js = js.replace("function simSetVent(v){",
-                    "function simSetVent(v){\n  if(!$(\"simVent\")) return;   /* page sans banc d'essai */")
-    js = js.replace("function simTick(){",
-                    "function simTick(){\n  if(!$(\"simVent\")) return;   /* page sans banc d'essai */")
+    for tete in ("function simSetVent(v, mesureEleve){", "function simTick(){"):
+        js = une_fois(js, tete, tete + "\n  if(!$(\"simVent\")) return;   /* page sans banc d'essai */")
     js = re.sub(r'^\$\("(simVent|simVentNum|btnAcquit|btnChrono)"\)\.addEventListener',
                 lambda m: 'if($("%s")) $("%s").addEventListener' % (m.group(1), m.group(1)),
                 js, flags=re.M)
 
     # 7) l'hypothèse est saisie en page 1 et rappelée au bilan, en page 4 :
     #    quand le champ est absent, on la relit dans la sauvegarde partagée.
-    js = js.replace("""function majHyp(){
+    js = une_fois(js, """function majHyp(){
   const h = $("hyp1").value.trim();""",
                     """function majHyp(){
   /* Le champ vit en page 1, le rappel en page 4 : quand le champ est absent,
@@ -390,8 +411,8 @@ def corriger_script(js, page):
   if($("hyp1")){ h = $("hyp1").value.trim(); }
   else { try{ h = ((JSON.parse(localStorage.getItem(KEY)||"{}")||{}).inputs||{}).hyp1 || ""; }catch(e){ h = ""; } h = h.trim(); }
   if(!$("rappelHyp")) return;""")
-    js = js.replace('$("hyp1").addEventListener("input", majHyp);',
-                    'if($("hyp1")) $("hyp1").addEventListener("input", majHyp);')
+    js = une_fois(js, '$("hyp1").addEventListener("input", majHyp);',
+                  'if($("hyp1")) $("hyp1").addEventListener("input", majHyp);')
     return js
 
 def selecteur_parcours_utile(toolbar, corps_assemble):
@@ -492,6 +513,9 @@ document.addEventListener("DOMContentLoaded", () => {
     page, _ = VOIX.poser(page, str(LOT / p["fichier"]))   # n°379, chaque consigne s'écoute (20/12/2026)
     page = RESERVE.poser(page)
     page = NOMBRE.poser(page)
+    if 'class="demo' in page or 'class="methode"' in page:
+        page = DEMONSTRATION.poser_style(page)   # n°394, les réponses et les méthodes ont leur feuille (24/12/2026)
+    page = poser_relief(page)                    # n°398, les mots en relief ouvrent leur définition (24/12/2026)
     # une page retouchée depuis (voix, reliefs, démonstrations) n'est pas réécrite en silence (24/12/2026)
     if couches_posees.refuser(LOT / p["fichier"], page, forcer="--perdre-les-couches" in sys.argv):
         REFUSEES.append(p["fichier"])

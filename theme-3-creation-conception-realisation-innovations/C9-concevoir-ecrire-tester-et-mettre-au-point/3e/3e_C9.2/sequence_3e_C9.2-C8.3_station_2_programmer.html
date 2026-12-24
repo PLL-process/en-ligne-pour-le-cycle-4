@@ -2771,14 +2771,53 @@ body.ms details.epingle{display:none!important}
 .verif-nombre-locale [role="status"]:empty{display:none}
 .verif-nombre-locale [role="status"][data-verdict="juste"]{border-color:#8dedbb}
 .verif-nombre-locale [role="status"][data-verdict="revoir"]{border-color:#ffd283}
-@media print{.verif-nombre-locale{display:none!important}}
+@media print{.verif-nombre-locale,.verif-nombre-ligne{display:none!important}}
 </style>
 <script>
 (() => {
   'use strict';
+  // Construire les bornes en décimal avant de comparer. 0,16 est bien
+  // dans 0,15 ± 0,01, même si sa soustraction binaire dépasse 0,01.
+  function reponseNumeriqueDansMarge(v, attendu, marge) {
+    if (!Number.isFinite(v) || !Number.isFinite(attendu) || !Number.isFinite(marge) || marge < 0) return false;
+    if (marge === 0) return v === attendu;
+    const chiffres = n => {
+      const [m, e = '0'] = String(n).split('e');
+      return Math.max(0, (m.split('.')[1] || '').length - Number(e));
+    };
+    const unite = 10 ** Math.max(chiffres(attendu), chiffres(marge));
+    const a = Math.round(attendu * unite), b = Math.round(marge * unite);
+    if (!Number.isSafeInteger(a - b) || !Number.isSafeInteger(a + b)) {
+      return Math.abs(v - attendu) <= marge;
+    }
+    return v >= (a - b) / unite && v <= (a + b) / unite;
+  }
+  window.reponseNumeriqueDansMarge = reponseNumeriqueDansMarge;
+
+  // Le champ natif number peut supprimer la virgule selon le navigateur.
+  // Pour les réponses décimales opt-in : texte, clavier décimal, lecture entière.
+  function lireReponseDecimale(texte) {
+    const s = texte.trim();
+    if (!/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(s)) return NaN;
+    const valeur = Number(s.replace(',', '.'));
+    return Number.isFinite(valeur) ? valeur : NaN;
+  }
+  window.lireReponseDecimale = lireReponseDecimale;
+  function lireValeur(champ) {
+    if (champ.hasAttribute('data-nombre-decimal')) return lireReponseDecimale(champ.value);
+    // Même lecture que nb() des séquences : virgule ou point, unité finale facultative.
+    return champ.type === 'number' ? champ.valueAsNumber : parseFloat(champ.value.replace(',', '.'));
+  }
   function installer() {
+    document.querySelectorAll('input[data-nombre-groupe-auto]').forEach(champ => {
+      const t=champ.closest('table');
+      if(t && !t.dataset.nombreGroupe){
+        t.dataset.nombreGroupe=champ.dataset.nombreGroupeAuto;
+        t.dataset.nombreGroupeTitre='Vérifier mes valeurs';
+      }
+    });
     document.querySelectorAll('[data-nombre-groupe]').forEach(groupe => {
-      const champs = [...groupe.querySelectorAll('input[type="number"][data-nombre-attendu]')];
+      const champs = [...groupe.querySelectorAll('input[data-nombre-attendu]')];
       if (!champs.length || groupe.closest('[data-evaluation-sommative]')) return;
       const zone = document.createElement('span');
       zone.className = 'verif-nombre-locale';
@@ -2793,23 +2832,31 @@ body.ms details.epingle{display:none!important}
         c.setAttribute('aria-describedby', [c.getAttribute('aria-describedby'),retour.id].filter(Boolean).join(' '));
         c.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
       });
-      zone.append(bouton,retour); groupe.append(zone);
+      zone.append(bouton,retour);
+      if (groupe.tagName === 'TABLE') {
+        const ligne=(groupe.tFoot || groupe.createTFoot()).insertRow();
+        ligne.className='verif-nombre-ligne';
+        const cellule=ligne.insertCell();
+        cellule.colSpan=Math.max(1,...[...groupe.rows].filter(r=>r!==ligne).map(r=>[...r.cells].reduce((n,c)=>n+c.colSpan,0)));
+        cellule.append(zone);
+      } else groupe.append(zone);
       bouton.addEventListener('click', () => {
-        const vides = champs.filter(c => !Number.isFinite(c.valueAsNumber));
-        const faux = champs.filter(c => Number.isFinite(c.valueAsNumber) && Math.abs(c.valueAsNumber - Number(c.dataset.nombreAttendu)) > Number(c.dataset.nombreMarge || 0));
+        const seuils=groupe.dataset.nombreGroupe==='seuils-cyclone';
+        const vides = champs.filter(c => !Number.isFinite(lireValeur(c)));
+        const faux = champs.filter(c => Number.isFinite(lireValeur(c)) && !reponseNumeriqueDansMarge(lireValeur(c), Number(c.dataset.nombreAttendu), Number(c.dataset.nombreMarge || 0)));
         if (vides.length) {
           retour.dataset.verdict='vide';
-          retour.textContent='Il reste '+vides.length+' seuil'+(vides.length>1?'s':'')+' à renseigner.';
+          retour.textContent='Il reste '+vides.length+(seuils?' seuil':' valeur')+(vides.length>1?'s':'')+' à renseigner.';
         } else if (faux.length) {
           retour.dataset.verdict='revoir';
-          retour.textContent='À revoir : '+faux.map(c=>c.dataset.nombreNom).filter(Boolean).join(', ')+'. Relis le cahier des charges et conserve l’ordre des tests.';
+          retour.textContent='À revoir : '+faux.map(c=>c.dataset.nombreNom).filter(Boolean).join(', ')+(seuils?'. Relis le cahier des charges et conserve l’ordre des tests.':'. Compare ces valeurs à ta lecture du document ou du banc, puis réessaie.');
         } else {
           retour.dataset.verdict='juste';
-          retour.textContent='✓ Les trois seuils sont justes.';
+          retour.textContent=seuils?'✓ Les trois seuils sont justes.':'✓ Toutes les valeurs sont justes.';
         }
       });
     });
-    document.querySelectorAll('input[type="number"][data-nombre-attendu]').forEach(champ => {
+    document.querySelectorAll('input[data-nombre-attendu]').forEach(champ => {
       if (champ.closest('[data-nombre-groupe]')) return;
       const brut = champ.getAttribute('data-nombre-attendu');
       const attendu = Number(brut);
@@ -2832,12 +2879,16 @@ body.ms details.epingle{display:none!important}
       (champ.closest('label') || champ).after(zone);
       champ.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
       bouton.addEventListener('click', () => {
-        if (champ.value.trim() === '' || !Number.isFinite(champ.valueAsNumber)) {
-          retour.dataset.verdict='vide';
-          retour.textContent='Saisis un nombre, puis vérifie.';
-        } else if (Math.abs(champ.valueAsNumber - attendu) <= marge) {
+        const v=lireValeur(champ);
+        if (champ.value.trim() === '' || !Number.isFinite(v)) {
+          const format = champ.hasAttribute('data-nombre-decimal') && !!champ.value.trim();
+          retour.dataset.verdict = format ? 'format' : 'vide';
+          retour.textContent = format
+            ? 'Saisis un seul nombre, avec une virgule ou un point si besoin. L’unité est déjà indiquée.'
+            : 'Saisis un nombre, puis vérifie.';
+        } else if (reponseNumeriqueDansMarge(v, attendu, marge)) {
           retour.dataset.verdict='juste';
-          const n = new Intl.NumberFormat('fr-FR',{maximumFractionDigits:12}).format(champ.valueAsNumber);
+          const n = new Intl.NumberFormat('fr-FR',{maximumFractionDigits:12}).format(v);
           retour.textContent='✓ Correct : ' + n + (unite ? ' ' + unite : '') + '.';
         } else {
           retour.dataset.verdict='revoir';
@@ -2850,6 +2901,402 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- verification-numerique : fin -->
+<!-- relief v3 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
+<style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,#050f24) !important;background: var(--text,#e4eaf5) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,#0a1b3d);color: var(--text,#e4eaf5);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,#173666);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
+<script>
+/*! relief.js — les mots en relief (skill mots-en-relief). SOURCE UNIQUE : posée dans les pages par
+   poser_relief.py, entre deux marqueurs. Ne pas la modifier dans une page.
+
+   Ce que fait ce script, et rien d'autre :
+     1. une notion (data-relief="n" avec data-def) se touche, se survole à la souris ou s'ouvre au clavier : sa
+        définition s'affiche près du mot ; une notion marquée data-relief-renvoi prend la définition de la même notion
+        ailleurs dans la page (un bloc écrit par un outil ne porte pas la définition : il renvoie) ;
+     2. un emplacement [data-relief-legende] reçoit la légende des formes que la page emploie ;
+     3. une zone [data-relief-cache] reçoit le bouton « Cacher les mots à retenir » (les notions deviennent des trous
+        que l'élève retrouve, puis touche pour vérifier).
+   Sans ce script, la page reste entière : les formes sont posées par la feuille de style seule.
+   Aucun réseau, aucun stockage, aucune dépendance ; fonctionne hors ligne et en file://. */
+(function () {
+  "use strict";
+  if (window.Relief) return;
+
+  var doc = document;
+  var NOTION = '[data-relief="n"]';
+  var NOTION_DEFINIE = '[data-relief="n"][data-def]';
+  var NOTION_OUVRABLE = NOTION_DEFINIE + ',[data-relief="n"][data-relief-renvoi]';
+  var SURVOL = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+  var COMMANDES = "a[href],button,label,summary,select,option,textarea,input";
+  var LEGENDE = [
+    ["n", "mot à retenir", "touche-le ou survole-le : sa définition s’ouvre"],
+    ["l", "donc", "un mot qui relie deux idées"],
+    ["v", "n’est pas", "attention, piège"],
+    ["c", "Compare", "ce que tu dois faire"]
+  ];
+  var fiche = null, parties = null, ouvertPar = null, popover = false, audio = null, attente = 0;
+  var parSurvol = false, minuterie = 0;
+
+  function cleDe(el) {
+    return (el.getAttribute("data-terme") || el.textContent).replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  /* la notion qui porte la définition : elle-même, ou la même notion ailleurs dans la page */
+  function sourceDe(el) {
+    if (el.hasAttribute("data-def")) return el;
+    if (!el.hasAttribute("data-relief-renvoi")) return null;
+    var cle = cleDe(el), liste = doc.querySelectorAll(NOTION_DEFINIE);
+    for (var i = 0; i < liste.length; i++) if (cleDe(liste[i]) === cle) return liste[i];
+    return null;
+  }
+  function annulerMinuterie() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = 0; }
+  }
+
+  function zoneEteinte(el) {
+    var z = el.closest("[data-relief-zone]");
+    return !!z && z.getAttribute("data-relief-zone") === "aucun";
+  }
+  function dansUneCommande(el) {
+    var c = el.parentElement && el.parentElement.closest(COMMANDES);
+    return !!c;
+  }
+  function estNatif(el) {
+    return el.tagName === "A" || el.tagName === "BUTTON";
+  }
+  function rendreTouchable(el) {
+    if (el.hasAttribute("data-relief-pret")) return;
+    el.setAttribute("data-relief-pret", "");
+    if (estNatif(el)) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+  }
+
+  /* ---------- 1. La définition au toucher ---------- */
+
+  function preparer(racine) {
+    var liste = racine.querySelectorAll ? racine.querySelectorAll(NOTION_OUVRABLE) : [];
+    for (var i = 0; i < liste.length; i++) {
+      var el = liste[i];
+      if (el.hasAttribute("data-relief-pret") || zoneEteinte(el) || dansUneCommande(el) || !sourceDe(el)) continue;
+      rendreTouchable(el);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function creer(nom, classe, texte) {
+    var el = doc.createElement(nom);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    return el;
+  }
+
+  function creerFiche() {
+    fiche = creer("div", "relief-fiche");
+    fiche.id = "relief-fiche";
+    fiche.setAttribute("role", "dialog");
+    fiche.setAttribute("tabindex", "-1");
+    parties = {
+      mot: creer("strong", "relief-fiche-mot"),
+      def: creer("p", "relief-fiche-def"),
+      ex: creer("p", "relief-fiche-ex"),
+      ecouter: creer("button", "relief-fiche-ecouter", "🔊 Écouter"),
+      fermer: creer("button", "relief-fiche-fermer", "✕")
+    };
+    parties.ecouter.type = "button";
+    parties.fermer.type = "button";
+    parties.fermer.setAttribute("aria-label", "Fermer la définition");
+    fiche.appendChild(parties.mot);
+    fiche.appendChild(parties.def);
+    fiche.appendChild(parties.ex);
+    fiche.appendChild(parties.ecouter);
+    fiche.appendChild(parties.fermer);
+    /* popover « manual » : la fiche passe au-dessus des barres fixes (mode mission), et c'est ce script qui décide
+       quand elle se ferme — un second toucher sur le même mot la referme au lieu de la rouvrir. */
+    popover = typeof fiche.showPopover === "function";
+    if (popover) fiche.setAttribute("popover", "manual");
+    parties.ecouter.addEventListener("click", ecouter);
+  }
+
+  function remplir(el) {
+    var source = sourceDe(el) || el;
+    var mot = el.getAttribute("data-terme") || source.getAttribute("data-terme") || el.textContent.replace(/\s+/g, " ").trim();
+    var ex = source.getAttribute("data-ex");
+    var son = source.getAttribute("data-audio");
+    parties.mot.textContent = mot;
+    parties.def.textContent = source.getAttribute("data-def");
+    parties.ex.textContent = "";
+    parties.ex.hidden = !ex;
+    if (ex) {
+      parties.ex.appendChild(creer("b", "", "Exemple : "));
+      parties.ex.appendChild(doc.createTextNode(ex));
+    }
+    parties.ecouter.hidden = !son;
+    parties.ecouter.setAttribute("data-src", son || "");
+    fiche.setAttribute("aria-label", "Définition : " + mot);
+  }
+
+  function ecouter() {
+    var src = parties.ecouter.getAttribute("data-src");
+    if (!src) return;
+    if (audio) { audio.pause(); audio = null; }
+    try {
+      audio = new Audio(src);
+      audio.addEventListener("error", function () { parties.ecouter.hidden = true; });
+      var lecture = audio.play();
+      if (lecture && lecture.catch) lecture.catch(function () { parties.ecouter.hidden = true; });
+    } catch (e) { parties.ecouter.hidden = true; }
+  }
+
+  function placer() {
+    attente = 0;
+    if (!ouvertPar || !fiche) return;
+    var r = ouvertPar.getBoundingClientRect();
+    var largeur = doc.documentElement.clientWidth, hauteur = window.innerHeight, marge = 8;
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > hauteur) { fermer(false); return; }
+    var fw = fiche.offsetWidth, fh = fiche.offsetHeight;
+    var x = Math.max(marge, Math.min(r.left, largeur - fw - marge));
+    var dessous = r.bottom + marge, dessus = r.top - fh - marge;
+    var y = (dessous + fh <= hauteur - marge || dessus < marge) ? dessous : dessus;
+    y = Math.max(marge, Math.min(y, hauteur - fh - marge));
+    fiche.style.left = Math.round(x) + "px";
+    fiche.style.top = Math.round(y) + "px";
+  }
+  function replacer() {
+    if (ouvertPar && !attente) attente = window.requestAnimationFrame(placer);
+  }
+
+  function ouvrir(el, auClavier) {
+    if (!fiche) creerFiche();
+    if (ouvertPar) fermer(false);
+    remplir(el);
+    /* dans un <dialog> ouvert en modal, le reste de la page est inerte : la fiche loge dans le dialogue */
+    var hote = el.closest("dialog[open]") || doc.body;
+    if (fiche.parentNode !== hote) hote.appendChild(fiche);
+    ouvertPar = el;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "true");
+    el.setAttribute("aria-controls", fiche.id);
+    fiche.classList.add("relief-ouverte");
+    if (popover) {
+      try { fiche.showPopover(); } catch (e) { popover = false; fiche.removeAttribute("popover"); }
+    }
+    placer();
+    if (auClavier) fiche.focus({ preventScroll: true });
+  }
+
+  function fermer(rendreLeFocus) {
+    annulerMinuterie();
+    if (!ouvertPar) return;
+    var el = ouvertPar;
+    ouvertPar = null;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "false");
+    if (audio) { audio.pause(); audio = null; }
+    fiche.classList.remove("relief-ouverte");
+    if (popover) { try { fiche.hidePopover(); } catch (e) { /* déjà fermée */ } }
+    if (rendreLeFocus && el.focus) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- 2. La légende ---------- */
+
+  function poserLegendes(racine) {
+    var places = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-legende]:not([data-relief-pret])") : [];
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      place.setAttribute("data-relief-pret", "");
+      var volet = creer("details", "relief-legende");
+      if (place.getAttribute("data-relief-legende") === "ouverte") volet.open = true;
+      volet.appendChild(creer("summary", "", "🔎 Les mots en relief"));
+      var liste = creer("ul");
+      for (var j = 0; j < LEGENDE.length; j++) {
+        var code = LEGENDE[j][0];
+        if (!doc.querySelector('[data-relief="' + code + '"]')) continue;
+        var ligne = creer("li");
+        var exemple = creer("span", "", LEGENDE[j][1]);
+        exemple.setAttribute("data-relief", code);
+        ligne.appendChild(exemple);
+        ligne.appendChild(creer("span", "", LEGENDE[j][2]));
+        liste.appendChild(ligne);
+      }
+      if (!liste.children.length) continue;
+      volet.appendChild(liste);
+      place.appendChild(volet);
+    }
+  }
+
+  /* ---------- 3. Les mots cachés ---------- */
+
+  function notionsDe(zone) {
+    return zone.querySelectorAll(NOTION);
+  }
+  function estCachee(el) {
+    return !!el.closest(".relief-masque") && !el.classList.contains("relief-revele");
+  }
+  function compter(zone) {
+    var mots = notionsDe(zone), trouves = 0;
+    for (var i = 0; i < mots.length; i++) if (mots[i].classList.contains("relief-revele")) trouves++;
+    var compte = zone.reliefBarre.querySelector(".relief-cache-compte");
+    if (!zone.classList.contains("relief-masque")) compte.textContent = "";
+    else if (trouves === mots.length) compte.textContent = "Tous les mots sont retrouvés : " + trouves + " sur " + mots.length + ".";
+    else compte.textContent = trouves + (trouves > 1 ? " mots retrouvés" : " mot retrouvé") + " sur " + mots.length;
+  }
+  function liberer(el) {
+    el.removeAttribute("aria-label");
+    if (el.hasAttribute("data-relief-prete")) {
+      el.removeAttribute("data-relief-prete");
+      el.removeAttribute("data-relief-pret");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("role");
+      if (el.hasAttribute("data-def") && el.parentNode) preparer(el.parentNode);
+    }
+  }
+  function basculer(zone) {
+    var cacher = !zone.classList.contains("relief-masque");
+    var mots = notionsDe(zone), barre = zone.reliefBarre;
+    if (ouvertPar) fermer(false);
+    zone.classList.toggle("relief-masque", cacher);
+    for (var i = 0; i < mots.length; i++) {
+      var el = mots[i];
+      el.classList.remove("relief-revele");
+      if (cacher) {
+        if (!el.hasAttribute("data-relief-pret") && !dansUneCommande(el)) {
+          rendreTouchable(el);
+          el.setAttribute("data-relief-prete", "");
+        }
+        el.setAttribute("aria-label", "mot caché");
+      } else liberer(el);
+    }
+    var bouton = barre.querySelector(".relief-cache-bouton");
+    bouton.textContent = cacher ? "👁 Montrer tous les mots" : "🙈 Cacher les mots à retenir";
+    bouton.setAttribute("aria-pressed", cacher ? "true" : "false");
+    barre.querySelector(".relief-cache-aide").hidden = !cacher;
+    compter(zone);
+  }
+  function reveler(el) {
+    var zone = el.closest(".relief-masque");
+    el.classList.add("relief-revele");
+    liberer(el);
+    if (zone && zone.reliefBarre) compter(zone);
+  }
+  function poserCaches(racine) {
+    var zones = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-cache]:not([data-relief-pret])") : [];
+    for (var i = 0; i < zones.length; i++) {
+      var zone = zones[i];
+      if (!notionsDe(zone).length || zoneEteinte(zone) || !zone.parentNode) continue;
+      zone.setAttribute("data-relief-pret", "");
+      var barre = creer("div", "relief-cache-barre");
+      var bouton = creer("button", "relief-cache-bouton", "🙈 Cacher les mots à retenir");
+      bouton.type = "button";
+      bouton.setAttribute("aria-pressed", "false");
+      var compte = creer("span", "relief-cache-compte");
+      compte.setAttribute("aria-live", "polite");
+      var aide = creer("p", "relief-cache-aide",
+        "Retrouve chaque mot dans ta tête, ou écris-le sur une feuille de brouillon. Puis touche le trou pour vérifier.");
+      aide.hidden = true;
+      barre.appendChild(bouton);
+      barre.appendChild(compte);
+      barre.appendChild(aide);
+      zone.parentNode.insertBefore(barre, zone);
+      zone.reliefBarre = barre;
+      bouton.addEventListener("click", basculer.bind(null, zone));
+    }
+  }
+
+  /* ---------- Écoutes : une seule de chaque, pour toute la page (un écran recopié par le mode mission marche aussi) ---------- */
+
+  doc.addEventListener("click", function (e) {
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    var notion = cible.closest(NOTION);
+    if (notion && estCachee(notion)) { e.preventDefault(); reveler(notion); return; }
+    if (fiche && fiche.contains(cible)) {
+      if (cible.closest(".relief-fiche-fermer")) fermer(true);
+      return;
+    }
+    if (notion && notion.hasAttribute("data-relief-pret") && !zoneEteinte(notion) && sourceDe(notion)) {
+      e.preventDefault(); /* un lien vers le lexique reste le repli sans script ; avec le script, la fiche suffit */
+      annulerMinuterie();
+      /* ouverte par le survol : le clic la garde ouverte (elle ne se fermera plus quand la souris s'éloigne) */
+      if (ouvertPar === notion && parSurvol) { parSurvol = false; return; }
+      if (ouvertPar === notion) fermer(false); else ouvrir(notion, false);
+      return;
+    }
+    if (ouvertPar) fermer(false);
+  });
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ouvertPar) { fermer(true); return; }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var cible = e.target;
+    if (!cible || !cible.matches || !cible.matches(NOTION) || estNatif(cible)) return;
+    if (estCachee(cible)) { e.preventDefault(); reveler(cible); return; }
+    if (!cible.hasAttribute("data-relief-pret") || !sourceDe(cible)) return;
+    e.preventDefault();
+    annulerMinuterie();
+    if (ouvertPar === cible && !parSurvol) fermer(true); else { ouvrir(cible, true); parSurvol = false; }
+  });
+
+  /* À la souris seulement (un écran tactile n'a pas de survol) : la définition s'ouvre quand le pointeur s'arrête sur
+     le mot, et se referme quand il le quitte — sauf s'il passe sur la fiche, ou si un clic l'a gardée ouverte. */
+  doc.addEventListener("mouseover", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    if (fiche && fiche.contains(cible)) { annulerMinuterie(); return; }
+    var notion = cible.closest(NOTION);
+    if (!notion || !notion.hasAttribute("data-relief-pret") || zoneEteinte(notion) || estCachee(notion) || !sourceDe(notion)) return;
+    annulerMinuterie();
+    if (ouvertPar === notion) return;
+    if (ouvertPar && !parSurvol) return; /* une fiche gardée ouverte par un clic ne se remplace pas au passage */
+    minuterie = setTimeout(function () {
+      minuterie = 0;
+      if (ouvertPar && !parSurvol) return;
+      ouvrir(notion, false);
+      parSurvol = true;
+    }, 180);
+  });
+  doc.addEventListener("mouseout", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target, vers = e.relatedTarget;
+    if (!cible || !cible.closest) return;
+    if (!cible.closest(NOTION) && !(fiche && fiche.contains(cible))) return;
+    if (vers && ((fiche && fiche.contains(vers)) || (ouvertPar && ouvertPar.contains(vers)))) return;
+    annulerMinuterie();
+    if (ouvertPar && parSurvol) minuterie = setTimeout(function () { minuterie = 0; if (parSurvol) fermer(false); }, 260);
+  });
+
+  window.addEventListener("scroll", replacer, true);
+  window.addEventListener("resize", replacer);
+
+  function appliquer(racine) {
+    racine = racine || doc;
+    preparer(racine);
+    poserLegendes(racine);
+    poserCaches(racine);
+  }
+
+  function demarrer() {
+    appliquer(doc);
+    /* ce qu'un autre script ajoute plus tard (écran de mission recopié, correction dépliée) est préparé à son tour */
+    if (window.MutationObserver && doc.body) {
+      new MutationObserver(function (lots) {
+        for (var i = 0; i < lots.length; i++) {
+          var ajouts = lots[i].addedNodes;
+          for (var j = 0; j < ajouts.length; j++) {
+            var noeud = ajouts[j];
+            if (noeud.nodeType !== 1 || noeud === fiche || (fiche && fiche.contains(noeud))) continue;
+            if (noeud.matches && noeud.matches(NOTION_DEFINIE)) preparer(noeud.parentNode || doc);
+            appliquer(noeud);
+          }
+        }
+      }).observe(doc.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.Relief = { version: "2", appliquer: appliquer, fermer: function () { fermer(false); } };
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+})();
+</script>
+<!-- relief : fin -->
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -2970,7 +3417,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
         <span><span class="del-sim rouge" id="simDelRouge"></span> <span style="font-size:.85em">rouge D4</span></span>
         <span class="buzzer-sim" id="simBuz">🔇 buzzer muet</span>
       </div>
-      <p style="font-size:.82em;color:var(--sub);margin:2px 0 8px">Un <b>seul</b> voyant allumé à la fois. <br>Le <b>vert est fixe</b> ; les trois autres <b>pulsent</b> — la pulsation est un signal, pas une décoration. <br>Le niveau est <b>toujours écrit</b> sur l'écran : tu n'as jamais besoin de la couleur seule pour le lire.</p>
+      <p style="font-size:.82em;color:var(--sub);margin:2px 0 8px">Un <b>seul</b> voyant allumé à la fois. <br>Le <b>vert est fixe</b> ; les trois autres pulsent — la pulsation est un signal, pas une décoration. <br>Le niveau est <b>toujours écrit</b> sur l'écran : tu n'as jamais besoin de la couleur seule pour le lire.</p>
       <ul class="verrous-liste" id="verrousListe" aria-label="Expériences tracées au banc">
         <li id="v-lecture">☐ J'ai fait varier le vent et observé la mesure</li>
         <li id="v-niveaux">☐ J'ai atteint les 4 niveaux (veille · tempête tropicale · ouragan · ouragan majeur)</li>
@@ -2985,7 +3432,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
 <div class="seance-bloc" id="seance-3">
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Une station a trois seuils&nbsp;: tempête dès 63&nbsp;km/h (kilomètres par heure), ouragan dès 118&nbsp;km/h, ouragan majeur dès 178&nbsp;km/h.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -3158,7 +3605,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       <div><b>Ressources :</b> l'interface Vittascience, par le lien ci-dessous, les captures des 4 paliers, et le banc d'essai de la station (en haut de page).</div>
     </div></details>
 
-    <div class="retenir"><b>📏 Une seule échelle, une seule station.</b> Tu programmes en <b>km/h</b>, du début à la fin — dans l'éditeur, au banc d'essai, dans le protocole de recette et dans le procès-verbal. Il n'y a pas d'échelle « d'exercice » à côté de l'échelle « réelle » : c'est la même, et chaque nombre porte son unité.
+    <div class="retenir" data-relief-cache><b>📏 Une seule échelle, une seule station.</b> Tu programmes en <b>km/h</b>, du début à la fin — dans l'éditeur, au banc d'essai, dans le protocole de <b data-relief="n" data-def="Les essais avant la mise en service. En anglais : acceptance test.">recette</b> et dans le <b data-relief="n" data-def="Le document signé de la recette. En anglais : test report.">procès-verbal</b>. Il <strong data-relief="v">n'y a pas</strong> d'échelle « d'exercice » à côté de l'échelle « réelle » : c'est la même, et chaque nombre porte son unité.
       <details class="rappel-montage" style="margin-top:10px">
         <summary>📋 Le montage et ses quatre niveaux : seuils, broches, voyants, buzzer et écran</summary>
       <div style="overflow-x:auto;margin-top:10px">
@@ -3174,11 +3621,11 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
         </table>
       </div>
       <p style="margin:8px 0 0"><b>Entrée :</b> potentiomètre « anémomètre simulé » sur <b>A1</b> — lecture brute 0-1023, convertie en <b>0 à 250 km/h</b>. <b>Bouton d'acquittement</b> sur <b>D2</b> (séance 5). <b>Écran <abbr class="sigle" title="écran à cristaux liquides" tabindex="0">LCD</abbr> <abbr class="sigle" title="Red-Green-Blue, rouge-vert-bleu : les trois couleurs que l&#x27;écran mélange" tabindex="0">RGB</abbr></b> sur <b><abbr class="sigle" title="Inter-Integrated Circuit : une liaison à deux fils entre la carte et un écran ou un capteur" tabindex="0">I2C</abbr></b>.</p>
-      <p style="margin:8px 0 0"><b>Un seul voyant allumé à la fois</b>, et le vert ne pulse pas : une lumière qui clignote en permanence, on finit par ne plus la voir. <br>La pulsation doit rester un <b>signal</b>. <br>Et le niveau est <b>toujours écrit en toutes lettres</b> sur l'écran : personne ne doit dépendre de la couleur ou du clignotement pour savoir où on en est.</p>
+      <p style="margin:8px 0 0"><b>Un seul voyant allumé à la fois</b>, et le vert ne pulse pas : une lumière qui clignote en permanence, on finit par ne plus la voir. <br>La pulsation doit rester un <b>signal</b>. <br>Et le niveau est toujours écrit en toutes lettres sur l'écran : personne ne doit dépendre de la couleur ou du clignotement pour savoir où on en est.</p>
       </details>
     </div>
 
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c5bbebdc2dd" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> avance <b>palier par palier</b>.<br>Premier geste : <b>enregistre et nomme ton programme</b> <code>3e-STATION-palier1-TON NOM</code> (un programme sans nom est introuvable la semaine suivante).<br>Puis, à chaque palier :<br>① Construis les blocs.<br>② Lance le <b>simulateur</b>.<br>③ Compare avec la capture du résultat attendu.<br>④ <b>Enregistre sous le nom du palier</b>.<br>⑤ Passe au palier suivant.<br>Tes manipulations au banc d'essai de cette page (en haut) sont tracées et comptent aussi pour la validation.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c5bbebdc2dd" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> avance <b>palier par palier</b>.<br>Premier geste : <b>enregistre et nomme ton programme</b> <code>3e-STATION-palier1-TON NOM</code> (un programme sans nom est introuvable la semaine suivante).<br>Puis, à chaque palier :<br>① <b data-relief="c">Construis</b> les blocs.<br>② <b data-relief="c">Lance</b> le <b>simulateur</b>.<br>③ <b data-relief="c">Compare</b> avec la capture du résultat attendu.<br>④ <b>Enregistre sous le nom du palier</b>.<br>⑤ Passe au palier suivant.<br>Tes manipulations au banc d'essai de cette page (en haut) sont tracées et comptent aussi pour la validation.</div>
 
     <div class="palier" id="vitta-embed">
       <h4>🖥 L'interface Vittascience — dans l'onglet Vittascience</h4>
@@ -3193,7 +3640,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       <details class="repli-vitta-details" style="margin-top:10px">
         <summary>🔌 Pas de connexion ? Voici comment travailler quand même</summary>
         <div class="repli-vitta" style="border:2px dashed var(--hl);border-radius:10px;padding:16px;background:#08132c;margin-top:8px">
-          <p style="margin-top:0">Pas de connexion, réseau du collège filtré, page ouverte hors ligne : <b>tout reste faisable</b>.</p>
+          <p style="margin-top:0">Pas de connexion, réseau du collège filtré, page ouverte hors ligne : tout reste faisable.</p>
           <ol style="margin-bottom:8px">
             <li><b>Plan B — sans connexion du tout :</b> les <b>captures des paliers</b> et celles du <b>programme complet</b>, ci-dessous, montrent le programme bloc à bloc, et le <b>banc d'essai</b> en haut de cette page reproduit le comportement de la station. <br>Tu peux répondre à TOUTES les questions et valider l'activité — la construction des blocs se fera à la séance suivante ou à la maison.</li>
           </ol>
@@ -3219,7 +3666,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       </figure>
       <details class="approfondissement" style="margin:10px 0">
         <summary>🎨 Pourquoi les seuils portent-ils un nom de couleur ?</summary>
-        <div class="retenir">Parce que c'est la couleur qui se lit d'un coup d'œil sur la station, et parce que <code>seuilJaune</code> se retrouve instantanément dans le programme quand on cherche « le seuil du voyant jaune ». Le <b>niveau</b>, lui, garde son nom réel — <b>tempête tropicale</b>, <b>ouragan</b>, <b>ouragan majeur</b> — parce que c'est celui-là qui s'écrit sur l'écran, et qu'un habitant ne connaît pas nos variables. Deux vocabulaires, deux usages : celui du programmeur et celui de la population.</div>
+        <div class="retenir" data-relief-cache><span data-relief="l">Parce que</span> c'est la couleur qui se lit d'un coup d'œil sur la station, et parce que <code>seuilJaune</code> se retrouve instantanément dans le programme quand on cherche « le <b data-relief="n" data-def="La valeur où le niveau change. En anglais : threshold.">seuil</b> du voyant jaune ». Le <b>niveau</b>, lui, garde son nom réel — <b>tempête tropicale</b>, <b>ouragan</b>, <b>ouragan majeur</b> — parce que c'est celui-là qui s'écrit sur l'écran, et qu'un habitant <strong data-relief="v">ne connaît pas</strong> nos variables. Deux vocabulaires, deux usages : celui du programmeur et celui de la population.</div>
       </details>
       <p>👀 <b>VÉRIFIE au simulateur :</b> tourne le <b>potentiomètre</b> — la valeur affichée au moniteur doit monter et descendre avec ton geste, entre <b>0 et 250 km/h</b>. <br>Si elle dépasse 250 ou reste bloquée à 0, c'est la conversion qu'il faut relire.</p>
       <div class="assoc"><label for="a3_p1">Le potentiomètre est à mi-course : la lecture brute de A1 vaut environ 512. Que vaut alors <code>vitesseVent</code> ?</label><input type="number" id="a3_p1" data-nombre-attendu="125" data-nombre-unite="km/h" data-nombre-marge="2" data-nombre-indice="Place la lecture brute dans la relation qui convertit les mesures du capteur en km/h." placeholder="km/h"></div>
@@ -3266,6 +3713,30 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
 <p class="page-suivante"><a class="btn lien-seance" href="#seance-4">Séance 4 — Programmer en blocs : alerter ›</a></p>
 </div>
 <div class="seance-bloc" id="seance-4">
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu dessines l'algorigramme de la station.</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Quelle forme porte une décision OUI / NON&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="le losange"><label for="rp4_1__1">le losange</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="le rectangle"><label for="rp4_1__2">le rectangle</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="l'ovale"><label for="rp4_1__3">l'ovale</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="la flèche qui remonte"><label for="rp4_1__4">la flèche qui remonte</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Le capteur donne le vent en m/s (mètres par seconde). Les seuils de la station sont écrits en km/h.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Que fais-tu avant de comparer&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="tu compares directement : ce sont des nombres"><label for="rp4_2__1">tu compares directement : ce sont des nombres</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="tu arrondis les seuils à la dizaine"><label for="rp4_2__2">tu arrondis les seuils à la dizaine</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="tu convertis, pour que mesure et seuils soient dans la même unité"><label for="rp4_2__3">tu convertis, pour que mesure et seuils soient dans la même unité</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="tu changes de capteur"><label for="rp4_2__4">tu changes de capteur</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 <section class="card" id="rp-act4">
   <h2>🧱 Séance 4 — Programmer la station en blocs sur Vittascience : alerter, puis vérifier</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : comment traduire notre algorithme en un programme qui commande la vraie carte ? (suite)</p>
@@ -3283,8 +3754,8 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
 
     <div class="palier">
       <h4>Palier 3 — Alerter : la station parle</h4>
-      <p class="faire">👉 FAIS : dans la catégorie <b>Fonctions</b>, <i>définis</i> quatre sous-programmes — <code>mode_vert</code>, <code>mode_jaune</code>, <code>mode_orange</code>, <code>mode_rouge</code>. <b>Chacun impose l'état des SEPT sorties</b> : les quatre voyants (vert <b>D6</b>, jaune <b>D7</b>, orange <b>D3</b>, rouge <b>D4</b>), le buzzer <b>D5</b> et les deux lignes de l'écran. <br>Puis remplace le contenu de chaque branche de ta cascade par un simple <i>appeler <code>mode_…</code></i>.</p>
-      <div class="retenir" style="margin:10px 0"><b>🔑 Pourquoi imposer TOUTES les sorties à chaque fois ?</b> Si <code>mode_orange</code> se contente d'<i>allumer</i> l'orange, le voyant rouge allumé une seconde plus tôt <b>reste allumé</b> : la station afficherait deux niveaux à la fois. Un mode ne dit pas « ce que j'allume », il dit <b>« à quoi ressemble la station entière quand je suis en ouragan »</b>. Éteindre est aussi important qu'allumer — et avec quatre voyants, l'oubli se voit tout de suite.</div>
+      <p class="faire">👉 FAIS : dans la catégorie <b>Fonctions</b>, <i>définis</i> quatre sous-programmes — <code>mode_vert</code>, <code>mode_jaune</code>, <code>mode_orange</code>, <code>mode_rouge</code>. Chacun impose l'état des SEPT sorties : les quatre voyants (vert <b>D6</b>, jaune <b>D7</b>, orange <b>D3</b>, rouge <b>D4</b>), le buzzer <b>D5</b> et les deux lignes de l'écran. <br>Puis remplace le contenu de chaque branche de ta cascade par un simple <i>appeler <code>mode_…</code></i>.</p>
+      <div class="retenir" style="margin:10px 0"><b>🔑 Pourquoi imposer TOUTES les sorties à chaque fois ?</b> Si <code>mode_orange</code> se contente d'<i>allumer</i> l'orange, le voyant rouge allumé une seconde plus tôt <b>reste allumé</b> : la station afficherait deux niveaux à la fois. Un mode <strong data-relief="v">ne dit pas</strong> « ce que j'allume », il dit <b>« à quoi ressemble la station entière quand je suis en ouragan »</b>. Éteindre est aussi important qu'allumer — et avec quatre voyants, l'oubli se voit tout de suite.</div>
       <figure style="margin:1rem 0">
         <div class="bloc-cadre" tabindex="0" role="group" aria-label="Capture du palier 3, la boucle : sur un petit écran, fais défiler l'image vers la droite">
           <img class="figure bloc-capture" src="Images/vittascience/bloc_vitta_palier3_cascade_et_appels.png" style="--l:990px" width="990" height="730" loading="lazy" alt="Capture d'écran réelle de Vittascience au palier 3 : le bloc « Répéter indéfiniment ». La cascade du palier 2 est la même, mais chaque branche ne contient plus qu'un appel : mode_rouge si vitesseVent est supérieur ou égal à seuilRouge ; mode_orange sinon si vitesseVent est supérieur ou égal à seuilOrange ; mode_jaune sinon si vitesseVent est supérieur ou égal à seuilJaune ; mode_vert sinon.">
@@ -3378,7 +3849,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
         </figure>
       </details>
       </details>
-      <div class="erreurs" style="margin-top:12px"><b>⚠ Ce que le simulateur ne montre pas fidèlement :</b> dans le simulateur de Vittascience, <b>tous les voyants sont dessinés en vert</b>, quelle que soit la couleur réelle de la <abbr class="sigle" title="diode électroluminescente" tabindex="0">DEL</abbr> branchée. Ne te fie donc pas à la couleur de l'image : lis <b>quelle broche</b> est ON (D6, D7, D3 ou D4) et <b>ce qui est écrit sur l'écran</b>. C'est exactement pour cette raison que le niveau est toujours écrit <b>en toutes lettres</b> — et c'est une bonne leçon d'interface humain-machine (IHM) : un système qui ne parle que par la couleur ne parle pas à tout le monde.</div>
+      <div class="erreurs" style="margin-top:12px"><b>⚠ Ce que le simulateur ne montre pas fidèlement :</b> dans le simulateur de Vittascience, <b>tous les voyants sont dessinés en vert</b>, quelle que soit la couleur réelle de la <abbr class="sigle" title="diode électroluminescente" tabindex="0">DEL</abbr> branchée. Ne te fie donc pas à la couleur de l'image : lis <b>quelle broche</b> est ON (D6, D7, D3 ou D4) et <b>ce qui est écrit sur l'écran</b>. C'est exactement pour cette raison que le niveau est toujours écrit en toutes lettres — et c'est une bonne leçon d'interface humain-machine (IHM) : un système qui ne parle que par la couleur ne parle pas à tout le monde.</div>
     </div>
 
     <details class="prof approfondissement">
@@ -3425,8 +3896,8 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       <button class="btn small" data-check="3" style="margin-top:8px">✔ Vérifier mes réponses (et mes expériences au banc)</button>
       <div class="feedback" id="fb3" role="status"></div>
     </div>
-    <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Palier 1 : 512 est à peu près la <b>moitié</b> de 1023, et l'échelle va de 0 à 250 km/h. <br>Pour la deuxième question, situe le résultat parmi les trois seuils. <br>Palier 2 : rejoue le scénario de l'activité 2 avec 200 km/h ; et relis ce que « ≥ » veut dire exactement. <br>Palier 3 : 130 est entre 118 et 178 — et pense à l'état de <b>toutes</b> les sorties, pas d'une seule.</p></details>
-    <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p><b>Palier 1</b> : 512 × 250 ÷ 1023 ≈ <b>125 km/h</b> (accepté : 123 à 127) — et 125 est au-dessus de 118 sans atteindre 178, donc <b>ouragan</b>.</p><p><b>Palier 2</b> : 200 ≥ 63 est vrai → son programme s'arrête à « tempête tropicale » sans jamais tester les deux seuils supérieurs : le bug coûte <b>deux</b> niveaux. <br>Et « &gt; 178 » exclut 178 lui-même : à 178 pile, son programme dit « ouragan » alors que le cahier des charges dit « ouragan majeur ».</p><p><b>Palier 3</b> : entre 118 et 178 → orange SEUL, les trois autres voyants éteints, buzzer muet ; deux voyants allumés en même temps = un mode qui a oublié d'éteindre les autres.</p></details>
+    <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Palier 1 : 512 est à peu près la moitié de 1023, et l'échelle va de 0 à 250 km/h. <br>Pour la deuxième question, situe le résultat parmi les trois seuils. <br>Palier 2 : rejoue le scénario de l'activité 2 avec 200 km/h ; et relis ce que « ≥ » veut dire exactement. <br>Palier 3 : 130 est entre 118 et 178 — et pense à l'état de toutes les sorties, pas d'une seule.</p></details>
+    <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p><b>Palier 1</b> : 512 × 250 ÷ 1023 ≈ <b>125 km/h</b> (accepté : 123 à 127) — et 125 est au-dessus de 118 sans atteindre 178, donc <b>ouragan</b>.</p><p><b>Palier 2</b> : 200 ≥ 63 est vrai → son programme s'arrête à « tempête tropicale » sans jamais tester les deux seuils supérieurs : le bug coûte deux niveaux. <br>Et « &gt; 178 » exclut 178 lui-même : à 178 pile, son programme dit « ouragan » alors que le cahier des charges dit « ouragan majeur ».</p><p><b>Palier 3</b> : entre 118 et 178 → orange SEUL, les trois autres voyants éteints, buzzer muet ; deux voyants allumés en même temps = un mode qui a oublié d'éteindre les autres.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
 <!-- questions-394 « a3_p1b » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a3_p1b" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
@@ -3463,7 +3934,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
 
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> oublier d'enregistrer à chaque palier (une page rechargée = tout perdu) ; mettre les seuils <b>dans la boucle</b> au lieu de « au démarrage », ou écrire 63, 118 et 178 en dur dans les tests au lieu d'utiliser les variables — on perd alors tout l'intérêt de pouvoir régler les seuils en un seul endroit ; utiliser « supérieur » au lieu de « supérieur ou égal » ; oublier d'éteindre les sorties des autres modes ; <b>oublier la conversion</b> — comparer directement la lecture brute de A1 (0-1023) aux seuils en km/h ; sortir la lecture du capteur de la boucle — la valeur se fige à jamais.</div>
-    <div class="retenir"><b>📌 À retenir :</b> traduire un algorithme en blocs = même logique, autre écriture. On construit <b>par paliers</b> : lire → décider → alerter, en <b>testant chaque palier au simulateur</b> avant d'empiler le suivant. Les <b>seuils sont des variables</b> réglées au démarrage, jamais des nombres cachés au fond des tests. Chaque <b>sous-programme de mode</b> impose l'état de TOUTES les sorties. Et la <b>lecture brute</b> du capteur (0-1023) n'est pas la <b>vitesse du vent</b> (0-250 km/h) : la conversion × 250 ÷ 1023 est le seul pont entre les deux.</div>
+    <div class="retenir" data-relief-cache><b>📌 À retenir :</b> traduire un <b data-relief="n" data-def="Une suite de règles à suivre, dans l&#x27;ordre, pour résoudre un problème.">algorithme</b> en blocs = même logique, autre écriture. On construit <b>par paliers</b> : lire → décider → alerter, en testant chaque palier au simulateur avant d'empiler le suivant. Les <b>seuils sont des variables</b> réglées au démarrage, jamais des nombres cachés au fond des tests. Chaque <b>sous-programme de mode</b> impose l'état de TOUTES les sorties. Et la <b>lecture brute</b> du <b data-relief="n" data-def="Élément qui mesure une grandeur (chaleur, fumée, lumière) et la transforme en un signal, souvent électrique, qu&#x27;une machine peut utiliser.">capteur</b> (0-1023) <strong data-relief="v">n'est pas</strong> la <b>vitesse du vent</b> (0-250 km/h) : la conversion × 250 ÷ 1023 est le seul pont entre les deux.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 5 réponses justes sur 5 + au banc d'essai : vent varié ET les <b>4</b> niveaux atteints (coches ✔ du banc). Sur Vittascience : les 4 programmes enregistrés, et au simulateur les <b>six</b> frontières <b>62/63</b>, <b>117/118</b> et <b>177/178</b> vérifiées — avec un seul voyant allumé à la fois. En version 🅰 : le professeur voit les voyants passer vert → jaune → orange → rouge sur ta carte.</div>
     <details class="prof" data-parcours="a"><summary>🅰 Fiche version matériel réel (à faire valider par le professeur)</summary>
       <p><b>Le montage de la station — un seul, de la séance 3 à la séance 8 :</b> shield Grove sélecteur <b>5 V (volts)</b> — potentiomètre « anémomètre simulé » <b>A1</b>, voyants vert <b>D6</b> · jaune <b>D7</b> · orange <b>D3</b> · rouge <b>D4</b>, buzzer <b>D5</b>, bouton d'acquittement <b>D2</b> (il entre en jeu à la séance 5), écran <abbr class="sigle" title="écran à cristaux liquides" tabindex="0">LCD</abbr> <abbr class="sigle" title="Red-Green-Blue, rouge-vert-bleu : les trois couleurs que l&#x27;écran mélange" tabindex="0">RGB</abbr> sur <b><abbr class="sigle" title="Inter-Integrated Circuit : une liaison à deux fils entre la carte et un écran ou un capteur" tabindex="0">I2C</abbr></b>. <br>C'est le montage sur lequel le programme Vittascience se téléverse tel quel ; il travaille en km/h. <br>Câblage vérifié par le professeur AVANT le branchement <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr>.</p>
@@ -3474,30 +3945,6 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
     </details>
   </div>
 </section>
-<section class="card reprise" data-reprise id="repriseS4">
-  <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
-  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
-  <p class="reprise-num"><b>1.</b> Tu dessines l'algorigramme de la station.</p>
-  <fieldset class="qcm-groupe" id="rp4_1">
-  <legend>Quelle forme porte une décision OUI / NON&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="le losange"><label for="rp4_1__1">le losange</label></div>
-  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="le rectangle"><label for="rp4_1__2">le rectangle</label></div>
-  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="l'ovale"><label for="rp4_1__3">l'ovale</label></div>
-  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="la flèche qui remonte"><label for="rp4_1__4">la flèche qui remonte</label></div>
-  </fieldset>
-  <p class="reprise-num"><b>2.</b> Le capteur donne le vent en m/s (mètres par seconde). Les seuils de la station sont écrits en km/h.</p>
-  <fieldset class="qcm-groupe" id="rp4_2">
-  <legend>Que fais-tu avant de comparer&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="tu compares directement : ce sont des nombres"><label for="rp4_2__1">tu compares directement : ce sont des nombres</label></div>
-  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="tu arrondis les seuils à la dizaine"><label for="rp4_2__2">tu arrondis les seuils à la dizaine</label></div>
-  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="tu convertis, pour que mesure et seuils soient dans la même unité"><label for="rp4_2__3">tu convertis, pour que mesure et seuils soient dans la même unité</label></div>
-  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="tu changes de capteur"><label for="rp4_2__4">tu changes de capteur</label></div>
-  </fieldset>
-  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
-  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
-</section>
-
 </div>
 
 <p class="page-suivante"><a class="btn" href="sequence_3e_C9.2-C8.3_station_3_interaction.html">Page 3 → L'humain dans la boucle, séances 5 et 6 ›</a></p>
@@ -3586,16 +4033,28 @@ const SIM = {
   vent: 42, niveau: 0, niveauPrecedent: -1, acquittee: false,
   mouvements: 0, dernierVent: 42, niveauxVus: {}, chronoArme: false, chronoT0: 0
 };
-function simSetVent(v){
+const PAR_ESSAI_RECETTE = {40:[1,0],90:[2,1],150:[3,2],200:[4,3],62:[5,0],63:[6,1],117:[7,1],118:[8,2],177:[9,2],178:[10,3]};
+function majRecetteV3(){
+  const cible = $("preuveRecetteV3"); if(!cible) return;
+  const cas = (window.__exp||{}).recetteV3 || {};
+  const reste = Array.from({length:13},(_,i)=>i+1).filter(i=>typeof cas[i]!=="boolean");
+  cible.textContent = "Essais observés : "+(13-reste.length)+"/13."+(reste.length?" À jouer : "+reste.join(", ")+".":" Compare les observations au résultat attendu avant de signer le PV.");
+}
+function noterRecetteV3(n, conforme){
+  if(!$("preuveRecetteV3")) return;
+  const t = window.__exp.recetteV3 || (window.__exp.recetteV3 = {});
+  if(t[n]!==conforme){ t[n]=conforme; majRecetteV3(); save(false); }
+}
+function simSetVent(v, mesureEleve){
   if(!$("simVent")) return;   /* page sans banc d'essai */
   v = Math.max(0, Math.min(250, Math.round(v)));
   if(v !== SIM.vent){ SIM.mouvements++; }
-  SIM.vent = v;
+  SIM.vent = v; SIM.mesureEleve = !!mesureEleve;
   $("simVent").value = v; $("simVentNum").value = v;
   $("simBrut").textContent = Math.round(v/250*1023);
 }
-if($("simVent")) $("simVent").addEventListener("input", e=>simSetVent(parseInt(e.target.value,10)||0));
-if($("simVentNum")) $("simVentNum").addEventListener("input", e=>{ const v=parseInt(e.target.value,10); if(!isNaN(v)) simSetVent(v); });
+if($("simVent")) $("simVent").addEventListener("input", e=>simSetVent(parseInt(e.target.value,10)||0,true));
+if($("simVentNum")) $("simVentNum").addEventListener("input", e=>{ const v=parseInt(e.target.value,10); if(!isNaN(v)) simSetVent(v,true); });
 if($("btnAcquit")) $("btnAcquit").addEventListener("click", ()=>{
   if(SIM.niveau===3 && !SIM.acquittee){ window.__exp.acquitEnCours = true; }
   SIM.acquittee = true;
@@ -3627,23 +4086,30 @@ function simTick(){
   const buz = $("simBuz");
   buz.className = "buzzer-sim" + (sonne ? " on" : "");
   buz.textContent = sonne ? "🔊 buzzer : ALARME !" : "🔇 buzzer muet";
+  if(SIM.mesureEleve){
+    SIM.mesureEleve = false;
+    const t=PAR_ESSAI_RECETTE[v];
+    if(t) noterRecetteV3(t[0], SIM.niveau===t[1] && sonne===(t[1]===3));
+  }
   /* 4. tracer les expériences (verrous) */
   const e = window.__exp;
   if(SIM.vent !== SIM.dernierVent){ SIM.dernierVent = SIM.vent; }
   if(SIM.mouvements >= 6) e.lecture = true;
   SIM.niveauxVus[SIM.niveau] = true;
   if(SIM.niveauxVus[0] && SIM.niveauxVus[1] && SIM.niveauxVus[2] && SIM.niveauxVus[3]) e.niveaux = true;
-  if(e.acquitEnCours && SIM.acquittee && SIM.niveau===3){ e.acquit = true; e.acquitEnCours = false; }
-  if(e.apresAcquit && SIM.niveau===3 && sonne){ e.retrigger = true; e.apresAcquit = false; }
+  if(e.acquitEnCours && SIM.acquittee && SIM.niveau===3){ e.acquit = true; e.acquitEnCours = false; noterRecetteV3(12,!sonne); }
+  if(e.apresAcquit && SIM.niveau===3 && sonne){ e.retrigger = true; e.apresAcquit = false; noterRecetteV3(13,true); }
   [62,63,117,118,177,178].forEach(b=>{ if(v===b) e["borne"+b] = true; });
   /* 5. chrono de performance */
   if(SIM.chronoArme && SIM.niveau===3){
     const dt = (performance.now() - SIM.chronoT0) / 1000;
     SIM.chronoArme = false;
     e.chrono = true;
-    $("chronoNote").textContent = "⏱ Temps de réponse mesuré : " + dt.toFixed(2).replace(".",",") +
-      " s (franchissement de 178 km/h → affichage « OURAGAN MAJEUR ») — exigence de la mairie : moins de 1 s → " +
-      (dt < 1 ? "CONFORME ✔" : "NON CONFORME ✘");
+    const plusVite = dt < 1;
+    noterRecetteV3(11,plusVite);
+    $("chronoNote").textContent = "⏱ Dans ce navigateur : " + dt.toFixed(3).replace(".",",") +
+      " s affichées (arrondi) entre le franchissement simulé et l’affichage. Avant arrondi : " +
+      (plusVite ? "moins de 1 s" : "1 s ou plus") + ". Ce n’est pas une mesure de la station réelle.";
     save(false);
   }
   SIM.niveauPrecedent = SIM.niveau;
@@ -3698,9 +4164,9 @@ const CHECKS = {
   },
   2: function(){
     let ok=0;
-    if(num("a2_s1")===178) ok++;
-    if(num("a2_s2")===118) ok++;
-    if(num("a2_s3")===63) ok++;
+    if(num("a2_s1")===Number(document.getElementById("a2_s1").dataset.nombreAttendu)) ok++;
+    if(num("a2_s2")===Number(document.getElementById("a2_s2").dataset.nombreAttendu)) ok++;
+    if(num("a2_s3")===Number(document.getElementById("a2_s3").dataset.nombreAttendu)) ok++;
     if($("a2_s4").value==="veille") ok++;
     if($("a2_q1").value.startsWith("losange 178 : NON")) ok++;
     if($("a2_q2").value.startsWith("parce qu'un vent à 200")) ok++;
@@ -3777,14 +4243,18 @@ const CHECKS = {
     Object.entries(ATTENDUS).forEach(([id,v])=>{ if($(id) && $(id).value===v) ok++; });
     const verdicts = Array.from({length:13}, (_,k)=>"a7_r"+(k+1));
     const remplis = verdicts.filter(id=>$(id).value!=="").length;
-    const pvOk = txt("a7_pv").length>=80 && (txt("a7_pv").includes("recette")||txt("a7_pv").includes("prononc")||txt("a7_pv").includes("ajourn"));
-    const e=window.__exp;
-    const bancOk = bornesOk() && !!e.chrono;
+    const pvOk = txt("a7_pv").length>0;
+    const cas = (window.__exp||{}).recetteV3 || {};
+    const manque = verdicts.filter((_,i)=>typeof cas[i+1]!=="boolean").length;
+    const ecarts = verdicts.map((id,i)=>typeof cas[i+1]==="boolean" && $(id).value && $(id).value!==(cas[i+1]?"conforme":"non conforme") ? i+1 : 0).filter(Boolean);
+    const bancOk = !manque && !ecarts.length;
     let extra="";
     if(remplis<13) extra += ` Remplis les 13 verdicts (${remplis}/13) — PENDANT les essais, pas de mémoire.`;
-    if(!bancOk) extra += " Exécute réellement les essais au banc : les 6 frontières (62, 63, 117, 118, 177, 178) et la mesure ⏱ doivent être cochées ✔.";
-    if(!pvOk) extra += " Rédige le PV avec une conclusion explicite (recette prononcée / ajournée).";
-    return {score:ok,total:6,extra,valide: ok===6 && remplis===13 && bancOk && pvOk};
+    if(manque) extra += " Il manque "+manque+" observation(s) au banc. Consulte le compteur des essais.";
+    if(ecarts.length) extra += " Verdicts à comparer à tes observations : "+ecarts.join(", ")+".";
+    if(!pvOk) extra += " Dépose ton PV : indique tes observations et justifie ta conclusion.";
+    else extra += " Le PV est déposé, pas corrigé automatiquement. Fais relire la conclusion et les preuves.";
+    return {score:ok,total:6,extra,relecture:true,valide: ok===6 && remplis===13 && bancOk && pvOk};
   }
 };
 const ENCOURAGE_OK=["Excellent travail : tout est validé !","Bravo, activité maîtrisée !","Très bien : tu peux passer à la suite en confiance."];
@@ -3797,7 +4267,8 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
     const fb=$("fb"+n);
     const ratio=r.score/r.total;
     let msg = `${r.score} / ${r.total} réponses correctes.`;
-    if(r.valide){ fb.className="feedback show ok"; msg += " " + ENCOURAGE_OK[r.score%ENCOURAGE_OK.length] + " Tu peux maintenant comparer avec la correction complète."; }
+    if(r.relecture && r.valide){ fb.className="feedback show ok"; msg += " Les essais et leurs verdicts concordent dans le banc simulé."; }
+    else if(r.valide){ fb.className="feedback show ok"; msg += " " + ENCOURAGE_OK[r.score%ENCOURAGE_OK.length] + " Tu peux maintenant comparer avec la correction complète."; }
     else if(ratio>=0.5){ fb.className="feedback show mixte"; msg += " " + ENCOURAGE_MI[r.score%ENCOURAGE_MI.length]; }
     else { fb.className="feedback show err"; msg += " " + ENCOURAGE_KO[r.score%ENCOURAGE_KO.length]; }
     if(r.extra) msg += r.extra;
@@ -3900,7 +4371,7 @@ window.__valid = window.__valid || {};
 restore();
 if((window.__exp||{})["mode_essentiel"]) document.body.classList.add("essentiel");
 simSetVent(42); SIM.mouvements = 0;
-majEssentiel(); majParcours(); majProgress(); majHyp(); majVerrous(); simTick();
+majEssentiel(); majParcours(); majProgress(); majHyp(); majVerrous(); simTick(); majRecetteV3();
 
 /* ══════ Règle d'or n°30 — tableau de bord des tâches (libellés écrits à la main) ══════ */
 const TACHES = {
