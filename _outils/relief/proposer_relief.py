@@ -381,6 +381,9 @@ def lire(source, index=None):
                     i += 1
                     continue
                 mot, d, f, k = trouve
+                if brut[max(0, d - 1):d] == "_" or brut[f:f + 1] == "_":
+                    i += k          # « batterie_pct » : un nom de colonne ou de variable, pas le mot « batterie » (5e_C4.1, 24/12/2026)
+                    continue
                 locution = LOCUTIONS.get(mot.lower())
                 if locution and locution.search(brut[:d]):
                     i += k          # « n'a pas besoin de » : la locution, pas la notion — et elle ne compte pas comme rencontre
