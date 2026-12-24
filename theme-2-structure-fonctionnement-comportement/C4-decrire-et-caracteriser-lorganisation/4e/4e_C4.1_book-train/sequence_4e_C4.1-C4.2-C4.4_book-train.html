@@ -2870,6 +2870,93 @@ body.ms details.epingle{display:none!important}
 }
 @media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
+<!-- chaine-en-ligne v1 : début — la chaîne se lit de gauche à droite sur tous les écrans (n°376) ; source unique : _outils/chaine_en_ligne/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Chaîne en ligne (règle d'or n°376, 03/12/2026) — source : _outils/chaine_en_ligne/cel.css, posée par poser.py.
+   Une chaîne se lit de gauche à droite sur tous les écrans : quand elle est plus large que l'écran, elle garde sa
+   taille et son cadre (.cel) défile de côté ; la page, elle, ne défile pas (n°370). */
+.cel{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+     scrollbar-width:thin;max-width:100%}
+.cel:focus-visible{outline:3px solid #61dafb;outline-offset:-3px}
+/* ce qui dépasse se devine : le bord du côté où la chaîne continue s'estompe (pas quand le cadre a le focus) */
+.cel.cel-d{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);
+           mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent)}
+.cel.cel-g{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent);
+           mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent)}
+.cel.cel-g.cel-d{-webkit-mask-image:linear-gradient(to right,transparent,#000 30px,#000 calc(100% - 30px),transparent);
+                 mask-image:linear-gradient(to right,transparent,#000 30px,#000 calc(100% - 30px),transparent)}
+.cel:focus-visible{-webkit-mask-image:none;mask-image:none}
+.cel-indice{display:none;margin:4px 0 10px;font-size:.88em;line-height:1.35;color:var(--sub,#9aa5b8)}
+.cel.cel-deborde+.cel-indice{display:block}
+@media print{
+  .cel{overflow:visible;-webkit-mask-image:none!important;mask-image:none!important}
+  .cel>svg,.cel>.cel-contenu{min-width:0!important;width:100%!important}
+  .cel-indice{display:none!important}
+}
+</style>
+<script>
+/* Chaîne en ligne (règle d'or n°376, 03/12/2026) — source : _outils/chaine_en_ligne/cel.js, posée par poser.py.
+   Ne pas la modifier dans une page.
+
+   Pascal, 03/12/2026 : « adopter une seule convention, la chaîne d'énergie doit être horizontale : si on leur montre
+   des chaînes horizontales, verticales, etc., à un moment ils ne sauront plus quoi faire ». Une chaîne se lit donc
+   de gauche à droite partout, comme au brevet et dans les manuels, téléphone compris. Au téléphone, elle garde une
+   taille lisible et son cadre défile de côté.
+
+   Ce script prend chaque cadre `.cel` de la page (ou celui qu'un moteur lui confie) :
+     · il le rend atteignable au clavier (tabindex 0, rôle « region », un nom) : on le fait défiler avec les flèches ;
+     · il pose dessous une phrase, visible seulement quand la chaîne dépasse : « fais-la glisser, ou tourne ton
+       téléphone » ;
+     · il marque le côté où la chaîne continue (classes cel-g, cel-d : le bord s'estompe).
+   API : ChaineEnLigne.suivre(cadre) ; ChaineEnLigne.montrer(cadre, x0, x1) amène la plage [x0, x1] (en px, dans le
+   contenu du cadre) au milieu, en douceur sauf sous « mouvement réduit » ; ChaineEnLigne.tout(racine). */
+(function(){
+  "use strict";
+  if (window.ChaineEnLigne) return;
+  var INDICE = "⟷ La chaîne est plus large que ton écran : fais-la glisser de côté, ou tourne ton téléphone pour la voir en entier.";
+  var calme = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : {matches: false};
+
+  function suivre(f){
+    if (!f || f._cel) return;
+    f._cel = true;
+    f.classList.add("cel");
+    if (!f.hasAttribute("tabindex")) f.tabIndex = 0;
+    if (!f.getAttribute("role")) f.setAttribute("role", "region");
+    if (!f.getAttribute("aria-label") && !f.getAttribute("aria-labelledby"))
+      f.setAttribute("aria-label", f.getAttribute("data-cel-nom") || "Le schéma des chaînes, qui défile de côté");
+    var p = f.nextElementSibling;
+    if (!p || !p.classList.contains("cel-indice")) {
+      p = document.createElement("p"); p.className = "cel-indice"; p.textContent = INDICE;
+      f.parentNode.insertBefore(p, f.nextSibling);
+    }
+    function maj(){
+      var deborde = f.scrollWidth > f.clientWidth + 2;
+      f.classList.toggle("cel-deborde", deborde);
+      f.classList.toggle("cel-g", deborde && f.scrollLeft > 2);
+      f.classList.toggle("cel-d", deborde && f.scrollLeft + f.clientWidth < f.scrollWidth - 2);
+    }
+    f.addEventListener("scroll", maj, {passive: true});
+    if (window.ResizeObserver) { var ro = new ResizeObserver(maj); ro.observe(f); if (f.firstElementChild) ro.observe(f.firstElementChild); }
+    else window.addEventListener("resize", maj);
+    f._celMaj = maj;
+    maj();
+  }
+
+  function montrer(f, x0, x1){
+    if (!f || f.scrollWidth <= f.clientWidth + 2) return;
+    var cible = Math.max(0, Math.min(f.scrollWidth - f.clientWidth, (x0 + x1) / 2 - f.clientWidth / 2));
+    if (Math.abs(cible - f.scrollLeft) < 2) return;
+    if (f.scrollTo) f.scrollTo({left: cible, behavior: calme.matches ? "auto" : "smooth"}); else f.scrollLeft = cible;
+  }
+
+  function tout(racine){ [].forEach.call((racine || document).querySelectorAll(".cel"), suivre); }
+
+  window.ChaineEnLigne = {suivre: suivre, montrer: montrer, tout: tout, indice: INDICE};
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ tout(); });
+  else tout();
+})();
+</script>
+<!-- chaine-en-ligne : fin -->
 </head>
 <body>
 <style id="navharm-css">
@@ -3766,6 +3853,71 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
       <strong>Ressources :</strong> la Fig. 1 et le schéma d'ensemble (onglet Séance 1) ; les fichiers draw.io du bloc 📥 de l'activité 2.3.
     </div>
     <p>En séance 1, tu as rangé chaque élément du Book Train dans sa chaîne et associé chaque solution à sa fonction. <br>Aujourd'hui, tu passes de l'observation à la construction : d'abord l'énergie, bloc par bloc, puis les deux chaînes, que tu dessines toi-même.</p>
+  </div>
+
+  <div class="carte" id="exemple-borne">
+    <h3>Un exemple avant de commencer — Voyage dans la borne <span style="font-size:.7em;font-weight:normal;opacity:.8">(~5 min)</span> <span class="badge code" style="font-size:.7em;vertical-align:middle" title="Repérer les transformations d'énergie et les flux d'énergie au sein de l'OST">4e_C4.2</span> <span class="badge code" style="font-size:.7em;vertical-align:middle" title="Identifier les constituants de la chaîne d'information et les associer à leurs fonctions">4e_C4.4</span></h3>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cb35a7c6f8a" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>① Regarde le film : tu entres dans une borne de vélos. L'information est en bleu, l'énergie est en orange.<br>② Sous le film, les deux chaînes se construisent en même temps. Suis-les de gauche à droite.<br>③ Quand le film s'arrête, réponds avant de continuer.</div>
+    <!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<link rel="stylesheet" href="../../../../_ressources-communes/film3d/film3d.css">
+<details class="o3d-film f3d-volet" id="voyage-borne-film-volet" open>
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-0%)"></span><span>🎬 Voyage dans la borne : l&#x27;information et l&#x27;énergie <small>Film en 3D, 68 secondes, avec la voix.</small></span></summary>
+  <div class="f3d f3d-avec-chaine"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="voyage-borne-film" controls playsinline preload="none" width="1200" height="844" poster="Images/borne_velo_fonctionnement.jpg"
+      aria-label="Film en 3D de 68 secondes, avec la voix : une carte sans pile reçoit un peu d&#x27;énergie des ondes d&#x27;un lecteur et répond par un numéro, écrit avec des 0 et des 1 ; la carte de commande le trouve dans sa liste et envoie un ordre jusqu&#x27;à un relais ; l&#x27;énergie du réseau électrique s&#x27;arrête à ce relais ouvert ; la bobine du relais attire une lame, le contact se fait, l&#x27;énergie passe, un moteur tourne, un pignon et une crémaillère font monter le pêne, l&#x27;écran prévient et le vélo sort. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/borne_velo_fonctionnement.webm" type="video/webm">
+      <source src="Films/borne_velo_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNzI0IC0tPiAwMDowMDowNC4zNzYKQ29tbWVudCB1biBzaW1wbGUgbnVtw6lybyBwZXV0LWlsIHNvdWxldmVyIGNldHRlIHRpZ2UgZCdhY2llciA/CgowMDowMDowNi4xMDAgLS0+IDAwOjAwOjEwLjQyNQpUYSBjYXJ0ZSBuJ2EgcGFzIGRlIHBpbGUgOiBsZXMgb25kZXMgZHUgbGVjdGV1ciBsdWkgZG9ubmVudCB1biBwZXUgZCfDqW5lcmdpZS4KCjAwOjAwOjExLjYwMCAtLT4gMDA6MDA6MTUuNDUzClNhIHB1Y2UgcsOpcG9uZCBwYXIgdW4gbnVtw6lybywgZW4gYmxldSA6IGMnZXN0IGwnaW5mb3JtYXRpb24uCgowMDowMDoxNi41MDAgLS0+IDAwOjAwOjIxLjMzNApEYW5zIGxhIGJvcm5lLCBsYSBjYXJ0ZSBkZSBjb21tYW5kZSBjaGVyY2hlIGNlIG51bcOpcm8uIFRyb3V2w6kgIQoKMDA6MDA6MjIuNjAwIC0tPiAwMDowMDoyNS45MzEKRWxsZSBlbnZvaWUgbCdvcmRyZSBkZSBsaWLDqXJlciBsZSB2w6lsbywganVzcXUnYXUgcmVsYWlzLgoKMDA6MDA6MjguNTAwIC0tPiAwMDowMDozMi42NzgKRXQgbCfDqW5lcmdpZSwgZW4gb3JhbmdlID8gRWxsZSB2aWVudCBkdSByw6lzZWF1IMOpbGVjdHJpcXVlLgoKMDA6MDA6MzQuMDAwIC0tPiAwMDowMDozOC44NTQKTCdhbGltZW50YXRpb24gbGEgcHLDqXBhcmUuIE1haXMgYXUgcmVsYWlzLCBsZSBwYXNzYWdlIGVzdCBjb3Vww6kuCgowMDowMDozOS45MDAgLS0+IDAwOjAwOjQyLjgwMApMJ29yZHJlIGFycml2ZSA6IGxhIGJvYmluZSBhdHRpcmUgbGEgbGFtZS4KCjAwOjAwOjQzLjgwMCAtLT4gMDA6MDA6NDUuODAwCkNvbnRhY3QgOiBsJ8OpbmVyZ2llIHBhc3NlICEKCjAwOjAwOjQ2LjgwMCAtLT4gMDA6MDA6NTEuMzAwCkxlIG1vdGV1ciBjb252ZXJ0aXQgbCfDqW5lcmdpZSDDqWxlY3RyaXF1ZSBlbiDDqW5lcmdpZSBjaW7DqXRpcXVlIDogaWwgdG91cm5lLgoKMDA6MDA6NTIuMzAwIC0tPiAwMDowMDo1NS43MTgKTGUgcGlnbm9uIHBvdXNzZSBsYSBjcsOpbWFpbGzDqHJlIDogbGUgcMOqbmUgbW9udGUuCgowMDowMDo1Ni45MDAgLS0+IDAwOjAwOjU5LjY4NgpMJ8OpY3JhbiB0ZSBwcsOpdmllbnQgOiB0b24gdsOpbG8gZXN0IGxpYnJlLgoKMDA6MDE6MDEuMTAwIC0tPiAwMDowMTowMi42MDIKTCdpbmZvcm1hdGlvbiBkw6ljaWRlLgoKMDA6MDE6MDMuNzAwIC0tPiAwMDowMTowNS4yMDAKTCfDqW5lcmdpZSBhZ2l0Lgo=" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="5.8" data-a="11.25"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>La carte se réveille</b></button></li>
+      <li><button type="button" data-de="11.3" data-a="16.15"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-10%)"></span><b>La puce répond</b></button></li>
+      <li><button type="button" data-de="16.2" data-a="22.25"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-20%)"></span><b>La carte de commande cherche</b></button></li>
+      <li><button type="button" data-de="22.3" data-a="28.15"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-30%)"></span><b>L&#x27;ordre file</b></button></li>
+      <li><button type="button" data-de="28.2" data-a="33.65"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-40%)"></span><b>L&#x27;énergie arrive</b></button></li>
+      <li><button type="button" data-de="33.7" data-a="39.55"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>Au relais, c&#x27;est coupé</b></button></li>
+      <li><button type="button" data-de="39.6" data-a="46.45"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-60%)"></span><b>Contact : ça passe</b></button></li>
+      <li><button type="button" data-de="46.5" data-a="51.95"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-70%)"></span><b>Le moteur tourne</b></button></li>
+      <li><button type="button" data-de="52.0" data-a="56.55"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-80%)"></span><b>Le pêne monte</b></button></li>
+      <li><button type="button" data-de="56.6" data-a="68.3"><span class="f3d-vue"><img data-loupe="non" src="Images/borne_velo_fonctionnement_bande.jpg" alt="" width="3000" height="211" loading="lazy" style="transform:translateX(-90%)"></span><b>Ton vélo est libre</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">ℹ️ Modèle simplifié. Le fil noir est le retour : un circuit a toujours un aller et un retour. Un cran, non dessiné, retient le pêne en haut. En vrai, le numéro est plus long, et protégé ; la liste des abonnés est souvent dans un serveur ; lire et calculer consomme aussi un peu d&#x27;énergie.</p>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <figure class="f3d-chaine">
+    <div class="cel" data-cel-nom="Les deux chaînes de la borne : l&#x27;information en haut, l&#x27;énergie en bas">
+    <svg data-loupe="non" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 420" role="img" aria-labelledby="voyage-borne-ch-t voyage-borne-ch-d" font-family="Segoe UI, Arial, sans-serif"><style id="voyage-borne-ch-flux-anime">.flux{fill:none;stroke:#ffffff;stroke-opacity:.9;stroke-linecap:round;stroke-dasharray:.1 42;animation:flux-avance 1.6s linear infinite;pointer-events:none}.flux.retour{animation-direction:reverse;animation-delay:-.8s}@keyframes flux-avance{from{stroke-dashoffset:42.1}to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.flux{display:none}}@media print{.flux{display:none}}</style> <title id="voyage-borne-ch-t">La borne de vélos : l’information (en haut) commande l’énergie (en bas)</title><desc id="voyage-borne-ch-d">Convention de la technologie : l’information en haut, l’énergie en bas, l’ordre qui descend. En haut, de gauche à droite, la chaîne d’information : la carte de l’élève donne le numéro 27 ; ACQUÉRIR (lecteur de carte) ; TRAITER (carte de commande, avec la liste des abonnés) ; COMMUNIQUER (ordre au relais, écran). L’ordre « libérer le vélo » descend de COMMUNIQUER et arrive sur DISTRIBUER. En bas, de gauche à droite, la chaîne d’énergie : le réseau électrique apporte de l’énergie électrique ; ALIMENTER (alimentation) ; DISTRIBUER (relais) ; CONVERTIR (moteur électrique) change l’énergie électrique en énergie cinétique de rotation ; TRANSMETTRE (pignon et crémaillère) la change en énergie cinétique de translation, pour soulever le pêne : le vélo est libre.</desc> <defs><marker id="voyage-borne-ch-a61dafb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#61dafb"/></marker><marker id="voyage-borne-ch-affd66b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#ffd66b"/></marker><marker id="voyage-borne-ch-ac68ef2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#c68ef2"/></marker><marker id="voyage-borne-ch-a81fba1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#81fba1"/></marker><marker id="voyage-borne-ch-affb454" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#ffb454"/></marker><marker id="voyage-borne-ch-a81aaff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#81aaff"/></marker></defs><style>@media print{.paper{fill:white}rect[fill="#0d2347"]{fill:white}text[fill="#e4eaf5"]{fill:#172a49}}@media print{[fill="#61dafb"]{fill:#006a86}[stroke="#61dafb"]{stroke:#006a86}}@media print{[fill="#ffd66b"]{fill:#805600}[stroke="#ffd66b"]{stroke:#805600}}@media print{[fill="#c68ef2"]{fill:#7836ad}[stroke="#c68ef2"]{stroke:#7836ad}}@media print{[fill="#81fba1"]{fill:#126c2a}[stroke="#81fba1"]{stroke:#126c2a}}@media print{[fill="#ffb454"]{fill:#925000}[stroke="#ffb454"]{stroke:#925000}}@media print{[fill="#81aaff"]{fill:#244e9a}[stroke="#81aaff"]{stroke:#244e9a}}@media print{[fill="#ff8a8a"]{fill:#a01818}[stroke="#ff8a8a"]{stroke:#a01818}}</style><rect class="paper" width="1640" height="420" fill="#050f24"/> <text x="20" y="108" fill="#61dafb" font-size="22" font-weight="700" text-anchor="start">INFORMATION</text> <text x="20" y="136" fill="#61dafb" font-size="20" font-weight="400" text-anchor="start">elle décide</text> <text x="20" y="336" fill="#ffb454" font-size="22" font-weight="700" text-anchor="start">ÉNERGIE</text> <text x="20" y="364" fill="#ffb454" font-size="20" font-weight="400" text-anchor="start">elle agit</text> <g data-id="carte"> <path d="M 20 72 L 220 72" fill="none" stroke="#61dafb" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-a61dafb)"/><path class="flux" d="M 20 72 L 220 72" stroke-width="6" aria-hidden="true"/> <text x="20" y="27" fill="#61dafb" font-size="20" font-weight="400" text-anchor="start" data-role="flow">Ta carte :</text> <text x="20" y="54" fill="#61dafb" font-size="20" font-weight="400" text-anchor="start" data-role="flow">le n° 27</text> </g> <g data-id="acquerir"> <g data-role="function"><rect x="230" y="34" width="230" height="76" rx="12" fill="#0d2347" stroke="#61dafb" stroke-width="3"/> <text x="345.0" y="80" fill="#61dafb" font-size="23" font-weight="700" text-anchor="middle">ACQUÉRIR</text> </g> <text x="345.0" y="144" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">Lecteur de carte</text> </g> <g data-id="numero"> <path d="M 466 72 L 610 72" fill="none" stroke="#61dafb" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-a61dafb)"/><path class="flux" d="M 466 72 L 610 72" stroke-width="6" aria-hidden="true"/> <text x="538" y="27" fill="#61dafb" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">n° 27, écrit</text> <text x="538" y="54" fill="#61dafb" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">avec 0 et 1</text> </g> <g data-id="traiter"> <g data-role="function"><rect x="620" y="34" width="230" height="76" rx="12" fill="#0d2347" stroke="#c68ef2" stroke-width="3"/> <text x="735.0" y="80" fill="#c68ef2" font-size="23" font-weight="700" text-anchor="middle">TRAITER</text> </g> <text x="735.0" y="144" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">Carte de commande</text> <text x="735.0" y="171" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">et liste des abonnés</text> </g> <g data-id="oui"> <path d="M 856 72 L 1000 72" fill="none" stroke="#61dafb" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-a61dafb)"/><path class="flux" d="M 856 72 L 1000 72" stroke-width="6" aria-hidden="true"/> <text x="928" y="27" fill="#61dafb" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">abonné :</text> <text x="928" y="54" fill="#61dafb" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">oui</text> </g> <g data-id="communiquer"> <g data-role="function"><rect x="1010" y="34" width="230" height="76" rx="12" fill="#0d2347" stroke="#81fba1" stroke-width="3"/> <text x="1125.0" y="80" fill="#81fba1" font-size="23" font-weight="700" text-anchor="middle">COMMUNIQUER</text> </g> <text x="1125.0" y="144" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">Ordre au relais</text> <text x="1125.0" y="171" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">Écran de la borne</text> </g> <g data-id="ordre"> <path d="M 1246 72 L 1290 72 L 1290 208 L 670.0 208 L 670.0 252" fill="none" stroke="#81fba1" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-a81fba1)" stroke-dasharray="8 6"/><path class="flux" d="M 1246 72 L 1290 72 L 1290 208 L 670.0 208 L 670.0 252" stroke-width="6" aria-hidden="true"/> <text x="1306" y="112" fill="#81fba1" font-size="20" font-weight="400" text-anchor="start" data-role="flow">Ordre :</text> <text x="1306" y="139" fill="#81fba1" font-size="20" font-weight="400" text-anchor="start" data-role="flow">libérer le vélo</text> </g> <g data-id="reseau"> <path d="M 20 300 L 220 300" fill="none" stroke="#ffb454" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-affb454)"/><path class="flux" d="M 20 300 L 220 300" stroke-width="6" aria-hidden="true"/> <text x="20" y="255" fill="#ffb454" font-size="20" font-weight="400" text-anchor="start" data-role="flow">Réseau électrique :</text> <text x="20" y="282" fill="#ffb454" font-size="20" font-weight="400" text-anchor="start" data-role="flow">énergie électrique</text> </g> <g data-id="alimenter"> <g data-role="function"><rect x="230" y="262" width="200" height="76" rx="12" fill="#0d2347" stroke="#ffd66b" stroke-width="3"/> <text x="330.0" y="308" fill="#ffd66b" font-size="23" font-weight="700" text-anchor="middle">ALIMENTER</text> </g> <text x="330.0" y="372" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">Alimentation</text> </g> <g data-id="distribuer"> <g data-role="function"><rect x="570" y="262" width="200" height="76" rx="12" fill="#0d2347" stroke="#61dafb" stroke-width="3"/> <text x="670.0" y="308" fill="#61dafb" font-size="23" font-weight="700" text-anchor="middle">DISTRIBUER</text> </g> <text x="670.0" y="372" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">Relais</text> </g> <g data-id="convertir"> <g data-role="function"><rect x="910" y="262" width="200" height="76" rx="12" fill="#0d2347" stroke="#c68ef2" stroke-width="3"/> <text x="1010.0" y="308" fill="#c68ef2" font-size="23" font-weight="700" text-anchor="middle">CONVERTIR</text> </g> <text x="1010.0" y="372" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">Moteur électrique</text> </g> <g data-id="transmettre"> <g data-role="function"><rect x="1250" y="262" width="200" height="76" rx="12" fill="#0d2347" stroke="#81fba1" stroke-width="3"/> <text x="1350.0" y="308" fill="#81fba1" font-size="23" font-weight="700" text-anchor="middle">TRANSMETTRE</text> </g> <text x="1350.0" y="372" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">Pignon</text> <text x="1350.0" y="399" fill="#e4eaf5" font-size="20" font-weight="400" text-anchor="middle" data-role="component">et crémaillère</text> </g> <g data-id="electrique"> <path d="M 436 300 L 560 300" fill="none" stroke="#ffb454" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-affb454)"/><path class="flux" d="M 436 300 L 560 300" stroke-width="6" aria-hidden="true"/> <text x="498" y="255" fill="#ffb454" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">énergie</text> <text x="498" y="282" fill="#ffb454" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">électrique</text> </g> <g data-id="passe"> <path d="M 776 300 L 900 300" fill="none" stroke="#ffb454" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-affb454)"/><path class="flux" d="M 776 300 L 900 300" stroke-width="6" aria-hidden="true"/> <text x="838" y="255" fill="#ffb454" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">énergie</text> <text x="838" y="282" fill="#ffb454" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">électrique</text> </g> <g data-id="rotation"> <path d="M 1116 300 L 1240 300" fill="none" stroke="#ffb454" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-affb454)"/><path class="flux" d="M 1116 300 L 1240 300" stroke-width="6" aria-hidden="true"/> <text x="1178" y="255" fill="#ffb454" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">énergie cinétique</text> <text x="1178" y="282" fill="#ffb454" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">de rotation</text> </g> <g data-id="action"> <path d="M 1456 300 L 1620 300" fill="none" stroke="#ffb454" stroke-width="3" stroke-linejoin="round" marker-end="url(#voyage-borne-ch-affb454)"/><path class="flux" d="M 1456 300 L 1620 300" stroke-width="6" aria-hidden="true"/> <text x="1538" y="255" fill="#ffb454" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">énergie cinétique</text> <text x="1538" y="282" fill="#ffb454" font-size="20" font-weight="400" text-anchor="middle" data-role="flow">de translation</text> <text x="1542" y="340" fill="#e4eaf5" font-size="20" font-weight="700" text-anchor="middle">Soulever le pêne :</text> <text x="1542" y="367" fill="#e4eaf5" font-size="20" font-weight="700" text-anchor="middle">le vélo est libre</text> </g> </svg>
+    </div>
+    <figcaption>L&#x27;information en haut, l&#x27;énergie en bas : l&#x27;ordre descend. Touche un bloc : le film rejoue ce moment.</figcaption>
+  </figure>
+  <script type="application/json" class="f3d-donnees">{"voix":[[0.724,4.376,[["Comment",0.72],["un",1.02],["simple",1.18],["numéro",1.66],["peut-il",2.3],["soulever",2.86],["cette",3.34],["tige",3.5],["d'acier ?",3.9]]],[6.1,10.425,[["Ta",6.1],["carte",6.16],["n'a",6.48],["pas",6.88],["de",6.96],["pile :",7.12],["les",7.6],["ondes",7.92],["du",8.32],["lecteur",8.48],["lui",8.96],["donnent",9.04],["un",9.52],["peu",9.6],["d'énergie.",9.84]]],[11.6,15.453,[["Sa",11.6],["puce",11.66],["répond",12.14],["par",12.62],["un",12.7],["numéro,",12.86],["en",13.58],["bleu :",13.82],["c'est",14.3],["l'information.",14.7]]],[16.5,21.334,[["Dans",16.5],["la",16.64],["borne,",16.8],["la",17.44],["carte",17.52],["de",17.92],["commande",18.08],["cherche",18.72],["ce",19.12],["numéro.",19.28],["Trouvé !",20.82]]],[22.6,25.931,[["Elle",22.6],["envoie",22.6],["l'ordre",22.98],["de",23.46],["libérer",23.54],["le",24.18],["vélo,",24.26],["jusqu'au",24.9],["relais.",25.46]]],[28.5,32.678,[["Et",28.5],["l'énergie,",28.5],["en",29.28],["orange ?",29.6],["Elle",30.83],["vient",31.15],["du",31.47],["réseau",31.55],["électrique.",32.11]]],[34.0,38.854,[["L'alimentation",34.0],["la",34.7],["prépare.",35.02],["Mais",36.37],["au",36.77],["relais,",37.01],["le",37.65],["passage",37.81],["est",38.29],["coupé.",38.45]]],[39.9,42.8,[["L'ordre",39.9],["arrive :",40.36],["la",40.92],["bobine",41.08],["attire",41.72],["la",42.28],["lame.",42.52]]],[43.8,45.8,[["Contact :",43.8],["l'énergie",44.5],["passe !",45.38]]],[46.8,51.3,[["Le",46.8],["moteur",46.8],["convertit",47.18],["l'énergie",47.66],["électrique",48.38],["en",49.1],["énergie",49.26],["cinétique :",49.74],["il",50.54],["tourne.",50.86]]],[52.3,55.718,[["Le",52.3],["pignon",52.3],["pousse",52.76],["la",53.32],["crémaillère :",53.4],["le",54.44],["pêne",54.6],["monte.",55.24]]],[56.9,59.686,[["L'écran",56.9],["te",57.36],["prévient :",57.6],["ton",58.24],["vélo",58.48],["est",59.12],["libre.",59.28]]],[61.1,62.602,[["L'information",61.1],["décide.",61.96]]],[63.7,65.2,[["L'énergie",63.7],["agit.",64.64]]]],"chaine":[[8.1,["acquerir"]],[12.0,["carte","acquerir"]],[14.0,["numero"]],[17.0,["traiter"]],[20.5,["oui"]],[22.8,["communiquer","ordre"]],[24.8,["ordre","distribuer"]],[30.7,["reseau"]],[34.1,["alimenter","electrique"]],[36.2,["distribuer"]],[40.0,["ordre","distribuer"]],[43.9,["passe"]],[46.9,["convertir"]],[49.4,["convertir","rotation"]],[52.4,["transmettre"]],[54.2,["action"]],[57.0,["communiquer"]],[61.1,["carte","acquerir","numero","traiter","oui","communiquer","ordre"]],[63.7,["reseau","alimenter","electrique","distribuer","passe","convertir","rotation","transmettre","action"]],[66.1,[]]],"question":{"t":27.75,"titre":"À ton avis ?","q":"L'ordre est arrivé au relais. D'où vient l'énergie qui va soulever la tige ?","c":["De ta carte","De l'ordre lui-même","Du réseau électrique"],"bon":2,"fin":33.0,"dit":"Ta carte donne un numéro, l'ordre commande : ils ne soulèvent rien. L'énergie vient du réseau électrique."}}</script>
+  </div>
+  <div class="f3d-nums">
+    <p><b>Les numéros de l'image</b></p>
+    <ol class="f3d-liste">
+      <li>Lecteur de carte : il acquiert le numéro de ta carte.</li>
+      <li>Carte de commande : elle cherche ce numéro dans sa liste et décide.</li>
+      <li>Écran : il te communique la réponse.</li>
+      <li>Alimentation : elle prépare l&#x27;énergie du réseau électrique.</li>
+      <li>Relais : il laisse passer l&#x27;énergie, ou il la coupe.</li>
+      <li>Moteur : il convertit l&#x27;énergie électrique en énergie cinétique.</li>
+      <li>Pignon et crémaillère : ils transmettent le mouvement ; la rotation devient une montée.</li>
+      <li>Pêne : la tige d&#x27;acier qui retient le vélo.</li>
+    </ol>
+  </div>
+  </div>
+</details>
+<script src="../../../../_ressources-communes/film3d/film3d.js" defer></script>
+<!-- film-3d v1 : fin -->
+    <p>👉 <strong>L'information décide, l'énergie agit.</strong> Le Book Train a les mêmes sept fonctions, avec d'autres composants : à toi de trouver ses énergies.</p>
   </div>
 
   <div class="carte cote-a-cote">
@@ -6685,5 +6837,241 @@ function btEvaluer(vacance, arrivee, scenario) {
   else window.addEventListener("load",finale,{once:true});
 })();
 </script>
+<!-- film-reperes v1 : début — les numéros du film se touchent (n°392) ; source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Les numéros d'un film se touchent (clé de voûte n°392) — source unique : _outils/film_reperes/ */
+.fr-cadre{position:relative}
+.fr-reperes{position:absolute;inset:0;pointer-events:none;display:none}
+.fr-cadre.fr-arret>.fr-reperes{display:block}
+.fr-rep{position:absolute;width:7%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;padding:0;
+  background:transparent;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.fr-rep:hover,.fr-rep:focus-visible,.fr-rep[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+/* audit du design du 21/12/2026 (HIG : 44 pt au doigt ; WCAG 2.5.8 : 24 px) : à 7 % d'une affiche de 230 px, le bouton
+   faisait 16 px. Il reste transparent — le numéro dessiné ne change pas — mais touche 28 px au moins, et 44 px au doigt. */
+.fr-rep{min-width:28px;min-height:28px}
+@media (pointer:coarse){.fr-rep{min-width:44px;min-height:44px}}
+.fr-bulle{position:absolute;margin:0;max-width:calc(100% - 8px);background:var(--panel,#0d2347);color:var(--text,#e4eaf5);
+  border:2px solid var(--hl,#61dafb);border-radius:10px;padding:6px 10px;font-size:1rem;line-height:1.3;pointer-events:none;
+  box-shadow:0 6px 18px rgba(0,0,0,.4);text-align:center}
+.fr-bulle[hidden],.fr-aide[hidden]{display:none}
+.fr-aide{margin:6px 0 0;font-size:.92em;color:var(--sub,#9bbefc)}
+/* objets 3D : la couche suit l'image fixe ; dans la vue qu'on tourne, les pastilles du moteur se touchent */
+.o3d.fr-cadre>.fr-reperes{inset:auto}
+.o3d>.fr-bulle{z-index:1000}
+.o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+@media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
+</style>
+<script type="application/json" id="film-reperes-donnees">{"borne_velo_fonctionnement.jpg":{"reperes":[[2,26,120],[1,84,304],[3,639,86],[4,119,574],[5,522,266],[6,488,425],[7,434,574],[8,865,551]]}}</script>
+<script>
+/* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
+   sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.
+
+   Quand le film est arrêté sur une image qui montre ses pastilles numérotées — l'affiche, avant de lancer, ou la
+   dernière image (n°176) —, chaque pastille devient un bouton : le toucher affiche son nom, lu dans la légende
+   numérotée de la page (`ol.s3d-liste`, `ol.f3d-liste`, `ol.tpa-3d-liste`). Les positions viennent de
+   `reperes.json`, par affiche (le nom du fichier de l'affiche) : un film dont l'affiche change (les trois freins, les
+   trois appareils) suit son affiche. Pendant la lecture, rien ne recouvre le film.
+
+   Les objets en 3D aussi (Pascal, 20/12/2026 : « Les numéros des objets en 3D aussi […] Partout ») : sur l'image fixe
+   d'une <figure class="o3d"> (ses deux affiches, étroite et large, dans `reperes.json` avec leur `taille`), et dans la
+   vue qu'on fait tourner, où les pastilles du moteur (`.o3d-pastille`) deviennent elles-mêmes des boutons. Le nom est
+   lu dans la légende numérotée qui suit la figure (le texte en gras de chaque ligne, sinon la ligne entière). */
+(function () {
+  "use strict";
+  var D = document, DONNEES = null;
+  try { DONNEES = JSON.parse(D.getElementById("film-reperes-donnees").textContent); } catch (e) { return; }
+  var LISTES = ["ol.s3d-liste", "ol.f3d-liste", "ol.tpa-3d-liste"];
+  function nomFichier(u) { return String(u || "").split("#")[0].split("?")[0].split("/").pop(); }
+  function legendeO3d(fig) {
+    for (var x = fig; x && x !== D.body; x = x.parentNode) {
+      for (var y = x.nextElementSibling; y; y = y.nextElementSibling) {
+        if (y.tagName === "OL") return y;
+        var o = y.querySelector && y.querySelector("ol"); if (o) return o;
+        if (/^(SECTION|H2|H3)$/.test(y.tagName)) return null;
+      }
+      if (x.tagName === "DETAILS" || x.tagName === "SECTION") return null;
+    }
+    return null;
+  }
+  function legende(v) {
+    var f = v.closest && v.closest("figure.o3d"); if (f) return legendeO3d(f);
+    var fp = v.closest && v.closest("details.o3d-film");            /* le film « pièce par pièce » d'un objet 3D */
+    if (fp && fp.parentNode.querySelector("figure.o3d")) return legendeO3d(fp.parentNode.querySelector("figure.o3d"));
+    for (var p = v.parentNode; p && p !== D.documentElement; p = p.parentNode) {
+      for (var i = 0; i < LISTES.length; i++) { var o = p.querySelector(LISTES[i]); if (o) return o; }
+    }
+    return null;
+  }
+  function nom(v, n) {
+    var o = legende(v); if (!o) return "";
+    var lis = [].slice.call(o.children).filter(function (x) { return x.tagName === "LI"; }), rang = 0;
+    for (var i = 0; i < lis.length; i++) {
+      var a = lis[i].getAttribute("value"); rang = a ? parseInt(a, 10) : rang + 1;
+      if (rang === n) {
+        var g = lis[i].querySelector(":scope > b, :scope > strong");
+        return (g || lis[i]).textContent.replace(/\s+/g, " ").trim().replace(/[.:\u00a0 ]+$/, "");
+      }
+    }
+    return "";
+  }
+  function equiper(v) {
+    var cadre = v.parentNode; if (!cadre || cadre.querySelector(":scope > .fr-reperes")) return;
+    cadre.classList.add("fr-cadre");
+    var couche = D.createElement("div"); couche.className = "fr-reperes"; couche.setAttribute("aria-label", "Les numéros de l'image");
+    var bulle = D.createElement("p"); bulle.className = "fr-bulle"; bulle.setAttribute("role", "status"); bulle.hidden = true;
+    var aide = D.createElement("p"); aide.className = "fr-aide"; aide.hidden = true;
+    aide.textContent = "👆 Film arrêté : touche un numéro de l'image, son nom s'affiche.";
+    cadre.appendChild(couche); cadre.parentNode.insertBefore(aide, cadre.nextSibling);
+    var ouvert = null;
+    function fermer() { if (ouvert) ouvert.setAttribute("aria-expanded", "false"); ouvert = null; bulle.hidden = true; }
+    function construire() {
+      fermer(); couche.innerHTML = ""; couche.appendChild(bulle);
+      var e = DONNEES[nomFichier(v.getAttribute("poster"))];
+      var reperes = (e && e.reperes) || [];
+      aide.hidden = !reperes.length;
+      reperes.forEach(function (r) {
+        var b = D.createElement("button"); b.type = "button"; b.className = "fr-rep";
+        b.style.left = (r[1] / 960 * 100).toFixed(2) + "%"; b.style.top = (r[2] / 676 * 100).toFixed(2) + "%";
+        b.setAttribute("data-n", r[0]); b.setAttribute("aria-expanded", "false");
+        b.setAttribute("aria-label", "Repère " + r[0] + (nom(v, r[0]) ? " : " + nom(v, r[0]) : ""));
+        b.addEventListener("click", function (ev) {
+          ev.stopPropagation(); ev.preventDefault();
+          if (ouvert === b) { fermer(); return; }
+          fermer(); ouvert = b; b.setAttribute("aria-expanded", "true");
+          var t = nom(v, r[0]); bulle.textContent = r[0] + (t ? " — " + t : "");
+          bulle.hidden = false;
+          /* la bulle reste dans l'image : sous le numéro, ou au-dessus quand il est en bas */
+          var W = cadre.clientWidth, H = cadre.clientHeight, cx = b.offsetLeft, cy = b.offsetTop, rr = b.offsetWidth / 2;
+          var w = bulle.offsetWidth, h = bulle.offsetHeight;
+          bulle.style.left = Math.max(4, Math.min(W - w - 4, cx - w / 2)) + "px";
+          bulle.style.top = (cy + rr + 6 + h < H ? cy + rr + 6 : Math.max(4, cy - rr - 6 - h)) + "px";
+        });
+        couche.appendChild(b);
+      });
+      etat();
+    }
+    function etat() {
+      var d = v.duration || 0, t = v.currentTime || 0;
+      var montre = v.paused && (t < 0.05 || v.ended || (d > 0 && t >= d - 1.5));
+      cadre.classList.toggle("fr-arret", !!montre);
+      if (!montre) fermer();
+    }
+    function suivre() {
+      ["play", "playing", "pause", "ended", "seeked", "loadedmetadata", "emptied"].forEach(function (ev) { v.addEventListener(ev, etat); });
+      if (window.MutationObserver) new MutationObserver(construire).observe(v, { attributes: true, attributeFilter: ["poster"] });
+    }
+    suivre();
+    /* une page qui remplace son lecteur par un neuf (les trois freins : un lecteur par frein choisi) : on suit le neuf */
+    if (window.MutationObserver) new MutationObserver(function () {
+      var n = cadre.querySelector(":scope > video");
+      if (n && n !== v) { v = n; suivre(); construire(); }
+    }).observe(cadre, { childList: true });
+    D.addEventListener("click", function (ev) { if (ouvert && !(ev.target.closest && ev.target.closest(".fr-rep"))) fermer(); });
+    D.addEventListener("keydown", function (ev) { if (ev.key === "Escape") fermer(); });
+    construire();
+  }
+  /* La bulle reste dans le cadre : sous le numéro, ou au-dessus quand il est en bas. */
+  function placer(bulle, cadre, cx, cy, rr) {
+    var W = cadre.clientWidth, H = cadre.clientHeight, w = bulle.offsetWidth, h = bulle.offsetHeight;
+    bulle.style.left = Math.max(4, Math.min(W - w - 4, cx - w / 2)) + "px";
+    bulle.style.top = (cy + rr + 6 + h < H ? cy + rr + 6 : Math.max(4, cy - rr - 6 - h)) + "px";
+  }
+  /* L'image fixe d'un objet 3D : la couche se pose sur la partie de la figure où l'image est dessinée (object-fit). */
+  function equiperO3d(fig) {
+    var img = fig.querySelector("img"); if (!img || fig.querySelector(":scope > .fr-reperes")) return;
+    fig.classList.add("fr-cadre");
+    var couche = D.createElement("div"); couche.className = "fr-reperes"; couche.setAttribute("aria-label", "Les numéros de l'image");
+    var bulle = D.createElement("p"); bulle.className = "fr-bulle"; bulle.setAttribute("role", "status"); bulle.hidden = true;
+    fig.appendChild(couche); fig.appendChild(bulle);
+    var aide = D.createElement("p"); aide.className = "fr-aide"; aide.hidden = true;
+    aide.textContent = "👆 Touche un numéro de l'image, son nom s'affiche.";
+    var apres = D.getElementById(fig.getAttribute("data-o3d-aide") || "") || fig;
+    apres.parentNode.insertBefore(aide, apres.nextSibling);
+    var ouvert = null, cle = "";
+    function fermer() { if (ouvert) ouvert.setAttribute("aria-expanded", "false"); ouvert = null; if (!bulle.hidden) bulle.hidden = true; }
+    function montrer(el, n) {
+      if (ouvert === el) { fermer(); return; }
+      fermer(); ouvert = el; el.setAttribute("aria-expanded", "true");
+      var t = nom(fig, n); bulle.textContent = n + (t ? " — " + t : ""); bulle.hidden = false;
+      var F = fig.getBoundingClientRect(), R = el.getBoundingClientRect();
+      placer(bulle, fig, R.left + R.width / 2 - F.left, R.top + R.height / 2 - F.top, R.width / 2);
+    }
+    function caler() {
+      var e = DONNEES[nomFichier(img.currentSrc || img.getAttribute("src"))], t = (e && e.taille) || [960, 676];
+      var W = fig.clientWidth, H = fig.clientHeight, k = Math.min(W / t[0], H / t[1]);
+      couche.style.width = (t[0] * k) + "px"; couche.style.height = (t[1] * k) + "px";
+      couche.style.left = ((W - t[0] * k) / 2) + "px"; couche.style.top = ((H - t[1] * k) / 2) + "px";
+      couche.style.right = couche.style.bottom = "auto";
+    }
+    function construire() {
+      var k = nomFichier(img.currentSrc || img.getAttribute("src"));
+      if (k === cle && couche.childNodes.length) { caler(); return; }
+      cle = k; fermer(); couche.innerHTML = "";
+      var e = DONNEES[k], t = (e && e.taille) || [960, 676];
+      ((e && e.reperes) || []).forEach(function (r) {
+        var b = D.createElement("button"); b.type = "button"; b.className = "fr-rep";
+        b.style.left = (r[1] / t[0] * 100).toFixed(2) + "%"; b.style.top = (r[2] / t[1] * 100).toFixed(2) + "%";
+        b.setAttribute("aria-expanded", "false");
+        b.setAttribute("aria-label", "Repère " + r[0] + (nom(fig, r[0]) ? " : " + nom(fig, r[0]) : ""));
+        b.addEventListener("click", function (ev) { ev.stopPropagation(); ev.preventDefault(); montrer(b, r[0]); });
+        couche.appendChild(b);
+      });
+      caler(); etat();
+    }
+    /* la vue qu'on fait tourner : ses pastilles deviennent des boutons */
+    function vivantes() {
+      [].slice.call(fig.querySelectorAll(".o3d-pastille:not([data-fr])")).forEach(function (p) {
+        var n = parseInt(p.textContent, 10); p.setAttribute("data-fr", "1");
+        p.removeAttribute("aria-hidden"); p.setAttribute("role", "button"); p.tabIndex = 0; p.setAttribute("aria-expanded", "false");
+        p.setAttribute("aria-label", "Repère " + n + (nom(fig, n) ? " : " + nom(fig, n) : ""));
+        p.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ev.stopPropagation(); montrer(p, n); } });
+      });
+    }
+    function etat() {
+      var fixe = !img.hidden; fig.classList.toggle("fr-arret", fixe);
+      aide.hidden = !(fixe ? couche.childNodes.length : fig.querySelector(".o3d-pastille"));
+      if (!fixe) fermer();
+      vivantes();
+    }
+    img.addEventListener("load", construire);
+    /* l'image cachée = la vue 3D ouverte ; des pastilles nouvelles = la vue vient de se monter (la bulle, elle, n'est
+       pas regardée : la regarder relancerait l'état à chaque nom affiché) */
+    if (window.MutationObserver) {
+      new MutationObserver(etat).observe(img, { attributes: true, attributeFilter: ["hidden"] });
+      new MutationObserver(function (ms) {
+        for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) {
+          var a = ms[i].addedNodes[j];
+          if (a.nodeType === 1 && (a.classList.contains("o3d-pastille") || (a.querySelector && a.querySelector(".o3d-pastille")))) { etat(); return; }
+        }
+      }).observe(fig, { childList: true, subtree: true });
+    }
+    /* Dans la vue qu'on tourne, les pastilles laissent passer le doigt (un glisser qui part d'un numéro tourne
+       l'objet) : un toucher sans glisser, lui, se lit ici, sur la pastille sous le doigt. */
+    var depart = null;
+    fig.addEventListener("pointerdown", function (ev) { depart = [ev.clientX, ev.clientY]; });
+    fig.addEventListener("click", function (ev) {
+      if (!img.hidden || (ev.target.closest && ev.target.closest(".fr-rep"))) return;
+      if (!depart || Math.abs(ev.clientX - depart[0]) + Math.abs(ev.clientY - depart[1]) > 8) { fermer(); return; }
+      var vu = null, best = 1e9;   /* la pastille la plus proche du doigt (deux peuvent se chevaucher) */
+      [].slice.call(fig.querySelectorAll(".o3d-pastille[data-fr]")).forEach(function (p) {
+        var R = p.getBoundingClientRect(), dx = ev.clientX - (R.left + R.width / 2), dy = ev.clientY - (R.top + R.height / 2);
+        var d = dx * dx + dy * dy, r = R.width / 2 + 8;
+        if (R.width && d < r * r && d < best) { best = d; vu = p; }
+      });
+      if (vu) { ev.stopPropagation(); montrer(vu, parseInt(vu.textContent, 10)); } else fermer();
+    });
+    D.addEventListener("click", function (ev) { if (ouvert && !fig.contains(ev.target)) fermer(); });
+    D.addEventListener("keydown", function (ev) { if (ev.key === "Escape") fermer(); });
+    window.addEventListener("resize", construire);
+    construire();
+  }
+  function tout() {
+    [].slice.call(D.querySelectorAll("video")).forEach(equiper);
+    [].slice.call(D.querySelectorAll("figure.o3d")).forEach(equiperO3d);
+  }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", tout); else tout();
+})();
+</script>
+<!-- film-reperes v1 : fin -->
 </body>
 </html>
