@@ -48414,3 +48414,23 @@ puis, à mes trois questions : « 1 « Innovation de rupture » doit avoir sa d�
 **Trois règles de choix utiles aux séquences suivantes.** Le mot sur lequel porte une question n'est pas mis en relief : sa définition serait la réponse (« supervision humaine », « capteur »). Une notion marquée dans une question n'a pas d'exemple dans sa fiche. Un mot qui revient dans la phrase d'après ne se cache pas.
 
 **À trancher par Pascal**, dans `_generation/relief/choix_des_mots.md` : « capteur » sans relief, les neuf verbes des aides, les quatre mots de la bête à cornes.
+
+### 24/12/2026 — Claude : mots en relief, deux réglages de la vague avant de la livrer (n°398, en essai)
+
+**Ce que la relecture a montré.** La vague a tourné sur 49 séquences, une branche chacune, rien de livré encore. Avant de
+pousser, chaque vigilance a été relue dans sa phrase. Deux défauts reviennent, tous deux dans l'outil.
+
+**Décisions prises sur la carte blanche du 05/12/2026** (chacune se défait par une PR)
+1. **Le mot qui limite une négation entre dans le relief.** « Ces événements ne correspondent pas tous à des sauts IP »
+   (`3e_C4.8`) : marquer « ne correspondent pas » seul dit le contraire de la phrase. Le relief prend « tous », « toujours »,
+   « forcément », « seulement », « encore »… ; s'il dépasse quatre mots, rien n'est posé dans l'encadré : cela se juge.
+2. **Un encadré « retenir » qui parle de la page n'est pas un savoir.** Les lots C7 rangent sous cette classe le mode
+   d'emploi des parcours : « Le sélecteur en haut de page masque seulement ce qui ne te concerne pas ». Ni vigilance ni
+   lien dans un encadré qui nomme le sélecteur, le haut de la page, « cette page » ou le mode mission.
+
+**Preuves** : `tests_proposer_relief.py` 40 / 40 (deux cas de plus, tous deux rouges avec l'outil d'avant) ;
+`tests_controle_relief.py` 38 / 38. Les séquences touchées par l'un des deux défauts sont rejouées avec l'outil corrigé
+avant d'être livrées ; les autres sont livrées telles qu'elles ont été vérifiées.
+
+**Pour les autres sessions** : ne pas se servir de `git stash` quand plusieurs dossiers de travail (`git worktree`)
+tournent en même temps — la pile est commune, un dossier peut reprendre les changements d'un autre. Copier la page.
