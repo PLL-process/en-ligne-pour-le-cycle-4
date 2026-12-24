@@ -4010,8 +4010,8 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <div class="erreurs"><b>⚠ Erreurs fréquentes&nbsp;:</b> donner un numéro au commutateur «&nbsp;pour faire propre&nbsp;»&nbsp;;
   utiliser le .1 pour le capteur (la porte est bouchée&nbsp;!)&nbsp;; changer de rue en cours de plan (192.168.<b>21</b>.50 — nous
   la reverrons à la clinique…)&nbsp;; écrire un masque différent par appareil.</div>
-  <div class="retenir"><b>📌 À retenir&nbsp;:</b> un plan d'adressage se conçoit AVANT de brancher&nbsp;: une <b>rue commune</b>
-  (192.168.20), un <b>numéro unique</b> par appareil, le <b>.1 réservé à la passerelle</b>, un <b>masque</b> commun
+  <div class="retenir" data-relief-cache><b>📌 À retenir&nbsp;:</b> un <b data-relief="n" data-def="Le tableau qui donne, avant de brancher, une adresse à chaque appareil du réseau.">plan d'adressage</b> se conçoit AVANT de brancher&nbsp;: une <b>rue commune</b>
+  (192.168.20), un <b>numéro unique</b> par appareil, le <b>.1 réservé à la passerelle</b>, un <b data-relief="n" data-def="Le réglage qui dit quelle partie d&#x27;une adresse IP désigne le réseau. Ici, avec 255.255.255.0, les trois premiers nombres disent le réseau, le dernier dit l&#x27;appareil.">masque</b> commun
   (255.255.255.0) qui sépare rue et maison.</div>
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 9 bonnes réponses + TON plan rédigé et relu à l'aide des trois critères.</div>
 </section>
@@ -4411,8 +4411,8 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <div class="erreurs"><b>⚠ Erreurs fréquentes&nbsp;:</b> laisser DHCP coché puis s'étonner que «&nbsp;l'adresse ne reste pas&nbsp;»&nbsp;;
   taper la passerelle dans la case IPv4 (le capteur volerait l'adresse de la porte&nbsp;!)&nbsp;; se tromper de rue (21 au lieu de 20)
   — cette erreur-là a rendez-vous avec toi à la clinique&nbsp;; lancer le ping avant d'avoir adressé les DEUX extrémités.</div>
-  <div class="retenir"><b>📌 À retenir&nbsp;:</b> paramétrer une adresse IP fixe = <b>Static + IPv4 + masque + passerelle</b>.
-  On fige l'adresse des objets qu'on doit joindre&nbsp;; on vérifie TOUJOURS par un ping — d'abord vers l'objet AJOUTÉ&nbsp;:
+  <div class="retenir" data-relief-cache><b>📌 À retenir&nbsp;:</b> paramétrer une <b data-relief="n" data-def="Le numéro d&#x27;un appareil sur le réseau : quatre nombres de 0 à 255 séparés par des points. Deux appareils du même réseau ne doivent jamais avoir le même. IP vient de l&#x27;anglais Internet Protocol.">adresse IP</b> fixe = <b>Static + IPv4 + masque + passerelle</b>.
+  On fige l'adresse des objets qu'on doit joindre&nbsp;; on vérifie TOUJOURS par un <b data-relief="n" data-def="Un petit message envoyé à un appareil pour vérifier qu&#x27;il répond sur le réseau.">ping</b> — d'abord vers l'objet AJOUTÉ&nbsp;:
   «&nbsp;Reply from&nbsp;» = aller-retour prouvé&nbsp;; «&nbsp;0% loss&nbsp;» = les 4 paquets de CE test sont bien revenus
   (un ping réussi prouve ce trajet-là, à cet instant-là — pas la santé de tout le réseau).</div>
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 5 bonnes réponses + TON ping vers le capteur (192.168.20.50) réussi
@@ -4984,9 +4984,9 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <div class="erreurs"><b>⚠ Erreurs fréquentes&nbsp;:</b> chercher une erreur d'adresse alors que les triangles sont rouges
   (mauvaise famille de panne)&nbsp;; oublier de repasser en Realtime après la simulation&nbsp;; cliquer deux fois le même
   appareil pour le PDU&nbsp;; refaire tout le montage au lieu de COMPLÉTER le fichier fourni.</div>
-  <div class="retenir"><b>📌 À retenir&nbsp;:</b> deux familles de pannes&nbsp;: <b>adressage</b> (timeout, liens verts) et
+  <div class="retenir" data-relief-cache><b>📌 À retenir&nbsp;:</b> deux familles de <b data-relief="n" data-def="Un défaut qui empêche un objet de fonctionner. Ici, deux familles : une panne d&#x27;adressage, ou une panne de liaison." data-terme="panne">pannes</b>&nbsp;: <b>adressage</b> (timeout, liens verts) et
   <b>liaison</b> (triangles rouges). Le mode <b>Simulation</b> rejoue le réseau au ralenti&nbsp;: enveloppe ajoutée au fichier
-  fourni + trajet par le commutateur + verdict «&nbsp;Successful&nbsp;» = comportement du réseau <b>validé</b>.</div>
+  fourni + trajet par le <b data-relief="n" data-def="Le boîtier d&#x27;où partent tous les câbles du réseau : il fait passer chaque message vers le bon appareil. En anglais : switch.">commutateur</b> + verdict «&nbsp;Successful&nbsp;» = comportement du réseau <b>validé</b>.</div>
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 6 bonnes réponses — et, en version 🅱, ton enveloppe ajoutée au fichier fourni avec verdict Successful.</div>
 </section>
 
@@ -5034,7 +5034,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <br>• le <b>masque 255.255.255.0</b>, qui sépare la rue du numéro de maison.</p>
   <h4 aria-level="3">2. L'adresse <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr> fixe (activités 2-3)</h4>
   <p>Un objet connecté qu'on doit joindre reçoit une adresse <b>fixe</b> (Static)&nbsp;: IPv4 + masque +
-  <b>passerelle</b>. <br>On prouve le paramétrage au <b>ping</b>&nbsp;: <br>«&nbsp;Reply from&nbsp;» = aller-retour réussi&nbsp;;
+  <b data-relief="n" data-def="L&#x27;appareil par lequel on sort du réseau local : c&#x27;est la porte de sortie du réseau.">passerelle</b>. <br>On prouve le paramétrage au <b data-relief="n" data-def="Un petit message envoyé à un appareil pour vérifier qu&#x27;il répond sur le réseau.">ping</b>&nbsp;: <br>«&nbsp;Reply from&nbsp;» = aller-retour réussi&nbsp;;
   <br>«&nbsp;0% loss&nbsp;» = livraison parfaite (nos mesures réelles&nbsp;: 0 à 17 ms, en millisecondes).</p>
   <h4 aria-level="3">3. Le dépannage méthodique (activités 4-5)</h4>
   <p>La boucle du dépanneur&nbsp;: <b>symptôme → hypothèse → test → remède → re-test</b>. <br>Deux familles de pannes&nbsp;:
