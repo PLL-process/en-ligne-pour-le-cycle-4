@@ -122,6 +122,8 @@ Une page **engendrée** reçoit le bloc de son générateur : `ateliers-represen
 - **Habille** une grille de boutons radio (`.qcm-cles` + `fieldset.qcm-grille`) en **étiquettes à poser** : on
   touche l'étiquette puis sa case, on la glisse, ou on fait les deux au clavier. Poser une étiquette coche le
   bouton radio de la page : la sauvegarde, la vérification et l'impression de la page ne voient aucune différence.
+  L'épinglé du contexte (« 📌 Revoir le document », n°375) se pose juste avant la première question, donc parfois entre la
+  liste des réponses et la grille : le mode le range avant elles, sinon la grille perdait ses étiquettes (24/12/2026).
 - **Vérifie** chaque écran avec les réponses que la page porte déjà. Cinq écritures sont lues : `const att =
   {id:"texte"}` (ou `attendu`, ou `ATTENDUS = {1:{id:"texte"}, 2:{…}}`, une table par activité) ;
   `$("id").value === "texte"` ; `$("id").value.startsWith("début")` (ou `.indexOf("début") === 0`) ;

@@ -13,6 +13,10 @@ ligne à ligne, est l'atelier pilote : `donnees_interacteurs.py` et `q_interacte
   Un manque du moteur se signale, il ne se contourne pas.
 - On assemble avec `python3 build.py <module>` puis `python3 build_qcm.py <module>` (jamais `build.py`
   sans argument : il réécrit les cahiers communs).
+- Une page qui porte ce qu'un autre outil y a posé depuis (voix, mots en relief, exercice de transfert, démonstration)
+  n'est **pas réécrite** si elle devait le perdre : l'outil la nomme et dit ce qui manquerait (`_outils/couches_posees.py`,
+  24/12/2026). On corrige alors la page **et** sa source, ensemble. `incrustations.py` va plus loin : un bloc dont la source
+  n'a pas bougé reste tel quel dans la séquence, avec sa voix et ses reliefs ; `--verifier` ne signale que de vrais retards.
 
 ## Les constantes du module de données
 

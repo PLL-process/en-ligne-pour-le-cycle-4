@@ -1185,6 +1185,9 @@ function activite(A, E){
      volet replié n'ouvre jamais une zone. */
   if (!marquee && !A.matches(".activite")){
     for (var q = 0; q < kids.length; q++){ if (estAide(kids[q]) || estCheck(kids[q])) break; if (header.indexOf(kids[q]) < 0 && kids[q].tagName !== "DETAILS" && !kids[q].classList.contains("consigne") && porteChamp(kids[q])){ i = q; break; } }
+    /* la liste des réponses d'une grille en fait partie : sans elle, la grille ne se joue pas en étiquettes */
+    var d = i - 1; while (d >= 0 && kids[d].matches("details.epingle")) d--;
+    if (d >= 0 && kids[d].classList.contains("qcm-cles") && kids[i].matches("fieldset.qcm-grille")) i = d;
   }
   if (i < 0){ E.push({ t:"activite", titre:nom, n:kids }); return; }
   var avant = kids.slice(0, i);
@@ -1470,7 +1473,11 @@ function habiller(p){
   while (j < p.n.length){
     var c = p.n[j];
     if (c.classList.contains("qcm-cles")){
-      var sets = [], q = j + 1; while (q < p.n.length && p.n[q].matches("fieldset.qcm-grille")){ sets.push(p.n[q]); q++; }
+      /* l'épinglé (« 📌 Revoir le document », n°375) se pose juste avant la première question, donc ici, entre les réponses
+         et la grille : on le range avant elles, sinon la grille perd ses étiquettes (23/12/2026) */
+      while (j + 1 < p.n.length && p.n[j + 1].matches("details.epingle")){ p.n.splice(j, 0, p.n.splice(j + 1, 1)[0]); j++; }
+      var sets = [], q = j + 1;
+      while (q < p.n.length && p.n[q].matches("fieldset.qcm-grille")){ sets.push(p.n[q]); q++; }
       if (sets.length >= 2){
         var comp = el("div", "ms-etq ms-seul"); comp._sets = sets; comp._reserveId = "ms-propositions-" + (++numeroReserve);
         comp._libs = $$("input[type=radio]", sets[0]).map(function(r){ return r.value; });
@@ -4068,7 +4075,7 @@ body.ms details.epingle{display:none!important}
 <li class="avec-image"><div><p>Retourne sur <b>PC-Techno</b> →&nbsp;<b>Desktop</b> →&nbsp;<b>Command Prompt</b>. Tape <code>ping 192.168.20.40</code>, puis <b>Entrée</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> «&nbsp;Reply from 192.168.20.40&nbsp;». La première ligne peut dire «&nbsp;Request timed out&nbsp;»&nbsp;: regarde les suivantes.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> Au premier message, PC-Techno cherche encore qui porte cette adresse.</p></div><figure class="dm-fig"><a class="dm-cadre" href="../../4e/4e_C4.7/Images/pt_ping_capteur_50_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand" style="aspect-ratio:7560/3830"><img src="../../4e/4e_C4.7/Images/pt_ping_capteur_50_packet_tracer.png" width="900" height="383" style="position:absolute;max-width:none;width:119.05%;left:0.00%;top:0.00%" loading="lazy" alt="Un terminal après un ping réussi. Un cadre jaune entoure les quatre lignes Reply from."><span class="dm-vise" aria-hidden="true" style="left:0.6%;top:40.0%;width:91.67%;height:25.0%"></span></a><figcaption>Un ping réussi, sur un autre appareil&nbsp;: quatre lignes Reply.</figcaption></figure></li>
 <li><div><p>Compare avec ta prédiction, puis coche ce que tu as vu.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> si tu essaies la Mairie, personne ne répond.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> La Mairie est dans un autre réseau, et les routeurs ne sont pas encore réglés.</p></div></li>
 </ol>
-<div class="methode-bloque"><b>🧯 Si ça bloque&nbsp;:</b><ul><li><b>Quatre fois «&nbsp;Request timed out&nbsp;»</b>&nbsp;: relis les deux adresses. Le troisième nombre doit être 20 des deux côtés.</li><li><b>Je ne peux pas écrire l'adresse</b>&nbsp;: DHCP est encore coché.</li></ul></div>
+<div class="methode-bloque"><b>🧯 Si ça bloque&nbsp;:</b><ul><li><b>Quatre fois «&nbsp;Request timed out&nbsp;»</b>&nbsp;: relis les deux adresses. Le troisième nombre doit être 20 des deux côtés.</li><li><b>Je ne peux pas écrire l'adresse</b>&nbsp;: <abbr class="sigle" title="Dynamic Host Configuration Protocol" tabindex="0">DHCP</abbr> est encore coché.</li></ul></div>
 <p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc., prises dans un autre réseau de la classe&nbsp;: les fenêtres sont les mêmes, les adresses changent. Le cadre jaune est ajouté par la page.</p>
 </section>
 <!-- demonstration-394 « methode-ping-station » : fin -->

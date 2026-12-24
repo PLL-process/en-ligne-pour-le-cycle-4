@@ -244,10 +244,14 @@ with sync_playwright() as p:
     ctx, pg, erreurs, _ = ouvrir(ancre="")
     pg.click("#tab-s3")
     pg.evaluate("location.hash = '#trois-principes-pas-a-pas'")
-    pg.wait_for_timeout(900)
-    t("#trois-principes-pas-a-pas ouvre la séance 1 et amène l'animation à l'écran",
-      pg.evaluate("document.getElementById('tab-s1').classList.contains('active')") and
-      pg.evaluate("(() => { const r = document.getElementById('trois-principes-pas-a-pas').getBoundingClientRect(); return r.top < 300 && r.bottom > 0; })()"))
+    # on attend l'état, pas un délai (24/12/2026 : le défilement doux finit plus tard sur une machine chargée)
+    arrive = ("document.getElementById('tab-s1').classList.contains('active') && (() => { const r = "
+              "document.getElementById('trois-principes-pas-a-pas').getBoundingClientRect(); return r.top < 300 && r.bottom > 0; })()")
+    for _ in range(50):
+        if pg.evaluate(arrive):
+            break
+        pg.wait_for_timeout(100)
+    t("#trois-principes-pas-a-pas ouvre la séance 1 et amène l'animation à l'écran", pg.evaluate(arrive))
     ctx.close()
 
     # 14 · l'Opus n'est pas lu : le MP3 de secours

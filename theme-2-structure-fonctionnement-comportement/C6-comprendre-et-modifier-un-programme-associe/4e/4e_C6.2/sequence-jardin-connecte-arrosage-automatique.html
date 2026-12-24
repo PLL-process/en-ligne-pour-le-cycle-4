@@ -283,6 +283,8 @@ details.fiche-activite[open]>summary{margin-bottom:6px}
 section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;border:1px solid var(--border,rgba(127,127,127,.35));background:var(--panel,rgba(127,127,127,.08))}
 .trois-lignes-liste{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
 .trois-lignes-liste li{border-left:3px solid var(--head,#61dafb);padding:2px 0 2px 12px;line-height:1.55}
+/* le critère de réussite de chaque activité (sorti du moteur des ateliers, que son générateur réécrit : 24/12/2026) */
+.critere{font-size:.92em;border-left:4px solid var(--warn);padding:6px 12px;margin:10px 0;background:rgba(255,214,107,.06);border-radius:0 8px 8px 0}.critere b{color:var(--warn)}@media print{.critere{background:#fff!important}.critere b{color:#7a5a00}}
 </style>
 <!-- fiche-papier v1 : début — la séquence imprimée en fiche d'élève ; source unique : _outils/impression_papier/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
@@ -1260,6 +1262,9 @@ function activite(A, E){
      volet replié n'ouvre jamais une zone. */
   if (!marquee && !A.matches(".activite")){
     for (var q = 0; q < kids.length; q++){ if (estAide(kids[q]) || estCheck(kids[q])) break; if (header.indexOf(kids[q]) < 0 && kids[q].tagName !== "DETAILS" && !kids[q].classList.contains("consigne") && porteChamp(kids[q])){ i = q; break; } }
+    /* la liste des réponses d'une grille en fait partie : sans elle, la grille ne se joue pas en étiquettes */
+    var d = i - 1; while (d >= 0 && kids[d].matches("details.epingle")) d--;
+    if (d >= 0 && kids[d].classList.contains("qcm-cles") && kids[i].matches("fieldset.qcm-grille")) i = d;
   }
   if (i < 0){ E.push({ t:"activite", titre:nom, n:kids }); return; }
   var avant = kids.slice(0, i);
@@ -1545,7 +1550,11 @@ function habiller(p){
   while (j < p.n.length){
     var c = p.n[j];
     if (c.classList.contains("qcm-cles")){
-      var sets = [], q = j + 1; while (q < p.n.length && p.n[q].matches("fieldset.qcm-grille")){ sets.push(p.n[q]); q++; }
+      /* l'épinglé (« 📌 Revoir le document », n°375) se pose juste avant la première question, donc ici, entre les réponses
+         et la grille : on le range avant elles, sinon la grille perd ses étiquettes (23/12/2026) */
+      while (j + 1 < p.n.length && p.n[j + 1].matches("details.epingle")){ p.n.splice(j, 0, p.n.splice(j + 1, 1)[0]); j++; }
+      var sets = [], q = j + 1;
+      while (q < p.n.length && p.n[q].matches("fieldset.qcm-grille")){ sets.push(p.n[q]); q++; }
       if (sets.length >= 2){
         var comp = el("div", "ms-etq ms-seul"); comp._sets = sets; comp._reserveId = "ms-propositions-" + (++numeroReserve);
         comp._libs = $$("input[type=radio]", sets[0]).map(function(r){ return r.value; });
@@ -5694,7 +5703,6 @@ document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click
 .atelier-incruste .retenir b{color:var(--ok)}
 .atelier-incruste .piege{border-left:4px solid var(--err);padding:6px 12px;margin:10px 0;background:rgba(255,123,136,.07);border-radius:0 8px 8px 0}
 .atelier-incruste .piege b{color:#ffb0b8}
-.critere{font-size:.92em;border-left:4px solid var(--warn);padding:6px 12px;margin:10px 0;background:rgba(255,214,107,.06);border-radius:0 8px 8px 0}.critere b{color:var(--warn)}@media print{.critere{background:#fff!important}.critere b{color:#7a5a00}}
 .atelier-incruste .critere{border-left:4px solid var(--warn);padding:6px 12px;margin:10px 0;background:rgba(255,214,107,.06);border-radius:0 8px 8px 0}
 .atelier-incruste .critere b{color:var(--warn)}
 .atelier-incruste .figure{margin:12px 0}

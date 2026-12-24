@@ -3,6 +3,7 @@
 
     python3 build.py              # toutes les représentations, les cahiers, les panneaux
     python3 build.py interacteurs # une seule représentation (nom du module sans « donnees_ »)
+    … --perdre-les-couches        # écrire aussi les pages qui y perdraient leur voix, leurs reliefs… (à reposer ensuite)
 
 Écrit, pour chaque représentation <slug> :
   ../<slug>/atelier_<niv>_<slug>.html   une page par niveau servi
@@ -25,6 +26,7 @@ sys.path.insert(0, str(ICI))
 import moteur  # noqa: E402
 sys.path.append(str(moteur.DEPOT / "_outils"))   # en dernier : les modules de ce dossier passent avant
 from expliquer_sigles import infobuller  # noqa: E402  (n°44, décision de Pascal du 22/11/2026)
+import couches_posees  # noqa: E402  (24/12/2026 : ne pas effacer la voix et les reliefs posés après coup)
 import syntheses  # noqa: E402
 
 # Le mode mission (un écran à la fois) se pose par SA source unique, `_outils/mode_mission/poser.py` : une page engendrée
@@ -43,6 +45,9 @@ SCHEMA = _iu_lis.module_from_spec(_spec_sac); _spec_sac.loader.exec_module(SCHEM
 # engendrées ici (constaté le 11/12/2026, avant la n°390). Source unique `_outils/hors_ligne/poser.py`.
 _spec_hl = _iu_lis.spec_from_file_location("poser_hors_ligne", moteur.DEPOT / "_outils" / "hors_ligne" / "poser.py")
 HORS_LIGNE = _iu_lis.module_from_spec(_spec_hl); _spec_hl.loader.exec_module(HORS_LIGNE)
+# La voix des consignes (n°379), pour les pages qui ont leurs fichiers audio : posée ici, une régénération la garde (24/12/2026).
+_spec_vx = _iu_lis.spec_from_file_location("poser_voix", moteur.DEPOT / "_outils" / "voix_consignes" / "poser.py")
+VOIX = _iu_lis.module_from_spec(_spec_vx); _spec_vx.loader.exec_module(VOIX)
 # La ligne des compétences au premier écran, chaque code avec sa bulle (n°388, n°390, 11/12/2026) : la ligne et son style
 # viennent de `_outils/infobulle_competences/ligne_page.py`, la bulle de `poser.py` — posées ici, une régénération les garde.
 _spec_lp = _iu_lis.spec_from_file_location("ligne_page", moteur.DEPOT / "_outils" / "infobulle_competences" / "ligne_page.py")
@@ -171,13 +176,20 @@ def ecrire(chemin, contenu, mission=False, epingler=False):
         contenu = LISIBILITE.poser_page(contenu, chemin)   # la lisibilité à l'écran, en dernier (n°283)
         if epingler:         # n°375 (28/11/2026) : un panneau incruste son exercice comme la séquence, sans épinglé du
             contenu = EPINGLE.poser(contenu)   # moteur ; il reçoit celui des séquences (_outils/epingle_contexte/)
+        contenu, _ = VOIX.poser(contenu, str(chemin))   # n°379 : chaque consigne s'écoute, si ses fichiers audio sont là
         contenu = HORS_LIGNE.poser(contenu, HORS_LIGNE.racine_de(chemin))   # le site se garde (n°384), en dernier
     chemin.parent.mkdir(parents=True, exist_ok=True)
     ancien = chemin.read_text(encoding="utf-8") if chemin.exists() else None
     if ancien != contenu:
+        if couches_posees.refuser(chemin, contenu, forcer="--perdre-les-couches" in sys.argv):
+            REFUSEES.append(chemin)
+            return False
         chemin.write_text(contenu, encoding="utf-8")
         return True
     return False
+
+
+REFUSEES = []        # les pages que la régénération aurait privées de ce que d'autres outils y ont posé
 
 
 def ecrire_images(at):
@@ -348,7 +360,7 @@ def ecrire_panneaux(at):
 
 
 def main(argv):
-    noms = argv[1:] or None
+    noms = [a for a in argv[1:] if not a.startswith("--")] or None
     ats = charger(noms)
     for at in ats:
         preparer(at)
@@ -365,7 +377,9 @@ def main(argv):
         tous = charger()
         n = cahiers.ecrire(tous, cahier, page_niveau, chemins, ecrire)
         print("cahiers : %d page(s)" % n)
-    return 0
+    if REFUSEES:
+        print("⛔ %d page(s) pas écrite(s) : voir plus haut" % len(REFUSEES))
+    return 1 if REFUSEES else 0
 
 
 if __name__ == "__main__":

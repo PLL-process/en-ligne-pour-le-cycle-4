@@ -51,7 +51,8 @@ depuis la page tout-en-un.
 """
 import io, re, sys, json, pathlib
 
-LOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+LOT = pathlib.Path(next((a for a in sys.argv[1:] if not a.startswith("--")), "."))
+REFUSEES = []
 
 # La fiche papier (impression en fiche d'élève, décision de Pascal du 25/10/2026) se pose par SA source unique,
 # `_outils/impression_papier/poser.py` : une page engendrée la reçoit à jour, exactement comme la pose à la main.
@@ -87,6 +88,7 @@ INFOBULLE = _iu_lis.module_from_spec(_spec_ib); _spec_ib.loader.exec_module(INFO
 # infobulle ; posé ici, une régénération ne l'efface pas (n°283)
 sys.path.append(str(_racine / "_outils"))
 from expliquer_sigles import infobuller  # noqa: E402
+import couches_posees  # noqa: E402
 # Poser la réserve autonome uniquement sur la page qui contient un exercice éligible.
 _generation_representations = _racine / "theme-1-objets-systemes-usages-interactions" / "ateliers-representations" / "_generation"
 _spec_reserve = importlib.util.spec_from_file_location("reserve_choix", _generation_representations / "reserve_choix.py")
@@ -490,5 +492,11 @@ document.addEventListener("DOMContentLoaded", () => {
     page, _ = VOIX.poser(page, str(LOT / p["fichier"]))   # n°379, chaque consigne s'écoute (20/12/2026)
     page = RESERVE.poser(page)
     page = NOMBRE.poser(page)
+    # une page retouchée depuis (voix, reliefs, démonstrations) n'est pas réécrite en silence (24/12/2026)
+    if couches_posees.refuser(LOT / p["fichier"], page, forcer="--perdre-les-couches" in sys.argv):
+        REFUSEES.append(p["fichier"])
+        continue
     io.open(LOT / p["fichier"], "w", encoding="utf-8").write(page)
     print("écrit :", p["fichier"], len(page) // 1024, "Ko")
+if REFUSEES:
+    raise SystemExit("⛔ %d page(s) pas écrite(s) : voir plus haut" % len(REFUSEES))

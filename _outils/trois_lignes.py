@@ -72,10 +72,21 @@ def carte(d: dict) -> str:
             '  <ul class="trois-lignes-liste">\n%s\n  </ul>\n</section>\n' % "\n".join(items))
 
 
+def nue(c: str) -> str:
+    """La carte telle que ses données l'écrivent : sans les infobulles de sigles (n°44) ni les mots en relief (n°398),
+    que d'autres outils posent dans la page après coup."""
+    c = re.sub(r'<abbr class="sigle"[^>]*>(.*?)</abbr>', r"\1", c, flags=re.S)
+    c = re.sub(r'<span\b[^>]*\bdata-relief="[^>]*>(.*?)</span>', r"\1", c, flags=re.S)
+    return re.sub(r"</?(?:b|strong)\b[^>]*>", "", c)
+
+
 def poser(s: str, d: dict) -> str:
     c = carte(d)
-    if CARTE_RE.search(s):
-        s = CARTE_RE.sub(lambda _: c, s, count=1)
+    deja = CARTE_RE.search(s)
+    if deja:
+        # mêmes mots : la carte reste, avec les infobulles et les reliefs qu'elle a reçus (24/12/2026)
+        if nue(deja.group(0)) != nue(c):
+            s = CARTE_RE.sub(lambda _: c, s, count=1)
     else:
         m = re.search(r'<details class="rappel-ouverture" id="ouverture"[^>]*>\s*<summary>.*?</summary>\n', s, re.S)
         if m:

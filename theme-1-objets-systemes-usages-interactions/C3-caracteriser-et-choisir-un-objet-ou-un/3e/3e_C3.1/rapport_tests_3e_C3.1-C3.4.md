@@ -134,3 +134,12 @@ Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur 
   bancs du lot ; essai au doigt.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 24/12/2026 (soir) — Les indices IP : la règle juste, et la bonne explication du mot
+
+- Atelier incrusté des exigences : « chacun doit être au moins égal » laissait passer IP67 pour IP65. La séquence reprend le texte
+  de l'atelier, corrigé le 21/12 : « IP67 seul ne démontre pas la protection contre les jets ».
+- La bulle de « IP » disait « Internet Protocol » : elle dit « indice de protection d'un boîtier, contre la poussière et l'eau ».
+- `tests_3e_C3.1-C3.4_shenzhen.py` 39 / 39, n°311 34 / 34, `incrustations.py --verifier` : à jour.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.

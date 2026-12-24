@@ -14,6 +14,10 @@ juste avant </body>, entre leurs propres marqueurs.
 Les exercices gardent la MÊME clé de sauvegarde que dans leur atelier et dans le cahier du
 niveau : ce que l'élève fait dans sa séquence se retrouve dans l'atelier, et inversement.
 
+Un bloc dont la source n'a pas bougé n'est PAS réécrit (24/12/2026) : il porte aussi ce que d'autres outils y ont posé
+après coup — les boutons 🔊 des consignes (n°379), les mots en relief (n°398), les réponses justifiées une par une
+(n°394). Quand la source a bougé, le bloc est réécrit, et l'outil dit ce qu'il faut y reposer.
+
     python3 incrustations.py            # pose ou met à jour toutes les incrustations
     python3 incrustations.py --verifier # dit seulement ce qui changerait (sortie 1 si écart)
 """
@@ -31,6 +35,7 @@ import moteur  # noqa: E402
 DEPOT = moteur.DEPOT
 sys.path.insert(0, str(DEPOT / "_outils"))
 import aerer_corrections  # noqa: E402
+from couches_posees import REPONSES, VOIX, a_reposer  # noqa: E402  (la voix, les réponses, les reliefs : posés après coup)
 
 
 def _aerer(contenu):
@@ -217,6 +222,26 @@ def garder_infobulles(ancien, neuf):
     return neuf
 
 
+_RELIEF = re.compile(r'<span\b[^>]*\bdata-relief="[^>]*>(.*?)</span>', re.S)
+_GRAS = re.compile(r"</?(?:b|strong)\b[^>]*>")
+_SIGLE = re.compile(r'<abbr class="sigle"[^>]*>(.*?)</abbr>', re.S)
+_QCM = re.compile(r"\s*\(questionnaires? à choix multiples\)")      # le seul sigle qu'`infobuller` écrit en clair
+
+
+def nu(bloc):
+    """Le bloc tel que sa source l'écrit : sans la voix, les réponses justifiées, le relief ni les sigles expliqués, sans le
+    gras — depuis les mots en relief (n°398), le gras du fil du texte se règle dans la page. Les repères de la réserve
+    d'étiquettes, posés sur la page entière (`build.avec_schema`), et les blancs ne comptent pas non plus."""
+    bloc = REPONSES.sub("", VOIX.sub("", bloc))
+    bloc = _RELIEF.sub(r"\1", bloc)
+    for repere in (" data-relief-cache", " data-reserve-cdc", " data-reserve-bac-menu"):
+        bloc = bloc.replace(repere, "")
+    return re.sub(r"\s+", " ", _QCM.sub("", _SIGLE.sub(r"\1", _GRAS.sub("", bloc))))
+
+
+PERDU = []        # rempli par poser() : (identifiant de l'incrustation, [ce qu'il faut reposer])
+
+
 def poser(inc, texte):
     debut, fin = marqueurs(inc["id"])
     # le point de pose, pour lire le titre qui précède l'incrustation (son niveau en dépend)
@@ -240,7 +265,11 @@ def poser(inc, texte):
     bloc = "%s\n%s\n%s" % (debut, contenu, fin)
     if debut in texte:
         i, j = texte.index(debut), texte.index(fin) + len(fin)
-        texte = texte[:i] + garder_infobulles(texte[i:j], bloc) + texte[j:]
+        if nu(texte[i:j]) != nu(bloc):
+            neuf = garder_infobulles(texte[i:j], bloc)
+            if a_reposer(texte[i:j], neuf):
+                PERDU.append((inc["id"], a_reposer(texte[i:j], neuf)))
+            texte = texte[:i] + neuf + texte[j:]
     elif "remplacer" in inc:
         a, b = inc["remplacer"]
         i = texte.index(a)
@@ -281,6 +310,7 @@ def main(argv):
         p = DEPOT / seq
         avant = p.read_text(encoding="utf-8")
         texte = avant
+        PERDU.clear()
         for inc in incs:
             texte = poser(inc, texte)
         # un bloc réécrit perd les infobulles que la page y avait (n°44) : la page entière les retrouve, aux mêmes places
@@ -289,6 +319,8 @@ def main(argv):
         if texte != avant:
             ecarts += 1
             print(("À METTRE À JOUR : " if verifier else "écrit : ") + seq)
+            for ident, quoi in PERDU:
+                print("    ⚠ %s, à reposer %s — %s" % (ident, "ensuite" if verifier else "maintenant", " · ".join(quoi)))
             if not verifier:
                 p.write_text(texte, encoding="utf-8")
         else:

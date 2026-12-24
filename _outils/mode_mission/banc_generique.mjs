@@ -145,7 +145,14 @@ for (const PAGE of pages) {
           zone.querySelectorAll('fieldset.qcm-groupe.ms-origine').forEach(f => { if (cles[f.id] === undefined || f.value) return;
             const r = [...f.querySelectorAll('input[type=radio]')].find(x => x.value === cles[f.id]); if (r) r.click(); }); });
       }, [cles, ACTIF]);
-      if (e.verif && (e.etq || e.avecCle.length)) {
+      // les cases fondues d'un tableau ou d'une bête à cornes (22/12/2026) cachent leurs menus : l'écran les attend aussi.
+      // Sans elles, « Vérifier » répondait « Il reste 9 questions sans réponse » et la correction restait repliée, à raison
+      // (23/12/2026 : dix ateliers et cahiers refusés à tort)
+      const caches = e.verif && !e.etq && !e.avecCle.length ? await p.evaluate(([cles, ACTIF]) => { let n = 0;
+        [...document.querySelectorAll(ACTIF + ' .tableau-menus, ' + ACTIF + ' .menus-schema')].filter(x => x.getClientRects().length).forEach(z => z.querySelectorAll('select[id]').forEach(f => {
+          if (cles[f.id] === undefined || f.offsetParent) return; f.value = cles[f.id]; n++;
+          f.dispatchEvent(new Event('input', { bubbles: true })); f.dispatchEvent(new Event('change', { bubbles: true })); })); return n; }, [cles, ACTIF]) : 0;
+      if (e.verif && (e.etq || e.avecCle.length || caches)) {
         // répondre juste, comme un élève qui sait : étiquettes posées une à une, boutons radio cochés
         await p.evaluate(([cles, ACTIF]) => {
           const P = document.querySelector(ACTIF), vu = x => !!x.offsetParent;

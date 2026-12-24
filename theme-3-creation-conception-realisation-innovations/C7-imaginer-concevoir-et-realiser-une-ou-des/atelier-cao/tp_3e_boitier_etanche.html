@@ -876,6 +876,9 @@ function activite(A, E){
      volet replié n'ouvre jamais une zone. */
   if (!marquee && !A.matches(".activite")){
     for (var q = 0; q < kids.length; q++){ if (estAide(kids[q]) || estCheck(kids[q])) break; if (header.indexOf(kids[q]) < 0 && kids[q].tagName !== "DETAILS" && !kids[q].classList.contains("consigne") && porteChamp(kids[q])){ i = q; break; } }
+    /* la liste des réponses d'une grille en fait partie : sans elle, la grille ne se joue pas en étiquettes */
+    var d = i - 1; while (d >= 0 && kids[d].matches("details.epingle")) d--;
+    if (d >= 0 && kids[d].classList.contains("qcm-cles") && kids[i].matches("fieldset.qcm-grille")) i = d;
   }
   if (i < 0){ E.push({ t:"activite", titre:nom, n:kids }); return; }
   var avant = kids.slice(0, i);
@@ -1161,7 +1164,11 @@ function habiller(p){
   while (j < p.n.length){
     var c = p.n[j];
     if (c.classList.contains("qcm-cles")){
-      var sets = [], q = j + 1; while (q < p.n.length && p.n[q].matches("fieldset.qcm-grille")){ sets.push(p.n[q]); q++; }
+      /* l'épinglé (« 📌 Revoir le document », n°375) se pose juste avant la première question, donc ici, entre les réponses
+         et la grille : on le range avant elles, sinon la grille perd ses étiquettes (23/12/2026) */
+      while (j + 1 < p.n.length && p.n[j + 1].matches("details.epingle")){ p.n.splice(j, 0, p.n.splice(j + 1, 1)[0]); j++; }
+      var sets = [], q = j + 1;
+      while (q < p.n.length && p.n[q].matches("fieldset.qcm-grille")){ sets.push(p.n[q]); q++; }
       if (sets.length >= 2){
         var comp = el("div", "ms-etq ms-seul"); comp._sets = sets; comp._reserveId = "ms-propositions-" + (++numeroReserve);
         comp._libs = $$("input[type=radio]", sets[0]).map(function(r){ return r.value; });
@@ -1998,7 +2005,7 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
   <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2628328d71" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Écris tes réponses sur ta feuille de brouillon.<br>2. Ouvre ensuite le corrigé, et compare.</p>
   <details class="correction"><summary>📖 Corrigé du Bonus (à ouvrir APRÈS ton essai)</summary>
     <p><b>1. L'indice IP65.</b></p>
-    <p><b><abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr> veut dire indice de protection&nbsp;:</b> deux chiffres, que fixe une norme internationale. <br>· le <b>premier</b> chiffre dit la protection contre les solides&nbsp;: 6 = aucune poussière n'entre&nbsp;; <br>· le <b>second</b> chiffre dit la protection contre l'eau&nbsp;: 5 = protégé contre les jets d'eau, venus de toutes les directions.</p>
+    <p><b><abbr class="sigle" title="indice de protection d&#x27;un boîtier, contre la poussière et l&#x27;eau" tabindex="0">IP</abbr> veut dire indice de protection&nbsp;:</b> deux chiffres, que fixe une norme internationale. <br>· le <b>premier</b> chiffre dit la protection contre les solides&nbsp;: 6 = aucune poussière n'entre&nbsp;; <br>· le <b>second</b> chiffre dit la protection contre l'eau&nbsp;: 5 = protégé contre les jets d'eau, venus de toutes les directions.</p>
     <p><b>C'est donc le second chiffre, le 5,</b> qui concerne l'eau.</p>
     <p><b>Ce que cela veut dire&nbsp;:</b> un boîtier IP65 résiste à la pluie et au jet, mais pas à l'immersion. <br>Il faudrait un second chiffre de 7 (immersion de courte durée) ou de 8 (immersion prolongée).</p>
     <p><b>2. Une gorge de joint dans le quotidien.</b></p>

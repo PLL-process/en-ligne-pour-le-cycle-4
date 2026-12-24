@@ -25,7 +25,7 @@ for (const [nom, vp] of [['390 px', { width: 390, height: 844 }], ['1 180 px', {
   const rail = () => p.evaluate(() => [...document.querySelectorAll('#msRail [data-k]')].map(x => x.getAttribute('aria-label').replace(/^Écran \d+ sur \d+ : /, '')));
   const r1 = await rail();
   ok(T('2 · la séance 1 se découpe en écrans : la séance, l\'atelier, le départ, les questions une à une, « je retiens »'),
-     r1.length === 11 && /Séance 1/.test(r1[0]) && /^a\) Fonctions/.test(r1[3]) && /^Je retiens/.test(r1[10]), r1.length + ' écrans');
+     r1.length === 12 && /Séance 1/.test(r1[0]) && /^a\) Fonctions/.test(r1[3]) && /^Je retiens/.test(r1[10]), r1.length + ' écrans');
   const c0 = await p.evaluate(() => document.getElementById('msCompte').textContent);
   ok(T('2b · la barre compte les étoiles de la séance (6 questions vérifiables : 18 étoiles), pas celles de toute la séquence'), c0 === '0 / 18', c0);
   const etat = () => p.evaluate(() => ({ ou: document.getElementById('msOu').textContent, compte: document.getElementById('msCompte').textContent,
@@ -38,7 +38,8 @@ for (const [nom, vp] of [['390 px', { width: 390, height: 844 }], ['1 180 px', {
   ok(T('2c · propositions repliées avant de choisir une case'), !(await reserve.isVisible()), 'réserve au pied');
   await p.locator('.ms-etq:visible .ms-cible[data-i="0"]').click();
   ok(T('2d · ouvrir les propositions au toucher de la case'), await reserve.isVisible(), 'propositions visibles');
-  await p.locator('.ms-etq:visible .ms-cible[data-i="0"]').click(); // désélection, rien n'est posé
+  // désélection, rien n'est posé — au clavier : à 390 px, les propositions ouvertes recouvrent la case
+  await p.locator('.ms-etq:visible .ms-cible[data-i="0"]').focus(); await p.keyboard.press('Enter');
   await p.locator('.ms-etq:visible [data-ms-voir-propositions]').click(); // replier
   await p.locator('.ms-etq:visible [data-ms-voir-propositions]').click(); // ouverture manuelle : garder disponible
   const vu = await p.evaluate(() => ({ etq: [...document.querySelectorAll('.ms-etq')].filter(e => e.offsetParent).length, grilles: [...document.querySelectorAll('#e1_1,#e1_2,.qcm-cles')].filter(e => e.offsetParent).length,
@@ -49,7 +50,8 @@ for (const [nom, vp] of [['390 px', { width: 390, height: 844 }], ['1 180 px', {
   const cibles = await p.evaluate(() => Math.min(...[...document.querySelectorAll('.ms-lab,.ms-cible,.ms-btn')].filter(e => e.offsetParent).map(e => e.getBoundingClientRect().height)));
   ok(T('4 · étiquettes, cases et boutons de navigation : 44 px de haut au moins'), cibles >= 44, Math.round(cibles) + ' px');
 
-  const poser = async (i, t) => { await p.locator(`.ms-etq:visible .ms-lab:has-text("${t}")`).click(); await p.locator(`.ms-etq:visible .ms-cible[data-i="${i}"]`).click(); };
+  // la case d'abord, puis sa proposition : le geste de l'élève depuis les propositions en fondu (22/12/2026)
+  const poser = async (i, t) => { const c = p.locator(`.ms-etq:visible .ms-cible[data-i="${i}"]`); await c.focus(); await p.keyboard.press('Enter'); await p.locator(`.ms-etq:visible .ms-lab:has-text("${t}")`).click(); };
   // Deux gestes équivalents, comme dans la réserve des diagrammes : case d'abord ou étiquette d'abord.
   const premiere = p.locator('.ms-etq:visible .ms-cible[data-i="0"]');
   await premiere.focus(); await p.keyboard.press('Enter');
@@ -84,6 +86,8 @@ for (const [nom, vp] of [['390 px', { width: 390, height: 844 }], ['1 180 px', {
      bouton.bloque === 'true' && /Relis/.test(bouton.texte) && m1.essais['act1#0.0'] === 1 && m1.erreurs['act1#0.0'] === 2, JSON.stringify([bouton.texte, m1.essais, m1.erreurs]));
 
   // glisser-déposer : « la batterie » vers la case 2
+  if (vp.width > 500) { if (!(await p.locator('.ms-etq:visible .ms-reserve-l').isVisible())) await p.locator('.ms-etq:visible [data-ms-voir-propositions]').click();
+    await p.locator(`.ms-etq:visible .ms-cible[data-i="1"]`).evaluate(x => x.scrollIntoView({ block: "center", behavior: "instant" })); await p.waitForTimeout(500); }          // pas sous la barre collée
   const src = await p.locator('.ms-etq:visible .ms-lab:has-text("la batterie")').boundingBox(), dst = await p.locator('.ms-etq:visible .ms-cible[data-i="1"]').boundingBox();
   await p.mouse.move(src.x + src.width / 2, src.y + src.height / 2); await p.mouse.down(); await p.mouse.move(src.x + 20, src.y - 20, { steps: 4 }); await p.mouse.move(dst.x + dst.width / 2, dst.y + dst.height / 2, { steps: 8 }); await p.mouse.up(); await p.waitForTimeout(150);
   const glisse = await p.evaluate(() => document.getElementById('e1_2').value);
@@ -127,7 +131,7 @@ for (const [nom, vp] of [['390 px', { width: 390, height: 844 }], ['1 180 px', {
   ok(T('13 · rechargement : le mode, l\'écran et les étoiles reviennent'), await p.evaluate(() => document.body.classList.contains('ms')) && /5 sur 5/.test(e.ou) && e.compte === '15 / 18', e.ou.slice(0, 40));
   await p.evaluate(() => document.querySelector('.seance-tab[data-panel="s3"]').click()); await p.waitForTimeout(250);
   const r3 = await rail();
-  ok(T('14 · changer de séance par son onglet : les écrans de la séance 3, le simulateur avec ses questions'), r3.length === 7 && r3.some(x => /simulateur/.test(x)), r3.length + ' écrans');          // 7 depuis la révision de la séance 3 (9 avant)
+  ok(T('14 · changer de séance par son onglet : les écrans de la séance 3, le simulateur avec ses questions'), r3.length === 8 && r3.some(x => /simulateur/.test(x)), r3.length + ' écrans');          // 8 : le labo du parking, facultatif, a sa carte (7 avant)
   await p.evaluate(() => document.querySelector('.seance-tab[data-panel="s6"]').click()); await p.waitForTimeout(250);
   const r6 = await rail(), ib = r6.findIndex(x => /bilan personnel/i.test(x));
   await p.click(`#msRail [data-k="${ib}"]`); await p.waitForTimeout(200);

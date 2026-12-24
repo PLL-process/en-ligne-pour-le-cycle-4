@@ -25,6 +25,10 @@ La barre de navigation en dernier recours (22/11/2026, carte blanche de Pascal) 
 que dans la barre (« 🧠 QCM » d'une synthèse), sa première apparition dans la barre reçoit l'infobulle, sans tabindex
 (c'est un lien) ; seulement si rien d'autre ne l'explique à sa première apparition. La barre ne s'imprime pas.
 
+Un sigle à deux sens (IP : l'adresse d'une machine, ou l'indice de protection d'un boîtier) reçoit celui que dit le texte
+autour (`controle_sigles_expliques.HOMONYMES`, 24/12/2026) ; `--contresens [--ecrire]` corrige les infobulles déjà
+posées dans le mauvais sens.
+
 Un outil qui réécrit prouve d'abord qu'il sait ne rien changer (n°149) : lancé deux fois, il ne pose rien la seconde
 fois (la page est alors « ok » pour `controle_sigles_expliques.py`).
 Sortie : 0 · 1 au moins une page à poser à la main · 2 rien n'a été lu (n°299).
@@ -100,7 +104,7 @@ def poser(src, sigle):
     i, j, avant = p.trouve
     assert src[i:j] == sigle, (src[i - 10:j + 10], sigle)
     plur = re.search(r"(?:\b(?:des|les|aux|ces|mes|tes|nos|vos|deux|trois|quatre|plusieurs)\s*(?:&nbsp;)?)$", avant, re.I)
-    expl = PLURIEL.get(sigle) if plur and sigle in PLURIEL else cse.SIGLES[sigle][0]
+    expl = PLURIEL.get(sigle) if plur and sigle in PLURIEL else cse.explication(sigle, src, i)
     ajout = f" ({expl})"
     if src[j:j + len(ajout)] == ajout:
         return None, "déjà posé"
@@ -180,15 +184,29 @@ def poser_infobulle(src, sigle):
     choisis = p.choisir()
     if not choisis:
         return None, "sigle absent du texte (ou seulement dans la navigation, un listing, un titre d'onglet)"
-    titre = html.escape(cse.SIGLES[sigle][0], quote=True)
     neuf = src
     for i, _, inter, _ in sorted(choisis, reverse=True):
         assert neuf[i:i + len(sigle)] == sigle
+        # un sigle à deux sens (IP : l'adresse réseau, ou l'indice de protection d'un boîtier) : le texte autour choisit
+        titre = html.escape(cse.explication(sigle, src, i), quote=True)
         # Dans un lien ou un bouton, pas de tabindex : un élément focalisable dans un élément focalisable gêne le
         # clavier et les lecteurs d'écran ; l'infobulle reste au survol et à l'impression.
         foc = "" if inter else ' tabindex="0"'
         neuf = neuf[:i] + f'<abbr class="sigle" title="{titre}"{foc}>{sigle}</abbr>' + neuf[i + len(sigle):]
     return poser_style(neuf), f"{len(choisis)} infobulle(s)"
+
+
+def corriger_contresens(src):
+    """Chaque infobulle qui donne à un sigle le sens d'un autre reçoit la bonne explication ; le reste ne bouge pas."""
+    def juste(m):
+        sigle, dit = m.group(3), html.unescape(m.group(2))
+        if sigle not in cse.HOMONYMES:
+            return m.group(0)
+        voulu = cse.explication(sigle, src, m.start(3))
+        if dit == voulu or cse.HOMONYMES[sigle][1] not in (dit, voulu):
+            return m.group(0)
+        return m.group(1) + html.escape(voulu, quote=True) + src[m.end(2):m.end()]
+    return re.sub(r'(<abbr class="sigle" title=")([^"]*)"[^>]*>([A-Za-z]{2,6})</abbr>', juste, src)
 
 
 def poser_style(src):
@@ -243,7 +261,7 @@ def poser_infobulle_barre(src, sigle):
         return None, "sigle absent de la barre de navigation"
     i = p.trouve
     assert src[i:i + len(sigle)] == sigle
-    titre = html.escape(cse.SIGLES[sigle][0], quote=True)
+    titre = html.escape(cse.explication(sigle, src, i), quote=True)
     neuf = src[:i] + f'<abbr class="sigle" title="{titre}">{sigle}</abbr>' + src[i + len(sigle):]
     return poser_style(neuf), "1 infobulle dans la barre"
 
@@ -277,11 +295,25 @@ def infobuller(src):
 
 def main(argv):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sigle", required=True)
+    ap.add_argument("--sigle")
+    ap.add_argument("--contresens", action="store_true", help="corriger les infobulles posées dans le mauvais sens")
     ap.add_argument("--ecrire", action="store_true")
     ap.add_argument("--infobulle", action="store_true", help="une infobulle <abbr> au lieu d'une explication en clair")
     ap.add_argument("pages", nargs="*")
     a = ap.parse_args(argv)
+    if a.contresens:
+        pages = [pathlib.Path(x) for x in a.pages] or list(cse.pages_tout())
+        n = 0
+        for page in pages:
+            src = page.read_text(encoding="utf-8")
+            neuf = corriger_contresens(src)
+            if neuf != src:
+                n += 1
+                print(f"{'✎' if a.ecrire else '→'} {page} — {len(cse.contresens(src))} infobulle(s)")
+                if a.ecrire:
+                    page.write_text(neuf, encoding="utf-8")
+        print(f"\n{len(pages)} page(s) lues · {n} {'corrigée(s)' if a.ecrire else 'à corriger'}")
+        return 0 if pages else 2
     if a.sigle not in cse.SIGLES:
         print(f"✘ {a.sigle} n'est pas dans la liste de controle_sigles_expliques.py : l'ajouter d'abord, avec son explication")
         return 2

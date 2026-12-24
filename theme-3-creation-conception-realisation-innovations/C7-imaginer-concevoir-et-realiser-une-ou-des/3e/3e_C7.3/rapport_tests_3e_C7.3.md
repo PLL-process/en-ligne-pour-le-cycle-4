@@ -250,3 +250,11 @@ Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur 
 - **Déjà rouge avant la passe, même résultat : tests_3e_C7.3_qcm.mjs.** Ces contrôles ont été rejoués sur la page d'avant : même résultat, le tri n'y change rien.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 24/12/2026 (soir) — Une réponse de QCM remise à la longueur des autres
+
+- QCM, « Impression et couches » : une mauvaise réponse complétée (« …toujours la plus fragile des deux »), pour que la bonne ne
+  se détache plus. Ordre et bonne réponse inchangés.
+- `tests_3e_C7.3_qcm.mjs` : 35 / 35 (il était rouge sur ce point). Séquence 73 / 73, n°311 34 / 34.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.

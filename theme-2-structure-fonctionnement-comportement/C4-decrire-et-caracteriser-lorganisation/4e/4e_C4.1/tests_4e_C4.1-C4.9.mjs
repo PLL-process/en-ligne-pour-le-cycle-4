@@ -646,8 +646,9 @@ await ligne(1, '2026-11-04', '18:00', 'balcon', '28');
 await p.waitForTimeout(80);
 const une = await courbe();
 await ligne(2, '2026-11-04', '07:00', 'balcon', '24,5');   // saisie APRÈS la mesure de 18 h : l'ordre du temps n'est pas celui des lignes
-await p.waitForTimeout(80);
-const deux = await courbe();
+// on attend la courbe elle-même, pas un délai : sur une machine chargée, 80 ms ne suffisaient pas (24/12/2026)
+let deux = await courbe();
+for (let k = 0; k < 40 && !deux.traces.length; k++) { await p.waitForTimeout(75); deux = await courbe(); }
 const tr2 = deux.traces[0] || [];
 ok('34 · une mesure : pas de courbe ; deux (la seconde plus ancienne) : une courbe de 2 points reliés dans l\'ordre du temps ; « Valeur (°C) » en tête de colonne, « Température (°C) » sur l\'axe, la date en abscisse',
    une.traces.length === 0 && une.points === 0 && deux.traces.length === 1 && tr2.length === 2 && tr2[0][0] < tr2[1][0] && tr2[0][1] > tr2[1][1]

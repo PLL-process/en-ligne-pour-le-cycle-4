@@ -99,6 +99,43 @@ SIGLES = {
 }
 MAJ = {k.upper(): k for k in SIGLES}
 
+#: un même sigle, un second sens : (ce que dit le texte autour, avec le sigle entre ⟦ ⟧ ; l'explication de ce sens-là).
+#: 24/12/2026 : sept pages expliquaient les « codes IP » d'un boîtier étanche par « Internet Protocol, l'adresse d'une
+#: machine sur le réseau » — un élève qui touchait le mot lisait une explication fausse.
+HOMONYMES = {
+    "IP": (re.compile(r"(?:indices? de protection|codes?|degres? de protection)\s*⟦IP⟧|⟦IP⟧\s*(?:veut dire|signifie|:|=)?\s*[«\"]?\s*indice de protection|⟦IP⟧[^.]{0,40}60529", re.I),
+           "indice de protection d'un boîtier, contre la poussière et l'eau"),
+}
+
+
+def explication(sigle, src="", i=0):
+    """L'explication d'un sigle là où il est écrit (à la place `i` du source) : le texte qui l'entoure choisit son sens."""
+    if sigle in HOMONYMES and src:
+        def nu(bout):
+            return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>?|^[^<]*?>", "", bout)))
+        autour = nu(src[max(0, i - 260):i])[-60:] + "⟦%s⟧" % sigle + nu(src[i + len(sigle):i + 400])[:90]
+        motif, sens = HOMONYMES[sigle]
+        if motif.search(plat_casse(autour)):
+            return sens
+    return SIGLES[sigle][0]
+
+
+def plat_casse(t):
+    """Sans accents, casse gardée."""
+    return "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn").replace("’", "'")
+
+
+def contresens(src):
+    """Les infobulles qui donnent à un sigle le sens d'un autre : [(sigle, ce qui est écrit, ce qu'il faut écrire)]."""
+    fautes = []
+    for m in re.finditer(r'<abbr class="sigle" title="([^"]*)"[^>]*>([A-Za-z]{2,6})</abbr>', src):
+        sigle = m.group(2)
+        if sigle in HOMONYMES:
+            voulu, dit = explication(sigle, src, m.start(2)), html.unescape(m.group(1))
+            if dit != voulu and (voulu == HOMONYMES[sigle][1] or dit == HOMONYMES[sigle][1]):
+                fautes.append((sigle, dit, voulu))
+    return fautes
+
 
 def plat(t):
     t = unicodedata.normalize("NFD", t.lower())
@@ -147,8 +184,10 @@ def infobulles(page):
 
 
 def infobulles_source(src):
-    """Les sigles portés par une infobulle <abbr title="…">SIGLE</abbr> (décision de Pascal du 22/11/2026)."""
-    return {m.group(2) for m in re.finditer(r'<abbr\b[^>]*\btitle="([^"]{4,})"[^>]*>\s*([A-Za-z]{2,6})\s*</abbr>', src)}
+    """Les sigles portés par une infobulle <abbr title="…">SIGLE</abbr> (décision de Pascal du 22/11/2026), même quand le
+    sigle est aussi un mot en relief (n°398 : <abbr …><b data-relief="n" …>OST</b></abbr>)."""
+    return {m.group(2) for m in re.finditer(
+        r'<abbr\b[^>]*\btitle="([^"]{4,})"[^>]*>(?:<b\b[^>]*>)?\s*([A-Za-z]{2,6})\s*(?:</b>)?</abbr>', src)}
 
 
 def mesurer(page):
@@ -192,15 +231,19 @@ def pages_tout():
 def main(argv):
     detail = bool(argv)
     pages = [pathlib.Path(a) for a in argv] if argv else list(pages_tout())
-    lues, nus, tard = 0, {}, {}
+    lues, nus, tard, faux = 0, {}, {}, 0
     par_theme = {}
     for page in pages:
         try:
             r = mesurer(page)
+            ecarts = contresens(page.read_text(encoding="utf-8", errors="ignore"))
         except OSError:
             continue
         lues += 1
         rel = page.resolve().relative_to(RACINE) if RACINE in page.resolve().parents else page
+        for sigle, dit, voulu in ecarts:
+            faux += 1
+            print(f"✘ {rel}\n   C {sigle} expliqué dans un autre sens : « {dit} » — à écrire : « {voulu} »")
         th = str(rel).split("/")[0][:7]
         e = sorted(k for k, v in r.items() if v == "E")
         pp = sorted(k for k, v in r.items() if v == "P")
@@ -230,9 +273,11 @@ def main(argv):
             print(f"   {th} : {n} page(s)")
         for k, v in sorted(nus.items(), key=lambda x: -len(x[1])):
             print(f"   E {k:5} : {len(v):3} page(s) — à écrire : {k} ({SIGLES[k][0]})")
-    if n_e == 0:
+    if faux:
+        print(f"✘ {faux} sigle(s) expliqué(s) à contresens")
+    elif n_e == 0:
         print("✅ aucun sigle connu ne reste nu (règle d'or n°44)")
-    return 1 if n_e else 0
+    return 1 if n_e or faux else 0
 
 
 if __name__ == "__main__":

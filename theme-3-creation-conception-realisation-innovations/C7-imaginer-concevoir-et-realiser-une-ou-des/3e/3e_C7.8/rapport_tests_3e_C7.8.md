@@ -245,3 +245,11 @@ Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur 
 - **Déjà rouge avant la passe, même résultat : trois-lignes.** Ces contrôles ont été rejoués sur la page d'avant : même résultat, le tri n'y change rien.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 24/12/2026 (soir) — La carte « Comment réussir » sous les 40 mots
+
+- 44 mots, puis 36 : « Numérote tes messages : un trou dans les numéros montre un message perdu. » La donnée
+  (`trois_lignes_3e_C7.8.json`) et la page disent la même chose.
+- `tests_3e_C7.8_sequence.mjs` 63 / 63, QCM 35 / 35, n°311 34 / 34.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.

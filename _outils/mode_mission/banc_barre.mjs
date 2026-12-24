@@ -57,7 +57,8 @@ for (const F of liste) {
         const n = await p.evaluate(() => {
           const vu = (x) => x.offsetParent && !x.closest('.ms-cache');
           // un écran qui porte aussi une question à choix ne compte pas : le banc ne répond à aucune question à choix
-          if ([...document.querySelectorAll('select, input[type=radio]')].some(vu)) return 0;
+          // (ses boutons peuvent être cachés derrière les cases d'un schéma ou d'un tableau : 23/12/2026)
+          if ([...document.querySelectorAll('select, input[type=radio], .sac, .menus-schema, .tableau-menus')].some(vu)) return 0;
           let n = 0;
           for (const x of document.querySelectorAll('textarea, input[type=text], input:not([type])')) {
             if (!x.offsetParent || x.disabled || x.readOnly || x.closest('.ms-cache')) continue;

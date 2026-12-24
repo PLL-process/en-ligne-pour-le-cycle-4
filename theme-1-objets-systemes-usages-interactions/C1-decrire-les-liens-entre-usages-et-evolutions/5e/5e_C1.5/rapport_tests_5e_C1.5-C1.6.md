@@ -292,3 +292,11 @@ Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur 
 - **Déjà rouge avant la passe, même résultat : tests_5e_C1.5-C1.6_qcm.mjs.** Ces contrôles ont été rejoués sur la page d'avant : même résultat, le tri n'y change rien.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 24/12/2026 (soir) — Trois bonnes réponses ne se voient plus à leur longueur
+
+- QCM : « Un mot de passe partagé », « Ce que le compte partagé ne distingue pas », « Ce que les traces permettent d'établir » :
+  la bonne réponse a la longueur des autres. Ordre et bonne réponse inchangés. Liste avant / après au journal.
+- `tests_5e_C1.5-C1.6_qcm.mjs` : 34 / 34 (il était rouge sur ce point). Séquence 39 / 39, n°311 34 / 34.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
