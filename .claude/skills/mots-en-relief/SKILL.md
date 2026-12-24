@@ -192,6 +192,10 @@ ambiguïté — donc, car, parce que, « Sinon, » (l) ; les mots cachés ; la l
 - **Une définition corrigée dans un vocabulaire ne suit pas toute seule dans la page** : `--definitions` ne remplit que les
   définitions manquantes. Après la correction : `poser_relief.py <pages> --definitions --rafraichir`. Pour mesurer le site
   sans rien écrire : les mêmes options avec `--verifier` (code 1 s'il reste une page à reprendre — bloc ou définition).
+- **Qu'une fiche s'ouvre ne dit pas qu'elle se lit** : mesurer dans le navigateur le contraste de la fiche et des boutons
+  du relief sur chaque page reposée (24/12/2026 : 12 pages sous 4,5:1 — une fiche blanche à 1,21:1, onze boutons « Cacher
+  les mots » à 1,05:1 — alors que tous les essais « au doigt » étaient verts). La feuille n'emprunte plus aucune couleur
+  au système : le repli d'une variable que la page ne nomme pas est la valeur de la palette (`_outils/jetons/palette.json`).
 
 ### Trois attributs de plus (24/12/2026)
 

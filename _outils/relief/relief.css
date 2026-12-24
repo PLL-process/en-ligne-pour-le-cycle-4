@@ -52,8 +52,8 @@ html body [data-relief="c"][data-relief] {
   font-weight: 700;
   font-style: normal;
   text-decoration: none;
-  color: var(--bg, Canvas) !important;
-  background: var(--text, CanvasText) !important;
+  color: var(--bg, #050f24) !important;
+  background: var(--text, #e4eaf5) !important;
   border-radius: .3em;
   padding: .04em .42em;
   -webkit-box-decoration-break: clone;
@@ -103,8 +103,8 @@ html body [data-relief-zone="aucun"] [data-relief="c"][data-relief] {
   overflow: auto;
   border: 1px solid var(--border, currentColor);
   border-radius: 12px;
-  background: var(--panel2, Canvas);
-  color: var(--text, CanvasText);
+  background: var(--panel2, #0a1b3d); /* jamais une couleur du système : 3e_C1.5 ne nomme pas --panel2, sa fiche sortait blanche sous un texte clair (24/12/2026) */
+  color: var(--text, #e4eaf5);
   font: inherit;
   font-size: 1rem;
   font-weight: 400;
@@ -144,8 +144,8 @@ html body [data-relief-zone="aucun"] [data-relief="c"][data-relief] {
   padding: 8px 16px;
   border: 1px solid var(--border, currentColor);
   border-radius: 8px;
-  background: var(--btn, ButtonFace);
-  color: var(--text, ButtonText);
+  background: var(--btn, #1d4e89); /* une page qui ne nomme pas --btn gardait le gris du système sous un texte clair : 1,05:1 (24/12/2026) */
+  color: #e4eaf5;
   font: inherit;
   cursor: pointer;
 }
@@ -167,8 +167,8 @@ html body [data-relief-zone="aucun"] [data-relief="c"][data-relief] {
   padding: 8px 16px;
   border: 1px solid var(--border, currentColor);
   border-radius: 8px;
-  background: var(--btn, ButtonFace);
-  color: var(--text, ButtonText);
+  background: var(--btn, #1d4e89); /* une page qui ne nomme pas --btn gardait le gris du système sous un texte clair : 1,05:1 (24/12/2026) */
+  color: #e4eaf5;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -178,7 +178,7 @@ html body [data-relief-zone="aucun"] [data-relief="c"][data-relief] {
 html body .relief-masque [data-relief="n"]:not(.relief-revele) {
   color: transparent !important; /* un mot caché reste caché, même là où la page colore ses <b> */
   text-decoration: none;
-  background: var(--input-bg, Field);
+  background: var(--input-bg, #173666);
   box-shadow: 0 0 0 1px var(--sub, currentColor); /* --input-bd ne fait que 2,6:1 sur un encart : le bord du trou doit se voir */
   border-radius: 4px;
   -webkit-box-decoration-break: clone;

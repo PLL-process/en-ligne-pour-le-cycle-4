@@ -48622,3 +48622,29 @@ reste un renvoi. Avec `--verifier`, rien n'est écrit : code 1 s'il reste une pa
 **Relevé au passage, à corriger dans un lot du thème 1** : la séquence 5e_C3.1 et sa synthèse élève portent encore le
 bloc « relief v1 » (sans le survol à la souris ni les renvois). Leur PR de pilote a été fusionnée après la version 2 de
 l'outil, avec l'ancien bloc. `poser_relief.py <thèmes> --verifier` : 55 pages à jour, ces 2 pages à reposer.
+
+### 24/12/2026 — Claude : douze pages où le relief ne se lisait pas — fiche blanche, bouton clair sur clair (n°398, en essai)
+
+**Le défaut est le mien**, et il était en ligne depuis la vague de ce matin. La feuille du relief (`_outils/relief/relief.css`)
+prenait une couleur du système quand la page ne nomme pas une variable : `var(--btn, ButtonFace)`, `var(--panel2, Canvas)`.
+Sur une page sombre, cela donne du clair sur du clair.
+
+- **Signalé par la session des animations** (note du fichier des chantiers, en livrant 5e_C3.1) pour les boutons ; trouvé
+  en mesurant pour la fiche.
+- **Mesuré dans le navigateur sur les 57 pages en relief, à 390 px, avant** : 12 pages sous 4,5:1 — le bouton « Cacher les
+  mots à retenir » à 1,05:1 sur onze séquences (3e_C7.1, 3e_C7.4, 3e_C7.8, 4e_C7.1, 4e_C7.4, 4e_C7.8, 5e_C7.1, 5e_C7.4,
+  3e_C8.2, 4e_C8.1, 5e_C8.2), et la fiche de définition de 3e_C1.5, blanche sous un texte clair, à 1,21:1.
+- **Après** : 0 page sous 4,5:1 ; le plus faible est 6,95:1 (bouton), la fiche est à 14,05:1.
+
+**La correction.** Le repli d'une couleur du relief est la valeur de la palette gelée (`--btn` #1d4e89, `--panel2` #0a1b3d,
+`--text` #e4eaf5, `--bg` #050f24, `--input-bg` #173666), jamais une couleur du système ; le banc le refuse désormais
+(39 / 39). Le bloc passe en version 3 et il est reposé sur les 57 pages — dont 5e_C3.1 et sa synthèse élève, restées en
+version 1. Hors du bloc, aucune page ne change (vérifié page par page) ; `controle_relief.py --strict` : aucun écart.
+
+**Pourquoi mes essais ne l'ont pas vu** : l'essai « au doigt » vérifiait que la fiche s'ouvre sous le mot, pas qu'elle se
+lit. Le skill dit maintenant de mesurer le contraste sur chaque page reposée.
+
+**Non corrigé** : le second point de la note (le bouton « Cacher les mots » posé à côté de l'encadré, qui pourrait rester
+sur un autre écran en mode mission). Rejoué sur les 35 pages à mots cachés, écran par écran : chaque encadré a son bouton
+sur le même écran, et le clic cache bien les mots. Le cas vu sur 5e_C3.1 y est contourné par un bloc « retenir-boite » ;
+je ne déplace pas le bouton sans cas qui échoue.

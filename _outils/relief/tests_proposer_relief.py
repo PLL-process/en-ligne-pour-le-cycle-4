@@ -330,7 +330,7 @@ def vague_pose_ce_qui_est_sur_et_rien_d_autre():
     assert '<div class="retenir" data-relief-cache>' in apres and "<div data-relief-legende></div>" in apres
     assert "<b>souligné</b>" in apres and "<b>sans fil</b>" in apres, "une insistance, un terme : la vague ne juge pas"
     assert "ne tourne pas tout seul.</p>" in apres, "un piège est déjà une vigilance : la vague n'y choisit pas de mots"
-    assert "relief v2 : début" in apres and pr.texte_nu(apres.split("</head>")[1]) == pr.texte_nu(page(corps).split("</head>")[1])
+    assert "relief v3 : début" in apres and pr.texte_nu(apres.split("</head>")[1]) == pr.texte_nu(page(corps).split("</head>")[1])
 
 
 @cas
