@@ -27,6 +27,7 @@
                  font-size:.82em;font-weight:600;color:var(--sub)}
   .badges .badge.code{color:var(--hl)}
   footer{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}
+  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;overflow-wrap:anywhere}
   @media print{
     body{background:#fff;color:#000;padding:0}
     section{background:#fff;border:1px solid #666;break-inside:avoid}
@@ -35,6 +36,7 @@
        Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
        les 59 lexiques engendrés, et la première régénération l'a effacée (règle n°283). — */
     .compte,.sub{color:#1a6af8}
+    small.source{color:#444}
   }
 </style>
 <!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
@@ -1663,10 +1665,110 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence-jardin-connecte-arrosage-automatique.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 4e_C6.2</h1>
-<p class="sub ms-entete">30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">40 mots de l'ouverture et des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 <div class="badges ms-entete"><span class="badge niveau">Niveau 4e</span> <span title="Programme 2024 — 4e_C6.2 : Compléter un programme pour répondre à une fonctionnalité d’un objet ou système technique." class="badge code">4e_C6.2</span></div>
 </header>
 <main>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 17 mots</span></h2>
+ <dl>
+  <dt>algorigramme</dt>
+  <dd>Un dessin qui montre, avec des formes et des flèches, l&#x27;ordre des opérations d&#x27;un algorithme. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Grand dictionnaire terminologique (OQLF), « algorigramme », mathématiques : « Représentation graphique de la succession des opérations d&#x27;un algorithme. » — https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8462372/algorigramme</small></dd>
+  <dt>banc de tests</dt>
+  <dd>Une liste d&#x27;essais préparée pour prouver qu&#x27;un programme fait ce que l&#x27;on attend : pour chacun, on écrit le résultat attendu, puis on le compare au résultat observé. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>canicule</dt>
+  <dd>Une longue période de très forte chaleur : à New York, c&#x27;est au moins trois jours de suite à 32 °C ou plus. <small class="source">Source : le vocabulaire de la séquence 4e_C1.1 du site, qui cite : Atelier des représentations « Le besoin » (4e), « Les mots de l&#x27;exercice » de « Le besoin évolue : de l&#x27;arrosoir au système connecté », repris dans l&#x27;activité 5</small></dd>
+  <dt>capteur</dt>
+  <dd>Un composant qui mesure une grandeur physique et la change en un signal, souvent électrique, que la carte peut lire. Ici, le capteur d&#x27;humidité planté dans la terre. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « capteur » : « Organe qui élabore, à partir d&#x27;une grandeur physique, une autre grandeur physique » — https://www.larousse.fr/dictionnaires/francais/capteur</small></dd>
+  <dt>capteur d&#x27;humidité</dt>
+  <dd>Le capteur planté dans la terre : il mesure si le sol est sec ou humide. <small class="source">Source : la séquence, l&#x27;ouverture</small></dd>
+  <dt>cas frontière</dt>
+  <dd>Un essai placé tout contre la limite, pour vérifier qu&#x27;elle est au bon endroit. Ici, 30 % pile : « 30 &lt; 30 » est faux, la pompe reste à l&#x27;arrêt. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Delphine Longuet, « Introduction au test et méthodes informelles », cours Génie logiciel avancé, L3 informatique et MIAGE, 2016-2017, test aux limites : « Construire des tests pour les valeurs limites du programme » — https://www.lri.fr/~longuet/Enseignements/16-17/L3-GLA/L3-TestInformel.pdf ; Larousse en ligne, « frontière », sens 3 : « Délimitation, limite entre deux choses différentes » — https://www.larousse.fr/dictionnaires/francais/fronti%C3%A8re ; l&#x27;exemple : la séquence, l&#x27;ouverture</small></dd>
+  <dt>chaîne d&#x27;énergie</dt>
+  <dd>La partie d&#x27;un système qui fait l&#x27;action avec de l&#x27;énergie : elle alimente, distribue, convertit et transmet. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Éduscol STI, ressource pédagogique 3759, « CI 2 : Fonctions élémentaires de la logique combinatoire » (P. Gesset, 2009) : « Une chaîne d’énergie qui permet d’alimenter, de distribuer, de convertir et de transmettre. » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/3759/3759-fonctions-elementaires.pdf</small></dd>
+  <dt>chaîne d&#x27;information</dt>
+  <dd>La partie d&#x27;un système qui s&#x27;occupe des informations : elle les acquiert, les traite, puis les communique. Ici : le capteur d&#x27;humidité, la carte programmable et l&#x27;écran. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Éduscol STI, ressource pédagogique 3759, « CI 2 : Fonctions élémentaires de la logique combinatoire » (P. Gesset, 2009) : « Une chaîne d’information qui permet d’acquérir, de traiter et de communiquer. » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/3759/3759-fonctions-elementaires.pdf ; l&#x27;exemple : la séquence, l&#x27;ouverture</small></dd>
+  <dt>condition</dt>
+  <dd>Ce qui doit être vrai pour qu&#x27;une action ait lieu. Dans un programme, c&#x27;est une question qui a deux réponses : OUI (vrai) ou NON (faux). Ici : « l&#x27;humidité est-elle inférieure à 30 ? ». <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Documentation officielle de Python, tutoriel, « 3.2. Premiers pas vers la programmation » : « tant que la condition (ici : a &lt; 10) reste vraie » — https://docs.python.org/fr/3/tutorial/introduction.html#first-steps-towards-programming ; Larousse en ligne, « condition », sens 4 : « dont l&#x27;existence est nécessaire pour que quelque chose ait lieu » — https://www.larousse.fr/dictionnaires/francais/condition ; l&#x27;exemple : la séquence, l&#x27;ouverture</small></dd>
+  <dt>humidité</dt>
+  <dd>La quantité d&#x27;eau que contient la terre. Ici, elle se note en pourcentage (%) : plus le nombre est grand, plus le sol est mouillé. <small class="source">Source : la séquence, l&#x27;ouverture</small></dd>
+  <dt>instruction conditionnelle</dt>
+  <dd>Un ordre du programme qui lit une variable et décide : SI la condition est vraie, ALORS il fait une action, SINON il en fait une autre. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>pompe</dt>
+  <dd>L&#x27;appareil qui met l&#x27;eau en mouvement pour l&#x27;envoyer vers les plantes. <small class="source">Source : la séquence, l&#x27;ouverture</small></dd>
+  <dt>programme</dt>
+  <dd>Une suite d&#x27;instructions écrites pour une machine, qui réalise un algorithme. Ici, le programme décide d&#x27;allumer ou d&#x27;éteindre la pompe. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « programme », sens 9 (informatique) : « Ensemble d&#x27;instructions et de données représentant un algorithme » — https://www.larousse.fr/dictionnaires/francais/programme</small></dd>
+  <dt>prototype</dt>
+  <dd>Le premier exemplaire d&#x27;un appareil, construit pour l&#x27;essayer avant d&#x27;en fabriquer d&#x27;autres. <small class="source">Source : le vocabulaire de la séquence 3e_C1.1 du site, qui cite : Larousse en ligne, « prototype », sens 3 — https://www.larousse.fr/dictionnaires/francais/prototype/64610</small></dd>
+  <dt>relais</dt>
+  <dd>Un interrupteur commandé électriquement : un petit signal suffit pour laisser passer, ou couper, une grosse énergie. Ici, la carte commande le relais, et le relais commande la pompe. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « relais », sens 7 (cybernétique) : « Organe qui bloque ou libère l&#x27;énergie d&#x27;une source sous l&#x27;effet d&#x27;un signal de commande » — https://www.larousse.fr/dictionnaires/francais/relais ; l&#x27;exemple : la séquence, l&#x27;ouverture</small></dd>
+  <dt>seuil</dt>
+  <dd>Une valeur limite choisie à l&#x27;avance : selon que la mesure est au-dessous ou au-dessus, le programme ne fait pas la même chose. Ici, 30 % d&#x27;humidité : en dessous, la pompe arrose. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « seuil », sens 9 (physique) : « Valeur d&#x27;un paramètre dont dépend un phénomène » — https://www.larousse.fr/dictionnaires/francais/seuil ; l&#x27;exemple : la séquence, l&#x27;ouverture</small></dd>
+  <dt>traiter</dt>
+  <dd>Dans la chaîne d&#x27;information : utiliser les informations pour décider, puis envoyer un ordre à la chaîne d&#x27;énergie. Ici, la carte et son programme comparent l&#x27;humidité au seuil. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Éduscol STI, ressource pédagogique 18030, « Synthèse : Fonctions, solutions, constituants de la chaîne d’information et de la chaîne d’énergie » (cycle 4, 5e) : « traiter ces informations pour transmettre des ordres à la chaîne d’énergie » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/18030/18030-constitution-de-la-ci-et-la-ce.pdf</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 14 mots</span></h2>
+ <dl>
+  <dt>acquérir</dt>
+  <dd>Dans la chaîne d&#x27;information : prendre des informations, venues de l&#x27;utilisateur ou des capteurs. Ici, le capteur d&#x27;humidité acquiert l&#x27;humidité du sol. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Académie de Limoges, site Technologie, synthèse « Comment une voiture hybride fonctionne t-elle? » (séquence 21), fonction Acquérir : « prélever des informations issues de l’utilisateur ou des capteurs du système » — https://pedagogie.ac-limoges.fr/techno/IMG/pdf/Synthese_S21_PDF_.pdf</small></dd>
+  <dt>analogique</dt>
+  <dd>Qui produit une tension continue, et non un simple oui ou non. Ici, la carte représente cette tension par un entier entre 0 et 1023. <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>boucle</dt>
+  <dd>Une partie d&#x27;un programme qui se répète. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « boucle », sens 11 (informatique) : « Ensemble d&#x27;instructions d&#x27;un programme dont l&#x27;exécution est répétée » — https://www.larousse.fr/dictionnaires/francais/boucle</small></dd>
+  <dt>carte programmable</dt>
+  <dd>Une petite carte électronique qui suit un programme : elle reçoit des informations et décide quoi faire. Ici, c&#x27;est elle qui décide de mettre la pompe en marche. <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt>communiquer</dt>
+  <dd>Dans la chaîne d&#x27;information : informer l&#x27;utilisateur de ce qui se passe. Ici, l&#x27;écran affiche l&#x27;état du sol pour l&#x27;utilisateur. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Académie de Limoges, site Technologie, synthèse « Comment une voiture hybride fonctionne t-elle? » (séquence 21), fonction Communiquer : « informe l’utilisateur sur l’état du système » — https://pedagogie.ac-limoges.fr/techno/IMG/pdf/Synthese_S21_PDF_.pdf ; l&#x27;exemple : la séquence, séance 1</small></dd>
+  <dt>convertir</dt>
+  <dd>Changer un nombre d&#x27;une échelle à une autre. Ici, le programme change le nombre brut du capteur (de 0 à 1023) en pourcentage d&#x27;humidité. <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>critère</dt>
+  <dd>Ce qui sert à juger : un critère de réussite dit à quoi on reconnaît un travail réussi. Dans un cahier des charges, c&#x27;est ce que l&#x27;on mesure ou contrôle pour savoir si la fonction est remplie. <small class="source">Source : le vocabulaire de la séquence 4e_C1.1 du site, qui cite : Larousse en ligne, « critère », sens 1 — https://www.larousse.fr/dictionnaires/francais/crit%C3%A8re/20567 ; l&#x27;exemple : la séquence, séance 1</small></dd>
+  <dt>donnée</dt>
+  <dd>Un nombre, un texte ou un état qu&#x27;un programme enregistre ou utilise. <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt>entrée analogique</dt>
+  <dd>Un port de la carte (A0 à A3) qui reçoit une valeur qui varie. En anglais : analog input. <small class="source">Source : le vocabulaire de la séquence 4e_C7.5 du site</small></dd>
+  <dt>état</dt>
+  <dd>La situation d&#x27;un appareil à un moment donné. Ici, la pompe est en marche ou à l&#x27;arrêt. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « état », sens 5 : « Situation de quelque chose à un moment donné » — https://www.larousse.fr/dictionnaires/francais/%C3%A9tat ; l&#x27;exemple : la séquence, séance 1</small></dd>
+  <dt>hypothèse</dt>
+  <dd>Une idée qu&#x27;on propose avant de savoir si elle est juste, et qu&#x27;on vérifie ensuite par l&#x27;expérience. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se</small></dd>
+  <dt>nombre brut</dt>
+  <dd>La valeur que donne le capteur avant tout calcul. Ici, un entier entre 0 et 1023, que le programme change en pourcentage. <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>tension</dt>
+  <dd>Ce qui pousse le courant électrique dans un circuit. Elle se mesure en volts (V) : à 12 V, l&#x27;énergie arrive ; à 0 V, rien n&#x27;arrive. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « tension », nom féminin, sens 5 (électricité), synonyme : « différence de potentiel » — https://www.larousse.fr/dictionnaires/francais/tension/77330</small></dd>
+  <dt>variable</dt>
+  <dd>Une boîte étiquetée dans un programme : elle porte un nom et garde une valeur qui peut changer. Ici, valeur_brute garde le nombre lu sur le capteur. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « variable », nom féminin, sens 2 (informatique) : « Information identifiée par un nom ou par une adresse » — https://www.larousse.fr/dictionnaires/francais/variable ; l&#x27;exemple : la séquence, séance 1</small></dd>
+ </dl>
+</section>
+<section id="seance-s2">
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 1 mot</span></h2>
+ <dl>
+  <dt>comportement</dt>
+  <dd>Ce que fait l&#x27;objet. En anglais : behaviour. <small class="source">Source : le vocabulaire de la séquence 5e_C7.1 du site</small></dd>
+ </dl>
+</section>
+<section id="seance-s3">
+ <h2>📚 Séance 3 — les mots de la séance <span class="compte">· 8 mots</span></h2>
+ <dl>
+  <dt>cahier des charges</dt>
+  <dd>Le document qui rassemble ce que le client demande à l&#x27;objet : chaque fonction y reçoit un critère, un niveau et une flexibilité. <small class="source">Source : la séquence, séance 3 (encadré « À retenir »)</small></dd>
+  <dt>désignation</dt>
+  <dd>Dans le cahier des charges, la phrase qui dit la fonction : elle commence par un verbe à l&#x27;infinitif, comme « résister à la pluie ». <small class="source">Source : la séquence, séance 3 (encadré « À retenir »)</small></dd>
+  <dt>flexibilité</dt>
+  <dd>L&#x27;écart accepté par le client, de F0 à F3. En anglais : flexibility. <small class="source">Source : le vocabulaire de la séquence 4e_C8.1 du site</small></dd>
+  <dt>fonction contrainte</dt>
+  <dd>Une condition que l&#x27;objet doit respecter : elle le relie à un seul interacteur. On la note FC. <small class="source">Source : la séquence, séance 3 (encadré « À retenir »)</small></dd>
+  <dt>fonction principale</dt>
+  <dd>Le service que l&#x27;objet rend : elle relie deux interacteurs en passant par l&#x27;objet. On la note FP. <small class="source">Source : la séquence, séance 3 (encadré « À retenir »)</small></dd>
+  <dt>interacteur</dt>
+  <dd>Un élément extérieur à l&#x27;objet, qui agit sur lui ou sur lequel il agit : une personne, la pluie, un autre objet. <small class="source">Source : la séquence, séance 3</small></dd>
+  <dt>niveau</dt>
+  <dd>Dans un cahier des charges : la valeur à atteindre pour un critère (au moins…, au plus…), avec son unité. <small class="source">Source : la séquence, séance 3 (encadré « À retenir »)</small></dd>
+  <dt>solution technique</dt>
+  <dd>Le moyen concret choisi pour remplir une fonction : elle dit avec quoi, alors que la fonction dit ce que l&#x27;objet doit faire. <small class="source">Source : la séquence, séance 3</small></dd>
+ </dl>
+</section>
 <section>
  <h2>C1.4 <span class="compte">· 2 notions</span></h2>
  <dl>
@@ -1754,7 +1856,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </section>
 </main>
 <footer>
-  Chaque ligne provient d'une question de qcm_4e_C6.2_arrosage_automatique.html. Rien n'a été réécrit ici :
+  Les mots des séances viennent de vocabulaire_4e_C6.2.json : chacun porte sa source, et chacun
+  figure dans le texte de sa séance (ou de l'ouverture, pour les mots de base).
+  Les notions viennent mot pour mot des QCM (qcm_4e_C6.2_arrosage_automatique.html) : rien n'a été réécrit ici,
   ce lexique rassemble ce que les corrections disaient déjà, une par une.
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>
