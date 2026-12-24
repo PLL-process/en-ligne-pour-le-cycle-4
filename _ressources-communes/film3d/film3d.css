@@ -63,6 +63,8 @@ details.o3d-film.f3d-volet>summary::before{content:none}   /* la page a parfois 
 .f3d-nums p{margin:0 0 4px}
 .f3d-nums .f3d-liste{margin:4px 0 8px;padding-left:1.7em}
 .f3d-nums .f3d-liste li{margin:3px 0}
+.f3d-attend .f3d-nums{display:none}   /* pendant la question, la légende soufflerait la réponse */
+@container (min-width:760px){.f3d-avec-chaine .f3d-nums .f3d-liste{columns:2;column-gap:2.4em}.f3d-avec-chaine .f3d-nums .f3d-liste li{break-inside:avoid}}
 .f3d-jumeau{margin:12px 0 0}
 .f3d-jumeau>summary{cursor:pointer;color:var(--sub,#9bbefc);font-weight:600;min-height:44px;display:flex;align-items:center}
 .f3d-jumeau>summary:hover{color:var(--text,#e4eaf5)}
@@ -98,9 +100,12 @@ details.o3d-film.f3d-volet>summary::before{content:none}   /* la page a parfois 
   .f3d-avec-chaine .f3d-grille{--f3d-h:min(42vh,460px);display:grid;grid-template-columns:minmax(0,calc(var(--f3d-h)*1.4218)) minmax(240px,1fr);justify-content:stretch}
   .f3d-avec-chaine .f3d-ecran{grid-column:1;grid-row:1/span 3}
   .f3d-avec-chaine :is(.f3d-texte,.f3d-question,.f3d-bilan){grid-column:2;margin-top:0}
+  .f3d-avec-chaine :is(.f3d-texte,.f3d-question){grid-row:1}
+  .f3d-avec-chaine .f3d-bilan{grid-row:2}
+  .f3d-avec-chaine .fr-aide{grid-column:2;grid-row:3;align-self:end}   /* « touche un numéro », posé par film_reperes : à côté de l'image, sinon il repousse les mots tout en bas */
   .f3d-avec-chaine .f3d-texte{min-height:7em}
   .f3d-avec-chaine .f3d-chaine{grid-column:1/-1;grid-row:4}
-  .f3d-avec-chaine .f3d-sous>.f3d-cote{grid-column:1/-1;grid-row:5}
+  .f3d-avec-chaine .f3d-sous>.f3d-cote{grid-column:1/-1;grid-row:5;margin-top:12px}
   .f3d-avec-chaine .f3d-note{grid-column:1/-1}
   .f3d-avec-chaine .f3d-cote .f3d-bande{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
