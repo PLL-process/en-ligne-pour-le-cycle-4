@@ -197,6 +197,21 @@ ambiguïté — donc, car, parce que, « Sinon, » (l) ; les mots cachés ; la l
   les mots » à 1,05:1 — alors que tous les essais « au doigt » étaient verts). La feuille n'emprunte plus aucune couleur
   au système : le repli d'une variable que la page ne nomme pas est la valeur de la palette (`_outils/jetons/palette.json`).
 
+### Ce que le tri des gras a appris (24/12/2026 : les trois séquences du lampadaire de 5e)
+
+- **La plupart des gras du fil du texte restent** : ce sont des réponses de correction (176 sur 314 ici). Le tri porte sur
+  le reste ; il retire peu (48), mais ce qu'il retire se voit — les phrases entières en gras de la situation.
+- **Une phrase d'avertissement en gras se réduit à ses mots décisifs** : retirer le gras (`N=-`), puis coder deux à quatre
+  mots en vigilance (`--envelopper "L3411:ne touche jamais=v"`). De même une consigne entière en gras : son verbe en consigne.
+- **Un long message cité n'a pas besoin de gras** : les guillemets suffisent. Une citation courte reste.
+- **Une série parallèle ne se code pas à moitié** : trois verbes de mission, quatre fonctions d'une chaîne. Si les repères
+  (deux notions ou deux consignes par ligne, trois notions nouvelles par écran) ne laissent pas tout coder, la série reste
+  en gras ordinaire, entière.
+- **Un mot en gras, expliqué là et repris ensuite, mérite d'entrer au vocabulaire** (« lux », 30 fois ; « verbe à
+  l'infinitif ») : l'ajouter, régénérer le lexique, puis le coder en notion. Un mot écrit une seule fois (« éclairement »)
+  perd son gras.
+- **Le code de sortie d'un contrôle se lit sans `| tail`** : derrière un tube, c'est celui du dernier maillon.
+
 ### Trois attributs de plus (24/12/2026)
 
 - **Au survol de la souris**, la définition s'ouvre ; elle se ferme quand la souris s'éloigne, reste si on clique. Au
