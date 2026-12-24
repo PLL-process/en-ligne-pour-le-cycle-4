@@ -3487,7 +3487,7 @@ body.ms details.epingle{display:none!important}
       <p class="rattrapage">→ pas encore sûr·e ? <a href="../../4e/4e_C4.7/Synthèses/synthese_eleve_4e_C4.7-C4.9.html#partie-4">relis la partie 4 de la synthèse 4e_C4.7 à C4.9, « Comment trouver une panne sans tout débrancher ? »</a></p>
     </li>
   </ul>
-  <p class="change"><b>Dans cette séquence&nbsp;:</b> tu ne suis pas un chemin décrit : tu le <b>construis</b>. <br>Relier la Martinique à New York dans un simulateur, c'est découvrir qu'entre deux réseaux il faut quelqu'un qui montre le chemin — et que ce quelqu'un est une machine qu'on configure.</p>
+  <p class="change"><b>Dans cette séquence&nbsp;:</b> tu ne suis pas un chemin décrit : tu le construis. <br>Relier la Martinique à New York dans un simulateur, c'est découvrir qu'entre deux réseaux il faut quelqu'un qui montre le chemin — et que ce quelqu'un est une machine qu'on configure.</p>
   <p class="filet">Un mot à garder en tête : deux machines de réseaux différents ne se parlent que par un routeur, c'est-à-dire un aiguilleur&nbsp;: il lit l'adresse et choisit la direction.</p>
 </section>
 
@@ -3544,7 +3544,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     <p><b>Le club techno</b> du collège échange depuis la 4e avec la New York Public Library — souvenez-vous du
     Book Train. <br>Cette année, le partenariat devient sérieux. <br>La classe doit envoyer ses relevés de la
     station d'alerte cyclonique au serveur du partenaire, à New York (le serveur&nbsp;: l'ordinateur qui reçoit et garde les données).</p>
-    <p><b>M. Firmin arrive avec un défi</b>&nbsp;:
+    <p>M. Firmin arrive avec un défi&nbsp;:
     <em>«&nbsp;Vous savez faire vivre UN réseau — votre serre en est la preuve. <br>Mais votre message, lui, doit
     QUITTER votre réseau, traverser l'océan et entrer dans un réseau qui n'est pas le vôtre. <br>Montrez-moi,
     dans le simulateur, comment DEUX réseaux se parlent&nbsp;: construisez le nôtre, construisez le leur,
@@ -3556,7 +3556,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   </figure>
 <p><b>Ta mission d'expert&nbsp;:</b> <br>
     ① concevoir un schéma à DEUX réseaux reliés par des <b data-relief="n" data-def="L&#x27;appareil qui relie deux réseaux et fait passer les messages de l&#x27;un à l&#x27;autre." data-terme="routeur">routeurs</b>&nbsp;; <br>
-    ② jouer au poste-frontière avec une <b>table de routage donnée</b>&nbsp;; <br>
+    ② jouer au poste-frontière avec une table de routage donnée&nbsp;; <br>
     ③ construire le pont dans <b>Cisco Packet Tracer</b>&nbsp;; <br>
     ④ rapporter les preuves du voyage&nbsp;: ping, <b data-relief="n" data-def="La commande qui montre, routeur après routeur, les étapes d&#x27;un message à l&#x27;aller.">tracert</b> et la simulation saut par saut.</p>
   </div>
@@ -3581,7 +3581,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="versions">
     <div class="version va"><h4 aria-level="3">🅰 Observation réelle</h4><p>Avec le professeur, observe une trace fournie ou celle de Packet Tracer : distingue les étapes intermédiaires, le serveur final et les lignes sans réponse. Aucun test sur le réseau du collège n’est nécessaire.</p>
     <p style="font-size:.92em"><b>Variante matériel, si l'établissement le permet&nbsp;:</b> un TP sur
-    <b>réseau ISOLÉ</b> — deux commutateurs dédiés, reliés entre eux par un câble mais <em>jamais au réseau pédagogique</em>, et deux groupes d'adresses (192.168.50.x et 192.168.60.x). <br>Le câble est là, et pourtant <em>les deux moitiés ne se parlent pas</em>&nbsp;: il manque un routeur.</p></div>
+    <b data-relief="v">réseau ISOLÉ</b> — deux commutateurs dédiés, reliés entre eux par un câble mais <em>jamais au réseau pédagogique</em>, et deux groupes d'adresses (192.168.50.x et 192.168.60.x). <br>Le câble est là, et pourtant <em>les deux moitiés ne se parlent pas</em>&nbsp;: il manque un routeur.</p></div>
     <div class="version vb"><h4 aria-level="3">🅱 Simulation (le cœur de l'atelier)</h4><p>Construire les DEUX réseaux et leur pont dans <b>Cisco Packet Tracer 8.2</b>, configurer les routeurs, prouver le voyage par ping/tracert/Simulation. <br>Toutes les captures de cette page viennent du vrai logiciel, valeurs mesurées comprises.</p></div>
     <div class="version vc"><h4 aria-level="3">🅲 Sans Packet Tracer</h4><p><b>Sans écran :</b> joue le poste-frontière en classe avec les tables de l’activité 2 imprimées. <b>Sur navigateur :</b> utilise le mini-simulateur du poste-frontière (activité 5).</p></div>
   </div>
@@ -3663,8 +3663,8 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
       <p><b>Le masque</b> découpe l'adresse en deux&nbsp;: ce qui identifie le <em>réseau</em> et ce qui
       identifie la <em>machine</em>. <br>Avec <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">255.255.255.0</span>,
       les trois premiers nombres sont la rue et le dernier la maison. <br>Deux machines qui n'ont pas la même
-      « rue » ne se voient pas directement&nbsp;: il leur faut un intermédiaire. <br><b>C'est exactement le sujet
-      de cet atelier.</b></p>
+      « rue » ne se voient pas directement&nbsp;: il leur faut un intermédiaire. <br>C'est exactement le sujet
+      de cet atelier.</p>
       <p><b>La passerelle</b>, c'est l'adresse de cet intermédiaire&nbsp;: la porte de sortie. <br>En 4e, tu l'as
       écrite dans la fenêtre <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr> Configuration sans forcément t'en servir — la serre n'avait qu'un seul réseau. <br>Ici, la porte existe pour de bon, et elle mène quelque part.</p>
       <p><b>Le ping</b> prouve l'aller-retour&nbsp;: « Reply from », c'est la réponse qui revient. <br>Un test qui
@@ -3703,7 +3703,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     <div style="grid-column:1/-1"><b>Socle&nbsp;:</b> D4 «&nbsp;conception, création, réalisation&nbsp;» — l'élève conçoit son architecture avant de voir la référence · D2 «&nbsp;coopération&nbsp;» — relecture du schéma, croisée si possible.</div>
   </div></details>
 
-  <p><b>La règle du jeu (règle d'or de l'atelier)&nbsp;:</b> tu <b>conçois d'abord</b>, tu compares ensuite. <br>Le schéma de référence n'apparaît qu'à l'étape de lecture — c'est TA proposition qui compte, tant qu'elle
+  <p><b>La règle du jeu (règle d'or de l'atelier)&nbsp;:</b> tu conçois d'abord, tu compares ensuite. <br>Le schéma de référence n'apparaît qu'à l'étape de lecture — c'est TA proposition qui compte, tant qu'elle
   respecte les lois du réseau.</p>
 
   <h3>① CONCEVOIR — la recette de l'architecte, étape par étape</h3>
@@ -4302,7 +4302,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     <b>Réussite&nbsp;:</b> vérificateurs des activités 4 et 5 au vert.
   </div>
 
-  <p>Voici la transcription <b>intégrale et réelle</b> de notre session — trois commandes tapées à la suite sur PC-MQ&nbsp;:</p>
+  <p>Voici la transcription intégrale et réelle de notre session — trois commandes tapées à la suite sur PC-MQ&nbsp;:</p>
 <!-- demonstration-394 « methode-ping-tracert » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="methode" id="methode-ping-tracert" data-logiciel="Packet Tracer" aria-label="La méthode pas à pas : Taper ping et tracert, et savoir où regarder">
 <p class="methode-titre">🖱 Taper ping et tracert, et savoir où regarder</p>
@@ -4687,7 +4687,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="ep-question-ecrite" data-ep="ep-pont-retour">
     <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c516906b300" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel : la table de R-MQ est complète ; R-NY a perdu sa route vers 192.168.10.0, le réseau du collège.
     <br>Le poste du collège affiche « Request timed out » (délai dépassé : aucune réponse n'est revenue à temps).
-    <br><b>Cette seule observation prouve-t-elle que le message n'est jamais arrivé à New York&nbsp;? Quel indice te permet de trancher&nbsp;?</b></p>
+    <br>Cette seule observation prouve-t-elle que le message n'est jamais arrivé à New York&nbsp;? Quel indice te permet de trancher&nbsp;?</p>
     <label for="ep-pont-retour-rep">Ta réponse, en deux ou trois phrases :</label>
     <textarea id="ep-pont-retour-rep" rows="4" data-save="1"></textarea>
     <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -4843,13 +4843,13 @@ Trace complete.</pre>
   <details class="bonus-replie" id="synthese-page"><summary>📝 Les parties de la synthèse et le vocabulaire — à relire avant le <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr></summary>
   <p style="font-size:.88em;color:var(--sub)">Toutes ces notions ont été construites dans les activités 1 à 5.</p>
   <h4 aria-level="3">1. Deux réseaux, un pont (activités 1, 3)</h4>
-  <p>Deux rues différentes = deux réseaux étanches. <br>Pour les relier&nbsp;: un <b>routeur</b> à la porte de chaque
+  <p>Deux rues différentes = deux réseaux étanches. <br>Pour les relier&nbsp;: un <b data-relief="n" data-def="L&#x27;appareil qui relie deux réseaux et fait passer les messages de l&#x27;un à l&#x27;autre.">routeur</b> à la porte de chaque
   quartier (deux adresses chacun&nbsp;: le .1 de sa rue + son pied sur la <b>rue-pont</b> 10.0.0.x), reliés par un
   câble croisé. <br>Les commutateurs restent dans leur quartier — la passerelle notée dans Default Gateway a maintenant un corps.</p>
   <h4 aria-level="3">2. La table de routage (activités 2-3)</h4>
-  <p>À chaque frontière, le routeur applique SA <b>table</b>&nbsp;: rue dans la table → transmettre au prochain saut&nbsp;; <br>rue directement connectée → distribuer&nbsp;; <br>rue inconnue → <b>détruire</b>. <br>Notre route statique réelle&nbsp;:
+  <p>À chaque frontière, le routeur applique SA table&nbsp;: rue dans la table → transmettre au prochain saut&nbsp;; <br>rue directement connectée → distribuer&nbsp;; <br>rue inconnue → <b>détruire</b>. <br>Notre route statique réelle&nbsp;:
   «&nbsp;192.168.30.0/24 via 10.0.0.2&nbsp;». <br>À l'échelle d'Internet, les tables ne s'écrivent plus à la main&nbsp;:
-  le <b>protocole de routage</b> — les routeurs qui s'informent mutuellement — est <b>nécessaire</b>.</p>
+  le protocole de routage — les routeurs qui s'informent mutuellement — est nécessaire.</p>
   <h4 aria-level="3">3. Les preuves du voyage (activités 4-5)</h4>
   <p>Le <b>ping</b> prouve l'aller-retour (premiers échecs normaux&nbsp;: relancer)&nbsp;; <br>le <b>TTL</b> compte les
   frontières (128 − 2 routeurs = <b>126</b>)&nbsp;; <br>le <b>tracert</b> liste les sauts (192.168.10.1 → 10.0.0.2 →
