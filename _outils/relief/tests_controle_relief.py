@@ -304,6 +304,40 @@ def css_allegee_garde_ses_regles():
 
 
 @cas
+def renvoi_a_la_notion_soeur():
+    # un bloc écrit par un outil ne porte pas la définition : il renvoie à la même notion, définie ailleurs dans la page
+    avec = '<p>Les <b data-relief="n" data-relief-renvoi data-terme="capteur">capteurs</b> du toit.</p>'
+    soeur = '<section><p>Un <b data-relief="n"%s>capteur</b> mesure.</p></section>' % DEF
+    assert "R4" not in regles(avec + soeur)
+    assert "R4" in regles(avec), "un renvoi sans notion définie dans la page reste un écart"
+    assert "R4" in regles('<p>Un <b data-relief="n">capteur</b> mesure.</p>' + soeur), "sans renvoi déclaré, la règle tient"
+    index = {p.cle("capteur"): ("capteur", "Il mesure.", "")}
+    nouvelle, posees, _ = p.remplir_definitions(page(avec), index)
+    assert posees == [] and "data-def" not in nouvelle, "le poseur ne remplit pas un renvoi : le bloc de l'outil resterait à reposer"
+
+
+@cas
+def mot_cle_declare_de_la_sequence():
+    deux = ('<section class="card"><p>Une <b data-relief="n"%s>rupture</b> change tout.</p>'
+            '<p>À retenir : la <b data-relief="n"%s%s>rupture</b> ouvre un usage.</p></section>')
+    assert "R5" in regles(deux % (DEF, DEF, ""))
+    assert "R5" not in regles(deux % (DEF, DEF, " data-relief-cle")), "le mot-clé déclaré se marque partout où il s'enseigne"
+    trois = "".join('<section><p>Le mot <b data-relief="n" data-relief-cle%s>%s</b> ici.</p></section>' % (DEF, m) for m in ("alpha", "bêta", "gamma"))
+    assert "J5" in juges(trois) and "J5" not in juges(trois.replace("gamma", "alpha"))
+
+
+@cas
+def bloc_version_2_au_survol():
+    with tempfile.TemporaryDirectory() as d:
+        css, js = p.trouver_sources()
+        bloc = p.fabriquer_bloc(css, js)
+        assert "relief v2 : début" in bloc and "mouseover" in bloc and "data-relief-renvoi" in bloc
+        ancienne = page('<p><b data-relief="c">Lis</b></p>').replace("</head>", "<!-- relief v1 : début — x -->\n<style>a{}</style>\n<!-- relief : fin -->\n</head>")
+        nouvelle, etat = p.poser_bloc(ancienne, bloc)
+        assert etat == "mis à jour" and "relief v1" not in nouvelle and nouvelle.count("relief v2 : début") == 1
+
+
+@cas
 def definitions_depuis_le_vocabulaire():
     index = {p.cle("capteur"): ("capteur", "Composant qui mesure une grandeur & l'envoie.", "Le capteur de lumière du lampadaire."),
              p.cle("capteurs"): ("capteur", "Composant qui mesure une grandeur & l'envoie.", "")}

@@ -529,7 +529,11 @@ def lire_vocabulaire(dossier, code, retour, par_comp, commun=None):
             raise RefusVocabulaire("« %s » : aucune de ses formes (%s) n'apparaît dans le "
                                    "texte de %s" % (mot, ", ".join(formes), zone))
         autres = rets.get(pli(mot), set()) - {definition}
-        if autres:
+        # 24/12/2026 (Pascal : « écris une vraie définition ») : l'« à retenir » d'une question n'est pas toujours une
+        # définition (« > est strict : à la frontière exacte, le test échoue »). Une entrée qui le DIT —
+        # "definition_propre": true — porte la définition du mot ; l'« à retenir » reste, plus bas, ce qu'il est.
+        # Sans cette clé, la garde tient : deux textes pour un même mot, par mégarde, sont toujours refusés.
+        if autres and e.get("definition_propre") is not True:
             raise RefusVocabulaire("« %s » est aussi une notion du QCM, et sa définition diffère "
                                    "de son « à retenir » : %r" % (mot, sorted(autres)[0]))
         par_seance.setdefault(int(m.group(1)) if m else 0, []).append((mot, definition, source))

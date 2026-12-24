@@ -148,6 +148,16 @@ def cas_vocabulaire():
                 echecs.append("refusé, mais le lexique a été écrit quand même (%s)" % pourquoi)
         finally:
             shutil.rmtree(d.parent)
+    # 4 bis. la même entrée, qui DIT porter la définition du mot (24/12/2026) : acceptée, et sa définition est écrite
+    d = lot(NOMINAL[:2] + [dict(NOMINAL[2], definition="Une idée nouvelle.", definition_propre=True)] + NOMINAL[3:])
+    try:
+        page = pathlib.Path(ecrire_lexique(str(d), "x", "sequence_x.html")[0]).read_text(encoding="utf-8")
+        if "Une idée nouvelle." not in page:
+            echecs.append("definition_propre : la définition du vocabulaire n'est pas dans le lexique")
+    except RefusVocabulaire as e:
+        echecs.append("definition_propre : refusée quand même (%s)" % e)
+    finally:
+        shutil.rmtree(d.parent)
     # 5. le cas nominal
     d = lot(NOMINAL)
     try:
