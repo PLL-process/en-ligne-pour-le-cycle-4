@@ -48189,3 +48189,13 @@ La vérification réelle du repli CAO a montré une seule pointe de flèche à l
 **Ce qui ne bouge pas.** Les phrases, la voix SIWIS, les étapes, la prédiction, le moteur commun. Les dessins sortent d'un script (`dessiner.py`), jamais retouchés à la main. Chaque mouvement joue un nombre fini de fois ; sous « moins de mouvement », l'étape montre son image finale.
 
 **Contrôle.** Bancs du lot 158 / 158 et 34 / 34 ; lecteur commun ✅ ; `controle_schemas` 0 ✘. Non vérifié : l'effet sur des élèves, Safari, un vrai téléphone.
+
+### 23/12/2026 — Claude : « Pourquoi ça lague ? » redessinée sur le vrai globe (3e C4.7, carte blanche de Pascal)
+
+**Pourquoi.** Même demande que pour Shenzhen (animations à « améliorer de beaucoup »). L'aller-retour était une enveloppe entre deux boîtes : rien ne montrait la distance, la lumière, ni ce qu'est un retard.
+
+**Après.** Un globe vu de l'espace, avec ses vraies côtes (Natural Earth, domaine public) : la lumière part de Sainte-Luce et revient de Paris pendant que le compteur monte à 69 millisecondes ; une loupe montre la lumière qui zigzague dans la fibre ; un trajet possible, plus long, passe par quatre routeurs. Les barres des pays font la course, 20 fois plus lentement que le réel. À l'étape 8, une lampe répond au clic après 20, 100, puis 400 millisecondes, en vraie durée : l'élève voit le retard au lieu de le lire.
+
+**Ce qui ne bouge pas.** Les phrases, la voix SIWIS, les nombres, la prédiction, le moteur commun.
+
+**Contrôle.** Bancs du lot 42 / 42 et 34 / 34 ; lecteur commun ✅ ; `controle_schemas` 0 ✘. Le trajet orange est dit « possible » : ce n'est pas la carte d'un câble. Non vérifié : l'effet sur des élèves, Safari, un vrai téléphone.
