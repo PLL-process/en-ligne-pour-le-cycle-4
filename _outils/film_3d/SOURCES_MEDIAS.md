@@ -1,7 +1,7 @@
 # Ce que les films réalistes empruntent (règle n°1)
 
-Vérifié à la source le 23/12/2026. Rien de tout cela n'est copié dans le dépôt : `actifs.py` va le chercher (empreinte vérifiée), et seule son
-**image** paraît dans les films. Chaque lot nomme les siens dans son `SOURCES_MEDIAS.md` (la ligne est écrite par `poser.py`).
+Vérifié à la source le 23/12/2026. `actifs.py` va chercher ces éléments (empreinte vérifiée), et seule leur **image** paraît dans les films ; quatre sols sont
+gardés dans `textures_cc0/` (voir plus bas). Chaque lot nomme les siens dans son `SOURCES_MEDIAS.md` (la ligne est écrite par `poser.py`).
 
 ## Lieux, sols, meubles (photographiés)
 
@@ -27,8 +27,9 @@ Vérifié à la source le 23/12/2026. Rien de tout cela n'est copié dans le dé
 
 - **Poly Haven** : « Our assets are all licensed as CC0 » ; usage commercial permis, attribution non exigée (<https://polyhaven.com/license>).
 - **ambientCG** : « All ambientCG assets are provided under the Creative Commons CC0 1.0 Universal License » (<https://docs.ambientcg.com/license/>).
-- Ils arrivent par des paquets npm qui les redistribuent : `@pmndrs/assets` (CC0), `fitout-assets` (CC0), `aframe-enviropacks` (code MIT, images CC0),
-  `@jeffscottward/katamari-pack-realistic` (CC0).
+- Ils arrivent par des paquets npm qui les redistribuent : `@pmndrs/assets` (CC0), `fitout-assets` (CC0), `aframe-enviropacks` (code MIT, images CC0).
+- **Gardés au dépôt** : `textures_cc0/` (herbe, pavés, marbre, papier ; 512 × 512, couleur et relief), tirés d'ambientCG (CC0). Le paquet qui les redistribuait,
+  `@jeffscottward/katamari-pack-realistic`, a été retiré de npm le 23/12/2026 pendant un calcul : 95 machines se sont arrêtées. Ce qui est petit et libre se garde ici.
 
 ## Personnes et gestes
 

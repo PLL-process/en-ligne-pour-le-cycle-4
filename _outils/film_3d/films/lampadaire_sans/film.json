@@ -1,0 +1,230 @@
+{
+ "objet": "lampadaire_sans",
+ "titre": "Le voyage de l'énergie dans le lampadaire",
+ "page": [
+  "theme-2-structure-fonctionnement-comportement/C5-identifier-un-dysfonctionnement-dun-objet/5e/5e_C5.1/sequence_5e_C5.1-C5.3_depanner_lampadaire.html",
+  "theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/5e/5e_C6.1/sequence_5e_C6.1-C6.3_programmer_lampadaire.html"
+ ],
+ "id": "lampadaire-marche",
+ "lenteur": 1.28,
+ "tempo": 0.86,
+ "decor": {
+  "env": "abandoned_tank_farm_02_2k.hdr",
+  "tourne": "soleil",
+  "plafond": 3.0,
+  "force": 1.0,
+  "env2": "moonless_golf_1k.hdr",
+  "tourne2": 40,
+  "force2": 0.5,
+  "soleil": {
+   "film": true,
+   "gain": 1.0,
+   "angle": 0.9
+  },
+  "lampes_gain": 34.0,
+  "sol": {
+   "tex": "ambientcg512",
+   "nom": "grass",
+   "taille": 4.0,
+   "rug": [
+    0.6,
+    1.0
+   ],
+   "relief": 1.0,
+   "plan": 200,
+   "y": -0.02
+  },
+  "echelle": 0.1,
+  "diaph": 0.025,
+  "expo": 1.35,
+  "contraste": 1.16,
+  "sature": 1.15
+ },
+ "duree": 38.544,
+ "accroche": {
+  "dit": "Ce lampadaire n'est branché nulle part. D'où vient sa lumière ?",
+  "de": 27.9,
+  "vitesse": 0.5,
+  "oeil": [
+   6.6,
+   0.95,
+   6.4
+  ],
+  "vise": [
+   1.45,
+   3.25,
+   0.1
+  ],
+  "oeil2": [
+   5.7,
+   0.8,
+   5.7
+  ],
+  "vise2": [
+   1.45,
+   3.45,
+   0.1
+  ],
+  "champ": 43,
+  "champ2": 42,
+  "ouverture": 0.0,
+  "sons": [
+   {
+    "nom": "pas",
+    "t": 0.7
+   },
+   {
+    "nom": "pas",
+    "t": 1.7
+   },
+   {
+    "nom": "pas",
+    "t": 2.7
+   },
+   {
+    "nom": "allume",
+    "t": 4.0,
+    "force": 1.2
+   }
+  ]
+ },
+ "resume": "un lampadaire solaire se charge au soleil ; l'énergie descend dans le mât jusqu'à la batterie ; la nuit, les LED brillent à peine, puis fort quand un passant traverse les zones du détecteur",
+ "etapes": [
+  {
+   "titre": "Au soleil",
+   "phrases": [
+    0,
+    0
+   ],
+   "image": 4.2
+  },
+  {
+   "titre": "L'énergie descend",
+   "phrases": [
+    1,
+    1
+   ],
+   "image": 9.6
+  },
+  {
+   "titre": "La batterie se remplit",
+   "phrases": [
+    2,
+    2
+   ],
+   "image": 15.6
+  },
+  {
+   "titre": "La nuit, à peine",
+   "phrases": [
+    3,
+    3
+   ],
+   "image": 20.4
+  },
+  {
+   "titre": "Un passant !",
+   "phrases": [
+    4,
+    4
+   ],
+   "image": 25.6
+  },
+  {
+   "titre": "Pleine lumière",
+   "phrases": [
+    5,
+    6
+   ],
+   "image": 30.6
+  }
+ ],
+ "question": {
+  "apres": 3,
+  "q": "La lampe brille à peine. Un passant arrive.",
+  "c": [
+   "La lumière devient forte",
+   "La lumière s'éteint",
+   "La batterie se recharge"
+  ],
+  "bon": 0,
+  "fin": [
+   5,
+   "b",
+   0.2
+  ],
+  "dit": "Le détecteur a prévenu la carte : pleine lumière !"
+ },
+ "phrases": [
+  {
+   "dit": "Au soleil, chaque case du panneau solaire donne un peu d'énergie.",
+   "cale": [
+    "soleil",
+    2.3
+   ],
+   "creneau": [
+    0.95,
+    6.221
+   ]
+  },
+  {
+   "dit": "Le mât est creux : l'énergie descend dedans.",
+   "cale": [
+    "creux",
+    8.0
+   ],
+   "creneau": [
+    6.791,
+    11.098
+   ]
+  },
+  {
+   "dit": "Dans le coffret, la batterie se remplit.",
+   "cale": [
+    "batterie",
+    13.8
+   ],
+   "creneau": [
+    11.668,
+    16.753
+   ]
+  },
+  {
+   "dit": "Le soir tombe. Le bloc de LED brille à peine.",
+   "creneau": [
+    17.323,
+    21.294
+   ]
+  },
+  {
+   "dit": "Un passant traverse les zones invisibles du détecteur.",
+   "cale": [
+    "traverse",
+    23.3
+   ],
+   "creneau": [
+    21.864,
+    26.624
+   ]
+  },
+  {
+   "dit": "Le message descend. L'énergie remonte : pleine lumière !",
+   "creneau": [
+    27.194,
+    31.35
+   ]
+  },
+  {
+   "dit": "Plus personne : la lumière baisse. La batterie aussi, un peu.",
+   "creneau": [
+    32.05,
+    36.044
+   ]
+  }
+ ],
+ "sans_numeros": true,
+ "images_de": "lampadaire",
+ "note": "Une journée passe en quelques secondes. Les rayons, l'énergie et les zones du détecteur sont dessinés. Le détecteur n'envoie rien : il reçoit la chaleur du passant. La nuit, toute l'énergie vient de la batterie ; sa baisse est très exagérée. Chaque câble contient deux fils. L'interrupteur commandé, lui aussi dans le coffret, n'est pas montré.",
+ "ouvert": true,
+ "lot": "theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1"
+}

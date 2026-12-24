@@ -81,7 +81,7 @@ export async function construire(K) {
     { t: P5.a + 1.2, oeil: [3.0, 3.5, 15.0], vise: [1.75, 3.2, 0], champ: 30, duree: 1.9 },
     { t: P6.a + 1.0, oeil: [1.9, 3.4, 14.2], vise: [1.25, 3.2, 0], champ: 30, duree: 1.8 },
     { t: tFin + 0.8, oeil: [1.7, 3.9, 15.0], vise: [0.75, 3.12, 0], champ: 30, duree: 2.2 }]);
-  const ancM = repere(0.12, 4, 0.1, monde), ancM2 = repere(-0.14, 4.0, 0.05, monde), ancP = repere(-1.0, 0.06, 0.5, pan), ancC = repere(-BL / 2 + 0.02, 0.45, BP, coffret), ancB = repere(0.42, 0.0, 0.24, batterie), ancG = repere(-0.44, 0.02, 0.24, batterie), ancL = repere(0.5, -0.04, 0.2, bloc), ancD = repere(0, -0.12, 0.05, detect);
+  const ancF = repere(-0.06, 4, 0.03, monde), ancE = repere(0.2, 0.36, 0.2, coffret), ancM = repere(0.12, 4, 0.1, monde), ancM2 = repere(-0.14, 4.0, 0.05, monde), ancP = repere(-1.0, 0.06, 0.5, pan), ancC = repere(-BL / 2 + 0.02, 0.45, BP, coffret), ancB = repere(0.42, 0.0, 0.24, batterie), ancL = repere(0.5, -0.04, 0.2, bloc), ancD = repere(0, -0.12, 0.05, detect);
 
   /* un petit mot d'aide, sans numéro : il n'est pas dans la légende */
   const mot = (texte, p, dx, dy, k, c = '#ffffff', taille = 26) => { if (k < 0.01) return; const g = E.g, a = vers2D(S, p, E.W, E.H), h = taille + 20; g.save(); g.globalAlpha = borne(k); E.F(taille, 700); const w = g.measureText(texte).width + 32, x = borne(a.x + dx, w / 2 + 10, E.W - w / 2 - 10), y = borne(a.y + dy, 60, E.H - 130); g.lineCap = 'round'; g.strokeStyle = 'rgba(5,15,36,.5)'; g.lineWidth = 7; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(x, y); g.stroke(); g.strokeStyle = c; g.lineWidth = 3; g.stroke(); g.fillStyle = 'rgba(9,24,54,.94)'; E.rond(x - w / 2, y - h / 2, w, h, 12); g.fill(); g.lineWidth = 2; g.stroke(); g.fillStyle = c; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(texte, x, y + 1.5); g.restore(); };
@@ -105,14 +105,15 @@ export async function construire(K) {
       /* le passant et les zones */
       const x = xP(t), kz = pendant(t, dans(P5, 0.3), tPlein + 0.6, 0.6); P.position.x = x; P.visible = t > P5.a - 0.8 && x > -9; if (P.visible) eleve.jouer('Walk', -x / FOULEE); let touche = 0;
       zones.forEach((z) => { z.c.visible = z.s.visible = z.f.visible = kz > 0.003; const d = Math.exp(-Math.pow((x - z.x) / 0.42, 2)); touche = Math.max(touche, d); z.c.material.opacity = kz * (0.055 + 0.3 * d); z.s.material.opacity = kz * (0.35 + 0.65 * d); z.f.material.opacity = kz * (0.05 + 0.4 * d); }); hDet.force(kz * touche * (t < P7.a ? 1 : 0.4)); briller(dome, 0.8 * kz * touche);
-      ancM.position.y = borne(S.vise.y + 0.2, 3.6, 5.0); },
+      ancM.position.y = borne(S.vise.y + 0.2, 3.6, 5.0); ancF.position.y = borne(S.vise.y - 0.25, 3.3, 5.0); },
     dessus(t) {
       const fin = va(t, tFin + 0.5, tFin + 1.1), f = fin > 0.01, L = (n, nom, p, pf, a, b, [x1, y1], [x2, y2]) => E.etiquette(n, nom, f ? pf : p, f ? x2 : x1, f ? y2 : y1, Math.max(pendant(t, a, b), fin));
       E.titre('Au ralenti', pendant(t, P6.a, tPlein + 0.6));
       L(1, 'Panneau solaire', ancP, ancP, P1.a + 0.3, P1.b + 0.2, [-150, 130], [-120, 40]); L(4, 'Mât', ancM, ancM2, P2.a, P2.b + 0.1, [170, 0], [-150, 0]);
+      mot('les câbles', ancF, -210, 45, pendant(t, P2.a + 1.1, P2.b - 0.1), C.energie); mot('la carte électronique', ancE, -290, -30, pendant(t, tRem - 1.0, tPlein + 0.4), C.info);
       L(5, 'Coffret', ancC, ancC, P3.a, P4.a - 0.1, [-170, -70], [-150, 0]); L(6, 'Batterie', ancB, ancB, dans(P3, 0.38), P4.a - 0.1, [230, 40], [150, 45]);
       L(2, 'Bloc de LED', ancL, ancL, dans(P4, 0.35), P4.b + 0.2, [130, 90], [120, 60]); L(3, 'Détecteur de mouvement', ancD, ancD, P5.a, P5.b + 0.2, [-330, 110], [60, 130]);
-      E.valeur(`${this.n} %`, ancB, 250, -60, pendant(t, P3.a + 1.0, P4.a - 0.1), C.energie); mot(`${this.n} %`, ancG, -190, -205, pendant(t, P6.a + 0.4, tFin + 0.4), C.energie, 34); E.valeur(`${this.n} %`, ancB, 215, -48, fin, C.energie); },
+      E.valeur(`${this.n} %`, ancB, 250, -60, pendant(t, P3.a + 1.0, P4.a - 0.1), C.energie); },      // la nuit, plus de nombre : pour un seul passage, la batterie baisse de bien moins que 1 %
     sons: [{ t: 0, nom: 'oiseaux', d: P1.b }, { t: P2.a - 0.3, nom: 'energie', d: P3.b - P2.a + 0.4 }, { t: tNuit, nom: 'nuit', d: K.DUREE - tNuit - 0.1 }, { t: tNuit + 0.8, nom: 'allume', force: 0.5 }, ...K.passages((t) => xP(t) / (FOULEE / 2), P5.a - 0.6, tFin + 0.5).map((t) => ({ t, nom: 'pas', pan: Math.max(-1, Math.min(1, xP(t) / 5)) })),
       { t: tMsg - 0.1, nom: 'info', d: tRem - tMsg + 0.3, f: 15 }, { t: tRem - 0.1, nom: 'bip', f: 1250, d: 0.12 }, { t: tRem, nom: 'energie', d: tPlein - tRem + 0.8 }, { t: tPlein - 0.35, nom: 'allume', force: 1.3 }],
   };

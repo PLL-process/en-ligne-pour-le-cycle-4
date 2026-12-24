@@ -1,5 +1,6 @@
 /* Le jardin arrosé automatiquement (4e_C9.1) : la terre sèche (1) → la sonde (2) → la carte (6) → le relais (7) → la pompe (4) dans le
    réservoir (3) → le tuyau (5) → la terre (1), puis la lame du relais se relève : la boucle est bouclée.
+   Tant que le circuit est ouvert, aucune perle orange : le fil est éclairé, rien n'avance. Au contact, tout part ensemble, pompe comprise.
    Le relais est celui de la page (`relais-anime`) : une bobine, une lame tenue par un ressort, un contact. Modèle simplifié, dessiné.
    Aucun nombre (les seuils se travaillent plus loin), et aucun des mots que l'activité 1 demande : « mesures », « ordre », « énergie
    électrique », « énergie cinétique », ni les verbes des blocs. */
@@ -37,7 +38,7 @@ export function construire(K) {
 
   /* ── les moments : début et fin des phrases, et les mots sur lesquels un geste tombe ── */
   const [p0, p1, p2, p3, p4, p5, p6] = T, mot = (p, f) => p.a + (p.b - p.a) * f;
-  const SIGNAL = p3.a + 0.15, AIMANT = mot(p3, 0.45), TIRE = mot(p3, 0.76), CLAC = p4.a + 0.14, FIL = mot(p4, 0.58), MARCHE = p4.b + 0.05, SORT = mot(p5, 0.75), ASSEZ = p6.a + 0.2,
+  const SIGNAL = p3.a + 0.15, AIMANT = mot(p3, 0.45), TIRE = mot(p3, 0.76), CLAC = p4.a + 0.14, FIL = mot(p4, 0.58), MARCHE = CLAC + 0.06, MONTE = mot(p4, 0.7), SORT = mot(p5, 0.75), ASSEZ = p6.a + 0.2,
       LEVE = mot(p6, 0.38), ARRET = LEVE + 0.75;
 
   /* ── les lieux ── */
@@ -223,7 +224,7 @@ export function construire(K) {
       fondre(fixeR); fondre(fixeC); relais.add(lame, ress, champ, hB, hK);
 
   /* ── la cuve (3), son eau, la pompe (4) ── */
-  const cuve = new THREE.Group(); cuve.position.copy(Q); sc.add(cuve); const YC = 0.26, NIV0 = 1.98;
+  const cuve = new THREE.Group(); cuve.position.copy(Q); sc.add(cuve); const YC = 0.26, NIV0 = 1.55;      // sous la rampe : au-dessus, l'eau continuerait à couler toute seule, pompe arrêtée
   [-0.62, 0, 0.62].forEach((x) => cuve.add(pose(pl(0.16, 0.14, 2.0, 2), x, 0.07, 0))); [-0.8, -0.4, 0, 0.4, 0.8].forEach((z, i) => cuve.add(pose(pl(2.1, 0.09, 0.34, i), 0, 0.19, z)));
   const prof = [[0.9, 0], [1.0, 0.02], [1.06, 0.08], [1.08, 0.16]]; for (let i = 0; i < 3;
       i++) prof.push([1.08, 0.5 + i * 0.62], [1.12, 0.56 + i * 0.62], [1.12, 0.64 + i * 0.62], [1.08, 0.7 + i * 0.62]); prof.push([1.07, 2.2], [0.98, 2.42], [0.72, 2.52]);
@@ -259,13 +260,14 @@ export function construire(K) {
   /* les pommes d'arrosage : des filets d'eau, et des gouttes qui ont chacune leur départ (plus de départ quand la pompe s'arrête) */
   const NJ = 7, YJ = RY - 0.2, chute = (a, u, p = 0.27) => [Math.cos(a) * p * u, -0.12 * u - 0.6 * u * u, Math.sin(a) * p * u], az = (e, j) => (j + 0.3 * e) / NJ * 2 * PI,
       filets = [], ronds = [];
+  const vive = (c, o) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, toneMapped: false, depthWrite: false });      // de l'eau en plein soleil : claire. En eau « vraie », ces fils si fins paraissaient des tiges de métal
   const gouttes = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6),
-      eau('#a9d8ff', 0.35, 0.85), PIEDS.length * NJ * 3); gouttes.frustumCulled = false;
+      vive('#eef8ff', 0.95), PIEDS.length * NJ * 3); gouttes.frustumCulled = false;
       sc.add(gouttes);
   PIEDS.forEach((x, e) => { fixe.add(pose(cyl(0.09, 0.07, bague, 0.04, 18), x, RY - 0.155, RZ), pose(cyl(0.035, 0.08, bague), x, RY - 0.11, RZ)); const l = [];
       for (let j = 0; j < NJ; j++) l.push(new THREE.TubeGeometry(courbe([0, 0.25, 0.5, 0.75,
       1].map((u) => { const c = chute(az(e, j), u); return [x + 0.05 * Math.cos(az(e, j)) + c[0], YJ + c[1], RZ + 0.05 * Math.sin(az(e, j)) + c[2]]; })), 8, 0.014, 5));
-      const f = maille(mergeGeometries(l), eau('#7cc2ff', 0.45, 0.6)); sc.add(f); filets.push(f);
+      const f = maille(mergeGeometries(l), vive('#a8dcff', 0.6)); sc.add(f); filets.push(f);
     for (let q = 0; q < 3; q++) { const a = az(e, q * 2 + 1), o = pose(new THREE.Mesh(new THREE.TorusGeometry(1, 0.09, 6, 24),
         new THREE.MeshBasicMaterial({ color: '#cfeaff', transparent: true, depthWrite: false })), x + Math.cos(a) * 0.32, 0, RZ + Math.sin(a) * 0.32, -PI / 2);
         o.position.y = haut(o.position.x, o.position.z) + 0.025; o.userData.graphique = true; sc.add(o); ronds.push({ o, e, q }); } });
@@ -279,7 +281,7 @@ export function construire(K) {
       o.material.opacity = 0.9 * k * (1 - u); }); };
 
   /* ── les fils ── */
-  const fil = (pts, r, c, par = sc) => { par.add(tube(pts, r, mate(c, 0.55))); return pts; }, XF = B.x - 0.62;
+  const fil = (pts, r, c, par = sc) => { pts.fil = tube(pts, r, mate(c, 0.55)); par.add(pts.fil); return pts; }, XF = B.x - 0.62;
   const filS = fil([[SX, 1.78, ZC + 0.03], [SX + 0.06, 2.06, ZC + 0.06], [SX + 0.5, 2.1, ZC + 0.16], [-0.35, 1.55, 0.72], [0.12, 1.05, 0.86], [0.5, 1.05, 0.5],
       [XF - 0.02, 1.5, 0.08], [XF, 1.9, 0]], 0.03, '#f4f7fc'), filS2 = fil([[-0.62, -1.12, 0], [-0.62, -0.96, 0.02], [-0.72, -0.8, 0.02], [-0.78, -0.62, -0.02]], 0.026, '#f4f7fc',
       coffret);
@@ -292,6 +294,7 @@ export function construire(K) {
       [Q.x - 0.12, YC + 0.62, -0.28]], 0.042, '#2a3448');
 
   /* ── ce qui circule, en perles : cyan (information), orange (énergie), bleu clair (bulles dans l'eau) ── */
+  const cuveDevie = (p) => Math.hypot(p.x - Q.x, p.z - Q.z) < 1.14 && p.y < YC + 2.5;                     // derrière la paroi et l'eau, la lumière est déviée : le halo, dessiné sur le calque, tomberait à côté du câble
   const perles = (pts, c, { pas = 0.3, r = 0.045, travers = true, lueur = 0.55, par = sc } = {}) => {
       const cu = Array.isArray(pts) ? courbe(pts, 0.4) : pts, L = cu.getLength(), n = Math.max(2, Math.round(L / pas)), G = new THREE.Group(),
       geo = new THREE.SphereGeometry(r, 10, 7), l = [];
@@ -301,7 +304,7 @@ export function construire(K) {
     /* d : chemin parcouru ; k : force ; visibles seulement entre a et b (en longueur de fil) */
     G.maj = (d, k = 1, a = 0, b = L) => { G.visible = k > 0.003 && b > a;
         if (G.visible) l.forEach((m, i) => { const s = (((d + i * L / n) % L) + L) % L, o = k * borne((s - a) / (2.5 * r) + 0.3) * borne((b - s) / (2.5 * r));
-        m.visible = o > 0.004; if (m.visible) { m.position.copy(cu.getPointAt(s / L)); m.material.opacity = o; m.children[0].material.opacity = lueur * o; } }); }; return G; };
+        m.visible = o > 0.004; if (m.visible) { m.position.copy(cu.getPointAt(s / L)); m.material.opacity = o; m.children[0].material.opacity = par === sc && cuveDevie(m.position) ? 0 : lueur * o; } }); }; return G; };
   const iSonde = [0.5, 0.72].map((y) => perles([[-0.14, y, 0.07], [0, y + 0.07, 0.1], [0.14, y, 0.07]], C.info, { pas: 0.1, r: 0.024, par: sonde })),
       iFil = perles(filS, C.info, { pas: 0.34, r: 0.052 }), iFil2 = perles(filS2, C.info, { pas: 0.13, r: 0.03, par: coffret }),
       iOrdre = perles([...filC[0], [RX + XB - 0.12, RYY - 0.3, 0.06], [RX + XB, RYY + YB - 0.06, 0.14]], C.info, { pas: 0.1, r: 0.019, par: coffret });
@@ -311,7 +314,7 @@ export function construire(K) {
       { ...o18, par: relais }), e4 = perles(filP, C.energie, { pas: 0.25, r: 0.058 });
   const bulles = perles(chemin, '#eaf6ff', { pas: 0.32, r: 0.036, lueur: 0.2 }),
       aspire = [[-0.6, 0.12, 0.62], [0.55, 0.16, 0.66], [-0.5, 0.8, 0.6],
-      [0.05, 0.02, 0.8]].map((p) => perles([p, [p[0] * 0.5, mix(p[1], YT, 0.55), 0.55], [0, YT, 0.4]], '#e2f2ff', { pas: 0.2, r: 0.03, lueur: 0.3, par: pompe }));
+      [0.05, 0.02, 0.8]].map((p) => perles([p, [p[0] * 0.5, mix(p[1], YT, 0.55), 0.55], [0, YT, 0.4]], '#e2f2ff', { pas: 0.2, r: 0.03, lueur: 0, par: pompe }));
 
   /* ── le soleil ── */
   const soleil = groupe(new THREE.Mesh(new THREE.SphereGeometry(0.52, 32, 20),
@@ -320,7 +323,7 @@ export function construire(K) {
 
   /* ── ce qui s'écrit en plus : la jauge d'humidité (sans nombre), les petits noms, le « clac », la loupe ──
      Tout est compté dans une image de 1200 px de large, puis mis à l'échelle : la planche garde la mise en page du film. */
-  const U = W / 1200, HU = H / U, E = habillage(g, S, 1200, HU), MARQUE = 0.46, lieu = (p) => vers2D(S, p, 1200, HU);
+  const U = W / 1200, HU = H / U, E = Object.assign(habillage(g, S, 1200, HU), { pastilles: K.E.pastilles }), MARQUE = 0.46, lieu = (p) => vers2D(S, p, 1200, HU);
   const calque = (k, dessin) => { if (k < 0.01) return; g.save(); g.scale(U, U); g.globalAlpha = borne(k); g.textBaseline = 'middle'; dessin(); g.restore(); };
   const cadre = (x, y, w, h, r, c) => { g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 16; g.fillStyle = 'rgba(9,24,54,.94)'; E.rond(x, y, w, h, r); g.fill();
       g.shadowColor = 'transparent'; g.lineWidth = 2; g.strokeStyle = c; g.stroke(); };
@@ -416,20 +419,20 @@ export function construire(K) {
           champ.children.forEach((m, i) => { m.material.opacity = kB * (0.6 + 0.4 * Math.sin(t * 7 - (i >> 1) * 1.4)); m.visible = kB > 0.01; });
       const th = 0.235 * (1 - ferme(t)); lame.rotation.z = th; const yL = YA + (XR - XA) * Math.sin(th) + 0.012; ress.position.y = yL; ress.scale.y = 0.335 - yL;
           hK.force(pendant(t, CLAC, CLAC + 0.55, 0.12) + 0.35 * pendant(t, CLAC + 0.3, LEVE, 0.2));
-      /* l'énergie (orange) : elle attend au bout de la lame, puis elle passe */
-      const dE = course(t, CLAC, LEVE, 0.55), kE = va(t, p3.a + 0.3, p3.a + 1.0), kP = pendant(t, CLAC, LEVE + 0.12, 0.1); e1.maj(dE, kE * mix(0.75, 1, kP));
-          e2.maj(dE, kE * mix(0.75, 1, kP)); e3.maj(dE, kP, 0, e3.L * borne((t - CLAC) / 0.8));
-          e4.maj(course(t, CLAC, LEVE, 1.5), kP, 0, e4.L * lisse(borne((t - FIL) / (MARCHE - FIL))));
+      /* l'énergie (orange) : circuit ouvert, le fil est éclairé et rien n'avance ; au contact, tout part ensemble, jusqu'à la pompe */
+      const dE = course(t, CLAC, LEVE, 0.55), kE = va(t, p3.a + 0.3, p3.a + 1.0) * (1 - va(t, p6.b + 0.2, p6.b + 0.8)), kP = pendant(t, CLAC, LEVE + 0.12, 0.1); briller(filA.fil, 0.95 * kE, C.energie);
+          e1.maj(dE, kP); e2.maj(dE, kP); e3.maj(dE, kP); e4.maj(course(t, CLAC, LEVE, 1.5), kP);
       /* la pompe tourne, l'eau monte, avance, arrose */
-      turbine.rotation.z = tourne(t); briller(corps, 0.22 * pendant(t, MARCHE - 0.1, MARCHE + 1.4), C.energie); const kA = pendant(t, MARCHE + 0.2, ARRET + 0.2, 0.3);
-          aspire.forEach((a, i) => a.maj((t + i * 0.13) * 0.55, kA)); const plein = borne((t - MARCHE - 0.25) / (SORT - MARCHE - 0.25));
+      turbine.rotation.z = tourne(t); briller(corps, 0.22 * pendant(t, MARCHE - 0.1, MONTE + 1.6), C.energie); const kA = pendant(t, MARCHE + 0.2, ARRET + 0.2, 0.3);
+          aspire.forEach((a, i) => a.maj((t + i * 0.13) * 0.55, kA)); const plein = borne((t - MONTE) / (SORT - MONTE));
           eauT.geometry.setDrawRange(0, Math.round(NS * plein) * 72); eauT.visible = plein > 0.005;
-          bulles.maj(course(t, MARCHE + 0.25, ARRET, 2.0), pendant(t, MARCHE + 0.3, ARRET + 0.5, 0.4), 0.05, bulles.L * plein - 0.12);
+          bulles.maj(course(t, MONTE, ARRET, 2.0), pendant(t, MONTE + 0.05, ARRET + 0.5, 0.4), 0.05, bulles.L * plein - 0.12);
       const niv = NIV0 - 0.2 * borne((t - MARCHE) / (ARRET - MARCHE)); eauC.scale.y = niv; eauC.position.y = YC + 0.02 + niv / 2; arroser(t); },
     dessus(t) {
       loupe(kLoupe(t));
       const fin = va(t, p6.b + 0.55, p6.b + 1.1), fi = fin > 0.01, L = (n, texte, p, a, b, [x1, y1], [x2, y2]) => calque(1,
           () => E.etiquette(n, texte, p, fi ? x2 : x1, fi ? y2 : y1, Math.max(pendant(t, a, b), fin)));
+      calque(1, () => E.titre('Au ralenti', pendant(t, p3.a + 0.9, p4.b + 0.9)));
       const pS = [SX - 0.2, 1.6, ZC + 0.14]; lien(pS, Math.max(pendant(t, p1.a + 0.7, p2.a - 0.7, 0.4), pendant(t, SORT + 0.4, p6.b - 0.2, 0.4)));
           lien([B.x - 0.5, B.y - 0.36, 0], pendant(t, p2.a + 0.3, p3.a - 0.3, 0.4));
       const ok = t > ASSEZ; jauge(niveau(t), Math.max(pendant(t, p1.a + 0.5, p3.a + 0.1, 0.4), pendant(t, SORT, p6.b + 0.1, 0.4)), va(t, p2.a + 0.5, p2.a + 1.0),
@@ -440,13 +443,14 @@ export function construire(K) {
       L(7, 'Relais', [R3.x + 0.3, R3.y + 0.3, 0.2], p3.a + 0.7, mot(p4, 0.56), [150, -90], [60, -210]);
       nom('la bobine', [R3.x + XB - 0.09, R3.y + YB - 0.02, 0.12], -240, 60, pendant(t, AIMANT - 0.15, CLAC));
           nom('la lame', [R3.x - 0.06, R3.y + YA + 0.1 * (1 - ferme(t)), 0.12], -16, -165, pendant(t, TIRE - 0.1, FIL)); clac([R3.x + XK, R3.y, 0.1], t);
+      nom("l'alimentation", [B.x + 0.1, B.y + 0.86, 0.12], -84, -92, fin, C.energie);
       nom(t < CLAC ? 'circuit ouvert' : 'circuit fermé', [R3.x + XK + 0.055, R3.y + 0.5 * (YA - 0.05 + (LL - 0.05) * Math.sin(0.235 * (1 - ferme(t)))), 0.1], 170, 120,
           pendant(t, p3.a + 1.2, FIL + 0.1), t < CLAC ? '#dbe4f2' : C.energie, 32);
       L(4, 'Pompe', [Q.x + 0.32, YC + 0.4, 0.45], mot(p4, 0.82), mot(p5, 0.48), [130, 12], [140, 90]);
       L(3, "Réservoir d'eau", fi ? [Q.x - 0.88, 0.75, 0.68] : [Q.x + 0.85, 1.7, 0.7], mot(p5, 0.2), mot(p5, 0.54), [40, -230], [-60, 130]);
       L(5, 'Tuyau vers le bac', fi ? [3.5, 3.32, 0.6] : [2.3, 1.78, 0.84], mot(p5, 0.36), mot(p5, 0.78), [-60, 130], [60, -70]); },
     sons: [{ t: 0.1, nom: 'oiseaux', d: p1.a - 0.4 }, { t: 0, nom: 'vent', d: p1.a + 1, force: 0.4 }, { t: mot(p1, 0.45), nom: 'info', d: 1.9 }, { t: p2.a + 0.4, nom: 'info', d: p2.b - p2.a - 0.4, pan: 0.2 }, { t: mot(p2, 0.72), nom: 'bip', f: 1250, d: 0.14 },
-      { t: SIGNAL, nom: 'info', d: 1.2, f: 16 }, { t: AIMANT, nom: 'energie', d: CLAC - AIMANT + 0.1, force: 1.2 }, { t: CLAC - 0.01, nom: 'clac', force: 1.5 }, { t: FIL, nom: 'energie', d: MARCHE - FIL + 0.5 }, { t: MARCHE, nom: 'pompe', d: ARRET - MARCHE },
-      { t: MARCHE + 0.6, nom: 'eau', d: SORT - MARCHE, force: 0.5, pan: 0.5 }, { t: SORT + 0.1, nom: 'eau', d: ARRET - SORT + 0.5, pan: -0.3 }, { t: ASSEZ, nom: 'bon', force: 0.7 }, { t: LEVE + 0.28, nom: 'clac', force: 1.1 }, ...[0.75, 1.25, 2.0].map((d, i) => ({ t: ARRET + d, nom: 'goutte', force: 0.9 - i * 0.2, pan: -0.3 })), { t: p6.b + 0.5, nom: 'oiseaux', d: 2.6 }],
+      { t: SIGNAL, nom: 'info', d: 1.2, f: 16 }, { t: AIMANT, nom: 'energie', d: CLAC - AIMANT + 0.1, force: 1.2 }, { t: CLAC - 0.01, nom: 'clac', force: 1.5 }, { t: CLAC + 0.05, nom: 'energie', d: 1.6 }, { t: MARCHE, nom: 'pompe', d: ARRET - MARCHE },
+      { t: MONTE + 0.3, nom: 'eau', d: SORT - MONTE, force: 0.5, pan: 0.5 }, { t: SORT + 0.1, nom: 'eau', d: ARRET - SORT + 0.5, pan: -0.3 }, { t: ASSEZ, nom: 'bon', force: 0.7 }, { t: LEVE + 0.28, nom: 'clac', force: 1.1 }, ...[0.75, 1.25, 2.0].map((d, i) => ({ t: ARRET + d, nom: 'goutte', force: 0.9 - i * 0.2, pan: -0.3 })), { t: p6.b + 0.5, nom: 'oiseaux', d: 2.6 }],
   };
 }

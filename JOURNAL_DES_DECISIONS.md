@@ -48199,3 +48199,19 @@ La vérification réelle du repli CAO a montré une seule pointe de flèche à l
 **Ce qui ne bouge pas.** Les phrases, la voix SIWIS, les nombres, la prédiction, le moteur commun.
 
 **Contrôle.** Bancs du lot 42 / 42 et 34 / 34 ; lecteur commun ✅ ; `controle_schemas` 0 ✘. Le trajet orange est dit « possible » : ce n'est pas la carte d'un câble. Non vérifié : l'effet sur des élèves, Safari, un vrai téléphone.
+
+### 24/12/2026 — Claude : trois films réalistes de plus, le lampadaire, le jardin et la station (n°397)
+
+**La demande.** Pascal, 23/12 : « modifions-les pour un excellent résultat », à propos des vidéos déjà dans les séquences. Après la borne de Hangzhou, celle de Pékin et le robot mBot2, trois films de 43 à 51 secondes remplacent des images fixes dont une voix lisait les noms (« pièce par pièce »), et le film muet du lampadaire.
+
+**Ce qu'ils montrent.** *Le lampadaire* (5e C4.1, voix de Victoria) : le soleil sur le panneau, l'énergie qui descend dans le mât jusqu'à la batterie, la nuit, puis un passant ; le même film, sans numéros, sert à la panne (5e C5.1) et au programme (5e C6.1). *Le jardin* (4e C9.1, voix de Nicolas) : la sonde renseigne la carte, la bobine du relais attire la lame, la pompe démarre, puis tout s'arrête quand la terre est assez humide. *La station* (3e C4.3, voix de Victoria) : pourquoi les coupelles tournent, comment un aimant fait compter les tours, pourquoi la girouette fait face au vent, à quoi sert le mât.
+
+**Dans la page.** Une question ouvre le film ; il s'arrête une fois, « Que va-t-il se passer ? », et l'élève choisit avant de voir la suite ; six images se touchent pour revoir un moment ; « À toi de raconter » coupe la voix. À l'impression, le bloc disparaît, comme avant.
+
+**Ce qui a été relu.** Chaque film a son registre (`_outils/film_3d/films/<objet>/preuves.md`) et a passé deux fois devant un relecteur qui ne l'avait pas fait : une erreur bloquante corrigée dans le lampadaire (neuf pour cent de batterie pour un seul passage) et une dans le jardin (des perles d'énergie sur un circuit ouvert).
+
+**Retiré.** Les films muets du lampadaire et leurs versions ralenties, les trois films « pièce par pièce » et leurs voix. Restent le lampadaire dessiné en 2D, avec ses treize numéros, et les vues à tourner. Dans la correction de l'activité 1, « le mât porte le luminaire en hauteur, rien de plus » devient « … et il abrite les câbles » : le film les montre dedans.
+
+**Bancs.** `banc_page.py`, neuf, dit ce qu'une page doit à son film (place, silence à l'ouverture, impression, mode mission) ; les trois bancs du lampadaire s'en servent. `tests_controle_animations_son.py` était rouge depuis le 20/12 (il prenait pour neufs deux films déjà classés) : il lit maintenant un film vraiment inconnu.
+
+**Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone.

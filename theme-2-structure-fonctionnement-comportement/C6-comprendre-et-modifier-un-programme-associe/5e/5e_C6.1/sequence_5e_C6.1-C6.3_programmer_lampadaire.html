@@ -210,13 +210,7 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
   .s3d{background:var(--panel2);border:1px solid var(--border);border-left:4px solid var(--hl);border-radius:12px;
     padding:12px 16px;margin:14px 0}
   .s3d-titre{margin:0 0 6px;color:var(--title);font-size:1.05em}
-  .s3d-duree{display:inline-block;font-weight:400;font-size:.85em;color:var(--sub);margin-left:4px}
   .s3d-regarder{margin:0 0 10px}
-  .s3d-ecran{margin:0;max-width:720px;background:#071633;border:1px solid var(--border);border-radius:10px;overflow:hidden}
-  .s3d-ecran video{display:block;width:100%;height:auto;aspect-ratio:960/676;cursor:pointer}
-  .s3d-outils{margin:10px 0 0}
-  .s3d-outils .btn{min-height:44px}
-  .s3d-note{margin:8px 0 0;font-size:.9em;color:var(--sub)}
   @media (max-width:560px){.s3d{padding:12px 10px}}
   @media print{.s3d{display:none!important}}   /* à l'impression : le document « paramètres et effets » suffit */
 /* 5e_C6.1, activité 2d : l'algorigramme de travail au pied de la consigne (n°385, n°386) — formes effacées, à trouver */
@@ -4105,35 +4099,45 @@ body.ms .sac-reserve{--sac-bas:84px}
     </div></details>
     <!-- le lampadaire en 3D : le film de 5e_C4.1, version sans numéros (ceux de la figure n'ont pas cours ici), sans copie, lisible sans Internet (n°305) -->
     <section class="s3d" id="lampadaire-3d" aria-labelledby="l3dTitre">
-      <h4 aria-level="4" class="s3d-titre" id="l3dTitre">🎥 Le lampadaire que commande le programme <span class="s3d-duree">film en 3D, 28 secondes, avec la voix</span></h4>
-      <p class="s3d-regarder">Le film montre le vrai lampadaire, avec ses réglages d'origine&nbsp;: <br>le jour, la nuit, puis quand quelqu'un passe. <br>Au simulateur, tu changes <b>quand</b> il s'allume et <b>combien de temps</b> il reste à pleine puissance.</p>
-      <figure class="s3d-ecran">
-        <video id="l3dFilm" controls playsinline preload="none" width="960" height="676"
-          poster="../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Images/lampadaire_3d_sans_numeros.jpg"
-          aria-label="Film de 28 secondes, en 3D, avec la voix et les sous-titres : le lampadaire solaire au bord du parking. Le jour, le soleil éclaire le panneau solaire. Le soleil se couche et la nuit tombe : la tête à LED s'allume faiblement. Une personne arrive le long du trottoir : la LED éclaire alors à pleine puissance. Le coffret s'ouvre : dans un rond, on voit de près la batterie, le régulateur de charge, la carte programmable et l'interrupteur commandé.">
-          <source src="../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Films/lampadaire_3d_sans_numeros_narre.mp4" type="video/mp4">
-          <source src="../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Films/lampadaire_3d_sans_numeros_narre.webm" type="video/webm">
-          <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMzkwIC0tPiAwMDowMDowNC4wNzUKTGUgam91ciwgbGUgcGFubmVhdSBzb2xhaXJlIHJlw6dvaXQgbGEgbHVtacOocmUgZHUgc29sZWlsLgoKMDA6MDA6MDguNTgwIC0tPiAwMDowMDoxMS40MjMKTGEgbnVpdCB0b21iZSA6IGxhIExFRCBzJ2FsbHVtZSBmYWlibGVtZW50LgoKMDA6MDA6MTMuMDAwIC0tPiAwMDowMDoxNy4yNzQKUXVlbHF1J3VuIHBhc3NlIDogbGUgZMOpdGVjdGV1ciBsYSBmYWl0IGJyaWxsZXIgw6AgcGxlaW5lIHB1aXNzYW5jZS4KCjAwOjAwOjE4Ljg1MCAtLT4gMDA6MDA6MjQuOTU3CkxlIGNvZmZyZXQgcydvdXZyZSA6IG9uIHkgdm9pdCBsYSBiYXR0ZXJpZSwgbGUgcsOpZ3VsYXRldXIsIGxhIGNhcnRlIGV0IGwnaW50ZXJydXB0ZXVyLgo=" srclang="fr" label="Français" default>
-        </video>
-      </figure>
+      <h4 aria-level="4" class="s3d-titre" id="l3dTitre">🎥 Le lampadaire que commande le programme</h4>
+      <p class="s3d-regarder">Le film montre le lampadaire, avec ses réglages d'origine&nbsp;: <br>le jour, la nuit, puis quand quelqu'un passe. <br>Au simulateur, tu changes <b>quand</b> il s'allume et <b>combien de temps</b> il reste à pleine puissance.</p>
+<!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<link rel="stylesheet" href="../../../../_ressources-communes/film3d/film3d.css">
+<details class="o3d-film f3d-volet" id="lampadaire-marche-film-volet" open>
+  <summary><span class="f3d-vue"><img data-loupe="non" src="../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Images/lampadaire_sans_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><span>🎬 Comment ça marche ? <small>Film en 3D, 51 secondes, avec la voix.</small></span></summary>
+  <div class="f3d"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="lampadaire-marche-film" controls playsinline preload="none" width="1200" height="844" poster="../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Images/lampadaire_sans_fonctionnement.jpg"
+      aria-label="Film en 3D de 51 secondes, avec la voix : un lampadaire solaire se charge au soleil ; l&#x27;énergie descend dans le mât jusqu&#x27;à la batterie ; la nuit, les LED brillent à peine, puis fort quand un passant traverse les zones du détecteur. À la fin, toutes les pièces sont nommées.">
+      <source src="../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Films/lampadaire_sans_fonctionnement.webm" type="video/webm">
+      <source src="../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Films/lampadaire_sans_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuOTQ4IC0tPiAwMDowMDowNS40NDQKQ2UgbGFtcGFkYWlyZSBuJ2VzdCBicmFuY2jDqSBudWxsZSBwYXJ0LiBEJ2/DuSB2aWVudCBzYSBsdW1pw6hyZSA/CgowMDowMDowOC45MjYgLS0+IDAwOjAwOjEyLjk1MwpBdSBzb2xlaWwsIGNoYXF1ZSBjYXNlIGR1IHBhbm5lYXUgc29sYWlyZSBkb25uZSB1biBwZXUgZCfDqW5lcmdpZS4KCjAwOjAwOjE0LjkxNCAtLT4gMDA6MDA6MTguMDEwCkxlIG3DonQgZXN0IGNyZXV4IDogbCfDqW5lcmdpZSBkZXNjZW5kIGRlZGFucy4KCjAwOjAwOjIxLjE3OSAtLT4gMDA6MDA6MjMuNjc5CkRhbnMgbGUgY29mZnJldCwgbGEgYmF0dGVyaWUgc2UgcmVtcGxpdC4KCjAwOjAwOjI2LjUzNSAtLT4gMDA6MDA6MzAuNzU5CkxlIHNvaXIgdG9tYmUuIExlIGJsb2MgZGUgTEVEIGJyaWxsZSDDoCBwZWluZS4KCjAwOjAwOjMyLjk0NSAtLT4gMDA6MDA6MzYuMjMwClVuIHBhc3NhbnQgdHJhdmVyc2UgbGVzIHpvbmVzIGludmlzaWJsZXMgZHUgZMOpdGVjdGV1ci4KCjAwOjAwOjM4LjAxMyAtLT4gMDA6MDA6NDIuNjcwCkxlIG1lc3NhZ2UgZGVzY2VuZC4gTCfDqW5lcmdpZSByZW1vbnRlIDogcGxlaW5lIGx1bWnDqHJlICEKCjAwOjAwOjQzLjY1OSAtLT4gMDA6MDA6NDguNjA0ClBsdXMgcGVyc29ubmUgOiBsYSBsdW1pw6hyZSBiYWlzc2UuIExhIGJhdHRlcmllIGF1c3NpLCB1biBwZXUuCg==" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="7.2" data-a="13.94"><span class="f3d-vue"><img data-loupe="non" src="../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Images/lampadaire_sans_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>Au soleil</b></button></li>
+      <li><button type="button" data-de="13.99" data-a="19.61"><span class="f3d-vue"><img data-loupe="non" src="../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Images/lampadaire_sans_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-16.6667%)"></span><b>L&#x27;énergie descend</b></button></li>
+      <li><button type="button" data-de="19.66" data-a="26.18"><span class="f3d-vue"><img data-loupe="non" src="../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Images/lampadaire_sans_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><b>La batterie se remplit</b></button></li>
+      <li><button type="button" data-de="26.23" data-a="31.47"><span class="f3d-vue"><img data-loupe="non" src="../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Images/lampadaire_sans_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>La nuit, à peine</b></button></li>
+      <li><button type="button" data-de="31.52" data-a="37.66"><span class="f3d-vue"><img data-loupe="non" src="../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Images/lampadaire_sans_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-66.6667%)"></span><b>Un passant !</b></button></li>
+      <li><button type="button" data-de="37.71" data-a="51.11"><span class="f3d-vue"><img data-loupe="non" src="../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Images/lampadaire_sans_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-83.3333%)"></span><b>Pleine lumière</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">ℹ️ Une journée passe en quelques secondes. Les rayons, l&#x27;énergie et les zones du détecteur sont dessinés. Le détecteur n&#x27;envoie rien : il reçoit la chaleur du passant. La nuit, toute l&#x27;énergie vient de la batterie ; sa baisse est très exagérée. Chaque câble contient deux fils. L&#x27;interrupteur commandé, lui aussi dans le coffret, n&#x27;est pas montré.</p>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <script type="application/json" class="f3d-donnees">{"voix":[[0.948,5.444,[["Ce",0.95],["lampadaire",0.95],["n'est",1.73],["branché",2.05],["nulle",2.61],["part.",3.09],["D'où",4.09],["vient",4.49],["sa",4.89],["lumière ?",4.97]]],[8.926,12.953,[["Au",8.93],["soleil,",9.07],["chaque",9.71],["case",9.95],["du",10.51],["panneau",10.59],["solaire",11.07],["donne",11.55],["un",11.95],["peu",12.11],["d'énergie.",12.35]]],[14.914,18.01,[["Le",14.91],["mât",15.05],["est",15.45],["creux :",15.69],["l'énergie",16.25],["descend",17.13],["dedans.",17.61]]],[21.179,23.679,[["Dans",21.18],["le",21.24],["coffret,",21.4],["la",22.28],["batterie",22.44],["se",23.08],["remplit.",23.24]]],[26.535,30.759,[["Le",26.54],["soir",26.68],["tombe.",27.08],["Le",28.39],["bloc",28.55],["de",29.03],["LED",29.19],["brille",29.75],["à",30.23],["peine.",30.39]]],[32.945,36.23,[["Un",32.95],["passant",33.01],["traverse",33.49],["les",34.13],["zones",34.29],["invisibles",34.69],["du",35.41],["détecteur.",35.49]]],[38.013,42.67,[["Le",38.01],["message",38.15],["descend.",38.71],["L'énergie",39.96],["remonte :",40.76],["pleine",41.48],["lumière !",42.12]]],[43.659,48.604,[["Plus",43.66],["personne :",43.96],["la",44.6],["lumière",44.84],["baisse.",45.4],["La",46.67],["batterie",46.99],["aussi,",47.55],["un",48.19],["peu.",48.43]]]],"question":{"t":31.52,"titre":"Que va-t-il se passer ?","q":"La lampe brille à peine. Un passant arrive.","c":["La lumière devient forte","La lumière s'éteint","La batterie se recharge"],"bon":0,"fin":43.05,"dit":"Le détecteur a prévenu la carte : pleine lumière !"}}</script>
+  </div></div>
+</details>
+<script src="../../../../_ressources-communes/film3d/film3d.js" defer></script>
+<!-- film-3d v1 : fin -->
       <p class="note"><a href="../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/sequence_5e_C4.1-C4.8_lampadaire_intelligent.html#vue-lampadaire-3d-volet">🔍 Observer le lampadaire en 3D et voir le coffret en coupe</a> (document complémentaire).</p>
-      <p class="s3d-outils"><button type="button" class="btn" id="l3dJouer">▶ Lancer avec le son (28 secondes)</button></p>
-      <p class="s3d-note">🔍 <b>Modèle simplifié, en 3D</b> : le soleil et ses rayons sont dessinés ; le passant est une silhouette. <br>Une journée passe en quelques secondes. <br>Dans le rond, le coffret est ouvert, vu de près.</p>
-      <script>
-      /* Le lampadaire en 3D : rien n'est demandé au réseau avant « Lancer » (preload="none") ;
-         le film se joue une fois, quand l'élève le demande, et s'arrête sur son image complète. */
-      (function () {
-        var film = document.getElementById("l3dFilm"), bouton = document.getElementById("l3dJouer");
-        if (!film || !bouton) return;
-        function lancer() {
-          try { film.currentTime = 0; } catch (e) {}
-          var essai = film.play();
-          if (essai && essai.catch) essai.catch(function () {});
-        }
-        bouton.addEventListener("click", lancer);
-        film.addEventListener("ended", function () { bouton.textContent = "↻ Revoir le film"; });
-      })();
-      </script>
+
     </section>
     <figure class="figure">
       <object data="Images/parametres_et_effets.svg" type="image/svg+xml" aria-label="Effets de la modification des paramètres seuil et durée" style="width:100%"></object>

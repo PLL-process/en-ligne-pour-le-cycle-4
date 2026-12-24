@@ -104,9 +104,13 @@ def poser(film, prises, out):
     poses, voix, avant = [], [], -9.0
     if S.get("accroche"): x, sr, mots, k, f = prendre(-1, D0 - .7); d = max(.35, (D0 - len(x) / sr) / 2); poses.append((x, d)); voix.append((S["accroche"]["dit"], d, len(x) / sr, mots, k, 0))
     for i, p in enumerate(S["phrases"]):
-        c0, c1 = T0["phrases"][i]["a"] / K, T0["phrases"][i]["b"] / K; suite = T0["phrases"][i + 1]["a"] / K if i + 1 < len(S["phrases"]) else V - D0 - .8; x, sr, mots, k, f = prendre(i, max(min(suite - SILENCE, c1 + .3), min(suite - .35, c1)) - c0); L = len(x) / sr; d = c0
-        if "cale" in p: w, quand = p["cale"]; d = quand / K - next(q[1] for q in mots if nu(w) in nu(q[0])); d = min(max(d, c0 - .5), max(c0, suite - .3 - L))
-        if d < avant + .25: d = avant + .25
+        c0, c1 = T0["phrases"][i]["a"] / K, T0["phrases"][i]["b"] / K; suite = T0["phrases"][i + 1]["a"] / K if i + 1 < len(S["phrases"]) else V - D0 - .8; place, d = max(min(suite - SILENCE, c1 + .3), min(suite - .35, c1)) - c0, c0
+        for tour in (0, 1):                                                                           # au second tour, la seconde de silence avant la phrase suivante passe avant le ralenti
+            x, sr, mots, k, f = prendre(i, place); L = len(x) / sr; d = c0
+            if "cale" in p: w, quand = p["cale"]; d = quand / K - next(q[1] for q in mots if nu(w) in nu(q[0])); d = min(max(d, c0 - .5), max(c0, suite - .3 - L))
+            if d < avant + .25: d = avant + .25
+            if d + L <= suite - SILENCE + .1: break
+            place = suite - SILENCE + .1 - d
         if d + L > suite - .1: print("   ⚠ %s, phrase %d : touche la suivante (%.2f s)" % (nom, i, d + L - suite))
         avant = d + L; poses.append((x, D0 + d)); voix.append((p["dit"], D0 + d, L, mots, k, c1 - c0))
     piste = np.zeros(int(V * sr) + 1, dtype=np.float32)

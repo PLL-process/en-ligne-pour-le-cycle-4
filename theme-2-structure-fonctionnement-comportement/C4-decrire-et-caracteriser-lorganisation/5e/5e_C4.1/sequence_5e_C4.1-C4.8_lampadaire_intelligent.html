@@ -89,12 +89,9 @@
   .s3d{background:var(--panel2);border:1px solid var(--border);border-left:4px solid var(--hl);border-radius:12px;
     padding:12px 16px;margin:14px 0}
   .s3d-titre{margin:0 0 6px;color:var(--title);font-size:1.05em}
-  .s3d-duree{display:inline-block;font-weight:400;font-size:.85em;color:var(--sub);margin-left:4px}
   .s3d-regarder{margin:0 0 10px}
   .s3d-ecran{margin:0;max-width:720px;background:#071633;border:1px solid var(--border);border-radius:10px;overflow:hidden}
   .s3d-ecran video{display:block;width:100%;height:auto;aspect-ratio:960/676;cursor:pointer}
-  .s3d-outils{margin:10px 0 0}
-  .s3d-outils .btn{min-height:44px}
   .s3d-legende{margin-top:10px}
   .s3d-legende summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
   .s3d-liste{margin:4px 0 0;padding-left:2.2em;columns:2;column-gap:24px}
@@ -5032,18 +5029,43 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
     <object class="figure" data="Images/lampadaire_fonctions_solutions.svg" type="image/svg+xml" aria-label="Lampadaire solaire annoté reliant chaque fonction technique à sa solution : panneau solaire, bloc LED, carte électronique, batterie, capteurs, mât">Le lampadaire annoté : fonctions et solutions (SVG)</object>
     <!-- le lampadaire en 3D : film du lot (_generation/film_lampadaire/), lisible sans Internet (n°305) -->
     <section class="s3d" id="lampadaire-3d" aria-labelledby="l3dTitre">
-      <h4 aria-level="4" class="s3d-titre" id="l3dTitre">🎥 Le lampadaire, du jour à la nuit <span class="s3d-duree">film en 3D, 28 secondes, avec la voix</span></h4>
+      <h4 aria-level="4" class="s3d-titre" id="l3dTitre">🎥 Le lampadaire, du jour à la nuit</h4>
       <p class="s3d-regarder"><b>Regarde</b> ce que fait chaque pièce, du jour à la nuit&nbsp;: <br>ce qui reçoit la lumière du soleil, ce qui s'allume, ce qui réagit quand quelqu'un passe.</p>
-      <figure class="s3d-ecran">
-        <video id="l3dFilm" controls playsinline preload="none" width="960" height="676"
-          poster="Images/lampadaire_3d.jpg"
-          aria-label="Film de 28 secondes, en 3D, avec la voix et les sous-titres : le lampadaire solaire au bord du parking. Le jour, le soleil éclaire le panneau solaire. Le soleil se couche et la nuit tombe : la tête à LED s'allume faiblement. Une personne arrive le long du trottoir : la LED éclaire alors à pleine puissance. Le coffret s'ouvre : dans un rond, on voit de près la batterie, le régulateur de charge, la carte programmable et l'interrupteur commandé.">
-          <source src="Films/lampadaire_3d_narre.mp4" type="video/mp4">
-          <source src="Films/lampadaire_3d_narre.webm" type="video/webm">
-          <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMzkwIC0tPiAwMDowMDowNS4yMDAKTGUgam91ciwgbGUgcGFubmVhdSBzb2xhaXJlIHJlw6dvaXQgbGEgbHVtacOocmUgZHUgc29sZWlsLgoKMDA6MDA6MDguNTgwIC0tPiAwMDowMDoxMi43NDAKTGEgbnVpdCB0b21iZSA6IGxhIExFRCBzJ2FsbHVtZSBmYWlibGVtZW50LgoKMDA6MDA6MTMuMDAwIC0tPiAwMDowMDoxOC41OTAKUXVlbHF1J3VuIHBhc3NlIDogbGEgY2FydGUgbWV0IGxhIExFRCDDoCBwbGVpbmUgcHVpc3NhbmNlLgoKMDA6MDA6MTguODUwIC0tPiAwMDowMDoyNi43ODAKTGUgY29mZnJldCBzJ291dnJlIDogb24geSB2b2l0IGxhIGJhdHRlcmllLCBsZSByw6lndWxhdGV1ciwgbGEgY2FydGUgZXQgbCdpbnRlcnJ1cHRldXIuCg==" srclang="fr" label="Français" default>
-        </video>
-      </figure>
-      <p class="s3d-outils"><button type="button" class="btn" id="l3dJouer">▶ Lancer avec le son (28 secondes)</button></p>
+<!-- film-3d v1 : début — « Comment ça marche ? » ; engendré par _outils/film_3d/poser.py -->
+<link rel="stylesheet" href="../../../../_ressources-communes/film3d/film3d.css">
+<details class="o3d-film f3d-volet" id="vue-lampadaire-3d-film-volet" open>
+  <summary><span class="f3d-vue"><img data-loupe="non" src="Images/lampadaire_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><span>🎬 Comment ça marche ? <small>Film en 3D, 51 secondes, avec la voix.</small></span></summary>
+  <div class="f3d"><div class="f3d-grille">
+  <figure class="o3d-film-ecran f3d-ecran">
+    <video id="vue-lampadaire-3d-film" controls playsinline preload="none" width="1200" height="844" poster="Images/lampadaire_fonctionnement.jpg"
+      aria-label="Film en 3D de 51 secondes, avec la voix : un lampadaire solaire se charge au soleil ; l&#x27;énergie descend dans le mât jusqu&#x27;à la batterie ; la nuit, les LED brillent à peine, puis fort quand un passant traverse les zones du détecteur. À la fin, toutes les pièces sont nommées.">
+      <source src="Films/lampadaire_fonctionnement.webm" type="video/webm">
+      <source src="Films/lampadaire_fonctionnement.mp4" type="video/mp4">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuOTQ4IC0tPiAwMDowMDowNS40NDQKQ2UgbGFtcGFkYWlyZSBuJ2VzdCBicmFuY2jDqSBudWxsZSBwYXJ0LiBEJ2/DuSB2aWVudCBzYSBsdW1pw6hyZSA/CgowMDowMDowOC45MjYgLS0+IDAwOjAwOjEyLjk1MwpBdSBzb2xlaWwsIGNoYXF1ZSBjYXNlIGR1IHBhbm5lYXUgc29sYWlyZSBkb25uZSB1biBwZXUgZCfDqW5lcmdpZS4KCjAwOjAwOjE0LjkxNCAtLT4gMDA6MDA6MTguMDEwCkxlIG3DonQgZXN0IGNyZXV4IDogbCfDqW5lcmdpZSBkZXNjZW5kIGRlZGFucy4KCjAwOjAwOjIxLjE3OSAtLT4gMDA6MDA6MjMuNjc5CkRhbnMgbGUgY29mZnJldCwgbGEgYmF0dGVyaWUgc2UgcmVtcGxpdC4KCjAwOjAwOjI2LjUzNSAtLT4gMDA6MDA6MzAuNzU5CkxlIHNvaXIgdG9tYmUuIExlIGJsb2MgZGUgTEVEIGJyaWxsZSDDoCBwZWluZS4KCjAwOjAwOjMyLjk0NSAtLT4gMDA6MDA6MzYuMjMwClVuIHBhc3NhbnQgdHJhdmVyc2UgbGVzIHpvbmVzIGludmlzaWJsZXMgZHUgZMOpdGVjdGV1ci4KCjAwOjAwOjM4LjAxMyAtLT4gMDA6MDA6NDIuNjcwCkxlIG1lc3NhZ2UgZGVzY2VuZC4gTCfDqW5lcmdpZSByZW1vbnRlIDogcGxlaW5lIGx1bWnDqHJlICEKCjAwOjAwOjQzLjY1OSAtLT4gMDA6MDA6NDguNjA0ClBsdXMgcGVyc29ubmUgOiBsYSBsdW1pw6hyZSBiYWlzc2UuIExhIGJhdHRlcmllIGF1c3NpLCB1biBwZXUuCg==" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <div class="f3d-sous" hidden>
+    <p class="f3d-texte" lang="fr"></p>
+    <div class="f3d-cote">
+    <p class="f3d-aide">👆 Touche une image : le film rejoue ce moment, puis s'arrête.</p>
+    <ul class="f3d-bande">
+      <li><button type="button" data-de="7.2" data-a="13.94"><span class="f3d-vue"><img data-loupe="non" src="Images/lampadaire_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-0%)"></span><b>Au soleil</b></button></li>
+      <li><button type="button" data-de="13.99" data-a="19.61"><span class="f3d-vue"><img data-loupe="non" src="Images/lampadaire_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-16.6667%)"></span><b>L&#x27;énergie descend</b></button></li>
+      <li><button type="button" data-de="19.66" data-a="26.18"><span class="f3d-vue"><img data-loupe="non" src="Images/lampadaire_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-33.3333%)"></span><b>La batterie se remplit</b></button></li>
+      <li><button type="button" data-de="26.23" data-a="31.47"><span class="f3d-vue"><img data-loupe="non" src="Images/lampadaire_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-50%)"></span><b>La nuit, à peine</b></button></li>
+      <li><button type="button" data-de="31.52" data-a="37.66"><span class="f3d-vue"><img data-loupe="non" src="Images/lampadaire_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-66.6667%)"></span><b>Un passant !</b></button></li>
+      <li><button type="button" data-de="37.71" data-a="51.11"><span class="f3d-vue"><img data-loupe="non" src="Images/lampadaire_fonctionnement_bande.jpg" alt="" width="1800" height="211" loading="lazy" style="transform:translateX(-83.3333%)"></span><b>Pleine lumière</b></button></li>
+    </ul>
+    <button type="button" class="f3d-raconte">🎤 À toi de raconter</button>
+    </div>
+    <p class="f3d-note">ℹ️ Une journée passe en quelques secondes. Les rayons, l&#x27;énergie et les zones du détecteur sont dessinés. Le détecteur n&#x27;envoie rien : il reçoit la chaleur du passant. La nuit, toute l&#x27;énergie vient de la batterie ; sa baisse est très exagérée. Chaque câble contient deux fils. L&#x27;interrupteur commandé, lui aussi dans le coffret, n&#x27;est pas montré.</p>
+    <p class="f3d-note">Images calculées par un ordinateur : un modèle simplifié, pas un vrai tournage. Voix de synthèse, bruits fabriqués.</p>
+  </div>
+  <script type="application/json" class="f3d-donnees">{"voix":[[0.948,5.444,[["Ce",0.95],["lampadaire",0.95],["n'est",1.73],["branché",2.05],["nulle",2.61],["part.",3.09],["D'où",4.09],["vient",4.49],["sa",4.89],["lumière ?",4.97]]],[8.926,12.953,[["Au",8.93],["soleil,",9.07],["chaque",9.71],["case",9.95],["du",10.51],["panneau",10.59],["solaire",11.07],["donne",11.55],["un",11.95],["peu",12.11],["d'énergie.",12.35]]],[14.914,18.01,[["Le",14.91],["mât",15.05],["est",15.45],["creux :",15.69],["l'énergie",16.25],["descend",17.13],["dedans.",17.61]]],[21.179,23.679,[["Dans",21.18],["le",21.24],["coffret,",21.4],["la",22.28],["batterie",22.44],["se",23.08],["remplit.",23.24]]],[26.535,30.759,[["Le",26.54],["soir",26.68],["tombe.",27.08],["Le",28.39],["bloc",28.55],["de",29.03],["LED",29.19],["brille",29.75],["à",30.23],["peine.",30.39]]],[32.945,36.23,[["Un",32.95],["passant",33.01],["traverse",33.49],["les",34.13],["zones",34.29],["invisibles",34.69],["du",35.41],["détecteur.",35.49]]],[38.013,42.67,[["Le",38.01],["message",38.15],["descend.",38.71],["L'énergie",39.96],["remonte :",40.76],["pleine",41.48],["lumière !",42.12]]],[43.659,48.604,[["Plus",43.66],["personne :",43.96],["la",44.6],["lumière",44.84],["baisse.",45.4],["La",46.67],["batterie",46.99],["aussi,",47.55],["un",48.19],["peu.",48.43]]]],"question":{"t":31.52,"titre":"Que va-t-il se passer ?","q":"La lampe brille à peine. Un passant arrive.","c":["La lumière devient forte","La lumière s'éteint","La batterie se recharge"],"bon":0,"fin":43.05,"dit":"Le détecteur a prévenu la carte : pleine lumière !"}}</script>
+  </div></div>
+</details>
+<script src="../../../../_ressources-communes/film3d/film3d.js" defer></script>
+<!-- film-3d v1 : fin -->
 
 <details class="o3d-volet" id="vue-lampadaire-3d-volet">
   <summary>🔍 Explorer en 3D : lampadaire solaire</summary>
@@ -5068,24 +5090,12 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
     <li>Coffret fixé au mât</li>
     <li>Batterie, cachée dans le coffret</li>
   </ol>
-<!-- film-pieces v1 : début — chantier « animations uniformes » ; engendré par _outils/film_2d/objets.py -->
-<details class="o3d-film" id="vue-lampadaire-3d-film-volet">
-  <summary>🎬 Les pièces, une à une (film en 2D, 19 secondes, avec la voix)</summary>
-  <figure class="o3d-film-ecran" style="margin:6px 0">
-    <video id="vue-lampadaire-3d-film" controls playsinline preload="none" width="960" height="676" style="width:100%;height:auto;border-radius:10px"
-      poster="Images/lampadaire_pieces.jpg"
-      aria-label="Film de 19 secondes, avec la voix et les sous-titres : l'image de l'objet ; un anneau entoure chaque pièce à son tour, et le bandeau dit son numéro et son nom. À la fin, toutes les pièces sont entourées.">
-      <source src="Films/lampadaire_pieces.mp4" type="video/mp4">
-      <source src="Films/lampadaire_pieces.webm" type="video/webm">
-      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNTAwIC0tPiAwMDowMDowMi4zOTAKTnVtw6lybyAxIDogcGFubmVhdSBzb2xhaXJlLgoKMDA6MDA6MDIuODQwIC0tPiAwMDowMDowNC44MDgKTnVtw6lybyAyIDogYmxvYyBkZSBMRUQuCgowMDowMDowNS4yNjAgLS0+IDAwOjAwOjA3Ljc2OQpOdW3DqXJvIDMgOiBkw6l0ZWN0ZXVyIGRlIG1vdXZlbWVudC4KCjAwOjAwOjA4LjIyMCAtLT4gMDA6MDA6MTAuMDk5Ck51bcOpcm8gNCA6IG3DonQuCgowMDowMDoxMC41NTAgLS0+IDAwOjAwOjEzLjA0NwpOdW3DqXJvIDUgOiBjb2ZmcmV0IGZpeMOpIGF1IG3DonQuCgowMDowMDoxMy40OTAgLS0+IDAwOjAwOjE2LjcxOQpOdW3DqXJvIDYgOiBiYXR0ZXJpZSwgY2FjaMOpZSBkYW5zIGxlIGNvZmZyZXQuCg==" srclang="fr" label="Français" default>
-    </video>
-  </figure>
-</details>
-<!-- film-pieces v1 : fin -->
 </details>
 
-      <details class="s3d-legende">
-        <summary>Les numéros de l'image : ceux de la figure « pièce par pièce »</summary>
+      <!-- le même film en 2D, dessiné avec Manim (_generation/film_lampadaire_2d/), décision de Pascal du 20/12/2026 -->
+      <details class="s3d-legende" id="lampadaire-2d">
+        <summary>🎬 Le même lampadaire en 2D, en schéma (34 secondes, avec la voix)</summary>
+        <p>Toutes les pièces, dessinées à plat. <br>Ses numéros sont ceux de la figure «&nbsp;pièce par pièce&nbsp;»&nbsp;:</p>
         <ol class="s3d-liste">
         <li value="1">le panneau solaire</li>
         <li value="2">le bloc de LED (la tête)</li>
@@ -5101,12 +5111,6 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
         <li value="12">le câble</li>
         <li value="13">le socle de béton</li>
         </ol>
-        <p class="s3d-note">🔍 <b>Modèle simplifié, en 3D</b> : le soleil et ses rayons sont dessinés ; le passant est une silhouette. <br>Une journée passe en quelques secondes. <br>Dans le rond, le coffret est ouvert, vu de près.</p>
-      </details>
-      <!-- le même film en 2D, dessiné avec Manim (_generation/film_lampadaire_2d/), décision de Pascal du 20/12/2026 -->
-      <details class="s3d-legende" id="lampadaire-2d">
-        <summary>🎬 Le même film en 2D, en schéma (34 secondes, avec la voix)</summary>
-        <p>Les mêmes pièces, dessinées à plat, avec les mêmes numéros que la légende ci-dessus.</p>
         <figure class="s3d-ecran">
           <video id="l2dFilm" controls playsinline preload="none" width="960" height="676"
             poster="Images/lampadaire_2d.jpg"
@@ -5117,21 +5121,6 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
           </video>
         </figure>
       </details>
-      <script>
-      /* Le lampadaire en 3D : rien n'est demandé au réseau avant « Lancer » (preload="none") ;
-         le film se joue une fois, quand l'élève le demande, et s'arrête sur son image complète. */
-      (function () {
-        var film = document.getElementById("l3dFilm"), bouton = document.getElementById("l3dJouer");
-        if (!film || !bouton) return;
-        function lancer() {
-          try { film.currentTime = 0; } catch (e) {}
-          var essai = film.play();
-          if (essai && essai.catch) essai.catch(function () {});
-        }
-        bouton.addEventListener("click", lancer);
-        film.addEventListener("ended", function () { bouton.textContent = "↻ Revoir le film"; });
-      })();
-      </script>
     </section>
     <details class="figure-objet approfondissement pp-ecran" id="a1-figure-lampadaire"><summary>🔍 Le lampadaire en vrai, pièce par pièce&nbsp;: ouvre son coffret (figure à manipuler)</summary>
       <p>Le schéma range les pièces par fonction. <br>La figure les montre à leur place, sur le vrai lampadaire.</p>
@@ -5264,7 +5253,7 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
       <br><b>1.</b> Détecter un passage → <b>le détecteur de mouvement (<abbr class="sigle" title="détecteur infrarouge passif" tabindex="0">PIR</abbr>)</b>.
       <br>Pas le capteur de luminosité&nbsp;: lui mesure la lumière du jour, pas un passage.
 <br><b>Deux réponses ne servent à aucune des quatre premières lignes&nbsp;:</b>
-<br>le mât — il porte le luminaire en hauteur, rien de plus&nbsp;;
+<br>le mât — il porte le luminaire en hauteur et il abrite les câbles&nbsp;;
 <br>le capteur de luminosité — il mesure la lumière pour informer la carte&nbsp;: il ne fournit pas l'énergie et ne décide rien.</p>
       <p><b>b) Chaque élément a son matériau&nbsp;:</b>
       <br><b>2.</b> Le mât → <b>acier galvanisé</b>&nbsp;: solide face au vent, protégé de la rouille.
@@ -9927,7 +9916,7 @@ window.SmartCity?.addEventListener('restored',()=>{
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"lampadaire_2d.jpg":{"reperes":[[1,424,54],[2,94,133],[3,137,73],[4,298,99],[5,323,274],[6,424,240],[7,482,447],[8,694,354],[9,810,345],[10,716,255],[11,827,235],[12,340,353],[13,462,544]]},"lampadaire_3d.jpg":{"reperes":[[1,426,59],[2,70,188],[3,77,83],[4,261,92],[5,253,313],[6,391,243],[7,404,521],[8,575,474],[9,842,459],[10,583,294],[11,840,211],[12,396,388],[13,400,613]]},"lampadaire_3d_affiche.png":{"estompes":[6],"reperes":[[1,629,123],[2,1065,143],[3,956,169],[4,722,487],[5,750,745],[6,712,820]],"taille":[1600,1200]},"lampadaire_3d_affiche_etroite.png":{"estompes":[6],"reperes":[[1,308,30],[2,504,38],[3,454,50],[4,350,193],[5,362,309],[6,345,343]],"taille":[720,540]},"lampadaire_pieces.jpg":{"estompes":[6],"reperes":[[1,374,85],[2,586,95],[3,533,108],[4,420,262],[5,433,388],[6,415,424]]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"lampadaire_2d.jpg":{"reperes":[[1,424,54],[2,94,133],[3,137,73],[4,298,99],[5,323,274],[6,424,240],[7,482,447],[8,694,354],[9,810,345],[10,716,255],[11,827,235],[12,340,353],[13,462,544]]},"lampadaire_3d_affiche.png":{"estompes":[6],"reperes":[[1,629,123],[2,1065,143],[3,956,169],[4,722,487],[5,750,745],[6,712,820]],"taille":[1600,1200]},"lampadaire_3d_affiche_etroite.png":{"estompes":[6],"reperes":[[1,308,30],[2,504,38],[3,454,50],[4,350,193],[5,362,309],[6,345,343]],"taille":[720,540]},"lampadaire_fonctionnement.jpg":{"reperes":[[1,57,110],[4,228,264],[5,142,402],[6,566,525],[2,775,181],[3,614,254]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.
