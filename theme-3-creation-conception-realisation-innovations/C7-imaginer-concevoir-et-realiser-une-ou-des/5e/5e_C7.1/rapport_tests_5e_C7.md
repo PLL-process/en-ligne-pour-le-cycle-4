@@ -228,3 +228,11 @@ Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur 
 - **Déjà rouge avant la passe, même résultat : epingle, trois-lignes.** Ces contrôles ont été rejoués sur la page d'avant : même résultat, le tri n'y change rien.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 24/12/2026 (soir) — Le planning suit ses questions
+
+- Trois questions de « 1a — Suivre le planning du projet » étaient à plus d'un écran du planning (1 288 à 1 871 px au téléphone,
+  pour 605 visibles) : l'épinglé « 📌 Revoir le document » est posé (n°375). `controle_contexte_fenetre.mjs` : 0 candidate.
+- `tests_5e_C7.mjs` 92 / 92, n°311 34 / 34.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.

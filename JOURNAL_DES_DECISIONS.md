@@ -48761,3 +48761,36 @@ définitions à jour, lexique à jour, contrôles et bancs du lot rejoués, essa
 **Où on en est.** Dix-huit films réalistes en ligne. Les films en 2D restent sous les nouveaux.
 
 **Vérifié.** `tests_trois_appareils_3d.py` 26/26, dont 105/105 au banc commun ; `tests_animation_trois_principes.py` 75/75 ; `tests_5e_C1.1_chengdu.py` 46/46 ; `tests_regle_311_5e_C1.1.mjs` 34/34 ; quatre pages A4 imprimées, comme avant ; mode mission à 390 px. **Pas vérifié** : l'effet sur des élèves, Safari, un vrai téléphone, les postes du collège.
+
+### 24/12/2026 (soir) — Claude : les bancs disent vrai ; un générateur n'efface plus le travail d'un autre outil ; « IP » a deux sens (mode mission, QCM, `_outils/`)
+
+**La demande.** Pascal, 24/12, 17 h 27 : « Oui », à « voulez-vous que je reprenne le lot « tests et mode mission », que vous aviez suspendu quand il était presque prêt ? ». La session « mots en relief », en pause, avait laissé trois contrôles rouges de même nature : ils sont dans ce lot.
+
+**Ce que l'élève voit.**
+- **« IP » expliqué à contresens, sept pages.** Un élève qui touchait « IP » dans « les codes IP » d'un boîtier étanche lisait « Internet Protocol, l'adresse d'une machine sur le réseau ». La bulle dit maintenant « indice de protection d'un boîtier, contre la poussière et l'eau » : séquences 4e C2.1, 3e C3.1 et 4e C4.1, ateliers des exigences (3e) et du diagramme pieuvre (4e), synthèse professeur des exigences, TP du boîtier étanche. Le texte autour du mot choisit le sens, et le contrôle des sigles refuse désormais l'explication donnée dans l'autre sens (`controle_sigles_expliques.HOMONYMES`).
+- **3e C3.1, la règle des indices IP.** La page disait encore « chacun doit être au moins égal » : IP67 passait pour IP65. L'atelier avait été corrigé le 21/12, pas la séquence. Elle dit maintenant : « IP67 seul ne démontre pas la protection contre les jets ».
+- **4e C6.2, activité 1.** En mode mission, la grille redevient des étiquettes à poser. L'épinglé « 📌 Revoir le document » (n°375) s'était glissé entre la liste des réponses et la grille. Relevé sur les 60 séquences : 36 grilles, 35 jouées en étiquettes avant, 36 après.
+- **5e C7.1.** Trois questions sur le planning étaient à plus d'un écran de lui : elles ont l'épinglé.
+- **3e C7.8.** La carte « Comment réussir » passe de 44 à 36 mots : « Numérote tes messages : un trou dans les numéros montre un message perdu. »
+- **5e C2.1.** Deux titres sautaient un niveau pour un lecteur d'écran.
+- **Six sigles jamais expliqués** le sont (DHCP trois fois, TTL, DNS, USB). Les 418 pages : aucun sigle nu.
+
+**QCM : la bonne réponse ne se voit plus à sa longueur** (ordre des réponses et bonne réponse inchangés).
+
+| QCM | Avant | Après |
+|---|---|---|
+| 5e C1.5, « Un mot de passe partagé » | six personnes connaissent le même secret, ce qui augmente le risque de diffusion | connu de six personnes, il risque davantage d'être divulgué |
+| 5e C1.5, « Ce que le compte partagé ne distingue pas » | identifier à lui seul la personne qui a écrit | savoir laquelle des six personnes a écrit cette publication |
+| 5e C1.6, « Ce que les traces permettent d'établir » | le compte a servi, mais lui seul ne permet pas de désigner ni d'exclure un auteur | que ce compte a servi, sans dire lequel des six l'a utilisé |
+| 3e C7.3, « Impression et couches » (une mauvaise réponse) | non, la pièce imprimée debout est toujours la plus fragile | non, la pièce imprimée debout est toujours la plus fragile des deux |
+| 3e C7.7, « L'anisotropie de l'impression » | sa résistance dépend du sens des couches et de l'effort | sa résistance peut varier selon le sens des couches et de l'effort |
+
+**QCM 3e C7.7, le surplomb** (remarque de Sentinelle, 24/12, vérifiée contre la séquence). La question faisait de 45° une limite de toutes les imprimantes ; la séquence dit « dans ce profil ». Énoncé, exemple (0,45 mm de fil, 0,20 mm de décalage : 0,25 mm repose encore dessous, plus de la moitié), réponse au piège du refroidissement et phrase à retenir suivent la séquence. « Corriger le dessin » : la pente écarte encore l'eau, et la protection réelle se vérifie sur la pièce produite. Exports Éléa et parcours de révision régénérés.
+
+**Ce que les outils ne font plus.**
+- **Effacer en silence.** Relancés, trois générateurs retiraient des pages ce que d'autres outils y avaient posé depuis : la voix des consignes, les mots en relief, les démonstrations, les exercices de transfert (21 pages d'ateliers). `_outils/couches_posees.py` compare avant d'écrire : la page qui perdrait quelque chose n'est pas écrite, et l'outil dit quoi. `incrustations.py`, `build.py` (ateliers) et `generer_les_quatre_pages.py` (station) l'appellent. **Un nouveau générateur de pages élèves l'appelle aussi** (`_outils/METHODE.md`).
+- **Crier au loup.** `incrustations.py --verifier` disait 24 séquences « à mettre à jour ». Cinq l'étaient vraiment, noyées dans dix-neuf fausses alertes. Un bloc dont la source n'a pas bougé n'est plus réécrit ; les cinq retards sont corrigés, sortie 0.
+- **Se tromper de correction.** `questions.py` prenait « repli-correction », la vérification d'une version papier, pour la correction de l'activité : relancé, il y aurait posé les réponses.
+- **Tomber sur une machine chargée.** Trois bancs attendaient un délai fixe ; ils attendent maintenant l'état (courbe tracée, animation arrivée, instant du bilan lu dans la page).
+- **Jouer un geste d'hier.** Les bancs du mode mission suivent le geste de l'élève depuis les propositions en fondu (22/12) : la case d'abord, puis l'étiquette.
+

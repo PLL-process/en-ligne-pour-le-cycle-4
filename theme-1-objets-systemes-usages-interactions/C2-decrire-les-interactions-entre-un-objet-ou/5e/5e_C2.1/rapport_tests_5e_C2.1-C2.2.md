@@ -264,3 +264,11 @@ Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur 
   bancs du lot ; essai au doigt.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 24/12/2026 (soir) — Deux titres au bon niveau
+
+- Les deux ateliers incrustés (bête à cornes, diagramme pieuvre) passaient du niveau 2 au niveau 4 pour un lecteur d'écran.
+  Leurs titres suivent maintenant le générateur, et `incrustations.py --verifier` dit la page à jour.
+- `tests_5e_C2.1-C2.2_shenzhen.py` 158 / 158, n°311 34 / 34.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.

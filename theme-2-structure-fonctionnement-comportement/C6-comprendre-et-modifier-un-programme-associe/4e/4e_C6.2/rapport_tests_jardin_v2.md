@@ -30,3 +30,12 @@ Non testé (hors périmètre local) : le contenu de l'iframe Vittascience
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 (soir) — Activité 1 : la grille se rejoue en étiquettes
+
+- En mode mission, l'épinglé (n°375) s'était glissé entre les réponses et la grille, et la grille perdait ses étiquettes.
+  Corrigé dans `_outils/mode_mission/mission.js`, pour toutes les pages. Relevé : 36 grilles sur 36 (35 avant).
+- Le style du critère de réussite est sorti du moteur des ateliers, que son générateur réécrit ; l'affichage est le même.
+- `tests_4e_C6.2.mjs` 77 / 77, TP des algorigrammes 37 / 37, n°311 34 / 34.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.

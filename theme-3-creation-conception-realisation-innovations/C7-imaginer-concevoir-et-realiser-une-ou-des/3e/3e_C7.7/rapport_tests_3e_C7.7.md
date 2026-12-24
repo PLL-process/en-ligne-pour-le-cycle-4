@@ -249,3 +249,12 @@ Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur 
 - **Déjà rouge avant la passe, même résultat : tests_3e_C7.7_qcm.mjs.** Ces contrôles ont été rejoués sur la page d'avant : même résultat, le tri n'y change rien.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 24/12/2026 (soir) — Le QCM dit 45° « dans ce profil », comme la séquence
+
+- QCM, « Le surplomb à 45 degrés » : énoncé, exemple (0,45 mm de fil, décalage 0,20 mm, 0,25 mm d'appui), piège du
+  refroidissement et phrase à retenir. « Corriger le dessin » : la protection réelle se vérifie sur la pièce produite.
+  « L'anisotropie de l'impression » : la bonne réponse à la longueur des autres. Ordre et bonnes réponses inchangés.
+- `tests_3e_C7.7_qcm.mjs` : 35 / 35 (il était rouge). Séquence 82 / 82, n°311 34 / 34. Exports Éléa et parcours à jour.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
