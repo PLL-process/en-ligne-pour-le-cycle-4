@@ -2919,6 +2919,345 @@ body.ms details.epingle{display:none!important}
 }
 @media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
+<!-- relief v1 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
+<style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,Canvas) !important;background: var(--text,CanvasText) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,Canvas);color: var(--text,CanvasText);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,ButtonFace);color: var(--text,ButtonText);font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,ButtonFace);color: var(--text,ButtonText);font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,Field);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
+<script>
+/*! relief.js — les mots en relief (skill mots-en-relief). SOURCE UNIQUE : posée dans les pages par
+   poser_relief.py, entre deux marqueurs. Ne pas la modifier dans une page.
+
+   Ce que fait ce script, et rien d'autre :
+     1. une notion (data-relief="n" avec data-def) se touche ou s'ouvre au clavier : sa définition s'affiche près du mot ;
+     2. un emplacement [data-relief-legende] reçoit la légende des formes que la page emploie ;
+     3. une zone [data-relief-cache] reçoit le bouton « Cacher les mots à retenir » (les notions deviennent des trous
+        que l'élève retrouve, puis touche pour vérifier).
+   Sans ce script, la page reste entière : les formes sont posées par la feuille de style seule.
+   Aucun réseau, aucun stockage, aucune dépendance ; fonctionne hors ligne et en file://. */
+(function () {
+  "use strict";
+  if (window.Relief) return;
+
+  var doc = document;
+  var NOTION = '[data-relief="n"]';
+  var NOTION_DEFINIE = '[data-relief="n"][data-def]';
+  var COMMANDES = "a[href],button,label,summary,select,option,textarea,input";
+  var LEGENDE = [
+    ["n", "mot à retenir", "touche-le : sa définition s’ouvre"],
+    ["l", "donc", "un mot qui relie deux idées"],
+    ["v", "n’est pas", "attention, piège"],
+    ["c", "Compare", "ce que tu dois faire"]
+  ];
+  var fiche = null, parties = null, ouvertPar = null, popover = false, audio = null, attente = 0;
+
+  function zoneEteinte(el) {
+    var z = el.closest("[data-relief-zone]");
+    return !!z && z.getAttribute("data-relief-zone") === "aucun";
+  }
+  function dansUneCommande(el) {
+    var c = el.parentElement && el.parentElement.closest(COMMANDES);
+    return !!c;
+  }
+  function estNatif(el) {
+    return el.tagName === "A" || el.tagName === "BUTTON";
+  }
+  function rendreTouchable(el) {
+    if (el.hasAttribute("data-relief-pret")) return;
+    el.setAttribute("data-relief-pret", "");
+    if (estNatif(el)) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+  }
+
+  /* ---------- 1. La définition au toucher ---------- */
+
+  function preparer(racine) {
+    var liste = racine.querySelectorAll ? racine.querySelectorAll(NOTION_DEFINIE) : [];
+    for (var i = 0; i < liste.length; i++) {
+      var el = liste[i];
+      if (el.hasAttribute("data-relief-pret") || zoneEteinte(el) || dansUneCommande(el)) continue;
+      rendreTouchable(el);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function creer(nom, classe, texte) {
+    var el = doc.createElement(nom);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    return el;
+  }
+
+  function creerFiche() {
+    fiche = creer("div", "relief-fiche");
+    fiche.id = "relief-fiche";
+    fiche.setAttribute("role", "dialog");
+    fiche.setAttribute("tabindex", "-1");
+    parties = {
+      mot: creer("strong", "relief-fiche-mot"),
+      def: creer("p", "relief-fiche-def"),
+      ex: creer("p", "relief-fiche-ex"),
+      ecouter: creer("button", "relief-fiche-ecouter", "🔊 Écouter"),
+      fermer: creer("button", "relief-fiche-fermer", "✕")
+    };
+    parties.ecouter.type = "button";
+    parties.fermer.type = "button";
+    parties.fermer.setAttribute("aria-label", "Fermer la définition");
+    fiche.appendChild(parties.mot);
+    fiche.appendChild(parties.def);
+    fiche.appendChild(parties.ex);
+    fiche.appendChild(parties.ecouter);
+    fiche.appendChild(parties.fermer);
+    /* popover « manual » : la fiche passe au-dessus des barres fixes (mode mission), et c'est ce script qui décide
+       quand elle se ferme — un second toucher sur le même mot la referme au lieu de la rouvrir. */
+    popover = typeof fiche.showPopover === "function";
+    if (popover) fiche.setAttribute("popover", "manual");
+    parties.ecouter.addEventListener("click", ecouter);
+  }
+
+  function remplir(el) {
+    var mot = el.getAttribute("data-terme") || el.textContent.replace(/\s+/g, " ").trim();
+    var ex = el.getAttribute("data-ex");
+    var son = el.getAttribute("data-audio");
+    parties.mot.textContent = mot;
+    parties.def.textContent = el.getAttribute("data-def");
+    parties.ex.textContent = "";
+    parties.ex.hidden = !ex;
+    if (ex) {
+      parties.ex.appendChild(creer("b", "", "Exemple : "));
+      parties.ex.appendChild(doc.createTextNode(ex));
+    }
+    parties.ecouter.hidden = !son;
+    parties.ecouter.setAttribute("data-src", son || "");
+    fiche.setAttribute("aria-label", "Définition : " + mot);
+  }
+
+  function ecouter() {
+    var src = parties.ecouter.getAttribute("data-src");
+    if (!src) return;
+    if (audio) { audio.pause(); audio = null; }
+    try {
+      audio = new Audio(src);
+      audio.addEventListener("error", function () { parties.ecouter.hidden = true; });
+      var lecture = audio.play();
+      if (lecture && lecture.catch) lecture.catch(function () { parties.ecouter.hidden = true; });
+    } catch (e) { parties.ecouter.hidden = true; }
+  }
+
+  function placer() {
+    attente = 0;
+    if (!ouvertPar || !fiche) return;
+    var r = ouvertPar.getBoundingClientRect();
+    var largeur = doc.documentElement.clientWidth, hauteur = window.innerHeight, marge = 8;
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > hauteur) { fermer(false); return; }
+    var fw = fiche.offsetWidth, fh = fiche.offsetHeight;
+    var x = Math.max(marge, Math.min(r.left, largeur - fw - marge));
+    var dessous = r.bottom + marge, dessus = r.top - fh - marge;
+    var y = (dessous + fh <= hauteur - marge || dessus < marge) ? dessous : dessus;
+    y = Math.max(marge, Math.min(y, hauteur - fh - marge));
+    fiche.style.left = Math.round(x) + "px";
+    fiche.style.top = Math.round(y) + "px";
+  }
+  function replacer() {
+    if (ouvertPar && !attente) attente = window.requestAnimationFrame(placer);
+  }
+
+  function ouvrir(el, auClavier) {
+    if (!fiche) creerFiche();
+    if (ouvertPar) fermer(false);
+    remplir(el);
+    /* dans un <dialog> ouvert en modal, le reste de la page est inerte : la fiche loge dans le dialogue */
+    var hote = el.closest("dialog[open]") || doc.body;
+    if (fiche.parentNode !== hote) hote.appendChild(fiche);
+    ouvertPar = el;
+    el.setAttribute("aria-expanded", "true");
+    el.setAttribute("aria-controls", fiche.id);
+    fiche.classList.add("relief-ouverte");
+    if (popover) {
+      try { fiche.showPopover(); } catch (e) { popover = false; fiche.removeAttribute("popover"); }
+    }
+    placer();
+    if (auClavier) fiche.focus({ preventScroll: true });
+  }
+
+  function fermer(rendreLeFocus) {
+    if (!ouvertPar) return;
+    var el = ouvertPar;
+    ouvertPar = null;
+    el.setAttribute("aria-expanded", "false");
+    if (audio) { audio.pause(); audio = null; }
+    fiche.classList.remove("relief-ouverte");
+    if (popover) { try { fiche.hidePopover(); } catch (e) { /* déjà fermée */ } }
+    if (rendreLeFocus && el.focus) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- 2. La légende ---------- */
+
+  function poserLegendes(racine) {
+    var places = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-legende]:not([data-relief-pret])") : [];
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      place.setAttribute("data-relief-pret", "");
+      var volet = creer("details", "relief-legende");
+      if (place.getAttribute("data-relief-legende") === "ouverte") volet.open = true;
+      volet.appendChild(creer("summary", "", "🔎 Les mots en relief"));
+      var liste = creer("ul");
+      for (var j = 0; j < LEGENDE.length; j++) {
+        var code = LEGENDE[j][0];
+        if (!doc.querySelector('[data-relief="' + code + '"]')) continue;
+        var ligne = creer("li");
+        var exemple = creer("span", "", LEGENDE[j][1]);
+        exemple.setAttribute("data-relief", code);
+        ligne.appendChild(exemple);
+        ligne.appendChild(creer("span", "", LEGENDE[j][2]));
+        liste.appendChild(ligne);
+      }
+      if (!liste.children.length) continue;
+      volet.appendChild(liste);
+      place.appendChild(volet);
+    }
+  }
+
+  /* ---------- 3. Les mots cachés ---------- */
+
+  function notionsDe(zone) {
+    return zone.querySelectorAll(NOTION);
+  }
+  function estCachee(el) {
+    return !!el.closest(".relief-masque") && !el.classList.contains("relief-revele");
+  }
+  function compter(zone) {
+    var mots = notionsDe(zone), trouves = 0;
+    for (var i = 0; i < mots.length; i++) if (mots[i].classList.contains("relief-revele")) trouves++;
+    var compte = zone.reliefBarre.querySelector(".relief-cache-compte");
+    if (!zone.classList.contains("relief-masque")) compte.textContent = "";
+    else if (trouves === mots.length) compte.textContent = "Tous les mots sont retrouvés : " + trouves + " sur " + mots.length + ".";
+    else compte.textContent = trouves + (trouves > 1 ? " mots retrouvés" : " mot retrouvé") + " sur " + mots.length;
+  }
+  function liberer(el) {
+    el.removeAttribute("aria-label");
+    if (el.hasAttribute("data-relief-prete")) {
+      el.removeAttribute("data-relief-prete");
+      el.removeAttribute("data-relief-pret");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("role");
+      if (el.hasAttribute("data-def") && el.parentNode) preparer(el.parentNode);
+    }
+  }
+  function basculer(zone) {
+    var cacher = !zone.classList.contains("relief-masque");
+    var mots = notionsDe(zone), barre = zone.reliefBarre;
+    if (ouvertPar) fermer(false);
+    zone.classList.toggle("relief-masque", cacher);
+    for (var i = 0; i < mots.length; i++) {
+      var el = mots[i];
+      el.classList.remove("relief-revele");
+      if (cacher) {
+        if (!el.hasAttribute("data-relief-pret") && !dansUneCommande(el)) {
+          rendreTouchable(el);
+          el.setAttribute("data-relief-prete", "");
+        }
+        el.setAttribute("aria-label", "mot caché");
+      } else liberer(el);
+    }
+    var bouton = barre.querySelector(".relief-cache-bouton");
+    bouton.textContent = cacher ? "👁 Montrer tous les mots" : "🙈 Cacher les mots à retenir";
+    bouton.setAttribute("aria-pressed", cacher ? "true" : "false");
+    barre.querySelector(".relief-cache-aide").hidden = !cacher;
+    compter(zone);
+  }
+  function reveler(el) {
+    var zone = el.closest(".relief-masque");
+    el.classList.add("relief-revele");
+    liberer(el);
+    if (zone && zone.reliefBarre) compter(zone);
+  }
+  function poserCaches(racine) {
+    var zones = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-cache]:not([data-relief-pret])") : [];
+    for (var i = 0; i < zones.length; i++) {
+      var zone = zones[i];
+      if (!notionsDe(zone).length || zoneEteinte(zone) || !zone.parentNode) continue;
+      zone.setAttribute("data-relief-pret", "");
+      var barre = creer("div", "relief-cache-barre");
+      var bouton = creer("button", "relief-cache-bouton", "🙈 Cacher les mots à retenir");
+      bouton.type = "button";
+      bouton.setAttribute("aria-pressed", "false");
+      var compte = creer("span", "relief-cache-compte");
+      compte.setAttribute("aria-live", "polite");
+      var aide = creer("p", "relief-cache-aide",
+        "Retrouve chaque mot dans ta tête, ou écris-le sur une feuille de brouillon. Puis touche le trou pour vérifier.");
+      aide.hidden = true;
+      barre.appendChild(bouton);
+      barre.appendChild(compte);
+      barre.appendChild(aide);
+      zone.parentNode.insertBefore(barre, zone);
+      zone.reliefBarre = barre;
+      bouton.addEventListener("click", basculer.bind(null, zone));
+    }
+  }
+
+  /* ---------- Écoutes : une seule de chaque, pour toute la page (un écran recopié par le mode mission marche aussi) ---------- */
+
+  doc.addEventListener("click", function (e) {
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    var notion = cible.closest(NOTION);
+    if (notion && estCachee(notion)) { e.preventDefault(); reveler(notion); return; }
+    if (fiche && fiche.contains(cible)) {
+      if (cible.closest(".relief-fiche-fermer")) fermer(true);
+      return;
+    }
+    if (notion && notion.hasAttribute("data-def") && notion.hasAttribute("data-relief-pret") && !zoneEteinte(notion)) {
+      e.preventDefault(); /* un lien vers le lexique reste le repli sans script ; avec le script, la fiche suffit */
+      if (ouvertPar === notion) fermer(false); else ouvrir(notion, false);
+      return;
+    }
+    if (ouvertPar) fermer(false);
+  });
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ouvertPar) { fermer(true); return; }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var cible = e.target;
+    if (!cible || !cible.matches || !cible.matches(NOTION) || estNatif(cible)) return;
+    if (estCachee(cible)) { e.preventDefault(); reveler(cible); return; }
+    if (!cible.hasAttribute("data-def") || !cible.hasAttribute("data-relief-pret")) return;
+    e.preventDefault();
+    if (ouvertPar === cible) fermer(true); else ouvrir(cible, true);
+  });
+
+  window.addEventListener("scroll", replacer, true);
+  window.addEventListener("resize", replacer);
+
+  function appliquer(racine) {
+    racine = racine || doc;
+    preparer(racine);
+    poserLegendes(racine);
+    poserCaches(racine);
+  }
+
+  function demarrer() {
+    appliquer(doc);
+    /* ce qu'un autre script ajoute plus tard (écran de mission recopié, correction dépliée) est préparé à son tour */
+    if (window.MutationObserver && doc.body) {
+      new MutationObserver(function (lots) {
+        for (var i = 0; i < lots.length; i++) {
+          var ajouts = lots[i].addedNodes;
+          for (var j = 0; j < ajouts.length; j++) {
+            var noeud = ajouts[j];
+            if (noeud.nodeType !== 1 || noeud === fiche || (fiche && fiche.contains(noeud))) continue;
+            if (noeud.matches && noeud.matches(NOTION_DEFINIE)) preparer(noeud.parentNode || doc);
+            appliquer(noeud);
+          }
+        }
+      }).observe(doc.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.Relief = { version: "1", appliquer: appliquer, fermer: function () { fermer(false); } };
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+})();
+</script>
+<!-- relief : fin -->
 </head>
 <body>
 <style id="navharm-css">
@@ -3015,17 +3354,18 @@ body.ms details.epingle{display:none!important}
     figure.geste-capture img{border-color:#999}}
 </style>
 
-<p class="saved-note">Tes réponses sont enregistrées <b>dans ce navigateur uniquement</b>&nbsp;: rien
+<p class="saved-note">Tes réponses sont enregistrées dans ce navigateur uniquement&nbsp;: rien
 n'est envoyé, personne d'autre ne les voit. <br>Le <b>mode essentiel</b> masque les
 corrections et les compléments si la page te paraît chargée.</p>
 <p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Tout effacer&nbsp;».</p>
+<div data-relief-legende></div>
 
 <section class="card">
   <h2>🌏 La situation&nbsp;: trois véhicules, et personne pour décider</h2>
   <p>Un centre logistique (l'entrepôt d'où partent les colis) de Shanghai livre chaque matin de petits colis à une trentaine
   d'établissements scolaires. <br>Aujourd'hui, tout part en camionnette thermique (à moteur essence ou diesel).</p>
   <p>La municipalité impose un changement pour l'an prochain. <br>Le responsable du centre a reçu
-  <b>trois propositions</b>&nbsp;: un vélo-cargo à assistance électrique (un vélo avec un grand caisson, aidé par un moteur électrique), une fourgonnette électrique
+  trois propositions&nbsp;: un vélo-cargo à assistance électrique (un vélo avec un grand caisson, aidé par un moteur électrique), une fourgonnette électrique
   compacte, et un robot de livraison.</p>
   <p>Il n'arrive pas à choisir. Chaque vendeur affirme que sa solution est la meilleure — et chacun a
   raison, sur le critère qui l'arrange.</p>
@@ -3043,13 +3383,13 @@ corrections et les compléments si la page te paraît chargée.</p>
 <section class="card">
   <h2>❓ Problématique</h2>
   <p style="font-size:1.05em;color:var(--warn)">Comment caractériser, tester et comparer plusieurs
-  solutions techniques pour choisir celle qui répond le mieux au besoin — sur tout son cycle de vie,
+  solutions techniques pour choisir celle qui répond le mieux au <b data-relief="n" data-def="Ce qui manque à quelqu&#x27;un, ou ce qui lui est nécessaire. C&#x27;est le point de départ de tout objet technique : on fabrique ou on choisit un objet parce que quelqu&#x27;un en a besoin.">besoin</b> — sur tout son <b data-relief="n" data-def="Les étapes d&#x27;un objet, de l&#x27;extraction à la fin de vie.">cycle de vie</b>,
   et pas seulement le jour de l'achat&nbsp;?</p>
 </section>
 
 <section class="card">
   <h2>💭 Ton hypothèse de départ</h2>
-  <p>Avant toute activité, réponds avec tes idées actuelles. Tu y reviendras au bilan&nbsp;: avoir
+  <p>Avant toute activité, <b data-relief="c">réponds</b> avec tes idées actuelles. Tu y reviendras au bilan&nbsp;: avoir
   changé d'avis, c'est avoir appris.</p>
   <div class="assoc">
     <label for="hyp1">D'après toi, laquelle des trois solutions faut-il choisir, et sur quoi te
@@ -3058,7 +3398,7 @@ corrections et les compléments si la page te paraît chargée.</p>
   </div>
   <details class="etayage">
     <summary>🪜 Version étayée — des phrases à compléter</summary>
-    <p>Le niveau attendu est <b>exactement le même</b>&nbsp;: ces débuts de phrases retirent
+    <p>Le niveau attendu est exactement le même&nbsp;: ces débuts de phrases retirent
     l'obstacle de la rédaction, pas l'exigence.</p>
     <ul>
       <li>«&nbsp;Je choisirais plutôt ____, parce que ____.&nbsp;»</li>
@@ -3088,24 +3428,24 @@ corrections et les compléments si la page te paraît chargée.</p>
 
 <section class="card">
   <h2>🎫 Billet d'entrée — je vérifie mes outils (5 min, <b>sans note</b>)</h2>
-  <p>Trois questions sur ce que tu sais déjà. <b>Aucune note</b>&nbsp;: c'est un aiguillage, pas une
+  <p>Trois questions sur ce que tu sais déjà. Aucune note&nbsp;: c'est un aiguillage, pas une
   épreuve. <br>Si l'une résiste, la capsule juste en dessous te remet en selle en trois minutes.</p>
   <fieldset class="qcm-groupe" id="be_1">
-  <legend>Qu'est-ce qu'un <b>matériau</b>&nbsp;?</legend>
+  <legend>Qu'est-ce qu'un matériau&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="be_1" id="be_1__2" value="la forme donnée à l'objet par la machine" data-pourquoi="La forme vient de la fabrication : le matériau, c'est la matière."><label for="be_1__2">la forme donnée à l'objet par la machine</label></div>
   <div class="qcm-option"><input type="radio" name="be_1" id="be_1__3" value="l'énergie qui fait fonctionner l'objet" data-pourquoi="L'énergie fait fonctionner l'objet : elle n'est pas la matière dont il est fait."><label for="be_1__3">l'énergie qui fait fonctionner l'objet</label></div>
   <div class="qcm-option"><input type="radio" name="be_1" id="be_1__4" value="le prix de vente de l'objet" data-pourquoi="Le prix ne dit pas de quoi l'objet est fait."><label for="be_1__4">le prix de vente de l'objet</label></div>
   <div class="qcm-option"><input type="radio" name="be_1" id="be_1__1" value="la matière dont l&#x27;objet est fait"><label for="be_1__1">la matière dont l'objet est fait</label></div>
 </fieldset>
   <fieldset class="qcm-groupe" id="be_2">
-  <legend>Qu'est-ce que la <b>source d'énergie</b> d'un objet technique&nbsp;?</legend>
+  <legend>Qu'est-ce que la source d'énergie d'un objet technique&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="be_2" id="be_2__1" value="ce qui lui fournit son énergie"><label for="be_2__1">ce qui lui fournit son énergie</label></div>
   <div class="qcm-option"><input type="radio" name="be_2" id="be_2__2" value="ce qu'il produit à la fin de son fonctionnement" data-pourquoi="Ce qu'il produit à la fin, c'est un effet, pas ce qui le fait fonctionner."><label for="be_2__2">ce qu'il produit à la fin de son fonctionnement</label></div>
   <div class="qcm-option"><input type="radio" name="be_2" id="be_2__4" value="le nombre de personnes qu'il transporte" data-pourquoi="Le nombre de passagers ne fournit aucune énergie."><label for="be_2__4">le nombre de personnes qu'il transporte</label></div>
   <div class="qcm-option"><input type="radio" name="be_2" id="be_2__3" value="la couleur de sa carrosserie" data-pourquoi="La couleur ne fournit aucune énergie."><label for="be_2__3">la couleur de sa carrosserie</label></div>
 </fieldset>
   <fieldset class="qcm-groupe" id="be_3">
-  <legend>À quoi sert un <b>capteur</b>&nbsp;?</legend>
+  <legend>À quoi sert un capteur&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="be_3" id="be_3__1" value="renseigner le système sur son environnement"><label for="be_3__1">renseigner le système sur son environnement</label></div>
   <div class="qcm-option"><input type="radio" name="be_3" id="be_3__2" value="agir sur le monde extérieur : pousser, chauffer, éclairer" data-pourquoi="Agir sur le monde, c'est le rôle d'un actionneur."><label for="be_3__2">agir sur le monde extérieur : pousser, chauffer, éclairer</label></div>
   <div class="qcm-option"><input type="radio" name="be_3" id="be_3__4" value="fabriquer les pièces de l'objet" data-pourquoi="Fabriquer des pièces, c'est le travail d'une machine-outil."><label for="be_3__4">fabriquer les pièces de l'objet</label></div>
@@ -3116,19 +3456,19 @@ corrections et les compléments si la page te paraît chargée.</p>
   <details class="correction correction-billet">
   <summary>✅ Correction complète du billet — ouvre-la après avoir vérifié</summary>
   <ol class="corr-billet">
-    <li><b>Qu'est-ce qu'un <b>matériau</b> ?</b>
+    <li><b>Qu'est-ce qu'un matériau ?</b>
     <br>✅ <b>la matière dont l'objet est fait</b>
     <br>Pourquoi&nbsp;: On peut le toucher&nbsp;: bois, acier, verre. La forme et la fonction viennent ensuite.
     <br>✘ «&nbsp;la forme donnée à l'objet par la machine&nbsp;»&nbsp;: La forme vient de la fabrication : le matériau, c'est la matière.
     <br>✘ «&nbsp;l'énergie qui fait fonctionner l'objet&nbsp;»&nbsp;: L'énergie fait fonctionner l'objet : elle n'est pas la matière dont il est fait.
     <br>✘ «&nbsp;le prix de vente de l'objet&nbsp;»&nbsp;: Le prix ne dit pas de quoi l'objet est fait.</li>
-    <li><b>Qu'est-ce que la <b>source d'énergie</b> d'un objet technique ?</b>
+    <li><b>Qu'est-ce que la source d'énergie d'un objet technique ?</b>
     <br>✅ <b>ce qui lui fournit son énergie</b>
     <br>Pourquoi&nbsp;: Sans elle, l'objet s'arrête&nbsp;: une batterie vide, une prise débranchée. C'est de là que part toute l'énergie.
     <br>✘ «&nbsp;ce qu'il produit à la fin de son fonctionnement&nbsp;»&nbsp;: Ce qu'il produit à la fin, c'est un effet, pas ce qui le fait fonctionner.
     <br>✘ «&nbsp;le nombre de personnes qu'il transporte&nbsp;»&nbsp;: Le nombre de passagers ne fournit aucune énergie.
     <br>✘ «&nbsp;la couleur de sa carrosserie&nbsp;»&nbsp;: La couleur ne fournit aucune énergie.</li>
-    <li><b>À quoi sert un <b>capteur</b> ?</b>
+    <li><b>À quoi sert un capteur ?</b>
     <br>✅ <b>renseigner le système sur son environnement</b>
     <br>Pourquoi&nbsp;: La carte ne voit ni la lumière ni la pluie. Le capteur mesure, puis lui envoie une valeur qu'elle peut lire.
     <br>✘ «&nbsp;agir sur le monde extérieur : pousser, chauffer, éclairer&nbsp;»&nbsp;: Agir sur le monde, c'est le rôle d'un actionneur.
@@ -3137,13 +3477,13 @@ corrections et les compléments si la page te paraît chargée.</p>
   </ol>
 </details>
   <details class="aide" id="capsule"><summary>🎒 Je révise en 3 minutes</summary>
-    <p>Un <b>matériau</b> est la matière dont l'objet est fait&nbsp;: acier, aluminium, polymère,
-    bois. On le choisit pour ses <b>propriétés</b> — résistance, masse, tenue à l'eau, coût.</p>
-    <p>Une <b>source d'énergie</b> est ce qui alimente l'objet&nbsp;: une batterie, un panneau
-    solaire, le muscle. La <b>forme</b> d'énergie, elle, dit sous quel aspect elle circule&nbsp;:
+    <p>Un <b data-relief="n" data-def="Un matériau = une matière, choisie pour des propriétés.">matériau</b> est la matière dont l'objet est fait&nbsp;: acier, aluminium, polymère,
+    bois. On le choisit pour ses propriétés — résistance, masse, tenue à l'eau, coût.</p>
+    <p>Une <b data-relief="n" data-def="D&#x27;où vient l&#x27;énergie." data-ex="une batterie, un panneau solaire.">source d'énergie</b> est ce qui alimente l'objet&nbsp;: une batterie, un panneau
+    solaire, le muscle. La <b data-relief="n" data-def="L&#x27;aspect sous lequel l&#x27;énergie circule." data-ex="électrique, cinétique (celle du mouvement).">forme d'énergie</b>, elle, dit sous quel aspect elle circule&nbsp;:
     électrique, cinétique (celle du mouvement&nbsp;; on dit aussi mécanique), thermique.</p>
-    <p>Un <b>capteur informe</b> (il mesure et transmet une information)&nbsp;; un <b>actionneur
-    agit</b> (moteur, lampe, pompe). Entre les deux, un calculateur décide.</p>
+    <p>Un capteur informe (il mesure et transmet une information)&nbsp;; un actionneur
+    agit (moteur, lampe, pompe). Entre les deux, un calculateur décide.</p>
   </details>
 </section>
 
@@ -3176,7 +3516,7 @@ corrections et les compléments si la page te paraît chargée.</p>
   <div class="qcm-option"><input type="radio" name="a1_1" id="a1_1__4" value="il est transparent, ce qui allège visuellement le véhicule" data-pourquoi="L'aluminium n'est pas transparent."><label for="a1_1__4">il est transparent, ce qui allège visuellement le véhicule</label></div>
 </fieldset>
   <fieldset class="qcm-groupe" id="a1_2">
-  <legend>Le robot S3 ajoute des <b>polymères</b> que les deux autres n'ont pas. Quelle est l'explication la plus probable&nbsp;?</legend>
+  <legend>Le robot S3 ajoute des <b data-relief="n" data-def="Une matière de la famille des plastiques." data-terme="polymère">polymères</b> que les deux autres n'ont pas. Quelle est l'explication la plus probable&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="a1_2" id="a1_2__3" value="c'est le seul matériau qui conduit l'électricité" data-pourquoi="Les polymères ne conduisent pas l'électricité."><label for="a1_2__3">c'est le seul matériau qui conduit l'électricité</label></div>
   <div class="qcm-option"><input type="radio" name="a1_2" id="a1_2__4" value="ils permettent de transporter des charges bien plus lourdes" data-pourquoi="Les polymères n'augmentent pas la charge transportée."><label for="a1_2__4">ils permettent de transporter des charges bien plus lourdes</label></div>
   <div class="qcm-option"><input type="radio" name="a1_2" id="a1_2__1" value="des carrosseries légères et isolantes autour des capteurs"><label for="a1_2__1">des carrosseries légères et isolantes autour des capteurs</label></div>
@@ -3185,21 +3525,21 @@ corrections et les compléments si la page te paraît chargée.</p>
 
   <h4 aria-level="3">b) L'énergie&nbsp;: source et forme</h4>
   <fieldset class="qcm-groupe" id="a1_3">
-  <legend>Pour les trois solutions, quelle est la <b>source</b> d'énergie&nbsp;?</legend>
+  <legend>Pour les trois solutions, quelle est la <b data-relief="n" data-ex="" data-def="D&#x27;où vient l&#x27;énergie.">source d'énergie</b>&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="a1_3" id="a1_3__4" value="elle est différente pour chacune" data-pourquoi="Relis le tableau : les trois ont la même source."><label for="a1_3__4">elle est différente pour chacune</label></div>
   <div class="qcm-option"><input type="radio" name="a1_3" id="a1_3__3" value="le carburant" data-pourquoi="Aucune des trois ne roule au carburant."><label for="a1_3__3">le carburant</label></div>
   <div class="qcm-option"><input type="radio" name="a1_3" id="a1_3__1" value="une batterie rechargeable"><label for="a1_3__1">une batterie rechargeable</label></div>
   <div class="qcm-option"><input type="radio" name="a1_3" id="a1_3__2" value="le vent" data-pourquoi="Aucune des trois n'est poussée par le vent."><label for="a1_3__2">le vent</label></div>
 </fieldset>
   <fieldset class="qcm-groupe" id="a1_4">
-  <legend>Sous quelle <b>forme</b> la batterie envoie-t-elle l'énergie au moteur&nbsp;?</legend>
+  <legend>Sous quelle <b data-relief="n" data-terme="forme d'énergie" data-ex="" data-def="L&#x27;aspect sous lequel l&#x27;énergie circule.">forme</b> la batterie envoie-t-elle l'énergie au moteur&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="a1_4" id="a1_4__2" value="thermique" data-pourquoi="La batterie chauffe un peu, mais c'est une perte : ce n'est pas ce qu'elle envoie au moteur."><label for="a1_4__2">thermique</label></div>
   <div class="qcm-option"><input type="radio" name="a1_4" id="a1_4__3" value="lumineuse" data-pourquoi="Aucune lumière ne va de la batterie au moteur."><label for="a1_4__3">lumineuse</label></div>
   <div class="qcm-option"><input type="radio" name="a1_4" id="a1_4__4" value="chimique" data-pourquoi="L'énergie chimique est stockée dans la batterie ; regarde sous quelle forme elle en sort pour aller au moteur."><label for="a1_4__4">chimique</label></div>
   <div class="qcm-option"><input type="radio" name="a1_4" id="a1_4__1" value="électrique"><label for="a1_4__1">électrique</label></div>
 </fieldset>
-  <p>Tu viens de répondre sur la source et la forme. Regarde maintenant l'énergie voyager dans le
-  vélo-cargo S1, scène par scène, et fais ta prédiction <b>avant</b> la scène 5.</p>
+  <p>Tu viens de répondre sur la source et la forme. <b data-relief="c">Regarde</b> maintenant l'énergie voyager dans le
+  vélo-cargo S1, scène par scène, et fais ta prédiction avant la scène 5.</p>
   <!-- Pilote « dessin animé par scènes » (25/09/2026), sur le modèle de #herschel-pas-a-pas
        (3e_C1.1, #429). Storyboard validé par Pascal, mot pour mot : voir JOURNAL_DES_DECISIONS.md.
        Dessin original du dépôt (aucune marque, aucun modèle réel), isométrique, écrit par
@@ -3247,7 +3587,7 @@ corrections et les compléments si la page te paraît chargée.</p>
         <label for="a1_pred_moteur"><b>Ma prédiction</b> (facultatif)&nbsp;: quelle forme d'énergie sort du moteur&nbsp;?</label>
         <textarea id="a1_pred_moteur" style="min-height:60px"></textarea>
         <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
-          <p>Le niveau attendu est <b>exactement le même</b>&nbsp;: on retire l'obstacle de la rédaction,
+          <p>Le niveau attendu est exactement le même&nbsp;: on retire l'obstacle de la rédaction,
           pas l'exigence.</p>
           <ul>
             <li>«&nbsp;À la sortie du moteur, je pense que l'énergie est ____.&nbsp;»</li>
@@ -3323,7 +3663,7 @@ corrections et les compléments si la page te paraît chargée.</p>
 <!-- film-3d v1 : fin -->
 <details class="o3d-volet" id="vc3dVolet">
     <summary>🔄 Le vélo-cargo S1 en 3D — retrouve les pièces sur l'objet</summary>
-    <p>Fais tourner le vélo-cargo S1. Retrouve sur l'objet les quatre pièces numérotées, puis suis le câble
+    <p>Fais tourner le vélo-cargo S1. <b data-relief="c">Retrouve</b> sur l'objet les quatre pièces numérotées, puis suis le câble
     orange, de la batterie jusqu'au moteur.</p>
     <figure class="o3d" id="vc3d" data-o3d-moteur="../../../../_ressources-communes/objet3d/objet3d.js"
      data-o3d-modele="Images/velo_cargo_3d_modele.js" data-o3d-global="MODELE_VELO_CARGO" data-o3d-aide="vc3dAide"
@@ -3355,14 +3695,14 @@ corrections et les compléments si la page te paraît chargée.</p>
 
   <h4 aria-level="3">c) Le traitement de l'information</h4>
   <fieldset class="qcm-groupe" id="a1_6">
-  <legend>Classe les trois solutions de la <b>moins</b> à la <b>plus</b> traitante en information&nbsp;:</legend>
+  <legend><b data-relief="c">Classe</b> les trois solutions de la moins à la plus traitante en information&nbsp;:</legend>
   <div class="qcm-option"><input type="radio" name="a1_6" id="a1_6__2" value="S3 → S2 → S1" data-pourquoi="S3 a le plus de capteurs et de calculs : il n'est pas le moins traitant."><label for="a1_6__2">S3 → S2 → S1</label></div>
   <div class="qcm-option"><input type="radio" name="a1_6" id="a1_6__3" value="S2 → S1 → S3" data-pourquoi="Compare ce que chaque solution embarque pour traiter l'information."><label for="a1_6__3">S2 → S1 → S3</label></div>
   <div class="qcm-option"><input type="radio" name="a1_6" id="a1_6__4" value="elles traitent toutes exactement la même chose" data-pourquoi="Relis la colonne « information » : elles ne traitent pas la même chose."><label for="a1_6__4">elles traitent toutes exactement la même chose</label></div>
   <div class="qcm-option"><input type="radio" name="a1_6" id="a1_6__1" value="S1 → S2 → S3"><label for="a1_6__1">S1 → S2 → S3</label></div>
 </fieldset>
   <fieldset class="qcm-groupe" id="a1_7">
-  <legend>Le robot S3 exige une <b>supervision humaine</b>. Qu'est-ce que cela signifie&nbsp;?</legend>
+  <legend>Le robot S3 exige une supervision humaine. Qu'est-ce que cela signifie&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="a1_7" id="a1_7__1" value="une personne suit son trajet et peut reprendre la main"><label for="a1_7__1">une personne suit son trajet et peut reprendre la main</label></div>
   <div class="qcm-option"><input type="radio" name="a1_7" id="a1_7__4" value="il ne peut rouler que la nuit" data-pourquoi="Rien ne limite le robot à la nuit."><label for="a1_7__4">il ne peut rouler que la nuit</label></div>
   <div class="qcm-option"><input type="radio" name="a1_7" id="a1_7__2" value="il fonctionne totalement seul, sans aucune personne autour" data-pourquoi="Une supervision humaine veut dire qu'une personne le surveille."><label for="a1_7__2">il fonctionne totalement seul, sans aucune personne autour</label></div>
@@ -3370,14 +3710,14 @@ corrections et les compléments si la page te paraît chargée.</p>
 </fieldset>
 
   <details class="aide aide1"><summary>💡 Aide de niveau 1</summary>
-    <p>Pour l'énergie, distingue bien deux questions&nbsp;: <b>d'où elle vient</b> (la source) et
-    <b>sous quelle forme elle circule</b> (électrique, cinétique…). <br>Les trois véhicules partagent la
+    <p>Pour l'énergie, <b data-relief="c">distingue</b> bien deux questions&nbsp;: d'où elle vient (la source) et
+    sous quelle forme elle circule (électrique, cinétique…). <br>Les trois véhicules partagent la
     même réponse à la première question.</p></details>
   <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary>
-    <p>Pour la consommation&nbsp;: compare les masses avant de chercher ailleurs. <br>48 kg, 95 kg,
+    <p>Pour la consommation&nbsp;: <b data-relief="c">compare</b> les masses avant de chercher ailleurs. <br>48 kg, 95 kg,
     1350 kg. <br>Déplacer une masse coûte de l'énergie à chaque démarrage et à chaque montée&nbsp;; sur
     un parcours urbain fait d'arrêts permanents, c'est le facteur qui domine tout le reste.</p>
-    <p>Pour l'information&nbsp;: compte ce que chaque solution doit «&nbsp;savoir&nbsp;». <br>S1 doit
+    <p>Pour l'information&nbsp;: <b data-relief="c">compte</b> ce que chaque solution doit «&nbsp;savoir&nbsp;». <br>S1 doit
     seulement doser l'assistance. S3 doit se situer sur une carte, éviter les obstacles et rendre des
     comptes à un opérateur&nbsp;: c'est bien plus.</p></details>
 
@@ -3399,21 +3739,25 @@ corrections et les compléments si la page te paraît chargée.</p>
     <p>L'<b>aluminium</b> est retenu pour son rapport résistance/masse&nbsp;: sur un véhicule, chaque
     kilo évité est de l'énergie économisée à chaque démarrage, pendant toute la durée d'usage.</p>
     <p>Les <b>polymères</b> du robot répondent à un autre besoin&nbsp;: mouler des formes complexes,
-    légères, qui n'interfèrent pas avec les capteurs. Un même véhicule combine donc plusieurs
+    légères, qui n'interfèrent pas avec les capteurs. Un même véhicule combine <span data-relief="l">donc</span> plusieurs
     matériaux, chacun pour une raison précise.</p>
     <p>La <b>source</b> est identique pour les trois&nbsp;: une batterie rechargeable. <br>Elle
-    stocke de l'énergie chimique&nbsp;; elle la fournit au moteur sous <b>forme</b> électrique. C'est un point important&nbsp;: comme la source ne les
+    stocke de l'énergie chimique&nbsp;; elle la fournit au moteur sous forme électrique. C'est un point important&nbsp;: <span data-relief="l">comme</span> la source ne les
     distingue pas, la comparaison devra porter sur autre chose.</p>
-    <p>Dans ces données simulées, la <b>consommation d’énergie par kilomètre</b> augmente avec la masse&nbsp;: 18, 42 puis 165 Wh/km pour 48, 95 puis 1350 kg. Déplacer davantage de masse peut demander plus d’énergie, surtout lors des accélérations ou en côte. Les véhicules diffèrent aussi par leur forme et leur motorisation&nbsp;: ce tableau ne permet pas de mesurer la part de chaque facteur.</p>
+    <p>Dans ces données simulées, la consommation d’énergie par kilomètre augmente avec la masse&nbsp;: 18, 42 puis 165 Wh/km pour 48, 95 puis 1350 kg. Déplacer davantage de masse peut demander plus d’énergie, surtout lors des accélérations ou en côte. Les véhicules diffèrent aussi par leur forme et leur motorisation&nbsp;: ce tableau ne permet pas de mesurer la part de chaque facteur.</p>
     <p>Le <b>traitement de l'information</b> croît avec l'autonomie de décision demandée. Et
-    «&nbsp;supervision humaine&nbsp;» est un mot à retenir&nbsp;: le robot est <b>automatisé</b>
-    — il exécute seul — mais il n'est pas <b>autonome</b> au sens où personne ne le surveillerait.</p>
+    «&nbsp;supervision humaine&nbsp;» est un mot à retenir&nbsp;: le robot est automatisé
+    — il exécute seul — <span data-relief="l">mais</span> il n'est pas autonome au sens où personne ne le surveillerait.</p>
   </details>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: on caractérise un objet technique par trois entrées —
-  ses matériaux, son énergie (source et forme), et ce qu'il fait de l'information. <br>Quand deux
+  <div class="retenir-boite">
+  <p class="retenir" data-relief-cache>🧠 <b>À retenir</b>&nbsp;: on caractérise un objet technique par trois entrées —
+  <br>ses <b data-relief="n" data-def="Un matériau = une matière, choisie pour des propriétés." data-terme="matériau">matériaux</b>,
+  <br>son <b data-relief="n" data-def="Ce qui permet à un objet d&#x27;agir, par exemple de se mettre en mouvement.">énergie</b> (source et forme),
+  <br>et ce qu'il fait de l'<b data-relief="n" data-def="Une donnée (un nombre, un texte, un signal) qu&#x27;un objet garde, traite ou transmet.">information</b>. <br>Quand deux
   solutions se ressemblent sur l'une, la comparaison se joue sur les autres.</p>
-  <p class="piege">⚠️ <b>Piège classique</b>&nbsp;: confondre la <b>source</b> (la batterie) et la
-  <b>forme</b> (électrique). La source dit d'où vient l'énergie&nbsp;; la forme dit sous quel aspect
+  </div>
+  <p class="piege">⚠️ <b>Piège classique</b>&nbsp;: confondre la <strong data-relief="v">source</strong> (la batterie) et la
+  <strong data-relief="v">forme</strong> (électrique). La source dit d'où vient l'énergie&nbsp;; la forme dit sous quel aspect
   elle circule.</p>
   <p><b>Critère de réussite</b>&nbsp;: tu sais désigner, pour chaque solution, un matériau et la
   raison de son choix, la source et la forme d'énergie, et ce que le système traite comme
@@ -3424,7 +3768,7 @@ corrections et les compléments si la page te paraît chargée.</p>
 <div class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> On caractérise un objet technique par trois entrées.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -3507,11 +3851,11 @@ corrections et les compléments si la page te paraît chargée.</p>
 
   <h4 aria-level="3">d) Ta justification écrite</h4>
   <div class="assoc">
-    <label for="a2_just">Choisis <b>une</b> des trois solutions et explique en trois phrases quelle étape de son cycle de vie ses choix de matériaux et d'énergie influencent le plus, et pourquoi.</label>
+    <label for="a2_just">Choisis une des trois solutions et explique en trois phrases quelle étape de son cycle de vie ses choix de matériaux et d'énergie influencent le plus, et pourquoi.</label>
     <textarea id="a2_just" aria-label="Justification : quelle étape du cycle de vie les choix de la solution retenue influencent le plus"></textarea>
   </div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
-    <p>Le niveau attendu est <b>exactement le même</b>&nbsp;: on retire l'obstacle de la rédaction,
+    <p>Le niveau attendu est exactement le même&nbsp;: on retire l'obstacle de la rédaction,
     pas l'exigence.</p>
     <ul>
       <li>«&nbsp;Je prends la solution ____.&nbsp;»</li>
@@ -3521,10 +3865,10 @@ corrections et les compléments si la page te paraît chargée.</p>
   </details>
 
   <details class="aide aide1"><summary>💡 Aide de niveau 1</summary>
-    <p>Pour chaque donnée, demande-toi <b>à quel moment de la vie de l'objet</b> elle produit son
+    <p>Pour chaque donnée, <b data-relief="c">demande-toi</b> à quel moment de la vie de l'objet elle produit son
     effet&nbsp;: avant qu'il existe, pendant qu'il roule, ou après.</p></details>
   <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary>
-    <p>Fais le calcul mentalement&nbsp;: 18 Wh/km sur 30 km par jour, 200 jours par an, pendant
+    <p><b data-relief="c">Fais</b> le calcul mentalement&nbsp;: 18 Wh/km sur 30 km par jour, 200 jours par an, pendant
     8 ans. <br>Puis recommence avec 165 Wh/km. L'écart n'est pas «&nbsp;un peu&nbsp;»&nbsp;: c'est
     environ neuf fois plus. Un petit écart par kilomètre s'ajoute à chaque trajet, pendant des années.</p></details>
 
@@ -3545,18 +3889,23 @@ corrections et les compléments si la page te paraît chargée.</p>
 </ul></section>
 <!-- questions-394 « a2_1 » : fin -->
     <p>La <b>matière recyclée</b> agit en amont, à l'extraction&nbsp;: chaque kilo recyclé est un kilo
-    qu'on n'extrait pas. <br>L'<b>énergie par kilomètre</b> agit pendant l'utilisation. <br>La <b>réparabilité</b> agit à la fin — et surtout, elle <b>repousse</b> cette fin&nbsp;: un objet
-    réparable vit plus longtemps, donc s'amortit mieux.</p>
-    <p>Sur une camionnette qui roule huit à douze ans, l'<b>utilisation</b> domine largement. <br>Pour un objet léger qui consomme peu, comme un vélo électrique, c'est souvent la <b>fabrication</b> qui pèse le plus.</p>
+    qu'on n'extrait pas. <br>L'<b>énergie par kilomètre</b> agit pendant l'utilisation. <br>La <b>réparabilité</b> agit à la fin — et surtout, elle repousse cette fin&nbsp;: un objet
+    réparable vit plus longtemps, <span data-relief="l">donc</span> s'amortit mieux.</p>
+    <p>Sur une camionnette qui roule huit à douze ans, l'utilisation domine largement. <br>Pour un objet léger qui consomme peu, comme un vélo électrique, c'est souvent la fabrication qui pèse le plus.</p>
     <p>La durée
     explique pourquoi un petit écart par kilomètre compte autant&nbsp;: multiplié par des dizaines de
     milliers de kilomètres, il devient l'écart principal.</p>
-    <p>Un véhicule électrique ne rejette rien <b>à l’échappement quand il roule</b>. Cela ne veut pas dire «&nbsp;zéro émission&nbsp;»&nbsp;: l’usure des pneus et des freins peut produire des particules, et la production de l’électricité de recharge peut émettre des gaz à effet de serre. La fabrication et la fin de vie comptent aussi&nbsp;: examine <b>tout</b> le cycle de vie.</p>
+    <p>Un véhicule électrique ne rejette rien à l’échappement quand il roule. Cela <strong data-relief="v">ne veut pas dire</strong> «&nbsp;zéro émission&nbsp;»&nbsp;: l’usure des pneus et des freins peut produire des particules, et la production de l’électricité de recharge peut émettre des gaz à effet de serre. La fabrication et la fin de vie comptent aussi&nbsp;: examine tout le cycle de vie.</p>
   </details>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: les choix de matériaux et d'énergie pèsent surtout sur
-  trois étapes — l'extraction, l'utilisation et la fin de vie. <br>Sur un véhicule lourd qui roule des années,
+  <div class="retenir-boite">
+  <p class="retenir" data-relief-cache>🧠 <b>À retenir</b>&nbsp;: les choix de matériaux et d'énergie pèsent surtout sur
+  trois étapes —
+  <br>l'<b data-relief="n" data-def="Prendre la matière première dans la nature, par exemple en creusant une mine.">extraction</b>,
+  <br>l'<b data-relief="n" data-def="Tout le temps où l&#x27;objet sert.">utilisation</b>
+  <br>et la <b data-relief="n" data-def="Le moment où l&#x27;objet ne sert plus : on le démonte, on le recycle ou on le jette.">fin de vie</b>. <br>Sur un véhicule lourd qui roule des années,
   c'est l'utilisation qui pèse le plus&nbsp;; sur un objet léger, c'est souvent la fabrication.</p>
-  <p class="piege">⚠️ <b>Piège classique</b>&nbsp;: juger un objet sur le jour de son achat. Un objet
+  </div>
+  <p class="piege">⚠️ <b>Piège classique</b>&nbsp;: juger un objet sur le <strong data-relief="v">jour de son achat</strong>. Un objet
   technique se juge sur toute sa vie, de l'extraction de sa matière à son recyclage.</p>
   <p><b>Critère de réussite</b>&nbsp;: tu relies chaque donnée du tableau à l'étape du cycle qu'elle
   concerne, et tu sais dire laquelle pèse le plus, avec un argument de durée.</p>
@@ -3566,7 +3915,7 @@ corrections et les compléments si la page te paraît chargée.</p>
 <div class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Une camionnette à essence roule pendant dix ans.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -3621,14 +3970,14 @@ corrections et les compléments si la page te paraît chargée.</p>
 
   <h4 aria-level="3">a) Lire le protocole avant de mesurer</h4>
   <fieldset class="qcm-groupe" id="a3_1">
-  <legend>Pourquoi le protocole impose-t-il la <b>même charge</b> pour les trois véhicules&nbsp;?</legend>
+  <legend>Pourquoi le <b data-relief="n" data-def="La suite précise des gestes pour mesurer, toujours de la même façon.">protocole</b> impose-t-il la même charge pour les trois véhicules&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="a3_1" id="a3_1__1" value="parce qu&#x27;on ne change qu&#x27;une chose à la fois"><label for="a3_1__1">parce qu'on ne change qu'une chose à la fois</label></div>
   <div class="qcm-option"><input type="radio" name="a3_1" id="a3_1__4" value="pour que les colis n'abîment pas la piste" data-pourquoi="La piste ne craint rien des colis."><label for="a3_1__4">pour que les colis n'abîment pas la piste</label></div>
   <div class="qcm-option"><input type="radio" name="a3_1" id="a3_1__2" value="parce que c'est plus rapide à organiser" data-pourquoi="On fait un protocole pour comparer, pas pour aller vite."><label for="a3_1__2">parce que c'est plus rapide à organiser</label></div>
   <div class="qcm-option"><input type="radio" name="a3_1" id="a3_1__3" value="parce que la charge n'a aucun effet sur le freinage" data-pourquoi="La charge change le freinage : c'est pour ça qu'on la garde égale."><label for="a3_1__3">parce que la charge n'a aucun effet sur le freinage</label></div>
 </fieldset>
   <fieldset class="qcm-groupe" id="a3_2">
-  <legend>Pourquoi fait-on <b>trois essais</b> et non un seul&nbsp;?</legend>
+  <legend>Pourquoi fait-on trois essais et non un seul&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="a3_2" id="a3_2__2" value="pour user les freins et voir s'ils tiennent" data-pourquoi="On ne cherche pas à user les freins."><label for="a3_2__2">pour user les freins et voir s'ils tiennent</label></div>
   <div class="qcm-option"><input type="radio" name="a3_2" id="a3_2__3" value="parce que le premier essai ne compte jamais" data-pourquoi="Le premier essai compte comme les autres."><label for="a3_2__3">parce que le premier essai ne compte jamais</label></div>
   <div class="qcm-option"><input type="radio" name="a3_2" id="a3_2__4" value="pour que chaque élève du groupe en fasse un" data-pourquoi="On répète pour la fiabilité de la mesure, pas pour se partager le travail."><label for="a3_2__4">pour que chaque élève du groupe en fasse un</label></div>
@@ -3677,7 +4026,7 @@ corrections et les compléments si la page te paraît chargée.</p>
     <textarea id="a3_conc" aria-label="Conclusion : ce que les mesures permettent de conclure et ce qu'elles ne disent pas"></textarea>
   </div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
-    <p>Le niveau attendu est <b>exactement le même</b>&nbsp;: on retire l'obstacle de la rédaction,
+    <p>Le niveau attendu est exactement le même&nbsp;: on retire l'obstacle de la rédaction,
     pas l'exigence.</p>
     <ul>
       <li>«&nbsp;Les mesures montrent que ____ s'arrête le plus court&nbsp;: ____ m, contre ____ m et ____ m.&nbsp;»</li>
@@ -3687,10 +4036,10 @@ corrections et les compléments si la page te paraît chargée.</p>
   </details>
 
   <details class="aide aide1"><summary>💡 Aide de niveau 1</summary>
-    <p>Un protocole sert à une seule chose&nbsp;: faire en sorte que la <b>seule</b> différence entre
+    <p>Un protocole sert à une seule chose&nbsp;: faire en sorte que la seule différence entre
     deux essais soit celle qu'on veut mesurer.</p></details>
   <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary>
-    <p>Pour la dernière question, cherche ce qui <b>n'est pas dans le tableau</b>&nbsp;: rien sur le
+    <p>Pour la dernière question, <b data-relief="c">cherche</b> ce qui n'est pas dans le tableau&nbsp;: rien sur le
     coût, rien sur la durée de vie, rien sur ce qui se passe sous la pluie, rien sur le nombre de
     colis livrés à l'heure. <br>Une mesure est toujours partielle — c'est pour cela qu'on en fait
     plusieurs, et qu'on les croise.</p></details>
@@ -3713,7 +4062,7 @@ corrections et les compléments si la page te paraît chargée.</p>
 </ul></section>
 <!-- questions-394 « a3_1 » : fin -->
     <p><b>Un protocole fixe les conditions</b> pour que la comparaison ait un sens. Charge identique,
-    revêtement identique, vitesse identique&nbsp;: sans cela, on ne compare plus des véhicules, on
+    revêtement identique, vitesse identique&nbsp;: <span data-relief="l">sans cela</span>, on ne compare plus des véhicules, on
     compare des essais. C'est la faute la plus fréquente, et elle invalide tout le travail.</p>
     <p><b>Trois essais et une moyenne</b>&nbsp;: une mesure isolée peut être ratée — un freinage déclenché
     trop tôt, une roue qui glisse. La moyenne réduit ce hasard sans le supprimer.</p>
@@ -3722,27 +4071,27 @@ corrections et les compléments si la page te paraît chargée.</p>
     <p><b>Mais regarde S1</b>&nbsp;: le vélo-cargo est le plus léger des trois (48 kg), et il freine sur 3,2 m.
     <br>C'est plus long que le robot, qui pèse le double&nbsp;: «&nbsp;plus lourd, plus long&nbsp;» n'est pas une règle.</p>
     <p><b>Attention donc</b>&nbsp;: rien ne dit que la masse EXPLIQUE la distance. <br>Les trois véhicules diffèrent aussi par leurs freins, leurs pneus et leur
-    empattement — et un relevé où tout change à la fois ne peut désigner aucune cause. <br>Nous tenons une <b>correspondance</b>, pas une explication. <br>Pour trancher, il faudrait charger le
-    <b>même</b> véhicule à deux masses différentes&nbsp;: c'est exactement la règle du «&nbsp;on ne
+    empattement — et un relevé où tout change à la fois ne peut désigner aucune cause. <br>Nous tenons une correspondance, <strong data-relief="v">pas une explication</strong>. <br>Pour trancher, il faudrait charger le
+    même véhicule à deux masses différentes&nbsp;: c'est exactement la règle du «&nbsp;on ne
     fait varier qu'une chose&nbsp;» que nous venons d'appliquer aux essais.</p>
     <p><b>Enfin, ces mesures ne disent rien</b> du coût, de la durée de vie, du comportement sous la
     pluie ni du nombre de colis livrés par heure. Elles valent pour ce qu'elles ont mesuré, le jour
     où elles l'ont mesuré.</p>
   </details>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: mesurer, c'est d'abord fixer les conditions. Une
-  mesure prouve ce qu'elle a mesuré, dans les conditions où elle l'a mesuré — pas davantage.</p>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: mesurer, c'est d'abord fixer les <b data-relief="n" data-def="Ce qui entoure un essai et peut changer son résultat." data-terme="conditions de mesure" data-ex="la charge, le sol, la vitesse de départ.">conditions</b>. Une
+  mesure prouve ce qu'elle a mesuré, dans les conditions où elle l'a mesuré — <strong data-relief="v">pas davantage</strong>.</p>
   <p class="piege">⚠️ <b>Piège classique</b>&nbsp;: comparer deux essais faits dans des conditions
   différentes et croire qu'on a comparé deux objets.</p>
   <p><b>Critère de réussite</b>&nbsp;: tu sais dire pourquoi chaque condition du protocole est
   imposée, lire le tableau, et nommer une chose que ces mesures ne permettent pas de conclure.</p>
 </section>
-<section class="card" id="avance-tableur"><p>⏱ <b>Il te reste du temps&nbsp;?</b> Prépare déjà ton classeur&nbsp;: fais les deux premiers <a href="#gestes-tableur">gestes du tableur</a>, <b>Ouvrir</b> et <b>Nommer</b>. <br>Ta séance 4 commencera plus vite.</p></section>
+<section class="card" id="avance-tableur"><p>⏱ <b>Il te reste du temps&nbsp;?</b> <b data-relief="c">Prépare</b> déjà ton classeur&nbsp;: fais les deux premiers <a href="#gestes-tableur">gestes du tableur</a>, <b>Ouvrir</b> et <b>Nommer</b>. <br>Ta séance 4 commencera plus vite.</p></section>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s4" type="button">Séance 4 — Choisir ›</button></p>
 </div>
 <div class="seance-panel" id="s4" role="tabpanel" aria-labelledby="tab-s4">
 <section class="card reprise" data-reprise id="repriseS4">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Tu mesures l'autonomie d'un vélo un jour sans vent, sur du plat.</p>
   <fieldset class="qcm-groupe" id="rp4_1">
@@ -3885,18 +4234,18 @@ corrections et les compléments si la page te paraît chargée.</p>
   colonne d'indicateur, un tri et un filtre · <b>Ressource</b>
   <a href="donnees_vehicules_dernier_kilometre_shanghai_simulees.csv">le fichier de données simulées</a></div></details>
 
-  <p>Rappelle-toi la bête à cornes. À qui&nbsp;? Le centre logistique. Sur quoi&nbsp;? Les colis. Dans quel but&nbsp;? Livrer les colis aux écoles. <br>Ce but ne suffit pas pour choisir&nbsp;: S1, S2 et S3 transportent tous des colis. <br>Il faut des <b>exigences chiffrées</b>&nbsp;: c'est le <b>cahier des charges</b>.</p>
-  <p>Ouvre le fichier de données dans un tableur, ou ton classeur <code>.ods</code> s'il est déjà prêt. <br>Il contient les vingt colonnes des trois solutions. <br>Un <b>cahier des charges</b>, c'est la liste de ce que l'objet doit faire et respecter, chaque exigence avec une valeur qu'on peut vérifier (au moins…, au plus…). <br><b>Celui du centre logistique&nbsp;:</b></p>
+  <p>Rappelle-toi la bête à cornes. À qui&nbsp;? Le centre logistique. Sur quoi&nbsp;? Les colis. Dans quel but&nbsp;? Livrer les colis aux écoles. <br>Ce but ne suffit pas pour choisir&nbsp;: S1, S2 et S3 transportent tous des colis. <br>Il faut des <b data-relief="n" data-def="Ce qu&#x27;il faut atteindre, avec son seuil : au moins 80 kg." data-terme="exigence">exigences</b> chiffrées&nbsp;: c'est le <b data-relief="n" data-def="La liste des exigences que la solution doit remplir.">cahier des charges</b>.</p>
+  <p><b data-relief="c">Ouvre</b> le fichier de données dans un tableur, ou ton classeur <code>.ods</code> s'il est déjà prêt. <br>Il contient les vingt colonnes des trois solutions. <br>Un cahier des charges, c'est la liste de ce que l'objet doit faire et respecter, chaque exigence avec une valeur qu'on peut vérifier (au moins…, au plus…). <br><b>Celui du centre logistique&nbsp;:</b></p>
   <ul>
-    <li>transporter au moins <b>80 kg</b> de colis par tournée&nbsp;;</li>
-    <li>tenir une tournée de <b>35 km</b> sans recharger&nbsp;;</li>
+    <li>transporter au moins 80 kg de colis par tournée&nbsp;;</li>
+    <li>tenir une tournée de 35 km sans recharger&nbsp;;</li>
     <li>circuler dans des ruelles étroites (adaptation aux ruelles ≥ 4 sur 5)&nbsp;;</li>
     <li>rouler par tous les temps (adaptation à la pluie ≥ 3 sur 5).</li>
   </ul>
 
   <h4 aria-level="3">a) Filtrer selon le cahier des charges</h4>
   <details class="aide"><summary>💡 Que laisser comme preuve dans le classeur ?</summary>
-    <p>Pour chaque solution écartée, relève <b>une valeur</b> et <b>le seuil qu’elle ne respecte pas</b>. Quand la règle dit « au moins », une valeur égale au seuil passe. Un bon résultat ailleurs ne rattrape pas une exigence non respectée.</p>
+    <p>Pour chaque solution écartée, <b data-relief="c">relève</b> une valeur et le <b data-relief="n" data-def="La valeur limite. « Au moins 3 » accepte 3.">seuil</b> qu’elle ne respecte pas. Quand la règle dit « au moins », une valeur égale au seuil passe. Un bon résultat ailleurs ne rattrape pas une exigence non respectée.</p>
   </details>
   <details class="geste-images"><summary>🖼 Le voir en images — 4 captures : ce que tu dois voir, et que faire si ça ne marche pas</summary>
 <figure class="geste-capture">
@@ -3908,7 +4257,7 @@ corrections et les compléments si la page te paraît chargée.</p>
   <figure class="geste-capture">
     <img src="Images/geste_activite4_filtrer_2_resultat.png" width="1400" height="849" loading="lazy"
          alt="Fenêtre de LibreOffice Calc, fichier 5E-VEHICULES-DUPONT.ods, en mode sombre, après le filtre. La cellule H1 est sélectionnée : la zone de nom affiche H1 et la barre de formule charge_utile_kg. La feuille montre les colonnes B à H ; les lignes 1, 2, 3 et 4 se suivent sans trou : Velo-cargo, Fourgonnette et Robot, avec 120, 650 et 80 dans la colonne charge_utile_kg.">
-    <figcaption><b>Comment savoir que c'est fait&nbsp;:</b> les lignes qui ne respectent pas l'exigence disparaissent, et les numéros de ligne, à gauche, <b>sautent</b> là où elles étaient. <br>Ici, rien ne saute&nbsp;: les trois solutions portent au moins 80&nbsp;kg. <br>Regarde S3, le robot&nbsp;: <b>80 pile</b>, et il reste. <code>&gt;=</code> veut dire «&nbsp;supérieur <b>ou égal</b>&nbsp;»&nbsp;: la borne est gardée, exactement comme «&nbsp;au moins 80&nbsp;kg&nbsp;». <br>Note qui tombe, puis <b>reproduis la même méthode pour les trois autres exigences</b>&nbsp;: rouvre <b>Filtre standard…</b> (la boîte garde le critère précédent), change le champ, la condition et la valeur, <b>OK</b>. <br><i>Les valeurs sont celles du fichier de la séquence.</i></figcaption>
+    <figcaption><b>Comment savoir que c'est fait&nbsp;:</b> les lignes qui ne respectent pas l'exigence disparaissent, et les numéros de ligne, à gauche, <b>sautent</b> là où elles étaient. <br>Ici, rien ne saute&nbsp;: les trois solutions portent au moins 80&nbsp;kg. <br>Regarde S3, le robot&nbsp;: <b>80 pile</b>, et il reste. <code>&gt;=</code> veut dire «&nbsp;supérieur <b>ou égal</b>&nbsp;»&nbsp;: la borne est gardée, exactement comme «&nbsp;au moins 80&nbsp;kg&nbsp;». <br>Note qui tombe, puis <b data-relief="c">reproduis</b> la même méthode pour les trois autres exigences&nbsp;: rouvre <b>Filtre standard…</b> (la boîte garde le critère précédent), change le champ, la condition et la valeur, <b>OK</b>. <br><i>Les valeurs sont celles du fichier de la séquence.</i></figcaption>
   </figure>
 
   <figure class="geste-capture">
@@ -3924,7 +4273,7 @@ corrections et les compléments si la page te paraît chargée.</p>
   </figure>
 </details>
   <fieldset class="qcm-groupe" id="a4_1">
-  <legend>Combien de solutions respectent les <b>quatre</b> exigences&nbsp;?</legend>
+  <legend>Combien de solutions respectent les quatre exigences&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="a4_1" id="a4_1__3" value="les trois" data-pourquoi="Compare chaque solution aux quatre seuils : toutes ne passent pas."><label for="a4_1__3">les trois</label></div>
   <div class="qcm-option"><input type="radio" name="a4_1" id="a4_1__4" value="aucune" data-pourquoi="Une solution passe tous les seuils : laquelle ?"><label for="a4_1__4">aucune</label></div>
   <div class="qcm-option"><input type="radio" name="a4_1" id="a4_1__2" value="deux" data-pourquoi="Compte celles qui passent les quatre seuils."><label for="a4_1__2">deux</label></div>
@@ -3953,9 +4302,9 @@ corrections et les compléments si la page te paraît chargée.</p>
 </fieldset>
 
   <h4 aria-level="3">b) Construire l'indicateur</h4>
-  <p>D'abord, retire le filtre&nbsp;: <b>Données → Plus de filtres → Réinitialiser le filtre</b>. Les trois solutions reviennent.</p>
-  <p>Ajoute une colonne <code>indicateur</code> et fais calculer, pour chaque solution&nbsp;:
-  la somme de <b>trois notes sur 5</b>&nbsp;: <code>réparabilité ÷ 2 + adaptation ruelles + adaptation
+  <p>D'abord, <b data-relief="c">retire</b> le filtre&nbsp;: <b>Données → Plus de filtres → Réinitialiser le filtre</b>. Les trois solutions reviennent.</p>
+  <p><b data-relief="c">Ajoute</b> une colonne <code>indicateur</code> et fais calculer, pour chaque solution&nbsp;:
+  la somme de trois notes sur 5&nbsp;: <code>réparabilité ÷ 2 + adaptation ruelles + adaptation
   pluie</code> (la réparabilité est notée sur 10, d'où le ÷ 2). <br>On n'additionne que des notes de
   même nature — jamais des kilomètres avec des points. <br>Une formule, recopiée vers le bas — jamais
   trois calculs à la main.</p>
@@ -3984,7 +4333,7 @@ corrections et les compléments si la page te paraît chargée.</p>
     <figcaption><b>Si tu vois ceci&nbsp;:</b> la grille affiche les mêmes nombres, mais la barre ne montre que <b>9,5</b> — pas de <code>=</code>, pas de lettres. <br>Ces résultats ont été <b>tapés à la main</b>. <br>Ils sont justes aujourd'hui, mais si une note change dans le tableau, rien ne se recalcule, et personne ne peut vérifier d'où ils viennent. <br>Clique sur chaque cellule de la colonne&nbsp;: la barre doit toujours montrer une formule. <br>Sinon, efface, réécris la formule en U2 et recopie-la.</figcaption>
   </figure>
 </details>
-  <p>Pour finir, trie les trois solutions selon la colonne <code>indicateur</code>, par ordre <b>décroissant</b>&nbsp;: sélectionne tout le tableau, titres compris, puis <b>Données → Trier…</b> <br>S1 (12) arrive en tête, puis S2 (10,5), puis S3 (9,5).</p>
+  <p>Pour finir, <b data-relief="c">trie</b> les trois solutions selon la colonne <code>indicateur</code>, par ordre <b>décroissant</b>&nbsp;: sélectionne tout le tableau, titres compris, puis <b>Données → Trier…</b> <br>S1 (12) arrive en tête, puis S2 (10,5), puis S3 (9,5).</p>
   <fieldset class="qcm-groupe" id="a4_5">
   <legend>Pourquoi écrire une formule plutôt que taper les trois résultats&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="a4_5" id="a4_5__1" value="parce que les résultats se recalculent seuls"><label for="a4_5__1">parce que les résultats se recalculent seuls</label></div>
@@ -4001,8 +4350,8 @@ corrections et les compléments si la page te paraît chargée.</p>
 </fieldset>
 
   <details class="aide aide1"><summary>💡 Aide de niveau 1</summary>
-    <p>Pour le filtre, traite les exigences <b>une par une</b>, et note à chaque fois qui tombe. Une
-    solution est écartée dès qu'elle rate <b>une seule</b> exigence.</p></details>
+    <p>Pour le filtre, <b data-relief="c">traite</b> les exigences une par une, et <b data-relief="c">note</b> à chaque fois qui tombe. Une
+    solution est écartée dès qu'elle rate une seule exigence.</p></details>
   <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary>
     <p>Les quatre exigences&nbsp;: charge ≥ 80, autonomie ≥ 35, ruelles ≥ 4, pluie ≥ 3. <br>S1 donne
     120 · 55 · 5 · 3&nbsp;: tout passe. <br>S2 donne 650 · 210 · 2 · 5&nbsp;: les ruelles bloquent. <br>S3 donne 80 · 38 · 5 · 2&nbsp;: la pluie bloque.</p></details>
@@ -4037,15 +4386,15 @@ corrections et les compléments si la page te paraît chargée.</p>
 <p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> les cas limites&nbsp;: S1 a exactement 3 pour la pluie, S3 porte exactement 80&nbsp;kg. «&nbsp;Au moins&nbsp;» comprend le nombre lui-même&nbsp;: ces deux tests passent.</p>
 </section>
 <!-- demonstration-394 « demo-tri-quatre-exigences » : fin -->
-    <p><b>Une seule</b> solution passe les quatre exigences&nbsp;: <b>S1</b>, le vélo-cargo. <br>S2 a la charge et l'autonomie pour elle, mais ne passe pas dans les ruelles (2 sur 5 pour un seuil de 4). <br>S3 est parfait en ruelle mais tient mal la pluie (2 sur 5 pour un seuil de 3).</p>
+    <p>Une seule solution passe les quatre exigences&nbsp;: S1, le vélo-cargo. <br>S2 a la charge et l'autonomie pour elle, <span data-relief="l">mais</span> ne passe pas dans les ruelles (2 sur 5 pour un seuil de 4). <br>S3 est parfait en ruelle <span data-relief="l">mais</span> tient mal la pluie (2 sur 5 pour un seuil de 3).</p>
     <p>Remarque importante&nbsp;: aucune des trois n'est «&nbsp;mauvaise&nbsp;». Chacune est excellente
-    sur quelque chose. C'est le <b>cahier des charges</b> qui tranche, pas la qualité en soi.</p>
-    <p>Une <b>formule</b> vaut mieux qu'un résultat tapé pour deux raisons&nbsp;: <br>① elle se recalcule quand une donnée change&nbsp;; <br>② elle <b>montre le raisonnement</b>&nbsp;: un lecteur peut la vérifier, la discuter, la corriger. <br>Un nombre tapé ne se discute pas&nbsp;: on ne sait pas d'où il vient.</p>
-    <p>Enfin, un indicateur qui additionne trois notes sur 5 n'est pas une mesure&nbsp;: c'est un choix — le nôtre. <br>Nous avons retenu la réparabilité, les ruelles et la pluie, et décidé de les compter à égalité. Un autre choix donnerait un autre classement. <br>Et l'on n'additionne que
+    sur quelque chose. C'est le cahier des charges qui tranche, pas la qualité en soi.</p>
+    <p>Une <b>formule</b> vaut mieux qu'un résultat tapé pour deux raisons&nbsp;: <br>① elle se recalcule quand une donnée change&nbsp;; <br>② elle montre le raisonnement&nbsp;: un lecteur peut la vérifier, la discuter, la corriger. <br>Un nombre tapé ne se discute pas&nbsp;: on ne sait pas d'où il vient.</p>
+    <p>Enfin, un indicateur qui additionne trois notes sur 5 <strong data-relief="v">n'est pas une mesure</strong>&nbsp;: c'est un choix — le nôtre. <br>Nous avons retenu la réparabilité, les ruelles et la pluie, et décidé de les compter à égalité. Un autre choix donnerait un autre classement. <br>Et l'on n'additionne que
     des notes de même nature&nbsp;: des kilomètres plus des points, cela ne veut rien dire. <br>Il aide à décider à condition de dire ce qu'on y a mis, et pourquoi.</p>
   </details>
   <p class="retenir">🧠 <b>À retenir</b>&nbsp;: un cahier des charges transforme une opinion en
-  décision. Ce n'est pas «&nbsp;quelle solution est la meilleure&nbsp;», c'est «&nbsp;laquelle
+  décision. Ce <strong data-relief="v">n'est pas</strong> «&nbsp;quelle solution est la meilleure&nbsp;», c'est «&nbsp;laquelle
   respecte les exigences&nbsp;».</p>
   <p><b>Critère de réussite</b>&nbsp;: ton classeur contient une colonne calculée par formule, un tri
   et un filtre, et tu sais dire sur quelle exigence chaque solution écartée est tombée.</p>
@@ -4072,11 +4421,11 @@ corrections et les compléments si la page te paraît chargée.</p>
 </fieldset>
 
   <div class="assoc">
-    <label for="a5_choix">Rédige ta réponse au responsable du centre&nbsp;: la solution retenue, deux raisons appuyées sur des données, <b>une limite</b> que tu assumes, et une adaptation nécessaire si le même service était monté en Martinique.</label>
+    <label for="a5_choix">Rédige ta réponse au responsable du centre&nbsp;: la solution retenue, deux raisons appuyées sur des données, une limite que tu assumes, et une adaptation nécessaire si le même service était monté en Martinique.</label>
     <textarea id="a5_choix" style="min-height:130px" aria-label="Ta réponse au responsable : solution retenue, deux raisons chiffrées, une limite, une adaptation pour la Martinique"></textarea>
   </div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
-    <p>Le niveau attendu est <b>exactement le même</b>&nbsp;: on retire l'obstacle de la rédaction,
+    <p>Le niveau attendu est exactement le même&nbsp;: on retire l'obstacle de la rédaction,
     pas l'exigence.</p>
     <ul>
       <li>«&nbsp;Je vous conseille la solution ____.&nbsp;»</li>
@@ -4099,17 +4448,17 @@ corrections et les compléments si la page te paraît chargée.</p>
 <li><p>Que montre ce changement&nbsp;?</p><p>✅ <b>qu'une solution n'est bonne que pour un besoin donné</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les véhicules sont restés les mêmes. Le besoin a changé, et la réponse avec lui.</p></li>
 </ul></section>
 <!-- questions-394 « a5_1 » : fin -->
-    <p><b>Le verdict.</b> Avec 400 kg sur 150 km hors centre-ville, c'est <b>S2</b> qui l'emporte&nbsp;: elle seule a la
+    <p><b>Le verdict.</b> Avec 400 kg sur 150 km hors centre-ville, c'est S2 qui l'emporte&nbsp;: elle seule a la
     charge utile et l'autonomie, et la contrainte des ruelles a disparu du besoin.</p>
     <p>Ce retournement est la leçon de la séquence. Notre première réponse n'était pas fausse&nbsp;:
-    elle répondait à un autre besoin. <b>Une solution technique n'est jamais bonne dans l'absolu.</b></p>
+    elle répondait à un autre besoin. Une solution technique <strong data-relief="v">n'est jamais bonne</strong> dans l'absolu.</p>
     <p><b>Pour la Martinique</b>&nbsp;: fortes pluies, air humide et salé toute l'année, reliefs marqués,
     et un risque cyclonique qui impose un abri. <br>Le vélo-cargo demanderait au minimum une protection
     du conducteur et une vérification de la tenue à la corrosion. <br>Le robot, lui, tombe
     d'emblée sur son 2 sur 5 à la pluie.</p>
   </details>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: choisir, c'est comparer des solutions <b>à un
-  besoin</b>, pas entre elles. Changez le besoin, la bonne réponse change.</p>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: choisir, c'est comparer des solutions à un
+  <b data-relief="n" data-def="Ce qui manque à quelqu&#x27;un, ou ce qui lui est nécessaire. C&#x27;est le point de départ de tout objet technique : on fabrique ou on choisit un objet parce que quelqu&#x27;un en a besoin.">besoin</b>, <strong data-relief="v">pas entre elles</strong>. Changez le besoin, la bonne réponse change.</p>
   <p class="piege">⚠️ <b>Piège classique</b>&nbsp;: chercher «&nbsp;la meilleure solution&nbsp;». La
   question n'a pas de sens tant qu'on n'a pas écrit le cahier des charges.</p>
 </section>
@@ -4118,7 +4467,7 @@ corrections et les compléments si la page te paraît chargée.</p>
      nouveau, traité seul, sans document de la séquence ni aide). -->
 <section class="card" id="billetSortie">
   <h2>🎟 Billet de sortie — seul, sans aide <span style="color:var(--sub);font-size:.8em">(~5 min)</span></h2>
-  <p>Un objet que tu n'as pas encore étudié&nbsp;: <b>la lampe du kit cyclone</b> de la maison.
+  <p>Un objet que tu n'as pas encore étudié&nbsp;: la lampe du kit cyclone de la maison.
   <br>Chacun pour soi, sans aide à ouvrir&nbsp;: ce billet dit au professeur, et à toi, ce qui est acquis.</p>
   <p><b>Le besoin</b>&nbsp;: pendant une coupure de courant de trois jours, la famille veut de la lumière chaque soir.</p>
   <p><b>Ses trois exigences</b>&nbsp;:
@@ -4130,14 +4479,14 @@ corrections et les compléments si la page te paraît chargée.</p>
   <br>lampe B, à batterie rechargée sur une prise&nbsp;: 8 heures de lumière, 15 euros, déchargée après un an&nbsp;;
   <br>lampe C, à panneau solaire&nbsp;: 5 heures de lumière par jour de soleil, 22 euros, prête après un an.</p>
   <div class="assoc">
-    <label for="bs_energie">1. Pour la lampe B, nomme la <b>source</b> d'énergie, puis la <b>forme</b> d'énergie qui arrive à l'ampoule, et celle qui en sort.</label>
+    <label for="bs_energie">1. Pour la lampe B, nomme la source d'énergie, puis la forme d'énergie qui arrive à l'ampoule, et celle qui en sort.</label>
     <textarea id="bs_energie" data-save rows="3"></textarea>
   </div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
     <ul><li>«&nbsp;La source d'énergie de la lampe B est ____.&nbsp;»</li>
     <li>«&nbsp;L'énergie arrive à l'ampoule sous forme ____, et en sort sous forme ____.&nbsp;»</li></ul></details>
   <div class="assoc">
-    <label for="bs_choix">2. Nomme la lampe qui respecte les <b>trois exigences</b>. Écris la preuve, lampe par lampe.</label>
+    <label for="bs_choix">2. Nomme la lampe qui respecte les trois exigences. Écris la preuve, lampe par lampe.</label>
     <textarea id="bs_choix" data-save rows="4"></textarea>
   </div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -4148,8 +4497,8 @@ corrections et les compléments si la page te paraît chargée.</p>
     <summary>📖 Correction complète — ouvre-la après avoir écrit tes deux réponses</summary>
     <p><b>1. La lampe B.</b>
     <br>Sa source&nbsp;: la batterie. L'énergie y attend sous forme chimique.
-    <br>L'énergie arrive à l'ampoule sous forme <b>électrique</b>.
-    <br>Elle en sort sous forme <b>lumineuse</b> — avec un peu de chaleur, l'énergie thermique.
+    <br>L'énergie arrive à l'ampoule sous forme électrique.
+    <br>Elle en sort sous forme lumineuse — avec un peu de chaleur, l'énergie thermique.
     <br><b>Critère</b>&nbsp;: tu ne confonds pas la source (d'où vient l'énergie) et la forme (sous quel aspect elle circule).</p>
     <p>✘ «&nbsp;La forme, c'est la batterie&nbsp;»&nbsp;: la batterie est la source.</p>
     <p><b>2. La lampe A, et elle seule.</b>
@@ -4318,7 +4667,7 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
   <details class="correction"><summary>📖 Corrigé du Bonus (à ouvrir APRÈS ton essai)</summary>
     <p><b>Avant de lire&nbsp;:</b> ces défis ont plusieurs bonnes réponses. Voici un exemple traité pour chacun, et ce qui rend une réponse juste.</p>
     <p><b>1. Un cinquième critère&nbsp;: le bruit.</b></p>
-    <p><b>Exemple d'exigence&nbsp;:</b> «&nbsp;le bruit ne doit pas dépasser <b>55 dB(A)</b>&nbsp;» (décibels, l'unité du bruit).</p>
+    <p><b>Exemple d'exigence&nbsp;:</b> «&nbsp;le bruit ne doit pas dépasser 55 dB(A)&nbsp;» (décibels, l'unité du bruit).</p>
     <p><b>Le tri&nbsp;:</b> <br>· S1&nbsp;: 54 → passe&nbsp;; <br>· S2&nbsp;: 62 → tombe&nbsp;; <br>· S3&nbsp;: 49 → passe, mais S3 tombait déjà sur la pluie (2 pour un seuil de 3).</p>
     <p><b>La réponse ne change pas&nbsp;:</b> S1 reste la seule solution retenue.</p>
     <p><b>Avec un seuil plus sévère,</b> par exemple 50 dB(A)&nbsp;: S1 tombe (54), et plus aucune solution ne passe. <br>Il faut alors revoir un seuil avec le centre, ou chercher une autre solution.</p>
@@ -4403,7 +4752,7 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
     Rappelle-toi les notions sans regarder, puis relis la fiche et vérifie tes souvenirs avant le QCM.<br>
     <a href="Synthèses/synthese_eleve_5e_C3.1-C3.4.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem;text-decoration:underline;font-weight:700">Ouvrir la synthèse élève →</a>
   </p>
-  <p>Le QCM de la séquence t'attend&nbsp;: <b>30 questions</b> dont 7 illustrées, sur les matériaux,
+  <p>Le QCM de la séquence t'attend&nbsp;: 30 questions dont 7 illustrées, sur les matériaux,
   l'énergie, le cycle de vie, la mesure et le choix.</p>
   <p>Chaque réponse fausse y est expliquée — c'est là qu'est le travail, bien plus que dans le score.</p>
   <p style="text-align:center"><a class="btn qcm" href="qcm_5e_C3.1-C3.4_shanghai.html">🚚 Lancer le QCM de la séquence</a></p>
