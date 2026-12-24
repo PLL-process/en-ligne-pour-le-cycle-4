@@ -27,6 +27,7 @@
                  font-size:.82em;font-weight:600;color:var(--sub)}
   .badges .badge.code{color:var(--hl)}
   footer{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}
+  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;overflow-wrap:anywhere}
   @media print{
     body{background:#fff;color:#000;padding:0}
     section{background:#fff;border:1px solid #666;break-inside:avoid}
@@ -35,6 +36,7 @@
        Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
        les 59 lexiques engendrés, et la première régénération l'a effacée (règle n°283). — */
     .compte,.sub{color:#1a6af8}
+    small.source{color:#444}
   }
 </style>
 <!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
@@ -1663,10 +1665,77 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence_4e_C6.1-C6.3_ajuster_programme_jardin.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 4e_C6.1</h1>
-<p class="sub ms-entete">30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">26 mots de l'ouverture et des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 <div class="badges ms-entete"><span class="badge niveau">Niveau 4e</span> <span title="Programme 2024 — 4e_C6.1 : Analyser les données et en déduire des modifications à apporter au programme." class="badge code">4e_C6.1</span> <span title="Programme 2024 — 4e_C6.3 : Tester et valider, dans un environnement simulé ou réel, une modification du programme." class="badge code">4e_C6.3</span></div>
 </header>
 <main>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 15 mots</span></h2>
+ <dl>
+  <dt>algorigramme</dt>
+  <dd>Un dessin qui montre, avec des formes et des flèches, l&#x27;ordre des opérations d&#x27;un algorithme. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Grand dictionnaire terminologique (OQLF), « algorigramme », mathématiques : « Représentation graphique de la succession des opérations d&#x27;un algorithme. » — https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8462372/algorigramme</small></dd>
+  <dt>battement</dt>
+  <dd>Des démarrages et des arrêts qui se suivent trop vite. Ici, la pompe a démarré 47 fois en trois heures. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>capteur</dt>
+  <dd>Un composant qui mesure une grandeur physique et la change en un signal, souvent électrique, que la carte peut lire. Ici, le capteur d&#x27;humidité planté dans la terre. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « capteur » : « Organe qui élabore, à partir d&#x27;une grandeur physique, une autre grandeur physique » — https://www.larousse.fr/dictionnaires/francais/capteur</small></dd>
+  <dt>donnée</dt>
+  <dd>Un nombre, un texte ou un état qu&#x27;un programme enregistre ou utilise. Ici, les relevés d&#x27;humidité de la semaine. <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>hypothèse</dt>
+  <dd>Une idée qu&#x27;on propose avant de savoir si elle est juste, et qu&#x27;on vérifie ensuite par l&#x27;expérience. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se</small></dd>
+  <dt>hystérésis</dt>
+  <dd>Le fait d&#x27;allumer et d&#x27;éteindre à deux seuils différents. Entre les deux, le système garde son état d&#x27;avant, ce qui empêche la pompe de s&#x27;affoler, c&#x27;est-à-dire de s&#x27;allumer et de s&#x27;éteindre sans arrêt. Ici, la pompe démarre sous 35 % et ne s&#x27;arrête qu&#x27;au-dessus de 45 %. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Wikipédia, « Hystérésis », exemple du thermostat : « la consigne de température pour l&#x27;allumage soit différente de la consigne pour l&#x27;arrêt » — https://fr.wikipedia.org/wiki/Hyst%C3%A9r%C3%A9sis ; Larousse en ligne, « hystérésis » : « dont les propriétés à un instant donné dépendent de toute son évolution antérieure » — https://www.larousse.fr/dictionnaires/francais/hyst%C3%A9r%C3%A9sis ; l&#x27;exemple : la séquence, l&#x27;ouverture</small></dd>
+  <dt>non-régression</dt>
+  <dd>Vérifier qu&#x27;une modification n&#x27;a pas cassé ce qui marchait avant. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>plage horaire</dt>
+  <dd>Un créneau de la journée réservé à une activité. Ici, la pompe ne démarre qu&#x27;avant 8 h ou après 17 h. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « plage », sens 5 : « Espace de temps occupé par une activité dans un emploi du temps » — https://www.larousse.fr/dictionnaires/francais/plage ; l&#x27;exemple : la séquence, l&#x27;ouverture</small></dd>
+  <dt>pompe</dt>
+  <dd>L&#x27;appareil qui met l&#x27;eau en mouvement pour l&#x27;envoyer vers les plantes. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>programme</dt>
+  <dd>Une suite d&#x27;instructions écrites pour une machine, qui réalise un algorithme. Ici, le programme décide d&#x27;allumer ou d&#x27;éteindre la pompe. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « programme », sens 9 (informatique) : « Ensemble d&#x27;instructions et de données représentant un algorithme » — https://www.larousse.fr/dictionnaires/francais/programme</small></dd>
+  <dt>relais</dt>
+  <dd>Un interrupteur commandé électriquement : un petit signal suffit pour laisser passer, ou couper, une grosse énergie. Ici, la carte commande le relais, et le relais commande la pompe. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « relais », sens 7 (cybernétique) : « Organe qui bloque ou libère l&#x27;énergie d&#x27;une source sous l&#x27;effet d&#x27;un signal de commande » — https://www.larousse.fr/dictionnaires/francais/relais ; l&#x27;exemple : la séquence, l&#x27;ouverture</small></dd>
+  <dt>relevé</dt>
+  <dd>Une mesure notée à un moment précis. Ici, ceux de l&#x27;humidité, sur une semaine. <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>scénario</dt>
+  <dd>Une situation d&#x27;essai décrite à l&#x27;avance, avec le résultat que l&#x27;on attend. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>seuil</dt>
+  <dd>Une valeur limite choisie à l&#x27;avance : selon que la mesure est au-dessous ou au-dessus, le programme ne fait pas la même chose. Ici, 40 % d&#x27;humidité au départ ; puis deux seuils, 35 % et 45 %. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « seuil », sens 9 (physique) : « Valeur d&#x27;un paramètre dont dépend un phénomène » — https://www.larousse.fr/dictionnaires/francais/seuil ; l&#x27;exemple : la séquence, l&#x27;ouverture</small></dd>
+  <dt>simulation</dt>
+  <dd>Faire marcher un modèle, sur écran. <small class="source">Source : le vocabulaire de la séquence 3e_C7.1 du site</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 10 mots</span></h2>
+ <dl>
+  <dt>algorithme</dt>
+  <dd>Une suite de règles à suivre, dans l&#x27;ordre, pour résoudre un problème. Ici, la règle qui dit quand arroser le jardin. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « algorithme » : « Ensemble de règles opératoires dont l&#x27;application permet de résoudre un problème » — https://www.larousse.fr/dictionnaires/francais/algorithme</small></dd>
+  <dt>boucle</dt>
+  <dd>Une partie d&#x27;un programme qui se répète. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « boucle », sens 11 (informatique) : « Ensemble d&#x27;instructions d&#x27;un programme dont l&#x27;exécution est répétée » — https://www.larousse.fr/dictionnaires/francais/boucle</small></dd>
+  <dt>carte programmable</dt>
+  <dd>Une petite carte électronique qui suit un programme : elle reçoit des informations et décide quoi faire. Ici, c&#x27;est elle qui décide de mettre la pompe en marche. <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt>cause</dt>
+  <dd>Ce qui provoque une panne. À ne pas confondre avec le symptôme, qui est seulement ce que l&#x27;on observe. <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt>comportement</dt>
+  <dd>Ce que fait l&#x27;objet. En anglais : behaviour. <small class="source">Source : le vocabulaire de la séquence 5e_C7.1 du site</small></dd>
+  <dt>condition</dt>
+  <dd>Ce qui doit être vrai pour qu&#x27;une action ait lieu. Dans un programme, c&#x27;est une question qui a deux réponses : OUI (vrai) ou NON (faux). <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Documentation officielle de Python, tutoriel, « 3.2. Premiers pas vers la programmation » : « tant que la condition (ici : a &lt; 10) reste vraie » — https://docs.python.org/fr/3/tutorial/introduction.html#first-steps-towards-programming ; Larousse en ligne, « condition », sens 4 : « dont l&#x27;existence est nécessaire pour que quelque chose ait lieu » — https://www.larousse.fr/dictionnaires/francais/condition</small></dd>
+  <dt>critère</dt>
+  <dd>Ce qui sert à juger : un critère de réussite dit à quoi on reconnaît un travail réussi. <small class="source">Source : le vocabulaire de la séquence 4e_C1.1 du site, qui cite : Larousse en ligne, « critère », sens 1 — https://www.larousse.fr/dictionnaires/francais/crit%C3%A8re/20567</small></dd>
+  <dt>état</dt>
+  <dd>La situation d&#x27;un appareil à un moment donné. Ici, la pompe est en marche ou à l&#x27;arrêt. <small class="source">Source : le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « état », sens 5 : « Situation de quelque chose à un moment donné » — https://www.larousse.fr/dictionnaires/francais/%C3%A9tat ; l&#x27;exemple : la séquence, séance 1</small></dd>
+  <dt>humidité</dt>
+  <dd>La quantité d&#x27;eau que contient la terre. Ici, elle se note en pourcentage (%) : plus le nombre est grand, plus le sol est mouillé. <small class="source">Source : la séquence, séance 1</small></dd>
+  <dt>spécifier</dt>
+  <dd>Décrire avec précision ce qu&#x27;il faut changer, avant de le faire. <small class="source">Source : la séquence, séance 1 (encadré « À retenir »)</small></dd>
+ </dl>
+</section>
+<section id="seance-s2">
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 1 mot</span></h2>
+ <dl>
+  <dt>sauvegarder</dt>
+  <dd>Garder une copie d&#x27;un programme avant de le modifier, pour pouvoir revenir en arrière. <small class="source">Source : la séquence, séance 2 (encadré « À retenir »)</small></dd>
+ </dl>
+</section>
 <section>
  <h2>C6.1 <span class="compte">· 15 notions</span></h2>
  <dl>
@@ -1739,7 +1808,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </section>
 </main>
 <footer>
-  Chaque ligne provient d'une question de qcm_4e_C6.1-C6.3_ajuster_programme_jardin.html. Rien n'a été réécrit ici :
+  Les mots des séances viennent de vocabulaire_4e_C6.1.json : chacun porte sa source, et chacun
+  figure dans le texte de sa séance (ou de l'ouverture, pour les mots de base).
+  Les notions viennent mot pour mot des QCM (qcm_4e_C6.1-C6.3_ajuster_programme_jardin.html) : rien n'a été réécrit ici,
   ce lexique rassemble ce que les corrections disaient déjà, une par une.
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>
