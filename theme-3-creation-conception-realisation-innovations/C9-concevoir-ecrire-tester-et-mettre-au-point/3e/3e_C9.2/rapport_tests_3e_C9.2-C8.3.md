@@ -364,3 +364,15 @@ capture ; un test de plus refuse tout retour d'un `blocs_palier*.svg`.
   dans son cadre ; la page ne défile pas de côté.
 - Non exécuté : les quatre programmes de palier n'ont pas été joués au simulateur de Vittascience ni téléversés ; le code
   Arduino que Vittascience engendre pour chacun a été lu.
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la vague
+
+Demande de Pascal du 24/12/2026 (« maintenant »). Geste `vague` de `_outils/relief/proposer_relief.py` : il pose seulement ce
+qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par l'outil).
+
+- **Posé** : 20 notion(s) — algorithme, cahier des charges, capteur, critère, non-régression, procès-verbal, prototype, recette, seuil, sous-programme, trace, élaborer, événement ; 6 vigilance(s) ; 2 lien(s) logique(s) ; 23 verbe(s) de consigne ; 11 encadré(s) « À retenir » à mots cachés ; une légende repliée sous la carte « Avant de commencer ».
+- **Reste à juger à la main** : 139 gras d'insistance dans le fil du texte ; les vigilances hors des « À retenir ».
+- **Vérifié** : `controle_relief.py --strict` sans écart nouveau ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes à jour ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.

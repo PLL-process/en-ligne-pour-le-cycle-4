@@ -3363,6 +3363,402 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
 }
 @media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
+<!-- relief v2 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
+<style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,Canvas) !important;background: var(--text,CanvasText) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,Canvas);color: var(--text,CanvasText);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,ButtonFace);color: var(--text,ButtonText);font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,ButtonFace);color: var(--text,ButtonText);font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,Field);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
+<script>
+/*! relief.js — les mots en relief (skill mots-en-relief). SOURCE UNIQUE : posée dans les pages par
+   poser_relief.py, entre deux marqueurs. Ne pas la modifier dans une page.
+
+   Ce que fait ce script, et rien d'autre :
+     1. une notion (data-relief="n" avec data-def) se touche, se survole à la souris ou s'ouvre au clavier : sa
+        définition s'affiche près du mot ; une notion marquée data-relief-renvoi prend la définition de la même notion
+        ailleurs dans la page (un bloc écrit par un outil ne porte pas la définition : il renvoie) ;
+     2. un emplacement [data-relief-legende] reçoit la légende des formes que la page emploie ;
+     3. une zone [data-relief-cache] reçoit le bouton « Cacher les mots à retenir » (les notions deviennent des trous
+        que l'élève retrouve, puis touche pour vérifier).
+   Sans ce script, la page reste entière : les formes sont posées par la feuille de style seule.
+   Aucun réseau, aucun stockage, aucune dépendance ; fonctionne hors ligne et en file://. */
+(function () {
+  "use strict";
+  if (window.Relief) return;
+
+  var doc = document;
+  var NOTION = '[data-relief="n"]';
+  var NOTION_DEFINIE = '[data-relief="n"][data-def]';
+  var NOTION_OUVRABLE = NOTION_DEFINIE + ',[data-relief="n"][data-relief-renvoi]';
+  var SURVOL = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+  var COMMANDES = "a[href],button,label,summary,select,option,textarea,input";
+  var LEGENDE = [
+    ["n", "mot à retenir", "touche-le ou survole-le : sa définition s’ouvre"],
+    ["l", "donc", "un mot qui relie deux idées"],
+    ["v", "n’est pas", "attention, piège"],
+    ["c", "Compare", "ce que tu dois faire"]
+  ];
+  var fiche = null, parties = null, ouvertPar = null, popover = false, audio = null, attente = 0;
+  var parSurvol = false, minuterie = 0;
+
+  function cleDe(el) {
+    return (el.getAttribute("data-terme") || el.textContent).replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  /* la notion qui porte la définition : elle-même, ou la même notion ailleurs dans la page */
+  function sourceDe(el) {
+    if (el.hasAttribute("data-def")) return el;
+    if (!el.hasAttribute("data-relief-renvoi")) return null;
+    var cle = cleDe(el), liste = doc.querySelectorAll(NOTION_DEFINIE);
+    for (var i = 0; i < liste.length; i++) if (cleDe(liste[i]) === cle) return liste[i];
+    return null;
+  }
+  function annulerMinuterie() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = 0; }
+  }
+
+  function zoneEteinte(el) {
+    var z = el.closest("[data-relief-zone]");
+    return !!z && z.getAttribute("data-relief-zone") === "aucun";
+  }
+  function dansUneCommande(el) {
+    var c = el.parentElement && el.parentElement.closest(COMMANDES);
+    return !!c;
+  }
+  function estNatif(el) {
+    return el.tagName === "A" || el.tagName === "BUTTON";
+  }
+  function rendreTouchable(el) {
+    if (el.hasAttribute("data-relief-pret")) return;
+    el.setAttribute("data-relief-pret", "");
+    if (estNatif(el)) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+  }
+
+  /* ---------- 1. La définition au toucher ---------- */
+
+  function preparer(racine) {
+    var liste = racine.querySelectorAll ? racine.querySelectorAll(NOTION_OUVRABLE) : [];
+    for (var i = 0; i < liste.length; i++) {
+      var el = liste[i];
+      if (el.hasAttribute("data-relief-pret") || zoneEteinte(el) || dansUneCommande(el) || !sourceDe(el)) continue;
+      rendreTouchable(el);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function creer(nom, classe, texte) {
+    var el = doc.createElement(nom);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    return el;
+  }
+
+  function creerFiche() {
+    fiche = creer("div", "relief-fiche");
+    fiche.id = "relief-fiche";
+    fiche.setAttribute("role", "dialog");
+    fiche.setAttribute("tabindex", "-1");
+    parties = {
+      mot: creer("strong", "relief-fiche-mot"),
+      def: creer("p", "relief-fiche-def"),
+      ex: creer("p", "relief-fiche-ex"),
+      ecouter: creer("button", "relief-fiche-ecouter", "🔊 Écouter"),
+      fermer: creer("button", "relief-fiche-fermer", "✕")
+    };
+    parties.ecouter.type = "button";
+    parties.fermer.type = "button";
+    parties.fermer.setAttribute("aria-label", "Fermer la définition");
+    fiche.appendChild(parties.mot);
+    fiche.appendChild(parties.def);
+    fiche.appendChild(parties.ex);
+    fiche.appendChild(parties.ecouter);
+    fiche.appendChild(parties.fermer);
+    /* popover « manual » : la fiche passe au-dessus des barres fixes (mode mission), et c'est ce script qui décide
+       quand elle se ferme — un second toucher sur le même mot la referme au lieu de la rouvrir. */
+    popover = typeof fiche.showPopover === "function";
+    if (popover) fiche.setAttribute("popover", "manual");
+    parties.ecouter.addEventListener("click", ecouter);
+  }
+
+  function remplir(el) {
+    var source = sourceDe(el) || el;
+    var mot = el.getAttribute("data-terme") || source.getAttribute("data-terme") || el.textContent.replace(/\s+/g, " ").trim();
+    var ex = source.getAttribute("data-ex");
+    var son = source.getAttribute("data-audio");
+    parties.mot.textContent = mot;
+    parties.def.textContent = source.getAttribute("data-def");
+    parties.ex.textContent = "";
+    parties.ex.hidden = !ex;
+    if (ex) {
+      parties.ex.appendChild(creer("b", "", "Exemple : "));
+      parties.ex.appendChild(doc.createTextNode(ex));
+    }
+    parties.ecouter.hidden = !son;
+    parties.ecouter.setAttribute("data-src", son || "");
+    fiche.setAttribute("aria-label", "Définition : " + mot);
+  }
+
+  function ecouter() {
+    var src = parties.ecouter.getAttribute("data-src");
+    if (!src) return;
+    if (audio) { audio.pause(); audio = null; }
+    try {
+      audio = new Audio(src);
+      audio.addEventListener("error", function () { parties.ecouter.hidden = true; });
+      var lecture = audio.play();
+      if (lecture && lecture.catch) lecture.catch(function () { parties.ecouter.hidden = true; });
+    } catch (e) { parties.ecouter.hidden = true; }
+  }
+
+  function placer() {
+    attente = 0;
+    if (!ouvertPar || !fiche) return;
+    var r = ouvertPar.getBoundingClientRect();
+    var largeur = doc.documentElement.clientWidth, hauteur = window.innerHeight, marge = 8;
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > hauteur) { fermer(false); return; }
+    var fw = fiche.offsetWidth, fh = fiche.offsetHeight;
+    var x = Math.max(marge, Math.min(r.left, largeur - fw - marge));
+    var dessous = r.bottom + marge, dessus = r.top - fh - marge;
+    var y = (dessous + fh <= hauteur - marge || dessus < marge) ? dessous : dessus;
+    y = Math.max(marge, Math.min(y, hauteur - fh - marge));
+    fiche.style.left = Math.round(x) + "px";
+    fiche.style.top = Math.round(y) + "px";
+  }
+  function replacer() {
+    if (ouvertPar && !attente) attente = window.requestAnimationFrame(placer);
+  }
+
+  function ouvrir(el, auClavier) {
+    if (!fiche) creerFiche();
+    if (ouvertPar) fermer(false);
+    remplir(el);
+    /* dans un <dialog> ouvert en modal, le reste de la page est inerte : la fiche loge dans le dialogue */
+    var hote = el.closest("dialog[open]") || doc.body;
+    if (fiche.parentNode !== hote) hote.appendChild(fiche);
+    ouvertPar = el;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "true");
+    el.setAttribute("aria-controls", fiche.id);
+    fiche.classList.add("relief-ouverte");
+    if (popover) {
+      try { fiche.showPopover(); } catch (e) { popover = false; fiche.removeAttribute("popover"); }
+    }
+    placer();
+    if (auClavier) fiche.focus({ preventScroll: true });
+  }
+
+  function fermer(rendreLeFocus) {
+    annulerMinuterie();
+    if (!ouvertPar) return;
+    var el = ouvertPar;
+    ouvertPar = null;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "false");
+    if (audio) { audio.pause(); audio = null; }
+    fiche.classList.remove("relief-ouverte");
+    if (popover) { try { fiche.hidePopover(); } catch (e) { /* déjà fermée */ } }
+    if (rendreLeFocus && el.focus) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- 2. La légende ---------- */
+
+  function poserLegendes(racine) {
+    var places = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-legende]:not([data-relief-pret])") : [];
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      place.setAttribute("data-relief-pret", "");
+      var volet = creer("details", "relief-legende");
+      if (place.getAttribute("data-relief-legende") === "ouverte") volet.open = true;
+      volet.appendChild(creer("summary", "", "🔎 Les mots en relief"));
+      var liste = creer("ul");
+      for (var j = 0; j < LEGENDE.length; j++) {
+        var code = LEGENDE[j][0];
+        if (!doc.querySelector('[data-relief="' + code + '"]')) continue;
+        var ligne = creer("li");
+        var exemple = creer("span", "", LEGENDE[j][1]);
+        exemple.setAttribute("data-relief", code);
+        ligne.appendChild(exemple);
+        ligne.appendChild(creer("span", "", LEGENDE[j][2]));
+        liste.appendChild(ligne);
+      }
+      if (!liste.children.length) continue;
+      volet.appendChild(liste);
+      place.appendChild(volet);
+    }
+  }
+
+  /* ---------- 3. Les mots cachés ---------- */
+
+  function notionsDe(zone) {
+    return zone.querySelectorAll(NOTION);
+  }
+  function estCachee(el) {
+    return !!el.closest(".relief-masque") && !el.classList.contains("relief-revele");
+  }
+  function compter(zone) {
+    var mots = notionsDe(zone), trouves = 0;
+    for (var i = 0; i < mots.length; i++) if (mots[i].classList.contains("relief-revele")) trouves++;
+    var compte = zone.reliefBarre.querySelector(".relief-cache-compte");
+    if (!zone.classList.contains("relief-masque")) compte.textContent = "";
+    else if (trouves === mots.length) compte.textContent = "Tous les mots sont retrouvés : " + trouves + " sur " + mots.length + ".";
+    else compte.textContent = trouves + (trouves > 1 ? " mots retrouvés" : " mot retrouvé") + " sur " + mots.length;
+  }
+  function liberer(el) {
+    el.removeAttribute("aria-label");
+    if (el.hasAttribute("data-relief-prete")) {
+      el.removeAttribute("data-relief-prete");
+      el.removeAttribute("data-relief-pret");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("role");
+      if (el.hasAttribute("data-def") && el.parentNode) preparer(el.parentNode);
+    }
+  }
+  function basculer(zone) {
+    var cacher = !zone.classList.contains("relief-masque");
+    var mots = notionsDe(zone), barre = zone.reliefBarre;
+    if (ouvertPar) fermer(false);
+    zone.classList.toggle("relief-masque", cacher);
+    for (var i = 0; i < mots.length; i++) {
+      var el = mots[i];
+      el.classList.remove("relief-revele");
+      if (cacher) {
+        if (!el.hasAttribute("data-relief-pret") && !dansUneCommande(el)) {
+          rendreTouchable(el);
+          el.setAttribute("data-relief-prete", "");
+        }
+        el.setAttribute("aria-label", "mot caché");
+      } else liberer(el);
+    }
+    var bouton = barre.querySelector(".relief-cache-bouton");
+    bouton.textContent = cacher ? "👁 Montrer tous les mots" : "🙈 Cacher les mots à retenir";
+    bouton.setAttribute("aria-pressed", cacher ? "true" : "false");
+    barre.querySelector(".relief-cache-aide").hidden = !cacher;
+    compter(zone);
+  }
+  function reveler(el) {
+    var zone = el.closest(".relief-masque");
+    el.classList.add("relief-revele");
+    liberer(el);
+    if (zone && zone.reliefBarre) compter(zone);
+  }
+  function poserCaches(racine) {
+    var zones = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-cache]:not([data-relief-pret])") : [];
+    for (var i = 0; i < zones.length; i++) {
+      var zone = zones[i];
+      if (!notionsDe(zone).length || zoneEteinte(zone) || !zone.parentNode) continue;
+      zone.setAttribute("data-relief-pret", "");
+      var barre = creer("div", "relief-cache-barre");
+      var bouton = creer("button", "relief-cache-bouton", "🙈 Cacher les mots à retenir");
+      bouton.type = "button";
+      bouton.setAttribute("aria-pressed", "false");
+      var compte = creer("span", "relief-cache-compte");
+      compte.setAttribute("aria-live", "polite");
+      var aide = creer("p", "relief-cache-aide",
+        "Retrouve chaque mot dans ta tête, ou écris-le sur une feuille de brouillon. Puis touche le trou pour vérifier.");
+      aide.hidden = true;
+      barre.appendChild(bouton);
+      barre.appendChild(compte);
+      barre.appendChild(aide);
+      zone.parentNode.insertBefore(barre, zone);
+      zone.reliefBarre = barre;
+      bouton.addEventListener("click", basculer.bind(null, zone));
+    }
+  }
+
+  /* ---------- Écoutes : une seule de chaque, pour toute la page (un écran recopié par le mode mission marche aussi) ---------- */
+
+  doc.addEventListener("click", function (e) {
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    var notion = cible.closest(NOTION);
+    if (notion && estCachee(notion)) { e.preventDefault(); reveler(notion); return; }
+    if (fiche && fiche.contains(cible)) {
+      if (cible.closest(".relief-fiche-fermer")) fermer(true);
+      return;
+    }
+    if (notion && notion.hasAttribute("data-relief-pret") && !zoneEteinte(notion) && sourceDe(notion)) {
+      e.preventDefault(); /* un lien vers le lexique reste le repli sans script ; avec le script, la fiche suffit */
+      annulerMinuterie();
+      /* ouverte par le survol : le clic la garde ouverte (elle ne se fermera plus quand la souris s'éloigne) */
+      if (ouvertPar === notion && parSurvol) { parSurvol = false; return; }
+      if (ouvertPar === notion) fermer(false); else ouvrir(notion, false);
+      return;
+    }
+    if (ouvertPar) fermer(false);
+  });
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ouvertPar) { fermer(true); return; }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var cible = e.target;
+    if (!cible || !cible.matches || !cible.matches(NOTION) || estNatif(cible)) return;
+    if (estCachee(cible)) { e.preventDefault(); reveler(cible); return; }
+    if (!cible.hasAttribute("data-relief-pret") || !sourceDe(cible)) return;
+    e.preventDefault();
+    annulerMinuterie();
+    if (ouvertPar === cible && !parSurvol) fermer(true); else { ouvrir(cible, true); parSurvol = false; }
+  });
+
+  /* À la souris seulement (un écran tactile n'a pas de survol) : la définition s'ouvre quand le pointeur s'arrête sur
+     le mot, et se referme quand il le quitte — sauf s'il passe sur la fiche, ou si un clic l'a gardée ouverte. */
+  doc.addEventListener("mouseover", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    if (fiche && fiche.contains(cible)) { annulerMinuterie(); return; }
+    var notion = cible.closest(NOTION);
+    if (!notion || !notion.hasAttribute("data-relief-pret") || zoneEteinte(notion) || estCachee(notion) || !sourceDe(notion)) return;
+    annulerMinuterie();
+    if (ouvertPar === notion) return;
+    if (ouvertPar && !parSurvol) return; /* une fiche gardée ouverte par un clic ne se remplace pas au passage */
+    minuterie = setTimeout(function () {
+      minuterie = 0;
+      if (ouvertPar && !parSurvol) return;
+      ouvrir(notion, false);
+      parSurvol = true;
+    }, 180);
+  });
+  doc.addEventListener("mouseout", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target, vers = e.relatedTarget;
+    if (!cible || !cible.closest) return;
+    if (!cible.closest(NOTION) && !(fiche && fiche.contains(cible))) return;
+    if (vers && ((fiche && fiche.contains(vers)) || (ouvertPar && ouvertPar.contains(vers)))) return;
+    annulerMinuterie();
+    if (ouvertPar && parSurvol) minuterie = setTimeout(function () { minuterie = 0; if (parSurvol) fermer(false); }, 260);
+  });
+
+  window.addEventListener("scroll", replacer, true);
+  window.addEventListener("resize", replacer);
+
+  function appliquer(racine) {
+    racine = racine || doc;
+    preparer(racine);
+    poserLegendes(racine);
+    poserCaches(racine);
+  }
+
+  function demarrer() {
+    appliquer(doc);
+    /* ce qu'un autre script ajoute plus tard (écran de mission recopié, correction dépliée) est préparé à son tour */
+    if (window.MutationObserver && doc.body) {
+      new MutationObserver(function (lots) {
+        for (var i = 0; i < lots.length; i++) {
+          var ajouts = lots[i].addedNodes;
+          for (var j = 0; j < ajouts.length; j++) {
+            var noeud = ajouts[j];
+            if (noeud.nodeType !== 1 || noeud === fiche || (fiche && fiche.contains(noeud))) continue;
+            if (noeud.matches && noeud.matches(NOTION_DEFINIE)) preparer(noeud.parentNode || doc);
+            appliquer(noeud);
+          }
+        }
+      }).observe(doc.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.Relief = { version: "2", appliquer: appliquer, fermer: function () { fermer(false); } };
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+})();
+</script>
+<!-- relief : fin -->
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -3436,6 +3832,7 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
     <br>Après chaque exercice, compare avec la correction.</li>
   </ul>
 </section>
+<div data-relief-legende></div>
 <!-- Le lien vers les quatre pages fait partie de l'ouverture : visible à la séance 1, replié dans le volet ensuite. -->
 <p class="repli-tout-en-un" id="vers-quatre-pages">📚 <b>Cette page contient la séquence entière</b> — pratique quand le réseau est capricieux, ou pour tout avoir sous la main. <br>Tu préfères des pages plus courtes ? Les <b>quatre pages</b>, une par grande étape de deux séances, partagent exactement les mêmes réponses enregistrées :
 <a href="sequence_3e_C9.2-C8.3_station_1_besoin-et-algorithme.html">1 · Besoin et algorithme — séances 1 et 2</a> ·
@@ -3550,14 +3947,14 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
   <p style="font-size:.9em;color:var(--sub)"><b>D'où viennent 63, 118 et 178 ?</b> Ce sont les <b>seuils du cahier des charges fictif</b> : 63 pour « tempête tropicale », 118 pour « ouragan » et 178 pour « ouragan majeur ». Ils s’inspirent d’ordres de grandeur météorologiques : la <a href="https://www.nhc.noaa.gov/aboutsshws.php">classification du NHC</a> classe les ouragans selon le vent soutenu et place le début de la catégorie 1 à 64 nœuds, environ 119 km/h. Les seuils de l’exercice ne sont pas un code de vigilance.</p>
   <p style="font-size:.9em;color:var(--sub)">Attention toutefois : une vraie <b>vigilance</b> de Météo-France ne se décide pas sur le seul vent — elle croise la pluie, la houle et la trajectoire. <br>Notre prototype, lui, ne mesure que le vent. <br>Et il le mesure avec un <b>potentiomètre qui SIMULE l'anémomètre</b> : tourner le bouton, c'est faire souffler le vent. <i>(Matériel réel de la version 🅰 : très basse tension 5 V (volts) uniquement.)</i></p>
   <p style="font-size:.85em;color:var(--sub)"><i>Le courrier de la mairie est un <b>scénario pédagogique fictif inspiré de situations réelles</b> : la commande et ses seuils numériques sont ceux de la maquette.</i></p>
-  <div class="retenir" style="margin-top:1rem"><b>🌀 Aux Antilles, la vigilance cyclonique compte CINQ niveaux</b> — et elle ne s'arrête pas au rouge :
+  <div class="retenir" style="margin-top:1rem"><b>🌀 Aux Antilles, la vigilance cyclonique compte CINQ niveaux</b> — et elle <strong data-relief="v">ne s'arrête pas</strong> au rouge :
     <b>jaune</b> (soyez attentif) → <b>orange</b> (préparez-vous) → <b>rouge</b> (confinement : plus personne dehors)
     → <b>violet</b> (confinement absolu, danger extrême — même les secours ne circulent plus) → <b>gris</b>
     (phase de sauvegarde, après le passage : on ressort prudemment, on fait le bilan et on porte secours).
     Retiens l'ordre complet — <i>du jaune au gris en passant par le violet</i> — il revient dans le défi bonus.</div>
 
-  <div class="retenir" style="margin-top:1rem"><b>📣 Mesure, vigilance, alerte : trois choses différentes</b> — et
-    c'est la clé pour comprendre ce que ta station peut, et ne peut pas, faire.
+  <div class="retenir" style="margin-top:1rem" data-relief-cache><b>📣 Mesure, vigilance, alerte : trois choses différentes</b> — et
+    c'est la clé pour comprendre ce que ta station peut, et <strong data-relief="v">ne peut pas</strong>, faire.
     <ol class="trois-niveaux" aria-label="Les trois niveaux : mesure, vigilance, alerte">
       <li class="niv niv-mesure">
         <div class="niv-tete">
@@ -3565,7 +3962,7 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
           <span class="niv-nom">LA MESURE</span>
           <span class="niv-genre">un <b>fait</b></span>
         </div>
-        <div class="niv-qui"><span class="niv-eti">Qui la produit</span> un <b>capteur</b> — l'anémomètre de ta station</div>
+        <div class="niv-qui"><span class="niv-eti">Qui la produit</span> un <b data-relief="n" data-def="Élément qui mesure une grandeur (chaleur, fumée, lumière) et la transforme en un signal, souvent électrique, qu&#x27;une machine peut utiliser.">capteur</b> — l'anémomètre de ta station</div>
         <div class="niv-dit"><span class="niv-eti">Ce que ça dit</span> «&nbsp;le vent souffle à 122&nbsp;km/h&nbsp;»<br>
           <span class="niv-glose">Un nombre, rien d'autre. <b>Aucune décision.</b></span></div>
         <div class="niv-ici">📍 <b>Ta station s'arrête ICI.</b></div>
@@ -3594,7 +3991,7 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
     <p style="margin:10px 0 0"><b>Ta station s'arrête au premier niveau.</b><br>Elle mesure, elle affiche, elle alerte
     <i>les gens qui sont devant elle</i> — elle ne prononce ni vigilance ni alerte, et elle ne le pourra jamais :
     ce ne sont pas des mesures, ce sont des <b>décisions humaines</b>, prises par des institutions responsables de
-    leurs conséquences. <br>C'est pour cela que les niveaux de notre prototype s'appellent <b>veille · tempête tropicale ·
+    leurs conséquences. <br>C'est pour cela que les niveaux de notre <b data-relief="n" data-def="Le premier exemplaire d&#x27;un appareil, construit pour l&#x27;essayer avant d&#x27;en fabriquer d&#x27;autres.">prototype</b> s'appellent <b>veille · tempête tropicale ·
     ouragan · ouragan majeur</b> — des états du vent — et non « vigilance jaune » ou « alerte rouge ».</p>
     <p style="margin:8px 0 0;font-size:.9em;color:var(--sub)">Source : préfecture de la Martinique, risque cyclonique
     — « les bulletins de vigilance cyclonique sont émis par Météo France », « les alertes à la population sont émises
@@ -3827,7 +4224,7 @@ F0</span><span class="menu-fleche" aria-hidden="true">▾</span></span><span cla
 d&#x27;écart » :
 impératif :
 « n&#x27;importe
-cyclones :</span></td></tr></tbody></table></div></div><p><button type="button" class="btn verifier">✔ Vérifier mes réponses</button></p><div class="retour" data-retour aria-live="polite"></div><details class="aide"><summary>💡 Aide 1 — pour démarrer</summary><p>Remplis le tableau <b>colonne par colonne</b>. Pour chaque case, relis la définition du mot, juste au-dessus, dans «&nbsp;Les mots de référence&nbsp;».</p></details><details class="aide"><summary>💡 Aide 2 — le raisonnement pas à pas</summary><ul><li><b>Fonction</b>&nbsp;: deux interacteurs reliés en passant par l'objet → FP&nbsp;; un seul → FC.</li><li><b>Désignation</b>&nbsp;: le premier mot est un verbe à l'infinitif (permettre, résister, être…).</li><li><b>Critère</b>&nbsp;: demande-toi «&nbsp;qu'est-ce que je mesurerais&nbsp;?&nbsp;». Une valeur avec «&nbsp;au moins&nbsp;» ou «&nbsp;au plus&nbsp;» est un niveau, pas un critère.</li><li><b>Niveau</b>&nbsp;: un nombre <b>et</b> l'unité du critère&nbsp;: un temps → des secondes ou des minutes&nbsp;; une température → des degrés Celsius.</li><li><b>Flexibilité</b>&nbsp;: aucun écart → F0&nbsp;; <br>un écart à une condition → F1&nbsp;; <br>un petit écart sans condition → F2&nbsp;; <br>un écart large → F3. Elle ne dit pas l'importance de la fonction.</li></ul></details><details class="correction"><summary>🔍 La correction complète, et pourquoi</summary><div class="demo"><div class="ligne"><b>Ligne 1, le vent et les habitants</b> → FP (le vent → les habitants) <br>«&nbsp;Annoncer aux habitants le niveau d'alerte du vent&nbsp;» <br>critère&nbsp;: Vitesse du vent mesurée, en kilomètres par heure <br>niveau&nbsp;: tempête tropicale à partir de 63 km/h <br>F0, impératif</div><div class="ligne"><b>Fonction</b> → FP&nbsp;: deux interacteurs reliés <b>en passant par l'objet</b> → le service rendu → <b>FP</b>. <br>Les pièges&nbsp;: <br>FC → Deux interacteurs, le vent → les habitants, reliés en passant par l'objet : c'est la FP, le service rendu, pas une condition.</div><div class="ligne"><b>Désignation</b> → « Annoncer aux habitants le niveau d'alerte du vent »&nbsp;: elle commence par le verbe à l'infinitif «&nbsp;annoncer&nbsp;». <br>Les pièges&nbsp;: <br>« Annonce du niveau d'alerte » → « Annonce » est un nom : une fonction commence par un verbe à l'infinitif, « annoncer »&nbsp;; <br>« La station annonce le niveau d'alerte » → Cette phrase a un sujet, « la station », et un verbe conjugué : une fonction commence directement par son verbe à l'infinitif&nbsp;; <br>« Un anémomètre relié à la carte » → C'est une solution, pas une fonction : ce sont des constituants, pas le service rendu. La fonction dit ce que l'objet doit faire.</div><div class="ligne"><b>Critère</b> → Vitesse du vent mesurée, en kilomètres par heure&nbsp;: on mesure la vitesse du vent, puis on la compare aux seuils. <br>Les pièges&nbsp;: <br>« À partir de 63 km/h » est un niveau, la valeur à atteindre. Le critère est ce qu'on mesure ; <br>ici : vitesse du vent mesurée, en kilomètres par heure&nbsp;; <br><br>« Un écran qui affiche le niveau » est une solution : c'est un constituant qui affiche. Le critère dit ce qu'on mesure, pas avec quoi on y arrive&nbsp;; <br>« Nombre d'appuis sur le bouton » → Le bouton sert à acquitter l'alarme ; il ne dit rien du vent.</div><div class="ligne"><b>Niveau</b> → tempête tropicale à partir de 63 km/h&nbsp;: un nombre et l'unité de son critère. <br>Les pièges&nbsp;: <br>« tempête tropicale à partir de 63 » → Un nombre sans unité n'est pas un niveau : 63 quoi ? Des kilomètres par heure, des mètres par seconde ?&nbsp;; <br>« tempête tropicale à partir de 63 mètres par seconde » → 63 mètres par seconde, c'est plus de 220 km/h : l'unité change tout le niveau&nbsp;; <br>« quand le vent forcit » ne se mesure pas : un niveau, c'est un nombre et son unité.</div><div class="ligne"><b>Flexibilité</b> → F0, impératif&nbsp;: «&nbsp;Les seuils sont ceux de l'échelle des cyclones : pas un kilomètre par heure d'écart&nbsp;» → aucun écart accepté. <br>Les pièges&nbsp;: <br>F1 → « Les seuils sont ceux de l'échelle des cyclones : pas un kilomètre par heure d'écart » : aucun écart, même à une condition. Le niveau est impératif : F0&nbsp;; <br>F2 → « Les seuils sont ceux de l'échelle des cyclones : pas un kilomètre par heure d'écart » : aucun écart n'est accepté ; <br>« négociable » voudrait dire un petit écart sans condition&nbsp;; <br><br>F3 → « Les seuils sont ceux de l'échelle des cyclones : pas un kilomètre par heure d'écart » : rien n'est négociable ici ; F3 voudrait dire « n'importe quelle valeur me va ».</div><div class="ligne conclusion">Chaque ligne du cahier des charges a sa <b>fonction</b> (FP ou FC), sa <b>désignation</b> (un verbe à l'infinitif), son <b>critère</b> (ce qu'on mesure), son <b>niveau</b> (un nombre et son unité) et sa <b>flexibilité</b> (l'écart que le client accepte, de F0 impératif à F3 très négociable).</div></div></details><p class="retenir"><b>📌 À retenir&nbsp;:</b> chaque fonction du cahier des charges (FP ou FC) a une <b>désignation</b> qui commence par un <b>verbe à l'infinitif</b>, un <b>critère</b> (ce qu'on mesure), un <b>niveau</b> (un nombre et son unité) et une <b>flexibilité</b> (l'écart que le client accepte, de <b>F0</b> impératif à <b>F3</b> très négociable).</p><p class="piege"><b>⚠ Le piège classique&nbsp;:</b> prendre le niveau («&nbsp;au moins…&nbsp;») pour le critère, écrire un niveau sans unité, ou choisir la flexibilité d'après l'importance de la fonction au lieu de l'écart que le client accepte.</p></section><script type="application/json">{"exercices": {"rc_station_programmee_3e": {"cle": "rep_rappel-cdc_station-programmee-3e", "widgets": [{"type": "tableau", "name": "rc_station_programmee_3e__cdcf", "cases": [{"name": "rc_station_programmee_3e__cdcf_0_0", "bonne": "fp", "indice": null, "retours": {"fc": "Deux interacteurs, le vent → les habitants, reliés en passant par l'objet : c'est la FP, le service rendu, pas une condition."}}, {"name": "rc_station_programmee_3e__cdcf_0_1", "bonne": "bon", "indice": null, "retours": {"nom": "« Annonce » est un nom : une fonction commence par un verbe à l'infinitif, « annoncer ».", "sujet": "Cette phrase a un sujet, « la station », et un verbe conjugué : une fonction commence directement par son verbe à l'infinitif.", "solution": "C'est une solution, pas une fonction : ce sont des constituants, pas le service rendu. La fonction dit ce que l'objet doit faire."}}, {"name": "rc_station_programmee_3e__cdcf_0_2", "bonne": "bon", "indice": null, "retours": {"niveau": "« À partir de 63 km/h » est un niveau, la valeur à atteindre. Le critère est ce qu'on mesure ; ici : vitesse du vent mesurée, en kilomètres par heure.", "solution": "« Un écran qui affiche le niveau » est une solution : c'est un constituant qui affiche. Le critère dit ce qu'on mesure, pas avec quoi on y arrive.", "autre": "Le bouton sert à acquitter l'alarme ; il ne dit rien du vent."}}, {"name": "rc_station_programmee_3e__cdcf_0_3", "bonne": "bon", "indice": null, "retours": {"sans_unite": "Un nombre sans unité n'est pas un niveau : 63 quoi ? Des kilomètres par heure, des mètres par seconde ?", "unite": "63 mètres par seconde, c'est plus de 220 km/h : l'unité change tout le niveau.", "vague": "« quand le vent forcit » ne se mesure pas : un niveau, c'est un nombre et son unité."}}, {"name": "rc_station_programmee_3e__cdcf_0_4", "bonne": "f0", "indice": null, "retours": {"f1": "« Les seuils sont ceux de l'échelle des cyclones : pas un kilomètre par heure d'écart » : aucun écart, même à une condition. Le niveau est impératif : F0.", "f2": "« Les seuils sont ceux de l'échelle des cyclones : pas un kilomètre par heure d'écart » : aucun écart n'est accepté ; « négociable » voudrait dire un petit écart sans condition.", "f3": "« Les seuils sont ceux de l'échelle des cyclones : pas un kilomètre par heure d'écart » : rien n'est négociable ici ; F3 voudrait dire « n'importe quelle valeur me va »."}}], "vide": null}]}}}</script></section>
+cyclones :</span></td></tr></tbody></table></div></div><p><button type="button" class="btn verifier">✔ Vérifier mes réponses</button></p><div class="retour" data-retour aria-live="polite"></div><details class="aide"><summary>💡 Aide 1 — pour démarrer</summary><p>Remplis le tableau <b>colonne par colonne</b>. Pour chaque case, relis la définition du mot, juste au-dessus, dans «&nbsp;Les mots de référence&nbsp;».</p></details><details class="aide"><summary>💡 Aide 2 — le raisonnement pas à pas</summary><ul><li><b>Fonction</b>&nbsp;: deux interacteurs reliés en passant par l'objet → FP&nbsp;; un seul → FC.</li><li><b>Désignation</b>&nbsp;: le premier mot est un verbe à l'infinitif (permettre, résister, être…).</li><li><b>Critère</b>&nbsp;: demande-toi «&nbsp;qu'est-ce que je mesurerais&nbsp;?&nbsp;». Une valeur avec «&nbsp;au moins&nbsp;» ou «&nbsp;au plus&nbsp;» est un niveau, pas un critère.</li><li><b>Niveau</b>&nbsp;: un nombre <b>et</b> l'unité du critère&nbsp;: un temps → des secondes ou des minutes&nbsp;; une température → des degrés Celsius.</li><li><b>Flexibilité</b>&nbsp;: aucun écart → F0&nbsp;; <br>un écart à une condition → F1&nbsp;; <br>un petit écart sans condition → F2&nbsp;; <br>un écart large → F3. Elle ne dit pas l'importance de la fonction.</li></ul></details><details class="correction"><summary>🔍 La correction complète, et pourquoi</summary><div class="demo"><div class="ligne"><b>Ligne 1, le vent et les habitants</b> → FP (le vent → les habitants) <br>«&nbsp;Annoncer aux habitants le niveau d'alerte du vent&nbsp;» <br>critère&nbsp;: Vitesse du vent mesurée, en kilomètres par heure <br>niveau&nbsp;: tempête tropicale à partir de 63 km/h <br>F0, impératif</div><div class="ligne"><b>Fonction</b> → FP&nbsp;: deux interacteurs reliés <b>en passant par l'objet</b> → le service rendu → <b>FP</b>. <br>Les pièges&nbsp;: <br>FC → Deux interacteurs, le vent → les habitants, reliés en passant par l'objet : c'est la FP, le service rendu, pas une condition.</div><div class="ligne"><b>Désignation</b> → « Annoncer aux habitants le niveau d'alerte du vent »&nbsp;: elle commence par le verbe à l'infinitif «&nbsp;annoncer&nbsp;». <br>Les pièges&nbsp;: <br>« Annonce du niveau d'alerte » → « Annonce » est un nom : une fonction commence par un verbe à l'infinitif, « annoncer »&nbsp;; <br>« La station annonce le niveau d'alerte » → Cette phrase a un sujet, « la station », et un verbe conjugué : une fonction commence directement par son verbe à l'infinitif&nbsp;; <br>« Un anémomètre relié à la carte » → C'est une solution, pas une fonction : ce sont des constituants, pas le service rendu. La fonction dit ce que l'objet doit faire.</div><div class="ligne"><b>Critère</b> → Vitesse du vent mesurée, en kilomètres par heure&nbsp;: on mesure la vitesse du vent, puis on la compare aux seuils. <br>Les pièges&nbsp;: <br>« À partir de 63 km/h » est un niveau, la valeur à atteindre. Le critère est ce qu'on mesure ; <br>ici : vitesse du vent mesurée, en kilomètres par heure&nbsp;; <br><br>« Un écran qui affiche le niveau » est une solution : c'est un constituant qui affiche. Le critère dit ce qu'on mesure, pas avec quoi on y arrive&nbsp;; <br>« Nombre d'appuis sur le bouton » → Le bouton sert à acquitter l'alarme ; il ne dit rien du vent.</div><div class="ligne"><b>Niveau</b> → tempête tropicale à partir de 63 km/h&nbsp;: un nombre et l'unité de son critère. <br>Les pièges&nbsp;: <br>« tempête tropicale à partir de 63 » → Un nombre sans unité n'est pas un niveau : 63 quoi ? Des kilomètres par heure, des mètres par seconde ?&nbsp;; <br>« tempête tropicale à partir de 63 mètres par seconde » → 63 mètres par seconde, c'est plus de 220 km/h : l'unité change tout le niveau&nbsp;; <br>« quand le vent forcit » ne se mesure pas : un niveau, c'est un nombre et son unité.</div><div class="ligne"><b>Flexibilité</b> → F0, impératif&nbsp;: «&nbsp;Les seuils sont ceux de l'échelle des cyclones : pas un kilomètre par heure d'écart&nbsp;» → aucun écart accepté. <br>Les pièges&nbsp;: <br>F1 → « Les seuils sont ceux de l'échelle des cyclones : pas un kilomètre par heure d'écart » : aucun écart, même à une condition. Le niveau est impératif : F0&nbsp;; <br>F2 → « Les seuils sont ceux de l'échelle des cyclones : pas un kilomètre par heure d'écart » : aucun écart n'est accepté ; <br>« négociable » voudrait dire un petit écart sans condition&nbsp;; <br><br>F3 → « Les seuils sont ceux de l'échelle des cyclones : pas un kilomètre par heure d'écart » : rien n'est négociable ici ; F3 voudrait dire « n'importe quelle valeur me va ».</div><div class="ligne conclusion">Chaque ligne du cahier des charges a sa <b>fonction</b> (FP ou FC), sa <b>désignation</b> (un verbe à l'infinitif), son <b>critère</b> (ce qu'on mesure), son <b>niveau</b> (un nombre et son unité) et sa <b>flexibilité</b> (l'écart que le client accepte, de F0 impératif à F3 très négociable).</div></div></details><p class="retenir" data-relief-cache><b>📌 À retenir&nbsp;:</b> chaque fonction du <b data-relief="n" data-def="Les exigences de la mairie. En anglais : specifications.">cahier des charges</b> (FP ou FC) a une <b>désignation</b> qui commence par un <b>verbe à l'infinitif</b>, un <b data-relief="n" data-def="Ce qui sert à juger : un critère de réussite dit à quoi on reconnaît un travail réussi.">critère</b> (ce qu'on mesure), un <b>niveau</b> (un nombre et son unité) et une <b>flexibilité</b> (l'écart que le client accepte, de <b>F0</b> impératif à <b>F3</b> très négociable).</p><p class="piege"><b>⚠ Le piège classique&nbsp;:</b> prendre le niveau («&nbsp;au moins…&nbsp;») pour le critère, écrire un niveau sans unité, ou choisir la flexibilité d'après l'importance de la fonction au lieu de l'écart que le client accepte.</p></section><script type="application/json">{"exercices": {"rc_station_programmee_3e": {"cle": "rep_rappel-cdc_station-programmee-3e", "widgets": [{"type": "tableau", "name": "rc_station_programmee_3e__cdcf", "cases": [{"name": "rc_station_programmee_3e__cdcf_0_0", "bonne": "fp", "indice": null, "retours": {"fc": "Deux interacteurs, le vent → les habitants, reliés en passant par l'objet : c'est la FP, le service rendu, pas une condition."}}, {"name": "rc_station_programmee_3e__cdcf_0_1", "bonne": "bon", "indice": null, "retours": {"nom": "« Annonce » est un nom : une fonction commence par un verbe à l'infinitif, « annoncer ».", "sujet": "Cette phrase a un sujet, « la station », et un verbe conjugué : une fonction commence directement par son verbe à l'infinitif.", "solution": "C'est une solution, pas une fonction : ce sont des constituants, pas le service rendu. La fonction dit ce que l'objet doit faire."}}, {"name": "rc_station_programmee_3e__cdcf_0_2", "bonne": "bon", "indice": null, "retours": {"niveau": "« À partir de 63 km/h » est un niveau, la valeur à atteindre. Le critère est ce qu'on mesure ; ici : vitesse du vent mesurée, en kilomètres par heure.", "solution": "« Un écran qui affiche le niveau » est une solution : c'est un constituant qui affiche. Le critère dit ce qu'on mesure, pas avec quoi on y arrive.", "autre": "Le bouton sert à acquitter l'alarme ; il ne dit rien du vent."}}, {"name": "rc_station_programmee_3e__cdcf_0_3", "bonne": "bon", "indice": null, "retours": {"sans_unite": "Un nombre sans unité n'est pas un niveau : 63 quoi ? Des kilomètres par heure, des mètres par seconde ?", "unite": "63 mètres par seconde, c'est plus de 220 km/h : l'unité change tout le niveau.", "vague": "« quand le vent forcit » ne se mesure pas : un niveau, c'est un nombre et son unité."}}, {"name": "rc_station_programmee_3e__cdcf_0_4", "bonne": "f0", "indice": null, "retours": {"f1": "« Les seuils sont ceux de l'échelle des cyclones : pas un kilomètre par heure d'écart » : aucun écart, même à une condition. Le niveau est impératif : F0.", "f2": "« Les seuils sont ceux de l'échelle des cyclones : pas un kilomètre par heure d'écart » : aucun écart n'est accepté ; « négociable » voudrait dire un petit écart sans condition.", "f3": "« Les seuils sont ceux de l'échelle des cyclones : pas un kilomètre par heure d'écart » : rien n'est négociable ici ; F3 voudrait dire « n'importe quelle valeur me va »."}}], "vide": null}]}}}</script></section>
 </details>
 <!-- ateliers-representations:fin rc-station-programmee-3e -->
   <div class="activite" id="act1">
@@ -4255,7 +4652,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       <p><b>Limite :</b> le bouton pourrait aussi être vu comme une « commande » plutôt qu'un capteur — en 3e, on retient qu'il fait ENTRER une information, donc Acquérir.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> classer le bouton dans « Communiquer » parce qu'« on communique avec la machine » — regarde le SENS : l'information ENTRE dans la station, c'est Acquérir ; confondre exigence de comportement (quoi) et de performance (à quelle vitesse).</div>
-    <div class="retenir"><b>📌 À retenir :</b> un cahier des charges impose des exigences de <b>comportement</b> (ce que fait le système) et de <b>performance</b> (chiffrées, donc testables). L'<b>interaction humain-machine</b> ajoute une entrée d'un type nouveau : la décision d'un humain (bouton), à côté des grandeurs physiques (capteurs).</div>
+    <div class="retenir" data-relief-cache><b>📌 À retenir :</b> un <b data-relief="n" data-def="Les exigences de la mairie. En anglais : specifications.">cahier des charges</b> impose des exigences de <b>comportement</b> (ce que fait le système) et de <b>performance</b> (chiffrées, <span data-relief="l">donc</span> testables). L'<b>interaction humain-machine</b> ajoute une entrée d'un type nouveau : la décision d'un humain (bouton), à côté des grandeurs physiques (<b data-relief="n" data-def="Élément qui mesure une grandeur (chaleur, fumée, lumière) et la transforme en un signal, souvent électrique, qu&#x27;une machine peut utiliser." data-terme="capteur">capteurs</b>).</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> au moins 8 réponses justes sur 9 <b>et</b> une justification qui nomme l'information apportée par le bouton et sa source humaine.</div>
   </div>
 </section>
@@ -4266,7 +4663,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 <div class="seance-panel" id="s2" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Une fonction du cahier des charges d'une station&nbsp;: «&nbsp;Alerter la population&nbsp;». Critère&nbsp;: le volume de la sirène. Niveau&nbsp;: 90&nbsp;dB (décibels).</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -4484,7 +4881,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       <p><b>Limite :</b> notre algorithme relit le vent 5 fois par seconde — un vrai anémomètre lisse la mesure sur plusieurs secondes pour éviter qu'une rafale isolée fasse clignoter l'alerte.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> inverser l'ordre des seuils (tester 63 d'abord) — les niveaux « ouragan » et « ouragan majeur » deviennent inatteignables ; oublier les SINON et écrire trois SI indépendants — à 200 km/h les trois seraient vrais l'un après l'autre et l'affichage dépendrait du dernier exécuté ; croire que la boucle est une erreur de dessin ; lire « ≥ 178 » comme « au-dessus de 178 » et exclure 178 lui-même ; prendre la bulle de commentaire pour un symbole de l'algorigramme (et la recopier en rectangle sur sa feuille de brouillon) ; compter les losanges ou les commandes parmi les rectangles.</div>
-    <div class="retenir"><b>📌 À retenir :</b> un <b>algorithme</b> s'élabore en français avant d'être traduit en blocs. Dans des SI/SINON en cascade, <b>on teste le seuil le plus haut d'abord</b>. L'<b>algorigramme</b> (🎓 attendu au DNB) le dessine : ovale = début/fin, parallélogramme = entrée/sortie, rectangle = traitement, losange = décision OUI/NON, flèche qui remonte = boucle. <b>Seules ces formes-là sont des symboles</b> : tout ce qui est en pointillés, hors du flux des flèches, n'est qu'un commentaire de lecture. Et « <b>≥</b> » veut dire <b>supérieur OU ÉGAL</b> : le seuil appartient au niveau du dessus.</div>
+    <div class="retenir" data-relief-cache><b>📌 À retenir :</b> un <b data-relief="n" data-def="Une suite de règles à suivre, dans l&#x27;ordre, pour résoudre un problème.">algorithme</b> s'<b data-relief="n" data-def="Préparer quelque chose avec soin, en y réfléchissant longtemps." data-terme="élaborer">élabore</b> en français avant d'être traduit en blocs. Dans des SI/SINON en cascade, <b>on teste le seuil le plus haut d'abord</b>. L'<b>algorigramme</b> (🎓 attendu au DNB) le dessine : ovale = début/fin, parallélogramme = entrée/sortie, rectangle = traitement, losange = décision OUI/NON, flèche qui remonte = boucle. <b>Seules ces formes-là sont des symboles</b> : tout ce qui est en pointillés, hors du flux des flèches, n'est qu'un commentaire de lecture. Et « <b>≥</b> » veut dire <b>supérieur OU ÉGAL</b> : le seuil appartient au niveau du dessus.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> au moins 13 réponses justes sur les 14 questions. À l’oral, explique pourquoi 178 se teste avant 118 (et 118 avant 63), et pourquoi 178 km/h pile déclenche l’ouragan majeur.</div>
     <details class="prof approfondissement"><summary>🎓 Encart DNB — l'algorigramme est un grand classique de l'épreuve</summary>
       <p>À l'épreuve de sciences du DNB, on te demandera de <b>lire, compléter ou corriger</b> un algorigramme : entrées/sorties, traitements, losanges de décision, boucles. <br>Les gestes travaillés ici (suivre le chemin, vérifier l'ordre des tests, repérer la boucle) sont exactement ceux des sujets. <br>Entraînement complet : les questions illustrées du QCM de cette séquence, puis l'entraînement DNB (dossier 3e_C6.2).</p>
@@ -4887,7 +5284,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 <div class="seance-panel" id="s3" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Une station a trois seuils&nbsp;: tempête dès 63&nbsp;km/h (kilomètres par heure), ouragan dès 118&nbsp;km/h, ouragan majeur dès 178&nbsp;km/h.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -5060,7 +5457,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       <div><b>Ressources :</b> l'interface Vittascience, par le lien ci-dessous, les captures des 4 paliers, et le banc d'essai de la station (en haut de page).</div>
     </div></details>
 
-    <div class="retenir"><b>📏 Une seule échelle, une seule station.</b> Tu programmes en <b>km/h</b>, du début à la fin — dans l'éditeur, au banc d'essai, dans le protocole de recette et dans le procès-verbal. Il n'y a pas d'échelle « d'exercice » à côté de l'échelle « réelle » : c'est la même, et chaque nombre porte son unité.
+    <div class="retenir" data-relief-cache><b>📏 Une seule échelle, une seule station.</b> Tu programmes en <b>km/h</b>, du début à la fin — dans l'éditeur, au banc d'essai, dans le protocole de <b data-relief="n" data-def="Les essais avant la mise en service. En anglais : acceptance test.">recette</b> et dans le <b data-relief="n" data-def="Le document signé de la recette. En anglais : test report.">procès-verbal</b>. Il <strong data-relief="v">n'y a pas</strong> d'échelle « d'exercice » à côté de l'échelle « réelle » : c'est la même, et chaque nombre porte son unité.
       <details class="rappel-montage" style="margin-top:10px">
         <summary>📋 Le montage et ses quatre niveaux : seuils, broches, voyants, buzzer et écran</summary>
       <div style="overflow-x:auto;margin-top:10px">
@@ -5080,7 +5477,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       </details>
     </div>
 
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c5bbebdc2dd" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> avance <b>palier par palier</b>.<br>Premier geste : <b>enregistre et nomme ton programme</b> <code>3e-STATION-palier1-TON NOM</code> (un programme sans nom est introuvable la semaine suivante).<br>Puis, à chaque palier :<br>① Construis les blocs.<br>② Lance le <b>simulateur</b>.<br>③ Compare avec la capture du résultat attendu.<br>④ <b>Enregistre sous le nom du palier</b>.<br>⑤ Passe au palier suivant.<br>Tes manipulations au banc d'essai de cette page (en haut) sont tracées et comptent aussi pour la validation.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c5bbebdc2dd" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> avance <b>palier par palier</b>.<br>Premier geste : <b>enregistre et nomme ton programme</b> <code>3e-STATION-palier1-TON NOM</code> (un programme sans nom est introuvable la semaine suivante).<br>Puis, à chaque palier :<br>① <b data-relief="c">Construis</b> les blocs.<br>② <b data-relief="c">Lance</b> le <b>simulateur</b>.<br>③ <b data-relief="c">Compare</b> avec la capture du résultat attendu.<br>④ <b>Enregistre sous le nom du palier</b>.<br>⑤ Passe au palier suivant.<br>Tes manipulations au banc d'essai de cette page (en haut) sont tracées et comptent aussi pour la validation.</div>
 
     <div class="palier" id="vitta-embed">
       <h4>🖥 L'interface Vittascience — dans l'onglet Vittascience</h4>
@@ -5121,7 +5518,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       </figure>
       <details class="approfondissement" style="margin:10px 0">
         <summary>🎨 Pourquoi les seuils portent-ils un nom de couleur ?</summary>
-        <div class="retenir">Parce que c'est la couleur qui se lit d'un coup d'œil sur la station, et parce que <code>seuilJaune</code> se retrouve instantanément dans le programme quand on cherche « le seuil du voyant jaune ». Le <b>niveau</b>, lui, garde son nom réel — <b>tempête tropicale</b>, <b>ouragan</b>, <b>ouragan majeur</b> — parce que c'est celui-là qui s'écrit sur l'écran, et qu'un habitant ne connaît pas nos variables. Deux vocabulaires, deux usages : celui du programmeur et celui de la population.</div>
+        <div class="retenir" data-relief-cache><span data-relief="l">Parce que</span> c'est la couleur qui se lit d'un coup d'œil sur la station, et parce que <code>seuilJaune</code> se retrouve instantanément dans le programme quand on cherche « le <b data-relief="n" data-def="La valeur où le niveau change. En anglais : threshold.">seuil</b> du voyant jaune ». Le <b>niveau</b>, lui, garde son nom réel — <b>tempête tropicale</b>, <b>ouragan</b>, <b>ouragan majeur</b> — parce que c'est celui-là qui s'écrit sur l'écran, et qu'un habitant <strong data-relief="v">ne connaît pas</strong> nos variables. Deux vocabulaires, deux usages : celui du programmeur et celui de la population.</div>
       </details>
       <p>👀 <b>VÉRIFIE au simulateur :</b> tourne le <b>potentiomètre</b> — la valeur affichée au moniteur doit monter et descendre avec ton geste, entre <b>0 et 250 km/h</b>. <br>Si elle dépasse 250 ou reste bloquée à 0, c'est la conversion qu'il faut relire.</p>
       <div class="assoc"><label for="a3_p1">Le potentiomètre est à mi-course : la lecture brute de A1 vaut environ 512. Que vaut alors <code>vitesseVent</code> ?</label><input type="number" id="a3_p1" data-nombre-attendu="125" data-nombre-unite="km/h" data-nombre-marge="2" data-nombre-indice="Place la lecture brute dans la relation qui convertit les mesures du capteur en km/h." placeholder="km/h"></div>
@@ -5172,7 +5569,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 <div class="seance-panel" id="s4" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS4">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Tu dessines l'algorigramme de la station.</p>
   <fieldset class="qcm-groupe" id="rp4_1">
@@ -5212,7 +5609,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
     <div class="palier">
       <h4>Palier 3 — Alerter : la station parle</h4>
       <p class="faire">👉 FAIS : dans la catégorie <b>Fonctions</b>, <i>définis</i> quatre sous-programmes — <code>mode_vert</code>, <code>mode_jaune</code>, <code>mode_orange</code>, <code>mode_rouge</code>. <b>Chacun impose l'état des SEPT sorties</b> : les quatre voyants (vert <b>D6</b>, jaune <b>D7</b>, orange <b>D3</b>, rouge <b>D4</b>), le buzzer <b>D5</b> et les deux lignes de l'écran. <br>Puis remplace le contenu de chaque branche de ta cascade par un simple <i>appeler <code>mode_…</code></i>.</p>
-      <div class="retenir" style="margin:10px 0"><b>🔑 Pourquoi imposer TOUTES les sorties à chaque fois ?</b> Si <code>mode_orange</code> se contente d'<i>allumer</i> l'orange, le voyant rouge allumé une seconde plus tôt <b>reste allumé</b> : la station afficherait deux niveaux à la fois. Un mode ne dit pas « ce que j'allume », il dit <b>« à quoi ressemble la station entière quand je suis en ouragan »</b>. Éteindre est aussi important qu'allumer — et avec quatre voyants, l'oubli se voit tout de suite.</div>
+      <div class="retenir" style="margin:10px 0"><b>🔑 Pourquoi imposer TOUTES les sorties à chaque fois ?</b> Si <code>mode_orange</code> se contente d'<i>allumer</i> l'orange, le voyant rouge allumé une seconde plus tôt <b>reste allumé</b> : la station afficherait deux niveaux à la fois. Un mode <strong data-relief="v">ne dit pas</strong> « ce que j'allume », il dit <b>« à quoi ressemble la station entière quand je suis en ouragan »</b>. Éteindre est aussi important qu'allumer — et avec quatre voyants, l'oubli se voit tout de suite.</div>
       <figure style="margin:1rem 0">
         <div class="bloc-cadre" tabindex="0" role="group" aria-label="Capture du palier 3, la boucle : sur un petit écran, fais défiler l'image vers la droite">
           <img class="figure bloc-capture" src="Images/vittascience/bloc_vitta_palier3_cascade_et_appels.png" style="--l:990px" width="990" height="730" loading="lazy" alt="Capture d'écran réelle de Vittascience au palier 3 : le bloc « Répéter indéfiniment ». La cascade du palier 2 est la même, mais chaque branche ne contient plus qu'un appel : mode_rouge si vitesseVent est supérieur ou égal à seuilRouge ; mode_orange sinon si vitesseVent est supérieur ou égal à seuilOrange ; mode_jaune sinon si vitesseVent est supérieur ou égal à seuilJaune ; mode_vert sinon.">
@@ -5391,7 +5788,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> oublier d'enregistrer à chaque palier (une page rechargée = tout perdu) ; mettre les seuils <b>dans la boucle</b> au lieu de « au démarrage », ou écrire 63, 118 et 178 en dur dans les tests au lieu d'utiliser les variables — on perd alors tout l'intérêt de pouvoir régler les seuils en un seul endroit ; utiliser « supérieur » au lieu de « supérieur ou égal » ; oublier d'éteindre les sorties des autres modes ; <b>oublier la conversion</b> — comparer directement la lecture brute de A1 (0-1023) aux seuils en km/h ; sortir la lecture du capteur de la boucle — la valeur se fige à jamais.</div>
-    <div class="retenir"><b>📌 À retenir :</b> traduire un algorithme en blocs = même logique, autre écriture. On construit <b>par paliers</b> : lire → décider → alerter, en <b>testant chaque palier au simulateur</b> avant d'empiler le suivant. Les <b>seuils sont des variables</b> réglées au démarrage, jamais des nombres cachés au fond des tests. Chaque <b>sous-programme de mode</b> impose l'état de TOUTES les sorties. Et la <b>lecture brute</b> du capteur (0-1023) n'est pas la <b>vitesse du vent</b> (0-250 km/h) : la conversion × 250 ÷ 1023 est le seul pont entre les deux.</div>
+    <div class="retenir" data-relief-cache><b>📌 À retenir :</b> traduire un <b data-relief="n" data-def="Une suite de règles à suivre, dans l&#x27;ordre, pour résoudre un problème.">algorithme</b> en blocs = même logique, autre écriture. On construit <b>par paliers</b> : lire → décider → alerter, en <b>testant chaque palier au simulateur</b> avant d'empiler le suivant. Les <b>seuils sont des variables</b> réglées au démarrage, jamais des nombres cachés au fond des tests. Chaque <b>sous-programme de mode</b> impose l'état de TOUTES les sorties. Et la <b>lecture brute</b> du <b data-relief="n" data-def="Élément qui mesure une grandeur (chaleur, fumée, lumière) et la transforme en un signal, souvent électrique, qu&#x27;une machine peut utiliser.">capteur</b> (0-1023) <strong data-relief="v">n'est pas</strong> la <b>vitesse du vent</b> (0-250 km/h) : la conversion × 250 ÷ 1023 est le seul pont entre les deux.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 5 réponses justes sur 5 + au banc d'essai : vent varié ET les <b>4</b> niveaux atteints (coches ✔ du banc). Sur Vittascience : les 4 programmes enregistrés, et au simulateur les <b>six</b> frontières <b>62/63</b>, <b>117/118</b> et <b>177/178</b> vérifiées — avec un seul voyant allumé à la fois. En version 🅰 : le professeur voit les voyants passer vert → jaune → orange → rouge sur ta carte.</div>
     <details class="prof" data-parcours="a"><summary>🅰 Fiche version matériel réel (à faire valider par le professeur)</summary>
       <p><b>Le montage de la station — un seul, de la séance 3 à la séance 8 :</b> shield Grove sélecteur <b>5 V (volts)</b> — potentiomètre « anémomètre simulé » <b>A1</b>, voyants vert <b>D6</b> · jaune <b>D7</b> · orange <b>D3</b> · rouge <b>D4</b>, buzzer <b>D5</b>, bouton d'acquittement <b>D2</b> (il entre en jeu à la séance 5), écran <abbr class="sigle" title="écran à cristaux liquides" tabindex="0">LCD</abbr> <abbr class="sigle" title="Red-Green-Blue, rouge-vert-bleu : les trois couleurs que l&#x27;écran mélange" tabindex="0">RGB</abbr> sur <b><abbr class="sigle" title="Inter-Integrated Circuit : une liaison à deux fils entre la carte et un écran ou un capteur" tabindex="0">I2C</abbr></b>. <br>C'est le montage sur lequel le programme Vittascience se téléverse tel quel ; il travaille en km/h. <br>Câblage vérifié par le professeur AVANT le branchement <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr>.</p>
@@ -5409,7 +5806,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 <div class="seance-panel" id="s5" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS5">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Le sous-programme <code>mode_orange</code> allume seulement le voyant orange. Juste avant, la station était en rouge.</p>
   <fieldset class="qcm-groupe" id="rp5_1">
@@ -5513,7 +5910,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       <p><b>Limite :</b> notre bouton est lu 5 fois par seconde : un appui très bref entre deux lectures pourrait être raté — les vrais systèmes utilisent des interruptions.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> croire qu'acquitter éteint l'alerte (il ne coupe QUE le son) ; oublier de remettre <code>alarmeAcquittee</code> à faux au changement de niveau — l'alarme ne sonnerait plus jamais après le premier appui : bug silencieux et dangereux ; confondre l'état (niveau = 3) et l'événement (le niveau VIENT DE passer à 3).</div>
-    <div class="retenir"><b>📌 À retenir :</b> une <b>interaction humain-machine</b> se programme avec : une entrée humaine (bouton), un <b>booléen-mémoire</b> (<code>alarmeAcquittee</code>), et la détection d'<b>événement</b> par comparaison à l'état précédent (<code>niveauPrecedent</code>). État ≠ événement : l'état dure, l'événement est l'instant du changement.</div>
+    <div class="retenir" data-relief-cache><b>📌 À retenir :</b> une <b>interaction humain-machine</b> se programme avec : une entrée humaine (bouton), un <b>booléen-mémoire</b> (<code>alarmeAcquittee</code>), et la détection d'<b data-relief="n" data-def="L&#x27;instant où l&#x27;état change. En anglais : event.">événement</b> par comparaison à l'état précédent (<code>niveauPrecedent</code>). État ≠ événement : l'état dure, l'événement est l'instant du changement.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 4 réponses justes + explication complète + les 2 expériences ✔ au banc (acquitter, puis re-déclencher).</div>
   </div>
 </section>
@@ -5524,7 +5921,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 <div class="seance-panel" id="s6" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS6">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> La station passe de «&nbsp;tempête&nbsp;» à «&nbsp;ouragan&nbsp;» à 14&nbsp;h&nbsp;02, puis reste en ouragan jusqu'à 16&nbsp;h.</p>
   <fieldset class="qcm-groupe" id="rp6_1">
@@ -5558,7 +5955,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       <div><b>Production attendue :</b> lecture guidée vérifiée + une trace d'exécution interprétée.</div>
       <div><b>Ressources :</b> extraits du programme de référence commenté (<a href="station_alerte_cyclonique/station_alerte_cyclonique.ino" download>le fichier complet</a>).</div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ce0bc2d8587" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> qu'ils viennent de Vittascience ou d'un autre logiciel de blocs, tes blocs sont traduits en <b>C++</b> avant d'entrer dans la carte — la bascule <b>BLOCS / CODE</b> de Vittascience te le montre en direct.<br>① Lis les trois extraits du programme de référence — c'est le même programme que le tien, écrit dans la langue de la machine.<br>② Réponds aux questions.<br>Version 🅲 : la trace d'exécution en d) remplace le moniteur série réel.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ce0bc2d8587" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> qu'ils viennent de Vittascience ou d'un autre logiciel de blocs, tes blocs sont traduits en <b>C++</b> avant d'entrer dans la carte — la bascule <b>BLOCS / CODE</b> de Vittascience te le montre en direct.<br>① <b data-relief="c">Lis</b> les trois extraits du programme de référence — c'est le même programme que le tien, écrit dans la langue de la machine.<br>② <b data-relief="c">Réponds</b> aux questions.<br>Version 🅲 : la trace d'exécution en d) remplace le moniteur série réel.</div>
     <div class="exo">
       <h4>Extrait 1 — les constantes et les variables (le début du fichier)</h4>
 <pre class="code" data-code-colore="arduino">const int BROCHE_VENT   = A1;  // potentiomètre « anémomètre » sur A1
@@ -5686,7 +6083,7 @@ vent(km/h)=186  niveau=3</pre>
       <p><b>Limite :</b> lire le C++ n'est pas au programme de 3e pour l'ÉCRIRE — mais savoir le lire te permet de vérifier ce que tes blocs fabriquent, et c'est un immense avantage au lycée.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> accuser le capteur dès qu'un affichage est faux (lis la trace : le capteur est souvent innocent) ; confondre <code>=</code> (ranger) et <code>==</code> (comparer) dans le C++ ; croire que les blocs et le C++ sont deux programmes différents — c'est le MÊME, dans deux écritures.</div>
-    <div class="retenir"><b>📌 À retenir :</b> les blocs se traduisent en C++ : la conversion d'échelle → <code>map()</code>, « si / sinon si / sinon » → <code>if / else if / else</code>, et l'affichage vit dans un <b>sous-programme</b> (<code>afficherEtat()</code>) — structuration exigée en 3e. La <b>mise au point</b> s'appuie sur la trace du moniteur série : on innocente la chaîne tronçon par tronçon.</div>
+    <div class="retenir" data-relief-cache><b>📌 À retenir :</b> les blocs se traduisent en C++ : la conversion d'échelle → <code>map()</code>, « si / sinon si / sinon » → <code>if / else if / else</code>, et l'affichage vit dans un <b data-relief="n" data-def="Une tâche rangée à part. En anglais : subroutine.">sous-programme</b> (<code>afficherEtat()</code>) — structuration exigée en 3e. La <b>mise au point</b> s'appuie sur la <b data-relief="n" data-def="Ce que le programme écrit au moniteur série. En anglais : log.">trace</b> du moniteur série : on innocente la chaîne tronçon par tronçon.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 5 réponses justes et une justification qui utilise la trace pour innocenter le capteur ET désigner le test fautif.</div>
   </div>
 </section>
@@ -5697,7 +6094,7 @@ vent(km/h)=186  niveau=3</pre>
 <div class="seance-panel" id="s7" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS7">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> La station n'affiche rien. Le moniteur série montre la bonne vitesse du vent, puis le bon niveau.</p>
   <fieldset class="qcm-groupe" id="rp7_1">
@@ -5807,7 +6204,7 @@ vent(km/h)=186  niveau=3</pre>
       <p><b>Limite :</b> 13 essais prouvent la conformité au cahier des charges — pas l'absence de TOUT défaut (pluie sur le boîtier, câble arraché… d'autres protocoles existent pour ça).</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> ne tester que les cas nominaux « ça marche chez moi » — les pannes vivent aux frontières ; écrire le résultat attendu APRÈS l'essai (ce n'est plus un test, c'est une impression) ; oublier les essais d'interaction humain-machine ; une règle de décision floue (« si ça a l'air bon »).</div>
-    <div class="retenir"><b>📌 À retenir :</b> un <b>protocole de test</b> se rédige AVANT l'exécution : essais nominaux + <b>cas limites aux frontières</b> des seuils + exigences de <b>performance chiffrées</b> + interaction humain-machine, avec pour chaque essai le résultat ATTENDU et une <b>règle de décision</b> explicite.</div>
+    <div class="retenir" data-relief-cache><b>📌 À retenir :</b> un <b>protocole de test</b> se rédige AVANT l'exécution : essais nominaux + <b>cas limites aux frontières</b> des <b data-relief="n" data-def="La valeur où le niveau change. En anglais : threshold." data-terme="seuil">seuils</b> + exigences de <b>performance chiffrées</b> + interaction humain-machine, avec pour chaque essai le résultat ATTENDU et une <b>règle de décision</b> explicite.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 5 choix justes ET un protocole rédigé qui contient les 4 familles d'essais + une règle de décision.</div>
   </div>
 </section>
@@ -5818,7 +6215,7 @@ vent(km/h)=186  niveau=3</pre>
 <div class="seance-panel" id="s8" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS8">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Seuil de l'ouragan&nbsp;: à partir de 118&nbsp;km/h. Tu écris le protocole de test.</p>
   <fieldset class="qcm-groupe" id="rp8_1">
@@ -5852,7 +6249,7 @@ vent(km/h)=186  niveau=3</pre>
       <div><b>Production attendue :</b> tableau de recette rempli PENDANT les essais + <abbr class="sigle" title="procès-verbal : le compte rendu écrit et signé des essais" tabindex="0">PV</abbr> signé.</div>
       <div><b>Ressources :</b> le banc d'essai de la station (en haut de page) — ou la carte réelle (version 🅰).</div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf7277cb2e3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Exécute les essais AU BANC (les six frontières 62, 63, 117, 118, 177, 178 et le chrono sont tracés ✔ automatiquement).<br>② Consigne chaque observation <b>pendant</b> l'essai.<br>③ Remplis le verdict.<br>④ Rédige le PV.<br>⑤ En version 🅰, fais la même chose sur la carte réelle avec le professeur.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf7277cb2e3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① <b data-relief="c">Exécute</b> les essais AU BANC (les six frontières 62, 63, 117, 118, 177, 178 et le chrono sont tracés ✔ automatiquement).<br>② Consigne chaque observation <b>pendant</b> l'essai.<br>③ <b data-relief="c">Remplis</b> le verdict.<br>④ <b data-relief="c">Rédige</b> le PV.<br>⑤ En version 🅰, fais la même chose sur la carte réelle avec le professeur.</div>
     <div class="exo">
       <style>
 @media screen and (max-width:680px){
@@ -5873,7 +6270,7 @@ vent(km/h)=186  niveau=3</pre>
 <h4>Le tableau de recette</h4>
       <p class="saved-note" id="preuveRecetteV3">Essais observés : 0/13.</p>
       <p class="small"><a href="#bancCard">Ouvrir le banc</a>. Le chrono mesure la simulation dans ce navigateur, pas les performances de la station réelle. Sur le matériel de classe, consigne tes observations à part et fais-les relire : ce vérificateur ne lit que les essais du simulateur.</p>
-      <p class="consigne-tableau"><button type="button" class="voix-consigne" data-voix="voix/c8fc88de2d3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>① Pour chaque essai, compare ce que tu observes au banc au résultat attendu.<br>② Choisis : conforme ou non conforme.</p>
+      <p class="consigne-tableau"><button type="button" class="voix-consigne" data-voix="voix/c8fc88de2d3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>① Pour chaque essai, compare ce que tu observes au banc au résultat attendu.<br>② <b data-relief="c">Choisis</b> : conforme ou non conforme.</p>
       <table class="recette recette-v3-cartes" role="table" aria-label="Tableau de recette à remplir">
         <thead role="rowgroup"><tr role="row"><th scope="col">N°</th><th scope="col">Essai</th><th scope="col">Résultat attendu</th><th scope="col">Observé ?</th></tr></thead><tbody role="rowgroup">
         <tr role="row"><th scope="row" role="rowheader"><span class="recette-petit" aria-hidden="true">Essai </span>1</th><td role="cell">vent 40 km/h</td><td role="cell"><span class="recette-petit" aria-hidden="true">Attendu : </span>écran vert « VEILLE », voyant vert fixe, buzzer muet</td><td role="cell"><fieldset class="qcm-groupe" id="a7_r1">
@@ -6043,7 +6440,7 @@ vent(km/h)=186  niveau=3</pre>
       <p><b>Limite :</b> la recette prouve la conformité AU CAHIER DES CHARGES ce jour-là, sur ce banc : la version 🅰 au labo peut réserver des surprises (contacts, lumière ambiante…) — c'est pour ça que les industriels recettent sur le matériel final.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> remplir la colonne « observé » de mémoire après coup ; cocher « conforme » parce qu'on VEUT que ça marche (le PV engage ta signature !) ; conclure « recette prononcée » avec un essai non conforme sans même une réserve ; oublier de re-tester après une correction.</div>
-    <div class="retenir"><b>📌 À retenir :</b> exécuter une recette = dérouler le protocole SANS improviser, consigner chaque observation <b>pendant</b> l'essai, puis prononcer une décision engageante : recette prononcée / ajournée, avec réserves. Le <b>PV</b> est un document technique ET contractuel : il se signe.</div>
+    <div class="retenir" data-relief-cache><b>📌 À retenir :</b> exécuter une <b data-relief="n" data-def="Les essais avant la mise en service. En anglais : acceptance test.">recette</b> = dérouler le protocole SANS improviser, consigner chaque observation <b>pendant</b> l'essai, puis prononcer une décision engageante : recette prononcée / ajournée, avec réserves. Le <b data-relief="n" data-def="Le document signé de la recette. En anglais : test report." data-terme="procès-verbal">PV</b> est un document technique ET contractuel : il se signe.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 6 attendus de frontières justes, 13 verdicts remplis, les 6 frontières + le chrono réellement exécutés au banc (coches ✔), et un PV rédigé avec une conclusion explicite.</div>
   </div>
 </section>
@@ -6055,7 +6452,7 @@ vent(km/h)=186  niveau=3</pre>
   <h4 aria-level="3">2. Commander un système réel avec un humain dans la boucle (activités 4-5)</h4>
   <p>Le programme lit des capteurs (A1) ET une entrée humaine (bouton D2). <br>L'<b>acquittement</b> se programme avec un booléen-mémoire (<code>alarmeAcquittee</code>) et la détection d'<b>événement</b> (<code>niveauAlerte ≠ niveauPrecedent</code>). <br>Les blocs deviennent du C++ : la conversion d'échelle → <code>map()</code>, « si / sinon si / sinon » → <code>if / else if / else</code>, affichage dans un <b>sous-programme</b> (<code>afficherEtat()</code>). <br>La <b>mise au point</b> lit la trace du moniteur série pour innocenter la chaîne tronçon par tronçon.</p>
   <h4 aria-level="3">3. Prouver : le protocole de test (activités 6-7)</h4>
-  <p>Un <b>protocole de test</b> se rédige AVANT : essais nominaux + <b>cas limites aux frontières</b> (62/63, 117/118, 177/178) + <b>performance mesurée</b> (&lt; 1 s) + interaction humain-machine, chacun avec son résultat ATTENDU. L'exécution remplit le tableau <i>essai / attendu / observé / verdict</i> PENDANT les essais, et le <b>PV de recette</b> conclut : prononcée ou ajournée. <br>Après correction : on rejoue tout (<b>non-régression</b>).</p>
+  <p>Un <b>protocole de test</b> se rédige AVANT : essais nominaux + <b>cas limites aux frontières</b> (62/63, 117/118, 177/178) + <b>performance mesurée</b> (&lt; 1 s) + interaction humain-machine, chacun avec son résultat ATTENDU. L'exécution remplit le tableau <i>essai / attendu / observé / verdict</i> PENDANT les essais, et le <b>PV de recette</b> conclut : prononcée ou ajournée. <br>Après correction : on rejoue tout (<b data-relief="n" data-def="Tout rejouer après une correction. En anglais : regression testing.">non-régression</b>).</p>
   <h4 aria-level="3">🇬🇧 Vocabulaire utile</h4>
   <p class="tag-zone"><span class="tag">programme = program</span><span class="tag">capteur = sensor</span><span class="tag">seuil = threshold</span><span class="tag">boucle = loop</span><span class="tag">acquitter = to acknowledge</span><span class="tag">événement = event</span><span class="tag">tester = to test</span><span class="tag">protocole de test = test protocol</span><span class="tag">recette = acceptance test</span><span class="tag">téléverser = to upload</span></p>
 </section>
