@@ -95,3 +95,30 @@ Non fait : les questions n'ont pas été essayées en classe.
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ | S5:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la séquence pilote du thème 1
+
+Skill `mots-en-relief`, validé par Pascal le 24/12/2026. Aucun mot du texte n'a changé (empreinte du texte identique
+avant et après, vérifiée par `_outils/relief/proposer_relief.py`).
+
+- **Objectifs écrits avant de choisir** — ouverture : un système technique existe pour un besoin ; séance 1 : distinguer
+  une amélioration d'une rupture ; séance 2 : dire si deux données se comparent (unité, période, périmètre) ; séance 3 :
+  reconnaître un proxy et l'annoncer ; séance 4 : ce qui ne se convertit pas, ce qui décide d'un métier ; séance 5 : les
+  deux sens entre un objet et la société.
+- **Posé** : 8 notions, chacune avec la définition de `vocabulaire_3e_C1.1.json` (« rupture » s'ouvre sur « Innovation de
+  rupture », le mot du lexique) ; 7 vigilances ; 1 lien logique (« parce qu' », dans l'encadré de l'ouverture) ; 8 verbes
+  de consigne (les quatre reprises) ; mots cachés dans 5 encadrés « À retenir » ; une légende repliée sous la carte
+  « Avant de commencer ». 6 gras sans fonction retirés.
+- **Laissé en gras, sans code** : les réponses des corrections, les aides, les libellés du tableur et du fichier de
+  données, « unité » et « période » (pas de définition au vocabulaire), les sigles expliqués dans leur phrase.
+- **Laissé de côté** : l'encadré « elle ne le décide pas seule » (la vigilance est à cheval sur deux lignes de la
+  source : à coder à la main) ; les consignes des activités, qui ne portent pas la classe `consigne` dans cette page.
+- `controle_relief.py --strict` : 24 reliefs, 0,3 % du texte, aucun écart ; `poser_relief.py --verifier` : à jour.
+- 48 contrôles, poseurs et bancs rejoués **avant et après** sur la page : aucune différence. Dont :
+  `tests_3e_C1.1-C1.4_tsinghua.py` 54 / 54, `tests_regle_311_3e_C1.1.mjs` 34 / 34, squelette, page ouverte à 390 px, zoom
+  à 200 %, voix des consignes (5 boutons, à jour), mode mission, hors-ligne, trois lignes (à jour).
+- Navigateur, 390 px, au doigt : définition et exemple ouverts près du mot, fermés par Échap ; en mode mission,
+  au-dessus des barres, fermée par « Suivant » ; mots cachés (« Tous les mots sont retrouvés : 1 sur 1 ») ; aucune erreur
+  de script ; 390 px de large.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
