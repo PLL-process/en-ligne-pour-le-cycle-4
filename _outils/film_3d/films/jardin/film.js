@@ -323,7 +323,7 @@ export function construire(K) {
 
   /* ── ce qui s'écrit en plus : la jauge d'humidité (sans nombre), les petits noms, le « clac », la loupe ──
      Tout est compté dans une image de 1200 px de large, puis mis à l'échelle : la planche garde la mise en page du film. */
-  const U = W / 1200, HU = H / U, E = habillage(g, S, 1200, HU), MARQUE = 0.46, lieu = (p) => vers2D(S, p, 1200, HU);
+  const U = W / 1200, HU = H / U, E = Object.assign(habillage(g, S, 1200, HU), { pastilles: K.E.pastilles }), MARQUE = 0.46, lieu = (p) => vers2D(S, p, 1200, HU);
   const calque = (k, dessin) => { if (k < 0.01) return; g.save(); g.scale(U, U); g.globalAlpha = borne(k); g.textBaseline = 'middle'; dessin(); g.restore(); };
   const cadre = (x, y, w, h, r, c) => { g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 16; g.fillStyle = 'rgba(9,24,54,.94)'; E.rond(x, y, w, h, r); g.fill();
       g.shadowColor = 'transparent'; g.lineWidth = 2; g.strokeStyle = c; g.stroke(); };
