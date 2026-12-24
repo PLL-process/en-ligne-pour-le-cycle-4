@@ -8,8 +8,8 @@ coupe. Une seule copie pour tout le site.
 |---|---|---|
 | `objet3d-amorce.js` | 2 Ko : branche le bouton de chaque figure ; charge le reste au clic | avec la page (`defer`) |
 | `objet3d.css` | la figure, l'affiche, les pastilles, le bouton, l'impression | avec la page |
-| `objet3d.js` | three.js 0.187.0 + la vue (650 Ko, 162 Ko compressé), **un script classique** | au clic seulement |
-| `source/` | `objet3d.src.js` (la vue), `package.json`, `construire.sh` | jamais (sources) |
+| `objet3d.js` | three.js 0.187.0 + la vue (680 Ko, 178 Ko compressé), **un script classique** | au clic seulement |
+| `source/` | `objet3d.src.js` (la vue), `realiste.src.js` (le rendu réaliste), `package.json`, `construire.sh` | jamais (sources) |
 
 Ne pas modifier `objet3d.js` à la main : modifier `source/objet3d.src.js`, puis `sh source/construire.sh` (npm, esbuild).
 `source/node_modules/` n'entre pas dans le dépôt (`.gitignore`). La licence MIT de three.js reste en fin de `objet3d.js`.
@@ -70,6 +70,33 @@ avant —, l'amorce pose sous le bouton de la 3D un bouton à bascule **✂️ V
 - Rien ne bouge seul (n°175) : le plan ne se déplace qu'au curseur. Une pastille dont le repère part avec la moitié
   retirée se cache. À l'impression : l'affiche, sans la coupe.
 - Banc : `atelier-cao/tests_objet3d_presse_papier.py` (52 cas, dont les cotes du TP lues dans le maillage).
+
+## Le rendu réaliste (24/12/2026)
+
+Pascal : « les modèles 3D devraient être réalistes et ultra premium ». L'objet à tourner devient **celui du film** de la page.
+Option `"rendu": "realiste"` dans `data-o3d-options`, et un modèle fabriqué par `_outils/objet3d/realiste/` :
+
+```bash
+node exporter.mjs <objet.js> <sortie>            # les pièces, prises dans un film ou dessinées (kit.js, pieces_vraies.js)
+python3 cuire.py <sortie>                        # la lumière indirecte, rangée dans les sommets
+node emballer.mjs <sortie> <modele.glb> --js <Images/objet_3d_modele.js> --global MODELE_OBJET --titre "…"
+python3 affiches.py --page <page.html> --figure <id>        # les deux affiches, et la place des numéros (reperes.json)
+```
+
+L'en-tête de chaque outil dit tout. **Sans l'option, rien ne change** : les objets d'avant se dessinent au point près comme avant.
+
+- **La lumière** : un studio construit en code (panneaux doux, murs, sol) qui se reflète dans les matières ; une lumière principale et
+  son ombre ; et la lumière indirecte calculée d'avance (`COLOR_0`), qui n'assombrit que les creux, jamais ce qui est au soleil.
+- **Quand la main s'arrête**, seize images presque pareilles s'ajoutent, une par rafraîchissement de l'écran : bords nets,
+  ombres douces ; puis plus rien ne se calcule (n°175).
+- **Le fond** est dans `objet3d.css` : un studio clair ; canevas et affiches restent transparents, rien de sombre sur le papier.
+- **Poste lent** : WebGL calculé par le processeur, ou première image trop longue → image moins fine pendant le geste, pleine dès qu'il
+  s'arrête ; plus d'ombre calculée (celle des sommets la remplace) ni d'inertie. L'élève n'en sait rien.
+- **La coupe** marche aussi : l'objet dit `coupe: [x, y, z]` à l'exporteur (la même normale que la figure) ; le modèle apporte alors ses
+  morceaux fermés et une seconde lumière (`COLOR_1`), l'objet ouvert.
+- **Pour un banc ou une image** : `"finesse": "haute"` ou `"basse"` force un mode, `"passes": 1` saute l'affinage. Jamais dans une page.
+- Un modèle réaliste a des matières métalliques et pèse jusqu'à 2,5 Mo : `Banc().modele(…, plafond=2_600_000)`, et le test « aucune
+  matière métallique » du banc commun ne vaut pas pour lui.
 
 ## Les pièges déjà rencontrés (28/11/2026)
 

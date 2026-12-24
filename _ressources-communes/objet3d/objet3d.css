@@ -1,5 +1,7 @@
 /* objet3d.css — la vue 3D que l'élève fait tourner (voir LISEZMOI.md). */
 .o3d{position:relative;margin:0 0 10px;aspect-ratio:4/3;max-height:70vh;width:100%;background:var(--panel,#0d2347);border:1px solid var(--border,#274a8a);border-radius:14px;overflow:hidden}
+/* rendu réaliste : l'objet est posé dans un studio clair (l'affiche, à fond transparent, s'y pose aussi) ; rien ne s'imprime du fond */
+.o3d[data-o3d-options*="realiste"]{background:radial-gradient(ellipse 80% 74% at 50% 58%,#dde5ef 0%,#bfccdd 42%,#8ea3bf 76%,#647da1 100%);border-color:#5f789c}
 .o3d>picture{display:contents}           /* deux affiches (étroite, large) : l'image se règle comme une seule */
 .o3d img{width:100%;height:100%;object-fit:contain;display:block}
 .o3d img[hidden]{display:none}          /* sinon display:block l'emporte sur l'attribut hidden : l'image resterait derrière */
@@ -22,4 +24,4 @@
 .o3d-curseur[hidden]{display:none}
 .o3d-curseur input{width:min(320px,70vw);min-height:44px;accent-color:#ffd66b}
 .o3d-coupe .o3d-aide{text-align:left}
-@media print{.o3d canvas,.o3d-etiquettes,.o3d-btn,.o3d-coupe{display:none!important}.o3d img{display:block!important}.o3d{aspect-ratio:auto;max-height:none;border:0;background:none}}
+@media print{.o3d canvas,.o3d-etiquettes,.o3d-btn,.o3d-coupe{display:none!important}.o3d img{display:block!important}.o3d,.o3d[data-o3d-options*="realiste"]{aspect-ratio:auto;max-height:none;border:0;background:none}}
