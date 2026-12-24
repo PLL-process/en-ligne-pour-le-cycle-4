@@ -48568,3 +48568,21 @@ le refus tient). Les sept cas « aucune fusion » passent sur les deux : les gar
 
 **Pas vérifié** : le flux corrigé sur GitHub. Il ne s'exécute que depuis `main` : la preuve réelle sera la première PR
 de thème fusionnée après lui.
+
+### 24/12/2026 — Claude : la fusion automatique corrigée est sur `main` ; la vague sait compléter une page (n°398, en essai)
+
+**Ce que Pascal a écrit**, le 24/12 à 09 h 15 : « 1. #1636 : fusionne » ; « 2. La suite : commence par les vocabulaires du thème 2,
+puis le tri des gras ».
+
+**La fusion automatique.** #1636 fusionnée sur son accord (garde verte, banc 13 / 13 sur son dernier commit). Le flux
+corrigé se charge et s'exécute sur GitHub : « rattrapage » lancé à la main alors qu'aucune PR de thème n'était ouverte,
+terminé en succès. Le chemin des réessais n'a pas encore été vu en vrai : il ne sert que si une fusion est refusée.
+
+**L'outil** (`_outils/relief/proposer_relief.py`, banc 42 / 42). 24 séquences ont été reprises sans vocabulaire : elles
+ont leurs consignes, pas leurs notions. `vague <page> --completer` repasse sur une page déjà reprise et y ajoute les
+notions du vocabulaire, et elles seules ; les reliefs posés, la légende et le texte ne bougent pas.
+
+**Décision prise sur la carte blanche du 05/12/2026** : écrire les vocabulaires du thème 2 **par famille d'objet** —
+le lampadaire (5e), le jardin (4e), la station (3e), puis les réseaux — pour qu'un mot garde la même définition d'une
+séquence à l'autre. Une définition reprise d'un autre lot garde sa source ; une définition neuve dit ce que dit la
+séquence, et cite l'encadré ou la séance d'où elle vient. Aucun dictionnaire n'est cité sans avoir été ouvert.
