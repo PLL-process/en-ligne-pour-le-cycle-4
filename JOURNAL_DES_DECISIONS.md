@@ -48794,3 +48794,14 @@ définitions à jour, lexique à jour, contrôles et bancs du lot rejoués, essa
 - **Tomber sur une machine chargée.** Trois bancs attendaient un délai fixe ; ils attendent maintenant l'état (courbe tracée, animation arrivée, instant du bilan lu dans la page).
 - **Jouer un geste d'hier.** Les bancs du mode mission suivent le geste de l'élève depuis les propositions en fondu (22/12) : la case d'abord, puis l'étiquette.
 
+**Vérifié** (24/12, sur la branche).
+- Mode mission, tout le site : pilote 60 / 60 ; 60 séquences puis 74 ateliers, cahiers et TP joués écran par écran, aucun refus ; barre d'étapes 264 / 264 pages ; 133 synthèses et lexiques, 923 écrans, aucun refus ; ouverture et sortie du mode ; éditeur Python ; ancres 12 / 12 ; barre longue 6 / 6 ; `enrichir.py` 9 / 9. Les quinze pages retouchées ensuite, rejouées : aucun refus.
+- Les 182 suites des séquences : 179 vertes du premier coup, trois tombées sur un délai fixe pendant que la machine en jouait quatre à la fois, corrigées et vertes.
+- Neufs : `tests_incrustations_couches.py` 17 / 17, cinq cas de plus à `tests_expliquer_sigles.py` (31 / 31).
+- Captures regardées à 390 et 1 180 px : la grille de 4e C6.2 avant et après, la bulle « IP », la carte de 3e C7.8, le critère de réussite de 4e C6.2.
+
+**Non vérifié** : un vrai téléphone, Safari, un lecteur d'écran, une classe.
+
+**Trouvé, pas traité ici.**
+- **Quatorze bancs de `_outils/` sont rouges, sur main comme sur la branche.** Douze montrent un défaut du dépôt réel ou un banc à remettre à jour (pages qu'aucun lien n'atteint, verrous ouverts au chargement, texte perdu à l'impression…) ; deux demandent axe-core, absent de la machine. Prochain lot.
+- **Station, 3e C9.2 : les quatre pages courtes et leur page entière ont divergé.** Les courtes n'ont pas les mots en relief, posent la reprise à la fin de la séance et citent un numéro d'exercice périmé ; la page entière n'a pas les gestes de Vittascience pour le palier 4. La garde empêche désormais une régénération de perdre l'un ou l'autre. Lot suivant.
