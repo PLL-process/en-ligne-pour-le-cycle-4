@@ -275,3 +275,31 @@ Lancé dans cette session, avec Chromium, le 22/12/2026.
 - `node tests_alerte_message_unique_3e_C6.mjs` : 56 contrôles. `node tests_regle_311_3e_C6.1.mjs` : 34 / 34.
 
 Non vérifié : la maquette (version 🅰), un vrai téléphone, l'écoute des voix.
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la séquence pilote du thème 2
+
+Skill `mots-en-relief`, validé par Pascal le 24/12/2026. Aucun mot du texte n'a changé (empreinte du texte identique
+avant et après, vérifiée par `_outils/relief/proposer_relief.py`).
+
+- **Objectifs écrits avant de choisir** — ouverture : savoir ce qui est en jeu (prouver qu'une alerte part au bon
+  moment) ; séance 1 : dire d'où vient chaque donnée et tracer le programme ; séance 2 : modifier un paramètre, puis
+  ajouter une fonctionnalité en suivant le cahier des charges ; séance 3 : valider par des prévisions et des essais.
+- **Posé** : 12 notions (10 différentes, chacune avec la définition de `vocabulaire_3e_C6.1.json`), 6 vigilances,
+  17 verbes de consigne ; mots cachés dans 5 encadrés « À retenir » ; une légende repliée sous la carte « Avant de
+  commencer ». 6 gras sans fonction retirés. Aucun lien logique : ces encadrés n'en écrivent pas.
+- **Vocabulaire** : une entrée ajoutée, « constante nommée » (séance 2) ; `lexique_3e_C6.1.html` régénéré.
+- **Laissé en gras, sans code** : les notions qui n'ont pas encore de définition propre — « valeurs frontières » et
+  « non-régression » (le lexique n'en donne que l'« à retenir » du QCM, qui n'est pas une définition : un mot, une seule
+  définition), « carte d'identité », données « utilisées » et « produites », « état », « décision », « indentation ».
+  À faire entrer au vocabulaire (skill `lexique-sequence`), puis à coder.
+- « mesure » et « paramètre » sont codés dans l'encadré « À retenir » de l'activité 1, pas à leur première ligne : les
+  deux sont dans le même écran, et une notion ne se marque qu'une fois par écran.
+- `controle_relief.py --strict` : 35 reliefs, 0,5 % du texte, aucun écart ; `poser_relief.py --verifier` : à jour.
+- 48 contrôles, poseurs et bancs rejoués **avant et après** sur la page : mêmes résultats (seule la moyenne de mots par
+  phrase d'un bloc passe de 7,6 à 7,7). Dont : `tests_3e_C6.1-C6.3.mjs` 60 / 60, `tests_alerte_message_unique_3e_C6.mjs`
+  56 contrôles, `tests_regle_311_3e_C6.1.mjs` 34 / 34, squelette, page ouverte à 390 px, zoom à 200 %, voix des
+  consignes (9 boutons, à jour), mode mission, hors-ligne, trois lignes (à jour).
+- Navigateur, 390 px, au doigt : définition ouverte près du mot, fermée par Échap ; en mode mission, au-dessus des
+  barres, fermée par « Suivant » ; mots cachés (« 1 mot retrouvé sur 2 ») ; aucune erreur de script ; 390 px de large.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
