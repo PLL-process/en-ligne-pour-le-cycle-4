@@ -18,6 +18,10 @@ n'a pas encore son fichier, Piper dit le champ « dit » et ffmpeg écrit `voix/
 (`_outils/animation_scenes/voix.py` : SIWIS medium, vitesse 1,15, silences coupés, -16 LUFS) ; la prise passe à
 « à écouter » ; (3) `poser.py` pose les boutons 🔊 des consignes qui ont leur fichier.
 
+UNE SECONDE APRÈS CHAQUE PHRASE (Pascal, 23/12/2026, 17 h 42 : « en une seconde ce serait la référence ») : chaque phrase est
+dite à part, puis une seconde de silence, mesurée du dernier son au premier son. Ni après une virgule, ni après le point d'une
+abréviation ou d'un nombre (`phrases()`). Les prises d'avant ne changent pas : elles se refont quand leur consigne change.
+
 Puis : écouter (Pascal), passer les prises bonnes à « validée à l'oreille » dans `voix/consignes.json`, commit et PR
 (skill `livraison-depot-cycle4`). Une prise produite n'est pas une prise validée.
 
@@ -27,7 +31,9 @@ CE QU'IL FAUT SUR LE POSTE : `pip install piper-tts` ; PIPER_MODELE=<fichier fr_
 CODES DE SORTIE (n°299) : 0 fait (ou rien à faire) · 1 une prise a échoué · 2 Piper, le modèle ou ffmpeg introuvable,
 ou aucune page lue.
 """
+import array
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -47,6 +53,50 @@ def a_produire(pages):
             if not commun.fichiers_audio(page, c["id"]):
                 manque.append((page, c))
     return manque
+
+
+SILENCE = 1.0      # secondes entre deux phrases, du dernier son au premier son
+ABREGE = re.compile(r"(?:^|[\s(«'’])(?:fig|act|ex|p|n|cf|env|max|min|etc|M|Mme|Mlle|Dr|vol|art|réf|no|nos)\.$", re.I)
+
+
+def phrases(texte):
+    """Les phrases d'une consigne : on coupe après . ! ? … suivi d'une majuscule, d'un guillemet, d'un chiffre, ou d'un
+    numéro d'étape dit en lettres (« deux : », écrit par dire.py)."""
+    sortie, debut = [], 0
+    for m in re.finditer(r"[.!?…]+[\s\u00a0]*[»)]?[\s\u00a0]+(?=[«(\s\u00a0]*[A-ZÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŒ0-9]|(?:un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)[\s\u00a0]:)", texte):
+        avant = texte[debut:m.end()].strip()
+        if ABREGE.search(avant) or (m.group(0)[0] == "." and re.search(r"\d\.$", avant) and texte[m.end():m.end() + 1].isdigit()):
+            continue
+        sortie.append(avant)
+        debut = m.end()
+    return [x for x in sortie + [texte[debut:].strip()] if x]
+
+
+def nu(son, cadence):
+    """La phrase sans le silence que Piper laisse avant et après ; 40 ms gardées de chaque côté, pour ne manger aucune consonne."""
+    seuil, marge = max(60, max(abs(min(son)), max(son)) // 250), cadence * 40 // 1000
+    a = next((i for i, x in enumerate(son) if abs(x) > seuil), 0)
+    b = next((i for i in range(len(son) - 1, -1, -1) if abs(son[i]) > seuil), len(son) - 1)
+    return son[max(0, a - marge):b + 1 + marge]
+
+
+def dire(v, texte, w, config):
+    """Dit chaque phrase à part et pose une seconde de silence entre deux phrases."""
+    for k, ph in enumerate(phrases(texte)):
+        morceaux = list(v.synthesize(ph, syn_config=config))
+        c = morceaux[0].sample_rate
+        if morceaux[0].sample_width != 2 or morceaux[0].sample_channels != 1:
+            raise OSError("son inattendu : %d octets, %d voie(s)" % (morceaux[0].sample_width, morceaux[0].sample_channels))
+        if k == 0:
+            w.setframerate(c)
+            w.setsampwidth(2)
+            w.setnchannels(1)
+        else:
+            w.writeframes(b"\0\0" * int(c * (SILENCE - 0.08)))      # les deux marges de 40 ms comptent dans la seconde
+        son = array.array("h")
+        for m in morceaux:
+            son.frombytes(m.audio_int16_bytes)
+        w.writeframes(nu(son, c).tobytes())
 
 
 def main():
@@ -86,7 +136,7 @@ def main():
                 wav = os.path.join(tmp, c["id"] + ".wav")
                 try:
                     with wave.open(wav, "wb") as w:
-                        v.synthesize_wav(c["dit"], w, syn_config=config)
+                        dire(v, c["dit"], w, config)
                     subprocess.run([ff, "-y", "-loglevel", "error", "-i", wav, "-af", anim.COUPE, "-ac", "1", "-ar",
                                     "48000", "-c:a", "libopus", "-b:a", "32k", "-application", "voip", "-map_metadata",
                                     "-1", base + ".ogg"], check=True)

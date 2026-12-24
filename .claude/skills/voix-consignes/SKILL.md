@@ -22,6 +22,9 @@ synthèse du navigateur (`3e_C1.1`, Tsinghua) — c'est elle qui passe la premi�
 **Au 20/12/2026 : 576 consignes sur 576 s'écoutent**, toutes validées par Pascal (« Les voix sont bonnes », 21/12, 6 h 06).
 Le « dit » de chaque prise nouvelle s'écrit avec `_outils/voix_consignes/dire.py` (LED dit « lède » ; Packet Tracer dit
 tel quel ; unités en toutes lettres ; sigles épelés).
+**Une seconde de silence après chaque phrase** (Pascal, 23/12/2026, 17 h 42 : « en une seconde ce serait la référence ») :
+`generer.py` la pose seul, du dernier son au premier son ; ni après une virgule, ni après le point d'une abréviation ou d'un
+nombre. Les prises d'avant se refont quand leur consigne change. L'ordre : `extraire.py`, `dire.py`, relire le « dit », `generer.py`.
 
 **Toute voix est une voix Piper (Pascal, 21/12/2026 : « Oui pour les prochains également »).** Un lecteur neuf — un
 bouton « Écouter » d'exercice, un widget, un film — lit des fichiers produits par Piper ; `speechSynthesis` ne sert plus
