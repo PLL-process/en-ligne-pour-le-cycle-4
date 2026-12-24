@@ -3,7 +3,8 @@
    1. les mots de la voix, sous le film : celui qu'on entend s'éclaire (rien n'est gravé dans l'image) ; un bouton les cache à qui n'en a pas besoin ;
    2. la bande d'images : toucher une image rejoue ce moment, puis le film s'arrête ;
    3. un arrêt, une seule fois, juste avant l'instant important : « Que va-t-il se passer ? » (une prévision, pas une note) ;
-   4. « À toi de raconter » : le film se tait, l'élève parle, puis il compare avec la voix.
+   4. « À toi de raconter » : le film se tait, l'élève parle, puis il compare avec la voix ;
+   5. facultatif, un schéma qui se construit avec le film : chaque morceau (`data-id`) paraît quand la voix en parle ; le toucher rejoue ce moment.
    Sans JavaScript : la vidéo, ses commandes et ses sous-titres suffisent. */
 (function () {
   "use strict";
@@ -49,6 +50,26 @@
       var mots = d.voix[i][2], k = -1; while (k + 1 < mots.length && mots[k + 1][1] <= t + 0.04) k++; if (t > d.voix[i][1] + 0.1) k = -1;
       var s = texte.querySelectorAll(".f3d-mot"); for (var j = 0; j < s.length; j++) s[j].classList.toggle("f3d-dit", j === k);
     }
+    /* ── le schéma qui se construit avec le film ── */
+    var fig = boite.querySelector(".f3d-chaine"), scenes = d.chaine || [], morceaux = {}, scene = -2, complet = !fig;
+    function schema(t) {
+      if (!fig) return;
+      var k = -1, vus = {}, ici = {}, i; while (k + 1 < scenes.length && scenes[k + 1][0] <= t + 0.02) k++;
+      if (k === scenes.length - 1 && !complet) { complet = true; scene = -2; }
+      if (k === scene) return; scene = k;
+      scenes.slice(0, k + 1).forEach(function (s) { s[1].forEach(function (n) { vus[n] = 1; }); }); if (k >= 0) scenes[k][1].forEach(function (n) { ici[n] = 1; });
+      for (i in morceaux) { morceaux[i].classList.toggle("f3d-pas-encore", !complet && !vus[i]); morceaux[i].classList.toggle("f3d-ici", !!ici[i]); }
+      fig.classList.toggle("f3d-suit", k >= 0 && k < scenes.length - 1); fig.classList.toggle("f3d-vide", !complet && k < 0); fig.classList.toggle("f3d-complet", complet);
+      var cadre = fig.querySelector(".cel"), g = Infinity, dr = -Infinity;                        // au téléphone, le cadre défile de côté : il amène le morceau dont on parle
+      if (cadre && window.ChaineEnLigne) { var o = cadre.getBoundingClientRect().left - cadre.scrollLeft; for (i in ici) if (morceaux[i]) { var r = morceaux[i].getBoundingClientRect(); g = Math.min(g, r.left - o); dr = Math.max(dr, r.right - o); } if (dr > g) window.ChaineEnLigne.montrer(cadre, g, dr); }
+    }
+    if (fig) {
+      [].forEach.call(fig.querySelectorAll("[data-id]"), function (m) { morceaux[m.getAttribute("data-id")] = m; });
+      var tout_ = el("button", "f3d-btn f3d-toutvoir", "Voir le schéma complet"); tout_.type = "button"; tout_.addEventListener("click", function () { complet = true; scene = -2; schema(v.currentTime); });
+      var attend = el("p", "f3d-consigne f3d-attend-film", "▶ Lance le film : le schéma se construit avec lui. "); attend.appendChild(tout_); fig.insertBefore(attend, fig.firstChild);
+      fig.addEventListener("click", function (e) { var m = e.target.closest ? e.target.closest("[data-id]") : null, n = m && m.getAttribute("data-id"), k = -1; if (!n || m.classList.contains("f3d-pas-encore")) return;
+        scenes.some(function (s, i) { if (s[1].indexOf(n) >= 0) { k = i; return true; } return false; }); if (k >= 0) aller(Math.max(0, scenes[k][0] - 0.2), scenes[k + 1] ? scenes[k + 1][0] - 0.05 : null); });
+    }
     function image(t) { images.forEach(function (b) { var ici = t >= +b.getAttribute("data-de") - 0.05 && t < +b.getAttribute("data-a") - 0.05 && (t > 0.05 || !v.paused); if (ici) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); }); }
 
     /* ── la boucle : précise (une fois par image affichée) tant que le film tourne ── */
@@ -57,15 +78,15 @@
       if (arret !== null && t >= arret) { arret = null; v.pause(); }
       else if (q && !posee && arret === null && !raconte && !plein() && prec < q.t && t >= q.t && t - prec < 1.2) demander();
       if (choix !== null && t >= q.fin) repondre();
-      prec = t; suivre(t); image(t);
+      prec = t; suivre(t); image(t); schema(t);
       if (!v.paused && !v.ended) requestAnimationFrame(pas); else tourne = false;
     }
     function lancer() { if (!tourne) { tourne = true; requestAnimationFrame(pas); } }
     v.addEventListener("play", function () { if (attente) finAttente(); lancer(); });
     v.addEventListener("playing", lancer);
     v.addEventListener("seeking", function () { if (!moi) arret = null; });
-    v.addEventListener("seeked", function () { moi = false; prec = v.currentTime; if (v.paused) { suivre(prec); image(prec); } });
-    v.addEventListener("ended", function () { if (raconte) finRaconte(); image(-1); });
+    v.addEventListener("seeked", function () { moi = false; prec = v.currentTime; if (v.paused) { suivre(prec); image(prec); schema(prec); } });
+    v.addEventListener("ended", function () { if (raconte) finRaconte(); image(-1); schema(1e9); });
 
     function aller(t, fin) {
       function partir() { moi = true; arret = fin; v.currentTime = t; prec = t; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
@@ -101,12 +122,19 @@
     /* ── cacher les mots : ils aident qui lit mal ; un bon lecteur peut préférer ne regarder que l'image ── */
     if (bouton) { var mots = el("button", "f3d-mots", "💬 Cacher les mots"); mots.type = "button"; bouton.parentNode.insertBefore(mots, bouton.nextSibling);
       mots.addEventListener("click", function () { sansMots = !sansMots; mots.textContent = sansMots ? "💬 Montrer les mots" : "💬 Cacher les mots"; panneau(); }); }
-    ecrire(-1);
+    ecrire(-1); schema(-1);
 
     /* ── un lien direct vers le film l'ouvre (n°359) ── */
     var volet = boite.closest("details");
     function parLien() { if (volet && location.hash === "#" + volet.id && !volet.open) { volet.open = true; volet.scrollIntoView({ block: "start" }); } }
-    parLien(); window.addEventListener("hashchange", parLien);
+    /* en mode mission, une barre reste en haut : le film visé par le lien se pose dessous, pas derrière */
+    function sousLaBarre() {
+      var but = location.hash.length > 1 && D.getElementById(location.hash.slice(1)), t = D.querySelector(".ms-tete"); if (!but || !(but === volet || but.contains(boite)) || !t || !t.getClientRects().length) return;
+      var b = t.getBoundingClientRect().bottom, y = but.getBoundingClientRect().top; if (y < b) window.scrollBy(0, y - b - 10);
+    }
+    function plusTard() { [80, 600].forEach(function (ms) { setTimeout(sousLaBarre, ms); }); }
+    if (D.readyState === "complete") plusTard(); else window.addEventListener("load", plusTard);
+    parLien(); window.addEventListener("hashchange", function () { parLien(); plusTard(); });
   }
 
   function tout() { [].forEach.call(D.querySelectorAll(".f3d"), monter); }

@@ -6,7 +6,25 @@
  "place": "fin",
  "lenteur": 1.28,
  "tempo": 0.86,
- "decor": {"env": "large_corridor_1k.hdr", "tourne": -35, "force": 2.2, "lampes_gain": 1.4, "sol": {"tex": "Wood027_2K-JPG", "taille": 26.0, "rug": [0.25, 0.6], "relief": 0.5, "plan": 140}, "echelle": 1.0, "diaph": 0.08, "expo": 1.3},
+ "decor": {
+  "env": "large_corridor_1k.hdr",
+  "tourne": -35,
+  "force": 2.2,
+  "lampes_gain": 1.4,
+  "sol": {
+   "tex": "Wood027_2K-JPG",
+   "taille": 26.0,
+   "rug": [
+    0.25,
+    0.6
+   ],
+   "relief": 0.5,
+   "plan": 140
+  },
+  "echelle": 1.0,
+  "diaph": 0.08,
+  "expo": 1.3
+ },
  "duree": 37.752,
  "resume": "le soir tombe sur une maquette de rue ; la photorésistance laisse passer moins de courant, la carte électronique le sait, envoie du courant, la résistance le limite, et la LED s'allume",
  "etapes": [
@@ -51,7 +69,7 @@
    "image": 23.8
   },
   {
-   "titre": "La LED s'allume",
+   "titre": "D'où vient la lumière",
    "phrases": [
     5,
     5
@@ -141,5 +159,6 @@
     34.852
    ]
   }
- ]
+ ],
+ "note": "Modèle simplifié. En bleu, un petit courant qui informe la carte. En orange, le courant qui allume la LED : il vient de l'alimentation, et la carte le laisse passer. La pièce noire, sur la carte, est le microcontrôleur : il compare la lumière à 30 lux et décide qu'il fait nuit."
 }

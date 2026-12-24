@@ -416,6 +416,7 @@ def objet(k, d):
         return
     if not o: o = OBJ[k] = {"o": None, "f": None, "m": [], "inst": None}
     neuf = o["o"] is None
+    if d.get("inst") and not d.get("im") and not o["inst"]: raise SystemExit("✘ %s : une pièce répétée arrive sans la place de ses exemplaires (elle serait dessinée une seule fois, à l'origine)" % k)
     if d.get("im"):
         me = semer(d["f"], lire(d["im"], np.float32), lire(d.get("ic"), np.float32)); vieux = None if neuf else o["o"].data
         if neuf: o["o"] = poser(bpy.data.objects.new(k, me))

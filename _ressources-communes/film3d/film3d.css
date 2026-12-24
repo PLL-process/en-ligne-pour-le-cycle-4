@@ -1,9 +1,10 @@
 /* film3d.css — le lecteur des films « Comment ça marche ? » (voir LISEZMOI.md). Les couleurs viennent de la page (n°381). */
-.f3d-volet{margin:12px 0}
+details.o3d-film.f3d-volet{margin:12px 0;padding:0;border:0;background:none}   /* pas de cadre dans un cadre : au téléphone, le film garde sa largeur */
 .f3d-volet>summary{display:flex;align-items:center;gap:14px;padding:8px 14px 8px 8px;border:2px solid var(--border,#274a8a);border-radius:14px;background:var(--panel2,#0a1b3d);color:var(--text,#e4eaf5);font-weight:700;line-height:1.3;cursor:pointer;list-style:none}
 .f3d-volet>summary::-webkit-details-marker{display:none}
 .f3d-volet>summary::after{content:"▸";margin-left:auto;font-size:1.3em;color:var(--hl,#61dafb)}
 .f3d-volet[open]>summary::after{content:"▾"}
+details.o3d-film.f3d-volet>summary::before{content:none}   /* la page a parfois sa propre flèche : une seule suffit */
 .f3d-volet>summary:hover{border-color:var(--hl,#61dafb)}
 .f3d-volet>summary:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 .f3d-volet>summary small{display:block;font-size:.88em;font-weight:400;color:var(--sub,#9bbefc)}
@@ -57,7 +58,56 @@
 .f3d :is(button,.f3d-question):focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 .f3d-bilan{margin:8px 0;padding:9px 14px;border-radius:10px;border-left:5px solid var(--hl,#61dafb);background:var(--panel2,#0a1b3d);color:var(--text,#e4eaf5)}
 .f3d-note{margin:6px 0 0;font-size:.88em;line-height:1.4;color:var(--sub,#9bbefc)}
+/* la légende numérotée et le même film en 2D, quand la page ne les porte pas déjà */
+.f3d-nums{margin:14px 0 0;padding:10px 14px;border:1px solid var(--border,#274a8a);border-radius:12px;background:var(--panel2,#0a1b3d);color:var(--text,#e4eaf5)}
+.f3d-nums p{margin:0 0 4px}
+.f3d-nums .f3d-liste{margin:4px 0 8px;padding-left:1.7em}
+.f3d-nums .f3d-liste li{margin:3px 0}
+.f3d-attend .f3d-nums{display:none}   /* pendant la question, la légende soufflerait la réponse */
+@container (min-width:760px){.f3d-avec-chaine .f3d-nums .f3d-liste{columns:2;column-gap:2.4em}.f3d-avec-chaine .f3d-nums .f3d-liste li{break-inside:avoid}}
+.f3d-jumeau{margin:12px 0 0}
+.f3d-jumeau>summary{cursor:pointer;color:var(--sub,#9bbefc);font-weight:600;min-height:44px;display:flex;align-items:center}
+.f3d-jumeau>summary:hover{color:var(--text,#e4eaf5)}
+.f3d-jumeau>summary:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.f3d-plat{margin:6px auto!important;max-width:720px}
+.f3d-plat video{display:block;width:100%!important;height:auto;border-radius:10px}
 .f3d-juste{border-left-color:var(--ok,#81fba1)}
 .f3d-autre{border-left-color:var(--warn,#ffd66b)}
 @media (max-width:480px){.f3d-bande{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.f3d-bande b{font-size:.86em;padding:6px 3px 7px}.f3d-texte{font-size:1.12em;padding:9px 10px}}
 @media print{.f3d-volet>summary,.f3d-ecran,.f3d-texte,.f3d-question,.f3d-bilan,.f3d-raconte,.f3d-mots,.f3d-aide{display:none!important}.f3d-bande button{border-color:#94a3b8;break-inside:avoid}}
+/* un schéma qui se construit avec le film (facultatif) : le film un peu plus petit, les mots à côté, le schéma dessous, les images ensuite */
+.f3d-chaine{margin:10px 0 0;padding:8px 10px;border:1px solid var(--border,#274a8a);border-radius:12px;background:var(--panel2,#0a1b3d);color:var(--text,#e4eaf5)}
+.f3d-chaine svg{display:block;width:100%;height:auto}
+.f3d-chaine figcaption{margin:6px 0 0;font-size:.88em;line-height:1.4;color:var(--sub,#9bbefc)}
+.f3d-chaine [data-id]{cursor:pointer;transition:opacity .45s ease}
+.f3d-chaine .f3d-pas-encore{opacity:0;visibility:hidden}
+.f3d-suit [data-id]:not(.f3d-ici):not(.f3d-pas-encore){opacity:.6}
+.f3d-ici rect{stroke-width:8px}
+.f3d-ici path:not(.flux){stroke-width:6px}
+.f3d-ici text{font-weight:700}
+.f3d-attend-film{display:none;margin:0 0 6px}
+.f3d-vide .f3d-attend-film{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.f3d-attend-film .f3d-toutvoir{border-color:var(--border,#274a8a);font-weight:600}
+.f3d-avec-chaine .f3d-grille{display:flex;flex-direction:column}
+.f3d-avec-chaine .f3d-sous{display:contents}
+.f3d-avec-chaine .f3d-ecran{order:1}
+.f3d-avec-chaine :is(.f3d-texte,.f3d-question,.f3d-bilan){order:2}
+.f3d-avec-chaine .f3d-chaine{order:3}
+.f3d-avec-chaine .f3d-cote{order:4}
+.f3d-avec-chaine .f3d-note{order:5}
+@container (max-width:819px){.f3d-chaine svg{width:984px;max-width:none}}   /* plus petit texte : 12 px ; le cadre (.cel) défile de côté (n°376) */
+@container (min-width:760px){
+  .f3d-avec-chaine .f3d-grille{--f3d-h:min(42vh,460px);display:grid;grid-template-columns:minmax(0,calc(var(--f3d-h)*1.4218)) minmax(240px,1fr);justify-content:stretch}
+  .f3d-avec-chaine .f3d-ecran{grid-column:1;grid-row:1/span 3}
+  .f3d-avec-chaine :is(.f3d-texte,.f3d-question,.f3d-bilan){grid-column:2;margin-top:0}
+  .f3d-avec-chaine :is(.f3d-texte,.f3d-question){grid-row:1}
+  .f3d-avec-chaine .f3d-bilan{grid-row:2}
+  .f3d-avec-chaine .fr-aide{grid-column:2;grid-row:3;align-self:end}   /* « touche un numéro », posé par film_reperes : à côté de l'image, sinon il repousse les mots tout en bas */
+  .f3d-avec-chaine .f3d-texte{min-height:7em}
+  .f3d-avec-chaine .f3d-chaine{grid-column:1/-1;grid-row:4}
+  .f3d-avec-chaine .f3d-sous>.f3d-cote{grid-column:1/-1;grid-row:5;margin-top:12px}
+  .f3d-avec-chaine .f3d-note{grid-column:1/-1}
+  .f3d-avec-chaine .f3d-cote .f3d-bande{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.f3d-chaine [data-id]{transition:none}}
+@media print{.f3d-chaine .f3d-pas-encore{opacity:1!important;visibility:visible!important}.f3d-attend-film{display:none!important}.f3d-suit [data-id]{opacity:1!important}.f3d-chaine svg{width:100%!important;max-width:100%!important}}
