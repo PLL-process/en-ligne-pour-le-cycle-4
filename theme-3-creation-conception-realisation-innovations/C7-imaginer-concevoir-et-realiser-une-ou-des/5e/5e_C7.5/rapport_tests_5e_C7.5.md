@@ -187,3 +187,32 @@ Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 — Mots en relief (n°398, en essai) : la vague
+
+Demande de Pascal du 24/12/2026 (« maintenant »). Geste `vague` de `_outils/relief/proposer_relief.py` : il pose seulement ce
+qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par l'outil).
+
+- **Posé** : 2 notion(s) — analogique, numérique ; 0 vigilance(s) ; 0 lien(s) logique(s) ; 2 verbe(s) de consigne ; 0 encadré(s) « À retenir » à mots cachés ; une légende repliée sous la carte « Avant de commencer ».
+- **Reste à juger à la main** : 14 gras d'insistance dans le fil du texte ; les vigilances hors des « À retenir ».
+- **Vérifié** : `controle_relief.py --strict` sans écart nouveau ; bloc à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ;
+  squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
+- **Déjà rouge avant la passe, même résultat : epingle, trois-lignes.** Ces contrôles ont été rejoués sur la page d'avant la passe : même résultat, la passe n'y change rien.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **64 gras dans le fil du texte.** 50 gardés, dont 35 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **12 retirés** (le mot reste, la balise part) : « Tout est là. Rien n'est monté. », « Aucun élève ne manipule le secteur », « retirer un constituant d'un montage qui marchait », « Elles ne sont pas notées et ne… », « L'établi : place chaque constituant sur un… », « quatre fonctions », « l'éclairage doit aussi s'allumer la nuit quand… », « le même », « volontairement », « Comment un dépanneur peut-il la trouver ? », « le même », « le même ».
+- **3 relief(s) codé(s)**, à leur place ou à la place d'une phrase en gras : 3 vigilances (« en dernier », « Sur la table, si. », « Aucun élève ne manipule »).
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+- **Déjà rouge avant la passe, même résultat : epingle, trois-lignes.** Ces contrôles ont été rejoués sur la page d'avant : même résultat, le tri n'y change rien.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.

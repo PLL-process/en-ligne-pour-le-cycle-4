@@ -294,17 +294,21 @@ def rejouer_ne_change_plus_rien():
 
 
 # ------------------------------------------------------------------------------------------------ vague
-def vaguer(corps):
+def pr_voc_avec(entree):
+    return VOC + [entree]
+
+
+def vaguer(corps, voc=None, options=()):
     """Joue une vague sur une page écrite dans un dossier temporaire : (code, page écrite, sortie)."""
     with tempfile.TemporaryDirectory() as d:
         chemin = os.path.join(d, "sequence_banc.html")
         with open(chemin, "w", encoding="utf-8") as h:
             h.write(page(corps))
         with open(os.path.join(d, "vocabulaire_banc.json"), "w", encoding="utf-8") as h:
-            json.dump(VOC, h)
+            json.dump(voc or VOC, h)
         sortie = io.StringIO()
         with redirect_stdout(sortie), redirect_stderr(sortie):
-            code = pr.main(["vague", chemin])
+            code = pr.main(["vague", chemin] + list(options))
         with open(chemin, encoding="utf-8") as h:
             return code, h.read(), sortie.getvalue()
 
@@ -326,7 +330,7 @@ def vague_pose_ce_qui_est_sur_et_rien_d_autre():
     assert '<div class="retenir" data-relief-cache>' in apres and "<div data-relief-legende></div>" in apres
     assert "<b>souligné</b>" in apres and "<b>sans fil</b>" in apres, "une insistance, un terme : la vague ne juge pas"
     assert "ne tourne pas tout seul.</p>" in apres, "un piège est déjà une vigilance : la vague n'y choisit pas de mots"
-    assert "relief v2 : début" in apres and pr.texte_nu(apres.split("</head>")[1]) == pr.texte_nu(page(corps).split("</head>")[1])
+    assert "relief v3 : début" in apres and pr.texte_nu(apres.split("</head>")[1]) == pr.texte_nu(page(corps).split("</head>")[1])
 
 
 @cas
@@ -369,6 +373,66 @@ def vague_laisse_un_encadre_qui_parle_de_la_page():
     assert code == 0, sortie
     assert "ce qui ne te concerne pas ;" in apres and "demandé, donc rien" in apres, "ni vigilance ni lien dans un mode d'emploi"
     assert '<strong data-relief="v">n\'agit pas</strong>' in apres, "l'encadré suivant, lui, est un savoir"
+
+
+@cas
+def vague_ne_prend_pas_une_locution_pour_la_notion():
+    # 5e_C2.1, 24/12/2026 : « n'a pas besoin d'être visible » avait reçu le relief de la notion « besoin »
+    voc = pr_voc_avec({"mot": "besoin", "formes": ["besoins"], "definition": "Ce qui manque à quelqu'un.", "seance": "s1", "source": "banc"})
+    corps = ('<div class="retenir"><b>À retenir :</b> un interacteur a besoin d\'un lien, pas d\'être visible ; au besoin, on le nomme.</div>\n'
+             '<div class="retenir"><b>À retenir :</b> la bête à cornes exprime le besoin en trois questions.</div>')
+    code, apres, sortie = vaguer(corps, voc)
+    assert code == 0, sortie
+    assert "a besoin d'un lien" in apres and "au besoin, on" in apres, "la locution reste du texte"
+    assert 'exprime le <b data-relief="n" data-def="Ce qui manque à quelqu\'un.">besoin</b> en trois' in apres or \
+           'exprime le <b data-relief="n" data-def="Ce qui manque à quelqu&#x27;un.">besoin</b> en trois' in apres, "la notion, elle, est marquée"
+    assert apres.split("</head>")[1].count('data-relief="n"') == 1
+
+
+@cas
+def vague_complete_une_page_deja_reprise_quand_son_vocabulaire_arrive():
+    # 24/12/2026 : 24 séquences reprises sans vocabulaire ; leurs notions viennent après lexique-sequence
+    corps = (CARTE + '\n<div data-relief-legende></div>\n<div class="consigne"><b>Consigne :</b> <b data-relief="c">compare</b> les deux montages.</div>\n'
+             '<div class="retenir"><b>À retenir :</b> le capteur mesure, donc la carte décide. Il n\'agit pas sur le moteur.</div>')
+    code, apres, sortie = vaguer(corps)
+    assert code == 0 and "déjà reprise" in sortie and 'data-relief="n"' not in apres.split("</head>")[-1], "sans l'option, la vague ne repasse pas"
+    code, apres, sortie = vaguer(corps, options=["--completer"])
+    corps_ecrit = apres.split("</head>")[1]
+    assert code == 0, sortie
+    assert 'le <b data-relief="n" data-def="Il mesure une grandeur.">capteur</b> mesure, donc la carte' in corps_ecrit, "la notion est ajoutée"
+    assert 'data-relief="l"' not in corps_ecrit and 'data-relief="v"' not in corps_ecrit, "et elle seule : ni lien ni vigilance"
+    assert corps_ecrit.count('<b data-relief="c">compare</b>') == 1 and corps_ecrit.count("data-relief-legende") == 1, "ce qui était posé ne bouge pas"
+    assert pr.texte_nu(corps_ecrit) == pr.texte_nu(page(corps).split("</head>")[1])
+
+
+@cas
+def vague_ne_marque_pas_un_mot_pris_dans_un_identifiant():
+    # 5e_C4.1, 24/12/2026 : « batterie_pct » faisait proposer « batterie », que l'application refusait ensuite en bloc
+    corps = ('<div class="retenir"><b>À retenir :</b> capteur_pct est un nombre entier, écrit sans espace.</div>\n'
+             '<section><div class="retenir"><b>À retenir :</b> le capteur mesure.</div></section>')
+    code, apres, sortie = vaguer(corps)
+    corps_ecrit = apres.split("</head>")[1]
+    assert code == 0, sortie
+    assert "capteur_pct est un nombre" in corps_ecrit, "l'identifiant reste entier"
+    assert 'le <b data-relief="n" data-def="Il mesure une grandeur.">capteur</b> mesure' in corps_ecrit and corps_ecrit.count('data-relief="n"') == 1
+
+
+@cas
+def vague_ne_prend_pas_un_participe_pour_le_nom():
+    # 5e_C6.1, 24/12/2026 : « les objets programmés » recevait la définition du nom « programme »
+    voc = [{"mot": "mesure", "formes": ["mesure", "mesures"], "seance": "s1", "definition": "Le nombre lu sur un appareil.", "source": "essai"},
+           {"mot": "galvanisé", "formes": ["galvanisé", "galvanisée"], "seance": "s1", "definition": "Recouvert de zinc.", "source": "essai"},
+           {"mot": "justifier", "formes": ["justifier", "justifie"], "seance": "s1", "definition": "Donner la raison.", "source": "essai"}]
+    corps = ('<div class="retenir"><b>À retenir :</b> le courant mesuré dépend de la lampe.</div>\n'
+             '<section><div class="retenir"><b>À retenir :</b> une mesure se note avec son unité ; la tôle galvanisée résiste.</div></section>\n'
+             '<section><div class="retenir"><b>À retenir :</b> un choix justifié se défend.</div></section>')
+    code, apres, sortie = vaguer(corps, voc=voc)
+    corps_ecrit = apres.split("</head>")[1]
+    assert code == 0, sortie
+    assert "le courant mesuré dépend" in corps_ecrit, "le participe « mesuré » n'est pas la notion « mesure »"
+    assert '>mesure</b> se note' in corps_ecrit, "le nom, lui, est marqué"
+    assert '>galvanisée</b>' in corps_ecrit, "un mot du vocabulaire qui est un participe reste reconnu"
+    assert '>justifié</b>' in corps_ecrit, "la forme d'un verbe du vocabulaire reste reconnue"
 
 
 @cas

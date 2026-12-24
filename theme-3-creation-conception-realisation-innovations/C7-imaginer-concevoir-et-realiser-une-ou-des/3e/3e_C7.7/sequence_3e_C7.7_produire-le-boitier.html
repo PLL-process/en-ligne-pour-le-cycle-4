@@ -3638,6 +3638,402 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
 }
 @media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
+<!-- relief v3 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
+<style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,#050f24) !important;background: var(--text,#e4eaf5) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,#0a1b3d);color: var(--text,#e4eaf5);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,#173666);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
+<script>
+/*! relief.js — les mots en relief (skill mots-en-relief). SOURCE UNIQUE : posée dans les pages par
+   poser_relief.py, entre deux marqueurs. Ne pas la modifier dans une page.
+
+   Ce que fait ce script, et rien d'autre :
+     1. une notion (data-relief="n" avec data-def) se touche, se survole à la souris ou s'ouvre au clavier : sa
+        définition s'affiche près du mot ; une notion marquée data-relief-renvoi prend la définition de la même notion
+        ailleurs dans la page (un bloc écrit par un outil ne porte pas la définition : il renvoie) ;
+     2. un emplacement [data-relief-legende] reçoit la légende des formes que la page emploie ;
+     3. une zone [data-relief-cache] reçoit le bouton « Cacher les mots à retenir » (les notions deviennent des trous
+        que l'élève retrouve, puis touche pour vérifier).
+   Sans ce script, la page reste entière : les formes sont posées par la feuille de style seule.
+   Aucun réseau, aucun stockage, aucune dépendance ; fonctionne hors ligne et en file://. */
+(function () {
+  "use strict";
+  if (window.Relief) return;
+
+  var doc = document;
+  var NOTION = '[data-relief="n"]';
+  var NOTION_DEFINIE = '[data-relief="n"][data-def]';
+  var NOTION_OUVRABLE = NOTION_DEFINIE + ',[data-relief="n"][data-relief-renvoi]';
+  var SURVOL = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+  var COMMANDES = "a[href],button,label,summary,select,option,textarea,input";
+  var LEGENDE = [
+    ["n", "mot à retenir", "touche-le ou survole-le : sa définition s’ouvre"],
+    ["l", "donc", "un mot qui relie deux idées"],
+    ["v", "n’est pas", "attention, piège"],
+    ["c", "Compare", "ce que tu dois faire"]
+  ];
+  var fiche = null, parties = null, ouvertPar = null, popover = false, audio = null, attente = 0;
+  var parSurvol = false, minuterie = 0;
+
+  function cleDe(el) {
+    return (el.getAttribute("data-terme") || el.textContent).replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  /* la notion qui porte la définition : elle-même, ou la même notion ailleurs dans la page */
+  function sourceDe(el) {
+    if (el.hasAttribute("data-def")) return el;
+    if (!el.hasAttribute("data-relief-renvoi")) return null;
+    var cle = cleDe(el), liste = doc.querySelectorAll(NOTION_DEFINIE);
+    for (var i = 0; i < liste.length; i++) if (cleDe(liste[i]) === cle) return liste[i];
+    return null;
+  }
+  function annulerMinuterie() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = 0; }
+  }
+
+  function zoneEteinte(el) {
+    var z = el.closest("[data-relief-zone]");
+    return !!z && z.getAttribute("data-relief-zone") === "aucun";
+  }
+  function dansUneCommande(el) {
+    var c = el.parentElement && el.parentElement.closest(COMMANDES);
+    return !!c;
+  }
+  function estNatif(el) {
+    return el.tagName === "A" || el.tagName === "BUTTON";
+  }
+  function rendreTouchable(el) {
+    if (el.hasAttribute("data-relief-pret")) return;
+    el.setAttribute("data-relief-pret", "");
+    if (estNatif(el)) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+  }
+
+  /* ---------- 1. La définition au toucher ---------- */
+
+  function preparer(racine) {
+    var liste = racine.querySelectorAll ? racine.querySelectorAll(NOTION_OUVRABLE) : [];
+    for (var i = 0; i < liste.length; i++) {
+      var el = liste[i];
+      if (el.hasAttribute("data-relief-pret") || zoneEteinte(el) || dansUneCommande(el) || !sourceDe(el)) continue;
+      rendreTouchable(el);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function creer(nom, classe, texte) {
+    var el = doc.createElement(nom);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    return el;
+  }
+
+  function creerFiche() {
+    fiche = creer("div", "relief-fiche");
+    fiche.id = "relief-fiche";
+    fiche.setAttribute("role", "dialog");
+    fiche.setAttribute("tabindex", "-1");
+    parties = {
+      mot: creer("strong", "relief-fiche-mot"),
+      def: creer("p", "relief-fiche-def"),
+      ex: creer("p", "relief-fiche-ex"),
+      ecouter: creer("button", "relief-fiche-ecouter", "🔊 Écouter"),
+      fermer: creer("button", "relief-fiche-fermer", "✕")
+    };
+    parties.ecouter.type = "button";
+    parties.fermer.type = "button";
+    parties.fermer.setAttribute("aria-label", "Fermer la définition");
+    fiche.appendChild(parties.mot);
+    fiche.appendChild(parties.def);
+    fiche.appendChild(parties.ex);
+    fiche.appendChild(parties.ecouter);
+    fiche.appendChild(parties.fermer);
+    /* popover « manual » : la fiche passe au-dessus des barres fixes (mode mission), et c'est ce script qui décide
+       quand elle se ferme — un second toucher sur le même mot la referme au lieu de la rouvrir. */
+    popover = typeof fiche.showPopover === "function";
+    if (popover) fiche.setAttribute("popover", "manual");
+    parties.ecouter.addEventListener("click", ecouter);
+  }
+
+  function remplir(el) {
+    var source = sourceDe(el) || el;
+    var mot = el.getAttribute("data-terme") || source.getAttribute("data-terme") || el.textContent.replace(/\s+/g, " ").trim();
+    var ex = source.getAttribute("data-ex");
+    var son = source.getAttribute("data-audio");
+    parties.mot.textContent = mot;
+    parties.def.textContent = source.getAttribute("data-def");
+    parties.ex.textContent = "";
+    parties.ex.hidden = !ex;
+    if (ex) {
+      parties.ex.appendChild(creer("b", "", "Exemple : "));
+      parties.ex.appendChild(doc.createTextNode(ex));
+    }
+    parties.ecouter.hidden = !son;
+    parties.ecouter.setAttribute("data-src", son || "");
+    fiche.setAttribute("aria-label", "Définition : " + mot);
+  }
+
+  function ecouter() {
+    var src = parties.ecouter.getAttribute("data-src");
+    if (!src) return;
+    if (audio) { audio.pause(); audio = null; }
+    try {
+      audio = new Audio(src);
+      audio.addEventListener("error", function () { parties.ecouter.hidden = true; });
+      var lecture = audio.play();
+      if (lecture && lecture.catch) lecture.catch(function () { parties.ecouter.hidden = true; });
+    } catch (e) { parties.ecouter.hidden = true; }
+  }
+
+  function placer() {
+    attente = 0;
+    if (!ouvertPar || !fiche) return;
+    var r = ouvertPar.getBoundingClientRect();
+    var largeur = doc.documentElement.clientWidth, hauteur = window.innerHeight, marge = 8;
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > hauteur) { fermer(false); return; }
+    var fw = fiche.offsetWidth, fh = fiche.offsetHeight;
+    var x = Math.max(marge, Math.min(r.left, largeur - fw - marge));
+    var dessous = r.bottom + marge, dessus = r.top - fh - marge;
+    var y = (dessous + fh <= hauteur - marge || dessus < marge) ? dessous : dessus;
+    y = Math.max(marge, Math.min(y, hauteur - fh - marge));
+    fiche.style.left = Math.round(x) + "px";
+    fiche.style.top = Math.round(y) + "px";
+  }
+  function replacer() {
+    if (ouvertPar && !attente) attente = window.requestAnimationFrame(placer);
+  }
+
+  function ouvrir(el, auClavier) {
+    if (!fiche) creerFiche();
+    if (ouvertPar) fermer(false);
+    remplir(el);
+    /* dans un <dialog> ouvert en modal, le reste de la page est inerte : la fiche loge dans le dialogue */
+    var hote = el.closest("dialog[open]") || doc.body;
+    if (fiche.parentNode !== hote) hote.appendChild(fiche);
+    ouvertPar = el;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "true");
+    el.setAttribute("aria-controls", fiche.id);
+    fiche.classList.add("relief-ouverte");
+    if (popover) {
+      try { fiche.showPopover(); } catch (e) { popover = false; fiche.removeAttribute("popover"); }
+    }
+    placer();
+    if (auClavier) fiche.focus({ preventScroll: true });
+  }
+
+  function fermer(rendreLeFocus) {
+    annulerMinuterie();
+    if (!ouvertPar) return;
+    var el = ouvertPar;
+    ouvertPar = null;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "false");
+    if (audio) { audio.pause(); audio = null; }
+    fiche.classList.remove("relief-ouverte");
+    if (popover) { try { fiche.hidePopover(); } catch (e) { /* déjà fermée */ } }
+    if (rendreLeFocus && el.focus) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- 2. La légende ---------- */
+
+  function poserLegendes(racine) {
+    var places = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-legende]:not([data-relief-pret])") : [];
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      place.setAttribute("data-relief-pret", "");
+      var volet = creer("details", "relief-legende");
+      if (place.getAttribute("data-relief-legende") === "ouverte") volet.open = true;
+      volet.appendChild(creer("summary", "", "🔎 Les mots en relief"));
+      var liste = creer("ul");
+      for (var j = 0; j < LEGENDE.length; j++) {
+        var code = LEGENDE[j][0];
+        if (!doc.querySelector('[data-relief="' + code + '"]')) continue;
+        var ligne = creer("li");
+        var exemple = creer("span", "", LEGENDE[j][1]);
+        exemple.setAttribute("data-relief", code);
+        ligne.appendChild(exemple);
+        ligne.appendChild(creer("span", "", LEGENDE[j][2]));
+        liste.appendChild(ligne);
+      }
+      if (!liste.children.length) continue;
+      volet.appendChild(liste);
+      place.appendChild(volet);
+    }
+  }
+
+  /* ---------- 3. Les mots cachés ---------- */
+
+  function notionsDe(zone) {
+    return zone.querySelectorAll(NOTION);
+  }
+  function estCachee(el) {
+    return !!el.closest(".relief-masque") && !el.classList.contains("relief-revele");
+  }
+  function compter(zone) {
+    var mots = notionsDe(zone), trouves = 0;
+    for (var i = 0; i < mots.length; i++) if (mots[i].classList.contains("relief-revele")) trouves++;
+    var compte = zone.reliefBarre.querySelector(".relief-cache-compte");
+    if (!zone.classList.contains("relief-masque")) compte.textContent = "";
+    else if (trouves === mots.length) compte.textContent = "Tous les mots sont retrouvés : " + trouves + " sur " + mots.length + ".";
+    else compte.textContent = trouves + (trouves > 1 ? " mots retrouvés" : " mot retrouvé") + " sur " + mots.length;
+  }
+  function liberer(el) {
+    el.removeAttribute("aria-label");
+    if (el.hasAttribute("data-relief-prete")) {
+      el.removeAttribute("data-relief-prete");
+      el.removeAttribute("data-relief-pret");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("role");
+      if (el.hasAttribute("data-def") && el.parentNode) preparer(el.parentNode);
+    }
+  }
+  function basculer(zone) {
+    var cacher = !zone.classList.contains("relief-masque");
+    var mots = notionsDe(zone), barre = zone.reliefBarre;
+    if (ouvertPar) fermer(false);
+    zone.classList.toggle("relief-masque", cacher);
+    for (var i = 0; i < mots.length; i++) {
+      var el = mots[i];
+      el.classList.remove("relief-revele");
+      if (cacher) {
+        if (!el.hasAttribute("data-relief-pret") && !dansUneCommande(el)) {
+          rendreTouchable(el);
+          el.setAttribute("data-relief-prete", "");
+        }
+        el.setAttribute("aria-label", "mot caché");
+      } else liberer(el);
+    }
+    var bouton = barre.querySelector(".relief-cache-bouton");
+    bouton.textContent = cacher ? "👁 Montrer tous les mots" : "🙈 Cacher les mots à retenir";
+    bouton.setAttribute("aria-pressed", cacher ? "true" : "false");
+    barre.querySelector(".relief-cache-aide").hidden = !cacher;
+    compter(zone);
+  }
+  function reveler(el) {
+    var zone = el.closest(".relief-masque");
+    el.classList.add("relief-revele");
+    liberer(el);
+    if (zone && zone.reliefBarre) compter(zone);
+  }
+  function poserCaches(racine) {
+    var zones = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-cache]:not([data-relief-pret])") : [];
+    for (var i = 0; i < zones.length; i++) {
+      var zone = zones[i];
+      if (!notionsDe(zone).length || zoneEteinte(zone) || !zone.parentNode) continue;
+      zone.setAttribute("data-relief-pret", "");
+      var barre = creer("div", "relief-cache-barre");
+      var bouton = creer("button", "relief-cache-bouton", "🙈 Cacher les mots à retenir");
+      bouton.type = "button";
+      bouton.setAttribute("aria-pressed", "false");
+      var compte = creer("span", "relief-cache-compte");
+      compte.setAttribute("aria-live", "polite");
+      var aide = creer("p", "relief-cache-aide",
+        "Retrouve chaque mot dans ta tête, ou écris-le sur une feuille de brouillon. Puis touche le trou pour vérifier.");
+      aide.hidden = true;
+      barre.appendChild(bouton);
+      barre.appendChild(compte);
+      barre.appendChild(aide);
+      zone.parentNode.insertBefore(barre, zone);
+      zone.reliefBarre = barre;
+      bouton.addEventListener("click", basculer.bind(null, zone));
+    }
+  }
+
+  /* ---------- Écoutes : une seule de chaque, pour toute la page (un écran recopié par le mode mission marche aussi) ---------- */
+
+  doc.addEventListener("click", function (e) {
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    var notion = cible.closest(NOTION);
+    if (notion && estCachee(notion)) { e.preventDefault(); reveler(notion); return; }
+    if (fiche && fiche.contains(cible)) {
+      if (cible.closest(".relief-fiche-fermer")) fermer(true);
+      return;
+    }
+    if (notion && notion.hasAttribute("data-relief-pret") && !zoneEteinte(notion) && sourceDe(notion)) {
+      e.preventDefault(); /* un lien vers le lexique reste le repli sans script ; avec le script, la fiche suffit */
+      annulerMinuterie();
+      /* ouverte par le survol : le clic la garde ouverte (elle ne se fermera plus quand la souris s'éloigne) */
+      if (ouvertPar === notion && parSurvol) { parSurvol = false; return; }
+      if (ouvertPar === notion) fermer(false); else ouvrir(notion, false);
+      return;
+    }
+    if (ouvertPar) fermer(false);
+  });
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ouvertPar) { fermer(true); return; }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var cible = e.target;
+    if (!cible || !cible.matches || !cible.matches(NOTION) || estNatif(cible)) return;
+    if (estCachee(cible)) { e.preventDefault(); reveler(cible); return; }
+    if (!cible.hasAttribute("data-relief-pret") || !sourceDe(cible)) return;
+    e.preventDefault();
+    annulerMinuterie();
+    if (ouvertPar === cible && !parSurvol) fermer(true); else { ouvrir(cible, true); parSurvol = false; }
+  });
+
+  /* À la souris seulement (un écran tactile n'a pas de survol) : la définition s'ouvre quand le pointeur s'arrête sur
+     le mot, et se referme quand il le quitte — sauf s'il passe sur la fiche, ou si un clic l'a gardée ouverte. */
+  doc.addEventListener("mouseover", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    if (fiche && fiche.contains(cible)) { annulerMinuterie(); return; }
+    var notion = cible.closest(NOTION);
+    if (!notion || !notion.hasAttribute("data-relief-pret") || zoneEteinte(notion) || estCachee(notion) || !sourceDe(notion)) return;
+    annulerMinuterie();
+    if (ouvertPar === notion) return;
+    if (ouvertPar && !parSurvol) return; /* une fiche gardée ouverte par un clic ne se remplace pas au passage */
+    minuterie = setTimeout(function () {
+      minuterie = 0;
+      if (ouvertPar && !parSurvol) return;
+      ouvrir(notion, false);
+      parSurvol = true;
+    }, 180);
+  });
+  doc.addEventListener("mouseout", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target, vers = e.relatedTarget;
+    if (!cible || !cible.closest) return;
+    if (!cible.closest(NOTION) && !(fiche && fiche.contains(cible))) return;
+    if (vers && ((fiche && fiche.contains(vers)) || (ouvertPar && ouvertPar.contains(vers)))) return;
+    annulerMinuterie();
+    if (ouvertPar && parSurvol) minuterie = setTimeout(function () { minuterie = 0; if (parSurvol) fermer(false); }, 260);
+  });
+
+  window.addEventListener("scroll", replacer, true);
+  window.addEventListener("resize", replacer);
+
+  function appliquer(racine) {
+    racine = racine || doc;
+    preparer(racine);
+    poserLegendes(racine);
+    poserCaches(racine);
+  }
+
+  function demarrer() {
+    appliquer(doc);
+    /* ce qu'un autre script ajoute plus tard (écran de mission recopié, correction dépliée) est préparé à son tour */
+    if (window.MutationObserver && doc.body) {
+      new MutationObserver(function (lots) {
+        for (var i = 0; i < lots.length; i++) {
+          var ajouts = lots[i].addedNodes;
+          for (var j = 0; j < ajouts.length; j++) {
+            var noeud = ajouts[j];
+            if (noeud.nodeType !== 1 || noeud === fiche || (fiche && fiche.contains(noeud))) continue;
+            if (noeud.matches && noeud.matches(NOTION_DEFINIE)) preparer(noeud.parentNode || doc);
+            appliquer(noeud);
+          }
+        }
+      }).observe(doc.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.Relief = { version: "2", appliquer: appliquer, fermer: function () { fermer(false); } };
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+})();
+</script>
+<!-- relief : fin -->
 </head>
 <body>
 
@@ -3684,6 +4080,7 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
     <br>Après chaque exercice, compare avec la correction.</li>
   </ul>
 </section>
+<div data-relief-legende></div>
 <!-- n°298 amendée (07/11/2026) : le référentiel revient, replié, copie du bloc referentiel-eleve de la synthèse professeur -->
 <details class="referentiel-replie">
   <summary>🎯 Ce que dit le programme</summary>
@@ -3702,18 +4099,18 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
 <section class="card">
   <h2>🔄 Avant de commencer : où en est le projet — et ce qu'on ne refera pas</h2>
   <p>Tout est décidé.
-  <br><code>3e_C7.3</code> a choisi la matière <b>et</b> le procédé : <abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr>,
+  <br><code>3e_C7.3</code> a choisi la matière et le procédé : <abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr>,
   imprimé au collège — c'était la seule sortie qui laissait le boîtier réparable sur place.
-  <br><code>3e_C7.6</code> en a modélisé la <b>version d'étude</b>, en petit (80 × 60 × 35 mm) : la coque, la rainure de
+  <br><code>3e_C7.6</code> en a modélisé la version d'étude, en petit (80 × 60 × 35 mm) : la coque, la rainure de
   joint, le couvercle et sa casquette anti-pluie.
   <br>Le boîtier définitif reprend les mêmes solutions, en 200 × 150 × 90 mm.</p>
   <p class="note">→ Ces deux étapes ne te disent rien&nbsp;? Relis «&nbsp;Pourquoi le procédé fait-il partie du choix du
   matériau&nbsp;?&nbsp;» dans la <a href="../3e_C7.3/synthese_eleve_3e_C7.3.html#partie-6">synthèse 3e_C7.3</a>, puis ouvre le
   <a href="../3e_C7.6/tp_3e_boitier_etanche.html">TP « Le boîtier étanche »</a> pour voir le dessin de la version d'étude.</p>
-  <p><b>Ce qui change aujourd'hui :</b> on lance la fabrication, et <b>elle ne part pas</b>. <br>Le
+  <p><b>Ce qui change aujourd'hui :</b> on lance la fabrication, et elle ne part pas. <br>Le
   dessin est juste, la matière est bonne, la machine est là — et trois cotes sur cinq sont
   hors du domaine de la buse.</p>
-  <p><b>Et ce n'est pas le geste de C7.3.</b><br>Là, aucun matériau ne passait, et il fallait
+  <p>Et ce n'est pas le geste de C7.3.<br>Là, aucun matériau ne passait, et il fallait
   rouvrir le <b>cahier des charges</b> en disant qui paierait le relâchement. <br>Ici, le cahier des
   charges est intouchable : la station doit servir dix ans en tête de mât ; <br>le boîtier en PETG
   tient cinq ans au soleil, et on a accepté de le réimprimer une fois, au milieu des dix ans ; <br>il
@@ -3725,11 +4122,11 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
   <div class="declencheur"><p><b>Le fichier part à l'imprimante.</b><br>Le logiciel de découpe en couches (il découpe la pièce en tranches fines, que l'imprimante dépose l'une sur l'autre) affiche
 trois avertissements, puis un quatrième message : <b>impression lancée</b>. <br>Personne ne lit les
 avertissements, et la machine tourne vingt heures, jusqu'au lendemain matin.</p>
-<p><b>Le résultat.</b> Le boîtier qui sort est <b>inutilisable</b>. <br>La casquette anti-pluie est velue là où les
+<p><b>Le résultat.</b> Le boîtier qui sort est inutilisable. <br>La casquette anti-pluie est velue là où les
 supports (les petites colonnes que l'imprimante ajoute sous les parties en l'air) ont été arrachés. <br>La rainure de joint (la petite gorge où se loge le joint qui empêche l'eau d'entrer) n'existe pas : à sa place, une ondulation. <br>Et le
 couvercle ne ferme pas — il est soudé au fond sur trois centimètres.</p>
-<p>Rien n'est cassé, rien n'a mal tourné. <b>La machine a fait exactement ce qu'on lui a
-demandé</b>, avec les moyens qu'elle a. Le dessin, lui, avait été fait sans elle.</p></div>
+<p>Rien n'est cassé, rien n'a mal tourné. La machine a fait exactement ce qu'on lui a
+demandé, avec les moyens qu'elle a. Le dessin, lui, avait été fait sans elle.</p></div>
   <figure class="situation-photo">
     <img src="Images/situation_impression_ratee.png" width="1536" height="1024" loading="lazy"
          alt="Un boîtier gris imprimé en 3D, encore sous la buse de l'imprimante : le dessus est gondolé, les flancs couverts de fils de plastique, comme une toile d'araignée.">
@@ -3756,11 +4153,11 @@ demandé</b>, avec les moyens qu'elle a. Le dessin, lui, avait été fait sans e
     couche, et l'extraction tourne pendant toute l'impression.</p>
     <p><b>La buse et le plateau restent chauds longtemps après la fin.</b><br>On décolle une pièce
     avec une spatule, plateau refroidi, jamais avec les doigts ni un couteau. <br>Le retrait des
-    supports se fait <b>avec des lunettes</b> : un support arraché part en éclats.</p>
+    supports se fait <b data-relief="v">avec des lunettes</b> : un support arraché part en éclats.</p>
     <p><b>Le <abbr class="sigle" title="polychlorure de vinyle" tabindex="0">PVC</abbr> ne s'imprime pas et ne se découpe pas au laser</b> — chlorure d'hydrogène. <br>Il
     est dans la liste de l'atelier ; il n'est dans aucun des deux procédés de ce lot.</p>
-    <p><b>Côté électricité, rien ne change :</b> la station est alimentée en <b>très basse
-    tension</b>, aucun élève ne manipule le <b>secteur</b>, et la pose en tête de mât reste un
+    <p><b>Côté électricité, rien ne change :</b> la station est alimentée en très basse
+    tension, aucun élève ne manipule le secteur, et la pose en tête de mât reste un
     geste d'agent, pas d'élève.</p>
   </div>
 </section>
@@ -3774,7 +4171,7 @@ demandé</b>, avec les moyens qu'elle a. Le dessin, lui, avait été fait sans e
       minutes. <br>Les trois défauts s'y voient à l'œil nu, et les corrections s'y vérifient pour le
       prix d'une seconde éprouvette. <br>Cette version-là fait foi.</li>
     <li><b>🅱 Avec l'atelier de cette page</b> — hors ligne, sans rien installer. <br>Il permet ce
-      que la machine ne permet pas : <b>essayer une correction et la défaire</b>, autant de fois
+      que la machine ne permet pas : essayer une correction et la défaire, autant de fois
       qu'on veut, sans consommer de filament ni de temps machine.</li>
     <li><b>🅲 Sans écran (débranché)</b> — le dessin coté au tableau, cinq bandes de papier pour
       les cinq cotes, et une règle du jeu : on ne déplace une bande qu'en disant <b>ce que la
@@ -3814,7 +4211,7 @@ demandé</b>, avec les moyens qu'elle a. Le dessin, lui, avait été fait sans e
 <section class="card" id="rp-act1">
   <h2>🔍 Activité 0 — Ce que la machine fera de ton dessin ⏱ ~25 min</h2>
   <p>Aucune machine ne rend le dessin. <br>Chacune y met son accent, toujours le même,
-  et cet accent porte un nom : c'est son <b>empreinte</b>. <br>La connaître, c'est pouvoir dessiner
+  et cet accent porte un nom : c'est son <b data-relief="n" data-def="La marque qu&#x27;un moyen laisse toujours sur la pièce. En anglais : process signature.">empreinte</b>. <br>La connaître, c'est pouvoir dessiner
   pour elle plutôt que contre elle.</p>
   <div class="exo">
 
@@ -3899,10 +4296,10 @@ demandé</b>, avec les moyens qu'elle a. Le dessin, lui, avait été fait sans e
   <p class="outil-titre">🏭 L'atelier des moyens de l'activité 1a — le même, avec ton dessin</p>
 <div id="etabli">
   <div class="atel">
-    <p style="font-size:.92em;color:var(--sub);margin:0 0 8px"><b>L'atelier : cinq moyens, et un dessin qu'aucun ne sait produire. Chaque cote se modifie — le cahier des charges, lui, ne bouge pas.</b></p>
+    <p style="font-size:.92em;color:var(--sub);margin:0 0 8px">L'atelier : cinq moyens, et un dessin qu'aucun ne sait produire. Chaque cote se modifie — le cahier des charges, lui, ne bouge pas.</p>
 
-    <p style="font-size:.9em;color:var(--sub);margin:8px 0 2px">Chaque cote se modifie. <b>Le cahier des charges, lui, ne bouge pas</b> : ni la matière, ni l'encombrement, ni ce que l'objet doit faire.</p>
-    <p style="font-size:.9em;color:var(--sub);margin:2px 0 6px">📐 L'angle de la casquette se mesure <b>depuis la verticale</b>, comme le surplomb d'une imprimante 3D&nbsp;: 0° = une paroi droite, 90° = un plafond à plat. Plus l'angle est grand, plus le décalage entre les couches augmente. Ici, on retient 45° au plus sans support pour le profil de cette imprimante, pas pour toutes les machines.</p>
+    <p style="font-size:.9em;color:var(--sub);margin:8px 0 2px">Chaque cote se modifie. Le cahier des charges, lui, <strong data-relief="v">ne bouge pas</strong> : ni la matière, ni l'encombrement, ni ce que l'objet doit faire.</p>
+    <p style="font-size:.9em;color:var(--sub);margin:2px 0 6px">📐 L'angle de la casquette se mesure <b data-relief="v">depuis la verticale</b>, comme le surplomb d'une imprimante 3D&nbsp;: 0° = une paroi droite, 90° = un plafond à plat. Plus l'angle est grand, plus le décalage entre les couches augmente. Ici, on retient 45° au plus sans support pour le profil de cette imprimante, pas pour toutes les machines.</p>
     <table class="traits">
       <tr><td></td><th>Ce que le dessin demande</th><th>Cote dessinée</th><th>Pourquoi</th></tr>
       <tr id="li_epaisseur"><td class="etat" id="et_epaisseur">·</td><td>Paroi étanche de 2,9 mm</td><td class="val"><input type="text" inputmode="decimal" id="tr_epaisseur" value="2,9" aria-label="Cote : Paroi étanche de 2,9 mm"></td><td class="pq">l'épaisseur calculée en 3e_C7.3 : e = 3,00 × racine(50 ÷ 53) pour le <abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr></td></tr>
@@ -3984,7 +4381,7 @@ demandé</b>, avec les moyens qu'elle a. Le dessin, lui, avait été fait sans e
 </section>
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Une pièce est découpée au laser.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -4073,7 +4470,7 @@ demandé</b>, avec les moyens qu'elle a. Le dessin, lui, avait été fait sans e
 
 <!-- ateliers-representations:debut rc-produire-boitier-3e -->
 <details class="incruste-repliee"><summary>🔁 Piqûre de rappel (3 min)&nbsp;: une ligne du cahier des charges, en tableau à menus — ouvre-la si tu ne sais plus ce qu'est un critère, un niveau, une flexibilité</summary>
-<section class="card atelier-incruste rappel-cdc" id="incruste-rc-produire-boitier-3e" aria-labelledby="incruste-rc-produire-boitier-3e-titre"><h2 id="incruste-rc-produire-boitier-3e-titre">🔁 Piqûre de rappel&nbsp;: le cahier des charges</h2><p>On corrige le dessin «&nbsp;sans toucher au <b>cahier des charges</b>&nbsp;». Pour savoir ce qu'on n'a pas le droit de toucher, trois minutes pour retrouver ce que dit chaque case d'une de ses lignes.</p><p><b>Ce que dit un cahier des charges, en trois mots&nbsp;:</b> pour chaque fonction, un <b>critère</b>, un <b>niveau</b> et une <b>flexibilité</b>. Les mots de référence&nbsp;:</p><ul class="mots-reference"><li><b>fonction principale (FP)</b>&nbsp;: elle relie deux interacteurs <b>en passant par l'objet</b>&nbsp;: c'est le service rendu.</li><li><b>fonction contrainte (FC)</b>&nbsp;: elle relie l'objet à <b>un seul</b> interacteur&nbsp;: c'est une condition à respecter.</li><li><b>désignation</b>&nbsp;: la phrase de la fonction&nbsp;: elle commence par un <b>verbe à l'infinitif</b> («&nbsp;résister à la pluie&nbsp;»).</li><li><b>critère (on dit aussi critère d'appréciation)</b>&nbsp;: ce que l'on <b>mesure</b> ou contrôle pour savoir si la fonction est remplie.</li><li><b>niveau</b>&nbsp;: la <b>valeur à atteindre</b> pour ce critère (au moins…, au plus…), avec son <b>unité</b>.</li><li><b>flexibilité</b>&nbsp;: l'<b>écart que le client accepte</b> autour du niveau&nbsp;: <b>F0</b> impératif · <b>F1</b> peu négociable · <b>F2</b> négociable · <b>F3</b> très négociable.</li></ul><p class="note">🐙 La leçon complète, avec un cahier des charges entier à compléter&nbsp;: <a href="../../../../theme-1-objets-systemes-usages-interactions/ateliers-representations/interacteurs-pieuvre/atelier_4e_interacteurs-pieuvre.html#pv_4e_e6">l'atelier de 4e «&nbsp;Le diagramme des interacteurs extérieurs&nbsp;», exercice 2, «&nbsp;Le cahier des charges&nbsp;: critère, niveau, flexibilité&nbsp;», et son cours</a>.</p><section class="card exercice" id="rc_produire_boitier_3e" data-reserve-cdc data-exo="rc_produire_boitier_3e" data-cle="rep_rappel-cdc_produire-boitier-3e" aria-labelledby="rc_produire_boitier_3e-titre"><h3 id="rc_produire_boitier_3e-titre">Une ligne du cahier des charges du boîtier</h3><details class="fiche-activite"><summary>🗂 La fiche de l'exercice : objectif, compétence, ce que tu produis, durée</summary><div class="meta"><b>🎯 Objectif&nbsp;:</b> retrouver, sur le boîtier, ce que dit chaque case d'une ligne du cahier des charges&nbsp;: la fonction (FP ou FC), sa désignation, son critère, son niveau et sa flexibilité.<br><b>🧩 Compétence&nbsp;:</b> <span title="Repérer et expliquer les contraintes, exigences prises en compte (sécurité, incidences environnementales, formes et fonctions, ergonomie, qualité, fiabilité) pour répondre aux attentes des utilisateurs." aria-label="4e_C2.2 : Repérer et expliquer les contraintes, exigences prises en compte (sécurité, incidences environnementales, formes et fonctions, ergonomie, qualité, fiabilité) pour répondre aux attentes des utilisateurs.">4e_C2.2</span><br><b>✍ Ce que tu produis&nbsp;:</b> une ligne du cahier des charges complétée (5 cases).<br><b>Durée&nbsp;:</b> environ 3 minutes, comptées dans celle de l'activité.</div></details><details class="mots"><summary>📖 Les mots de cet exercice</summary><dl><dt>verbe à l'infinitif</dt><dd>la forme du verbe qu'on trouve dans le dictionnaire, sans conjugaison&nbsp;: résister, permettre, prendre, être.</dd><dt>solution technique</dt><dd>le moyen concret choisi pour remplir une fonction&nbsp;: elle dit <b>avec quoi</b>&nbsp;; la fonction dit <b>ce que</b> l'objet doit faire.</dd><dt>interacteur</dt><dd>un élément extérieur à l'objet, qui agit sur lui ou sur lequel il agit (une personne, la pluie, un autre objet…).</dd></dl></details><div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c4f82e2bd3c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><p><b>Complète cette ligne du cahier des charges du boîtier, directement dans le tableau</b>&nbsp;: chaque case à menu attend une réponse.</p><ul><li><b>Fonction</b>&nbsp;: FP ou FC&nbsp;? Compte les interacteurs écrits dans la case.</li><li><b>Désignation</b>&nbsp;: la phrase qui commence par un <b>verbe à l'infinitif</b> — ni un nom, ni une phrase avec un sujet, ni une solution.</li><li><b>Critère</b>&nbsp;: ce qu'on mesure — ni la valeur à atteindre, ni une solution.</li><li><b>Niveau</b>&nbsp;: un nombre et l'unité de son critère.</li><li><b>Flexibilité</b>&nbsp;: d'après ce que répond la mairie, juste au-dessus du tableau.</li></ul></div><p class="critere"><b>✅ Tu as réussi si…</b> les 5 cases justes, et tu sais dire pourquoi chaque piège ne va pas.</p><div class="tableau-menus"><div><p><b>Ce que répond la mairie</b> à la question «&nbsp;Et si on n'atteint pas tout à fait ce niveau&nbsp;?&nbsp;»</p><ul class="paroles"><li><b>L'encombrement</b>&nbsp;: «&nbsp;Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus&nbsp;»</li></ul></div><div class="defile"><table class="cdcf"><caption>Le cahier des charges du boîtier — une ligne à compléter (entre parenthèses&nbsp;: l'interacteur que la fonction concerne)</caption><colgroup><col style="width:14%"><col style="width:27%"><col style="width:22%"><col style="width:19%"><col style="width:18%"></colgroup><thead><tr><th scope="col">Fonction</th><th scope="col">Désignation</th><th scope="col">Critère</th><th scope="col">Niveau</th><th scope="col">Flexibilité</th></tr></thead><tbody><tr><td data-col="Fonction" class="case-menu"><span class="menu-case"><select id="rc_produire_boitier_3e__cdcf_0_0" name="rc_produire_boitier_3e__cdcf_0_0" aria-label="Ligne 1, le haut du mât — Fonction" aria-describedby="rc_produire_boitier_3e__cdcf_0_0-retour"><option value="">— choisir —</option><option value="fp">FP</option><option value="fc">FC</option></select><span class="menu-vu" aria-hidden="true"></span><span class="menu-mesure" aria-hidden="true">FP
+<section class="card atelier-incruste rappel-cdc" id="incruste-rc-produire-boitier-3e" aria-labelledby="incruste-rc-produire-boitier-3e-titre"><h2 id="incruste-rc-produire-boitier-3e-titre">🔁 Piqûre de rappel&nbsp;: le cahier des charges</h2><p>On corrige le dessin «&nbsp;sans toucher au <b>cahier des charges</b>&nbsp;». Pour savoir ce qu'on n'a pas le droit de toucher, trois minutes pour retrouver ce que dit chaque case d'une de ses lignes.</p><p><b>Ce que dit un cahier des charges, en trois mots&nbsp;:</b> pour chaque fonction, un <b>critère</b>, un <b>niveau</b> et une <b>flexibilité</b>. Les mots de référence&nbsp;:</p><ul class="mots-reference"><li><b>fonction principale (FP)</b>&nbsp;: elle relie deux interacteurs <b>en passant par l'objet</b>&nbsp;: c'est le service rendu.</li><li><b>fonction contrainte (FC)</b>&nbsp;: elle relie l'objet à <b>un seul</b> interacteur&nbsp;: c'est une condition à respecter.</li><li><b>désignation</b>&nbsp;: la phrase de la fonction&nbsp;: elle commence par un <b>verbe à l'infinitif</b> («&nbsp;résister à la pluie&nbsp;»).</li><li><b>critère (on dit aussi critère d'appréciation)</b>&nbsp;: ce que l'on <b>mesure</b> ou contrôle pour savoir si la fonction est remplie.</li><li><b>niveau</b>&nbsp;: la <b>valeur à atteindre</b> pour ce critère (au moins…, au plus…), avec son <b>unité</b>.</li><li><b>flexibilité</b>&nbsp;: l'<b>écart que le client accepte</b> autour du niveau&nbsp;: <b>F0</b> impératif · <b>F1</b> peu négociable · <b>F2</b> négociable · <b>F3</b> très négociable.</li></ul><p class="note">🐙 La leçon complète, avec un cahier des charges entier à compléter&nbsp;: <a href="../../../../theme-1-objets-systemes-usages-interactions/ateliers-representations/interacteurs-pieuvre/atelier_4e_interacteurs-pieuvre.html#pv_4e_e6">l'atelier de 4e «&nbsp;Le diagramme des interacteurs extérieurs&nbsp;», exercice 2, «&nbsp;Le cahier des charges&nbsp;: critère, niveau, flexibilité&nbsp;», et son cours</a>.</p><section class="card exercice" id="rc_produire_boitier_3e" data-reserve-cdc data-exo="rc_produire_boitier_3e" data-cle="rep_rappel-cdc_produire-boitier-3e" aria-labelledby="rc_produire_boitier_3e-titre"><h3 id="rc_produire_boitier_3e-titre">Une ligne du cahier des charges du boîtier</h3><details class="fiche-activite"><summary>🗂 La fiche de l'exercice : objectif, compétence, ce que tu produis, durée</summary><div class="meta"><b>🎯 Objectif&nbsp;:</b> retrouver, sur le boîtier, ce que dit chaque case d'une ligne du cahier des charges&nbsp;: la fonction (FP ou FC), sa désignation, son critère, son niveau et sa flexibilité.<br><b>🧩 Compétence&nbsp;:</b> <span title="Repérer et expliquer les contraintes, exigences prises en compte (sécurité, incidences environnementales, formes et fonctions, ergonomie, qualité, fiabilité) pour répondre aux attentes des utilisateurs." aria-label="4e_C2.2 : Repérer et expliquer les contraintes, exigences prises en compte (sécurité, incidences environnementales, formes et fonctions, ergonomie, qualité, fiabilité) pour répondre aux attentes des utilisateurs.">4e_C2.2</span><br><b>✍ Ce que tu produis&nbsp;:</b> une ligne du cahier des charges complétée (5 cases).<br><b>Durée&nbsp;:</b> environ 3 minutes, comptées dans celle de l'activité.</div></details><details class="mots"><summary>📖 Les mots de cet exercice</summary><dl><dt>verbe à l'infinitif</dt><dd>la forme du verbe qu'on trouve dans le dictionnaire, sans conjugaison&nbsp;: résister, permettre, prendre, être.</dd><dt>solution technique</dt><dd>le moyen concret choisi pour remplir une fonction&nbsp;: elle dit <b>avec quoi</b>&nbsp;; la fonction dit <b>ce que</b> l'objet doit faire.</dd><dt>interacteur</dt><dd>un élément extérieur à l'objet, qui agit sur lui ou sur lequel il agit (une personne, la pluie, un autre objet…).</dd></dl></details><div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c4f82e2bd3c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><p><b data-relief="c">Complète</b> cette ligne du cahier des charges du boîtier, directement dans le tableau&nbsp;: chaque case à menu attend une réponse.</p><ul><li><b>Fonction</b>&nbsp;: FP ou FC&nbsp;? Compte les interacteurs écrits dans la case.</li><li><b>Désignation</b>&nbsp;: la phrase qui commence par un <b data-relief="n" data-def="La forme du verbe qu&#x27;on trouve dans le dictionnaire, sans conjugaison : résister, prendre, envoyer, être.">verbe à l'infinitif</b> — ni un nom, ni une phrase avec un sujet, ni une solution.</li><li><b>Critère</b>&nbsp;: ce qu'on mesure — ni la valeur à atteindre, ni une solution.</li><li><b>Niveau</b>&nbsp;: un nombre et l'unité de son critère.</li><li><b>Flexibilité</b>&nbsp;: d'après ce que répond la mairie, juste au-dessus du tableau.</li></ul></div><p class="critere"><b>✅ Tu as réussi si…</b> les 5 cases justes, et tu sais dire pourquoi chaque piège ne va pas.</p><div class="tableau-menus"><div><p><b>Ce que répond la mairie</b> à la question «&nbsp;Et si on n'atteint pas tout à fait ce niveau&nbsp;?&nbsp;»</p><ul class="paroles"><li><b>L'encombrement</b>&nbsp;: «&nbsp;Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus&nbsp;»</li></ul></div><div class="defile"><table class="cdcf"><caption>Le cahier des charges du boîtier — une ligne à compléter (entre parenthèses&nbsp;: l'interacteur que la fonction concerne)</caption><colgroup><col style="width:14%"><col style="width:27%"><col style="width:22%"><col style="width:19%"><col style="width:18%"></colgroup><thead><tr><th scope="col">Fonction</th><th scope="col">Désignation</th><th scope="col">Critère</th><th scope="col">Niveau</th><th scope="col">Flexibilité</th></tr></thead><tbody><tr><td data-col="Fonction" class="case-menu"><span class="menu-case"><select id="rc_produire_boitier_3e__cdcf_0_0" name="rc_produire_boitier_3e__cdcf_0_0" aria-label="Ligne 1, le haut du mât — Fonction" aria-describedby="rc_produire_boitier_3e__cdcf_0_0-retour"><option value="">— choisir —</option><option value="fp">FP</option><option value="fc">FC</option></select><span class="menu-vu" aria-hidden="true"></span><span class="menu-mesure" aria-hidden="true">FP
 FC</span><span class="menu-fleche" aria-hidden="true">▾</span></span> <span class="case-texte">(le support en haut du mât)</span><span class="encoche" data-pour="rc_produire_boitier_3e__cdcf_0_0"></span><span class="retour-case" id="rc_produire_boitier_3e__cdcf_0_0-retour" data-pour="rc_produire_boitier_3e__cdcf_0_0"></span><span class="retour-mesure" aria-hidden="true">interacteur,
 interacteurs
 respecter.
@@ -4110,13 +4507,13 @@ F0</span><span class="menu-fleche" aria-hidden="true">▾</span></span><span cla
 dimensions :
 impératif :
 « n&#x27;importe
-millimètre</span></td></tr></tbody></table></div></div><p><button type="button" class="btn verifier">✔ Vérifier mes réponses</button></p><div class="retour" data-retour aria-live="polite"></div><details class="aide"><summary>💡 Aide 1 — pour démarrer</summary><p>Remplis le tableau <b>colonne par colonne</b>. Pour chaque case, relis la définition du mot, juste au-dessus, dans «&nbsp;Les mots de référence&nbsp;».</p></details><details class="aide"><summary>💡 Aide 2 — le raisonnement pas à pas</summary><ul><li><b>Fonction</b>&nbsp;: deux interacteurs reliés en passant par l'objet → FP&nbsp;; un seul → FC.</li><li><b>Désignation</b>&nbsp;: le premier mot est un verbe à l'infinitif (permettre, résister, être…).</li><li><b>Critère</b>&nbsp;: demande-toi «&nbsp;qu'est-ce que je mesurerais&nbsp;?&nbsp;». Une valeur avec «&nbsp;au moins&nbsp;» ou «&nbsp;au plus&nbsp;» est un niveau, pas un critère.</li><li><b>Niveau</b>&nbsp;: un nombre <b>et</b> l'unité du critère&nbsp;: un temps → des secondes ou des minutes&nbsp;; une température → des degrés Celsius.</li><li><b>Flexibilité</b>&nbsp;: aucun écart → F0&nbsp;; <br>un écart à une condition → F1&nbsp;; <br>un petit écart sans condition → F2&nbsp;; <br>un écart large → F3. Elle ne dit pas l'importance de la fonction.</li></ul></details><details class="correction"><summary>🔍 La correction complète, et pourquoi</summary><div class="demo"><div class="ligne"><b>Ligne 1, le haut du mât</b> → FC (le support en haut du mât) <br>«&nbsp;Tenir dans la place prévue en haut du mât&nbsp;» <br>critère&nbsp;: Dimensions extérieures du boîtier, en millimètres <br>niveau&nbsp;: 200 × 150 × 90 mm au plus <br>F0, impératif</div><div class="ligne"><b>Fonction</b> → FC&nbsp;: <b>un seul</b> interacteur → une condition à respecter → <b>FC</b>. <br>Les pièges&nbsp;: <br>FP → Un seul interacteur, le support en haut du mât : c'est une FC, une condition à respecter. La FP relie deux interacteurs en passant par l'objet.</div><div class="ligne"><b>Désignation</b> → « Tenir dans la place prévue en haut du mât »&nbsp;: elle commence par le verbe à l'infinitif «&nbsp;tenir&nbsp;». <br>Les pièges&nbsp;: <br>« Encombrement du boîtier en haut du mât » → « Encombrement » est un nom : une fonction commence par un verbe à l'infinitif, « tenir »&nbsp;; <br>« Le boîtier tient sur le support du mât » → Cette phrase a un sujet, « le boîtier », et un verbe conjugué : une fonction commence directement par son verbe à l'infinitif&nbsp;; <br>« Un boîtier imprimé en 3D » → C'est une solution, pas une fonction : l'impression est le moyen de fabriquer, pas ce que le boîtier doit faire. La fonction dit ce que l'objet doit faire.</div><div class="ligne"><b>Critère</b> → Dimensions extérieures du boîtier, en millimètres&nbsp;: on mesure la longueur, la largeur et la hauteur du boîtier. <br>Les pièges&nbsp;: <br>« 200 × 150 × 90 mm au plus » est un niveau, la valeur à atteindre. Le critère est ce qu'on mesure ; <br>ici : dimensions extérieures du boîtier, en millimètres&nbsp;; <br><br>« Une casquette anti-pluie à 45° » est une solution : c'est une cote du dessin, un moyen ; <br>elle se corrige. Le critère dit ce qu'on mesure, pas avec quoi on y arrive&nbsp;; <br><br>« Profondeur de la rainure de joint » → C'est une cote du dessin, qui se corrige ; elle ne dit pas la place prise en haut du mât.</div><div class="ligne"><b>Niveau</b> → 200 × 150 × 90 mm au plus&nbsp;: un nombre et l'unité de son critère. <br>Les pièges&nbsp;: <br>« 200 × 150 × 90 au plus » → Un nombre sans unité n'est pas un niveau : 200 × 150 × 90 quoi ? Des millimètres, des centimètres ?&nbsp;; <br>« 200 × 150 × 90 cm au plus » → En centimètres, le boîtier serait dix fois plus grand dans chaque sens : l'unité change tout le niveau&nbsp;; <br>« Assez petit » ne se mesure pas : un niveau, c'est un nombre et son unité.</div><div class="ligne"><b>Flexibilité</b> → F0, impératif&nbsp;: «&nbsp;Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus&nbsp;» → aucun écart accepté. <br>Les pièges&nbsp;: <br>F1 → « Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : aucun écart, même à une condition. Le niveau est impératif : F0&nbsp;; <br>F2 → « Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : aucun écart n'est accepté ; <br>« négociable » voudrait dire un petit écart sans condition&nbsp;; <br><br>F3 → « Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : rien n'est négociable ici ; F3 voudrait dire « n'importe quelle valeur me va ».</div><div class="ligne conclusion">Chaque ligne du cahier des charges a sa <b>fonction</b> (FP ou FC), sa <b>désignation</b> (un verbe à l'infinitif), son <b>critère</b> (ce qu'on mesure), son <b>niveau</b> (un nombre et son unité) et sa <b>flexibilité</b> (l'écart que le client accepte, de F0 impératif à F3 très négociable).</div></div></details><p class="retenir"><b>📌 À retenir&nbsp;:</b> chaque fonction du cahier des charges (FP ou FC) a une <b>désignation</b> qui commence par un <b>verbe à l'infinitif</b>, un <b>critère</b> (ce qu'on mesure), un <b>niveau</b> (un nombre et son unité) et une <b>flexibilité</b> (l'écart que le client accepte, de <b>F0</b> impératif à <b>F3</b> très négociable).</p><p class="piege"><b>⚠ Le piège classique&nbsp;:</b> prendre le niveau («&nbsp;au moins…&nbsp;») pour le critère, écrire un niveau sans unité, ou choisir la flexibilité d'après l'importance de la fonction au lieu de l'écart que le client accepte.</p></section><script type="application/json">{"exercices": {"rc_produire_boitier_3e": {"cle": "rep_rappel-cdc_produire-boitier-3e", "widgets": [{"type": "tableau", "name": "rc_produire_boitier_3e__cdcf", "cases": [{"name": "rc_produire_boitier_3e__cdcf_0_0", "bonne": "fc", "indice": null, "retours": {"fp": "Un seul interacteur, le support en haut du mât : c'est une FC, une condition à respecter. La FP relie deux interacteurs en passant par l'objet."}}, {"name": "rc_produire_boitier_3e__cdcf_0_1", "bonne": "bon", "indice": null, "retours": {"nom": "« Encombrement » est un nom : une fonction commence par un verbe à l'infinitif, « tenir ».", "sujet": "Cette phrase a un sujet, « le boîtier », et un verbe conjugué : une fonction commence directement par son verbe à l'infinitif.", "solution": "C'est une solution, pas une fonction : l'impression est le moyen de fabriquer, pas ce que le boîtier doit faire. La fonction dit ce que l'objet doit faire."}}, {"name": "rc_produire_boitier_3e__cdcf_0_2", "bonne": "bon", "indice": null, "retours": {"niveau": "« 200 × 150 × 90 mm au plus » est un niveau, la valeur à atteindre. Le critère est ce qu'on mesure ; ici : dimensions extérieures du boîtier, en millimètres.", "solution": "« Une casquette anti-pluie à 45° » est une solution : c'est une cote du dessin, un moyen ; elle se corrige. Le critère dit ce qu'on mesure, pas avec quoi on y arrive.", "autre": "C'est une cote du dessin, qui se corrige ; elle ne dit pas la place prise en haut du mât."}}, {"name": "rc_produire_boitier_3e__cdcf_0_3", "bonne": "bon", "indice": null, "retours": {"sans_unite": "Un nombre sans unité n'est pas un niveau : 200 × 150 × 90 quoi ? Des millimètres, des centimètres ?", "unite": "En centimètres, le boîtier serait dix fois plus grand dans chaque sens : l'unité change tout le niveau.", "vague": "« Assez petit » ne se mesure pas : un niveau, c'est un nombre et son unité."}}, {"name": "rc_produire_boitier_3e__cdcf_0_4", "bonne": "f0", "indice": null, "retours": {"f1": "« Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : aucun écart, même à une condition. Le niveau est impératif : F0.", "f2": "« Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : aucun écart n'est accepté ; « négociable » voudrait dire un petit écart sans condition.", "f3": "« Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : rien n'est négociable ici ; F3 voudrait dire « n'importe quelle valeur me va »."}}], "vide": null}]}}}</script></section>
+millimètre</span></td></tr></tbody></table></div></div><p><button type="button" class="btn verifier">✔ Vérifier mes réponses</button></p><div class="retour" data-retour aria-live="polite"></div><details class="aide"><summary>💡 Aide 1 — pour démarrer</summary><p>Remplis le tableau colonne par colonne. Pour chaque case, relis la définition du mot, juste au-dessus, dans «&nbsp;Les mots de référence&nbsp;».</p></details><details class="aide"><summary>💡 Aide 2 — le raisonnement pas à pas</summary><ul><li><b>Fonction</b>&nbsp;: deux interacteurs reliés en passant par l'objet → FP&nbsp;; un seul → FC.</li><li><b>Désignation</b>&nbsp;: le premier mot est un verbe à l'infinitif (permettre, résister, être…).</li><li><b>Critère</b>&nbsp;: demande-toi «&nbsp;qu'est-ce que je mesurerais&nbsp;?&nbsp;». Une valeur avec «&nbsp;au moins&nbsp;» ou «&nbsp;au plus&nbsp;» est un niveau, pas un critère.</li><li><b>Niveau</b>&nbsp;: un nombre <b data-relief="v">et</b> l'unité du critère&nbsp;: un temps → des secondes ou des minutes&nbsp;; une température → des degrés Celsius.</li><li><b>Flexibilité</b>&nbsp;: aucun écart → F0&nbsp;; <br>un écart à une condition → F1&nbsp;; <br>un petit écart sans condition → F2&nbsp;; <br>un écart large → F3. Elle ne dit pas l'importance de la fonction.</li></ul></details><details class="correction"><summary>🔍 La correction complète, et pourquoi</summary><div class="demo"><div class="ligne"><b>Ligne 1, le haut du mât</b> → FC (le support en haut du mât) <br>«&nbsp;Tenir dans la place prévue en haut du mât&nbsp;» <br>critère&nbsp;: Dimensions extérieures du boîtier, en millimètres <br>niveau&nbsp;: 200 × 150 × 90 mm au plus <br>F0, impératif</div><div class="ligne"><b>Fonction</b> → FC&nbsp;: <b>un seul</b> interacteur → une condition à respecter → <b>FC</b>. <br>Les pièges&nbsp;: <br>FP → Un seul interacteur, le support en haut du mât : c'est une FC, une condition à respecter. La FP relie deux interacteurs en passant par l'objet.</div><div class="ligne"><b>Désignation</b> → « Tenir dans la place prévue en haut du mât »&nbsp;: elle commence par le verbe à l'infinitif «&nbsp;tenir&nbsp;». <br>Les pièges&nbsp;: <br>« Encombrement du boîtier en haut du mât » → « Encombrement » est un nom : une fonction commence par un verbe à l'infinitif, « tenir »&nbsp;; <br>« Le boîtier tient sur le support du mât » → Cette phrase a un sujet, « le boîtier », et un verbe conjugué : une fonction commence directement par son verbe à l'infinitif&nbsp;; <br>« Un boîtier imprimé en 3D » → C'est une solution, pas une fonction : l'impression est le moyen de fabriquer, pas ce que le boîtier doit faire. La fonction dit ce que l'objet doit faire.</div><div class="ligne"><b>Critère</b> → Dimensions extérieures du boîtier, en millimètres&nbsp;: on mesure la longueur, la largeur et la hauteur du boîtier. <br>Les pièges&nbsp;: <br>« 200 × 150 × 90 mm au plus » est un niveau, la valeur à atteindre. Le critère est ce qu'on mesure ; <br>ici : dimensions extérieures du boîtier, en millimètres&nbsp;; <br><br>« Une casquette anti-pluie à 45° » est une solution : c'est une cote du dessin, un moyen ; <br>elle se corrige. Le critère dit ce qu'on mesure, pas avec quoi on y arrive&nbsp;; <br><br>« Profondeur de la rainure de joint » → C'est une cote du dessin, qui se corrige ; elle ne dit pas la place prise en haut du mât.</div><div class="ligne"><b>Niveau</b> → 200 × 150 × 90 mm au plus&nbsp;: un nombre et l'unité de son critère. <br>Les pièges&nbsp;: <br>« 200 × 150 × 90 au plus » → Un nombre sans unité n'est pas un niveau : 200 × 150 × 90 quoi ? Des millimètres, des centimètres ?&nbsp;; <br>« 200 × 150 × 90 cm au plus » → En centimètres, le boîtier serait dix fois plus grand dans chaque sens : l'unité change tout le niveau&nbsp;; <br>« Assez petit » ne se mesure pas : un niveau, c'est un nombre et son unité.</div><div class="ligne"><b>Flexibilité</b> → F0, impératif&nbsp;: «&nbsp;Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus&nbsp;» → aucun écart accepté. <br>Les pièges&nbsp;: <br>F1 → « Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : aucun écart, même à une condition. Le niveau est impératif : F0&nbsp;; <br>F2 → « Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : aucun écart n'est accepté ; <br>« négociable » voudrait dire un petit écart sans condition&nbsp;; <br><br>F3 → « Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : rien n'est négociable ici ; F3 voudrait dire « n'importe quelle valeur me va ».</div><div class="ligne conclusion">Chaque ligne du cahier des charges a sa <b>fonction</b> (FP ou FC), sa <b>désignation</b> (un verbe à l'infinitif), son <b>critère</b> (ce qu'on mesure), son <b>niveau</b> (un nombre et son unité) et sa <b>flexibilité</b> (l'écart que le client accepte, de F0 impératif à F3 très négociable).</div></div></details><p class="retenir" data-relief-cache><b>📌 À retenir&nbsp;:</b> chaque fonction du cahier des charges (FP ou FC) a une <b>désignation</b> qui commence par un <b>verbe à l'infinitif</b>, un <b data-relief="n" data-def="Ce qui sert à juger : un critère de réussite dit à quoi on reconnaît un travail réussi.">critère</b> (ce qu'on mesure), un <b>niveau</b> (un nombre et son unité) et une <b>flexibilité</b> (l'écart que le client accepte, de <b>F0</b> impératif à <b>F3</b> très négociable).</p><p class="piege"><b>⚠ Le piège classique&nbsp;:</b> prendre le niveau («&nbsp;au moins…&nbsp;») pour le critère, écrire un niveau sans unité, ou choisir la flexibilité d'après l'importance de la fonction au lieu de l'écart que le client accepte.</p></section><script type="application/json">{"exercices": {"rc_produire_boitier_3e": {"cle": "rep_rappel-cdc_produire-boitier-3e", "widgets": [{"type": "tableau", "name": "rc_produire_boitier_3e__cdcf", "cases": [{"name": "rc_produire_boitier_3e__cdcf_0_0", "bonne": "fc", "indice": null, "retours": {"fp": "Un seul interacteur, le support en haut du mât : c'est une FC, une condition à respecter. La FP relie deux interacteurs en passant par l'objet."}}, {"name": "rc_produire_boitier_3e__cdcf_0_1", "bonne": "bon", "indice": null, "retours": {"nom": "« Encombrement » est un nom : une fonction commence par un verbe à l'infinitif, « tenir ».", "sujet": "Cette phrase a un sujet, « le boîtier », et un verbe conjugué : une fonction commence directement par son verbe à l'infinitif.", "solution": "C'est une solution, pas une fonction : l'impression est le moyen de fabriquer, pas ce que le boîtier doit faire. La fonction dit ce que l'objet doit faire."}}, {"name": "rc_produire_boitier_3e__cdcf_0_2", "bonne": "bon", "indice": null, "retours": {"niveau": "« 200 × 150 × 90 mm au plus » est un niveau, la valeur à atteindre. Le critère est ce qu'on mesure ; ici : dimensions extérieures du boîtier, en millimètres.", "solution": "« Une casquette anti-pluie à 45° » est une solution : c'est une cote du dessin, un moyen ; elle se corrige. Le critère dit ce qu'on mesure, pas avec quoi on y arrive.", "autre": "C'est une cote du dessin, qui se corrige ; elle ne dit pas la place prise en haut du mât."}}, {"name": "rc_produire_boitier_3e__cdcf_0_3", "bonne": "bon", "indice": null, "retours": {"sans_unite": "Un nombre sans unité n'est pas un niveau : 200 × 150 × 90 quoi ? Des millimètres, des centimètres ?", "unite": "En centimètres, le boîtier serait dix fois plus grand dans chaque sens : l'unité change tout le niveau.", "vague": "« Assez petit » ne se mesure pas : un niveau, c'est un nombre et son unité."}}, {"name": "rc_produire_boitier_3e__cdcf_0_4", "bonne": "f0", "indice": null, "retours": {"f1": "« Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : aucun écart, même à une condition. Le niveau est impératif : F0.", "f2": "« Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : aucun écart n'est accepté ; « négociable » voudrait dire un petit écart sans condition.", "f3": "« Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : rien n'est négociable ici ; F3 voudrait dire « n'importe quelle valeur me va »."}}], "vide": null}]}}}</script></section>
 </details>
 <!-- ateliers-representations:fin rc-produire-boitier-3e -->
 <section class="card" id="rp-act2">
   <h2>✏️ Activité 2 — Corriger le dessin, et rien d'autre ⏱ ~40 min</h2>
   <p>Les trois cotes bloquantes se modifient directement dans le tableau. <br>À chaque
-  frappe, l'atelier recalcule. <b>L'objectif est double</b> : amener la jauge de gauche à
+  frappe, l'atelier recalcule. L'objectif est double : amener la jauge de gauche à
   <b>1 moyen capable</b>, et laisser celle de droite à <b>0 cote modifiée sans nécessité</b>.</p>
   <p>Une correction n'est acceptable que si elle ne touche <b>ni la matière, ni l'encombrement,
   ni ce que l'objet doit faire</b>. <br>Le cahier des charges n'est pas rouvert : il est tenu.</p>    <p style="font-size:.92em;color:var(--sub);margin:8px 0"><a href="#etabli">↑ Remonte à l'atelier</a> — c'est le même, et il a gardé ton dessin.</p>
@@ -4209,7 +4606,7 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
 </section>
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> L'atelier refuse ton dessin&nbsp;: deux cotes ne sont pas réalisables.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -4236,7 +4633,7 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
   <h2 id="essai-casquette-titre">🔬 Avant la fournée : la casquette tiendra-t-elle&nbsp;? ⏱ ~10 min</h2>
   <p>Une seule fournée&nbsp;: ce qu'on aurait appris en recommençant, il faut le savoir avant.
   <br>Ici, on recommence… à la loupe, sans gâcher de plastique.</p>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c17f7182abb" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Regarde la buse poser le bord du boîtier, couche par couche.
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c17f7182abb" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Regarde</b> la buse poser le bord du boîtier, couche par couche.
   <br>2. Avant chaque essai, prévois ce que fera la casquette.
   <br>3. Puis avance pas à pas.</p>
   <figure class="ep" id="ep-casquette">
@@ -4382,9 +4779,9 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
 <section class="card" id="activite-3">
   <h2>🚚 Activité 3 — Une seule fournée ⏱ ~35 min</h2>
   <p>Le dessin est corrigé, l'atelier retient l'impression 3D. Reste à produire —
-  et pas un boîtier : <b>douze</b>, un par bâtiment.</p>
+  et pas un boîtier : douze, un par bâtiment.</p>
   <p>Passe la quantité à 12 sur l'atelier. <br>L'impression demande <b>240 h 15</b> de machine, pour
-  <b>24 h disponibles</b> par semaine : dix semaines pleines laissent encore 15 minutes à programmer en 11e semaine. <br>Le principal propose de faire imprimer le lot au <b>lycée voisin</b>, qui a
+  <b>24 h disponibles</b> par semaine : dix semaines pleines laissent encore 15 minutes à programmer en 11e semaine. <br>Le principal propose de faire imprimer le lot au lycée voisin, qui a
   quatre machines. Le travail doit toujours totaliser 240 h 15 de machine. <br><b>Dix jours</b> est le délai annoncé par le lycée dans le scénario : il tient compte de ses créneaux, ce n’est pas une conversion automatique des heures-machine. Une seule fournée est prévue.</p>
   <p><b>Une seule fournée veut dire : aucune itération.</b> Pas de « on imprime, on mesure, on
   corrige, on réimprime ». <br>Ce qu'on aurait appris en recommençant, il faut le savoir avant.</p>    <p style="font-size:.92em;color:var(--sub);margin:8px 0"><a href="#etabli">↑ Remonte à l'atelier</a> — c'est le même, et il a gardé ton dessin.</p>
@@ -4425,7 +4822,7 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
     cotes qu'il ne faut surtout pas « améliorer »</b>, et <b>ce qu'on demande de vérifier sur la
     première pièce sortie</b>, avant de lancer les onze autres.</p>
     <textarea aria-label="Fichier joint : boîtier station, PETG. Cotes corrigées : … Ne pas modifier : … Sur la première pièce, vérifier : …" id="a3j" rows="5" placeholder="Fichier joint : boîtier station, PETG. Cotes corrigées : … Ne pas modifier : … Sur la première pièce, vérifier : …"></textarea>
-<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Fichier joint : boîtier station, <abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr>. Les trois cotes corrigées : … (de … à …, parce que …), … et …. »</li><li>« Ne pas modifier … ni … : elles passent déjà, et les « améliorer » ferait …. »</li><li>« Sur la première pièce sortie, vérifier … avant de lancer les onze autres. »</li></ul></details>
+<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est le même : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Fichier joint : boîtier station, <abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr>. Les trois cotes corrigées : … (de … à …, parce que …), … et …. »</li><li>« Ne pas modifier … ni … : elles passent déjà, et les « améliorer » ferait …. »</li><li>« Sur la première pièce sortie, vérifier … avant de lancer les onze autres. »</li></ul></details>
     <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
     <div class="feedback" id="fb3"></div>
     <details class="correction"><summary>📖 Correction</summary>
@@ -4471,7 +4868,7 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
 </section>
 <section class="card reprise" data-reprise id="repriseS4">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Tu as corrigé une cote, et l'atelier accepte le dessin.</p>
   <fieldset class="qcm-groupe" id="rp4_1">
@@ -4501,7 +4898,7 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
   <p>Écris : <b>ce que ce moyen sait faire du boîtier</b>, <b>ce qu'il faudrait changer</b>, et
   <b>ce qui, cette fois, sortirait du cahier des charges</b>.</p>
   <textarea aria-label="Je choisirais … parce que …" id="reinv" rows="4" placeholder="Je choisirais … parce que …"></textarea>
-<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Avec une fraiseuse numérique et du PMMA de 4 mm, on sait faire … du boîtier, mais pas …. »</li><li>« Il faudrait changer … (la forme, les cotes, l'assemblage…). »</li><li>« Ce qui sortirait du cahier des charges, cette fois : … »</li></ul></details>
+<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est le même : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Avec une fraiseuse numérique et du PMMA de 4 mm, on sait faire … du boîtier, mais pas …. »</li><li>« Il faudrait changer … (la forme, les cotes, l'assemblage…). »</li><li>« Ce qui sortirait du cahier des charges, cette fois : … »</li></ul></details>
   <button class="btn check" data-check="4" type="button">✅ Vérifier le réinvestissement</button>
   <div class="feedback" id="fb4"></div>
   <details class="correction"><summary>📖 Correction</summary><div>
@@ -4547,7 +4944,7 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
     <li><b>Une cote se corrige en connaissant le pas de la machine.</b><br>Une couche fait 0,2 mm :
       un creux de 0,3 mm, c'est une couche et demie, et une machine n'en fait pas une et demie. <br>Pour ce profil, on retient 45° au plus sans support et une tolérance de 0,3 mm.</li>
     <li><b>Une seule fournée ne veut pas dire aucun contrôle</b> : cela veut dire un contrôle sur
-      la <b>première pièce</b>, avant de lancer les autres. <br>L'itération n'a pas disparu, elle a
+      la première pièce, avant de lancer les autres. <br>L'itération n'a pas disparu, elle a
       été réduite à un point — et il faut savoir lequel.</li>
     <li><b>Une simulation peut réduire les essais de conception, pas garantir la pièce fabriquée.</b><br>Le modèle suppose une matière isotrope ; une pièce imprimée peut avoir une résistance différente selon le sens des couches. <br>Ce modèle ne tient pas compte de l'orientation d'impression.</li>
     <li><b>Un atelier disponible n'est pas un atelier capable.</b> On cherche un moyen dont le
@@ -4604,15 +5001,15 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
 <section class="card bonus">
   <h2>🎁 Bonus (facultatif — hors parcours obligatoire)</h2>
 <details class="bonus-replie"><summary>🎁 Le défi du Bonus — ouvre-le quand tu as fini</summary>
-  <p>Sur l'atelier, remets le dessin d'origine, puis corrige <b>une seule</b> cote à la fois et
+  <p>Sur l'atelier, remets le dessin d'origine, puis corrige <b data-relief="v">une seule</b> cote à la fois et
   relance. Combien de moyens capables obtiens-tu après une correction ? après deux ?</p>
-  <p>Tu verras qu'il n'y en a <b>aucun</b> tant que les trois ne sont pas faites. <br>Écris en une
+  <p>Tu verras qu'il n'y en a aucun tant que les trois ne sont pas faites. <br>Écris en une
   phrase ce que cela dit d'un dessin de fabrication — et pourquoi « corriger le plus gros
   défaut » ne sert à rien tant que les autres restent.</p>
 
   <p><label for="bonusRep"><b>✍ Ma réponse au Bonus</b> (facultatif — enregistrée avec ton travail) :</label></p>
   <textarea id="bonusRep" data-save rows="4" placeholder="Le défi que j'ai choisi, et ce que j'ai trouvé…"></textarea>
-<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Après une correction, … boîtier(s) sur douze passe(nt) ; après deux, … ; après trois, …. »</li><li>« Un dessin de fabrication est …, et corriger le plus gros défaut ne sert à rien tant que … parce que … »</li></ul></details>
+<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est le même : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Après une correction, … boîtier(s) sur douze passe(nt) ; après deux, … ; après trois, …. »</li><li>« Un dessin de fabrication est …, et corriger le plus gros défaut ne sert à rien tant que … parce que … »</li></ul></details>
   <details class="correction"><summary>✅ Corrigé du Bonus — une cote à la fois</summary><div>
     <p><b>Ce que montre l'atelier.</b><br>Dessin d'origine : 0 moyen capable. <br>Une seule cote corrigée — la casquette à 45°, ou la rainure à 0,6 mm, ou le jeu à 0,4 mm — : toujours 0. <br>Deux cotes corrigées, quelles qu'elles soient : toujours 0. <br>Les trois : 1 moyen capable, l'impression 3D. La jauge reste à 0 jusqu'à la dernière correction ; c'est la colonne de gauche du tableau des cotes qui dit, ligne par ligne, ce qui reste à faire.</p>
     <p><b>La phrase attendue, par exemple :</b><br>« Un dessin de fabrication passe en entier ou ne passe pas : une seule cote que la machine ne sait pas faire suffit à bloquer toute la pièce. »<br><b>Pourquoi :</b> corriger « le plus gros défaut » ne sert à rien tant que les autres restent.<br>La machine ne fait pas de moyenne : chaque cote est une condition, et il faut les tenir toutes en même temps.</p>
@@ -4631,12 +5028,12 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
   changer la machine, ou de changer le dessin ?</p>
 
   <textarea aria-label="Ce que je sais faire maintenant, et ce qui me résiste encore…" id="bilan" rows="3" placeholder="Ce que je sais faire maintenant, et ce qui me résiste encore…"></textarea>
-<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Ma réponse de départ proposait de changer … ; maintenant je sais que … »</li><li>« Ce que je sais faire : lire un refus d'atelier et … ; ce qui me résiste encore : … »</li></ul></details>
+<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est le même : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Ma réponse de départ proposait de changer … ; maintenant je sais que … »</li><li>« Ce que je sais faire : lire un refus d'atelier et … ; ce qui me résiste encore : … »</li></ul></details>
   <p style="margin-top:12px"><b>Comment j'ai travaillé :</b> <label for="bilanMeta">où as-tu hésité en corrigeant les cotes, et qu'est-ce qui t'a surpris dans le verdict de l'atelier ?</label></p>
   <textarea id="bilanMeta" rows="2" placeholder="J'ai hésité sur… / ce qui m'a surpris, c'est…"></textarea>
     <label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label>
     <textarea id="bilanFlou" data-flou rows="2" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
-<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« J'ai hésité en corrigeant les cotes au moment de … »</li><li>« Ce qui m'a surpris dans le verdict de l'atelier, c'est que … »</li></ul></details>
+<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est le même : ces phrases donnent le départ, pas la réponse.</p><ul><li>« J'ai hésité en corrigeant les cotes au moment de … »</li><li>« Ce qui m'a surpris dans le verdict de l'atelier, c'est que … »</li></ul></details>
   <p style="font-size:.9em;color:var(--sub)">Les quatre niveaux sont ceux du livret scolaire : <br>maîtrise insuffisante · maîtrise fragile · maîtrise satisfaisante · très bonne maîtrise. <br>Aucun n'est une note : choisis celui qui décrit ce que tu fais aujourd'hui.</p>
   <fieldset class="qcm-groupe" id="pos">
   <legend><b>Je me positionne sur 3e_C7.7 :</b> quelle phrase me décrit le mieux ?</legend>

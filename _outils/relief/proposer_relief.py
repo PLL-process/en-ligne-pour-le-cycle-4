@@ -103,6 +103,17 @@ LIENS_SURS = {"donc", "car", "parce que", "parce qu", "puisque", "puisqu", "c'es
 #: une négation partielle : « ne correspondent pas TOUS », « n'est pas TOUJOURS ». Marquer « ne … pas » seul dirait le
 #: contraire de la phrase : le mot qui limite entre dans le relief, ou il n'y a pas de relief (vague du 24/12/2026)
 LIMITE_DE_NEGATION = re.compile(r"\s+(tous|toutes|tout|toujours|forcément|forcement|seulement|uniquement|encore|vraiment)(?![\wÀ-ÿ])", re.I)
+#: un mot du lexique pris dans une locution n'est pas la notion : « un interacteur n'a pas BESOIN d'être visible »
+#: (5e_C2.1, relevé à la relecture de la vague du 24/12/2026), « au besoin », « si besoin ». Clé : le mot du lexique ;
+#: valeur : ce qui le précède dans la phrase quand il n'est pas la notion
+# Les formes se comparent sans accent : « programmés » se lit comme « programmes ». Un participe n'est la notion que si
+# le mot du vocabulaire est lui-même un participe (« galvanisé »), un nom en -é (« sécurité ») ou un verbe (« justifier »).
+PARTICIPE = re.compile(r"ée?s?$")
+PARTICIPE_OU_VERBE = re.compile(r"(ée?s?|er)$")          # seul un verbe en -er donne un participe en -é
+LOCUTIONS = {"besoin": re.compile(
+    r"(?:(?<![\wÀ-ÿ])(?:avoir|ai|as|a|avons|avez|ont|avais|avait|avaient|aura|auront|eu|ayant)\s+"
+    r"(?:(?:pas|plus|jamais|vraiment|toujours|encore|aussi|souvent|donc)\s+)*"
+    r"|(?<![\wÀ-ÿ])(?:au|si|sans|en cas de)\s+)$", re.I)}
 #: un encadré « retenir » qui parle de la page elle-même (« Le sélecteur en haut de page masque seulement ce qui ne te
 #: concerne pas ») est un mode d'emploi, pas un savoir : la vague n'y pose ni vigilance ni lien
 MODE_D_EMPLOI = re.compile(r"sélecteur|en haut de (?:la |cette )?page|mode mission|\bcette page\b", re.I)
@@ -374,6 +385,16 @@ def lire(source, index=None):
                     i += 1
                     continue
                 mot, d, f, k = trouve
+                if brut[max(0, d - 1):d] == "_" or brut[f:f + 1] == "_":
+                    i += k          # « batterie_pct » : un nom de colonne ou de variable, pas le mot « batterie » (5e_C4.1, 24/12/2026)
+                    continue
+                if PARTICIPE.search(brut[d:f].lower()) and not PARTICIPE_OU_VERBE.search(mot.lower()):
+                    i += k          # « les objets programmés » : le participe, pas la notion « programme » (5e_C6.1, 24/12/2026)
+                    continue
+                locution = LOCUTIONS.get(mot.lower())
+                if locution and locution.search(brut[:d]):
+                    i += k          # « n'a pas besoin de » : la locution, pas la notion — et elle ne compte pas comme rencontre
+                    continue
                 if (zone == "à retenir" or mot not in vues_page) and "\n" not in brut[d:f]:
                     notions.append(dict(lieu, pos=pos + d, adresse=adresse(source, pos + d, brut[d:f]), mot=mot, texte=brut[d:f],
                                         ligne=source.count("\n", 0, pos + d) + 1, premiere=mot not in vues_page,
@@ -934,14 +955,24 @@ def geste_vague(args):
     with open(page, encoding="utf-8") as f:
         source0 = f.read()
     if re.search(r"\bdata-relief\s*=\s*[\"'][nlvc][\"']", re.sub(r"<script\b.*?</script\s*>|<style\b.*?</style\s*>|<!--.*?-->", "", source0, flags=re.S)):
-        print("%s : déjà reprise (elle porte des reliefs) — une vague ne repasse pas sur une page triée à la main." % os.path.basename(page))
-        return 0
+        if not getattr(args, "completer", False):
+            print("%s : déjà reprise (elle porte des reliefs) — une vague ne repasse pas sur une page triée à la main." % os.path.basename(page))
+            return 0
+        deja_reprise = True
+    else:
+        deja_reprise = False
     index, fichiers = vocabulaire_pour(page, args.vocabulaire)
     avant = mesurer_html(source0)
     deja = {(e["regle"], e["message"]) for e in avant["ecarts"]}
     r = lire(source0, index)
     choisis = choisir(r, index)
     legende = ligne_de_la_legende(source0)
+    if deja_reprise:
+        # --completer : le vocabulaire du lot vient d'être écrit (lexique-sequence). On ajoute les notions, et elles seules ;
+        # les reliefs déjà posés ne bougent pas, la légende non plus.
+        choisis = [c for c in choisis if c["code"] == "n"]
+        if "data-relief-legende" in source0:
+            legende = 0
     ecartes, essais, neufs, sans_cache = [], 0, [], set()
     while True:
         essais += 1
@@ -1056,6 +1087,8 @@ def main(argv=None):
     w.add_argument("page")
     w.add_argument("--vocabulaire", action="append")
     w.add_argument("--json", help="écrire le bilan de la page")
+    w.add_argument("--completer", action="store_true",
+                   help="sur une page déjà reprise : ajouter les notions d'un vocabulaire neuf, et elles seules")
     args = ap.parse_args(argv)
     if not args.geste:
         ap.print_help(sys.stderr)

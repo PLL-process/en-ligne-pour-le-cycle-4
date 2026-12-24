@@ -3398,6 +3398,402 @@ body.ms .cac-reserve{--cac-bas:84px}
 }
 @media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
+<!-- relief v3 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
+<style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,#050f24) !important;background: var(--text,#e4eaf5) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,#0a1b3d);color: var(--text,#e4eaf5);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,#173666);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
+<script>
+/*! relief.js — les mots en relief (skill mots-en-relief). SOURCE UNIQUE : posée dans les pages par
+   poser_relief.py, entre deux marqueurs. Ne pas la modifier dans une page.
+
+   Ce que fait ce script, et rien d'autre :
+     1. une notion (data-relief="n" avec data-def) se touche, se survole à la souris ou s'ouvre au clavier : sa
+        définition s'affiche près du mot ; une notion marquée data-relief-renvoi prend la définition de la même notion
+        ailleurs dans la page (un bloc écrit par un outil ne porte pas la définition : il renvoie) ;
+     2. un emplacement [data-relief-legende] reçoit la légende des formes que la page emploie ;
+     3. une zone [data-relief-cache] reçoit le bouton « Cacher les mots à retenir » (les notions deviennent des trous
+        que l'élève retrouve, puis touche pour vérifier).
+   Sans ce script, la page reste entière : les formes sont posées par la feuille de style seule.
+   Aucun réseau, aucun stockage, aucune dépendance ; fonctionne hors ligne et en file://. */
+(function () {
+  "use strict";
+  if (window.Relief) return;
+
+  var doc = document;
+  var NOTION = '[data-relief="n"]';
+  var NOTION_DEFINIE = '[data-relief="n"][data-def]';
+  var NOTION_OUVRABLE = NOTION_DEFINIE + ',[data-relief="n"][data-relief-renvoi]';
+  var SURVOL = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+  var COMMANDES = "a[href],button,label,summary,select,option,textarea,input";
+  var LEGENDE = [
+    ["n", "mot à retenir", "touche-le ou survole-le : sa définition s’ouvre"],
+    ["l", "donc", "un mot qui relie deux idées"],
+    ["v", "n’est pas", "attention, piège"],
+    ["c", "Compare", "ce que tu dois faire"]
+  ];
+  var fiche = null, parties = null, ouvertPar = null, popover = false, audio = null, attente = 0;
+  var parSurvol = false, minuterie = 0;
+
+  function cleDe(el) {
+    return (el.getAttribute("data-terme") || el.textContent).replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  /* la notion qui porte la définition : elle-même, ou la même notion ailleurs dans la page */
+  function sourceDe(el) {
+    if (el.hasAttribute("data-def")) return el;
+    if (!el.hasAttribute("data-relief-renvoi")) return null;
+    var cle = cleDe(el), liste = doc.querySelectorAll(NOTION_DEFINIE);
+    for (var i = 0; i < liste.length; i++) if (cleDe(liste[i]) === cle) return liste[i];
+    return null;
+  }
+  function annulerMinuterie() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = 0; }
+  }
+
+  function zoneEteinte(el) {
+    var z = el.closest("[data-relief-zone]");
+    return !!z && z.getAttribute("data-relief-zone") === "aucun";
+  }
+  function dansUneCommande(el) {
+    var c = el.parentElement && el.parentElement.closest(COMMANDES);
+    return !!c;
+  }
+  function estNatif(el) {
+    return el.tagName === "A" || el.tagName === "BUTTON";
+  }
+  function rendreTouchable(el) {
+    if (el.hasAttribute("data-relief-pret")) return;
+    el.setAttribute("data-relief-pret", "");
+    if (estNatif(el)) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+  }
+
+  /* ---------- 1. La définition au toucher ---------- */
+
+  function preparer(racine) {
+    var liste = racine.querySelectorAll ? racine.querySelectorAll(NOTION_OUVRABLE) : [];
+    for (var i = 0; i < liste.length; i++) {
+      var el = liste[i];
+      if (el.hasAttribute("data-relief-pret") || zoneEteinte(el) || dansUneCommande(el) || !sourceDe(el)) continue;
+      rendreTouchable(el);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function creer(nom, classe, texte) {
+    var el = doc.createElement(nom);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    return el;
+  }
+
+  function creerFiche() {
+    fiche = creer("div", "relief-fiche");
+    fiche.id = "relief-fiche";
+    fiche.setAttribute("role", "dialog");
+    fiche.setAttribute("tabindex", "-1");
+    parties = {
+      mot: creer("strong", "relief-fiche-mot"),
+      def: creer("p", "relief-fiche-def"),
+      ex: creer("p", "relief-fiche-ex"),
+      ecouter: creer("button", "relief-fiche-ecouter", "🔊 Écouter"),
+      fermer: creer("button", "relief-fiche-fermer", "✕")
+    };
+    parties.ecouter.type = "button";
+    parties.fermer.type = "button";
+    parties.fermer.setAttribute("aria-label", "Fermer la définition");
+    fiche.appendChild(parties.mot);
+    fiche.appendChild(parties.def);
+    fiche.appendChild(parties.ex);
+    fiche.appendChild(parties.ecouter);
+    fiche.appendChild(parties.fermer);
+    /* popover « manual » : la fiche passe au-dessus des barres fixes (mode mission), et c'est ce script qui décide
+       quand elle se ferme — un second toucher sur le même mot la referme au lieu de la rouvrir. */
+    popover = typeof fiche.showPopover === "function";
+    if (popover) fiche.setAttribute("popover", "manual");
+    parties.ecouter.addEventListener("click", ecouter);
+  }
+
+  function remplir(el) {
+    var source = sourceDe(el) || el;
+    var mot = el.getAttribute("data-terme") || source.getAttribute("data-terme") || el.textContent.replace(/\s+/g, " ").trim();
+    var ex = source.getAttribute("data-ex");
+    var son = source.getAttribute("data-audio");
+    parties.mot.textContent = mot;
+    parties.def.textContent = source.getAttribute("data-def");
+    parties.ex.textContent = "";
+    parties.ex.hidden = !ex;
+    if (ex) {
+      parties.ex.appendChild(creer("b", "", "Exemple : "));
+      parties.ex.appendChild(doc.createTextNode(ex));
+    }
+    parties.ecouter.hidden = !son;
+    parties.ecouter.setAttribute("data-src", son || "");
+    fiche.setAttribute("aria-label", "Définition : " + mot);
+  }
+
+  function ecouter() {
+    var src = parties.ecouter.getAttribute("data-src");
+    if (!src) return;
+    if (audio) { audio.pause(); audio = null; }
+    try {
+      audio = new Audio(src);
+      audio.addEventListener("error", function () { parties.ecouter.hidden = true; });
+      var lecture = audio.play();
+      if (lecture && lecture.catch) lecture.catch(function () { parties.ecouter.hidden = true; });
+    } catch (e) { parties.ecouter.hidden = true; }
+  }
+
+  function placer() {
+    attente = 0;
+    if (!ouvertPar || !fiche) return;
+    var r = ouvertPar.getBoundingClientRect();
+    var largeur = doc.documentElement.clientWidth, hauteur = window.innerHeight, marge = 8;
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > hauteur) { fermer(false); return; }
+    var fw = fiche.offsetWidth, fh = fiche.offsetHeight;
+    var x = Math.max(marge, Math.min(r.left, largeur - fw - marge));
+    var dessous = r.bottom + marge, dessus = r.top - fh - marge;
+    var y = (dessous + fh <= hauteur - marge || dessus < marge) ? dessous : dessus;
+    y = Math.max(marge, Math.min(y, hauteur - fh - marge));
+    fiche.style.left = Math.round(x) + "px";
+    fiche.style.top = Math.round(y) + "px";
+  }
+  function replacer() {
+    if (ouvertPar && !attente) attente = window.requestAnimationFrame(placer);
+  }
+
+  function ouvrir(el, auClavier) {
+    if (!fiche) creerFiche();
+    if (ouvertPar) fermer(false);
+    remplir(el);
+    /* dans un <dialog> ouvert en modal, le reste de la page est inerte : la fiche loge dans le dialogue */
+    var hote = el.closest("dialog[open]") || doc.body;
+    if (fiche.parentNode !== hote) hote.appendChild(fiche);
+    ouvertPar = el;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "true");
+    el.setAttribute("aria-controls", fiche.id);
+    fiche.classList.add("relief-ouverte");
+    if (popover) {
+      try { fiche.showPopover(); } catch (e) { popover = false; fiche.removeAttribute("popover"); }
+    }
+    placer();
+    if (auClavier) fiche.focus({ preventScroll: true });
+  }
+
+  function fermer(rendreLeFocus) {
+    annulerMinuterie();
+    if (!ouvertPar) return;
+    var el = ouvertPar;
+    ouvertPar = null;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "false");
+    if (audio) { audio.pause(); audio = null; }
+    fiche.classList.remove("relief-ouverte");
+    if (popover) { try { fiche.hidePopover(); } catch (e) { /* déjà fermée */ } }
+    if (rendreLeFocus && el.focus) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- 2. La légende ---------- */
+
+  function poserLegendes(racine) {
+    var places = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-legende]:not([data-relief-pret])") : [];
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      place.setAttribute("data-relief-pret", "");
+      var volet = creer("details", "relief-legende");
+      if (place.getAttribute("data-relief-legende") === "ouverte") volet.open = true;
+      volet.appendChild(creer("summary", "", "🔎 Les mots en relief"));
+      var liste = creer("ul");
+      for (var j = 0; j < LEGENDE.length; j++) {
+        var code = LEGENDE[j][0];
+        if (!doc.querySelector('[data-relief="' + code + '"]')) continue;
+        var ligne = creer("li");
+        var exemple = creer("span", "", LEGENDE[j][1]);
+        exemple.setAttribute("data-relief", code);
+        ligne.appendChild(exemple);
+        ligne.appendChild(creer("span", "", LEGENDE[j][2]));
+        liste.appendChild(ligne);
+      }
+      if (!liste.children.length) continue;
+      volet.appendChild(liste);
+      place.appendChild(volet);
+    }
+  }
+
+  /* ---------- 3. Les mots cachés ---------- */
+
+  function notionsDe(zone) {
+    return zone.querySelectorAll(NOTION);
+  }
+  function estCachee(el) {
+    return !!el.closest(".relief-masque") && !el.classList.contains("relief-revele");
+  }
+  function compter(zone) {
+    var mots = notionsDe(zone), trouves = 0;
+    for (var i = 0; i < mots.length; i++) if (mots[i].classList.contains("relief-revele")) trouves++;
+    var compte = zone.reliefBarre.querySelector(".relief-cache-compte");
+    if (!zone.classList.contains("relief-masque")) compte.textContent = "";
+    else if (trouves === mots.length) compte.textContent = "Tous les mots sont retrouvés : " + trouves + " sur " + mots.length + ".";
+    else compte.textContent = trouves + (trouves > 1 ? " mots retrouvés" : " mot retrouvé") + " sur " + mots.length;
+  }
+  function liberer(el) {
+    el.removeAttribute("aria-label");
+    if (el.hasAttribute("data-relief-prete")) {
+      el.removeAttribute("data-relief-prete");
+      el.removeAttribute("data-relief-pret");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("role");
+      if (el.hasAttribute("data-def") && el.parentNode) preparer(el.parentNode);
+    }
+  }
+  function basculer(zone) {
+    var cacher = !zone.classList.contains("relief-masque");
+    var mots = notionsDe(zone), barre = zone.reliefBarre;
+    if (ouvertPar) fermer(false);
+    zone.classList.toggle("relief-masque", cacher);
+    for (var i = 0; i < mots.length; i++) {
+      var el = mots[i];
+      el.classList.remove("relief-revele");
+      if (cacher) {
+        if (!el.hasAttribute("data-relief-pret") && !dansUneCommande(el)) {
+          rendreTouchable(el);
+          el.setAttribute("data-relief-prete", "");
+        }
+        el.setAttribute("aria-label", "mot caché");
+      } else liberer(el);
+    }
+    var bouton = barre.querySelector(".relief-cache-bouton");
+    bouton.textContent = cacher ? "👁 Montrer tous les mots" : "🙈 Cacher les mots à retenir";
+    bouton.setAttribute("aria-pressed", cacher ? "true" : "false");
+    barre.querySelector(".relief-cache-aide").hidden = !cacher;
+    compter(zone);
+  }
+  function reveler(el) {
+    var zone = el.closest(".relief-masque");
+    el.classList.add("relief-revele");
+    liberer(el);
+    if (zone && zone.reliefBarre) compter(zone);
+  }
+  function poserCaches(racine) {
+    var zones = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-cache]:not([data-relief-pret])") : [];
+    for (var i = 0; i < zones.length; i++) {
+      var zone = zones[i];
+      if (!notionsDe(zone).length || zoneEteinte(zone) || !zone.parentNode) continue;
+      zone.setAttribute("data-relief-pret", "");
+      var barre = creer("div", "relief-cache-barre");
+      var bouton = creer("button", "relief-cache-bouton", "🙈 Cacher les mots à retenir");
+      bouton.type = "button";
+      bouton.setAttribute("aria-pressed", "false");
+      var compte = creer("span", "relief-cache-compte");
+      compte.setAttribute("aria-live", "polite");
+      var aide = creer("p", "relief-cache-aide",
+        "Retrouve chaque mot dans ta tête, ou écris-le sur une feuille de brouillon. Puis touche le trou pour vérifier.");
+      aide.hidden = true;
+      barre.appendChild(bouton);
+      barre.appendChild(compte);
+      barre.appendChild(aide);
+      zone.parentNode.insertBefore(barre, zone);
+      zone.reliefBarre = barre;
+      bouton.addEventListener("click", basculer.bind(null, zone));
+    }
+  }
+
+  /* ---------- Écoutes : une seule de chaque, pour toute la page (un écran recopié par le mode mission marche aussi) ---------- */
+
+  doc.addEventListener("click", function (e) {
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    var notion = cible.closest(NOTION);
+    if (notion && estCachee(notion)) { e.preventDefault(); reveler(notion); return; }
+    if (fiche && fiche.contains(cible)) {
+      if (cible.closest(".relief-fiche-fermer")) fermer(true);
+      return;
+    }
+    if (notion && notion.hasAttribute("data-relief-pret") && !zoneEteinte(notion) && sourceDe(notion)) {
+      e.preventDefault(); /* un lien vers le lexique reste le repli sans script ; avec le script, la fiche suffit */
+      annulerMinuterie();
+      /* ouverte par le survol : le clic la garde ouverte (elle ne se fermera plus quand la souris s'éloigne) */
+      if (ouvertPar === notion && parSurvol) { parSurvol = false; return; }
+      if (ouvertPar === notion) fermer(false); else ouvrir(notion, false);
+      return;
+    }
+    if (ouvertPar) fermer(false);
+  });
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ouvertPar) { fermer(true); return; }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var cible = e.target;
+    if (!cible || !cible.matches || !cible.matches(NOTION) || estNatif(cible)) return;
+    if (estCachee(cible)) { e.preventDefault(); reveler(cible); return; }
+    if (!cible.hasAttribute("data-relief-pret") || !sourceDe(cible)) return;
+    e.preventDefault();
+    annulerMinuterie();
+    if (ouvertPar === cible && !parSurvol) fermer(true); else { ouvrir(cible, true); parSurvol = false; }
+  });
+
+  /* À la souris seulement (un écran tactile n'a pas de survol) : la définition s'ouvre quand le pointeur s'arrête sur
+     le mot, et se referme quand il le quitte — sauf s'il passe sur la fiche, ou si un clic l'a gardée ouverte. */
+  doc.addEventListener("mouseover", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    if (fiche && fiche.contains(cible)) { annulerMinuterie(); return; }
+    var notion = cible.closest(NOTION);
+    if (!notion || !notion.hasAttribute("data-relief-pret") || zoneEteinte(notion) || estCachee(notion) || !sourceDe(notion)) return;
+    annulerMinuterie();
+    if (ouvertPar === notion) return;
+    if (ouvertPar && !parSurvol) return; /* une fiche gardée ouverte par un clic ne se remplace pas au passage */
+    minuterie = setTimeout(function () {
+      minuterie = 0;
+      if (ouvertPar && !parSurvol) return;
+      ouvrir(notion, false);
+      parSurvol = true;
+    }, 180);
+  });
+  doc.addEventListener("mouseout", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target, vers = e.relatedTarget;
+    if (!cible || !cible.closest) return;
+    if (!cible.closest(NOTION) && !(fiche && fiche.contains(cible))) return;
+    if (vers && ((fiche && fiche.contains(vers)) || (ouvertPar && ouvertPar.contains(vers)))) return;
+    annulerMinuterie();
+    if (ouvertPar && parSurvol) minuterie = setTimeout(function () { minuterie = 0; if (parSurvol) fermer(false); }, 260);
+  });
+
+  window.addEventListener("scroll", replacer, true);
+  window.addEventListener("resize", replacer);
+
+  function appliquer(racine) {
+    racine = racine || doc;
+    preparer(racine);
+    poserLegendes(racine);
+    poserCaches(racine);
+  }
+
+  function demarrer() {
+    appliquer(doc);
+    /* ce qu'un autre script ajoute plus tard (écran de mission recopié, correction dépliée) est préparé à son tour */
+    if (window.MutationObserver && doc.body) {
+      new MutationObserver(function (lots) {
+        for (var i = 0; i < lots.length; i++) {
+          var ajouts = lots[i].addedNodes;
+          for (var j = 0; j < ajouts.length; j++) {
+            var noeud = ajouts[j];
+            if (noeud.nodeType !== 1 || noeud === fiche || (fiche && fiche.contains(noeud))) continue;
+            if (noeud.matches && noeud.matches(NOTION_DEFINIE)) preparer(noeud.parentNode || doc);
+            appliquer(noeud);
+          }
+        }
+      }).observe(doc.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.Relief = { version: "2", appliquer: appliquer, fermer: function () { fermer(false); } };
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+})();
+</script>
+<!-- relief : fin -->
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -3480,6 +3876,7 @@ body.ms .cac-reserve{--cac-bas:84px}
     <br>Après chaque exercice, compare avec la correction.</li>
   </ul>
 </section>
+<div data-relief-legende></div>
 <section class="card rappel-spiralaire" aria-labelledby="rap-spi">
   <h2 id="rap-spi">&#128260; Avant de commencer : ce que je vérifie</h2>
   <p class="verif-consigne"><button type="button" class="voix-consigne" data-voix="voix/cd676a0201c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
@@ -3497,7 +3894,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       <p class="rattrapage">→ pas encore sûr·e ? <a href="../../4e/4e_C4.1_book-train/Synthèses/synthese_eleve_4e_C4.1-C4.2-C4.4.html#partie-1">relis la partie 1 de la synthèse 4e_C4.1, C4.2 et C4.4, « Lire l'organisation d'un système »</a></p>
     </li>
   </ul>
-  <p class="change"><b>Dans cette séquence&nbsp;:</b> la station d'alerte cyclonique est <b>seule</b>, dehors, et le courant peut être coupé pendant plusieurs jours — c'est même le moment où elle sert le plus. <br>Décrire sa chaîne d'énergie ne suffit pas : tu vas la <b>dimensionner</b>, et prouver qu'elle tient.</p>
+  <p class="change"><b>Dans cette séquence&nbsp;:</b> la station d'alerte cyclonique est seule, dehors, et le courant peut être coupé pendant plusieurs jours — c'est même le moment où elle sert le plus. <br>Décrire sa chaîne d'énergie ne suffit pas : tu vas la <b data-relief="n" data-def="Calculer la taille juste, puis ajouter une marge. En anglais : to size.">dimensionner</b>, et prouver qu'elle tient.</p>
   <p class="filet">Un mot à garder en tête : une chaîne d'énergie, c'est le trajet de l'énergie depuis sa source jusqu'à ce qui bouge, chauffe ou éclaire.</p>
 </section>
 
@@ -3517,9 +3914,9 @@ body.ms .cac-reserve{--cac-bas:84px}
   <div class="declencheur">
     <p><b>Souviens-toi de la panne…</b><br>Pendant l'exercice cyclone, la station d'alerte s'est tue. <br>L'équipe
     de « SOS station » a réparé le câble et le fusible (la petite pièce qui coupe le circuit quand le courant devient dangereux). <br>Mais le rapport de la mairie pointe un problème plus grave :
-    <b>la station a bien un petit panneau et une batterie, mais ils ne tiennent pas un cyclone entier : elle compte surtout sur le réseau EDF (le courant des prises, qui arrive par les lignes électriques)</b>. <br>Or, pendant un vrai cyclone, le réseau coupe presque toujours…
+    la station a bien un petit panneau et une batterie, mais ils ne tiennent pas un cyclone entier : elle compte surtout sur le réseau EDF (le courant des prises, qui arrive par les lignes électriques). <br>Or, pendant un vrai cyclone, le réseau coupe presque toujours…
     au moment précis où l'on a le plus besoin d'être alerté !</p>
-    <p>La mission de la 3e : <b>concevoir l'alimentation AUTONOME de la station</b>. <br>
+    <p>La mission de la 3e : concevoir l'alimentation AUTONOME de la station. <br>
     ① Élaborer sa chaîne d'énergie — ce n'est plus fourni : c'est toi le concepteur. <br>
     ② La dimensionner pour tenir <b>72 heures sans réseau</b>. <br>
     ③ Justifier chaque matériau face au vent, au sel, aux UV (les rayons ultraviolets du soleil, qui abîment les plastiques)… et à la planète.</p>
@@ -3555,7 +3952,7 @@ body.ms .cac-reserve{--cac-bas:84px}
   <div class="donnees">
     <p>🅰 <b>Avec matériel</b> : petit panneau solaire, batterie et multimètre au labo (très basse tension uniquement) — mesures réelles de tension et de courant.
     <br><b>Sécurité :</b> un fusible à la sortie de la batterie ; câblage vérifié par le professeur avant de brancher.
-    <br>La tension (V) se mesure aux bornes. Le courant (A) se mesure en série : <b>jamais</b> le multimètre réglé sur A aux bornes de la batterie.</p>
+    <br>La tension (V) se mesure aux bornes. Le courant (A) se mesure en série : <b data-relief="v">jamais</b> le multimètre réglé sur A aux bornes de la batterie.</p>
     <p>🅱 <b>En simulation</b> : le simulateur d'autonomie intégré à la page (aucun matériel).</p>
     <p>🅲 <b>Sans matériel</b> : fiches imprimables, schéma-bloc papier et calculs à la main — tout est faisable sur une feuille de brouillon.</p>
   </div>
@@ -3580,7 +3977,7 @@ body.ms .cac-reserve{--cac-bas:84px}
      « Avant de commencer » ; « Voir où j'en suis » renvoie aux rattrapages de ces lignes. -->
 <section class="card" id="billet" aria-labelledby="billet-t">
   <h2 id="billet-t">🎫 Billet d'entrée — trois questions, sans note</h2>
-  <p class="billet-intro">Une question par ligne du bloc « Avant de commencer ». <b><br>Elles ne sont pas notées et ne comptent pas dans ta progression</b> : elles te disent quoi relire avant de te lancer. <br>« Je ne sais pas encore » est une réponse utile.</p>
+  <p class="billet-intro">Une question par ligne du bloc « Avant de commencer ». <br>Elles ne sont pas notées et ne comptent pas dans ta progression : elles te disent quoi relire avant de te lancer. <br>« Je ne sais pas encore » est une réponse utile.</p>
   <fieldset class="qcm-groupe" id="be_1" data-melange="1">
       <legend>Dans une chaîne d'énergie, quelle fonction remplit la <b>batterie</b> ?</legend>
       <div class="qcm-option"><input type="radio" name="be_1" id="be_1__3" value="DISTRIBUER" data-pourquoi="Distribuer, c'est choisir où va l'énergie, comme un interrupteur. La batterie, elle, garde l'énergie pour plus tard."><label for="be_1__3">DISTRIBUER</label></div>
@@ -3894,7 +4291,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       </div>
     </div>
     <details class="aide aide1"><summary>💡 Aide de niveau 1</summary><p>Repère le trajet : panneau → régulateur → sélection de source → adaptation à 5 V. <br>La batterie est une branche de stockage reliée au régulateur : identifie la charge et la décharge. <br>Pour chaque fonction, compare ce qui entre dans le bloc et ce qui en sort.</p></details>
-    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>Le régulateur protège la batterie (ni surcharge, ni décharge totale). <br>Le basculement sélectionne une source disponible : alimentation secteur isolée si elle est présente, ou alimentation solaire/batterie selon le montage. <br>Une fonction se dit par un verbe : CONVERTIR change la forme de l'énergie, STOCKER la garde, DISTRIBUER choisit où elle va, ALIMENTER la fournit au bon niveau. <br>Les intrus sont des <b>actionneurs de sortie</b> : ils consomment de l'énergie, ils n'en fournissent pas à la station.</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>Le régulateur protège la batterie (ni surcharge, ni décharge totale). <br>Le basculement sélectionne une source disponible : alimentation secteur isolée si elle est présente, ou alimentation solaire/batterie selon le montage. <br>Une fonction se dit par un verbe : CONVERTIR change la forme de l'énergie, STOCKER la garde, DISTRIBUER choisit où elle va, ALIMENTER la fournit au bon niveau. <br>Les intrus sont des actionneurs de sortie : ils consomment de l'énergie, ils n'en fournissent pas à la station.</p></details>
     <p>📝 Pour finir, recopie ton schéma-bloc sur une feuille, avec les fonctions et les natures d'énergie.</p>
     <button class="btn small" data-check="1" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb1" role="status"></p>
@@ -3926,7 +4323,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       <p><b>d) Les intrus</b> : <b>l'ampoule et le haut-parleur</b>, hors du périmètre de l’alimentation. <br>Ce sont des récepteurs ; ils pourraient appartenir à la signalisation de la station.</p>
       <p>En 5e la chaîne était fournie, en 4e on la complétait : en 3e, <b>tu l'as élaborée</b>, fonctions comprises — c'est exactement 3e_C4.1.</p>
     </details>
-    <div class="retenir"><b>🧠 À retenir :</b> élaborer une chaîne d'énergie = choisir les blocs UTILES, nommer la fonction de chacun par un verbe, les ordonner (convertir → alimenter → distribuer → alimenter, la batterie stockant en branche), et nommer la nature de l'énergie à chaque étape.</div>
+    <div class="retenir" data-relief-cache><b>🧠 À retenir :</b> élaborer une <b data-relief="n" data-def="La partie d&#x27;un système qui fait l&#x27;action avec de l&#x27;énergie : elle alimente, distribue, convertit et transmet. Ici : convertir, alimenter, distribuer, la batterie stockant en branche.">chaîne d'énergie</b> = choisir les blocs UTILES, nommer la fonction de chacun par un verbe, les ordonner (<b data-relief="n" data-def="Dans la chaîne d&#x27;énergie : transformer une forme d&#x27;énergie en une autre.">convertir</b> → alimenter → distribuer → alimenter, la batterie stockant en branche), et nommer la nature de l'énergie à chaque étape.</div>
     <div class="erreurs"><b>⚠ Pièges classiques :</b> placer la batterie avant le panneau (rien ne la rechargerait) ; oublier le régulateur (batterie détruite en quelques semaines) ; prendre les intrus (une ampoule CONSOMME, elle ne produit pas) ; appeler CONVERTIR le convertisseur 12 V → 5 V (la tension change, la forme reste électrique : il ALIMENTE la carte).</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 16 / 16 réponses et le schéma-bloc recopié sur une feuille de brouillon, avec les fonctions et les natures.</div>
   </div>
@@ -4059,7 +4456,7 @@ body.ms .cac-reserve{--cac-bas:84px}
   <div class="ep-question-ecrite" data-ep="ep-station-nuit">
     <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cbe9f937125" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel des trois essais : nuit et secteur disponible ; nuit et secteur coupé ; nuit et secteur revenu.
     <br>Il fait nuit dans les trois essais, et la carte reste allumée.
-    <br><b>Pourquoi la batterie se décharge-t-elle seulement pendant l'essai 2&nbsp;?</b></p>
+    <br>Pourquoi la batterie se décharge-t-elle seulement pendant l'essai 2&nbsp;?</p>
     <label for="ep-station-nuit-rep">Ta réponse, en deux ou trois phrases :</label>
     <textarea id="ep-station-nuit-rep" rows="4" data-save="1"></textarea>
     <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -4080,7 +4477,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       <p><b>Phrase à recopier :</b> « La batterie ne se décharge que lorsque le basculement la choisit : quand le secteur est coupé et que le panneau ne produit pas. »</p>
     </details>
   </div><!-- /ep-question-ecrite -->
-  <div class="retenir" id="epsnRetenir"><b>🧠 À retenir :</b> une chaîne d'énergie peut avoir plusieurs sources. Le bloc DISTRIBUER choisit laquelle alimente l'objet. Un appareil peut rester allumé alors que sa source a changé.</div>
+  <div class="retenir" id="epsnRetenir" data-relief-cache><b>🧠 À retenir :</b> une <b data-relief="n" data-def="La partie d&#x27;un système qui fait l&#x27;action avec de l&#x27;énergie : elle alimente, distribue, convertit et transmet. Ici : convertir, alimenter, distribuer, la batterie stockant en branche.">chaîne d'énergie</b> peut avoir plusieurs sources. Le bloc <b data-relief="n" data-def="Dans la chaîne d&#x27;énergie : commander le passage de l&#x27;énergie, c&#x27;est-à-dire la laisser passer ou la couper. Ici, ce bloc choisit quelle source alimente la station.">DISTRIBUER</b> choisit laquelle alimente l'objet. Un appareil peut rester allumé alors que sa source a changé.</div>
 </div>
 <script>
 (function () {
@@ -4152,7 +4549,7 @@ body.ms .cac-reserve{--cac-bas:84px}
 <div class="seance-panel" id="s2" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Dans la chaîne d'énergie autonome de la station, il y a un panneau solaire.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -4252,7 +4649,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       (vieillissement de la batterie, cyclone qui s'éternise), sans tomber dans le surdimensionnement (coût, poids,
       impact environnemental d'une 100 Ah inutile). <br>Au simulateur : 20 Ah → 20 × 12 ÷ 6 = 40 h ❌ ; 40 Ah → 80 h ✅.</p>
     </details>
-    <div class="retenir"><b>🧠 À retenir :</b> dimensionner = calculer le besoin (Wh = W × h), convertir (Ah = Wh ÷ V), puis choisir AVEC une marge raisonnée. Ni trop juste, ni démesuré.</div>
+    <div class="retenir" data-relief-cache><b>🧠 À retenir :</b> <b data-relief="n" data-def="Calculer la taille juste, puis ajouter une marge. En anglais : to size.">dimensionner</b> = calculer le besoin (<b data-relief="n" data-def="Une quantité d&#x27;énergie : la puissance multipliée par la durée. En anglais : watt-hour." data-terme="wattheure (Wh)">Wh</b> = W × h), convertir (Ah = Wh ÷ V), puis choisir AVEC une marge raisonnée. Ni trop juste, ni démesuré.</div>
     <div class="erreurs"><b>⚠ Pièges classiques :</b> confondre W (puissance) et Wh (énergie) ; prendre « exactement le calcul » sans marge ; surdimensionner « pour être tranquille » en oubliant coût et environnement.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> les 2 calculs justes, le bon choix, ET les deux essais réellement faits au simulateur.</div>
   </div>
@@ -4340,7 +4737,7 @@ body.ms .cac-reserve{--cac-bas:84px}
   <div class="ep-question-ecrite" data-ep="ep-station-batteries">
     <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cdc0ee05278" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel : A consomme 6 W pendant 2 h ; B consomme 12 W pendant 1 h, puis s'arrête.
     <br>Au bout de 2 h, les deux batteries ont fourni la même énergie.
-    <br><b>Qu'est-ce qui les distingue&nbsp;? Réponds avec les mots puissance (en W) et énergie (en Wh, wattheures).</b></p>
+    <br>Qu'est-ce qui les distingue&nbsp;? <b data-relief="c">Réponds</b> avec les mots puissance (en W) et énergie (en Wh, wattheures).</p>
     <label for="ep-station-batteries-rep">Ta réponse, en deux ou trois phrases :</label>
     <textarea id="ep-station-batteries-rep" rows="4" data-save="1"></textarea>
     <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -4480,7 +4877,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       L'environnement : du recyclable et du réparable. <br>
       En 3e, on croise TOUJOURS contraintes <b>techniques</b> ET <b>environnementales</b> : c'est le cœur de C4.2.</p>
     </details>
-    <div class="retenir"><b>🧠 À retenir :</b> un choix de matériau se justifie par les CONTRAINTES — jamais par « c'est joli » ou « c'est ce qu'on avait ».</div>
+    <div class="retenir" data-relief-cache><b>🧠 À retenir :</b> un choix de <b data-relief="n" data-def="Une matière choisie pour fabriquer une pièce, à cause de ses qualités : solide, légère, transparente…">matériau</b> se justifie par les <b data-relief="n" data-def="Ce qui s&#x27;impose, comme le gel. En anglais : constraint." data-terme="contrainte">CONTRAINTES</b> — jamais par « c'est joli » ou « c'est ce qu'on avait ».</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 5 / 5 associations.</div>
   </div>
 
@@ -4537,7 +4934,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       n'est pas une formule abstraite : elle explique pourquoi un câble trop long ou trop fin « mange » la tension. <br>Fusible : <b>1 A</b> — au-dessus du courant normal (0,5 A) pour ne pas fondre sans raison, assez bas pour couper
       net un court-circuit. <br>C'est le même genre de pièce que le fusible de la sirène, dans « SOS station ».</p>
     </details>
-    <div class="retenir"><b>🧠 À retenir :</b> P = U × I et U = R × I suffisent pour dimensionner courant, câble et fusible. La physique et la technologie sont les deux faces du même objet.</div>
+    <div class="retenir" data-relief-cache><b>🧠 À retenir :</b> P = U × I et U = R × I suffisent pour <b data-relief="n" data-def="Calculer la taille juste, puis ajouter une marge. En anglais : to size.">dimensionner</b> <b data-relief="n" data-def="Le déplacement de l&#x27;électricité dans un circuit. Son intensité se mesure en ampères (A).">courant</b>, câble et fusible. La physique et la technologie sont les deux faces du même objet.</div>
     <div class="erreurs"><b>⚠ Pièges classiques :</b> confondre P (watts) et I (ampères) ; choisir un fusible « exactement » au courant normal (il fond au moindre pic) ou énorme (il laisse passer des courants dangereux).</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 3 / 3 — activité bonus : elle ne compte pas dans la barre de progression, mais elle compte pour ta culture de technicien !</div>
     </details>
@@ -4549,7 +4946,7 @@ body.ms .cac-reserve{--cac-bas:84px}
 <div class="seance-panel" id="s3" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Un capteur consomme 2&nbsp;W (watts) pendant 24&nbsp;h (heures).</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -4592,7 +4989,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       <figcaption>L'abaque du bureau d'études : les pièces, les matériaux, les procédés. À toi de les associer.</figcaption>
     </figure>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c0490f19ce6" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Choisis matériau et procédé pour chaque pièce (l'abaque t'aide, mais des pièges rôdent).<br>b) Rédige la justification COMPLÈTE pour le mât : au moins deux contraintes croisées.
-    <br>Le mât, le coffret et le support sont fabriqués <b>en série</b>, pour équiper les stations de toute l'île ; le carénage est une pièce unique.</div>
+    <br>Le mât, le coffret et le support sont fabriqués en série, pour équiper les stations de toute l'île ; le carénage est une pièce unique.</div>
     <div class="exo">
       <h4>a) Mes choix de bureau d'études</h4>
       <fieldset class="qcm-groupe" id="m4_1" data-melange="1">
@@ -4683,7 +5080,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       UNE pièce !). <br>Justification type : « Le mât est en acier galvanisé à chaud, laminé puis soudé, car l'acier résiste
       au vent cyclonique et la galvanisation le protège de la corrosion des embruns ; l'acier est de plus recyclable. »</p>
     </details>
-    <div class="retenir"><b>🧠 À retenir :</b> matériau ← contraintes du site · procédé ← forme de la pièce + taille de série. Une justification de 3e croise AU MOINS deux contraintes, dont l'environnement quand c'est pertinent.</div>
+    <div class="retenir" data-relief-cache><b>🧠 À retenir :</b> <b data-relief="n" data-def="Une matière choisie pour fabriquer une pièce, à cause de ses qualités : solide, légère, transparente…">matériau</b> ← <b data-relief="n" data-def="Ce qui s&#x27;impose, comme le gel. En anglais : constraint." data-terme="contrainte">contraintes</b> du site · procédé ← forme de la pièce + taille de série. Une justification de 3e croise AU MOINS deux contraintes, dont l'environnement quand c'est pertinent.</div>
     <div class="erreurs"><b>⚠ Pièges classiques :</b> l'acier brut « moins cher » (il rouille en quelques mois ici) ; l'injection pour une pièce unique (le moule coûte une fortune) ; justifier par le prix seul.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 8 / 8 choix et une justification citant 2 contraintes.</div>
   </div>
@@ -4753,7 +5150,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       Le procédé : l'injection — à 200 exemplaires, le moule est rentabilisé, l'inverse exact du carénage unique de la station. <br>
       L'argument complet : renouvelable, recyclable et réparable.</p>
     </details>
-    <div class="retenir"><b>🧠 À retenir :</b> la démarche est transférable à tout <abbr class="sigle" title="objet ou système technique" tabindex="0">OST</abbr> autonome : élaborer la chaîne, dimensionner, justifier matériaux ET procédés selon les contraintes et la série.</div>
+    <div class="retenir" data-relief-cache><b>🧠 À retenir :</b> la démarche est transférable à tout <abbr class="sigle" title="objet ou système technique" tabindex="0"><b data-relief="n" data-def="Abréviation de « objet ou système technique » : le mot du programme pour parler des deux à la fois.">OST</b></abbr> autonome : élaborer la chaîne, <b data-relief="n" data-def="Calculer la taille juste, puis ajouter une marge. En anglais : to size.">dimensionner</b>, justifier matériaux ET procédés selon les contraintes et la série.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> au moins 4 / 5.</div>
   </div>
 </section>

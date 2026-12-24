@@ -314,3 +314,18 @@ Pascal, 24/12 : « écris une vraie définition » ; « sa définition en survol
 - `controle_relief.py --strict` : 38 reliefs, aucun écart ; poseurs à jour (voix, hors-ligne, mode mission, trois lignes) ;
   bancs du lot 60 / 60, 56 contrôles, 34 / 34 ; à la souris (1 280 px) : ouverte au survol, fermée en s'éloignant, gardée
   après un clic ; au doigt (390 px) et en mode mission : comme avant ; 0 erreur de script.
+
+## 24/12/2026 — Le tri des gras du fil du texte (n°398, en essai)
+
+Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur les règles du tri à 12 h 33). Skill `mots-en-relief`,
+« Reprendre une séquence existante » : chaque gras du fil du texte reçoit une seule destination. Aucun mot ne change.
+
+- **73 gras dans le fil du texte.** 62 gardés, dont 28 sont la réponse d'une correction ou sont dans une question (un relief
+  soufflerait) ; les autres gardés sont des libellés, des noms de logiciel ou de machine, ou une série parallèle laissée entière.
+- **8 retirés** (le mot reste, la balise part) : « alerte cyclonique », « La station du club est réparée, sa… », « fonctionnalité d'alerte », « Elles ne sont pas notées et ne… », « modèles existants », « exécute », « indentation », « simulation de la maquette ».
+- **3 relief(s) codé(s)**, à leur place ou à la place d'une phrase en gras : 3 notions (« tracer », « valeurs frontières », « non-régression »).
+- **Vérifié** : texte inchangé (comparé à la page d'avant, balises retirées) ; `controle_relief.py --strict` sans écart ; bloc et
+  définitions à jour ; voix, hors-ligne, mode mission, épingle, lisibilité, trois lignes ; squelette ; page ouverte à 390 px ;
+  bancs du lot ; essai au doigt.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
