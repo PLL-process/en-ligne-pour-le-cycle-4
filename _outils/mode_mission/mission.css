@@ -14,6 +14,8 @@
   /* un document à lire (synthèse, lexique) : sa question et sa barre d'outils se lisent au premier écran, puis s'effacent */
   body.ms.ms-suite .ms-entete{display:none!important}
   body.ms h1{font-size:1.05rem!important;margin:6px auto 6px!important}
+  /* une page qui colle son propre bandeau en haut le laisse filer : la barre de la mission le recouvrait (24/12/2026) */
+  body.ms header{position:static!important}
   /* le bouton d'entrée ne sert plus une fois entré (sans le cadre « Ma progression », il restait au-dessus de la barre) */
   body.ms .ms-invite{display:none!important}
   /* la navigation du site tient sur une ligne qui défile de côté : à cinq liens (les ateliers), elle prenait trois

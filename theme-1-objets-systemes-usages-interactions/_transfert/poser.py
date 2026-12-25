@@ -20,7 +20,7 @@ def poser(nom, cas):  # Intégration dans le parcours existant.
         repere, = [r for r in reperes if texte.count(r)==1]  # Un seul déclencheur.
         texte = texte.replace(repere, RELAIS+repere)  # Raccorder le bouton confirmé.
     bloc = MODELE.replace('@fichier@',page.stem).replace('@liaison@',lien)  # Identité locale.
-    if page.name.startswith('activite'): bloc = bloc.replace('id="vider-t1"','id="btnEffacer"').replace('#vider-t1','#btnEffacer').replace('Effacer cet exercice','Effacer ma sauvegarde')  # Libellé de la page entière.
+    if page.name.startswith('activite'): bloc = bloc.replace('id="vider-t1"','id="btnEffacer"').replace('#vider-t1','#btnEffacer').replace('Effacer cet exercice','🗑 Tout effacer')  # Libellé de la page entière.
     import voix  # Identifiants des deux lectures Piper (21/12/2026).
     un, deux = voix.textes(cas); bloc = bloc.replace('@voix1@', voix.ident(un)).replace('@voix2@', voix.ident(deux))  # Fichiers de voix/.
     for cle, valeur in cas.items():  # Renseigner les textes uniquement.

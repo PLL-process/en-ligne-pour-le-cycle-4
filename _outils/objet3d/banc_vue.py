@@ -235,6 +235,11 @@ class Banc:
                           pg.locator(f"#{volet} .o3d-coupe").count() == 0)
                     btn.click()
                     pg.wait_for_selector(f"#{ident} canvas", timeout=30000)
+                    try:   # la toile arrive d'abord, le modèle et ses pastilles ensuite : on attend l'état, pas un délai (24/12/2026)
+                        pg.wait_for_function("([id, n]) => document.querySelectorAll('#' + id + ' .o3d-pastille').length >= n"
+                                             " && (document.activeElement || {}).id === id", arg=[ident, pastilles], timeout=30000)
+                    except Exception:
+                        pass   # la ligne suivante dira ce qui manque
                     pg.wait_for_timeout(800)
                     fig = pg.locator("#" + ident)
                     n = pg.locator(f"#{ident} .o3d-pastille").count()
