@@ -49113,3 +49113,41 @@ définition du vocabulaire, mot pour mot) ; il passe, avec les autres bancs du l
 **Touché (n°302)** : la page de séquence et le rapport de tests de 3e C4.1, 3e C8.1 et 5e C7.5 ; les vocabulaires, lexiques et
 rapports de tests de 23 lots du thème 3 et de 6 lots du thème 1 ; le banc `tests_mots_en_relief_5e_C3.1.py` ; l'accès
 rapide de l'index ; ce journal.
+
+### 25/12/2026 — Claude : les dix « définitions circulaires » du thème 1 relues une à une — aucune ne tournait en rond
+
+**Ce que Pascal a écrit.** Le 25/12 à 7 h 48 : « 3. Carte Blanche », à la question « Définitions circulaires du thème 1 :
+je les réécris, ou tu préfères garder telles quelles « méthode APTE » et « innovation de rupture » ? »
+
+**Décision prise sur la carte blanche du 05/12/2026.** Les dix D1 de `controle_definition_circulaire.py` ont été lus un par
+un. Aucun ne définit un mot par lui-même. Ils sont de deux sortes, traitées chacune à sa place.
+
+1. **Le mot est le sujet de la phrase** (6) : « Une évolution technologique améliore ce qui existe déjà. » (3e et 4e C1.1),
+   « Une innovation de rupture change profondément les usages… » (3e C1.1), « APTE veut dire APplication aux Techniques
+   d'Entreprise… » (4e C1.1, 5e C2.1), « Un matériau = une matière, choisie pour des propriétés. » (5e C3.1). C'est le
+   prédicat qui définit. **Ces définitions restent telles quelles** : ce sont, mot pour mot, le « à retenir » du QCM, la
+   phrase de la page et, pour « innovation de rupture », le texte demandé par Pascal le 24/12. **C'est le contrôle qui est
+   corrigé** : il retirait déjà le sujet devant « est » ou « c'est » ; il le retire maintenant quel que soit le verbe, une
+   seule fois. Le mot redit dans le prédicat reste compté (« Un réseau relie les machines d'un réseau. »).
+2. **La première phrase nommait le sigle ou le symbole du mot** (4) : « (symbole Mt) », « noté CO₂ », « (EFFIS : …) ».
+   **Ces définitions sont réécrites** (#1781 4e C1.1, #1782 3e C1.1, #1783 3e C1.5) : le sens d'abord, le sigle ou le symbole
+   dans la phrase suivante. Pour « JRC/EFFIS », le sigle JRC est expliqué lui aussi (Centre commun de recherche de la
+   Commission européenne) : les sigles s'expliquent.
+
+**Pourquoi ne pas tout réécrire pour faire taire le contrôle.** Changer « Une innovation de rupture change… » en « Elle
+change… » obligeait à changer aussi le QCM et la page, pour une phrase moins claire quand elle s'ouvre seule au toucher
+(définition d'un mot en relief). Un contrôle qui compte une bonne définition comme un défaut fait perdre du temps à chaque
+lot : c'est lui qu'il fallait corriger.
+
+**Vérifié (25/12/2026).** Banc `tests_controle_definition_circulaire.py` : 23 cas verts, dont huit neufs (trois « pas D1 »
+tirés des vraies définitions, quatre « D1 » qui doivent le rester, un « D2 »). Mesure du dépôt, avant → après la correction
+du contrôle : D1 6 retirés, exactement les six ci-dessus ; D2 67 → 67 ; D3 8 → 8 ; D4 0 → 0. Avec les trois lots fusionnés :
+`controle_definition_circulaire.py --strict` sort 0 sur tout le dépôt (thème 1 : 0 D1 sur 272 définitions ; thème 2 : 0 sur
+493 ; thème 3 : 0 sur 628). `tests_generer_lexique.py` 34 / 34.
+
+**Non vérifié** : la lecture des définitions réécrites par des élèves. Les 67 « même racine » (D2) restent à juger un par
+un : ce sont des avertissements, pas des refus.
+
+**Touché (n°302)** : `_outils/controle_definition_circulaire.py`, `_outils/tests_controle_definition_circulaire.py`,
+`.claude/skills/lexique-sequence/SKILL.md`, ce journal. Dans les lots : vocabulaire, lexique et rapport de tests de 3e C1.1,
+3e C1.5 et 4e C1.1.
