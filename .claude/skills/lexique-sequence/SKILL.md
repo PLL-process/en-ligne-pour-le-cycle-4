@@ -109,7 +109,11 @@ Chaque entrée : `{"mot", "formes": [...], "seance", "definition", "source"}`.
   dans sa définition (à réécrire) ; D2 ⚠ un mot de même racine (« capteur » /
   « capte », à juger) ; D3 ⚠ deux définitions qui s'appuient l'une sur l'autre ;
   D4 ⚠ une première phrase qui ne dit que ce que ce n'est pas. L'exemple a le
-  droit de nommer le mot ; le sujet « Une innovation est… » n'est pas compté.
+  droit de nommer le mot ; le sujet en tête qui répète le mot n'est pas compté,
+  quel que soit le verbe (« Une innovation est… », « Une évolution technologique
+  améliore… », « APTE veut dire… » — depuis le 25/12/2026). Le sigle ou le
+  symbole du mot (Mt, CO₂, EFFIS) se donne dans la **phrase suivante**, pas entre
+  parenthèses dans la première : « Un million de tonnes. Son symbole : Mt. »
   Mesure, sortie 0 ; `--strict` refuse dès un D1. Au 10/12/2026 : 15 D1 sur
   415 définitions (3e_C1.1, 4e_C1.1, 3e_C9.1, 5e_C9.1 surtout).
 
