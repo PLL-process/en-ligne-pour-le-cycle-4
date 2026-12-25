@@ -217,3 +217,14 @@ Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur 
 - **Déjà rouge avant la passe, même résultat : epingle.** Ces contrôles ont été rejoués sur la page d'avant : même résultat, le tri n'y change rien.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 25/12/2026 — L'épinglé « 📌 Revoir le document et la consigne » est posé (n°375)
+
+Demande de Pascal (25/12/2026, 6 h 27 : « 1 ») : poser le bloc de l'épinglé dans les trois séquences qui ne l'avaient pas
+(3e C4.1, 3e C8.1, 5e C7.5). En novembre, l'outil n'avait été posé que sur les pages qui avaient une question loin de son
+contexte ; ces trois pages ont reçu depuis des reprises, des billets de sortie et des activités plus longues.
+
+- **Ce que l'élève voit**, en page complète seulement : au-dessus d'une série de questions plus haute que l'écran, un dépliant collé en haut, qui rouvre le document et la consigne sans remonter. Rien en mode mission, rien à l'impression.
+- **La page** : seul le bloc de `_outils/epingle_contexte/` est ajouté, avant `</head>` ; aucune ligne retirée, le texte lu par l'élève est le même (comparé, balises retirées).
+- **Vérifié** : 12 épinglés fabriqués, 11 montrés à 390 px séance par séance, 10 à 1 280 px ; aucun défilement de côté, aucune erreur ; `banc_epingle.mjs` 23 / 23 ; mode mission joué écran par écran (mode mission : 1 page(s) jouées écran par écran, aucun refus) ; contrôles de la page et bancs du lot rejoués avant et après ; mesure n°375 : 0 question(s) sur 2, dans 0 page(s), dont le contexte sort de la fenêtre — candidates à relire (n°375, en essai : mesure, aucun refus).
+- **Non vérifié** : un vrai téléphone ; ce qu'en font des élèves.
