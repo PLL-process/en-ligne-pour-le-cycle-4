@@ -273,3 +273,17 @@ un mot neuf est défini d'après la page elle-même, citée en source.
 Le vocabulaire livré ce matin définissait « fonction technique », que le QCM du lot définit déjà sous le même nom, à un article près (« La fonction technique », « Une exigence »…). Le lexique portait donc deux textes pour un même mot. Le mot du vocabulaire est retiré : il reste la phrase du QCM, mot pour mot (skill `lexique-sequence`, « ne pas contredire le QCM »).
 
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` : 0.
+
+## 25/12/2026 — Le vocabulaire relu, emploi par emploi
+
+Réponse de Pascal du 25/12/2026 à 11 h 53 (« Ce qui reste ouvert, prends-le en charge ; À toi : tu as carte blanche »). Ce matin, le sens de chaque mot repris d'un autre lexique n'avait été jugé que sur son **premier** emploi. Chaque mot repris est relu ici sur **tous** ses emplois dans la séquence ; un mot dont la définition ne dit pas le sens de la page est retiré, rangé à la bonne séance ou redéfini.
+
+- **« besoin » retiré** : le mot n'est écrit que dans « avoir besoin de » (« le frein a besoin de 10,4 m ») ; la définition reprise était celle du besoin en technologie.
+- **« avantage » retiré** : la définition reprise disait « ce que l'évolution apporte de mieux » : ici il s'agit des avantages et des inconvénients d'un principe de freinage, et le mot se comprend seul.
+- **« relevé » retiré** : ici un relevé est une observation écrite en trois lignes, pas « une mesure notée à un moment précis » ; « relever », du vocabulaire commun, reste et dit le bon sens (noter par écrit ce qu'on vient de lire ou de mesurer).
+- **« problématique » redéfini** : la définition parlait de « l'atelier » : c'est celle des ateliers de programmation, alors que la page est une séquence. Avant : « La grande question à laquelle l'atelier cherche à répondre. » ; maintenant : « La question à laquelle la séquence cherche à répondre. »
+
+La page de la séquence n'est pas modifiée.
+
+- **Vérifié** : `generer_lexique.py` sans refus (chaque mot est dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `controle_relief.py --strict` sans écart.
+- **Non vérifié** : la lecture par des élèves.

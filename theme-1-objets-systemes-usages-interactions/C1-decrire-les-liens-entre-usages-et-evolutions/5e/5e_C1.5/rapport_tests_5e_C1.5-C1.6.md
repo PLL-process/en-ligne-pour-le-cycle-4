@@ -311,3 +311,15 @@ un mot neuf est défini d'après la page elle-même, citée en source.
 - **Ce lot** : 23 mots : 5 repris d'un lexique du dépôt, même définition ; 13 écrits pour ce lot (compte, mot de passe, publication, réseau social, indice, auteur, ENT, métadonnée, licence, droit à l'image, domaine public, identifiant, rôle) ; 5 par renvoi au vocabulaire commun (système technique, comparer, identifier, relever, décrire).
 - **Vérifié** : `generer_lexique.py` sans refus (chaque mot est bien dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `tests_generer_lexique.py` 34/34 ; `controle_relief.py --strict` sans écart ; contrôles de la page et bancs du lot.
 - **Non vérifié** : la lecture par des élèves ; le choix des mots reste à relire par Pascal (en cas de doute, le mot est entré).
+
+## 25/12/2026 — Le vocabulaire relu, emploi par emploi
+
+Réponse de Pascal du 25/12/2026 à 11 h 53 (« Ce qui reste ouvert, prends-le en charge ; À toi : tu as carte blanche »). Ce matin, le sens de chaque mot repris d'un autre lexique n'avait été jugé que sur son **premier** emploi. Chaque mot repris est relu ici sur **tous** ses emplois dans la séquence ; un mot dont la définition ne dit pas le sens de la page est retiré, rangé à la bonne séance ou redéfini.
+
+- **« relever » retiré** : le verbe « relever » n'est écrit nulle part dans la séquence : seul le nom « relevé » y est, et il a sa définition.
+- **« géolocalisation » redéfini** : la définition reprise disait « envoyée sur le réseau » ; dans cette séquence, la position est d'abord écrite dans le fichier de la photo. Avant : « La position d'un appareil, envoyée sur le réseau. En anglais : geolocation. » ; maintenant : « La position d'un appareil sur la Terre. Un téléphone peut l'écrire dans le fichier d'une photo, ou l'envoyer sur le réseau. En anglais : geolocation. »
+
+La page de la séquence n'est pas modifiée.
+
+- **Vérifié** : `generer_lexique.py` sans refus (chaque mot est dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `controle_relief.py --strict` sans écart.
+- **Non vérifié** : la lecture par des élèves.
