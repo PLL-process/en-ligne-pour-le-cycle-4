@@ -215,3 +215,10 @@ La page de la séquence n'est pas modifiée.
 
 - **Vérifié** : `generer_lexique.py` sans refus (chaque mot est dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `controle_relief.py --strict` sans écart.
 - **Non vérifié** : la lecture par des élèves.
+
+## 25/12/2026 — Pékin 3e C2.1 : relecture déclarée des productions A2 et A4 (Sentinelle, n°340)
+
+- Avant : une production concise et argumentée (193 caractères à A2, 136 à A4) était rejetée malgré tous les choix corrects ; des répétitions de mots-clés sans argument étaient acceptées. Le banc extrait du script donne 8/14.
+- Après : les résultats objectifs (A2 : au moins 5/6 de vocabulaire et 10/12 au total ; A4 : 3/4, et exercice de représentation préalable réussi) restent inchangés. La production libre doit être non vide et relue par l'élève à l'aide de quatre critères A2 ou trois A4, sans prétendre corriger sa qualité. Le professeur juge l'argumentation. Les textes enregistrés sont conservés ; l'ancienne validation non relue est retirée. Modifier le texte ou décocher un critère retire la validation.
+- Vérifié : `node banc_pekin.mjs`, 14/14, dont seuils, prérequis, texte vide, relecture incomplète et productions concises. Chrome Windows avant/après en contexte isolé (service worker bloqué, même origine, HTML candidat injecté dans la réponse) : ancien texte conservé, 0/4 et 0/3 avant relecture, dépôt concis valide, sauvegarde/rechargement et invalidation vérifiés ; page complète et 390 px, aucune erreur JS. Les captures avant/après sont conservées. La suite historique Python a été adaptée et sa syntaxe vérifiée ; exécution intégrale non réalisée (téléchargement des ressources arrêté par limite API 403). La recette sur Pages reste à effectuer après déploiement. Pas de test sur téléphone physique.
+- Périmètre : uniquement A2/A4 de la séquence, banc ciblé, suite existante, rapport et journal. Ni médias, voix, films, relief, moteur commun, autres activités ni clés de réponses modifiés.

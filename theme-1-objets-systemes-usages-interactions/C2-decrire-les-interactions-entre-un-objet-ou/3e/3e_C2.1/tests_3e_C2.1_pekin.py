@@ -247,13 +247,18 @@ with sync_playwright() as p:
     pg.click('[data-check="2"]')
     pg.wait_for_timeout(120)
     t("activité 2 : sans le vocabulaire, la validation est refusée",
-      "mots qu'on ne connaît pas" in pg.inner_text("#fb2"))
+      "5 mots sur 6" in pg.inner_text("#fb2") and not pg.evaluate("Boolean(window.__valid[2])"))
     for i, v in VOC.items():
         cocher(pg, i, v)
     pg.click('[data-check="2"]')
     pg.wait_for_timeout(120)
-    t("activité 2 : validée une fois le vocabulaire et les appariements tenus",
-      "12 / 12" in pg.inner_text("#fb2"))
+    t("activité 2 : choix exacts mais relecture non déclarée",
+      "0/4 critères déclarés" in pg.inner_text("#fb2") and not pg.evaluate("Boolean(window.__valid[2])"))
+    for i in range(1,5): pg.check(f"#a2_relue_{i}")
+    pg.click('[data-check="2"]')
+    pg.wait_for_timeout(120)
+    t("activité 2 : choix et dépôt relu, sans jugement automatique du texte",
+      "12 / 12 réponses à choix justes" in pg.inner_text("#fb2") and pg.evaluate("Boolean(window.__valid[2])"))
 
     # activité 3 — le score des choix et le dépôt, sans jugement automatique du dessin (lot V3 #1465)
     pg.evaluate("['a3_1','a3_2','a3_3','a3_4'].forEach(i=>{const g=document.getElementById(i);const m=[...document.scripts].map(x=>x.textContent).join('\\n').match(new RegExp(i+':\"([^\"]*)\"'));const r=m&&[...g.querySelectorAll('input[type=radio]')].find(x=>x.value===m[1]);if(!r)throw new Error('aucune proposition dans '+i);r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));})")
@@ -295,9 +300,10 @@ with sync_playwright() as p:
     pg.fill("#a4_prod", DEFENSE_SANS_ECARTE)
     pg.click('[data-check="4"]')
     pg.wait_for_timeout(120)
-    t("activité 4 : une défense sans « ce que j'ai écarté » est refusée, et le message le nomme",
-      "n'a rien choisi" in pg.inner_text("#fb4"))
+    t("activité 4 : défense déposée mais relecture non déclarée",
+      "0/3 critères déclarés" in pg.inner_text("#fb4") and not pg.evaluate("Boolean(window.__valid[4])"))
     pg.fill("#a4_prod", DEFENSE)
+    for i in range(1,4): pg.check(f"#a4_relue_{i}")
     pg.click('[data-check="4"]')
     pg.wait_for_timeout(120)
     t("activité 4 : l'exercice « Choisir le mode selon la question » est exigé",
@@ -309,7 +315,7 @@ with sync_playwright() as p:
                                "étapes ni le test « si la carte est refusée » : c'est l'algorigramme qui le montre."})
     pg.click('[data-check="4"]')
     pg.wait_for_timeout(120)
-    t("activité 4 : validée avec les trois points", "4 / 4" in pg.inner_text("#fb4"))
+    t("activité 4 : choix et dépôt relu, préalable réussi", "4 / 4 réponses à choix justes" in pg.inner_text("#fb4") and pg.evaluate("Boolean(window.__valid[4])"))
     t("progression complète", "4 / 4 activités" in pg.inner_text("#progTxt"))
     t("n°45 : la séquence terminée, le bouton ouvre le parcours complet",
       pg.get_attribute("#lienQcm", "href") == "qcm_3e_C2_pekin_borne.html")
@@ -406,3 +412,4 @@ if ko:
     for n in ko:
         print("  -", n)
 sys.exit(1 if ko else 0)
+
