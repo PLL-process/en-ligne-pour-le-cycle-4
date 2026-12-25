@@ -106,7 +106,8 @@ Une page **engendrée** reçoit le bloc de son générateur : `ateliers-represen
   défaut, téléphone compris ; **la figure lue juste avant une série la suit à chaque question**, et non à la première
   seule (23/12/2026 : le dessin que l'élève vient de remplir se montre seul, sans ses menus ; une page désigne elle-même
   un document avec `data-schema-pour="q1 q2"` ; dès 1 000 px, figure à gauche et question à droite) (règle d'or n°331, 15/11/2026 ; « 📎 Masquer la ressource » la replie ; un bloc de la
-  ressource qui porte lui-même une question reste sur l'écran de départ ; **les trous d'un même code** — « ▢1 — … »,
+  ressource qui porte lui-même une question reste sur l'écran de départ ; « 👥 Seul ou à plusieurs » (`.roles`) aussi : relu
+  au-dessus de chaque question, il la poussait sous le bas de l'écran (24/12/2026) ; **les trous d'un même code** — « ▢1 — … »,
   « Trou ① — … » — ont chacun leur écran, le code redit au-dessus et le trou en cours marqué dans le code, décision
   de Pascal du 16/11/2026) —, puis « je retiens »
   (correction, erreurs fréquentes, à retenir, critère) ; enfin chaque autre carte (synthèse, Bonus, bilan, QCM).
