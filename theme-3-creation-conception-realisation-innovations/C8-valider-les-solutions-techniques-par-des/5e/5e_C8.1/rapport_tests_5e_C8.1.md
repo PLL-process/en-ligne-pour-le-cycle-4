@@ -167,3 +167,13 @@ un mot neuf est défini d'après la page elle-même, citée en source.
 - **Ce lot** : 26 mots : 16 repris d'un lexique du dépôt, même définition ; 5 écrits pour ce lot (patère, charge, banc d'essai, PLA, newton) ; 5 par renvoi au vocabulaire commun (OST, comparer, relever, système technique, décrire).
 - **Vérifié** : `generer_lexique.py` sans refus (chaque mot est bien dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `tests_generer_lexique.py` 34/34 ; `controle_relief.py --strict` sans écart ; contrôles de la page et bancs du lot.
 - **Non vérifié** : la lecture par des élèves ; le choix des mots reste à relire par Pascal (en cas de doute, le mot est entré).
+
+## 25/12/2026 — Le vocabulaire aligné sur le lexique écrit à la main
+
+**Erreur de ma part, corrigée ici.** La PR de ce matin disait « lexique régénéré » : c'est faux pour ce lot. Son lexique est **écrit à la main** depuis le 30/08/2026 (tableau « Mot / Ce qu'il veut dire ») et `generer_lexique.py` ne l'écrit pas (liste `EXCLUS`, règle n°279). Le vocabulaire livré ce matin donnait donc à plusieurs mots une autre définition que celle que l'élève lit dans ce lexique.
+
+**Ce qui change.** Chaque mot du lexique écrit à la main entre au vocabulaire avec **sa** définition, mot pour mot — c'est ce que demande la note de `EXCLUS` (« faire entrer ses définitions dans un vocabulaire »). 11 mots du lexique écrit à la main entrés au vocabulaire : « Contrainte » (définition remplacée) ; « Mégapascal » (définition remplacée) ; « Limite élastique » (ajouté, ouverture) ; « Résistance à la rupture » (ajouté, s2) ; « Déformation permanente » (ajouté, s2) ; « Coefficient de sécurité » (ajouté, ouverture) ; « Charge de service » (ajouté, ouverture) ; « Module de flexion » (ajouté, s1) ; « Flexion » (définition remplacée) ; « Simulation fournie » (ajouté, ouverture) ; « Réserve » (ajouté, s2). Non entrés : « Galvanisation » (le mot n'est écrit dans aucune séance de la page). Les autres mots du vocabulaire restent.
+
+**Ce qui ne change pas.** La page du lexique : elle montre toujours ses douze mots écrits à la main. Les autres mots du vocabulaire n'y paraîtront que le jour où le lot sortira de `EXCLUS` — décision laissée à Pascal.
+
+- **Vérifié** : `controle_definition_circulaire.py --strict` : 0 ; le lexique du lot n'est pas modifié (`git diff` vide sur ce fichier).
