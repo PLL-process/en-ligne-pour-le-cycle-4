@@ -316,7 +316,12 @@ GABARIT = """<!DOCTYPE html>
 # elle élargissait la page à 543 px sur un téléphone de 390 (mesuré sur 3e_C1.1, 23/09/2026).
 STYLE_VOCAB = ("  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;"
                "overflow-wrap:anywhere}\n")
-STYLE_VOCAB_IMPR = "    small.source{color:#444}\n"
+#: À l'impression, une section de mots est souvent plus longue qu'une page. « break-inside:avoid » (la règle des sections,
+#: plus haut) ne pouvait donc pas être tenue : le navigateur renvoyait toute la section à la page suivante, et la première
+#: page sortait presque vide (35 mots, mesuré le 25/12/2026 sur 3e C8.1, 5e C8.1 et 5e C1.1). La section se coupe ; ce qui
+#: ne se coupe pas, c'est un mot et sa définition, et un titre ne reste pas seul en bas de page.
+STYLE_VOCAB_IMPR = ("    small.source{color:#444}\n"
+                    "    section{break-inside:auto} h2,dt{break-after:avoid} dd{break-inside:avoid}\n")
 SOUS_TITRE = "{compte} notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot"
 PIED = ("  Chaque ligne provient d'une question de {sources}. Rien n'a été réécrit ici :\n"
         "  ce lexique rassemble ce que les corrections disaient déjà, une par une.")
