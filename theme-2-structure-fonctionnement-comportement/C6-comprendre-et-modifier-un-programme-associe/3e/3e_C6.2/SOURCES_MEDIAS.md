@@ -10,6 +10,7 @@ propriétaire, aucune image trouvée sur un moteur de recherche, aucun hotlinkin
 |---|---|---|---|---|
 | `Images/algorigramme_auto_test.svg` | SVG original, écrit à la main | Fable (agent Thème 2), pour ce dépôt | CC0 1.0 (domaine public) | L'algorigramme complet de la fonctionnalité : compteur avant la boucle, boucle sur les quatre organes, décision unique après la boucle |
 | `Images/symboles_algorigramme.svg` | SVG original, écrit à la main | Fable (agent Thème 2), pour ce dépôt | CC0 1.0 (domaine public) | La planche des cinq symboles normalisés et de ce que chacun promet (une flèche entre, deux sortent…) |
+| `../../../../_ressources-communes/Images/Ressources transversales/quatre-formes-algorigramme.svg` | SVG original écrit à la main (24/12/2026) | Claude, pour ce dépôt | CC0 1.0 | Les quatre formes, avec des exemples neutres : montrées à côté des cinq questions de l'activité 2, sans donner la réponse |
 | `Images/trace_banc_essai.svg` | SVG original, écrit à la main | Fable (agent Thème 2), pour ce dépôt | CC0 1.0 (domaine public) | La trace d'une exécution ligne à ligne, avec le compteur qui ne redescend pas et le cas de la défaillance silencieuse |
 
 Les trois fichiers sont du SVG écrit directement (pas d'export d'un logiciel), sans police

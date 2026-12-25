@@ -268,6 +268,11 @@ Clé localStorage `qcm_<codes>_<slug>`.
    nomme (24/12/2026). Un nouveau générateur de pages l'appelle aussi.
 3. **Avant livraison** : rebaser sur le main du jour, RE-régénérer, tester,
    commiter. Une PR = un lot, fusion rapide, branche supprimée.
+   **Tous les contrôles d'un coup** : `python3 _outils/rapport_audit.py
+   --complet` lance chaque `controle_*` et `verif*` de `_outils/`, inscrit ou
+   non (24/12/2026 : six étaient rouges sans être dans aucune liste). Un
+   contrôle rouge sur `main` se traite dans le lot suivant : laissé rouge, il
+   ne prévient plus de rien.
 4. **Main est protégé** : tout passe par PR + contrôle `perimetre` vert.
    Un refus de la garde ne se contourne jamais. Faux « non fusionnable » de
    GitHub : recharger la page ou fermer/rouvrir la PR. Un « Re-run » rejoue

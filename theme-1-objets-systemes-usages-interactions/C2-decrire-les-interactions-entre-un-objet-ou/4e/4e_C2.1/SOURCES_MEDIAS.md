@@ -10,6 +10,8 @@ libre, avec `<title>` et `<desc>` accessibles.
 | `Images/notice_climatiseur_extrait.svg` | SVG original, écrit par `_generation/figures_qcm_fonctionnement_objet.py` (18/11/2026) | Fable, pour ce dépôt | CC0 1.0 | Image-objet du QCM complémentaire : un extrait de notice inventé (touches et pictogrammes, procédure en trois étapes, deux avertissements) que l'élève **lit** pour répondre (questions 3, 4, 5 et 27). Aucune marque, aucun modèle réel. |
 | `Images/algorigramme_minuterie_climatiseur.svg` | SVG original, écrit par `_generation/figures_qcm_fonctionnement_objet.py` (18/11/2026) | Fable, pour ce dépôt | CC0 1.0 | Image-objet du QCM complémentaire : la minuterie du climatiseur en algorigramme (test, boucle, sortie OUI), lue aux questions 13 et 14. |
 | `Images/corrige_temps_par_etape.svg` | SVG original écrit à la main | Fable, pour ce dépôt | CC0 1.0 | **Corrigé** du graphique de l'activité 2 : moyenne et pire cas par étape, les 9 reprises sur 30 rendues visibles, et les deux lectures nommées |
+| `Images/corrige_algorigramme_deverrouiller.svg` | SVG original, écrit par `_generation/corrige_algorigramme_deverrouiller.py` (24/12/2026) | Claude, pour ce dépôt | CC0 1.0 | **Corrigé** dessiné de l'activité 3 : la reprise et la sortie d'échec se voient ; l'élève compare ses formes et ses flèches |
+| `../../../../_ressources-communes/Images/Ressources transversales/quatre-formes-algorigramme.svg` | SVG original écrit à la main (24/12/2026) | Claude, pour ce dépôt | CC0 1.0 | Les quatre formes d'un algorigramme, avec des exemples pris ailleurs que dans la séquence : elles rappellent la norme sans donner la réponse |
 
 ## Pourquoi trois figures, et pas deux
 
