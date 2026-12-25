@@ -240,8 +240,10 @@ def cas_garde():
             echecs.append("IDS_POSES : l'id de 4e_C1.1 n'est pas reposé")
     finally:
         shutil.rmtree(d.parent)
-    # e. EXCLUS : sauté, en le disant, sans toucher au fichier
-    for code in ("3e_C8.1", "5e_C8.1"):
+    # e. EXCLUS : sauté, en le disant, sans toucher au fichier. La liste est vide depuis le 25/12/2026 (3e_C8.1 et
+    #    5e_C8.1 sont engendrés comme les autres) : le mécanisme se prouve sur un lot inscrit pour l'épreuve, puis retiré.
+    EXCLUS["9e_X0.0"] = "écrit à la main pour l'épreuve du banc"
+    for code in ("9e_X0.0",):
         d = pathlib.Path(tempfile.mkdtemp()) / code
         d.mkdir()
         try:
@@ -257,7 +259,23 @@ def cas_garde():
                 echecs.append("EXCLUS : un fichier a été écrit pour %s" % code)
         finally:
             shutil.rmtree(d.parent)
-    if set(IDS_POSES) != {"4e_C1.1", "4e_C1.4"} or set(EXCLUS) != {"3e_C8.1", "5e_C8.1"}:
+    del EXCLUS["9e_X0.0"]
+    # … et un lot qui n'y est plus s'engendre : 3e_C8.1 et 5e_C8.1, exclus jusqu'au 25/12/2026
+    for code in ("3e_C8.1", "5e_C8.1"):
+        d = pathlib.Path(tempfile.mkdtemp()) / code
+        d.mkdir()
+        try:
+            (d / "sequence_x.html").write_text(SEQUENCE, encoding="utf-8")
+            (d / "qcm_x.html").write_text(QCM, encoding="utf-8")
+            try:
+                ecrire_lexique(str(d), code, "sequence_x.html")
+            except LexiqueProtege as e:
+                echecs.append("EXCLUS : %s est encore sauté : %s" % (code, e))
+            if not (d / ("lexique_%s.html" % code)).exists():
+                echecs.append("EXCLUS : aucun lexique écrit pour %s, qui n'est plus exclu" % code)
+        finally:
+            shutil.rmtree(d.parent)
+    if set(IDS_POSES) != {"4e_C1.1", "4e_C1.4"} or set(EXCLUS) != set():
         echecs.append("registres : IDS_POSES ou EXCLUS ont changé sans que ce banc le sache")
     return echecs, 7
 

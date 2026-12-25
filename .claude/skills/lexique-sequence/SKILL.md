@@ -130,9 +130,11 @@ définition, ou corriger le « à retenir » du QCM si c'est lui qui est obscur
   déjà, **à un article près**, n'entre pas au vocabulaire — sauf si la phrase du QCM n'est pas une définition.
 - Un mot repris d'un autre lot garde sa définition, **sans l'exemple propre à l'autre séquence** (« Pour le système de
   détection : les pompiers. », « Ici, … »), et sa source dit de quel lexique il vient.
-- `3e_C8.1` et `5e_C8.1` ont un lexique **écrit à la main** (`EXCLUS` de `generer_lexique.py`) : l'outil sort alors en
-  code 0 en disant « EXCLU ». Lire sa sortie, pas son code. Leur vocabulaire reprend mot pour mot les définitions de
-  ce lexique ; le reste n'y paraîtra que si Pascal sort le lot de `EXCLUS`.
+- Un lexique **écrit à la main** s'inscrit dans `EXCLUS` de `generer_lexique.py`, avec sa raison : l'outil sort alors
+  en code 0 en disant « EXCLU » — lire sa sortie, pas son code. La liste est **vide depuis le 25/12/2026** : `3e_C8.1`
+  et `5e_C8.1`, écrits à la main le 30/08/2026, sont engendrés comme les autres, leurs douze définitions entrées mot
+  pour mot au vocabulaire. Pour faire rentrer un lexique dans le rang : ses définitions au vocabulaire d'abord, la
+  sortie de `EXCLUS` ensuite, jamais l'inverse.
 
 ### 5. Engendrer, câbler, contrôler
 ```bash

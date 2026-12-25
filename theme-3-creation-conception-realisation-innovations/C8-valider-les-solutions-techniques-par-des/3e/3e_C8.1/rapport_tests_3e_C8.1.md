@@ -249,3 +249,17 @@ un mot neuf est défini d'après la page elle-même, citée en source.
 **Ce qui ne change pas.** La page du lexique : elle montre toujours ses douze mots écrits à la main. Les autres mots du vocabulaire n'y paraîtront que le jour où le lot sortira de `EXCLUS` — décision laissée à Pascal.
 
 - **Vérifié** : `controle_definition_circulaire.py --strict` : 0 ; le lexique du lot n'est pas modifié (`git diff` vide sur ce fichier).
+
+## 25/12/2026 — Le lexique est engendré comme les autres
+
+Réponse de Pascal du 25/12/2026 à 11 h 53 (« Ce qui reste ouvert, prends-le en charge ; À toi : tu as carte blanche ») — décision prise sur la carte blanche du 05/12/2026 : le lot sort de la liste `EXCLUS` de `generer_lexique.py`. Raison : la note laissée dans cette liste le 09/09/2026 disait comment faire (« faire entrer ses définitions dans un vocabulaire, pas l'effacer ») et c'était fait depuis ce matin ; tant que le lot restait exclu, la page du lexique ne montrait que douze mots, alors que le vocabulaire en portait 43.
+
+**Ce qui change.** `lexique_3e_C8.1.html` est engendré comme les 58 autres : 43 mots de l'ouverture et des séances, chacun à la séance où l'élève le rencontre, puis les 30 notions du QCM. Les définitions écrites à la main le 30/08/2026 y sont **mot pour mot** (flèche, cas de charge, pression dynamique, coefficient de forme, encastrement, limite élastique, coefficient de sécurité, fatigue, angle mort).
+
+- **« moment de flexion » entre au vocabulaire**, avec sa définition écrite à la main (« Force × bras de levier, en N·m. Maximal à l'encastrement. ») : la séquence écrit « moment » une trentaine de fois et aucun lexique du site ne le définissait.
+- **« hauteur de mesure » et « mettre en œuvre une simulation » ne sont pas repris du tableau** : ce sont deux notions du QCM, et le lexique porte leur « à retenir », mot pour mot (un mot, une seule définition). Ce que le tableau ajoutait — « 2000 mm au-dessus du toit : en dessous, l'anémomètre lit les turbulences » — est écrit dans la séquence, au cahier des charges.
+- **« coefficient » retiré** (relecture des mots repris, sur leurs premiers emplois puis un emploi par séance) : dans cette séquence le mot désigne toujours « coefficient de sécurité » ou « coefficient de forme », même écrit seul (« le coefficient passe de 1,2 à 2 »), et ces deux-là ont chacun leur définition ; la définition reprise d'un autre lexique (« un nombre par lequel on multiplie une grandeur pour la convertir ») ne convenait pas au premier.
+- La barre du haut devient celle des autres lexiques : « ← Revenir à la séquence ».
+
+- **Vérifié** : `generer_lexique.py` sans refus ; `tests_generer_lexique.py` 34/34 (le banc prouve maintenant l'exclusion sur un lot inscrit pour l'épreuve, et que ces deux lots s'engendrent) ; `controle_lexique_a_jour.py` : 60 lexiques comparés, 0 périmé, 0 écrit à la main ; `controle_definition_circulaire.py --strict` : 0 ; `controle_relief.py --strict` sans écart ; la page de la séquence n'est pas modifiée.
+- **Non vérifié** : la lecture par des élèves.

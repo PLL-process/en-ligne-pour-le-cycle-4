@@ -336,13 +336,13 @@ IDS_POSES = {
 }
 
 #: lexiques écrits à la main, que le script ne régénère jamais — {lot: raison}
-EXCLUS = {
-    lot: "écrit à la main le 30/08/2026 (tableau « Mot / Ce qu'il veut dire », définitions "
-         "rédigées) : le générateur y mettrait les « à retenir » du QCM à la place "
-         "(journal du 09/09/2026, règle n°279). Pour le faire rentrer dans le rang, faire entrer "
-         "ses définitions dans un vocabulaire_%s.json, pas l'effacer." % lot
-    for lot in ("3e_C8.1", "5e_C8.1")
-}
+#: Vide depuis le 25/12/2026. Jusque-là : 3e_C8.1 et 5e_C8.1, écrits à la main le 30/08/2026 (tableau « Mot / Ce qu'il
+#: veut dire », douze mots chacun ; journal du 09/09/2026, règle n°279). La consigne laissée ici était : « pour le faire
+#: rentrer dans le rang, faire entrer ses définitions dans un vocabulaire_<lot>.json, pas l'effacer ». C'est fait
+#: (#1800, #1801, puis « moment de flexion ») : les deux lexiques sont engendrés comme les autres, avec les définitions
+#: écrites à la main, mot pour mot, et les mots des séances que le tableau n'avait pas.
+#: Le mécanisme reste : un lexique qu'on écrit à la main s'inscrit ici, avec sa raison ; il est sauté en le disant.
+EXCLUS = {}
 
 #: ce qui signe une page produite par ce script (pied de page, sans ou avec vocabulaire)
 SIGNATURES = ("Chaque ligne provient d'une question de", "Les notions viennent mot pour mot des QCM")
