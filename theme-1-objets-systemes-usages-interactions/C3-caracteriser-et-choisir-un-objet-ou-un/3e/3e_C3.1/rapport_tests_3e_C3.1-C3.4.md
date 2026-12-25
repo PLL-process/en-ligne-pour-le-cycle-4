@@ -154,3 +154,9 @@ un mot neuf est défini d'après la page elle-même, citée en source.
 - **Ce lot** : 61 mots : 52 repris d'un lexique du dépôt, même définition ; 3 écrits pour ce lot (solution, climatiseur, solution passive) ; 6 par renvoi au vocabulaire commun (système technique, comparer, identifier, objet technique, OST, relever).
 - **Vérifié** : `generer_lexique.py` sans refus (chaque mot est bien dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `tests_generer_lexique.py` 34/34 ; `controle_relief.py --strict` sans écart ; contrôles de la page et bancs du lot.
 - **Non vérifié** : la lecture par des élèves ; le choix des mots reste à relire par Pascal (en cas de doute, le mot est entré).
+
+## 25/12/2026 — Un mot, une seule définition
+
+Le vocabulaire livré ce matin définissait « cycle de vie », que le QCM du lot définit déjà sous le même nom, à un article près (« La fonction technique », « Une exigence »…). Le lexique portait donc deux textes pour un même mot. Le mot du vocabulaire est retiré : il reste la phrase du QCM, mot pour mot (skill `lexique-sequence`, « ne pas contredire le QCM »).
+
+- **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` : 0.
