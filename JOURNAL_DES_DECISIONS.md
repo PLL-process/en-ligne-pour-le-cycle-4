@@ -49445,3 +49445,11 @@ du milieu presque vide ; les deux premières pages de 3e C8.1 regardées ; `test
 `_outils/generer_lexique.py` et son banc, le skill `lexique-sequence` ; le vocabulaire, le lexique et le rapport de 14
 lots ; la feuille d'impression des 60 lexiques ; le mode d'emploi des ateliers (`README.md`, écrit par `gouvernance.py`) ;
 ce journal, l'accès rapide de l'index.
+
+### 25/12/2026 — Sentinelle : Pékin 3e C2.1, A2/A4, validation objective et relecture (règles n°334, 340)
+
+**Constat et décision.** Dans la séquence de la borne de Pékin, les seuils de 220 et 200 caractères et la présence de mots ne prouvaient pas la qualité de l'argumentation. Avec tous les choix corrects, des textes concis étaient refusés et des répétitions absurdes validées. Remplacer les heuristiques par un dépôt local non vide et une grille de relecture déclarée, contextuelle et distincte de la réussite objective. Conserver les seuils 5/6 vocabulaire, 10/12 à A2 et 3/4 + exercice préalable à A4 ; conserver les productions et retirer la validation héritée lorsque la relecture manque. Pas de jugement automatique de la qualité rédactionnelle.
+
+**Vérifié avant PR.** Banc ciblé 8/14 avant, 14/14 après. Chrome Windows : reproduction avant/après avec HTML exact de la page puis candidat, service worker désactivé ; textes conservés, relecture requise, concision acceptée, sauvegarde/rechargement, invalidation après modification, page complète et viewport de 390 px, zéro erreur JS. Suite historique adaptée et syntaxe Python vérifiée ; suite intégrale non exécutée (limite de téléchargement API). Recette Pages après fusion. Pas de test sur appareil physique.
+
+**Touché :** séquence Pékin 3e C2.1, banc ciblé, test du lot, rapport du lot et journal. Aucune autre séquence, voix, film, relief, atelier incrusté ou ressource commune modifiée.
