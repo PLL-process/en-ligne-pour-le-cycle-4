@@ -38,7 +38,7 @@ t'étais arrêté·e : 3 essais faits sur 3. Pour tout rejouer… ». Le banc le
 | `essai-predit.js` | le moteur : `EssaiPredit(figure, options)` |
 | `essai-predit.css` | l'habit (couleurs de la page, cibles de 44 px, 390 px, impression, mouvement réduit) |
 | `poser.py` | pose le moteur (CSS + JS, entre deux marqueurs « essai-predit v1 ») avant `</head>` |
-| `inserer.py` | pose ou met à jour le bloc d'un essai (`_generation/essais_predits/<id>.ep`) dans sa page, puis le moteur |
+| `inserer.py` | pose ou met à jour le bloc d'un essai (`_generation/essais_predits/<id>.ep`) dans sa page, puis le moteur. Il refuse d'effacer ce qu'un autre outil a posé dans le bloc (voix, reliefs, film, objet 3D) ; `--verifier` compare chaque page à sa source |
 | `banc_essai_predit.mjs` | le banc : joue chaque figure comme un élève, à 1 280 et 390 px ; à 390 px, aucune lettre du dessin sous 10 px — SVG, et depuis le 05/12/2026 les `<canvas>`, cadres compris (labos SimuLab) |
 | `../controle_essai_predit.py` | le contrôle : moteur à jour, dessin, repli, mémoire, question écrite (aide, correction) |
 

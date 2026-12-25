@@ -8,7 +8,8 @@ Sortie 0 : chaque page qui appelle `EssaiPredit(` porte le bloc du moteur une fo
            (`.ep-sansjs`), son champ de mémoire (`data-ep-memoire` sur un input ou un textarea caché, avec un id, que la sauvegarde de la page
            ramasse), et une question écrite après elle (`.ep-question-ecrite` : une zone de réponse, une aide,
            une version étayée, une correction) — l'animation prépare la réponse, elle ne la donne pas (n°177),
-           et l'écrit garde sa version étayée (n°31).
+           et l'écrit garde sa version étayée (n°31). Depuis le 24/12/2026, chaque essai dit dans la page ce que dit
+           sa source `.ep` (la voix, les reliefs, un film posés ensuite ne comptent pas) : quatre avaient divergé.
 Sortie 1 : une page refusée, nommée, avec la raison.
 Sortie 2 : aucune page lue (règle n°299).
 
@@ -27,6 +28,9 @@ ICI = pathlib.Path(__file__).resolve().parent
 _spec = importlib.util.spec_from_file_location("poser_ep", ICI / "essai_predit" / "poser.py")
 poser = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(poser)
+_spec_i = importlib.util.spec_from_file_location("inserer_ep", ICI / "essai_predit" / "inserer.py")
+inserer = importlib.util.module_from_spec(_spec_i)
+_spec_i.loader.exec_module(inserer)
 
 FIGURE = re.compile(r'<figure\b[^>]*class="[^"]*\bep\b[^"]*"[^>]*\bid="([^"]+)"[^>]*>(.*?)</figure>', re.S)
 
@@ -90,7 +94,10 @@ def main(racine="."):
         n_fig += nf
         if d:
             refus.append((p, d))
-    print("%d page(s) lues · %d avec le moteur des essais prédits · %d figure(s)" % (len(pages), concernees, n_fig))
+    lus, hors = inserer.ecarts(pathlib.Path(racine).resolve())
+    for p, ident, raison in hors:
+        refus.append((p, ["#%s : %s" % (ident, raison)]))
+    print("%d page(s) lues · %d avec le moteur des essais prédits · %d figure(s) · %d comparée(s) à leur source" % (len(pages), concernees, n_fig, lus))
     for p, d in refus:
         print("  ✘ %s" % p)
         for x in d:

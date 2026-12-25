@@ -40,22 +40,29 @@ def nu(bloc):
     return re.sub(r">\s+<", "><", couches_posees.nu(bloc)).strip()
 
 
-def verifier():
-    sources = {p.stem: p for p in RACINE.glob("theme-*/**/_generation/essais_predits/*.ep")}
-    lus = ecarts = 0
-    for page in sorted(RACINE.glob("theme-*/**/*.html")):
+def ecarts(racine=RACINE):
+    """(essais lus dans les pages, [(page, essai, raison)]) : la page et sa source `.ep` disent-elles la même chose ?"""
+    sources = {p.stem: p for p in racine.glob("theme-*/**/_generation/essais_predits/*.ep")}
+    lus, hors = 0, []
+    for page in sorted(racine.glob("theme-*/**/*.html")):
         if "_generation" in page.parts:
             continue
         for ident, bloc in BLOC.findall(page.read_text(encoding="utf-8", errors="replace")):
             lus += 1
             if ident not in sources:
-                ecarts += 1
-                print("  ✘ %s — %s : aucune source %s.ep" % (page.name, ident, ident))
+                hors.append((page, ident, "aucune source %s.ep" % ident))
             elif nu(bloc) != nu(sources[ident].read_text(encoding="utf-8")):
-                ecarts += 1
-                print("  ✘ %s — %s : la page et sa source ne disent plus la même chose" % (page.name, ident))
-    print("%d essai(s) prédit(s) lu(s) dans les pages · %d écart(s)" % (lus, ecarts))
-    return 2 if not lus else 1 if ecarts else 0
+                hors.append((page, ident, "la page et sa source ne disent plus la même chose : corriger les deux, avec les mêmes mots"))
+    return lus, hors
+
+
+def verifier():
+    lus, hors = ecarts()
+    for page, ident, raison in hors:
+        print("  ✘ %s — %s : %s" % (page.name, ident, raison))
+    print("%d essai(s) prédit(s) lu(s) dans les pages · %d écart(s)" % (lus, len(hors)))
+    return 2 if not lus else 1 if hors else 0
+
 
 
 def main(a):
