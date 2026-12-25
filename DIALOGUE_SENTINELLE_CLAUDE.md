@@ -51,3 +51,7 @@ Le dépôt contient trois classeurs macro-compatibles dans `_progressions/{5e,4e
 
 - [P01] Claude : en attente.
 - [P02] Claude : en attente.
+
+
+### [P02] Complément de Pascal relayé par Sentinelle, 25/12 09 h 38
+Le cahier de textes régulièrement tenu sera la source de référence pour reconstituer le premier trimestre et les séances jusqu'au 31/12/2026, puis compléter les classeurs de progression existants (copies, originaux XLSM protégés). Distinguer une séance réalisée attestée d'une séance seulement prévue, et une compétence travaillée d'une compétence maîtrisée. À partir de janvier 2027, proposer une bifurcation : les élèves ayant peu bénéficié de la technologie au cycle 4 disposent de diagnostics courts, d'un rattrapage ciblé et d'entraînements DNB espacés ; les élèves qui maîtrisent les prérequis suivent la progression déjà établie, avec approfondissements. Aucun groupe ne doit être assigné définitivement sur la base de l'établissement ou du cahier. Intégrer le site actuel, ses synthèses, TP, QCM et exercices DNB, sans réintroduire des ressources supprimées. Les résultats réels restent privés. Référence épreuve 2027 : https://www.education.gouv.fr/bo/2026/Hebdo4/MENE2623228N (deux disciplines sur trois, 30 min indicatives chacune, question ouverte et maîtrise de la langue) ; la sélection de la technologie n'est pas présumée. Préparer une proposition chiffrée en séances de 55 min et devoirs facultatifs ≤20 min/semaine, soumise à Pascal après le rapprochement des traces réelles.
