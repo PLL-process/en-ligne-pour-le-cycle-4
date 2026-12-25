@@ -175,7 +175,9 @@ def main():
     for nom, chemin, source in (("séquence", SEQ, seq), ("synthèse", SYN, syn)) if pose else ():
         avant = page_avant(chemin)
         t("%s : le texte est celui d'avant la pose" % nom, avant and texte(avant) == texte(source), premier_ecart(texte(avant), texte(source)) if avant else "page d'avant absente ici")
-    mots = {e["mot"]: e["definition"] for e in json.loads(lire(VOCABULAIRE))}
+    # un renvoi « commun » (mot défini une fois pour tout le site) prend sa définition au vocabulaire commun, comme generer_lexique.py
+    commun = {e["mot"]: e["definition"] for e in json.loads(lire(ICI.parents[3] / "_outils" / "vocabulaire_commun.json"))}
+    mots = {e["mot"]: e.get("definition") or commun.get(e["mot"]) for e in json.loads(lire(VOCABULAIRE))}
     for nom, source in (("séquence", seq), ("synthèse", syn)):
         corps, maux = BLOC.sub("", source), []
         for attrs, dedans in re.findall(r'<b((?=[^>]*data-relief="n")[^>]*)>(.*?)</b>', corps, re.S):
