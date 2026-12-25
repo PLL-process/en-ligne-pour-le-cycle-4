@@ -48937,3 +48937,77 @@ définitions à jour, lexique à jour, contrôles et bancs du lot rejoués, essa
 **Vérifié** : banc `banc_taux_abandon.mjs` : 6/12 avant, 12/12 après, calcul indépendant sur CSV ; syntaxe Node du script. Le seuil 3/4, les quatre questions, toutes les réponses, identifiants, ressources, médias, voix, QCM, synthèses et moteur Mission restent identiques. Playwright local n’a pu lancer Chromium (binaire absent) ; recette réelle Pages à effectuer après déploiement.
 
 **Touché :** activité 1 de la séquence 3e C2.1 Pékin, banc numérique, test existant aligné sur le nouveau retour, rapport de tests, journal. Rien dans le socle commun ni dans les autres séquences.
+
+### 25/12/2026 — Claude : le tri des gras est fait dans les soixante séquences ; les mots de consigne entrent au lexique du thème 2 (n°398, en essai)
+
+**Ce que Pascal a écrit.** Le 24/12 à 12 h 33 : « Pour les trois points tu as carte blanche. Travaille en parallèle avec l'autre
+session si tu peux ». Les trois points : les règles du tri pour les 57 séquences restantes ; le gras des réponses de correction ;
+les mots de consigne à définir depuis un dictionnaire en ligne. À 14 h 12, il demande la pause, pour laisser finir la session
+des contrôles (#1727, #1728, #1729) ; le 25/12 à 3 h 06 : « Continue ».
+
+**Ce que l'élève voit.** Dans le fil du texte, le gras ne sert plus à insister : une phrase entière en gras a perdu son gras,
+et son mot décisif est devenu une vigilance (« jamais la prise ») ou une consigne (« Complète »). Dans une correction, la
+réponse reste en gras. Dans les lexiques du thème 2, quatre verbes de consigne ont leur définition.
+
+**Fait.**
+- **Le tri** : 55 séquences, une par PR (#1664 à #1666, #1668 à #1719). Les quatre pages courtes de la station (3e C9.2) sont engendrées depuis
+  la page entière, triée dans #1705. La soixantième, 5e C3.1, est relue et laissée telle quelle (voir plus bas).
+- **Les chiffres** : 7 551 gras du fil du texte triés ; 6 760 gardés, dont 2 833 réponses de correction ou mots d'une question ;
+  694 retirés ; 169 reliefs codés à la place d'un gras ou d'une phrase en gras (34 notions, 90 vigilances, 45 consignes).
+  Aucun mot du texte ne change : chaque PR compare le texte de la page avant et après, balises retirées.
+- **Les mots de consigne** : comparer, identifier, décrire, relever sont définis une fois, dans `_outils/vocabulaire_commun.json`
+  (source : TLFi, CNRTL ; le sens est repris, pas la phrase du dictionnaire). 17 lots du thème 2 y renvoient pour les
+  verbes que leur page emploie (#1720 à #1724, #1731 à #1742). Chaque mot est rangé à la séance de sa première rencontre.
+
+**Décisions prises sur la carte blanche du 05/12/2026** (redite le 24/12 à 12 h 33), et leurs raisons.
+- **Les règles du lampadaire valent pour toutes les séquences.** Raison : les mêmes tournures reviennent partout ; une règle
+  par thème ferait trois façons de lire le gras.
+- **Les réponses des corrections restent en gras.** Raison : le gras y montre la réponse que l'élève compare à la sienne. Un
+  relief lui donnerait un second sens (à retenir ? piège ?) ; le retirer cacherait la réponse dans la phrase.
+- **Les mots de consigne entrent au lexique par le vocabulaire commun.** Raison : le skill `lexique-sequence` les demande
+  (« mots de niveau 2 » : ce sont eux qui bloquent un élève fragile) ; une seule définition par mot sur tout le site.
+- **Travailler dans les pages d'une autre session** : le tri ne touche que des balises `<b>` du fil du texte. Une garde vérifie
+  avant chaque poussée qu'aucune ligne modifiée n'est dans un volet « 🔍 Explorer en 3D » ; dans 5e C1.1, rien n'est touché
+  dans le lecteur pas à pas des trois principes.
+- **5e C3.1 n'est pas modifiée.** Raison : cette séquence pilote avait déjà été triée à la main (#1580). Les quatre gras que le
+  tri retirerait encore sont dans l'exercice d'atelier incrusté « Le besoin », un bloc engendré : le bon endroit pour ce choix
+  est la source de l'atelier, pas sa copie dans une page.
+- **Règles que le tri a ajoutées.** La phrase-titre en tête d'un paragraphe de bilan, d'« À retenir » ou de sécurité (« Un
+  seuil n'est pas une note. ») est un titre de bloc : gardée. La même phrase au milieu d'un paragraphe perd son gras. La
+  problématique en gras sous son titre reste. Le nom de l'objet du transfert reste. « Elles ne sont pas notées… », « Le niveau
+  attendu est le même » perdent leur gras. Une paire ou une série (entre / sort, avant / après, les cinq pièces du relais)
+  reste entière, en gras ordinaire.
+- **Un gras qu'un script du lot lit reste.** Dans 5e C7.1, `documents_qcm.py` lit « trois chutes en un mois » en gras dans la
+  séquence pour écrire le document du QCM. Le banc du lot a refusé la livraison ; le gras est revenu.
+
+**Ce que le tri change peu, dit sans détour.** Il retire 694 gras sur 7 551 (9 %). 38 % des gras du fil du texte sont des
+réponses de correction ; le reste est surtout fait de libellés de logiciel, de termes d'un cours et de séries. Ce qui part se
+voit quand même : les premières phrases en gras des situations, les consignes entières en gras, l'insistance.
+
+**Les exercices d'atelier incrustés.** Une partie des gras retirés et des reliefs posés le 24/12 est dans ces blocs engendrés
+(« Piqûre de rappel : le cahier des charges », bête à cornes, FAST…). Depuis #1727, un générateur relancé n'efface plus un relief
+(`_outils/couches_posees.py`), et `incrustations.py --verifier` sort 0 (relancé le 25/12). Il reste ceci : le jour où la source
+d'un atelier change, son bloc est réécrit, et un gras retiré dans la copie revient. Rien n'est perdu, mais le tri est à refaire
+à cet endroit. À faire dans un lot à part : porter le tri dans la source des ateliers.
+
+**Vérifié** (sur chaque PR, avant la poussée). `controle_relief.py --strict` ; bloc et définitions à jour ; voix des consignes,
+hors-ligne, mode mission, épinglé, lisibilité, trois lignes, squelette, page ouverte à 390 px ; les bancs du lot ; un essai au
+doigt (une notion s'ouvre et se ferme). Un contrôle rouge était rejoué sur la page d'avant : dix l'étaient déjà (quatre
+épinglés, trois cartes « trois lignes », trois bancs de QCM). Rejoués le 25/12 sur `main`, après les lots #1727 et #1728 de la session des contrôles :
+sept sont verts (l'épinglé de 5e C7.1, les trois cartes, les trois bancs de QCM : 35 sur 35, 35 sur 35, 34 sur 34) ; trois restent rouges, les mêmes
+qu'avant le tri : l'épinglé de 3e C4.1, 3e C8.1 et 5e C7.5 (voir plus bas). Captures regardées à 390 px : 4e C5.1, 4e C6.1, 4e C6.2.
+
+**Non vérifié** : un vrai téléphone, Safari, un lecteur d'écran, l'effet en classe.
+
+**Trouvé, pas traité ici.**
+- Trois séquences n'ont pas le bloc de l'épinglé « 📌 Revoir le document et la consigne » (n°375) : 3e C4.1, 3e C8.1 et 5e C7.5.
+  `epingle_contexte/poser.py --verifier` le dit pour ces trois-là, et pour elles seules sur les soixante.
+- Les mots de consigne des thèmes 1 et 3.
+- Deux vocabulaires trop minces pour porter des notions : 3e C4.7 (Internet jusqu'à Sainte-Luce) et 5e C4.7 n'ont que quatre
+  mots à eux, sans « commutateur » ni « adresse IP ».
+- Dix séquences sans vocabulaire (huit du thème 1 ; 3e C8.1 et 5e C8.1) : aucune notion ne peut s'y ouvrir sur une définition.
+
+**Touché (n°302)** : les pages de 55 séquences (balises `<b>` et attributs de relief) et leurs rapports de tests ; douze
+vocabulaires et lexiques pour « lux » et « verbe à l'infinitif » ; `_outils/vocabulaire_commun.json` ; les vocabulaires,
+lexiques et rapports de tests de 17 lots du thème 2 ; `docs/chantiers/SUIVI_RELIEF.md` ; le skill `mots-en-relief` ;
+l'accès rapide de l'index ; ce journal.
