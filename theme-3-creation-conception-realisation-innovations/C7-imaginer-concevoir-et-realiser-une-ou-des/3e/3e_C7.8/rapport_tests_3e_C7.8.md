@@ -253,3 +253,13 @@ Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
 - `tests_3e_C7.8_sequence.mjs` 63 / 63, QCM 35 / 35, n°311 34 / 34.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 25/12/2026 — Les mots de consigne entrent au lexique
+
+Demande de Pascal (25/12/2026, 6 h 27 : « 2 ») : étendre aux thèmes 3 et 1 ce qui est fait dans le thème 2 depuis le 24/12 —
+les mots de consigne entrent au lexique. Skill `lexique-sequence`, « mots de niveau 2 » : ce sont eux qui bloquent un élève fragile.
+Quatre verbes — comparer, identifier, décrire, relever — sont définis **une fois**, dans `_outils/vocabulaire_commun.json`
+(source : TLFi, CNRTL) ; chaque lot y renvoie pour ceux que sa page emploie, à la zone de leur première rencontre.
+
+- **Ce lot** : comparer (ouverture, 2 lignes) ; identifier (s1, 1 ligne) ; décrire (s3, 2 lignes). Lexique régénéré ; la page de séquence ne change pas.
+- **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
