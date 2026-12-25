@@ -106,7 +106,8 @@ Une page **engendrée** reçoit le bloc de son générateur : `ateliers-represen
   défaut, téléphone compris ; **la figure lue juste avant une série la suit à chaque question**, et non à la première
   seule (23/12/2026 : le dessin que l'élève vient de remplir se montre seul, sans ses menus ; une page désigne elle-même
   un document avec `data-schema-pour="q1 q2"` ; dès 1 000 px, figure à gauche et question à droite) (règle d'or n°331, 15/11/2026 ; « 📎 Masquer la ressource » la replie ; un bloc de la
-  ressource qui porte lui-même une question reste sur l'écran de départ ; **les trous d'un même code** — « ▢1 — … »,
+  ressource qui porte lui-même une question reste sur l'écran de départ ; « 👥 Seul ou à plusieurs » (`.roles`) aussi : relu
+  au-dessus de chaque question, il la poussait sous le bas de l'écran (24/12/2026) ; **les trous d'un même code** — « ▢1 — … »,
   « Trou ① — … » — ont chacun leur écran, le code redit au-dessus et le trou en cours marqué dans le code, décision
   de Pascal du 16/11/2026) —, puis « je retiens »
   (correction, erreurs fréquentes, à retenir, critère) ; enfin chaque autre carte (synthèse, Bonus, bilan, QCM).
@@ -196,7 +197,7 @@ après, sur les 5 pages qui portent un éditeur).
 | `enrichir.py` | écrit dans une page le pourquoi des erreurs et les réponses leurres, depuis `mission_<lot>.json` |
 | `tests_enrichir.py` | banc de `enrichir.py` : un leurre ajouté, l'outil relancé sans rien changer, une infobulle de sigle posée après coup dans une légende gardée à l'octet près (22/11/2026) |
 | `banc_defaut.mjs` | sur **toute** page qui porte le bloc, en navigateur d'élève : elle s'ouvre en mission, se quitte et s'en souvient, revient en mission une fois la sauvegarde effacée, s'imprime entière ; sans bouton d'effacement, le navigateur ne garde que le choix d'affichage |
-| `banc_ancre.mjs` | sur deux TP de l'atelier CAO, en navigateur d'élève : une page ouverte par « page.html#ancre » montre l'écran de l'ancre (A1 à A5) ; un écran sans question ne s'annonce « vu » que s'il a été ouvert, pas seulement dépassé par un saut dans la barre (B1 à B4) ; une mémoire d'avant le 04/12/2026 garde sa barre allumée (B5) |
+| `banc_ancre.mjs` | sur deux TP de l'atelier CAO, en navigateur d'élève : une page ouverte par « page.html#ancre » montre l'écran de l'ancre (A1 à A5) ; une ancre d'une autre séance ou d'une autre phase d'un TP ouvre cette séance, à son écran, titre sous la barre, en mission comme en page complète (C1 à C9) ; un écran sans question ne s'annonce « vu » que s'il a été ouvert, pas seulement dépassé par un saut dans la barre (B1 à B4) ; une mémoire d'avant le 04/12/2026 garde sa barre allumée (B5) |
 | `banc_rail_long.mjs` | sur un TP de 83 écrans et une séquence de 12, en vue élève à 390 px : au-delà de 20 écrans la barre est un dessin (aucun bouton, aucun arrêt de tabulation, cachée aux lecteurs d'écran, « écran n sur N » écrit), « Suivant » avance, un clic de souris sur un pas y mène encore ; jusqu'à 20 écrans, un bouton par écran (L1 à L6) |
 | `../controle_mode_mission.py` | chaque document élève porte le bloc, celui de la source, une fois (M1 à M4) ; `../tests_controle_mode_mission.py` l'éprouve |
 
@@ -289,7 +290,6 @@ bonne réponse et dit combien de mauvaises réponses ont le leur.
 ## Limites connues (pilote)
 
 - Les séries de numéros à ordonner et les textes à trous ne sont pas encore habillés (ils restent des boutons radio).
-- Un lien vers une ancre (`#act3`) ouvre la bonne séance, pas le bon écran.
 - Essayé sur une vraie tablette par Pascal le 11/11/2026 (« c'est bon ») ; pas encore en classe. Au doigt, une étiquette
   se glisse depuis la réserve ; une case ne se glisse pas (la page défile) : on la touche pour reprendre l'étiquette.
 - **Une carte par écran, sans vérification par le mode** : `3e_C1.5`, `4e_C1.4`, `5e_C1.3`. Ces trois pages du

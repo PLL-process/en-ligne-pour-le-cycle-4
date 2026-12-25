@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 import pathlib
 racine = pathlib.Path("theme-2-structure-fonctionnement-comportement")
 fichiers = [f for f in sorted(racine.glob("**/sequence_*.html"))
-            if "tachesBandeau" in f.read_text(encoding="utf-8")]
+            if 'id="tachesBandeau"' in f.read_text(encoding="utf-8")]   # l'élément, pas la règle de style du mode mission
 mauvais=[]
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={"width":1280,"height":900})

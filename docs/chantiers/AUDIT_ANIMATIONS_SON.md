@@ -9,10 +9,10 @@ Demande de Pascal (10/12/2026) : toutes les animations doivent avoir une bande s
 | Mesure | Valeur |
 |---|---|
 | Pages lues (hors archives) | 442 |
-| Pages qui portent une animation pas à pas | 13 |
-| Animations pas à pas | 21 |
+| Pages qui portent une animation pas à pas | 12 |
+| Animations pas à pas | 20 |
 | … sur une page dont la voix est complète | 20 |
-| Pages muettes (aucune voix) | 1 |
+| Pages muettes (aucune voix) | 0 |
 | Pages à voix partielle | 0 |
 | Films dans `Films/` | 53 |
 | … sans piste son, à voiser | 0 |
@@ -24,7 +24,6 @@ Demande de Pascal (10/12/2026) : toutes les animations doivent avoir une bande s
 
 | Page | Animations | Voix | État | Au geste |
 |---|---|---|---|---|
-| `sequence_3e_C7.8_deux-stations.html` | 1 | — | muette | non |
 | `sequence_3e_C1.1-C1.4_tsinghua_feux.html` | 1 | herschel_etape (7) | parle | oui |
 | `sequence-numerique-societe-economie-environnement-sante.html` | 1 | video_coute_etape (9) | parle | oui |
 | `sequence-cybersecurite-protection-donnees.html` | 1 | site_voit_etape (8) | parle | oui |

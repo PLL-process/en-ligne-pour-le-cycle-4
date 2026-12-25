@@ -28,12 +28,17 @@
 // qui ne passe par aucun champ (un dessin au doigt, un tracé) ; ce qu'un vrai navigateur garde de son côté
 // (remplissage automatique des formulaires).
 //
+// Les pages sont servies en http, depuis ce poste (24/12/2026) : ouverte par une adresse file://, une page rechargée perdait
+// de temps en temps ce qu'elle venait d'enregistrer (3 fois sur 40 mesurées ; 0 sur 20 en http). Le banc croyait alors tout
+// effacé, et acceptait une page qui garde.
+//
 //   node _outils/banc_effacement.mjs [--muet] [--a-la-fois=3] [page.html | dossier …]     (sans chemin : les trois thèmes)
 // Sortie : 0 rien ne reste · 1 une page garde quelque chose · 2 rien joué (n°299).
 import { chromium } from 'playwright';
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 const DEPOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2), MUET = args.includes('--muet');
@@ -52,6 +57,20 @@ function pages(racines) {
   } };
   for (const r of racines) { const a = path.resolve(r); if (!fs.existsSync(a)) continue; fs.statSync(a).isDirectory() ? tour(a) : out.push(a); }
   return out.sort().filter(p => /id="(btnReset|btnEffacer|btn-effacer|clear)"/.test(fs.readFileSync(p, 'utf8')));
+}
+
+/* un serveur de fichiers, sur ce poste seulement, le temps du banc */
+const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', json: 'application/json',
+  svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', webmanifest: 'application/manifest+json' };
+export async function servir() {
+  const s = http.createServer((q, r) => {
+    let f = ''; try { f = decodeURIComponent(q.url.split(/[?#]/)[0]).slice(1); } catch (e) { /* adresse illisible */ }
+    fs.readFile(f, (e, x) => { if (e) { r.writeHead(404); r.end(); return; }
+      r.writeHead(200, { 'content-type': TYPES[f.split('.').pop().toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' }); r.end(x); });
+  });
+  await new Promise(o => s.listen(0, '127.0.0.1', o));
+  const base = 'http://127.0.0.1:' + s.address().port + '/';
+  return { adresse: f => base + path.resolve(f).split(path.sep).map(encodeURIComponent).join('/'), fermer: () => s.close() };
 }
 
 /* dans la page : écrire le témoin partout, et dire ce qu'on a posé (pour le retrouver après le rechargement) */
@@ -89,9 +108,9 @@ const RESTE = ([T, pose]) => {
   return reste;
 };
 
-export async function jouer(page, fichier) {
+export async function jouer(page, adresse) {
   const erreurs = []; page.on('pageerror', e => erreurs.push(e.message)); page.on('dialog', d => d.accept().catch(() => {}));
-  await page.goto(pathToFileURL(fichier).href, { waitUntil: 'load' });
+  await page.goto(adresse, { waitUntil: 'load' });
   await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
   await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(350);
   const bouton = page.locator(BOUTONS).first();
@@ -133,7 +152,7 @@ export async function jouer(page, fichier) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const liste = pages(chemins.length ? chemins : fs.readdirSync(DEPOT).filter(d => d.startsWith('theme-')).map(d => path.join(DEPOT, d)));
   if (!liste.length) { console.log('✘ aucune page avec un bouton d\'effacement : rien n\'a été joué'); process.exit(2); }
-  const b = await chromium.launch();
+  const b = await chromium.launch(), serveur = await servir();
   let refus = 0, jouees = 0, sansRien = 0, missions = 0, missionsNon = 0;
   /* trois pages à la fois (les attentes sont des minuteries, pas du calcul) ; les lignes sortent dans l'ordre des pages */
   const N = Math.max(1, parseInt((args.find(a => a.startsWith('--a-la-fois=')) || '').split('=')[1] || '3', 10) || 3);
@@ -141,8 +160,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   await Promise.all(Array.from({ length: Math.min(N, liste.length) }, async () => {
     for (;;) {
       const i = suivant++; if (i >= liste.length) return;
-      const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }); const page = await ctx.newPage();
-      let r; try { r = await jouer(page, liste[i]); } catch (e) { r = { panne: String(e.message || e).split('\n')[0] }; }
+      const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' }); const page = await ctx.newPage();
+      let r; try { r = await jouer(page, serveur.adresse(liste[i])); } catch (e) { r = { panne: String(e.message || e).split('\n')[0] }; }
       await ctx.close().catch(() => {});
       resultats[i] = r;
     }
@@ -157,7 +176,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (ko.length) { refus++; console.log('❌ ' + nom + ' — ' + r.poses + ' réponse(s) posée(s), ' + r.avant.length + ' clé(s) écrite(s)'); ko.slice(0, 6).forEach(k => console.log('     ' + k)); if (ko.length > 6) console.log('     … et ' + (ko.length - 6) + ' autre(s)'); }
     else if (!MUET) console.log('✅ ' + nom + ' — ' + r.poses + ' réponse(s) posée(s), ' + r.avant.length + ' clé(s) écrite(s), rien ne reste' + (r.mission === 'éprouvée' ? ' (étoiles du mode mission comprises)' : ''));
   });
-  await b.close();
+  await b.close(); serveur.fermer();
   console.log('══ effacement : ' + jouees + ' page(s) jouée(s) · ' + (jouees - sansRien) + ' avec des réponses · ' + refus + ' qui garde(nt) quelque chose · mode mission éprouvé sur ' + missions + ' page(s)' + (missionsNon ? ', non éprouvé sur ' + missionsNon : '') + ' ══');
   process.exit(refus ? 1 : 0);
 }

@@ -78,6 +78,16 @@ def main():
     cas("filet posé par classe précise (.voc{}) suffit lui aussi",
         {SEQ: page(FILET_PAR_CLASSE, table(4, "voc"))}, 0)
 
+    # — un cadre qui défile à toutes les largeurs protège le tableau qu'il contient (24/12/2026)
+    cas("un tableau dans un cadre défilant, par sa classe, passe",
+        {SEQ: page("#ep-nuit .repli-defile{overflow-x:auto;margin:8px 0}", '<div class="repli-defile">%s</div>' % table(4))}, 0)
+    cas("un tableau dans un cadre défilant, par son style en ligne, passe",
+        {SEQ: page("", '<div style="overflow-x:auto">%s</div>' % table(3))}, 0)
+    cas("un cadre dont la classe ne défile pas ne protège rien",
+        {SEQ: page(".cadre{margin:8px 0}.autre{overflow-x:auto}", '<div class="cadre">%s</div>' % table(4))}, 1, "tableau 4 colonnes")
+    cas("le cadre d'un tableau ne protège pas son voisin",
+        {SEQ: page("", '<div style="overflow-x:auto">%s</div>%s' % (table(3), table(4)))}, 1, "1 tableau")
+
     # — ce qui ne doit PAS compter comme un filet
     cas("overflow-x:auto hors de tout @media max-width ne protège rien sur mobile",
         {SEQ: page("table{overflow-x:auto}", table(3))}, 1, "tableau 3 colonnes")

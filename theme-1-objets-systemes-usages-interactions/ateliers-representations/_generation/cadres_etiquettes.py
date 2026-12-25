@@ -14,7 +14,7 @@ def cadres(fragment,key):
  else:
   p=re.compile(r'<text\b[^>]*\bid="('+rx+r')"')
   def rect(m):
-   key=m[1];x=245 if '-a-' in key else 575;v=key.endswith('-nom');y=262 if v else 318;h=31 if v else 50
+   key=m[1];x=245 if '-a-' in key else 575;v=key.endswith('-nom');y=262.5 if v else 318;h=23 if v else 50   # sous « «requirement» », dans le bandeau du nom (24/12/2026)
    return f'<rect id="{key}-cadre" x="{x-117.5}" y="{y-h/2}" width="235" height="{h}" rx="7" fill="transparent" aria-hidden="true"/>'+m[0]
   frag,n=p.subn(rect,fragment)
  assert n==slots[key][3],(key,n)

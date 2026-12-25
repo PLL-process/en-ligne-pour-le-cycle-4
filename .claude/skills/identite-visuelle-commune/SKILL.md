@@ -54,7 +54,9 @@ alignées ; générateurs relancés sans aucune autre différence ; **J1 : 107 �
 
 1. **Les générateurs** qui posent une variante (les 42 pages des champs) : une correction, une régénération, un banc.
 2. **Les six palettes propres** : remplacer leurs valeurs par celles de la palette ; regarder la page à 390 px (une
-   teinte de fond change le contraste de tout le reste : `controle_contraste_liens.mjs`, `controle_axe.mjs`).
+   teinte de fond change le contraste de tout le reste : `controle_texte_visible.mjs` lit chaque texte,
+   volets et séances fermés compris ; `controle_axe.mjs` ne voit que la page telle qu'elle s'ouvre ;
+   `controle_contraste_liens.mjs`, les liens cliqués et le papier).
 3. **Les couleurs isolées** les plus visibles (titres, encadrés, flèches) : `var(--nom)` au lieu de la valeur.
    Les couleurs d'un schéma SVG peuvent rester écrites (le SVG doit s'imprimer seul) **si** ce sont les valeurs de la
    palette.

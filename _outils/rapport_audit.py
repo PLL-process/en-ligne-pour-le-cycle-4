@@ -102,6 +102,23 @@ CONTROLES_MJS = ["controle_squelette.mjs", "controle_hors_ligne.mjs", "controle_
                  "audit_design.mjs",
                  # 23/12/2026 — clé de voûte n°331, à chaque question : le schéma se voit sur chaque écran de mission
                  "controle_schema_chaque_question.mjs"]
+#: les fichiers `controle_*` et `verif*` qui ne sont pas des contrôles à lancer seuls, avec la raison
+HORS_AUDIT = {
+    "verif_regles_audit.py": "c'est la section 2 du rapport",
+    "verif_qcm_coherence.mjs": "se lance sur un QCM donné ; sans argument, il ne lit rien",
+    "controle_statut.py": "le module qui lit le statut des codes, appelé par d'autres",
+}
+
+
+def tous_les_controles():
+    """(rapides, au navigateur) : les deux listes d'en haut, puis TOUT contrôle de `_outils/` qu'on n'a pas pensé à y inscrire.
+    Le 24/12/2026, 38 contrôles sur 98 n'étaient dans aucune liste : six étaient rouges sans que l'audit le dise."""
+    connus = set(CONTROLES_PY) | set(CONTROLES_MJS) | set(HORS_AUDIT)
+    autres = [f for f in sorted(os.listdir(os.path.join(RACINE, "_outils")))
+              if re.fullmatch(r"(?:controle|verif(?:ier)?)_\w+\.(?:py|mjs)", f) and f not in connus]
+    return CONTROLES_PY + [f for f in autres if f.endswith(".py")], CONTROLES_MJS + [f for f in autres if f.endswith(".mjs")]
+
+
 #: un rouge ici empêche d'utiliser la page : P1
 BLOQUANTS = {"controle_liens.py", "controle_regles_visibles.py", "controle_tactile.py",
              "controle_squelette.mjs", "controle_hors_ligne.mjs", "controle_medias.py"}
@@ -171,7 +188,8 @@ def regles_or():
 # ── 3. contrôles du site ────────────────────────────────────────────────────
 def controles(complet):
     res = []
-    liste = CONTROLES_PY + (CONTROLES_MJS if complet else [])
+    rapides, navigateur = tous_les_controles()
+    liste = rapides + (navigateur if complet else [])
     for c in liste:
         chemin = os.path.join(RACINE, "_outils", c)
         if not os.path.exists(chemin):
@@ -463,7 +481,7 @@ def ecrire(sortie, complet, generateurs):
         etat = "non exécuté" if code is None else ("✅ 0" if code == 0 else "✘ %s" % code)
         L.append("| `%s` | %s | %s | %s |" % (c, etat, ligne.replace("|", "/"), "P1" if c in BLOQUANTS else "P2"))
     if not complet:
-        L.append("| %s | non exécutés (lancer `--complet`) | | |" % ", ".join("`%s`" % c for c in CONTROLES_MJS))
+        L.append("| %s | non exécutés (lancer `--complet`) | | |" % ", ".join("`%s`" % c for c in tous_les_controles()[1]))
     L.append("")
 
     # Générateurs

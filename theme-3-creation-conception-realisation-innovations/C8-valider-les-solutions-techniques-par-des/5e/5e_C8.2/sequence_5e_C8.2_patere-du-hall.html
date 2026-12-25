@@ -221,6 +221,18 @@ details.fiche-activite[open]>summary{margin-bottom:6px}
 section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;border:1px solid var(--border,rgba(127,127,127,.35));background:var(--panel,rgba(127,127,127,.08))}
 .trois-lignes-liste{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
 .trois-lignes-liste li{border-left:3px solid var(--head,#61dafb);padding:2px 0 2px 12px;line-height:1.55}
+
+  /* ── Règle d'or n°303 — un lien se lit ───────────────────────────
+     À l'écran ET sur le papier, cliqué ou non. La couleur d'écran est vérifiée
+     contre le fond réel de CETTE page, celle du papier contre le blanc.
+     `a:visited` est écrit parce qu'il ne se MESURE pas : les navigateurs
+     refusent de révéler l'état visité. Sans cette ligne, le lien redevient
+     violet après le premier clic — illisible sur fond sombre. */
+  a,a:where(:visited){color:var(--hl)}
+  @media print{
+    a,a:visited{color:#00309e!important}
+    a.btn,a.button,a.bouton{color:#00309e!important;background:#fff!important;border:1px solid #00309e!important}
+  }
 </style>
 <!-- fiche-papier v1 : début — la séquence imprimée en fiche d'élève ; source unique : _outils/impression_papier/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
@@ -642,6 +654,8 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
   /* un document à lire (synthèse, lexique) : sa question et sa barre d'outils se lisent au premier écran, puis s'effacent */
   body.ms.ms-suite .ms-entete{display:none!important}
   body.ms h1{font-size:1.05rem!important;margin:6px auto 6px!important}
+  /* une page qui colle son propre bandeau en haut le laisse filer : la barre de la mission le recouvrait (24/12/2026) */
+  body.ms header{position:static!important}
   /* le bouton d'entrée ne sert plus une fois entré (sans le cadre « Ma progression », il restait au-dessus de la barre) */
   body.ms .ms-invite{display:none!important}
   /* la navigation du site tient sur une ligne qui défile de côté : à cinq liens (les ateliers), elle prenait trois
@@ -1202,7 +1216,7 @@ function activite(A, E){
   E.push({ t:"depart", titre:nom, n:tete.concat(ress, consigne) });
   /* sur un écran de question, la ressource ne repose pas une question déjà posée ailleurs (une question à la fois,
      règle d'or n°335) : un bloc de la ressource qui porte un champ de réponse reste sur l'écran de départ */
-  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.hasAttribute("data-schema-pour"); });      // un document désigné pour certaines questions ne va qu'à elles
+  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.matches("[data-schema-pour],.roles"); });      // un document désigné pour certaines questions ne va qu'à elles ; « 👥 seul ou à plusieurs » se lit au départ, pas au-dessus de chaque question (24/12/2026)
   var ressBtn = null;
   if (ressQ.length){ ressBtn = el("button", "ms-ressbtn ms-seul"); ressBtn.type = "button"; ressBtn.setAttribute("data-ms", "ress"); A.insertBefore(ressBtn, ress[0].parentNode === A ? ress[0] : kids[i]); }
   var J = 0, figs = [], ressFig = ressQ.some(visuel);
@@ -1523,8 +1537,11 @@ function placer(){
 function caler(){
   if (!tete) return; var n = $("#navharm"), h = 44;
   if (n){ var s = getComputedStyle(n); h = (s.display !== "none" && (s.position === "sticky" || s.position === "fixed")) ? Math.round(n.getBoundingClientRect().height + (parseFloat(s.top) || 0)) : 0; }
-  tete.style.top = Math.abs(h - 44) > 4 ? h + "px" : "";
+  tete.style.top = Math.abs(h - 44) > 4 ? h + "px" : ""; degager();
 }
+/* Tout défilement vers un élément (un lien, la touche Tab, le navigateur) s'arrête sous la barre de la mission, à sa hauteur du
+   moment : 100 px à l'ordinateur, jusqu'à 265 au téléphone. La marge fixe de la page (64 px) laissait le titre dessous (24/12/2026). */
+function degager(){ D.documentElement.style.scrollPaddingTop = actif && tete ? ((tete.style.top ? parseFloat(tete.style.top) : 44) + tete.offsetHeight + 10) + "px" : ""; }
 function voirRevenir(){ if (!revenir) return; var v = !actif && horsVue; if (v && !place) placer(); revenir.classList.toggle("voir", v); }
 /* ═══ Figer les animations (WCAG 2.2.2 ; veille du 16/11/2026) : une boucle sans fin (un flux, un moteur qui tourne,
        un buzzer) s'arrête d'un bouton, en mission (⏸ dans la barre) comme en page complète (à côté du bouton de la
@@ -1777,7 +1794,7 @@ function montrer(haut){
   /* TP à phases : un écran fait des cartes rattachées (hors de la phase) ne montre pas la phase vide autour */
   if (G.phases) panneau.classList.toggle("ms-cache", !s.n.some(function(n){ return panneau.contains(n); }));          // passé le premier écran, la question de la page et sa barre d'outils attendent
   M.loin[panneau.id] = Math.max(M.loin[panneau.id] || 0, k); (M.vus[panneau.id] = M.vus[panneau.id] || {})[k] = 1;
-  barre(); M.k[panneau.id] = k; ecrire(); niveaux();
+  barre(); degager(); M.k[panneau.id] = k; ecrire(); niveaux();
   /* l'écran qui ouvre la séquence commence par son ouverture dépliée — « 🎯 Avant de commencer : trois choses à lire »
      (n°337), la situation, la problématique — et non par la tête de la mission, plus bas : l'élève lit avant de faire
      (17/11/2026 ; avant, ce premier écran défilait de 3 000 à 5 500 px au-delà de l'ouverture). Repliée (« 📖 Rappel »,
@@ -1999,7 +2016,7 @@ function sortir(){
   if (G.phases) $$(G.panneau).forEach(function(P){ P.classList.remove("ms-cache"); });
   $$(".ms-dessin-seul", D).forEach(function(n){ n.classList.remove("ms-dessin-seul"); n.removeAttribute("inert"); });
   $$(".ms-tait", D).forEach(function(n){ n.classList.remove("ms-tait"); });
-  actif = false; M.on = false; ecrire(); D.body.classList.remove("ms"); D.body.classList.remove("ms-suite"); voirRevenir();
+  actif = false; M.on = false; ecrire(); D.body.classList.remove("ms"); D.body.classList.remove("ms-suite"); voirRevenir(); degager();
   niveaux();
   var ouv = $("#ouverture"); if (ouv) ouv.classList.remove("ms-cache");
   bMission.focus({ preventScroll:true }); bMission.scrollIntoView({ block:"center" });
@@ -2101,6 +2118,7 @@ function init(){
     if (!actif || !ev.target.closest) return;
     var a = ev.target.closest('a[href^="#"]'); if (!a || a.getAttribute("href").length < 2) return;
     var but = null; try { but = D.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); } catch (e) {}
+    if (but && location.hash === a.getAttribute("href") && but.closest(G.panneau) && but.closest(G.panneau) !== panneau){ ev.preventDefault(); versAncre(location.hash.slice(1)); return; }   // le même lien une deuxième fois : l'adresse ne change pas, le navigateur ne dit rien
     if (!but || !panneau || !panneau.contains(but) || but.getClientRects().length) return;
     for (var j = 0; j < ecrans.length; j++){
       if (ecrans[j].n.some(function(n){ return n === but || (n.contains && n.contains(but)) || (but.contains && but.contains(n)); })){ ev.preventDefault(); aller(j); try { but.scrollIntoView({ block:"start" }); } catch (e) {} return; }
@@ -2113,16 +2131,37 @@ function init(){
      documents à lire (la séquence renvoie au lexique par « #seance-s2 », 26/11/2026) ; depuis le 04/12/2026 pour toute
      page : le TP de 4e renvoie au TP de 5e par « tp_5e_de_onshape.html#palier-2 », et l'élève qui avait déjà ouvert ce TP
      retrouvait son écran 1 (audit externe du 01/12/2026). L'ancre d'une séance entière (le panneau lui-même, ou ce qui
-     le contient) ne déplace rien : la séance garde l'écran où l'élève s'était arrêté. */
+     le contient) ne déplace rien : la séance garde l'écran où l'élève s'était arrêté.
+     24/12/2026 (relevé de Sentinelle) : l'ancre peut être dans une AUTRE séance, ou une autre phase d'un TP. On l'ouvre
+     d'abord. Avant, la page ouvrait la séance un instant plus tard, et le mode y montrait l'écran 1 ; la phase d'un TP
+     restait fermée, en mission comme en page complète. */
+  function cible(nom){ try { return D.getElementById(decodeURIComponent(nom)); } catch (e) { return null; } }
+  function ouvrirPour(but){          // ouvre le panneau qui porte l'ancre ; vrai s'il a fallu en changer
+    var P = but.closest(G.panneau); if (!P) return false;
+    var change = P !== panneauActif();
+    if (change){ if (!actif && !G.onglet) return false; ouvrir(P.id); if (P !== panneauActif()) return false; }
+    if (actif && panneau !== P){ synchroniser(); change = true; }
+    return change;
+  }
   var versAncre = function(nom){
-    var but = null; try { but = D.getElementById(decodeURIComponent(nom)); } catch (e) {}
-    if (!actif || !but || !panneau || but === panneau || !panneau.contains(but)) return;
-    if (!G.lecture && but.getClientRects().length) return;          // déjà à l'écran (un lien « Aller au contenu ») : le navigateur y mène seul
+    var but = cible(nom); if (!actif || !but) return;
+    /* l'ancre est hors des séances (un film de la situation, l'ouverture) : le premier écran vient de remonter la page, on y revient */
+    if (!but.closest(G.panneau)){ if (but.getClientRects().length) but.scrollIntoView({ block:"start" }); return; }
+    var change = ouvrirPour(but);
+    if (!panneau || but === panneau || !panneau.contains(but)) return;
+    if (!G.lecture && !change && but.getClientRects().length) return;          // déjà à l'écran (un lien « Aller au contenu ») : le navigateur y mène seul
     for (var j = 0; j < ecrans.length; j++) if (ecrans[j].n.some(function(n){ return n === but || (n.contains && n.contains(but)) || (!G.lecture && but.contains(n)); })){
-      aller(j); try { but.scrollIntoView({ block:"start" }); window.scrollBy(0, -((parseFloat(tete.style.top) || 44) + tete.offsetHeight + 10)); } catch (e) {} return; }
+      aller(j); try { but.scrollIntoView({ block:"start" }); } catch (e) {} return; }
   };
+  /* page complète : une séquence ouvre elle-même la séance de l'ancre ; si rien ne l'a fait, on ouvre le panneau */
+  function secours(){
+    var but = location.hash.length > 1 ? cible(location.hash.slice(1)) : null;
+    if (actif || !but || but.getClientRects().length || !ouvrirPour(but)) return;
+    setTimeout(function(){ but.scrollIntoView({ block:"start" }); }, 60);
+  }
   if (location.hash.length > 1) versAncre(location.hash.slice(1));
-  window.addEventListener("hashchange", function(){ if (location.hash.length > 1) versAncre(location.hash.slice(1)); });
+  window.addEventListener("load", function(){ setTimeout(secours, 150); });
+  window.addEventListener("hashchange", function(){ if (location.hash.length > 1) versAncre(location.hash.slice(1)); setTimeout(secours, 150); });
 }
 if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); else init();
 })();
@@ -2530,7 +2569,7 @@ body.ms details.epingle{display:none!important}
 .voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
 .voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 .voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
-.voix-lent{background:transparent;font-size:.85em}
+.voix-lent{background:transparent;color:inherit;font-size:.85em}   /* sans fond, il prend l'encre de la page : claire ou foncée */
 .voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
 .vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media print{.voix-consigne,.voix-lent{display:none!important}}
@@ -2603,6 +2642,7 @@ body.ms details.epingle{display:none!important}
 .demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
 .demo-pq,.methode-pq{color:var(--dm-d)}
 .demo-pq b,.methode-pq b{color:inherit}
+.demo a:where(:not(.dm-cadre):not(.btn)),.methode a:where(:not(.dm-cadre):not(.btn)){color:var(--dm-h)}   /* le bloc peint son fond, il peint donc aussi ses liens (n°303) */
 .demo p.demo-temps{margin:14px 0 6px;padding:0 0 3px;border-bottom:1px solid var(--dm-b);font-weight:700;color:var(--dm-h)}
 .demo-temps span{font-weight:400;font-size:.9em;color:var(--dm-d);margin-left:.4em}
 .demo p.demo-res{width:fit-content;max-width:78%;margin:10px 0 8px auto;padding:10px 16px;border-radius:8px;border:3px double var(--dm-o);font-weight:700;text-align:left}   /* le résultat : encadré, à droite, comme sur une copie de maths */
@@ -2632,7 +2672,7 @@ body.ms details.epingle{display:none!important}
   .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
   .avec-image>.dm-fig{margin-top:0}
 }
-@media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+@media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}.demo a:where(:not(.btn)),.methode a:where(:not(.btn)){color:#00309e!important}}
 </style>
 <!-- relief v3 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
 <style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,#050f24) !important;background: var(--text,#e4eaf5) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,#0a1b3d);color: var(--text,#e4eaf5);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,#173666);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
@@ -3128,7 +3168,7 @@ body.ms details.epingle{display:none!important}
   <figure class="situation-photo">
     <img src="Images/synthese_patere_hall.png" width="1536" height="1024" loading="lazy"
          alt="Une rangée de patères en métal vissées au mur d'un hall de collège ; un sac à dos mouillé pend à l'une d'elles.">
-    <figcaption>Les patères du hall, avec un sac mouillé de l'averse de midi. Trois ont plié cette semaine. <br><i>Image générée par IA (Canva).</i></figcaption>
+    <figcaption>Les patères du hall, avec un sac mouillé de l'averse de midi. Trois ont plié cette semaine. <br><i>Histoire inventée pour l'exercice. Image générée par IA (Canva).</i></figcaption>
   </figure>
 </section>
 

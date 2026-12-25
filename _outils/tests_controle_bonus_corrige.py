@@ -83,6 +83,25 @@ def main():
     cas("des défis en liste, avec un corrigé d'ensemble : conforme", codes(page(liste + corr("📖 Corrigé du Bonus"))) == [])
     boite = '<p>Défi : le store.</p><div id="bonusCorrection" class="correction-box" hidden><p>La correction complète.</p></div>'
     cas("un bloc de correction que la vérification découvre (class=\"correction-box\") compte", codes(page(boite)) == [])
+    boite_numerotee = ('<p>Défi : le store.</p><div class="correction-box" hidden><p>La correction.</p><div><p><b>1.</b> Le vent.</p></div>'
+                       '<p><b>2.</b> La lumière.</p></div>')
+    cas("les étapes numérotées d'un bloc de correction ne sont pas des défis (24/12/2026)",
+        [n for n, _ in c.lire(boite_numerotee)[0]] == ["Défi"] and codes(page(boite_numerotee)) == [])
+    predit = '<!-- ep:ep-x : début --><div><p><b>1.</b> Prévois.</p><p><b>2.</b> Essaie.</p></div><!-- ep:ep-x : fin -->'
+    cas("un essai prédit posé dans le Bonus n'ajoute pas de défi par étape", codes(page(boite + predit)) == [])
+    nomme = predit.replace("<div>", "<div><h3>🤖 Défi robot — la pince qui écrase.</h3>")
+    cas("un essai prédit qui se nomme « Défi robot » compte pour un défi, avec sa correction",
+        [n for n, _ in c.lire(D1 + corr("✅ Corrigé du défi carte") + nomme)[0]] == ["Défi carte", "Défi robot — la pince qui écrase"]
+        and codes(page(D1 + corr("✅ Corrigé du défi carte") + nomme, "🎁 Les 2 défis du Bonus — ouvre-les quand tu as fini")) == [])
+    replie = ('<details class="aide"><summary>🔎 Défi détective — un essai vert suffit-il ?</summary><p>Lis.</p>'
+              + corr("Vérifier ma conclusion") + "</details>")
+    cas("un défi replié sous son propre titre compte, avec le corrigé qu'il contient : trois défis, conforme",
+        len(c.lire(replie + D2 + corr("✅ Corrigé du défi mesure") + D3 + corr("✅ Corrigé du défi Filius"))[0]) == 3
+        and codes(page(replie + D2 + corr("✅ Corrigé du défi mesure") + D3 + corr("✅ Corrigé du défi Filius"),
+                       "🎁 Les 3 défis du Bonus — ouvre-les quand tu as fini")) == [])
+    nu = '<details class="aide"><summary>🌍 Micro-défi — même silence</summary><p>Lis.</p></details>'
+    j = c.juger(page(nu + D2 + corr("✅ Corrigé du défi mesure")))
+    cas("un défi replié sans corrigé : B2, et il est nommé", [k for k, _ in j] == ["B2"] and "Défi" in j[0][1])
     prof = ('<html><body><details class="prof"><summary>🎁 Bonus (facultatif — hors parcours obligatoire) : ArduBlock</summary>'
             "<p>Pour le professeur.</p></details><section><h2>Bilan</h2></section></body></html>")
     cas("un titre de Bonus repris dans un aparté du professeur n'est pas le Bonus de l'élève", c.juger(prof) is None)

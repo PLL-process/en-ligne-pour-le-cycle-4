@@ -133,3 +133,11 @@ Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur 
   bancs du lot ; essai au doigt.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 24/12/2026 (nuit) — Les quatre formes à côté de chaque question (n°331)
+
+- **Activité 2** : cinq questions sur l'algorigramme n'avaient rien à montrer. « Les quatre formes » les accompagne, avec la consigne de garder sa feuille sous les yeux. Le dessin de référence reste dans la correction : on conçoit d'abord.
+- **Mode mission** : « 👥 Seul ou à plusieurs » se lit au départ, plus au-dessus de six questions. À 1 280 × 720, on ne voyait que l'énoncé, tout en bas ; on voit maintenant la question et trois réponses et demie.
+- `tests_3e_C6.2.py` 27 / 27 ; n°311 34 / 34 ; DNB 54 / 54. Quatre pages A4, comme avant (la figure s'imprime à 6 cm).
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran, une classe.

@@ -392,3 +392,13 @@ Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur 
   bancs du lot ; essai au doigt.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 24/12/2026 (nuit) — La page entière et ses quatre pages disent la même chose
+
+- **La page entière** reçoit ce que seule la page 3 avait : les gestes dans Vittascience pour le palier 4 (captures, « Tu dois voir », « Pourquoi »), avec la mention « Internet, sinon le banc de la page », et le programme attendu dans la correction. Une seule donnée : `demonstrations_3e_C9.2.json`.
+- **Les quatre pages**, régénérées : mots en relief et leurs définitions, reprise au début de la séance (n°369), numéro d'exercice juste, retour sur les nombres à jour.
+- **Le générateur** pose aussi la feuille des démonstrations et le bloc des reliefs. Une correction de script qui ne trouve plus sa ligne l'arrête : `simSetVent` avait changé de forme le 22/12, et la page 1 aurait levé une erreur.
+- `tests_3e_C9.2-C8.3.mjs` 175 / 175 ; n°311 34 / 34 ; lecture de l'algorigramme 112 ; mini-labo 377 ; pont en H 37 / 37. Deux bancs lisaient aussi le QCM et s'arrêtaient : corrigés, association 248, ergonomie 320. Relancé deux fois, le générateur écrit les mêmes pages.
+- Papier : 37 pages A4 pour les quatre, comme avant ; la page entière, 7.
+
+Non exécuté : Vittascience en ligne, un vrai téléphone, Safari, un lecteur d'écran, une classe.

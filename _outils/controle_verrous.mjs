@@ -96,13 +96,21 @@ function pages(dossier, acc = []) {
   return acc;
 }
 
-/** Une valeur qui vaut « j'ai observé quelque chose », par opposition à un casier vide. */
+/** Une valeur qui vaut « j'ai observé quelque chose », par opposition à un casier vide. Un casier qui n'en contient que des
+ *  vides est vide aussi (24/12/2026) : `{"modes":{},"reprise":0}` attend encore son premier geste. */
 function estUneObservation(v) {
   if (v === null || v === undefined || v === false) return false;
-  if (Array.isArray(v)) return v.length > 0;
-  if (typeof v === 'object') return Object.keys(v).length > 0;
+  if (Array.isArray(v)) return v.some(estUneObservation) || (v.length > 0 && v.some((x) => typeof x !== 'object'));
+  if (typeof v === 'object') return Object.values(v).some(estUneObservation);
   return Boolean(v);
 }
+
+/** Dans un sac de clés, les valeurs de DÉPART : posées par la page elle-même, elles ne disent rien d'un geste. Déclarées une
+ *  par une, clé et valeur, avec leur raison : toute autre valeur de la même clé reste un verrou ouvert. */
+const DE_DEPART = {
+  '__exp.preuve45v2=true': 'la version de la preuve enregistrée (5e_C6.1) : elle efface une ancienne preuve, elle n\'en donne pas',
+  '__sim.phase="constat"': 'la première étape du dépannage (3e_C5.1) : rien n\'est encore mesuré',
+};
 
 const muet = process.argv.includes('--muet');
 
@@ -163,7 +171,7 @@ for (const f of liste) {
     const cles = Object.keys(etat);
     if (!cles.length) { sansVerrou++; }
     else {
-      const ouverts = Object.entries(etat).filter(([, v]) => estUneObservation(v));
+      const ouverts = Object.entries(etat).filter(([k, v]) => estUneObservation(v) && !DE_DEPART[`${k}=${JSON.stringify(v)}`]);
       if (ouverts.length === 0) casiers += cles.length;
       else ecarts.push({ f: path.relative(DEPOT, f), ouverts });
     }
@@ -185,7 +193,7 @@ if (!muet) {
   console.log(`${liste.length} page(s) à verrous ouvertes dans un contexte neuf · `
     + `${sansVerrou} sans aucun état window.__… · ${casiers} casier(s) vide(s) déclaré(s) d'avance`);
   console.log('     Écartés par déclaration : '
-    + Object.entries(PAS_DES_OBSERVATIONS).map(([k, r]) => `${k} (${r})`).join(' · '));
+    + Object.entries({ ...PAS_DES_OBSERVATIONS, ...DE_DEPART }).map(([k, r]) => `${k} (${r})`).join(' · '));
   console.log('     NON LU : ce qu\'une page fait APRÈS le chargement — qu\'un verrou s\'ouvre\n'
     + '     au bon geste relève de la suite de tests du lot.');
 }

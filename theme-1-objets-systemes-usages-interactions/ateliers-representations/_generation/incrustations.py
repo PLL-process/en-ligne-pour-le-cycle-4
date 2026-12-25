@@ -35,7 +35,7 @@ import moteur  # noqa: E402
 DEPOT = moteur.DEPOT
 sys.path.insert(0, str(DEPOT / "_outils"))
 import aerer_corrections  # noqa: E402
-from couches_posees import REPONSES, VOIX, a_reposer  # noqa: E402  (la voix, les réponses, les reliefs : posés après coup)
+from couches_posees import a_reposer, nu  # noqa: E402  (la voix, les réponses, les reliefs : posés après coup)
 
 
 def _aerer(contenu):
@@ -220,23 +220,6 @@ def garder_infobulles(ancien, neuf):
             if balise and not deja:
                 neuf = neuf[:a] + balise + neuf[b:]
     return neuf
-
-
-_RELIEF = re.compile(r'<span\b[^>]*\bdata-relief="[^>]*>(.*?)</span>', re.S)
-_GRAS = re.compile(r"</?(?:b|strong)\b[^>]*>")
-_SIGLE = re.compile(r'<abbr class="sigle"[^>]*>(.*?)</abbr>', re.S)
-_QCM = re.compile(r"\s*\(questionnaires? à choix multiples\)")      # le seul sigle qu'`infobuller` écrit en clair
-
-
-def nu(bloc):
-    """Le bloc tel que sa source l'écrit : sans la voix, les réponses justifiées, le relief ni les sigles expliqués, sans le
-    gras — depuis les mots en relief (n°398), le gras du fil du texte se règle dans la page. Les repères de la réserve
-    d'étiquettes, posés sur la page entière (`build.avec_schema`), et les blancs ne comptent pas non plus."""
-    bloc = REPONSES.sub("", VOIX.sub("", bloc))
-    bloc = _RELIEF.sub(r"\1", bloc)
-    for repere in (" data-relief-cache", " data-reserve-cdc", " data-reserve-bac-menu"):
-        bloc = bloc.replace(repere, "")
-    return re.sub(r"\s+", " ", _QCM.sub("", _SIGLE.sub(r"\1", _GRAS.sub("", bloc))))
 
 
 PERDU = []        # rempli par poser() : (identifiant de l'incrustation, [ce qu'il faut reposer])

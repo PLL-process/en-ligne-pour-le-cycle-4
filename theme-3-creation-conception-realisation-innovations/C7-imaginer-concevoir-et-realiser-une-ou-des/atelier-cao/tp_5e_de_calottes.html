@@ -718,6 +718,8 @@
   /* un document à lire (synthèse, lexique) : sa question et sa barre d'outils se lisent au premier écran, puis s'effacent */
   body.ms.ms-suite .ms-entete{display:none!important}
   body.ms h1{font-size:1.05rem!important;margin:6px auto 6px!important}
+  /* une page qui colle son propre bandeau en haut le laisse filer : la barre de la mission le recouvrait (24/12/2026) */
+  body.ms header{position:static!important}
   /* le bouton d'entrée ne sert plus une fois entré (sans le cadre « Ma progression », il restait au-dessus de la barre) */
   body.ms .ms-invite{display:none!important}
   /* la navigation du site tient sur une ligne qui défile de côté : à cinq liens (les ateliers), elle prenait trois
@@ -1278,7 +1280,7 @@ function activite(A, E){
   E.push({ t:"depart", titre:nom, n:tete.concat(ress, consigne) });
   /* sur un écran de question, la ressource ne repose pas une question déjà posée ailleurs (une question à la fois,
      règle d'or n°335) : un bloc de la ressource qui porte un champ de réponse reste sur l'écran de départ */
-  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.hasAttribute("data-schema-pour"); });      // un document désigné pour certaines questions ne va qu'à elles
+  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.matches("[data-schema-pour],.roles"); });      // un document désigné pour certaines questions ne va qu'à elles ; « 👥 seul ou à plusieurs » se lit au départ, pas au-dessus de chaque question (24/12/2026)
   var ressBtn = null;
   if (ressQ.length){ ressBtn = el("button", "ms-ressbtn ms-seul"); ressBtn.type = "button"; ressBtn.setAttribute("data-ms", "ress"); A.insertBefore(ressBtn, ress[0].parentNode === A ? ress[0] : kids[i]); }
   var J = 0, figs = [], ressFig = ressQ.some(visuel);
@@ -1599,8 +1601,11 @@ function placer(){
 function caler(){
   if (!tete) return; var n = $("#navharm"), h = 44;
   if (n){ var s = getComputedStyle(n); h = (s.display !== "none" && (s.position === "sticky" || s.position === "fixed")) ? Math.round(n.getBoundingClientRect().height + (parseFloat(s.top) || 0)) : 0; }
-  tete.style.top = Math.abs(h - 44) > 4 ? h + "px" : "";
+  tete.style.top = Math.abs(h - 44) > 4 ? h + "px" : ""; degager();
 }
+/* Tout défilement vers un élément (un lien, la touche Tab, le navigateur) s'arrête sous la barre de la mission, à sa hauteur du
+   moment : 100 px à l'ordinateur, jusqu'à 265 au téléphone. La marge fixe de la page (64 px) laissait le titre dessous (24/12/2026). */
+function degager(){ D.documentElement.style.scrollPaddingTop = actif && tete ? ((tete.style.top ? parseFloat(tete.style.top) : 44) + tete.offsetHeight + 10) + "px" : ""; }
 function voirRevenir(){ if (!revenir) return; var v = !actif && horsVue; if (v && !place) placer(); revenir.classList.toggle("voir", v); }
 /* ═══ Figer les animations (WCAG 2.2.2 ; veille du 16/11/2026) : une boucle sans fin (un flux, un moteur qui tourne,
        un buzzer) s'arrête d'un bouton, en mission (⏸ dans la barre) comme en page complète (à côté du bouton de la
@@ -1853,7 +1858,7 @@ function montrer(haut){
   /* TP à phases : un écran fait des cartes rattachées (hors de la phase) ne montre pas la phase vide autour */
   if (G.phases) panneau.classList.toggle("ms-cache", !s.n.some(function(n){ return panneau.contains(n); }));          // passé le premier écran, la question de la page et sa barre d'outils attendent
   M.loin[panneau.id] = Math.max(M.loin[panneau.id] || 0, k); (M.vus[panneau.id] = M.vus[panneau.id] || {})[k] = 1;
-  barre(); M.k[panneau.id] = k; ecrire(); niveaux();
+  barre(); degager(); M.k[panneau.id] = k; ecrire(); niveaux();
   /* l'écran qui ouvre la séquence commence par son ouverture dépliée — « 🎯 Avant de commencer : trois choses à lire »
      (n°337), la situation, la problématique — et non par la tête de la mission, plus bas : l'élève lit avant de faire
      (17/11/2026 ; avant, ce premier écran défilait de 3 000 à 5 500 px au-delà de l'ouverture). Repliée (« 📖 Rappel »,
@@ -2075,7 +2080,7 @@ function sortir(){
   if (G.phases) $$(G.panneau).forEach(function(P){ P.classList.remove("ms-cache"); });
   $$(".ms-dessin-seul", D).forEach(function(n){ n.classList.remove("ms-dessin-seul"); n.removeAttribute("inert"); });
   $$(".ms-tait", D).forEach(function(n){ n.classList.remove("ms-tait"); });
-  actif = false; M.on = false; ecrire(); D.body.classList.remove("ms"); D.body.classList.remove("ms-suite"); voirRevenir();
+  actif = false; M.on = false; ecrire(); D.body.classList.remove("ms"); D.body.classList.remove("ms-suite"); voirRevenir(); degager();
   niveaux();
   var ouv = $("#ouverture"); if (ouv) ouv.classList.remove("ms-cache");
   bMission.focus({ preventScroll:true }); bMission.scrollIntoView({ block:"center" });
@@ -2177,6 +2182,7 @@ function init(){
     if (!actif || !ev.target.closest) return;
     var a = ev.target.closest('a[href^="#"]'); if (!a || a.getAttribute("href").length < 2) return;
     var but = null; try { but = D.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); } catch (e) {}
+    if (but && location.hash === a.getAttribute("href") && but.closest(G.panneau) && but.closest(G.panneau) !== panneau){ ev.preventDefault(); versAncre(location.hash.slice(1)); return; }   // le même lien une deuxième fois : l'adresse ne change pas, le navigateur ne dit rien
     if (!but || !panneau || !panneau.contains(but) || but.getClientRects().length) return;
     for (var j = 0; j < ecrans.length; j++){
       if (ecrans[j].n.some(function(n){ return n === but || (n.contains && n.contains(but)) || (but.contains && but.contains(n)); })){ ev.preventDefault(); aller(j); try { but.scrollIntoView({ block:"start" }); } catch (e) {} return; }
@@ -2189,16 +2195,37 @@ function init(){
      documents à lire (la séquence renvoie au lexique par « #seance-s2 », 26/11/2026) ; depuis le 04/12/2026 pour toute
      page : le TP de 4e renvoie au TP de 5e par « tp_5e_de_onshape.html#palier-2 », et l'élève qui avait déjà ouvert ce TP
      retrouvait son écran 1 (audit externe du 01/12/2026). L'ancre d'une séance entière (le panneau lui-même, ou ce qui
-     le contient) ne déplace rien : la séance garde l'écran où l'élève s'était arrêté. */
+     le contient) ne déplace rien : la séance garde l'écran où l'élève s'était arrêté.
+     24/12/2026 (relevé de Sentinelle) : l'ancre peut être dans une AUTRE séance, ou une autre phase d'un TP. On l'ouvre
+     d'abord. Avant, la page ouvrait la séance un instant plus tard, et le mode y montrait l'écran 1 ; la phase d'un TP
+     restait fermée, en mission comme en page complète. */
+  function cible(nom){ try { return D.getElementById(decodeURIComponent(nom)); } catch (e) { return null; } }
+  function ouvrirPour(but){          // ouvre le panneau qui porte l'ancre ; vrai s'il a fallu en changer
+    var P = but.closest(G.panneau); if (!P) return false;
+    var change = P !== panneauActif();
+    if (change){ if (!actif && !G.onglet) return false; ouvrir(P.id); if (P !== panneauActif()) return false; }
+    if (actif && panneau !== P){ synchroniser(); change = true; }
+    return change;
+  }
   var versAncre = function(nom){
-    var but = null; try { but = D.getElementById(decodeURIComponent(nom)); } catch (e) {}
-    if (!actif || !but || !panneau || but === panneau || !panneau.contains(but)) return;
-    if (!G.lecture && but.getClientRects().length) return;          // déjà à l'écran (un lien « Aller au contenu ») : le navigateur y mène seul
+    var but = cible(nom); if (!actif || !but) return;
+    /* l'ancre est hors des séances (un film de la situation, l'ouverture) : le premier écran vient de remonter la page, on y revient */
+    if (!but.closest(G.panneau)){ if (but.getClientRects().length) but.scrollIntoView({ block:"start" }); return; }
+    var change = ouvrirPour(but);
+    if (!panneau || but === panneau || !panneau.contains(but)) return;
+    if (!G.lecture && !change && but.getClientRects().length) return;          // déjà à l'écran (un lien « Aller au contenu ») : le navigateur y mène seul
     for (var j = 0; j < ecrans.length; j++) if (ecrans[j].n.some(function(n){ return n === but || (n.contains && n.contains(but)) || (!G.lecture && but.contains(n)); })){
-      aller(j); try { but.scrollIntoView({ block:"start" }); window.scrollBy(0, -((parseFloat(tete.style.top) || 44) + tete.offsetHeight + 10)); } catch (e) {} return; }
+      aller(j); try { but.scrollIntoView({ block:"start" }); } catch (e) {} return; }
   };
+  /* page complète : une séquence ouvre elle-même la séance de l'ancre ; si rien ne l'a fait, on ouvre le panneau */
+  function secours(){
+    var but = location.hash.length > 1 ? cible(location.hash.slice(1)) : null;
+    if (actif || !but || but.getClientRects().length || !ouvrirPour(but)) return;
+    setTimeout(function(){ but.scrollIntoView({ block:"start" }); }, 60);
+  }
   if (location.hash.length > 1) versAncre(location.hash.slice(1));
-  window.addEventListener("hashchange", function(){ if (location.hash.length > 1) versAncre(location.hash.slice(1)); });
+  window.addEventListener("load", function(){ setTimeout(secours, 150); });
+  window.addEventListener("hashchange", function(){ if (location.hash.length > 1) versAncre(location.hash.slice(1)); setTimeout(secours, 150); });
 }
 if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); else init();
 })();
@@ -2217,7 +2244,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 .voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
 .voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 .voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
-.voix-lent{background:transparent;font-size:.85em}
+.voix-lent{background:transparent;color:inherit;font-size:.85em}   /* sans fond, il prend l'encre de la page : claire ou foncée */
 .voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
 .vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media print{.voix-consigne,.voix-lent{display:none!important}}
@@ -2426,7 +2453,7 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
           <text class="t" x="78" y="186">fond plat</text><text class="t" x="222" y="186">fond rond</text>
         </g>
       </g>
-    </svg><p>Le fond et la profondeur s’observent en coupe : à toi de retrouver ces mesures dans Onshape avec les étapes qui suivent.</p></details>
+    </svg><p>De dehors, tu vois le bord du creux, mais pas son fond ni sa profondeur. <br>La coupe les montre, parce qu’elle tranche le dé au milieu du creux. <br>À toi de retrouver ces mesures dans Onshape avec les étapes qui suivent.</p></details>
     <p><b>Le geste de TP reste le même :</b> utilise « Voir en coupe » dans Onshape avec le guide ci-dessous. Cette préparation est disponible sans script ; Onshape exige une connexion Internet.</p>
   </div>
   <input type="hidden" id="ep-de-coupe-memoire" data-ep-memoire>
@@ -2501,10 +2528,10 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
   <details class="correction"><summary>📖 Corrigé du Bonus (à ouvrir APRÈS ton essai)</summary>
     <p><b>1. La bille deux fois plus petite.</b></p>
     <p><b>Le calcul&nbsp;:</b> <br>· bille de Ø10&nbsp;: son rayon vaut <b>5</b> mm (millimètres)&nbsp;; <br>· on garde la même profondeur de creux&nbsp;: <b>1,5</b> mm&nbsp;; <br>· le centre de la bille est donc à 5 − 1,5 = <b>3,5</b> mm au-dessus de la face (au lieu de 8,5).</p>
-    <p><b>La calotte devient plus étroite&nbsp;:</b> environ <b>Ø7,1</b> mm, au lieu de Ø10,5 avec la bille de Ø20. <br>Le point paraît plus petit, et ses bords sont plus raides.</p>
+    <p><b>La calotte devient plus étroite&nbsp;:</b> environ <b>Ø7,1</b> mm, au lieu de Ø10,5 avec la bille de Ø20. <br>Pourquoi&nbsp;: à 1,5 mm de son point le plus bas, une petite bille est moins large qu'une grosse. <br>Le point paraît plus petit, et ses bords sont plus raides.</p>
     <p><b>Pour aller plus loin&nbsp;:</b> la largeur vaut 2 × √(5² − 3,5²) = 2 × √12,75 ≈ 7,14 mm.</p>
     <p><b>Pour vérifier sur le modèle&nbsp;:</b> plan décalé de 3.5, demi-disque de diamètre 10 qu'on fait pivoter en mode Retirer, puis mesure du bord du creux.</p>
-    <p><b>À retenir&nbsp;:</b> avec une petite bille, il faudrait creuser beaucoup plus profond pour garder un point de Ø10 (jusqu'à 5 mm, une demi-bille).</p>
+    <p><b>À retenir&nbsp;:</b> avec une petite bille, il faudrait creuser beaucoup plus profond pour garder un point de Ø10&nbsp;: 5 mm, une demi-bille. <br>Pourquoi&nbsp;: une bille de Ø10 n'atteint cette largeur qu'à son milieu.</p>
     <p><b>2. Améliorer sans abîmer.</b></p>
     <p><b>Un exemple de réponse&nbsp;:</b> la chaise de la salle. <br>La nouvelle a une assise plus confortable, mais on a gardé sa hauteur et la largeur de son piètement. <br>Pourquoi&nbsp;: elle doit passer sous les mêmes tables et s'empiler avec les anciennes.</p>
     <p><b>C'est ce que tu as fait avec ton dé v2&nbsp;:</b> <br>· tu as gardé la taille du cube, la place des 21 points et leur profondeur de 1,5 mm&nbsp;; <br>· seule la forme du creux a changé, et c'est pour cela que tu peux comparer v1 et v2.</p>
@@ -2512,7 +2539,7 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
     <p><b>3. Le doigt et l'écran.</b></p>
     <p><b>Ta réponse est la tienne&nbsp;:</b> elle est juste si tu as fait toucher les deux dés à trois personnes <b>sans rien dire</b>, et si tu as noté leur raison.</p>
     <p><b>Un exemple de réponse&nbsp;:</b> «&nbsp;Deux personnes sur trois préfèrent la v2&nbsp;: le doigt glisse dans le creux sans accrocher d'arête. <br>La troisième préfère la v1&nbsp;: ses points se voient mieux de loin.&nbsp;»</p>
-    <p><b>Ce qu'on ne voyait pas à l'écran&nbsp;: le toucher.</b> <br>L'arête vive du fond plat accroche, et la poussière y reste&nbsp;; la calotte, elle, est douce et se nettoie d'un coup de doigt.</p>
+    <p><b>Ce qu'on ne voyait pas à l'écran&nbsp;: le toucher.</b> <br>Pourquoi&nbsp;: le fond plat a une arête vive, qui accroche, et un coin, où la poussière reste. <br>La calotte n'a pas de coin&nbsp;: elle est douce et se nettoie d'un coup de doigt.</p>
   </details>
 </section>
 <footer>Ressource originale · Thème 3<style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>

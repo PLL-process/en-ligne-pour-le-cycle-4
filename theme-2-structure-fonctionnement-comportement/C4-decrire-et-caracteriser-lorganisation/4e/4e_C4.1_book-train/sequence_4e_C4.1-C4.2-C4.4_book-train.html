@@ -332,6 +332,7 @@ table.comparatif td:first-child{background:#08132c}
 .rail-nav button[aria-selected="true"] .quai{background:var(--wagon);border-color:var(--hl)}
 .rail-nav .wagonnet{box-shadow:inset 0 -5px 0 var(--wagon-fonce),0 0 12px rgba(97,218,251,.25)}
 .bloc-entrainement{background:linear-gradient(90deg,#1d4e89,#2966b1);border:1px solid var(--border)}
+@media screen{.bloc-entrainement h2{color:#fff!important}#synthese-eleve-bilan a{color:#fff}}
 a.btn-qcm{background:var(--wagon);color:#08132c;font-weight:800}
 a.btn-qcm:hover{background:#ffa4ad}
 .bloc-bonus{background:rgba(255,180,84,.05);border-color:var(--laiton)}
@@ -917,6 +918,8 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
   /* un document à lire (synthèse, lexique) : sa question et sa barre d'outils se lisent au premier écran, puis s'effacent */
   body.ms.ms-suite .ms-entete{display:none!important}
   body.ms h1{font-size:1.05rem!important;margin:6px auto 6px!important}
+  /* une page qui colle son propre bandeau en haut le laisse filer : la barre de la mission le recouvrait (24/12/2026) */
+  body.ms header{position:static!important}
   /* le bouton d'entrée ne sert plus une fois entré (sans le cadre « Ma progression », il restait au-dessus de la barre) */
   body.ms .ms-invite{display:none!important}
   /* la navigation du site tient sur une ligne qui défile de côté : à cinq liens (les ateliers), elle prenait trois
@@ -1477,7 +1480,7 @@ function activite(A, E){
   E.push({ t:"depart", titre:nom, n:tete.concat(ress, consigne) });
   /* sur un écran de question, la ressource ne repose pas une question déjà posée ailleurs (une question à la fois,
      règle d'or n°335) : un bloc de la ressource qui porte un champ de réponse reste sur l'écran de départ */
-  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.hasAttribute("data-schema-pour"); });      // un document désigné pour certaines questions ne va qu'à elles
+  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.matches("[data-schema-pour],.roles"); });      // un document désigné pour certaines questions ne va qu'à elles ; « 👥 seul ou à plusieurs » se lit au départ, pas au-dessus de chaque question (24/12/2026)
   var ressBtn = null;
   if (ressQ.length){ ressBtn = el("button", "ms-ressbtn ms-seul"); ressBtn.type = "button"; ressBtn.setAttribute("data-ms", "ress"); A.insertBefore(ressBtn, ress[0].parentNode === A ? ress[0] : kids[i]); }
   var J = 0, figs = [], ressFig = ressQ.some(visuel);
@@ -1798,8 +1801,11 @@ function placer(){
 function caler(){
   if (!tete) return; var n = $("#navharm"), h = 44;
   if (n){ var s = getComputedStyle(n); h = (s.display !== "none" && (s.position === "sticky" || s.position === "fixed")) ? Math.round(n.getBoundingClientRect().height + (parseFloat(s.top) || 0)) : 0; }
-  tete.style.top = Math.abs(h - 44) > 4 ? h + "px" : "";
+  tete.style.top = Math.abs(h - 44) > 4 ? h + "px" : ""; degager();
 }
+/* Tout défilement vers un élément (un lien, la touche Tab, le navigateur) s'arrête sous la barre de la mission, à sa hauteur du
+   moment : 100 px à l'ordinateur, jusqu'à 265 au téléphone. La marge fixe de la page (64 px) laissait le titre dessous (24/12/2026). */
+function degager(){ D.documentElement.style.scrollPaddingTop = actif && tete ? ((tete.style.top ? parseFloat(tete.style.top) : 44) + tete.offsetHeight + 10) + "px" : ""; }
 function voirRevenir(){ if (!revenir) return; var v = !actif && horsVue; if (v && !place) placer(); revenir.classList.toggle("voir", v); }
 /* ═══ Figer les animations (WCAG 2.2.2 ; veille du 16/11/2026) : une boucle sans fin (un flux, un moteur qui tourne,
        un buzzer) s'arrête d'un bouton, en mission (⏸ dans la barre) comme en page complète (à côté du bouton de la
@@ -2052,7 +2058,7 @@ function montrer(haut){
   /* TP à phases : un écran fait des cartes rattachées (hors de la phase) ne montre pas la phase vide autour */
   if (G.phases) panneau.classList.toggle("ms-cache", !s.n.some(function(n){ return panneau.contains(n); }));          // passé le premier écran, la question de la page et sa barre d'outils attendent
   M.loin[panneau.id] = Math.max(M.loin[panneau.id] || 0, k); (M.vus[panneau.id] = M.vus[panneau.id] || {})[k] = 1;
-  barre(); M.k[panneau.id] = k; ecrire(); niveaux();
+  barre(); degager(); M.k[panneau.id] = k; ecrire(); niveaux();
   /* l'écran qui ouvre la séquence commence par son ouverture dépliée — « 🎯 Avant de commencer : trois choses à lire »
      (n°337), la situation, la problématique — et non par la tête de la mission, plus bas : l'élève lit avant de faire
      (17/11/2026 ; avant, ce premier écran défilait de 3 000 à 5 500 px au-delà de l'ouverture). Repliée (« 📖 Rappel »,
@@ -2274,7 +2280,7 @@ function sortir(){
   if (G.phases) $$(G.panneau).forEach(function(P){ P.classList.remove("ms-cache"); });
   $$(".ms-dessin-seul", D).forEach(function(n){ n.classList.remove("ms-dessin-seul"); n.removeAttribute("inert"); });
   $$(".ms-tait", D).forEach(function(n){ n.classList.remove("ms-tait"); });
-  actif = false; M.on = false; ecrire(); D.body.classList.remove("ms"); D.body.classList.remove("ms-suite"); voirRevenir();
+  actif = false; M.on = false; ecrire(); D.body.classList.remove("ms"); D.body.classList.remove("ms-suite"); voirRevenir(); degager();
   niveaux();
   var ouv = $("#ouverture"); if (ouv) ouv.classList.remove("ms-cache");
   bMission.focus({ preventScroll:true }); bMission.scrollIntoView({ block:"center" });
@@ -2376,6 +2382,7 @@ function init(){
     if (!actif || !ev.target.closest) return;
     var a = ev.target.closest('a[href^="#"]'); if (!a || a.getAttribute("href").length < 2) return;
     var but = null; try { but = D.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); } catch (e) {}
+    if (but && location.hash === a.getAttribute("href") && but.closest(G.panneau) && but.closest(G.panneau) !== panneau){ ev.preventDefault(); versAncre(location.hash.slice(1)); return; }   // le même lien une deuxième fois : l'adresse ne change pas, le navigateur ne dit rien
     if (!but || !panneau || !panneau.contains(but) || but.getClientRects().length) return;
     for (var j = 0; j < ecrans.length; j++){
       if (ecrans[j].n.some(function(n){ return n === but || (n.contains && n.contains(but)) || (but.contains && but.contains(n)); })){ ev.preventDefault(); aller(j); try { but.scrollIntoView({ block:"start" }); } catch (e) {} return; }
@@ -2388,16 +2395,37 @@ function init(){
      documents à lire (la séquence renvoie au lexique par « #seance-s2 », 26/11/2026) ; depuis le 04/12/2026 pour toute
      page : le TP de 4e renvoie au TP de 5e par « tp_5e_de_onshape.html#palier-2 », et l'élève qui avait déjà ouvert ce TP
      retrouvait son écran 1 (audit externe du 01/12/2026). L'ancre d'une séance entière (le panneau lui-même, ou ce qui
-     le contient) ne déplace rien : la séance garde l'écran où l'élève s'était arrêté. */
+     le contient) ne déplace rien : la séance garde l'écran où l'élève s'était arrêté.
+     24/12/2026 (relevé de Sentinelle) : l'ancre peut être dans une AUTRE séance, ou une autre phase d'un TP. On l'ouvre
+     d'abord. Avant, la page ouvrait la séance un instant plus tard, et le mode y montrait l'écran 1 ; la phase d'un TP
+     restait fermée, en mission comme en page complète. */
+  function cible(nom){ try { return D.getElementById(decodeURIComponent(nom)); } catch (e) { return null; } }
+  function ouvrirPour(but){          // ouvre le panneau qui porte l'ancre ; vrai s'il a fallu en changer
+    var P = but.closest(G.panneau); if (!P) return false;
+    var change = P !== panneauActif();
+    if (change){ if (!actif && !G.onglet) return false; ouvrir(P.id); if (P !== panneauActif()) return false; }
+    if (actif && panneau !== P){ synchroniser(); change = true; }
+    return change;
+  }
   var versAncre = function(nom){
-    var but = null; try { but = D.getElementById(decodeURIComponent(nom)); } catch (e) {}
-    if (!actif || !but || !panneau || but === panneau || !panneau.contains(but)) return;
-    if (!G.lecture && but.getClientRects().length) return;          // déjà à l'écran (un lien « Aller au contenu ») : le navigateur y mène seul
+    var but = cible(nom); if (!actif || !but) return;
+    /* l'ancre est hors des séances (un film de la situation, l'ouverture) : le premier écran vient de remonter la page, on y revient */
+    if (!but.closest(G.panneau)){ if (but.getClientRects().length) but.scrollIntoView({ block:"start" }); return; }
+    var change = ouvrirPour(but);
+    if (!panneau || but === panneau || !panneau.contains(but)) return;
+    if (!G.lecture && !change && but.getClientRects().length) return;          // déjà à l'écran (un lien « Aller au contenu ») : le navigateur y mène seul
     for (var j = 0; j < ecrans.length; j++) if (ecrans[j].n.some(function(n){ return n === but || (n.contains && n.contains(but)) || (!G.lecture && but.contains(n)); })){
-      aller(j); try { but.scrollIntoView({ block:"start" }); window.scrollBy(0, -((parseFloat(tete.style.top) || 44) + tete.offsetHeight + 10)); } catch (e) {} return; }
+      aller(j); try { but.scrollIntoView({ block:"start" }); } catch (e) {} return; }
   };
+  /* page complète : une séquence ouvre elle-même la séance de l'ancre ; si rien ne l'a fait, on ouvre le panneau */
+  function secours(){
+    var but = location.hash.length > 1 ? cible(location.hash.slice(1)) : null;
+    if (actif || !but || but.getClientRects().length || !ouvrirPour(but)) return;
+    setTimeout(function(){ but.scrollIntoView({ block:"start" }); }, 60);
+  }
   if (location.hash.length > 1) versAncre(location.hash.slice(1));
-  window.addEventListener("hashchange", function(){ if (location.hash.length > 1) versAncre(location.hash.slice(1)); });
+  window.addEventListener("load", function(){ setTimeout(secours, 150); });
+  window.addEventListener("hashchange", function(){ if (location.hash.length > 1) versAncre(location.hash.slice(1)); setTimeout(secours, 150); });
 }
 if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); else init();
 })();
@@ -2773,7 +2801,7 @@ body.ms details.epingle{display:none!important}
 .voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
 .voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 .voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
-.voix-lent{background:transparent;font-size:.85em}
+.voix-lent{background:transparent;color:inherit;font-size:.85em}   /* sans fond, il prend l'encre de la page : claire ou foncée */
 .voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
 .vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media print{.voix-consigne,.voix-lent{display:none!important}}
@@ -2846,6 +2874,7 @@ body.ms details.epingle{display:none!important}
 .demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
 .demo-pq,.methode-pq{color:var(--dm-d)}
 .demo-pq b,.methode-pq b{color:inherit}
+.demo a:where(:not(.dm-cadre):not(.btn)),.methode a:where(:not(.dm-cadre):not(.btn)){color:var(--dm-h)}   /* le bloc peint son fond, il peint donc aussi ses liens (n°303) */
 .demo p.demo-temps{margin:14px 0 6px;padding:0 0 3px;border-bottom:1px solid var(--dm-b);font-weight:700;color:var(--dm-h)}
 .demo-temps span{font-weight:400;font-size:.9em;color:var(--dm-d);margin-left:.4em}
 .demo p.demo-res{width:fit-content;max-width:78%;margin:10px 0 8px auto;padding:10px 16px;border-radius:8px;border:3px double var(--dm-o);font-weight:700;text-align:left}   /* le résultat : encadré, à droite, comme sur une copie de maths */
@@ -2875,7 +2904,7 @@ body.ms details.epingle{display:none!important}
   .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
   .avec-image>.dm-fig{margin-top:0}
 }
-@media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+@media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}.demo a:where(:not(.btn)),.methode a:where(:not(.btn)){color:#00309e!important}}
 </style>
 <!-- chaine-en-ligne v1 : début — la chaîne se lit de gauche à droite sur tous les écrans (n°376) ; source unique : _outils/chaine_en_ligne/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
@@ -3558,9 +3587,9 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   <div class="carte">
     <h2>🗽 La situation déclenchante</h2>
     <p>À <strong>Fort-de-France</strong>, la bibliothèque Schœlcher — joyau de fer et de mosaïques dessiné par Pierre-Henri Picq, présenté à Paris en 1889 puis remonté pièce par pièce en Martinique — conserve des milliers d'ouvrages précieux. <br>Elle est née du don de Victor Schœlcher, dont presque tous les livres ont disparu dans l'incendie de 1890. <br>Mais acheminer ces livres fragiles entre réserves et salles de lecture, dans un monument historique où l'on ne perce pas un mur sans autorisation, reste un casse-tête quotidien.</p>
-    <p><strong>Bonne nouvelle :</strong> des mécènes proposent de financer une modernisation. <br>Avant de dessiner quoi que ce soit, la Collectivité charge ton équipe projet d'étudier <em>le meilleur système du monde</em>. <br>Ce système existe. Direction New York. 🗽</p>
-    <p>Sous la pelouse de Bryant Park, à New York, dorment des kilomètres de rayonnages : les <strong>Milstein Stacks</strong>. <br>Quand un lecteur commande un livre depuis la majestueuse <strong>Rose Main Reading Room</strong>, au 3<sup>e</sup> étage du bâtiment principal, l'ouvrage doit traverser un tunnel, grimper le long des murs et franchir les plafonds… en restant parfaitement à plat pour ne pas abîmer les livres rares. <br>Aux deux bouts du voyage, deux personnes se relaient : au sous-sol, le <strong>magasinier</strong> des stacks charge la nacelle ; au 3ᵉ étage, le <strong>bibliothécaire du comptoir</strong> la reçoit.</p>
-    <p>Depuis 2016, ce voyage est assuré par le <strong>« Book Train »</strong> : 24 wagonnets électriques rouges circulant sur 950 pieds de rails — à toi de convertir en mètres ! (réponse : ≈ 290 m), à environ 23 mètres par minute. <br>Le mot « train » est un surnom : <strong data-relief="v">chaque wagonnet roule seul</strong>, avec jusqu'à 13,6 kg de documents, et l'automate les espace pour qu'ils ne se percutent jamais. <br>Grâce à une suspension à cardan, la nacelle reste horizontale à 360°, même quand le rail monte à la verticale.</p>
+    <p><strong>Bonne nouvelle :</strong> des mécènes proposent de financer une modernisation. <br>Avant de dessiner quoi que ce soit, la Collectivité charge ton équipe projet d'étudier <em>le meilleur système du monde</em>. <br>Ce système existe. Direction New York. 🗽<br><i>Les mécènes et la commande sont inventés pour l'exercice. La bibliothèque Schœlcher et le Book Train existent vraiment.</i></p>
+    <p><b>Sous la pelouse</b> de Bryant Park, à New York, dorment des kilomètres de rayonnages : les <strong>Milstein Stacks</strong>. <br>Quand un lecteur commande un livre depuis la majestueuse <strong>Rose Main Reading Room</strong>, au 3<sup>e</sup> étage du bâtiment principal, l'ouvrage doit traverser un tunnel, grimper le long des murs et franchir les plafonds… en restant parfaitement à plat pour ne pas abîmer les livres rares. <br>Aux deux bouts du voyage, deux personnes se relaient : au sous-sol, le <strong>magasinier</strong> des stacks charge la nacelle ; au 3ᵉ étage, le <strong>bibliothécaire du comptoir</strong> la reçoit.</p>
+    <p><b>Depuis 2016</b>, ce voyage est assuré par le <strong>« Book Train »</strong> : 24 wagonnets électriques rouges circulant sur 950 pieds de rails — à toi de convertir en mètres ! (réponse : ≈ 290 m), à environ 23 mètres par minute. <br>Le mot « train » est un surnom : <strong data-relief="v">chaque wagonnet roule seul</strong>, avec jusqu'à 13,6 kg de documents, et l'automate les espace pour qu'ils ne se percutent jamais. <br>Grâce à une suspension à cardan, la nacelle reste horizontale à 360°, même quand le rail monte à la verticale.</p>
     <p>💰 <strong>Coût du projet :</strong> <strong>2,6 millions de dollars</strong> (environ 2,3 millions d'euros de 2016) — soit, en arrondissant, <strong>≈ 3 millions de dollars</strong>. <br>Retiens l'ordre de grandeur : arrondir pour comparer, c'est le premier réflexe de l'ingénieur. <br>Oui, tu as bien lu : une équipe d'ingénieurs de haut niveau, des mois d'études et un budget de plus de deux millions… pour livrer des livres. <br>Cher ? Peut-être. <br>Mais compare : transporter à la main des ouvrages rares et fragiles sur 290 mètres de rail et 11 niveaux, chaque jour, pendant des décennies — les ingénieurs, eux, ont fait le calcul. <br>Tu te feras ton avis en fin de séquence.</p>
     <p><strong>Ta mission d'équipe projet :</strong> comprendre et expliquer clairement ce système automatisé — car on ne peut adapter à Fort-de-France que ce qu'on a d'abord compris à New York. <br>Bienvenue dans l'équipe.</p>
     <p class="source-chiffres">📎 Les chiffres du Book Train viennent du <a href="https://www.nypl.org/press/press-release/september-21-2016/new-york-public-library-installs-new-state-art-conveyor" target="_blank" rel="noopener noreferrer">communiqué de la New York Public Library du 21 septembre 2016</a> (en anglais).</p>
@@ -4978,7 +5007,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
       <button type="button" data-fichier="chaine_energie_a_completer.drawio">📄 <strong>chaine_energie_a_completer.drawio</strong> — TON diagramme fonctionnel à remplir (activité 2.2)</button>
       <button type="button" data-fichier="chaine_energie_book-train.drawio">📄 <strong>chaine_energie_book-train.drawio</strong> — le modèle corrigé de la chaîne d'énergie (pour APRÈS l'activité !)</button>
       <button type="button" data-fichier="bibliotheque_chaines_book-train.xml">🧩 <strong>bibliotheque_chaines_book-train.xml</strong> — la bibliothèque de formes « chaînes » : NOS blocs dans TA palette (voir Étape H du guide)</button>
-      <p style="font-size:.88rem;color:#5a6068;margin:.5rem 0 .2rem">Les fichiers sont vierges de toute numérotation — si des pastilles jaunes apparaissent chez toi, c'est un réglage d'affichage : panneau Diagramme (rien de sélectionné) → décoche <em>Numbered</em>.</p>
+      <p style="font-size:.88rem;color:var(--sub);margin:.5rem 0 .2rem">Les fichiers sont vierges de toute numérotation — si des pastilles jaunes apparaissent chez toi, c'est un réglage d'affichage : panneau Diagramme (rien de sélectionné) → décoche <em>Numbered</em>.</p>
     </div>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c69e8991759" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>① <b data-relief="c">Ouvre</b> <code>chaine_information_a_completer.drawio</code> dans draw.io.<br>② <b data-relief="c">Complète</b> la chaîne d'information, étape par étape.<br>③ <b data-relief="c">Coche</b> chaque étape quand elle est faite.<br>④ <b data-relief="c">Vérifie</b>.</div>
     <div id="exo13">
@@ -5430,8 +5459,8 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 
     <p><strong>Étape E — Tracer et étiqueter une flèche</strong> (voir les images, en haut du guide) :</p>
     <ol class="tuto">
-      <li><strong>Survole le bord</strong> d'une forme <em>sans cliquer</em> : quatre <strong style="color:#1a56b8">flèches bleues</strong> apparaissent.</li>
-      <li class="geste"><strong>Clique-tire</strong> l'une d'elles jusqu'à la forme d'arrivée ; lâche quand un <strong style="color:#1e7d4f">point vert</strong> s'affiche (= connexion accrochée : la flèche suivra la forme si tu la déplaces).</li>
+      <li><strong>Survole le bord</strong> d'une forme <em>sans cliquer</em> : quatre <strong style="color:var(--sub)">flèches bleues</strong> apparaissent.</li>
+      <li class="geste"><strong>Clique-tire</strong> l'une d'elles jusqu'à la forme d'arrivée ; lâche quand un <strong style="color:var(--ok)">point vert</strong> s'affiche (= connexion accrochée : la flèche suivra la forme si tu la déplaces).</li>
       <li>Pour l'<strong>étiqueter</strong> (OUI, NON, signaux…) : <strong>double-clique sur la flèche</strong>, tape le mot.</li>
       <li>Flèche dans le mauvais sens ? <strong>Clic droit</strong> dessus → <span class="kbd">Inverser la direction</span>.</li>
       <li>Souviens-toi de la règle : une flèche de bouclage rejoint le <strong>trait vertical</strong> du flux — vise le trait, pas le flanc d'un bloc.</li>
@@ -5551,7 +5580,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   </div>
 
   <div class="carte">
-    <h3>Activité 4.1 — L'expérience du zoom 🔍 <span style="font-size:.7em;font-weight:normal;opacity:.8">(~5 min)</span> <span style="font-size:.8rem;background:var(--laiton);color:#fff;border-radius:999px;padding:.1rem .6rem;vertical-align:middle">manipulation obligatoire</span></h3>
+    <h3>Activité 4.1 — L'expérience du zoom 🔍 <span style="font-size:.7em;font-weight:normal;opacity:.8">(~5 min)</span> <span style="font-size:.8rem;background:var(--laiton);color:#111;border-radius:999px;padding:.1rem .6rem;vertical-align:middle">manipulation obligatoire</span></h3>
     <p class="competence-visee">🎯 <strong>CRCN 3.3 Adapter les documents à leur finalité</strong> — choisir et justifier un format d'export (niveau 2).</p>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2216f16e14" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>Le même losange a été exporté deux fois : à gauche en image <strong>vectorielle</strong> (comme un SVG), à droite en image <strong>matricielle</strong> (comme un PNG basse résolution).<br>① Pousse le zoom au maximum.<br>② <b data-relief="c">Observe</b> la différence.<br>Cette manipulation est exigée par le vérificateur.</div>
     <div class="comparateur">

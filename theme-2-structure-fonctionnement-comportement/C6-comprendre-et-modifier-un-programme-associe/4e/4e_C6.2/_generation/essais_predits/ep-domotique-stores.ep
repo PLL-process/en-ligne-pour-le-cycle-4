@@ -82,12 +82,12 @@
     <br>2. Dans cette situation, que répondent les deux losanges&nbsp;?
     <br>3. Quel essai faut-il donc choisir pour tester le programme&nbsp;?</p></details>
     <details class="correction aide"><summary>📖 Correction complète (à ouvrir après ta réponse)</summary>
-      <p>Avec peu de vent (20 km/h), le losange du vent répond toujours « non ».
+      <p><b>Avec peu de vent</b> (20 km/h), le losange du vent répond toujours « non ».
       <br>Les deux programmes arrivent donc au même résultat : le store descend. Ils ont l'air justes tous les deux.</p>
-      <p>L'erreur du programme B ne se voit que dans un cas : <b>beaucoup de soleil ET beaucoup de vent</b>.
+      <p><b>L'erreur de B</b> ne se voit que dans un cas : <b>beaucoup de soleil ET beaucoup de vent</b>.
       <br>Là, les deux losanges disent « oui » en même temps, et c'est le premier testé qui décide.
       <br>B descend le store (il teste la lumière d'abord) : le store se déchire.</p>
-      <p>Un essai qui donne le même résultat avec un bon et un mauvais programme ne prouve rien.
+      <p><b>Le bon essai</b> : un essai qui donne le même résultat avec un bon et un mauvais programme ne prouve rien.
       <br>Pour tester, on choisit l'essai qui peut faire apparaître l'erreur : ici, plus de 800 lux et plus de 50 km/h.</p>
       <p><b>Phrase à recopier :</b> « Un programme qui marche une fois n'est pas prouvé : je choisis l'essai qui peut révéler son erreur. »</p>
     </details>
@@ -124,8 +124,8 @@
     var fl = function (id, d) { g["a-" + id] = el("path", {"class": "fl", d: d, "marker-end": "url(#epstP)"}, svg); };
     if (q === "A") { var defs = el("defs", {}, svg), m = el("marker", {id: "epstP", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto"}, defs); el("path", {d: "M0 0L10 5L0 10z", fill: "#94a3b8"}, m); }
     fl("d1", "M90 92V112"); fl("b1", "M166 144H179"); fl("d2", "M90 174V192"); fl("b2", "M166 224H179"); fl("b3", "M90 254V266");
-    g.o1 = el("text", {"class": "ou", x: 156, y: 123}, svg, "oui"); g.n1 = el("text", {"class": "ou", x: 96, y: 188}, svg, "non");
-    g.o2 = el("text", {"class": "ou", x: 156, y: 203}, svg, "oui"); g.n2 = el("text", {"class": "ou", x: 96, y: 266}, svg, "non");
+    g.o1 = el("text", {"class": "ou", x: 160, y: 123}, svg, "oui"); g.n1 = el("text", {"class": "ou", x: 96, y: 188}, svg, "non");
+    g.o2 = el("text", {"class": "ou", x: 160, y: 203}, svg, "oui"); g.n2 = el("text", {"class": "ou", x: 96, y: 266}, svg, "non");
     var noeud = function (id, forme) { var n = el("g", {}, svg); el(forme[0], forme[1], n).setAttribute("class", "bx"); g[id] = n; return n; };
     g.lire = noeud("lire", ["polygon", {points: "26,58 170,58 154,92 10,92"}]); g.lireTx = el("text", {"class": "tx", x: 90, y: 80}, g.lire, "");
     g.d1 = noeud("d1", ["polygon", {points: "90,114 166,144 90,174 14,144"}]); g.d1a = el("text", {"class": "tx", x: 90, y: 141}, g.d1, ""); g.d1b = el("text", {"class": "tx", x: 90, y: 158}, g.d1, "");

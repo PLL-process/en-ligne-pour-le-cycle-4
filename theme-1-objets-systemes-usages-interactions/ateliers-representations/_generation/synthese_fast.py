@@ -150,5 +150,5 @@ LEXIQUE = [
     ("branche", "branch", "une fonction et sa solution."),
     ("critère", "criterion", "ce que l'on regarde pour comparer."),
     ("exigence impérative", "mandatory requirement", "si elle manque, on écarte."),
-    ("très basse tension", "extra-low voltage", "où le risque de choc électrique est très faible."),
+    ("très basse tension", "extra-low voltage", "tension où le risque de choc électrique est très faible."),
 ]

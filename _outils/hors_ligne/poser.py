@@ -11,7 +11,7 @@ marqueurs « hors-ligne … : début / fin ». Il ne porte qu'une donnée propre
 relatif de la page à la racine du site (où vivent `sw.js` et `hors-ligne.html`). Rien d'autre dans la page n'est touché.
 
 Les pages vivantes sont celles que lit `controle_hors_ligne.mjs` : tout le dépôt sauf `.git`, `node_modules`,
-`_archive-anciennes-versions` et `_outils/`. Deux pages sont à part : `hors-ligne.html` (la page de secours du service
+`_archive-anciennes-versions`, `_outils/` et `_generation/`. Deux pages sont à part : `hors-ligne.html` (la page de secours du service
 worker, qui ne vit à aucune adresse fixe) et `index.html` (posé par `make_index.py`, qui l'importe d'ici).
 
 `en_attente.txt` : les chemins (ou fragments de chemin) que d'autres sessions tiennent au moment de la pose
@@ -38,7 +38,8 @@ DEBUT = ("<!-- hors-ligne %s : début — règle d'or n°384, le site se garde ;
          "_outils/hors_ligne/ (poser.py). Ne pas le modifier dans la page. -->" % VERSION)
 FIN = "<!-- hors-ligne %s : fin -->" % VERSION
 BLOC_RE = re.compile(r"<!-- hors-ligne [^ ]+ : début.*?<!-- hors-ligne [^ ]+ : fin -->", re.S)
-IGNORES = {".git", "node_modules", "_archive-anciennes-versions", "_outils"}
+# `_generation/` : la fabrication (sources, bancs enseignant), pas des pages d'élève — 24/12/2026
+IGNORES = {".git", "node_modules", "_archive-anciennes-versions", "_outils", "_generation"}
 A_PART = {"hors-ligne.html"}
 
 

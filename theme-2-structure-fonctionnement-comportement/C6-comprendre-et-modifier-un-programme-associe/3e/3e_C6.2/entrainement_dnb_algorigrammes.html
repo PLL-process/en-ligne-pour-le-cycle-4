@@ -397,6 +397,8 @@
   /* un document à lire (synthèse, lexique) : sa question et sa barre d'outils se lisent au premier écran, puis s'effacent */
   body.ms.ms-suite .ms-entete{display:none!important}
   body.ms h1{font-size:1.05rem!important;margin:6px auto 6px!important}
+  /* une page qui colle son propre bandeau en haut le laisse filer : la barre de la mission le recouvrait (24/12/2026) */
+  body.ms header{position:static!important}
   /* le bouton d'entrée ne sert plus une fois entré (sans le cadre « Ma progression », il restait au-dessus de la barre) */
   body.ms .ms-invite{display:none!important}
   /* la navigation du site tient sur une ligne qui défile de côté : à cinq liens (les ateliers), elle prenait trois
@@ -957,7 +959,7 @@ function activite(A, E){
   E.push({ t:"depart", titre:nom, n:tete.concat(ress, consigne) });
   /* sur un écran de question, la ressource ne repose pas une question déjà posée ailleurs (une question à la fois,
      règle d'or n°335) : un bloc de la ressource qui porte un champ de réponse reste sur l'écran de départ */
-  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.hasAttribute("data-schema-pour"); });      // un document désigné pour certaines questions ne va qu'à elles
+  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.matches("[data-schema-pour],.roles"); });      // un document désigné pour certaines questions ne va qu'à elles ; « 👥 seul ou à plusieurs » se lit au départ, pas au-dessus de chaque question (24/12/2026)
   var ressBtn = null;
   if (ressQ.length){ ressBtn = el("button", "ms-ressbtn ms-seul"); ressBtn.type = "button"; ressBtn.setAttribute("data-ms", "ress"); A.insertBefore(ressBtn, ress[0].parentNode === A ? ress[0] : kids[i]); }
   var J = 0, figs = [], ressFig = ressQ.some(visuel);
@@ -1278,8 +1280,11 @@ function placer(){
 function caler(){
   if (!tete) return; var n = $("#navharm"), h = 44;
   if (n){ var s = getComputedStyle(n); h = (s.display !== "none" && (s.position === "sticky" || s.position === "fixed")) ? Math.round(n.getBoundingClientRect().height + (parseFloat(s.top) || 0)) : 0; }
-  tete.style.top = Math.abs(h - 44) > 4 ? h + "px" : "";
+  tete.style.top = Math.abs(h - 44) > 4 ? h + "px" : ""; degager();
 }
+/* Tout défilement vers un élément (un lien, la touche Tab, le navigateur) s'arrête sous la barre de la mission, à sa hauteur du
+   moment : 100 px à l'ordinateur, jusqu'à 265 au téléphone. La marge fixe de la page (64 px) laissait le titre dessous (24/12/2026). */
+function degager(){ D.documentElement.style.scrollPaddingTop = actif && tete ? ((tete.style.top ? parseFloat(tete.style.top) : 44) + tete.offsetHeight + 10) + "px" : ""; }
 function voirRevenir(){ if (!revenir) return; var v = !actif && horsVue; if (v && !place) placer(); revenir.classList.toggle("voir", v); }
 /* ═══ Figer les animations (WCAG 2.2.2 ; veille du 16/11/2026) : une boucle sans fin (un flux, un moteur qui tourne,
        un buzzer) s'arrête d'un bouton, en mission (⏸ dans la barre) comme en page complète (à côté du bouton de la
@@ -1532,7 +1537,7 @@ function montrer(haut){
   /* TP à phases : un écran fait des cartes rattachées (hors de la phase) ne montre pas la phase vide autour */
   if (G.phases) panneau.classList.toggle("ms-cache", !s.n.some(function(n){ return panneau.contains(n); }));          // passé le premier écran, la question de la page et sa barre d'outils attendent
   M.loin[panneau.id] = Math.max(M.loin[panneau.id] || 0, k); (M.vus[panneau.id] = M.vus[panneau.id] || {})[k] = 1;
-  barre(); M.k[panneau.id] = k; ecrire(); niveaux();
+  barre(); degager(); M.k[panneau.id] = k; ecrire(); niveaux();
   /* l'écran qui ouvre la séquence commence par son ouverture dépliée — « 🎯 Avant de commencer : trois choses à lire »
      (n°337), la situation, la problématique — et non par la tête de la mission, plus bas : l'élève lit avant de faire
      (17/11/2026 ; avant, ce premier écran défilait de 3 000 à 5 500 px au-delà de l'ouverture). Repliée (« 📖 Rappel »,
@@ -1754,7 +1759,7 @@ function sortir(){
   if (G.phases) $$(G.panneau).forEach(function(P){ P.classList.remove("ms-cache"); });
   $$(".ms-dessin-seul", D).forEach(function(n){ n.classList.remove("ms-dessin-seul"); n.removeAttribute("inert"); });
   $$(".ms-tait", D).forEach(function(n){ n.classList.remove("ms-tait"); });
-  actif = false; M.on = false; ecrire(); D.body.classList.remove("ms"); D.body.classList.remove("ms-suite"); voirRevenir();
+  actif = false; M.on = false; ecrire(); D.body.classList.remove("ms"); D.body.classList.remove("ms-suite"); voirRevenir(); degager();
   niveaux();
   var ouv = $("#ouverture"); if (ouv) ouv.classList.remove("ms-cache");
   bMission.focus({ preventScroll:true }); bMission.scrollIntoView({ block:"center" });
@@ -1856,6 +1861,7 @@ function init(){
     if (!actif || !ev.target.closest) return;
     var a = ev.target.closest('a[href^="#"]'); if (!a || a.getAttribute("href").length < 2) return;
     var but = null; try { but = D.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); } catch (e) {}
+    if (but && location.hash === a.getAttribute("href") && but.closest(G.panneau) && but.closest(G.panneau) !== panneau){ ev.preventDefault(); versAncre(location.hash.slice(1)); return; }   // le même lien une deuxième fois : l'adresse ne change pas, le navigateur ne dit rien
     if (!but || !panneau || !panneau.contains(but) || but.getClientRects().length) return;
     for (var j = 0; j < ecrans.length; j++){
       if (ecrans[j].n.some(function(n){ return n === but || (n.contains && n.contains(but)) || (but.contains && but.contains(n)); })){ ev.preventDefault(); aller(j); try { but.scrollIntoView({ block:"start" }); } catch (e) {} return; }
@@ -1868,16 +1874,37 @@ function init(){
      documents à lire (la séquence renvoie au lexique par « #seance-s2 », 26/11/2026) ; depuis le 04/12/2026 pour toute
      page : le TP de 4e renvoie au TP de 5e par « tp_5e_de_onshape.html#palier-2 », et l'élève qui avait déjà ouvert ce TP
      retrouvait son écran 1 (audit externe du 01/12/2026). L'ancre d'une séance entière (le panneau lui-même, ou ce qui
-     le contient) ne déplace rien : la séance garde l'écran où l'élève s'était arrêté. */
+     le contient) ne déplace rien : la séance garde l'écran où l'élève s'était arrêté.
+     24/12/2026 (relevé de Sentinelle) : l'ancre peut être dans une AUTRE séance, ou une autre phase d'un TP. On l'ouvre
+     d'abord. Avant, la page ouvrait la séance un instant plus tard, et le mode y montrait l'écran 1 ; la phase d'un TP
+     restait fermée, en mission comme en page complète. */
+  function cible(nom){ try { return D.getElementById(decodeURIComponent(nom)); } catch (e) { return null; } }
+  function ouvrirPour(but){          // ouvre le panneau qui porte l'ancre ; vrai s'il a fallu en changer
+    var P = but.closest(G.panneau); if (!P) return false;
+    var change = P !== panneauActif();
+    if (change){ if (!actif && !G.onglet) return false; ouvrir(P.id); if (P !== panneauActif()) return false; }
+    if (actif && panneau !== P){ synchroniser(); change = true; }
+    return change;
+  }
   var versAncre = function(nom){
-    var but = null; try { but = D.getElementById(decodeURIComponent(nom)); } catch (e) {}
-    if (!actif || !but || !panneau || but === panneau || !panneau.contains(but)) return;
-    if (!G.lecture && but.getClientRects().length) return;          // déjà à l'écran (un lien « Aller au contenu ») : le navigateur y mène seul
+    var but = cible(nom); if (!actif || !but) return;
+    /* l'ancre est hors des séances (un film de la situation, l'ouverture) : le premier écran vient de remonter la page, on y revient */
+    if (!but.closest(G.panneau)){ if (but.getClientRects().length) but.scrollIntoView({ block:"start" }); return; }
+    var change = ouvrirPour(but);
+    if (!panneau || but === panneau || !panneau.contains(but)) return;
+    if (!G.lecture && !change && but.getClientRects().length) return;          // déjà à l'écran (un lien « Aller au contenu ») : le navigateur y mène seul
     for (var j = 0; j < ecrans.length; j++) if (ecrans[j].n.some(function(n){ return n === but || (n.contains && n.contains(but)) || (!G.lecture && but.contains(n)); })){
-      aller(j); try { but.scrollIntoView({ block:"start" }); window.scrollBy(0, -((parseFloat(tete.style.top) || 44) + tete.offsetHeight + 10)); } catch (e) {} return; }
+      aller(j); try { but.scrollIntoView({ block:"start" }); } catch (e) {} return; }
   };
+  /* page complète : une séquence ouvre elle-même la séance de l'ancre ; si rien ne l'a fait, on ouvre le panneau */
+  function secours(){
+    var but = location.hash.length > 1 ? cible(location.hash.slice(1)) : null;
+    if (actif || !but || but.getClientRects().length || !ouvrirPour(but)) return;
+    setTimeout(function(){ but.scrollIntoView({ block:"start" }); }, 60);
+  }
   if (location.hash.length > 1) versAncre(location.hash.slice(1));
-  window.addEventListener("hashchange", function(){ if (location.hash.length > 1) versAncre(location.hash.slice(1)); });
+  window.addEventListener("load", function(){ setTimeout(secours, 150); });
+  window.addEventListener("hashchange", function(){ if (location.hash.length > 1) versAncre(location.hash.slice(1)); setTimeout(secours, 150); });
 }
 if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); else init();
 })();
@@ -2476,7 +2503,7 @@ body.ms details.epingle{display:none!important}
 </script>
 <!-- essai-predit v1 : fin -->
 <style id="dnb17-style">#dnb17{--teal:#08645d;--ink:#143842;--accent:#97390c;--line:#b6cccc;color:var(--ink)}
-#dnb17 h1,#dnb17 h2,#dnb17 p{margin-block:0 .6em}#dnb17 h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.05}#dnb17 h2{font-size:1.14rem}#dnb17 .eyebrow{font-weight:750;color:#08645d}#dnb17 .dnb-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}.dnb-card{padding:clamp(10px,2vw,20px);background:#fff;border:1px solid var(--line);border-radius:16px;min-width:0}.dnb-graph{display:block;width:100%;max-width:570px;height:auto;margin:auto}.dnb-graph text{fill:var(--ink);font:600 16px system-ui,sans-serif;text-anchor:middle;pointer-events:none}.dnb-graph .edge{fill:none;stroke:#375965;stroke-width:2;marker-end:url(#dnb17-arrow)}.dnb-graph .plain{marker-end:none}.dnb-graph .shape{stroke:#375965;stroke-width:2;fill:#f4faf9}.dnb-graph .decision{fill:#fff9e4}.dnb-graph .join{fill:#375965}.dnb-graph [role=button]{cursor:pointer}.dnb-graph [role=button] rect{stroke-dasharray:6 4}.dnb-graph [role=button]:focus-visible{outline:none}.dnb-graph [role=button]:focus-visible rect{stroke:#0b4aab;stroke-width:4}.dnb-graph [role=button][aria-pressed=true] rect{fill:#caeee4;stroke:#08645d;stroke-dasharray:none}.dnb-graph .active .shape{fill:#ffe4bb;stroke:var(--accent);stroke-width:4}.dnb-graph .edge.active{stroke:var(--accent);stroke-width:4;stroke-dasharray:8 3;marker-end:url(#dnb17-arrow-active)}.dnb-graph .edge.plain.active{marker-end:none}.dnb-buttonrow{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px}.dnb-buttonrow button{font:inherit;padding:5px 9px;min-height:44px;background:white;color:#143842;border:1px solid #6c9194;border-radius:7px;cursor:pointer}.dnb-buttonrow button:focus-visible,#dnb17 input:focus-visible{outline:3px solid #0b4aab;outline-offset:2px}.dnb-buttonrow button[data-dnb-run]{background:#08645d;color:white}.dnb-buttonrow button:disabled{opacity:.55;cursor:not-allowed}.dnb-data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.dnb-counter{padding:8px;background:#dceded;border-radius:7px}.dnb-counter strong{display:block;font-size:1.4rem}.dnb-organs{margin:8px 0;padding:0 8px;border:1px solid var(--line);border-radius:8px}.dnb-organs label{display:flex;gap:8px;align-items:center;min-height:44px}.dnb-organs input{width:20px;height:20px;accent-color:#08645d}.dnb-organs label.active{font-weight:bold;background:#fff0d3}.dnb-bilan{padding:10px;background:#f1f7f6;border-left:4px solid #08645d;overflow-wrap:anywhere}.dnb-paper{display:none}.dnb-pred{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dnb-pred input{font:inherit;width:75px;min-height:44px;background:white;color:#143842;border:1px solid #6c9194;border-radius:7px;padding:5px}
+#dnb17 h1,#dnb17 h2,#dnb17 p{margin-block:0 .6em}#dnb17 h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.05}#dnb17 h2{font-size:1.14rem;color:var(--ink)}#dnb17 .eyebrow{font-weight:750;color:#08645d}#dnb17 .dnb-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}.dnb-card{padding:clamp(10px,2vw,20px);background:#fff;border:1px solid var(--line);border-radius:16px;min-width:0}.dnb-graph{display:block;width:100%;max-width:570px;height:auto;margin:auto}.dnb-graph text{fill:var(--ink);font:600 16px system-ui,sans-serif;text-anchor:middle;pointer-events:none}.dnb-graph .edge{fill:none;stroke:#375965;stroke-width:2;marker-end:url(#dnb17-arrow)}.dnb-graph .plain{marker-end:none}.dnb-graph .shape{stroke:#375965;stroke-width:2;fill:#f4faf9}.dnb-graph .decision{fill:#fff9e4}.dnb-graph .join{fill:#375965}.dnb-graph [role=button]{cursor:pointer}.dnb-graph [role=button] rect{stroke-dasharray:6 4}.dnb-graph [role=button]:focus-visible{outline:none}.dnb-graph [role=button]:focus-visible rect{stroke:#0b4aab;stroke-width:4}.dnb-graph [role=button][aria-pressed=true] rect{fill:#caeee4;stroke:#08645d;stroke-dasharray:none}.dnb-graph .active .shape{fill:#ffe4bb;stroke:var(--accent);stroke-width:4}.dnb-graph .edge.active{stroke:var(--accent);stroke-width:4;stroke-dasharray:8 3;marker-end:url(#dnb17-arrow-active)}.dnb-graph .edge.plain.active{marker-end:none}.dnb-buttonrow{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px}.dnb-buttonrow button{font:inherit;padding:5px 9px;min-height:44px;background:white;color:#143842;border:1px solid #6c9194;border-radius:7px;cursor:pointer}.dnb-buttonrow button:focus-visible,#dnb17 input:focus-visible{outline:3px solid #0b4aab;outline-offset:2px}.dnb-buttonrow button[data-dnb-run]{background:#08645d;color:white}.dnb-buttonrow button:disabled{opacity:.55;cursor:not-allowed}.dnb-data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.dnb-counter{padding:8px;background:#dceded;border-radius:7px}.dnb-counter strong{display:block;font-size:1.4rem}.dnb-organs{margin:8px 0;padding:0 8px;border:1px solid var(--line);border-radius:8px}.dnb-organs label{display:flex;gap:8px;align-items:center;min-height:44px}.dnb-organs input{width:20px;height:20px;accent-color:#08645d}.dnb-organs label.active{font-weight:bold;background:#fff0d3}.dnb-bilan{padding:10px;background:#f1f7f6;border-left:4px solid #08645d;overflow-wrap:anywhere}.dnb-paper{display:none}.dnb-pred{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dnb-pred input{font:inherit;width:75px;min-height:44px;background:white;color:#143842;border:1px solid #6c9194;border-radius:7px;padding:5px}
 @media(max-width:730px){#dnb17 .dnb-layout{grid-template-columns:minmax(0,1fr)}}
 
 .dnb26-demo button{margin:3px;min-height:44px}.dnb26-demo rect[role=button]{cursor:pointer}.dnb26-demo rect[role=button]:focus-visible{outline:2px solid #fff;outline-offset:3px}.dnb26-demo .dnb26-lit{stroke:#ffd76b;stroke-width:4;stroke-dasharray:8 3}.dnb26-machine{padding:10px;border:1px solid currentColor;border-radius:8px}.dnb26-demo button[aria-pressed=true]{border:2px solid currentColor;font-weight:bold}
@@ -4229,7 +4256,10 @@ function ouvrirAncre(){
   const pan=cible.classList.contains("seance-panel") ? cible : cible.closest(".seance-panel");
   if(!pan) return;
   if(!pan.classList.contains("active")){ const o=document.querySelector('.seance-tab[data-panel="'+pan.id+'"]'); if(o) o.click(); }
-  setTimeout(()=>{ (cible===pan ? $("seances") : cible).scrollIntoView({block:"start"}); }, 60);
+  setTimeout(()=>{
+    if(cible===pan && document.body.classList.contains("ms")) return;   // en mission, le mode a déjà mis la manche à l'écran
+    (cible===pan ? $("seances") : cible).scrollIntoView({block:"start"});
+  }, 60);
 }
 window.addEventListener("hashchange", ouvrirAncre);
 

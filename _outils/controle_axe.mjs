@@ -91,7 +91,7 @@ export const STRUCTURE_REFUSEE = new Set(['landmark-one-main', 'heading-order', 
 const LARGEUR = 1280;
 const EN_PARALLELE = 4;
 
-const IGNORES = new Set(['.git', 'node_modules', '_archive-anciennes-versions', '_outils', '_exports']);
+const IGNORES = new Set(['.git', 'node_modules', '_archive-anciennes-versions', '_outils', '_exports', '_generation']);   // `_generation` : la fabrication, comme controle_page_ouverte (24/12/2026)
 
 function pages(depart, racine) {
   if (!fs.statSync(depart).isDirectory()) return [path.resolve(depart)];

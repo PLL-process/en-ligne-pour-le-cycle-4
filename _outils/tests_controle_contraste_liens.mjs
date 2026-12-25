@@ -176,7 +176,7 @@ controles++;
 
 controles++;
 if (!lanceDirectement(new URL('file:///C:/Users/PHASEL%7E1/x/controle_contraste_liens.mjs').href,
-                      'C:\\Users\\PHASEL~1\\x\\controle_contraste_liens.mjs')) {
+                      'C:\\Users\\PHASEL~1\\x\\controle_contraste_liens.mjs', true)) {
   echecs.push('la garde de lancement doit reconnaître le même chemin sous Windows');
 }
 controles++;

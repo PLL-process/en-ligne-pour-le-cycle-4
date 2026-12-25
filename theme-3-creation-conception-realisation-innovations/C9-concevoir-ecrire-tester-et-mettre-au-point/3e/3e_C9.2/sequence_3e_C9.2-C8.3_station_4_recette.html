@@ -43,6 +43,7 @@
 .demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
 .demo-pq,.methode-pq{color:var(--dm-d)}
 .demo-pq b,.methode-pq b{color:inherit}
+.demo a:where(:not(.dm-cadre):not(.btn)),.methode a:where(:not(.dm-cadre):not(.btn)){color:var(--dm-h)}   /* le bloc peint son fond, il peint donc aussi ses liens (n°303) */
 .demo p.demo-temps{margin:14px 0 6px;padding:0 0 3px;border-bottom:1px solid var(--dm-b);font-weight:700;color:var(--dm-h)}
 .demo-temps span{font-weight:400;font-size:.9em;color:var(--dm-d);margin-left:.4em}
 .demo p.demo-res{width:fit-content;max-width:78%;margin:10px 0 8px auto;padding:10px 16px;border-radius:8px;border:3px double var(--dm-o);font-weight:700;text-align:left}   /* le résultat : encadré, à droite, comme sur une copie de maths */
@@ -72,7 +73,7 @@
   .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
   .avec-image>.dm-fig{margin-top:0}
 }
-@media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+@media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}.demo a:where(:not(.btn)),.methode a:where(:not(.btn)){color:#00309e!important}}
 </style>
 
 <style>
@@ -112,7 +113,7 @@
   .btn:hover,.btn:focus-visible{background:var(--btn-h)}
   .btn.small{padding:6px 12px;font-size:.82em}
   .btn.ghost{background:transparent;border:1px solid var(--input-bd)}
-  .btn.qcm{background:linear-gradient(90deg,#7a3fa0,#c68ef2);font-size:1.05em;padding:14px 26px}
+  .btn.qcm{background:#7a3fa0;font-size:1.05em;padding:14px 26px}
   .progress-wrap{max-width:940px;margin:0 auto 24px;background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:12px 18px}
   .progress-bar{height:14px;background:#08132c;border-radius:999px;overflow:hidden;margin-top:6px}
   .progress-bar>div{height:100%;width:0%;background:linear-gradient(90deg,#1d4e89,var(--hl));transition:width .5s;border-radius:999px}
@@ -177,7 +178,7 @@
   .retenir{background:rgba(129,251,161,.08);border:1px solid #2f6b40;border-radius:10px;padding:10px 14px;margin:10px 0}
   .retenir b{color:var(--ok)}
   .erreurs{background:rgba(255,123,136,.07);border:1px solid #6b2f38;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.92em}
-  .erreurs b{color:var(--err)}
+  .erreurs b{color:#ffb0b8}
   .critere{font-size:.85em;color:var(--sub);border-top:1px dashed var(--border);padding-top:8px;margin-top:10px}
   .critere b{color:var(--warn)}
   .feedback{margin-top:8px;padding:9px 13px;border-radius:8px;font-size:.9em;display:none}
@@ -852,6 +853,8 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
   /* un document à lire (synthèse, lexique) : sa question et sa barre d'outils se lisent au premier écran, puis s'effacent */
   body.ms.ms-suite .ms-entete{display:none!important}
   body.ms h1{font-size:1.05rem!important;margin:6px auto 6px!important}
+  /* une page qui colle son propre bandeau en haut le laisse filer : la barre de la mission le recouvrait (24/12/2026) */
+  body.ms header{position:static!important}
   /* le bouton d'entrée ne sert plus une fois entré (sans le cadre « Ma progression », il restait au-dessus de la barre) */
   body.ms .ms-invite{display:none!important}
   /* la navigation du site tient sur une ligne qui défile de côté : à cinq liens (les ateliers), elle prenait trois
@@ -1412,7 +1415,7 @@ function activite(A, E){
   E.push({ t:"depart", titre:nom, n:tete.concat(ress, consigne) });
   /* sur un écran de question, la ressource ne repose pas une question déjà posée ailleurs (une question à la fois,
      règle d'or n°335) : un bloc de la ressource qui porte un champ de réponse reste sur l'écran de départ */
-  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.hasAttribute("data-schema-pour"); });      // un document désigné pour certaines questions ne va qu'à elles
+  var ressQ = ress.filter(function(c){ return !(estChamp(c) || $(CHAMP + ",textarea", c)) && !c.matches("[data-schema-pour],.roles"); });      // un document désigné pour certaines questions ne va qu'à elles ; « 👥 seul ou à plusieurs » se lit au départ, pas au-dessus de chaque question (24/12/2026)
   var ressBtn = null;
   if (ressQ.length){ ressBtn = el("button", "ms-ressbtn ms-seul"); ressBtn.type = "button"; ressBtn.setAttribute("data-ms", "ress"); A.insertBefore(ressBtn, ress[0].parentNode === A ? ress[0] : kids[i]); }
   var J = 0, figs = [], ressFig = ressQ.some(visuel);
@@ -1733,8 +1736,11 @@ function placer(){
 function caler(){
   if (!tete) return; var n = $("#navharm"), h = 44;
   if (n){ var s = getComputedStyle(n); h = (s.display !== "none" && (s.position === "sticky" || s.position === "fixed")) ? Math.round(n.getBoundingClientRect().height + (parseFloat(s.top) || 0)) : 0; }
-  tete.style.top = Math.abs(h - 44) > 4 ? h + "px" : "";
+  tete.style.top = Math.abs(h - 44) > 4 ? h + "px" : ""; degager();
 }
+/* Tout défilement vers un élément (un lien, la touche Tab, le navigateur) s'arrête sous la barre de la mission, à sa hauteur du
+   moment : 100 px à l'ordinateur, jusqu'à 265 au téléphone. La marge fixe de la page (64 px) laissait le titre dessous (24/12/2026). */
+function degager(){ D.documentElement.style.scrollPaddingTop = actif && tete ? ((tete.style.top ? parseFloat(tete.style.top) : 44) + tete.offsetHeight + 10) + "px" : ""; }
 function voirRevenir(){ if (!revenir) return; var v = !actif && horsVue; if (v && !place) placer(); revenir.classList.toggle("voir", v); }
 /* ═══ Figer les animations (WCAG 2.2.2 ; veille du 16/11/2026) : une boucle sans fin (un flux, un moteur qui tourne,
        un buzzer) s'arrête d'un bouton, en mission (⏸ dans la barre) comme en page complète (à côté du bouton de la
@@ -1987,7 +1993,7 @@ function montrer(haut){
   /* TP à phases : un écran fait des cartes rattachées (hors de la phase) ne montre pas la phase vide autour */
   if (G.phases) panneau.classList.toggle("ms-cache", !s.n.some(function(n){ return panneau.contains(n); }));          // passé le premier écran, la question de la page et sa barre d'outils attendent
   M.loin[panneau.id] = Math.max(M.loin[panneau.id] || 0, k); (M.vus[panneau.id] = M.vus[panneau.id] || {})[k] = 1;
-  barre(); M.k[panneau.id] = k; ecrire(); niveaux();
+  barre(); degager(); M.k[panneau.id] = k; ecrire(); niveaux();
   /* l'écran qui ouvre la séquence commence par son ouverture dépliée — « 🎯 Avant de commencer : trois choses à lire »
      (n°337), la situation, la problématique — et non par la tête de la mission, plus bas : l'élève lit avant de faire
      (17/11/2026 ; avant, ce premier écran défilait de 3 000 à 5 500 px au-delà de l'ouverture). Repliée (« 📖 Rappel »,
@@ -2209,7 +2215,7 @@ function sortir(){
   if (G.phases) $$(G.panneau).forEach(function(P){ P.classList.remove("ms-cache"); });
   $$(".ms-dessin-seul", D).forEach(function(n){ n.classList.remove("ms-dessin-seul"); n.removeAttribute("inert"); });
   $$(".ms-tait", D).forEach(function(n){ n.classList.remove("ms-tait"); });
-  actif = false; M.on = false; ecrire(); D.body.classList.remove("ms"); D.body.classList.remove("ms-suite"); voirRevenir();
+  actif = false; M.on = false; ecrire(); D.body.classList.remove("ms"); D.body.classList.remove("ms-suite"); voirRevenir(); degager();
   niveaux();
   var ouv = $("#ouverture"); if (ouv) ouv.classList.remove("ms-cache");
   bMission.focus({ preventScroll:true }); bMission.scrollIntoView({ block:"center" });
@@ -2311,6 +2317,7 @@ function init(){
     if (!actif || !ev.target.closest) return;
     var a = ev.target.closest('a[href^="#"]'); if (!a || a.getAttribute("href").length < 2) return;
     var but = null; try { but = D.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); } catch (e) {}
+    if (but && location.hash === a.getAttribute("href") && but.closest(G.panneau) && but.closest(G.panneau) !== panneau){ ev.preventDefault(); versAncre(location.hash.slice(1)); return; }   // le même lien une deuxième fois : l'adresse ne change pas, le navigateur ne dit rien
     if (!but || !panneau || !panneau.contains(but) || but.getClientRects().length) return;
     for (var j = 0; j < ecrans.length; j++){
       if (ecrans[j].n.some(function(n){ return n === but || (n.contains && n.contains(but)) || (but.contains && but.contains(n)); })){ ev.preventDefault(); aller(j); try { but.scrollIntoView({ block:"start" }); } catch (e) {} return; }
@@ -2323,16 +2330,37 @@ function init(){
      documents à lire (la séquence renvoie au lexique par « #seance-s2 », 26/11/2026) ; depuis le 04/12/2026 pour toute
      page : le TP de 4e renvoie au TP de 5e par « tp_5e_de_onshape.html#palier-2 », et l'élève qui avait déjà ouvert ce TP
      retrouvait son écran 1 (audit externe du 01/12/2026). L'ancre d'une séance entière (le panneau lui-même, ou ce qui
-     le contient) ne déplace rien : la séance garde l'écran où l'élève s'était arrêté. */
+     le contient) ne déplace rien : la séance garde l'écran où l'élève s'était arrêté.
+     24/12/2026 (relevé de Sentinelle) : l'ancre peut être dans une AUTRE séance, ou une autre phase d'un TP. On l'ouvre
+     d'abord. Avant, la page ouvrait la séance un instant plus tard, et le mode y montrait l'écran 1 ; la phase d'un TP
+     restait fermée, en mission comme en page complète. */
+  function cible(nom){ try { return D.getElementById(decodeURIComponent(nom)); } catch (e) { return null; } }
+  function ouvrirPour(but){          // ouvre le panneau qui porte l'ancre ; vrai s'il a fallu en changer
+    var P = but.closest(G.panneau); if (!P) return false;
+    var change = P !== panneauActif();
+    if (change){ if (!actif && !G.onglet) return false; ouvrir(P.id); if (P !== panneauActif()) return false; }
+    if (actif && panneau !== P){ synchroniser(); change = true; }
+    return change;
+  }
   var versAncre = function(nom){
-    var but = null; try { but = D.getElementById(decodeURIComponent(nom)); } catch (e) {}
-    if (!actif || !but || !panneau || but === panneau || !panneau.contains(but)) return;
-    if (!G.lecture && but.getClientRects().length) return;          // déjà à l'écran (un lien « Aller au contenu ») : le navigateur y mène seul
+    var but = cible(nom); if (!actif || !but) return;
+    /* l'ancre est hors des séances (un film de la situation, l'ouverture) : le premier écran vient de remonter la page, on y revient */
+    if (!but.closest(G.panneau)){ if (but.getClientRects().length) but.scrollIntoView({ block:"start" }); return; }
+    var change = ouvrirPour(but);
+    if (!panneau || but === panneau || !panneau.contains(but)) return;
+    if (!G.lecture && !change && but.getClientRects().length) return;          // déjà à l'écran (un lien « Aller au contenu ») : le navigateur y mène seul
     for (var j = 0; j < ecrans.length; j++) if (ecrans[j].n.some(function(n){ return n === but || (n.contains && n.contains(but)) || (!G.lecture && but.contains(n)); })){
-      aller(j); try { but.scrollIntoView({ block:"start" }); window.scrollBy(0, -((parseFloat(tete.style.top) || 44) + tete.offsetHeight + 10)); } catch (e) {} return; }
+      aller(j); try { but.scrollIntoView({ block:"start" }); } catch (e) {} return; }
   };
+  /* page complète : une séquence ouvre elle-même la séance de l'ancre ; si rien ne l'a fait, on ouvre le panneau */
+  function secours(){
+    var but = location.hash.length > 1 ? cible(location.hash.slice(1)) : null;
+    if (actif || !but || but.getClientRects().length || !ouvrirPour(but)) return;
+    setTimeout(function(){ but.scrollIntoView({ block:"start" }); }, 60);
+  }
   if (location.hash.length > 1) versAncre(location.hash.slice(1));
-  window.addEventListener("hashchange", function(){ if (location.hash.length > 1) versAncre(location.hash.slice(1)); });
+  window.addEventListener("load", function(){ setTimeout(secours, 150); });
+  window.addEventListener("hashchange", function(){ if (location.hash.length > 1) versAncre(location.hash.slice(1)); setTimeout(secours, 150); });
 }
 if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); else init();
 })();
@@ -2703,7 +2731,7 @@ body.ms details.epingle{display:none!important}
 .voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
 .voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 .voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
-.voix-lent{background:transparent;font-size:.85em}
+.voix-lent{background:transparent;color:inherit;font-size:.85em}   /* sans fond, il prend l'encre de la page : claire ou foncée */
 .voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
 .vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media print{.voix-consigne,.voix-lent{display:none!important}}
@@ -2761,7 +2789,404 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --><body>
+<!-- voix-consignes : fin --><!-- relief v3 : début — engendré par poser_relief.py (skill mots-en-relief). Ne pas le modifier dans la page. -->
+<style>[data-relief]{text-decoration-skip-ink: auto}[data-relief="n"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: underline solid var(--hl,currentColor);text-decoration-thickness: .13em;text-underline-offset: .24em}[data-relief="l"]{font-weight: inherit;font-style: normal;color: inherit;text-decoration: underline dotted var(--sub,currentColor);text-decoration-thickness: .12em;text-underline-offset: .24em}[data-relief="v"]{font-weight: 700;font-style: normal;color: inherit;text-decoration: none;border: .1em solid var(--warn,currentColor);border-radius: .3em;padding: 0 .28em;-webkit-box-decoration-break: clone;box-decoration-break: clone}html body [data-relief="c"][data-relief]{font-weight: 700;font-style: normal;text-decoration: none;color: var(--bg,#050f24) !important;background: var(--text,#e4eaf5) !important;border-radius: .3em;padding: .04em .42em;-webkit-box-decoration-break: clone;box-decoration-break: clone}[data-relief="n"][data-relief-pret]{cursor: pointer;position: relative;-webkit-tap-highlight-color: transparent}[data-relief="n"][aria-expanded="true"]{background: var(--input-bg,transparent);box-shadow: 0 0 0 .18em var(--input-bg,transparent);border-radius: .2em}[data-relief="n"][data-relief-pret]:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: 3px;border-radius: 3px}@media (pointer: coarse){[data-relief="n"][data-relief-pret]::after{content: "";position: absolute;inset: -12px -4px}}[data-relief-zone="allege"] [data-relief="l"],[data-relief-zone="aucun"] [data-relief],html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{font-weight: inherit;text-decoration: none;color: inherit !important;background: none !important;border: 0;padding: 0;cursor: auto}[data-relief-zone="aucun"] [data-relief]::after{content: none}.relief-fiche{position: fixed;inset: auto;z-index: 2147483000;box-sizing: border-box;width: min(22rem,calc(100vw - 24px));max-height: min(70vh,26rem);margin: 0;padding: 12px 48px 12px 16px;overflow: auto;border: 1px solid var(--border,currentColor);border-radius: 12px;background: var(--panel2,#0a1b3d);color: var(--text,#e4eaf5);font: inherit;font-size: 1rem;font-weight: 400;line-height: 1.5;text-align: start;box-shadow: 0 8px 28px rgba(0,0,0,.45)}.relief-fiche:not(.relief-ouverte){display: none}.relief-fiche [hidden],.relief-cache-barre [hidden]{display: none}.relief-fiche:focus{outline: none}.relief-fiche:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-fiche-mot{display: block;margin: 0 0 4px;font-size: 1.15rem;font-weight: 700;color: var(--title,inherit)}.relief-fiche-def,.relief-fiche-ex{margin: 0}.relief-fiche-ex{margin-top: 8px;color: var(--sub,inherit)}.relief-fiche-ex b{font-weight: 700}.relief-fiche-fermer{position: absolute;top: 0;right: 0;width: 44px;height: 44px;border: 0;border-radius: 0 12px 0 12px;background: none;color: inherit;font: inherit;font-size: 1.15rem;line-height: 1;cursor: pointer}.relief-fiche-ecouter{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;margin-top: 8px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;cursor: pointer}.relief-fiche-fermer:focus-visible,.relief-fiche-ecouter:focus-visible,.relief-cache-bouton:focus-visible{outline: 2px solid var(--hl,currentColor);outline-offset: -4px}.relief-legende{margin: 12px 0;font-size: 1rem;text-align: start}.relief-legende>summary{cursor: pointer;padding: 10px 0;font-weight: 700}.relief-legende ul{list-style: none;margin: 4px 0 0;padding: 0;display: grid;gap: 12px}.relief-legende li{display: flex;flex-wrap: wrap;align-items: baseline;gap: 4px 12px;margin: 0}.relief-cache-barre{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 16px;margin: 0 0 12px}.relief-cache-bouton{min-height: 44px;padding: 8px 16px;border: 1px solid var(--border,currentColor);border-radius: 8px;background: var(--btn,#1d4e89);color: #e4eaf5;font: inherit;font-weight: 700;cursor: pointer}.relief-cache-compte{color: var(--sub,inherit)}.relief-cache-aide{flex-basis: 100%;margin: 0;color: var(--sub,inherit)}html body .relief-masque [data-relief="n"]:not(.relief-revele){color: transparent !important;text-decoration: none;background: var(--input-bg,#173666);box-shadow: 0 0 0 1px var(--sub,currentColor);border-radius: 4px;-webkit-box-decoration-break: clone;box-decoration-break: clone;cursor: pointer;-webkit-user-select: none;user-select: none}@media (forced-colors: active){html body [data-relief="c"][data-relief]{background: Highlight !important;color: HighlightText !important;forced-color-adjust: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: Field;color: Field !important;forced-color-adjust: none;box-shadow: 0 0 0 1px FieldText}}@media print{[data-relief="n"],[data-relief="l"]{text-decoration-color: currentColor}[data-relief="v"]{border-color: currentColor}html body [data-relief="c"][data-relief]{background: #111 !important;color: #fff !important;-webkit-print-color-adjust: exact;print-color-adjust: exact}html body [data-relief-zone="aucun"] [data-relief="c"][data-relief]{background: none !important;color: inherit !important}.relief-fiche,.relief-cache-barre{display: none !important}.relief-legende{break-inside: avoid}.relief-legende:not([open]){display: none}html body .relief-masque [data-relief="n"]:not(.relief-revele){background: none;box-shadow: none;border-radius: 0;border-bottom: 1pt solid #000}}</style>
+<script>
+/*! relief.js — les mots en relief (skill mots-en-relief). SOURCE UNIQUE : posée dans les pages par
+   poser_relief.py, entre deux marqueurs. Ne pas la modifier dans une page.
+
+   Ce que fait ce script, et rien d'autre :
+     1. une notion (data-relief="n" avec data-def) se touche, se survole à la souris ou s'ouvre au clavier : sa
+        définition s'affiche près du mot ; une notion marquée data-relief-renvoi prend la définition de la même notion
+        ailleurs dans la page (un bloc écrit par un outil ne porte pas la définition : il renvoie) ;
+     2. un emplacement [data-relief-legende] reçoit la légende des formes que la page emploie ;
+     3. une zone [data-relief-cache] reçoit le bouton « Cacher les mots à retenir » (les notions deviennent des trous
+        que l'élève retrouve, puis touche pour vérifier).
+   Sans ce script, la page reste entière : les formes sont posées par la feuille de style seule.
+   Aucun réseau, aucun stockage, aucune dépendance ; fonctionne hors ligne et en file://. */
+(function () {
+  "use strict";
+  if (window.Relief) return;
+
+  var doc = document;
+  var NOTION = '[data-relief="n"]';
+  var NOTION_DEFINIE = '[data-relief="n"][data-def]';
+  var NOTION_OUVRABLE = NOTION_DEFINIE + ',[data-relief="n"][data-relief-renvoi]';
+  var SURVOL = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+  var COMMANDES = "a[href],button,label,summary,select,option,textarea,input";
+  var LEGENDE = [
+    ["n", "mot à retenir", "touche-le ou survole-le : sa définition s’ouvre"],
+    ["l", "donc", "un mot qui relie deux idées"],
+    ["v", "n’est pas", "attention, piège"],
+    ["c", "Compare", "ce que tu dois faire"]
+  ];
+  var fiche = null, parties = null, ouvertPar = null, popover = false, audio = null, attente = 0;
+  var parSurvol = false, minuterie = 0;
+
+  function cleDe(el) {
+    return (el.getAttribute("data-terme") || el.textContent).replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  /* la notion qui porte la définition : elle-même, ou la même notion ailleurs dans la page */
+  function sourceDe(el) {
+    if (el.hasAttribute("data-def")) return el;
+    if (!el.hasAttribute("data-relief-renvoi")) return null;
+    var cle = cleDe(el), liste = doc.querySelectorAll(NOTION_DEFINIE);
+    for (var i = 0; i < liste.length; i++) if (cleDe(liste[i]) === cle) return liste[i];
+    return null;
+  }
+  function annulerMinuterie() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = 0; }
+  }
+
+  function zoneEteinte(el) {
+    var z = el.closest("[data-relief-zone]");
+    return !!z && z.getAttribute("data-relief-zone") === "aucun";
+  }
+  function dansUneCommande(el) {
+    var c = el.parentElement && el.parentElement.closest(COMMANDES);
+    return !!c;
+  }
+  function estNatif(el) {
+    return el.tagName === "A" || el.tagName === "BUTTON";
+  }
+  function rendreTouchable(el) {
+    if (el.hasAttribute("data-relief-pret")) return;
+    el.setAttribute("data-relief-pret", "");
+    if (estNatif(el)) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+  }
+
+  /* ---------- 1. La définition au toucher ---------- */
+
+  function preparer(racine) {
+    var liste = racine.querySelectorAll ? racine.querySelectorAll(NOTION_OUVRABLE) : [];
+    for (var i = 0; i < liste.length; i++) {
+      var el = liste[i];
+      if (el.hasAttribute("data-relief-pret") || zoneEteinte(el) || dansUneCommande(el) || !sourceDe(el)) continue;
+      rendreTouchable(el);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function creer(nom, classe, texte) {
+    var el = doc.createElement(nom);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    return el;
+  }
+
+  function creerFiche() {
+    fiche = creer("div", "relief-fiche");
+    fiche.id = "relief-fiche";
+    fiche.setAttribute("role", "dialog");
+    fiche.setAttribute("tabindex", "-1");
+    parties = {
+      mot: creer("strong", "relief-fiche-mot"),
+      def: creer("p", "relief-fiche-def"),
+      ex: creer("p", "relief-fiche-ex"),
+      ecouter: creer("button", "relief-fiche-ecouter", "🔊 Écouter"),
+      fermer: creer("button", "relief-fiche-fermer", "✕")
+    };
+    parties.ecouter.type = "button";
+    parties.fermer.type = "button";
+    parties.fermer.setAttribute("aria-label", "Fermer la définition");
+    fiche.appendChild(parties.mot);
+    fiche.appendChild(parties.def);
+    fiche.appendChild(parties.ex);
+    fiche.appendChild(parties.ecouter);
+    fiche.appendChild(parties.fermer);
+    /* popover « manual » : la fiche passe au-dessus des barres fixes (mode mission), et c'est ce script qui décide
+       quand elle se ferme — un second toucher sur le même mot la referme au lieu de la rouvrir. */
+    popover = typeof fiche.showPopover === "function";
+    if (popover) fiche.setAttribute("popover", "manual");
+    parties.ecouter.addEventListener("click", ecouter);
+  }
+
+  function remplir(el) {
+    var source = sourceDe(el) || el;
+    var mot = el.getAttribute("data-terme") || source.getAttribute("data-terme") || el.textContent.replace(/\s+/g, " ").trim();
+    var ex = source.getAttribute("data-ex");
+    var son = source.getAttribute("data-audio");
+    parties.mot.textContent = mot;
+    parties.def.textContent = source.getAttribute("data-def");
+    parties.ex.textContent = "";
+    parties.ex.hidden = !ex;
+    if (ex) {
+      parties.ex.appendChild(creer("b", "", "Exemple : "));
+      parties.ex.appendChild(doc.createTextNode(ex));
+    }
+    parties.ecouter.hidden = !son;
+    parties.ecouter.setAttribute("data-src", son || "");
+    fiche.setAttribute("aria-label", "Définition : " + mot);
+  }
+
+  function ecouter() {
+    var src = parties.ecouter.getAttribute("data-src");
+    if (!src) return;
+    if (audio) { audio.pause(); audio = null; }
+    try {
+      audio = new Audio(src);
+      audio.addEventListener("error", function () { parties.ecouter.hidden = true; });
+      var lecture = audio.play();
+      if (lecture && lecture.catch) lecture.catch(function () { parties.ecouter.hidden = true; });
+    } catch (e) { parties.ecouter.hidden = true; }
+  }
+
+  function placer() {
+    attente = 0;
+    if (!ouvertPar || !fiche) return;
+    var r = ouvertPar.getBoundingClientRect();
+    var largeur = doc.documentElement.clientWidth, hauteur = window.innerHeight, marge = 8;
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > hauteur) { fermer(false); return; }
+    var fw = fiche.offsetWidth, fh = fiche.offsetHeight;
+    var x = Math.max(marge, Math.min(r.left, largeur - fw - marge));
+    var dessous = r.bottom + marge, dessus = r.top - fh - marge;
+    var y = (dessous + fh <= hauteur - marge || dessus < marge) ? dessous : dessus;
+    y = Math.max(marge, Math.min(y, hauteur - fh - marge));
+    fiche.style.left = Math.round(x) + "px";
+    fiche.style.top = Math.round(y) + "px";
+  }
+  function replacer() {
+    if (ouvertPar && !attente) attente = window.requestAnimationFrame(placer);
+  }
+
+  function ouvrir(el, auClavier) {
+    if (!fiche) creerFiche();
+    if (ouvertPar) fermer(false);
+    remplir(el);
+    /* dans un <dialog> ouvert en modal, le reste de la page est inerte : la fiche loge dans le dialogue */
+    var hote = el.closest("dialog[open]") || doc.body;
+    if (fiche.parentNode !== hote) hote.appendChild(fiche);
+    ouvertPar = el;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "true");
+    el.setAttribute("aria-controls", fiche.id);
+    fiche.classList.add("relief-ouverte");
+    if (popover) {
+      try { fiche.showPopover(); } catch (e) { popover = false; fiche.removeAttribute("popover"); }
+    }
+    placer();
+    if (auClavier) fiche.focus({ preventScroll: true });
+  }
+
+  function fermer(rendreLeFocus) {
+    annulerMinuterie();
+    if (!ouvertPar) return;
+    var el = ouvertPar;
+    ouvertPar = null;
+    parSurvol = false;
+    el.setAttribute("aria-expanded", "false");
+    if (audio) { audio.pause(); audio = null; }
+    fiche.classList.remove("relief-ouverte");
+    if (popover) { try { fiche.hidePopover(); } catch (e) { /* déjà fermée */ } }
+    if (rendreLeFocus && el.focus) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- 2. La légende ---------- */
+
+  function poserLegendes(racine) {
+    var places = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-legende]:not([data-relief-pret])") : [];
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      place.setAttribute("data-relief-pret", "");
+      var volet = creer("details", "relief-legende");
+      if (place.getAttribute("data-relief-legende") === "ouverte") volet.open = true;
+      volet.appendChild(creer("summary", "", "🔎 Les mots en relief"));
+      var liste = creer("ul");
+      for (var j = 0; j < LEGENDE.length; j++) {
+        var code = LEGENDE[j][0];
+        if (!doc.querySelector('[data-relief="' + code + '"]')) continue;
+        var ligne = creer("li");
+        var exemple = creer("span", "", LEGENDE[j][1]);
+        exemple.setAttribute("data-relief", code);
+        ligne.appendChild(exemple);
+        ligne.appendChild(creer("span", "", LEGENDE[j][2]));
+        liste.appendChild(ligne);
+      }
+      if (!liste.children.length) continue;
+      volet.appendChild(liste);
+      place.appendChild(volet);
+    }
+  }
+
+  /* ---------- 3. Les mots cachés ---------- */
+
+  function notionsDe(zone) {
+    return zone.querySelectorAll(NOTION);
+  }
+  function estCachee(el) {
+    return !!el.closest(".relief-masque") && !el.classList.contains("relief-revele");
+  }
+  function compter(zone) {
+    var mots = notionsDe(zone), trouves = 0;
+    for (var i = 0; i < mots.length; i++) if (mots[i].classList.contains("relief-revele")) trouves++;
+    var compte = zone.reliefBarre.querySelector(".relief-cache-compte");
+    if (!zone.classList.contains("relief-masque")) compte.textContent = "";
+    else if (trouves === mots.length) compte.textContent = "Tous les mots sont retrouvés : " + trouves + " sur " + mots.length + ".";
+    else compte.textContent = trouves + (trouves > 1 ? " mots retrouvés" : " mot retrouvé") + " sur " + mots.length;
+  }
+  function liberer(el) {
+    el.removeAttribute("aria-label");
+    if (el.hasAttribute("data-relief-prete")) {
+      el.removeAttribute("data-relief-prete");
+      el.removeAttribute("data-relief-pret");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("role");
+      if (el.hasAttribute("data-def") && el.parentNode) preparer(el.parentNode);
+    }
+  }
+  function basculer(zone) {
+    var cacher = !zone.classList.contains("relief-masque");
+    var mots = notionsDe(zone), barre = zone.reliefBarre;
+    if (ouvertPar) fermer(false);
+    zone.classList.toggle("relief-masque", cacher);
+    for (var i = 0; i < mots.length; i++) {
+      var el = mots[i];
+      el.classList.remove("relief-revele");
+      if (cacher) {
+        if (!el.hasAttribute("data-relief-pret") && !dansUneCommande(el)) {
+          rendreTouchable(el);
+          el.setAttribute("data-relief-prete", "");
+        }
+        el.setAttribute("aria-label", "mot caché");
+      } else liberer(el);
+    }
+    var bouton = barre.querySelector(".relief-cache-bouton");
+    bouton.textContent = cacher ? "👁 Montrer tous les mots" : "🙈 Cacher les mots à retenir";
+    bouton.setAttribute("aria-pressed", cacher ? "true" : "false");
+    barre.querySelector(".relief-cache-aide").hidden = !cacher;
+    compter(zone);
+  }
+  function reveler(el) {
+    var zone = el.closest(".relief-masque");
+    el.classList.add("relief-revele");
+    liberer(el);
+    if (zone && zone.reliefBarre) compter(zone);
+  }
+  function poserCaches(racine) {
+    var zones = racine.querySelectorAll ? racine.querySelectorAll("[data-relief-cache]:not([data-relief-pret])") : [];
+    for (var i = 0; i < zones.length; i++) {
+      var zone = zones[i];
+      if (!notionsDe(zone).length || zoneEteinte(zone) || !zone.parentNode) continue;
+      zone.setAttribute("data-relief-pret", "");
+      var barre = creer("div", "relief-cache-barre");
+      var bouton = creer("button", "relief-cache-bouton", "🙈 Cacher les mots à retenir");
+      bouton.type = "button";
+      bouton.setAttribute("aria-pressed", "false");
+      var compte = creer("span", "relief-cache-compte");
+      compte.setAttribute("aria-live", "polite");
+      var aide = creer("p", "relief-cache-aide",
+        "Retrouve chaque mot dans ta tête, ou écris-le sur une feuille de brouillon. Puis touche le trou pour vérifier.");
+      aide.hidden = true;
+      barre.appendChild(bouton);
+      barre.appendChild(compte);
+      barre.appendChild(aide);
+      zone.parentNode.insertBefore(barre, zone);
+      zone.reliefBarre = barre;
+      bouton.addEventListener("click", basculer.bind(null, zone));
+    }
+  }
+
+  /* ---------- Écoutes : une seule de chaque, pour toute la page (un écran recopié par le mode mission marche aussi) ---------- */
+
+  doc.addEventListener("click", function (e) {
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    var notion = cible.closest(NOTION);
+    if (notion && estCachee(notion)) { e.preventDefault(); reveler(notion); return; }
+    if (fiche && fiche.contains(cible)) {
+      if (cible.closest(".relief-fiche-fermer")) fermer(true);
+      return;
+    }
+    if (notion && notion.hasAttribute("data-relief-pret") && !zoneEteinte(notion) && sourceDe(notion)) {
+      e.preventDefault(); /* un lien vers le lexique reste le repli sans script ; avec le script, la fiche suffit */
+      annulerMinuterie();
+      /* ouverte par le survol : le clic la garde ouverte (elle ne se fermera plus quand la souris s'éloigne) */
+      if (ouvertPar === notion && parSurvol) { parSurvol = false; return; }
+      if (ouvertPar === notion) fermer(false); else ouvrir(notion, false);
+      return;
+    }
+    if (ouvertPar) fermer(false);
+  });
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ouvertPar) { fermer(true); return; }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var cible = e.target;
+    if (!cible || !cible.matches || !cible.matches(NOTION) || estNatif(cible)) return;
+    if (estCachee(cible)) { e.preventDefault(); reveler(cible); return; }
+    if (!cible.hasAttribute("data-relief-pret") || !sourceDe(cible)) return;
+    e.preventDefault();
+    annulerMinuterie();
+    if (ouvertPar === cible && !parSurvol) fermer(true); else { ouvrir(cible, true); parSurvol = false; }
+  });
+
+  /* À la souris seulement (un écran tactile n'a pas de survol) : la définition s'ouvre quand le pointeur s'arrête sur
+     le mot, et se referme quand il le quitte — sauf s'il passe sur la fiche, ou si un clic l'a gardée ouverte. */
+  doc.addEventListener("mouseover", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+    if (fiche && fiche.contains(cible)) { annulerMinuterie(); return; }
+    var notion = cible.closest(NOTION);
+    if (!notion || !notion.hasAttribute("data-relief-pret") || zoneEteinte(notion) || estCachee(notion) || !sourceDe(notion)) return;
+    annulerMinuterie();
+    if (ouvertPar === notion) return;
+    if (ouvertPar && !parSurvol) return; /* une fiche gardée ouverte par un clic ne se remplace pas au passage */
+    minuterie = setTimeout(function () {
+      minuterie = 0;
+      if (ouvertPar && !parSurvol) return;
+      ouvrir(notion, false);
+      parSurvol = true;
+    }, 180);
+  });
+  doc.addEventListener("mouseout", function (e) {
+    if (!SURVOL || !SURVOL.matches) return;
+    var cible = e.target, vers = e.relatedTarget;
+    if (!cible || !cible.closest) return;
+    if (!cible.closest(NOTION) && !(fiche && fiche.contains(cible))) return;
+    if (vers && ((fiche && fiche.contains(vers)) || (ouvertPar && ouvertPar.contains(vers)))) return;
+    annulerMinuterie();
+    if (ouvertPar && parSurvol) minuterie = setTimeout(function () { minuterie = 0; if (parSurvol) fermer(false); }, 260);
+  });
+
+  window.addEventListener("scroll", replacer, true);
+  window.addEventListener("resize", replacer);
+
+  function appliquer(racine) {
+    racine = racine || doc;
+    preparer(racine);
+    poserLegendes(racine);
+    poserCaches(racine);
+  }
+
+  function demarrer() {
+    appliquer(doc);
+    /* ce qu'un autre script ajoute plus tard (écran de mission recopié, correction dépliée) est préparé à son tour */
+    if (window.MutationObserver && doc.body) {
+      new MutationObserver(function (lots) {
+        for (var i = 0; i < lots.length; i++) {
+          var ajouts = lots[i].addedNodes;
+          for (var j = 0; j < ajouts.length; j++) {
+            var noeud = ajouts[j];
+            if (noeud.nodeType !== 1 || noeud === fiche || (fiche && fiche.contains(noeud))) continue;
+            if (noeud.matches && noeud.matches(NOTION_DEFINIE)) preparer(noeud.parentNode || doc);
+            appliquer(noeud);
+          }
+        }
+      }).observe(doc.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.Relief = { version: "2", appliquer: appliquer, fermer: function () { fermer(false); } };
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+})();
+</script>
+<!-- relief : fin -->
+</head>
+<body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
 #navharm{position:sticky;top:0;z-index:1200;display:flex;gap:8px;align-items:center;
@@ -2874,7 +3299,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
         <span><span class="del-sim rouge" id="simDelRouge"></span> <span style="font-size:.85em">rouge D4</span></span>
         <span class="buzzer-sim" id="simBuz">🔇 buzzer muet</span>
       </div>
-      <p style="font-size:.82em;color:var(--sub);margin:2px 0 8px">Un <b>seul</b> voyant allumé à la fois. <br>Le <b>vert est fixe</b> ; les trois autres <b>pulsent</b> — la pulsation est un signal, pas une décoration. <br>Le niveau est <b>toujours écrit</b> sur l'écran : tu n'as jamais besoin de la couleur seule pour le lire.</p>
+      <p style="font-size:.82em;color:var(--sub);margin:2px 0 8px">Un <b>seul</b> voyant allumé à la fois. <br>Le <b>vert est fixe</b> ; les trois autres pulsent — la pulsation est un signal, pas une décoration. <br>Le niveau est <b>toujours écrit</b> sur l'écran : tu n'as jamais besoin de la couleur seule pour le lire.</p>
       <ul class="verrous-liste" id="verrousListe" aria-label="Expériences tracées au banc">
         <li id="v-lecture">☐ J'ai fait varier le vent et observé la mesure</li>
         <li id="v-niveaux">☐ J'ai atteint les 4 niveaux (veille · tempête tropicale · ouragan · ouragan majeur)</li>
@@ -2887,6 +3312,30 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
   </div>
 </section>
 <div class="seance-bloc" id="seance-7">
+<section class="card reprise" data-reprise id="repriseS7">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> La station n'affiche rien. Le moniteur série montre la bonne vitesse du vent, puis le bon niveau.</p>
+  <fieldset class="qcm-groupe" id="rp7_1">
+  <legend>Quel tronçon reste suspect&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp7_1" id="rp7_1__1" value="le capteur de vent"><label for="rp7_1__1">le capteur de vent</label></div>
+  <div class="qcm-option"><input type="radio" name="rp7_1" id="rp7_1__2" value="la conversion d'échelle"><label for="rp7_1__2">la conversion d'échelle</label></div>
+  <div class="qcm-option"><input type="radio" name="rp7_1" id="rp7_1__3" value="le calcul du niveau"><label for="rp7_1__3">le calcul du niveau</label></div>
+  <div class="qcm-option"><input type="radio" name="rp7_1" id="rp7_1__4" value="l'affichage, après le niveau"><label for="rp7_1__4">l'affichage, après le niveau</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu passes des blocs de Vittascience au C++ de la carte.</p>
+  <fieldset class="qcm-groupe" id="rp7_2">
+  <legend>Le bloc «&nbsp;si / sinon si / sinon&nbsp;» devient…</legend>
+  <div class="qcm-option"><input type="radio" name="rp7_2" id="rp7_2__1" value="for / while"><label for="rp7_2__1">for / while</label></div>
+  <div class="qcm-option"><input type="radio" name="rp7_2" id="rp7_2__2" value="if / else if / else"><label for="rp7_2__2">if / else if / else</label></div>
+  <div class="qcm-option"><input type="radio" name="rp7_2" id="rp7_2__3" value="map()"><label for="rp7_2__3">map()</label></div>
+  <div class="qcm-option"><input type="radio" name="rp7_2" id="rp7_2__4" value="afficherEtat()"><label for="rp7_2__4">afficherEtat()</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S7">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS7" aria-live="polite"></div>
+</section>
+
 <section class="card" id="rp-act7">
   <h2>📋 Séance 7 — Prouver (1) : rédiger le protocole de test</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : quels essais suffisent à PROUVER à la mairie que la station respecte tout le cahier des charges ?</p>
@@ -2900,7 +3349,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       <div><b>Ressources :</b> l'anatomie d'un protocole ci-dessous + le courrier de la mairie.</div>
     </div></details>
     <img class="figure" src="Images/protocole_recette_anatomie.svg" alt="Anatomie d'un protocole de test : une droite graduée du vent en kilomètres par heure porte les trois seuils 63, 118 et 178, avec six valeurs de test groupées par paires, 62 et 63, 117 et 118, 177 et 178 ; un tableau de recette à cinq colonnes numéro, condition d'entrée, résultat attendu, résultat observé, verdict avec trois lignes d'exemple ; un chronomètre illustre la mesure du temps de réponse, exigence moins d'une seconde ; une phrase conclut qu'un test non écrit à l'avance n'est pas un test">
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c72a2ca3afc" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button><b>Consigne :</b> c'est TOI l'expert chargé de la recette.<br>a) Choisis les valeurs à tester.<br>&emsp;À côté de chacune, écris pourquoi tu la testes.<br>b) Écris le résultat attendu de chaque essai <b>avant</b> de toucher au banc.<br>c) Rédige la règle de décision du procès-verbal (PV), le compte rendu signé des essais. Ton protocole doit couvrir : les <b>4</b> comportements nominaux, les <b>6</b> frontières (deux par seuil), la performance, et l'acquittement (2 essais).</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c72a2ca3afc" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> c'est TOI l'expert chargé de la recette.<br>a) Choisis les valeurs à tester.<br>&emsp;À côté de chacune, écris pourquoi tu la testes.<br>b) Écris le résultat attendu de chaque essai <b data-relief="v">avant</b> de toucher au banc.<br>c) Rédige la règle de décision du procès-verbal (PV), le compte rendu signé des essais. Ton protocole doit couvrir : les <b>4</b> comportements nominaux, les <b>6</b> frontières (deux par seuil), la performance, et l'acquittement (2 essais).</div>
     <div class="exo">
       <h4>a) Les valeurs d'essai</h4>
       <div class="assoc"><fieldset class="qcm-groupe" id="a6_v1" data-melange="1">
@@ -2957,7 +3406,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       <div class="feedback" id="fb6" role="status"></div>
     </div>
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Relis le courrier de la mairie exigence par exigence : chaque phrase du courrier doit avoir AU MOINS un essai dans ton protocole. <br>Les frontières sont les valeurs où le comportement DOIT changer.</p></details>
-    <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Un protocole complet ici : <b>4</b> nominaux (ex. 40, 90, 150, 200) + <b>6</b> frontières (62 et 63 ; <br>117 et 118 ; <br>177 et 178) + 1 performance (chrono &lt; <br>1 s) + 2 interaction (acquitter ; <br>re-déclencher) = <b>13 essais</b>. <br>Compte les frontières : <b>trois seuils × deux essais chacun</b> (juste dessous, pile dessus). <br>« À partir de 178 » = 178 compris : c'est le cahier des charges qui tranche le ≥, pas le programmeur.</p></details>
+    <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Un protocole complet ici : <b>4</b> nominaux (ex. 40, 90, 150, 200) + <b>6</b> frontières (62 et 63 ; <br>117 et 118 ; <br>177 et 178) + 1 performance (chrono &lt; <br>1 s) + 2 interaction (acquitter ; <br>re-déclencher) = <b>13 essais</b>. <br>Compte les frontières : trois seuils × deux essais chacun (juste dessous, pile dessus). <br>« À partir de 178 » = 178 compris : c'est le cahier des charges qui tranche le ≥, pas le programmeur.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
 <!-- questions-394 « a6_v1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a6_v1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
@@ -2975,37 +3424,37 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       <p><b>Limite :</b> 13 essais prouvent la conformité au cahier des charges — pas l'absence de TOUT défaut (pluie sur le boîtier, câble arraché… d'autres protocoles existent pour ça).</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> ne tester que les cas nominaux « ça marche chez moi » — les pannes vivent aux frontières ; écrire le résultat attendu APRÈS l'essai (ce n'est plus un test, c'est une impression) ; oublier les essais d'interaction humain-machine ; une règle de décision floue (« si ça a l'air bon »).</div>
-    <div class="retenir"><b>📌 À retenir :</b> un <b>protocole de test</b> se rédige AVANT l'exécution : essais nominaux + <b>cas limites aux frontières</b> des seuils + exigences de <b>performance chiffrées</b> + interaction humain-machine, avec pour chaque essai le résultat ATTENDU et une <b>règle de décision</b> explicite.</div>
+    <div class="retenir" data-relief-cache><b>📌 À retenir :</b> un <b>protocole de test</b> se rédige AVANT l'exécution : essais nominaux + <b>cas limites aux frontières</b> des <b data-relief="n" data-def="La valeur où le niveau change. En anglais : threshold." data-terme="seuil">seuils</b> + exigences de <b>performance chiffrées</b> + interaction humain-machine, avec pour chaque essai le résultat ATTENDU et une <b>règle de décision</b> explicite.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 5 choix justes ET un protocole rédigé qui contient les 4 familles d'essais + une règle de décision.</div>
   </div>
 </section>
-<section class="card reprise" data-reprise id="repriseS7">
-  <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
-  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
-  <p class="reprise-num"><b>1.</b> La station n'affiche rien. Le moniteur série montre la bonne vitesse du vent, puis le bon niveau.</p>
-  <fieldset class="qcm-groupe" id="rp7_1">
-  <legend>Quel tronçon reste suspect&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp7_1" id="rp7_1__1" value="le capteur de vent"><label for="rp7_1__1">le capteur de vent</label></div>
-  <div class="qcm-option"><input type="radio" name="rp7_1" id="rp7_1__2" value="la conversion d'échelle"><label for="rp7_1__2">la conversion d'échelle</label></div>
-  <div class="qcm-option"><input type="radio" name="rp7_1" id="rp7_1__3" value="le calcul du niveau"><label for="rp7_1__3">le calcul du niveau</label></div>
-  <div class="qcm-option"><input type="radio" name="rp7_1" id="rp7_1__4" value="l'affichage, après le niveau"><label for="rp7_1__4">l'affichage, après le niveau</label></div>
-  </fieldset>
-  <p class="reprise-num"><b>2.</b> Tu passes des blocs de Vittascience au C++ de la carte.</p>
-  <fieldset class="qcm-groupe" id="rp7_2">
-  <legend>Le bloc «&nbsp;si / sinon si / sinon&nbsp;» devient…</legend>
-  <div class="qcm-option"><input type="radio" name="rp7_2" id="rp7_2__1" value="for / while"><label for="rp7_2__1">for / while</label></div>
-  <div class="qcm-option"><input type="radio" name="rp7_2" id="rp7_2__2" value="if / else if / else"><label for="rp7_2__2">if / else if / else</label></div>
-  <div class="qcm-option"><input type="radio" name="rp7_2" id="rp7_2__3" value="map()"><label for="rp7_2__3">map()</label></div>
-  <div class="qcm-option"><input type="radio" name="rp7_2" id="rp7_2__4" value="afficherEtat()"><label for="rp7_2__4">afficherEtat()</label></div>
-  </fieldset>
-  <button type="button" class="btn small" data-reprise-verif="S7">✔ Vérifier ma reprise</button>
-  <div class="feedback" id="fbRepriseS7" aria-live="polite"></div>
-</section>
-
 <p class="page-suivante"><a class="btn lien-seance" href="#seance-8">Séance 8 — La recette ›</a></p>
 </div>
 <div class="seance-bloc" id="seance-8">
+<section class="card reprise" data-reprise id="repriseS8">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Seuil de l'ouragan&nbsp;: à partir de 118&nbsp;km/h. Tu écris le protocole de test.</p>
+  <fieldset class="qcm-groupe" id="rp8_1">
+  <legend>Quels essais de frontière prévois-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp8_1" id="rp8_1__1" value="100 et 150 km/h, loin du seuil"><label for="rp8_1__1">100 et 150 km/h, loin du seuil</label></div>
+  <div class="qcm-option"><input type="radio" name="rp8_1" id="rp8_1__2" value="un seul essai, à 118 km/h"><label for="rp8_1__2">un seul essai, à 118 km/h</label></div>
+  <div class="qcm-option"><input type="radio" name="rp8_1" id="rp8_1__3" value="117 et 118 km/h, avec le niveau attendu pour chacun"><label for="rp8_1__3">117 et 118 km/h, avec le niveau attendu pour chacun</label></div>
+  <div class="qcm-option"><input type="radio" name="rp8_1" id="rp8_1__4" value="les essais qui ont déjà marché en classe"><label for="rp8_1__4">les essais qui ont déjà marché en classe</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Le gardien a acquitté l'alarme. Le vent passe alors d'ouragan à ouragan majeur.</p>
+  <fieldset class="qcm-groupe" id="rp8_2">
+  <legend>Que doit faire la sirène&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp8_2" id="rp8_2__1" value="rester muette : l'alarme a été acquittée"><label for="rp8_2__1">rester muette : l'alarme a été acquittée</label></div>
+  <div class="qcm-option"><input type="radio" name="rp8_2" id="rp8_2__2" value="reprendre : le niveau a monté, c'est un nouvel événement"><label for="rp8_2__2">reprendre : le niveau a monté, c'est un nouvel événement</label></div>
+  <div class="qcm-option"><input type="radio" name="rp8_2" id="rp8_2__3" value="sonner seulement à la fin de l'alerte"><label for="rp8_2__3">sonner seulement à la fin de l'alerte</label></div>
+  <div class="qcm-option"><input type="radio" name="rp8_2" id="rp8_2__4" value="s'éteindre jusqu'au lendemain"><label for="rp8_2__4">s'éteindre jusqu'au lendemain</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S8">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS8" aria-live="polite"></div>
+</section>
+
 <section class="card">
   <h2>📋 Séance 8 — Prouver (2) : exécuter la recette et signer le procès-verbal</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : la station respecte-t-elle le cahier des charges — et comment l'écrire dans un procès-verbal qui engage ?</p>
@@ -3018,7 +3467,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       <div><b>Production attendue :</b> tableau de recette rempli PENDANT les essais + <abbr class="sigle" title="procès-verbal : le compte rendu écrit et signé des essais" tabindex="0">PV</abbr> signé.</div>
       <div><b>Ressources :</b> le banc d'essai de la station (en haut de page) — ou la carte réelle (version 🅰).</div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf7277cb2e3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Exécute les essais AU BANC (les six frontières 62, 63, 117, 118, 177, 178 et le chrono sont tracés ✔ automatiquement).<br>② Consigne chaque observation <b>pendant</b> l'essai.<br>③ Remplis le verdict.<br>④ Rédige le PV.<br>⑤ En version 🅰, fais la même chose sur la carte réelle avec le professeur.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf7277cb2e3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① <b data-relief="c">Exécute</b> les essais AU BANC (les six frontières 62, 63, 117, 118, 177, 178 et le chrono sont tracés ✔ automatiquement).<br>② Consigne chaque observation <b>pendant</b> l'essai.<br>③ <b data-relief="c">Remplis</b> le verdict.<br>④ <b data-relief="c">Rédige</b> le PV.<br>⑤ En version 🅰, fais la même chose sur la carte réelle avec le professeur.</div>
     <div class="exo">
       <style>
 @media screen and (max-width:680px){
@@ -3039,7 +3488,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
 <h4>Le tableau de recette</h4>
       <p class="saved-note" id="preuveRecetteV3">Essais observés : 0/13.</p>
       <p class="small"><a href="#bancCard">Ouvrir le banc</a>. Le chrono mesure la simulation dans ce navigateur, pas les performances de la station réelle. Sur le matériel de classe, consigne tes observations à part et fais-les relire : ce vérificateur ne lit que les essais du simulateur.</p>
-      <p class="consigne-tableau"><button type="button" class="voix-consigne" data-voix="voix/c8fc88de2d3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>① Pour chaque essai, compare ce que tu observes au banc au résultat attendu.<br>② Choisis : conforme ou non conforme.</p>
+      <p class="consigne-tableau"><button type="button" class="voix-consigne" data-voix="voix/c8fc88de2d3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>① Pour chaque essai, compare ce que tu observes au banc au résultat attendu.<br>② <b data-relief="c">Choisis</b> : conforme ou non conforme.</p>
       <table class="recette recette-v3-cartes" role="table" aria-label="Tableau de recette à remplir">
         <thead role="rowgroup"><tr role="row"><th scope="col">N°</th><th scope="col">Essai</th><th scope="col">Résultat attendu</th><th scope="col">Observé ?</th></tr></thead><tbody role="rowgroup">
         <tr role="row"><th scope="row" role="rowheader"><span class="recette-petit" aria-hidden="true">Essai </span>1</th><td role="cell">vent 40 km/h</td><td role="cell"><span class="recette-petit" aria-hidden="true">Attendu : </span>écran vert « VEILLE », voyant vert fixe, buzzer muet</td><td role="cell"><fieldset class="qcm-groupe" id="a7_r1">
@@ -3209,44 +3658,19 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       <p><b>Limite :</b> la recette prouve la conformité AU CAHIER DES CHARGES ce jour-là, sur ce banc : la version 🅰 au labo peut réserver des surprises (contacts, lumière ambiante…) — c'est pour ça que les industriels recettent sur le matériel final.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> remplir la colonne « observé » de mémoire après coup ; cocher « conforme » parce qu'on VEUT que ça marche (le PV engage ta signature !) ; conclure « recette prononcée » avec un essai non conforme sans même une réserve ; oublier de re-tester après une correction.</div>
-    <div class="retenir"><b>📌 À retenir :</b> exécuter une recette = dérouler le protocole SANS improviser, consigner chaque observation <b>pendant</b> l'essai, puis prononcer une décision engageante : recette prononcée / ajournée, avec réserves. Le <b>PV</b> est un document technique ET contractuel : il se signe.</div>
+    <div class="retenir" data-relief-cache><b>📌 À retenir :</b> exécuter une <b data-relief="n" data-def="Les essais avant la mise en service. En anglais : acceptance test.">recette</b> = dérouler le protocole SANS improviser, consigner chaque observation <b>pendant</b> l'essai, puis prononcer une décision engageante : recette prononcée / ajournée, avec réserves. Le <b data-relief="n" data-def="Le document signé de la recette. En anglais : test report." data-terme="procès-verbal">PV</b> est un document technique ET contractuel : il se signe.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 6 attendus de frontières justes, 13 verdicts remplis, les 6 frontières + le chrono réellement exécutés au banc (coches ✔), et un PV rédigé avec une conclusion explicite.</div>
   </div>
 </section>
-<section class="card reprise" data-reprise id="repriseS8">
-  <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
-  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
-  <p class="reprise-num"><b>1.</b> Seuil de l'ouragan&nbsp;: à partir de 118&nbsp;km/h. Tu écris le protocole de test.</p>
-  <fieldset class="qcm-groupe" id="rp8_1">
-  <legend>Quels essais de frontière prévois-tu&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp8_1" id="rp8_1__1" value="100 et 150 km/h, loin du seuil"><label for="rp8_1__1">100 et 150 km/h, loin du seuil</label></div>
-  <div class="qcm-option"><input type="radio" name="rp8_1" id="rp8_1__2" value="un seul essai, à 118 km/h"><label for="rp8_1__2">un seul essai, à 118 km/h</label></div>
-  <div class="qcm-option"><input type="radio" name="rp8_1" id="rp8_1__3" value="117 et 118 km/h, avec le niveau attendu pour chacun"><label for="rp8_1__3">117 et 118 km/h, avec le niveau attendu pour chacun</label></div>
-  <div class="qcm-option"><input type="radio" name="rp8_1" id="rp8_1__4" value="les essais qui ont déjà marché en classe"><label for="rp8_1__4">les essais qui ont déjà marché en classe</label></div>
-  </fieldset>
-  <p class="reprise-num"><b>2.</b> Le gardien a acquitté l'alarme. Le vent passe alors d'ouragan à ouragan majeur.</p>
-  <fieldset class="qcm-groupe" id="rp8_2">
-  <legend>Que doit faire la sirène&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp8_2" id="rp8_2__1" value="rester muette : l'alarme a été acquittée"><label for="rp8_2__1">rester muette : l'alarme a été acquittée</label></div>
-  <div class="qcm-option"><input type="radio" name="rp8_2" id="rp8_2__2" value="reprendre : le niveau a monté, c'est un nouvel événement"><label for="rp8_2__2">reprendre : le niveau a monté, c'est un nouvel événement</label></div>
-  <div class="qcm-option"><input type="radio" name="rp8_2" id="rp8_2__3" value="sonner seulement à la fin de l'alerte"><label for="rp8_2__3">sonner seulement à la fin de l'alerte</label></div>
-  <div class="qcm-option"><input type="radio" name="rp8_2" id="rp8_2__4" value="s'éteindre jusqu'au lendemain"><label for="rp8_2__4">s'éteindre jusqu'au lendemain</label></div>
-  </fieldset>
-  <button type="button" class="btn small" data-reprise-verif="S8">✔ Vérifier ma reprise</button>
-  <div class="feedback" id="fbRepriseS8" aria-live="polite"></div>
-</section>
-
-
 <section class="card">
   <h2>📝 Synthèse de la séquence — à retenir</h2>
   <p style="font-size:.88em;color:var(--sub)">Toutes ces notions ont été construites dans les activités 1 à 7 — rien de nouveau ici.</p>
   <h4 aria-level="3">1. Du besoin au programme (activités 1-3)</h4>
-  <p>Le <b>cahier des charges</b> impose des exigences de <b>comportement</b> et de <b>performance</b> (chiffrées). <br>On <b>élabore l'algorithme</b> en français (seuils, ordre des tests : le plus haut d'abord), on le dessine en <b>algorigramme</b> (🎓 <abbr class="sigle" title="diplôme national du brevet" tabindex="0">DNB</abbr>), puis on le traduit en blocs, <b>palier par palier</b>, en testant chaque palier.</p>
+  <p>Le <b>cahier des charges</b> impose des exigences de <b>comportement</b> et de <b>performance</b> (chiffrées). <br>On <b>élabore l'algorithme</b> en français (seuils, ordre des tests : le plus haut d'abord), on le dessine en algorigramme (🎓 <abbr class="sigle" title="diplôme national du brevet" tabindex="0">DNB</abbr>), puis on le traduit en blocs, palier par palier, en testant chaque palier.</p>
   <h4 aria-level="3">2. Commander un système réel avec un humain dans la boucle (activités 4-5)</h4>
-  <p>Le programme lit des capteurs (A1) ET une entrée humaine (bouton D2). <br>L'<b>acquittement</b> se programme avec un booléen-mémoire (<code>alarmeAcquittee</code>) et la détection d'<b>événement</b> (<code>niveauAlerte ≠ niveauPrecedent</code>). <br>Les blocs deviennent du C++ : la conversion d'échelle → <code>map()</code>, « si / sinon si / sinon » → <code>if / else if / else</code>, affichage dans un <b>sous-programme</b> (<code>afficherEtat()</code>). <br>La <b>mise au point</b> lit la trace du moniteur série pour innocenter la chaîne tronçon par tronçon.</p>
+  <p>Le programme lit des capteurs (A1) ET une entrée humaine (bouton D2). <br>L'<b>acquittement</b> se programme avec un booléen-mémoire (<code>alarmeAcquittee</code>) et la détection d'<b data-relief="n" data-def="L&#x27;instant où l&#x27;état change. En anglais : event.">événement</b> (<code>niveauAlerte ≠ niveauPrecedent</code>). <br>Les blocs deviennent du C++ : la conversion d'échelle → <code>map()</code>, « si / sinon si / sinon » → <code>if / else if / else</code>, affichage dans un <b data-relief="n" data-def="Une tâche rangée à part. En anglais : subroutine.">sous-programme</b> (<code>afficherEtat()</code>). <br>La <b>mise au point</b> lit la trace du moniteur série pour innocenter la chaîne tronçon par tronçon.</p>
   <h4 aria-level="3">3. Prouver : le protocole de test (activités 6-7)</h4>
-  <p>Un <b>protocole de test</b> se rédige AVANT : essais nominaux + <b>cas limites aux frontières</b> (62/63, 117/118, 177/178) + <b>performance mesurée</b> (&lt; 1 s) + interaction humain-machine, chacun avec son résultat ATTENDU. L'exécution remplit le tableau <i>essai / attendu / observé / verdict</i> PENDANT les essais, et le <b>PV de recette</b> conclut : prononcée ou ajournée. <br>Après correction : on rejoue tout (<b>non-régression</b>).</p>
+  <p>Un <b>protocole de test</b> se rédige AVANT : essais nominaux + <b>cas limites aux frontières</b> (62/63, 117/118, 177/178) + <b>performance mesurée</b> (&lt; 1 s) + interaction humain-machine, chacun avec son résultat ATTENDU. L'exécution remplit le tableau <i>essai / attendu / observé / verdict</i> PENDANT les essais, et le <b>PV de recette</b> conclut : prononcée ou ajournée. <br>Après correction : on rejoue tout (<b data-relief="n" data-def="Tout rejouer après une correction. En anglais : regression testing.">non-régression</b>).</p>
   <h4 aria-level="3">🇬🇧 Vocabulaire utile</h4>
   <p class="tag-zone"><span class="tag">programme = program</span><span class="tag">capteur = sensor</span><span class="tag">seuil = threshold</span><span class="tag">boucle = loop</span><span class="tag">acquitter = to acknowledge</span><span class="tag">événement = event</span><span class="tag">tester = to test</span><span class="tag">protocole de test = test protocol</span><span class="tag">recette = acceptance test</span><span class="tag">téléverser = to upload</span></p>
 </section>
@@ -3409,11 +3833,11 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
   <h2 style="justify-content:center">🧠 Prêt·e à t'entraîner ?</h2>
   <p id="synthese-eleve-bilan" style="margin:.85rem 0;padding:.65rem .85rem;border:1px solid currentColor;border-radius:.65rem;text-align:left">
     <strong>📘 Réviser avec la synthèse élève</strong><br>
-    Rappelle-toi les notions sans regarder, puis relis la fiche et vérifie tes souvenirs avant le QCM.<br>
+    Rappelle-toi les notions sans regarder, puis relis la fiche et vérifie tes souvenirs avant le QCM (questionnaire à choix multiples).<br>
     <a href="Synthèses/synthese_eleve_3e_C9.2-C8.3.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem;text-decoration:underline;font-weight:700">Ouvrir la synthèse élève →</a>
   </p>
   <p>30 questions pour vérifier toutes les notions de la séquence — dont 8 questions illustrées (algorigramme, montage, chronogramme, protocole, trace, courrier, recette) — avec corrections détaillées, minuteur facultatif et reprise possible.</p>
-  <a class="btn qcm" href="qcm_3e_C9.2-C8.3_station_alerte_cyclonique.html" style="display:inline-block;text-decoration:none">🚀 Ouvrir le <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr> d'entraînement</a>
+  <a class="btn qcm" href="qcm_3e_C9.2-C8.3_station_alerte_cyclonique.html" style="display:inline-block;text-decoration:none">🚀 Ouvrir le QCM d'entraînement</a>
 </section>
 
 </div>
@@ -3633,9 +4057,9 @@ const CHECKS = {
   },
   2: function(){
     let ok=0;
-    if(num("a2_s1")===178) ok++;
-    if(num("a2_s2")===118) ok++;
-    if(num("a2_s3")===63) ok++;
+    if(num("a2_s1")===Number(document.getElementById("a2_s1").dataset.nombreAttendu)) ok++;
+    if(num("a2_s2")===Number(document.getElementById("a2_s2").dataset.nombreAttendu)) ok++;
+    if(num("a2_s3")===Number(document.getElementById("a2_s3").dataset.nombreAttendu)) ok++;
     if($("a2_s4").value==="veille") ok++;
     if($("a2_q1").value.startsWith("losange 178 : NON")) ok++;
     if($("a2_q2").value.startsWith("parce qu'un vent à 200")) ok++;
@@ -3653,7 +4077,7 @@ const CHECKS = {
   3: function(){
     let ok=0;
     // Refonte v3 : échelle UNIQUE 0-250 km/h, seuils 63 / 118 / 178 de la maquette.
-    if(Math.abs(num("a3_p1")-125)<=2) ok++;         // 512 x 250 / 1023
+    if(Math.abs(num("a3_p1")-Number(document.getElementById("a3_p1").dataset.nombreAttendu))<=Number(document.getElementById("a3_p1").dataset.nombreMarge)) ok++;         // 512 x 250 / 1023
     if($("a3_p1b").value.startsWith("ouragan : ta vitesse")) ok++;
     if($("a3_p2").value.startsWith("tempête tropicale")) ok++;
     if($("a3_p2b").value.startsWith("sur 178 pile")) ok++;

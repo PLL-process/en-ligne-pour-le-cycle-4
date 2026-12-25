@@ -183,7 +183,9 @@ const MESURER = (svg) => {
   // ✘ débordement / ⚠ serré pour les textes
   for (const t of textes) {
     const c = t.a;
-    const hotes = cadres.filter(x => contientPt(x.b, c)).sort((a, b) => a.b.w * a.b.h - b.b.w * b.b.h);
+    // le « oui » d'un losange se pose dans le coin vide de sa boîte englobante : il n'est pas DANS le losange (24/12/2026)
+    const milieu = { x: t.b.x + t.b.w / 2, y: t.b.y + t.b.h / 2 };
+    const hotes = cadres.filter(x => contientPt(x.b, c) && (x.rect || x.dedans(c) || x.dedans(milieu))).sort((a, b) => a.b.w * a.b.h - b.b.w * b.b.h);
     if (!hotes.length) continue;
     const H = hotes[0].b;
     const sort = U(Math.max(H.x - t.b.x, t.b.X - H.X, 0));

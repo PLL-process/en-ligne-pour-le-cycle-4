@@ -49,8 +49,8 @@
             #ep-station-nuit .f.on{stroke:#c25e00}#ep-station-nuit .flux{display:none}}
         </style>
         <defs>
-          <marker id="epsnPon" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb454"/></marker>
-          <marker id="epsnPoff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7a94"/></marker>
+          <marker id="epsnPon" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb454"/></marker>
+          <marker id="epsnPoff" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12.5" markerHeight="12.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7a94"/></marker>
         </defs>
         <!-- le ciel : jour ou nuit -->
         <g id="epsnSoleil"><circle cx="40" cy="62" r="13" fill="#ffd66b"/><g stroke="#ffd66b" stroke-width="3" stroke-linecap="round"><path d="M40 40v-8M40 92v-8M18 62h-8M70 62h-8M24 46l-6-6M56 46l6-6M24 78l-6 6M56 78l6 6"/></g></g>
@@ -106,17 +106,19 @@
       <h4>📝 Version papier — suivre la chaîne d'énergie</h4>
       <p>Sans le script, le dessin n'évolue pas. Garde sa structure : les trajets sont les mêmes, mais la source qui alimente la carte dépend de la situation.</p>
       <div class="repli-regles">
-        <div><h5>Trajet secteur</h5><p>Alimentation secteur (12 V) → basculement (DISTRIBUER) → convertisseur (12 V → 5 V) → carte.</p></div>
+        <div><h5>Trajet secteur</h5><p>Alimentation secteur 12 V (volts) → basculement (DISTRIBUER) → convertisseur (12 V → 5 V) → carte.</p></div>
         <div><h5>Trajet batterie</h5><p>Batterie (12 V) → régulateur de charge → basculement → convertisseur → carte.</p></div>
       </div>
       <p><b>Règles du modèle :</b> il fait nuit ; le panneau ne produit donc pas. Le basculement privilégie le secteur s'il est disponible, sinon choisit la batterie. La réserve initiale est de 100 %. Si la batterie alimente la carte au cours d'un essai, elle perd 3 points de pourcentage dans ce scénario. Sinon, sa réserve reste identique.</p>
-      <p>1. Recopie et complète le tableau dans l'ordre. 2. Repère le trajet de l'énergie pour chaque ligne. 3. Explique dans quel cas la réserve diminue et pourquoi la carte peut rester allumée.</p>
+      <p>1. Recopie et complète le tableau dans l'ordre.<br>2. Repère le trajet de l'énergie pour chaque ligne.<br>3. Explique dans quel cas la réserve diminue et pourquoi la carte peut rester allumée.</p>
       <div class="repli-defile"><table class="repli-table"><caption>Mes trois essais de nuit</caption><thead><tr><th scope="col">Secteur</th><th scope="col">Source</th><th scope="col">Réserve finale</th><th scope="col">Carte</th></tr></thead><tbody>
       <tr><th scope="row">Disponible</th><td>……</td><td>…… %</td><td>……</td></tr>
       <tr><th scope="row">Coupé</th><td>……</td><td>…… %</td><td>……</td></tr>
       <tr><th scope="row">Revenu</th><td>……</td><td>…… %</td><td>……</td></tr>
       </tbody></table></div>
-      <details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>Essai 1 : secteur, 100 %, carte allumée. Essai 2 : batterie, 97 %, carte allumée. Essai 3 : secteur, 97 %, carte allumée. Dans les trois cas, le convertisseur fournit 5 V à la carte ; seule la source change. La batterie se décharge uniquement quand le basculement la choisit.</p></details>
+      <details class="repli-correction"><summary>✅ Vérification papier — après tes réponses</summary><p>Essai 1 : secteur, 100 %, carte allumée.<br>Essai 2 : batterie, 97 %, carte allumée.<br>Essai 3 : secteur, 97 %, carte allumée.</p>
+      <p><b>Pourquoi la carte reste allumée :</b> dans les trois cas, le convertisseur lui fournit 5 V. Seule la source change.</p>
+      <p><b>Pourquoi 97 % :</b> la batterie se décharge seulement quand le basculement la choisit, donc pendant l'essai 2. Au retour du secteur, rien ne la recharge dans ce scénario.</p></details>
     </div>
     <input type="hidden" id="ep-station-nuit-memoire" data-ep-memoire>
     <div class="ep-panneau"></div>
@@ -125,7 +127,7 @@
   <div class="ep-question-ecrite" data-ep="ep-station-nuit">
     <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel des trois essais : nuit et secteur disponible ; nuit et secteur coupé ; nuit et secteur revenu.
     <br>Il fait nuit dans les trois essais, et la carte reste allumée.
-    <br><b>Pourquoi la batterie se décharge-t-elle seulement pendant l'essai 2&nbsp;?</b></p>
+    <br>Pourquoi la batterie se décharge-t-elle seulement pendant l'essai 2&nbsp;?</p>
     <label for="ep-station-nuit-rep">Ta réponse, en deux ou trois phrases :</label>
     <textarea id="ep-station-nuit-rep" rows="4" data-save="1"></textarea>
     <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -146,7 +148,7 @@
       <p><b>Phrase à recopier :</b> « La batterie ne se décharge que lorsque le basculement la choisit : quand le secteur est coupé et que le panneau ne produit pas. »</p>
     </details>
   </div><!-- /ep-question-ecrite -->
-  <div class="retenir" id="epsnRetenir"><b>🧠 À retenir :</b> une chaîne d'énergie peut avoir plusieurs sources. Le bloc DISTRIBUER choisit laquelle alimente l'objet. Un appareil peut rester allumé alors que sa source a changé.</div>
+  <div class="retenir" id="epsnRetenir"><b>🧠 À retenir :</b> une <b>chaîne d'énergie</b> peut avoir plusieurs sources. Le bloc <b>DISTRIBUER</b> choisit laquelle alimente l'objet. Un appareil peut rester allumé alors que sa source a changé.</div>
 </div>
 <script>
 (function () {

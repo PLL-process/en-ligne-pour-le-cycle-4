@@ -120,7 +120,7 @@ with sync_playwright() as p:
     values=[c.get('value','') for c in ET.fromstring(embedded['chaine_energie_a_completer.drawio']).iter('mxCell')]
     check('Book Train : copie élève conserve fonctions et énergies à compléter',values.count('Fonction : ……………')==4 and values.count('Énergie : ……………')==5 and not any(v in {'ALIMENTER','DISTRIBUER','CONVERTIR','TRANSMETTRE'} for v in values))
     pg.goto((book/'sequence_4e_C4.1-C4.2-C4.4_book-train.html').as_uri())
-    check('Book Train : figure 4 incorporée corrigée',pg.locator('svg[aria-labelledby="fig4t fig4d"]').count()==1 and 'Commande de puissance' in pg.locator('svg[aria-labelledby="fig4t fig4d"]').text_content())
+    check('Book Train : figure 4 incorporée corrigée',pg.locator('svg[aria-labelledby="fig4t fig4d"]').count()==1 and all(m in pg.locator('svg[aria-labelledby="fig4t fig4d"]').text_content() for m in ('DISTRIBUER','Armoire : contacteurs','CONVERTIR')))
     # Vérifier les SVG dans leur vrai objet d'intégration, pas seulement seuls.
     c4=ROOT/'theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation'
     for f,page in [(FILES[0],c4/'5e/5e_C4.1/sequence_5e_C4.1-C4.8_lampadaire_intelligent.html'),(FILES[1],c4/'4e/4e_C4.1/sequence_4e_C4.1-C4.9_jardin_connecte.html'),(FILES[2],c4/'3e/3e_C4.1/sequence_3e_C4.1-C4.2_energie_station.html')]:
@@ -145,8 +145,9 @@ with sync_playwright() as p:
                    (FILES[9],FILES[9].parent.parent/'sequence_5e_C9.1-C9.3_boite_etiquetee.html')]:
         pg.goto(base+quote(page.relative_to(ROOT).as_posix()))
         el=pg.locator('img[src="Images/'+f.name+'"], object[data="Images/'+f.name+'"]')
-        check(f.name+' : appelée une fois par sa page',el.count()==1,el.count())
-        if el.count()!=1:continue
+        check(f.name+' : appelée par sa page',el.count()>=1,el.count())   # montrée à côté de chaque question qui la lit (n°331) : une fois ou plusieurs
+        if not el.count():continue
+        el=el.first
         panel=el.evaluate("e=>e.closest('.seance-panel')?.id")
         if panel:pg.locator('.seance-tab[data-panel="'+panel+'"]').click()
         el.evaluate("e=>{for(let x=e;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true}")

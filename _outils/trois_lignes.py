@@ -36,6 +36,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from couches_posees import nu  # noqa: E402  (la carte garde les infobulles et les reliefs posés après elle)
+
 DEPOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARTE_RE = re.compile(r'<section class="card trois-lignes" id="trois-lignes">.*?</section>\n', re.S)
 RUBRIQUES = (("apprendre", "📚 Ce que tu vas apprendre"), ("savoir_faire", "🛠 Ce que tu dois savoir faire"),
@@ -72,20 +75,12 @@ def carte(d: dict) -> str:
             '  <ul class="trois-lignes-liste">\n%s\n  </ul>\n</section>\n' % "\n".join(items))
 
 
-def nue(c: str) -> str:
-    """La carte telle que ses données l'écrivent : sans les infobulles de sigles (n°44) ni les mots en relief (n°398),
-    que d'autres outils posent dans la page après coup."""
-    c = re.sub(r'<abbr class="sigle"[^>]*>(.*?)</abbr>', r"\1", c, flags=re.S)
-    c = re.sub(r'<span\b[^>]*\bdata-relief="[^>]*>(.*?)</span>', r"\1", c, flags=re.S)
-    return re.sub(r"</?(?:b|strong)\b[^>]*>", "", c)
-
-
 def poser(s: str, d: dict) -> str:
     c = carte(d)
     deja = CARTE_RE.search(s)
     if deja:
         # mêmes mots : la carte reste, avec les infobulles et les reliefs qu'elle a reçus (24/12/2026)
-        if nue(deja.group(0)) != nue(c):
+        if nu(deja.group(0)) != nu(c):
             s = CARTE_RE.sub(lambda _: c, s, count=1)
     else:
         m = re.search(r'<details class="rappel-ouverture" id="ouverture"[^>]*>\s*<summary>.*?</summary>\n', s, re.S)

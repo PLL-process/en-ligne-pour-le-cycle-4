@@ -192,3 +192,12 @@ Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
 - Au téléphone (390 px), l'objet et les films prennent maintenant 352 px de large, quels que soient les cadres autour d'eux.
 
 Non exécuté : une vraie carte graphique, les postes du collège, un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 24/12/2026 (nuit) — L'algorigramme se voit : les quatre formes, puis le corrigé dessiné (n°331, n°43)
+
+- **Activité 3** : « Les quatre formes d'un algorigramme » remplace un paragraphe de cinq lignes et reste à côté de chaque question. Ses exemples viennent d'ailleurs : ils ne soufflent rien.
+- **Correction** : l'algorigramme demandé était corrigé en six lignes de texte. Il est maintenant dessiné aussi, la reprise et la sortie d'échec visibles (`_generation/corrige_algorigramme_deverrouiller.py`).
+- **Mode mission** : « 👥 Seul ou à plusieurs » se lit au départ, plus au-dessus de cinq questions.
+- `tests_4e_C2.1-C2.2_hangzhou.py` 66 / 66 (il nomme maintenant ses figures au lieu de les compter) ; n°311 34 / 34 ; objet 3D 78 / 78. Norme ISO 5807 : aucun écart. Six pages A4, comme avant.
+
+Non exécuté : un vrai téléphone, Safari, un lecteur d'écran, une classe.
