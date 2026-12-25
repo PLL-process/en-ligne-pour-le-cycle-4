@@ -696,13 +696,22 @@ function placer(){
 /* La barre de la mission colle sous la navigation du site. La feuille de style la pose à 44 px (une navigation collante
    d'une ligne, le gabarit des séquences) ; une navigation qui ne colle pas (les TP) la laisserait flotter à 44 px du
    haut, le texte défilant au-dessus d'elle, et une navigation plus haute la recouvrirait : on mesure. */
+function clavierDedans(){ try { return !!tete.querySelector(":focus-visible"); } catch (e) { return tete.contains(D.activeElement); } }          // un vieux Safari (avant 15.4) ne connaît pas « :focus-visible » : la mission doit s'ouvrir quand même
+var basNav = 0;          // ce que la navigation du site garde collé en haut : 47 px à la souris, 59 au doigt, 0 si elle défile ou s'il n'y en a pas
 function caler(){
-  if (!tete) return; var n = $("#navharm"), h = 44;
+  if (!tete) return; var n = $("#navharm"), h = 0;          // sans navigation (les lexiques), la tête se colle tout en haut : à 44 px, le texte défilait au-dessus d'elle
   if (n){ var s = getComputedStyle(n); h = (s.display !== "none" && (s.position === "sticky" || s.position === "fixed")) ? Math.round(n.getBoundingClientRect().height + (parseFloat(s.top) || 0)) : 0; }
-  tete.style.top = Math.abs(h - 44) > 4 ? h + "px" : ""; degager();
+  basNav = h;
+  /* Au téléphone (décision de Pascal, 25/12/2026) : les barres prenaient 38 % de l'écran. Quand l'élève descend, seule la
+     ligne de progression reste collée ; le titre est déjà celui de l'activité, juste dessous. Un haut négatif suffit : la
+     tête remonte avec la page et s'arrête à sa dernière ligne, sans que rien ne saute. Elle est entière au début de l'écran,
+     et tant que le clavier est dedans (WCAG 2.4.11). « Petit » : étroit, ou couché (peu de hauteur). */
+  var petit = actif && window.matchMedia("(max-width:640px),(max-height:500px)").matches && !clavierDedans();
+  if (petit) h -= Math.max(0, Math.round($("#msRail").parentNode.getBoundingClientRect().top - tete.getBoundingClientRect().top) - 4);
+  tete.style.top = petit || Math.abs(h - 44) > 4 ? h + "px" : ""; degager();
 }
 /* Tout défilement vers un élément (un lien, la touche Tab, le navigateur) s'arrête sous la barre de la mission, à sa hauteur du
-   moment : 100 px à l'ordinateur, jusqu'à 265 au téléphone. La marge fixe de la page (64 px) laissait le titre dessous (24/12/2026). */
+   moment : une centaine de pixels. La marge fixe de la page (64 px) laissait le titre dessous (24/12/2026). */
 function degager(){ D.documentElement.style.scrollPaddingTop = actif && tete ? ((tete.style.top ? parseFloat(tete.style.top) : 44) + tete.offsetHeight + 10) + "px" : ""; }
 function voirRevenir(){ if (!revenir) return; var v = !actif && horsVue; if (v && !place) placer(); revenir.classList.toggle("voir", v); }
 /* ═══ Figer les animations (WCAG 2.2.2 ; veille du 16/11/2026) : une boucle sans fin (un flux, un moteur qui tourne,
@@ -771,6 +780,10 @@ function chrome(){
   $("#msPrec").addEventListener("click", function(){ aller(k - 1); });
   $("#msSuiv").addEventListener("click", suivant);
   $("#msVerif").addEventListener("click", verifier);
+  /* la tête se recale quand le clavier y entre ou en sort, et quand sa hauteur change (un titre qui passe à deux lignes) */
+  tete.addEventListener("focusin", function(){ if (actif) caler(); });
+  tete.addEventListener("focusout", function(){ setTimeout(function(){ if (actif) caler(); }, 0); });
+  if (window.ResizeObserver) new ResizeObserver(function(){ if (actif) caler(); }).observe(tete);
   $("#msRail").addEventListener("click", function(ev){ var b = ev.target.closest("[data-k]"); if (b) aller(+b.dataset.k); });
 }
 function parties(seul){ var t = []; Object.keys(parPanneau).forEach(function(id){ if (seul && id !== seul) return; parPanneau[id].forEach(function(e){ if (e.t === "partie" && e.champs.some(function(f){ return cle(f) !== undefined; })) t.push(e); }); }); return t; }
@@ -956,7 +969,7 @@ function montrer(haut){
   /* TP à phases : un écran fait des cartes rattachées (hors de la phase) ne montre pas la phase vide autour */
   if (G.phases) panneau.classList.toggle("ms-cache", !s.n.some(function(n){ return panneau.contains(n); }));          // passé le premier écran, la question de la page et sa barre d'outils attendent
   M.loin[panneau.id] = Math.max(M.loin[panneau.id] || 0, k); (M.vus[panneau.id] = M.vus[panneau.id] || {})[k] = 1;
-  barre(); degager(); M.k[panneau.id] = k; ecrire(); niveaux();
+  barre(); caler(); M.k[panneau.id] = k; ecrire(); niveaux();
   /* l'écran qui ouvre la séquence commence par son ouverture dépliée — « 🎯 Avant de commencer : trois choses à lire »
      (n°337), la situation, la problématique — et non par la tête de la mission, plus bas : l'élève lit avant de faire
      (17/11/2026 ; avant, ce premier écran défilait de 3 000 à 5 500 px au-delà de l'ouverture). Repliée (« 📖 Rappel »,
@@ -981,7 +994,7 @@ function montrer(haut){
   if (k === 0 && premier && h1 && h1.offsetParent && (h1.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
       && (!tete || (h1.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))
       && cible.getBoundingClientRect().top - h1.getBoundingClientRect().top < 400) cible = h1;
-  if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
+  if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - (basNav ? Math.max(52, basNav + 8) : $("#navharm") && window.innerHeight > 500 ? 52 : 8)); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
    de niveau 2 ; un titre de l'écran ne descend que d'un niveau à la fois — « a) » (h4) sous le titre de l'activité (h2)

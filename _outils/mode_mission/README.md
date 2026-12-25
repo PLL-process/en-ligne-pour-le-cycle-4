@@ -85,7 +85,8 @@ Ce que le moteur a appris pour cela :
   `#btn-effacer`, `#clear`) : une clé retirée juste après un appui sur lui (`banc_effacement.mjs` le joue) ;
 - **la navigation du site tient sur une ligne** en mission (elle défile de côté) : à cinq liens, celle des ateliers
   prenait trois lignes collées en haut d'un téléphone et recouvrait la barre de la mission ; la barre se cale sous
-  elle à sa hauteur mesurée — ou tout en haut quand la navigation ne colle pas (les TP) ;
+  elle à sa hauteur mesurée — ou tout en haut quand la navigation ne colle pas (les TP) ou n'existe pas (les lexiques,
+  25/12/2026 : la barre s'y arrêtait 44 px trop bas, et le texte défilait au-dessus d'elle) ;
 - **le bouton d'entrée se cache une fois entré** : sans le cadre « Ma progression », il restait au-dessus de la barre.
 
 Une page **engendrée** reçoit le bloc de son générateur : `ateliers-representations/_generation/build.py` et
@@ -158,6 +159,14 @@ Une page **engendrée** reçoit le bloc de son générateur : `ateliers-represen
   l'écran en cours, et un écrit sans vérification ne s'allumait jamais.
 - **Montre chaque écran depuis son début**, même quand l'élève avait défilé dans le précédent. Dans une séquence
   découpée en pages, qui passe à la page suivante en mission y arrive en mission.
+- **Se fait petit au téléphone** (Pascal, 25/12/2026 : « publie cette barre réduite au téléphone »). Navigation, tête et
+  barre basse prenaient plus du tiers de l'écran. Quand l'élève descend, la tête remonte avec la page et s'arrête à sa
+  dernière ligne, la progression ; elle est entière au début de chaque écran, et tant que le clavier est dedans
+  (WCAG 2.4.11). C'est un `top` négatif sur un élément `sticky` (`caler()`) : rien n'est retiré de la page, rien ne saute.
+  « Téléphone » : 640 px de large au plus, ou 500 px de haut au plus. **Couché**, la navigation du site défile avec la page
+  et la barre basse se serre (boutons de 44 px) : les pages disent « tourne ton téléphone » pour lire une chaîne en ligne
+  (n°376), et il n'y restait que 40 % de l'écran. Rien ne change sur une tablette ni sur un ordinateur. Un bloc collé en
+  haut dans une page se cale sous `.ms-tete` : `top` calculé + hauteur (le `top` peut être négatif).
 
 **L'éditeur Python reste sous les yeux (17/11/2026).** Pascal, sur `3e_C9.1` : « on dit que l'éditeur Python est
 intégré à l'activité, mais je ne le vois pas ». Une activité « prédire → tester → reporter » pose ses prédictions
@@ -199,6 +208,7 @@ après, sur les 5 pages qui portent un éditeur).
 | `banc_defaut.mjs` | sur **toute** page qui porte le bloc, en navigateur d'élève : elle s'ouvre en mission, se quitte et s'en souvient, revient en mission une fois la sauvegarde effacée, s'imprime entière ; sans bouton d'effacement, le navigateur ne garde que le choix d'affichage |
 | `banc_ancre.mjs` | sur deux TP de l'atelier CAO, en navigateur d'élève : une page ouverte par « page.html#ancre » montre l'écran de l'ancre (A1 à A5) ; une ancre d'une autre séance ou d'une autre phase d'un TP ouvre cette séance, à son écran, titre sous la barre, en mission comme en page complète (C1 à C9) ; un écran sans question ne s'annonce « vu » que s'il a été ouvert, pas seulement dépassé par un saut dans la barre (B1 à B4) ; une mémoire d'avant le 04/12/2026 garde sa barre allumée (B5) |
 | `banc_rail_long.mjs` | sur un TP de 83 écrans et une séquence de 12, en vue élève à 390 px : au-delà de 20 écrans la barre est un dessin (aucun bouton, aucun arrêt de tabulation, cachée aux lecteurs d'écran, « écran n sur N » écrit), « Suivant » avance, un clic de souris sur un pas y mène encore ; jusqu'à 20 écrans, un bouton par écran (L1 à L6) |
+| `banc_telephone.mjs` | sur huit pages, en navigateur d'élève, à 390 × 760 et au doigt : tête entière au début d'un écran, puis la seule ligne de progression sous la navigation, barres sous un budget (A, B), rien ne saute (C), clavier (D), doigt (E), liens directs (F), téléphone couché (G), tablette et ordinateur inchangés (H), page sans navigation (I), traits alignés (J), vieux Safari (L) ; un premier argument : la racine d'une autre copie du site |
 | `../controle_mode_mission.py` | chaque document élève porte le bloc, celui de la source, une fois (M1 à M4) ; `../tests_controle_mode_mission.py` l'éprouve |
 
 ## Poser le mode mission sur une séquence
