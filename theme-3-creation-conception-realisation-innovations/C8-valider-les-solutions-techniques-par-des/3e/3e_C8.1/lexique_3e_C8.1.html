@@ -4,25 +4,163 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lexique — 3e_C8.1</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;line-height:1.55;color:#1a1a1a}
-h1{color:#1d4e89}h2{color:#2966b1;border-bottom:2px solid #e0e8f5;padding-bottom:4px}
-.box{background:#f0f6ff;border-left:4px solid #1d4e89;padding:12px 16px;margin:12px 0;border-radius:0 8px 8px 0}
-.attention{background:#fff6e0;border-left:4px solid #b8860b}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94em}
-th,td{border:1px solid #b9cbe4;padding:7px 9px;text-align:left}th{background:#e8f0fb;color:#1d4e89}
-ul{padding-left:1.2em}footer{margin-top:32px;font-size:.85em;color:#666}
-#navharm{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0}#navharm a{padding:5px 11px;border:1.5px solid #b9cbe4;border-radius:999px;background:#f0f7ff;color:#1d4e89;font-size:.88em;text-decoration:none;line-height:1.2}#navharm a:hover{border-color:#1d4e89}@media print{#navharm{display:none}}
-@media print{
-/* — impression : fond blanc, couleurs conservées (décision du 02/09/2026) — */
-  th{background:#fff!important;background-image:none!important;border-color:#999!important;box-shadow:none!important}
-}
-</style>
 <style>
-/* La ligne des compétences au premier écran, chaque étiquette avec sa bulle (n°388, n°390, 11/12/2026) */
-.badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px auto 14px}
-.badges .badge{display:inline-block;padding:3px 11px;border:1px solid currentColor;border-radius:999px;font-size:.82em;font-weight:600;color:#2966b1}
+  :root{ --bg:#050f24; --panel:#0d2347; --border:#274a8a; --title:#81aaff;
+          --sub:#9bbefc; --head:#c68ef2; --text:#e4eaf5; --hl:#61dafb; }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);margin:0;padding:0 16px 60px;line-height:1.55;
+       font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+  h1{font-size:1.45em;text-align:center;margin:22px 0 4px;color:var(--title)}
+  .sub{text-align:center;color:var(--sub);margin-bottom:14px;font-size:.95em}
+  main{max-width:880px;margin:0 auto}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:14px;
+           padding:14px 20px;margin-bottom:16px}
+  h2{color:var(--head);font-size:1.05em;margin:.2em 0 .6em}
+  dl{margin:0}
+  dt{font-weight:700;color:var(--hl);margin-top:.7em}
+  dd{margin:.15em 0 0 0}
+  dd.vide{color:var(--sub);font-style:italic}
+  .compte{color:var(--sub);font-size:.85em}
+  nav a{color:var(--hl)}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px auto 4px;max-width:880px}
+  .badges .badge{display:inline-block;padding:3px 11px;border:1px solid var(--border);border-radius:999px;
+                 font-size:.82em;font-weight:600;color:var(--sub)}
+  .badges .badge.code{color:var(--hl)}
+  footer{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}
+  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;overflow-wrap:anywhere}
+  @media print{
+    body{background:#fff;color:#000;padding:0}
+    section{background:#fff;border:1px solid #666;break-inside:avoid}
+    h1,h2,dt{color:#000} dd.vide{color:#444} nav,footer{display:none}
+    /* — impression : fond blanc, couleurs conservées (décision de Pascal, 02/09/2026).
+       Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
+       les 59 lexiques engendrés, et la première régénération l'a effacée (règle n°283). — */
+    .compte,.sub{color:#1a6af8}
+    small.source{color:#444}
+  }
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"3e_C8.1":{"k":{"e":"La validation du comportement mécanique d’un matériau","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les modes de sollicitation des matériaux (flexion, torsion) ;","L’indice énergétique et l’indice de réparabilité."]},"t":"Mettre en œuvre une simulation pour valider la tenue mécanique d’un matériau.","n":"3e","p":"C8","pt":"Valider les solutions techniques par des simulations ou par des protocoles de tests","th":3,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 <!-- mode-mission v1 : début — un exercice à la fois ; source unique : _outils/mode_mission/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
 /* Mode mission v1 — un exercice à la fois. Source unique : _outils/mode_mission/ (poser.py).
@@ -1576,151 +1714,200 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </script>
 <!-- mode-mission v1 : fin -->
 <!-- lisibilite-ecran v9 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
-<style>@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}@media screen and (pointer:coarse){summary{min-height:44px!important;align-content:center}input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=hidden]),select,textarea{min-height:44px!important}nav#navharm a{min-height:44px!important;display:inline-flex;align-items:center}.btn,button.btn,a.btn,.toolbar .btn{min-height:44px!important}.badges .badge[role=button],.badges .badge[data-comp]{position:relative}.badges .badge[role=button]::after,.badges .badge[data-comp]::after{content:"";position:absolute;inset:-7px;border-radius:inherit}}@media screen and (max-width:480px){main p,main li,main dd,main dt,main figcaption,main td,main th,main label,main summary,main legend{font-size:max(16px,1em)}main p a,main li a,main dd a,main td a,main p code,main li code,main dd code,main td code,main label code{overflow-wrap:anywhere}}@media screen{h1,h2,h3{text-wrap:balance}}</style>
+<style>@media screen and (max-width:700px){p.sub.ms-entete{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{html:has(body.ms){scroll-padding-bottom:104px}}@media screen and (pointer:coarse){summary{min-height:44px!important;align-content:center}input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=hidden]),select,textarea{min-height:44px!important}nav#navharm a{min-height:44px!important;display:inline-flex;align-items:center}.btn,button.btn,a.btn,.toolbar .btn{min-height:44px!important}.badges .badge[role=button],.badges .badge[data-comp]{position:relative}.badges .badge[role=button]::after,.badges .badge[data-comp]::after{content:"";position:absolute;inset:-7px;border-radius:inherit}}@media screen and (max-width:480px){main p,main li,main dd,main dt,main figcaption,main td,main th,main label,main summary,main legend{font-size:max(16px,1em)}main p a,main li a,main dd a,main td a,main p code,main li code,main dd code,main td code,main label code{overflow-wrap:anywhere}}@media screen{h1,h2,h3{text-wrap:balance}}</style>
 <!-- lisibilite-ecran : fin -->
-<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
-<style>
-/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
-.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
-.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
-#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
-  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
-  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
-  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
-#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
-#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
-#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
-#infobulle-comp .ib-ligne{margin:0 0 6px}
-#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
-#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
-#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
-#infobulle-comp .ib-liste li{margin:0 0 3px}
-#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
-@media print{#infobulle-comp{display:none!important}}
-</style>
-<script type="application/json" id="infobulle-comp-donnees">{"3e_C8.1":{"k":{"e":"La validation du comportement mécanique d’un matériau","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les modes de sollicitation des matériaux (flexion, torsion) ;","L’indice énergétique et l’indice de réparabilité."]},"t":"Mettre en œuvre une simulation pour valider la tenue mécanique d’un matériau.","n":"3e","p":"C8","pt":"Valider les solutions techniques par des simulations ou par des protocoles de tests","th":3,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
-<script>
-/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
-   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
-   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
-(function(){
-  "use strict";
-  if (window.__infobulleComp) return;
-  window.__infobulleComp = true;
-  var src = document.getElementById("infobulle-comp-donnees");
-  var DONNEES = {};
-  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
-  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
-  var pop = null, ouvert = null, epingle = null, delai = null;
-
-  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
-  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
-
-  function fabriquer(){
-    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
-    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
-    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
-    document.body.appendChild(pop);
-  }
-  function remplir(code, d, texte){
-    pop.textContent = "";
-    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
-    pop.appendChild(el("p", "ib-comp", texte));
-    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
-    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
-    if (d.k && d.k.c && d.k.c.length) {
-      var q = el("div", "ib-ligne");
-      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
-      var ul = el("ul", "ib-liste");
-      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
-      q.appendChild(ul); pop.appendChild(q);
-    }
-    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
-  }
-  function placer(b){
-    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
-    pop.style.maxHeight = "none";
-    var w = pop.offsetWidth, h = pop.offsetHeight;
-    var x = Math.max(12, Math.min(r.left, vw - w - 12));
-    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
-    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
-    if (h <= dessous) { y = r.bottom + 8; }
-    else if (h <= dessus) { y = r.top - 8 - h; }
-    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
-    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
-    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
-  }
-  function montrer(b){
-    if (!pop) fabriquer();
-    var code = b.getAttribute("data-comp"), d = DONNEES[code];
-    if (!d) return;
-    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
-    pop.classList.add("ib-ouverte");
-    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
-    placer(b);
-  }
-  function cacher(){
-    if (!pop || !ouvert) return;
-    pop.classList.remove("ib-ouverte");
-    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
-    ouvert = null; epingle = null;
-  }
-
-  function brancher(b){
-    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
-    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
-    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
-    b.setAttribute("data-comp", code);
-    if (m) b.setAttribute("data-comp-texte", m[1]);
-    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
-    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
-    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
-    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
-    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
-    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
-    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
-    b.addEventListener("click", function(e){
-      e.stopPropagation();
-      if (epingle === b) { cacher(); return; }
-      cacher(); montrer(b); epingle = b;
-    });
-    b.addEventListener("keydown", function(e){
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
-    });
-  }
-  function init(){
-    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
-    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
-    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
-    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
-    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-})();
-</script>
-<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
-<nav id="navharm"><a href="../../../../index.html">⌂ Accueil</a><a href="sequence_3e_C8.1_mat-de-la-station.html">📘 La séquence</a><a href="qcm_3e_C8.1_mat-de-la-station.html">🧠 Le <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr></a><a href="lexique_3e_C8.1.html">📖 Lexique</a></nav>
-<main>
+<nav style="padding-top:12px"><a href="sequence_3e_C8.1_mat-de-la-station.html">← Revenir à la séquence</a></nav>
+<header>
 <h1>📖 Lexique — 3e_C8.1</h1>
-<div class="badges"><span class="badge niveau">Niveau 3e</span> <span title="Programme 2024 — 3e_C8.1 : Mettre en œuvre une simulation pour valider la tenue mécanique d’un matériau." class="badge code">3e_C8.1</span></div>
-<table><tr><th>Mot</th><th>Ce qu'il veut dire</th></tr>
-<tr><td><b>Mettre en œuvre une simulation</b></td><td>Choisir le cas de charge, la géométrie et la limite de comparaison, puis assumer le résultat.</td></tr>
-<tr><td><b>Cas de charge</b></td><td>La façon dont le calcul charge la pièce. Ici : poussée de 100 N (newtons) en tête, ou vent réparti.</td></tr>
-<tr><td><b>Pression dynamique</b></td><td>q = ½ ρ V². À 150 km/h : 1063 Pa (pascals). Dépend du carré de la vitesse.</td></tr>
-<tr><td><b>Coefficient de forme</b></td><td>Chiffre qui dit combien une section freine le vent : 1.2 pour un tube rond, 2 pour un carré.</td></tr>
-<tr><td><b>Moment de flexion</b></td><td>Force × bras de levier, en N·m. Maximal à l'encastrement.</td></tr>
-<tr><td><b>Encastrement</b></td><td>Liaison qui bloque à la fois le déplacement et la rotation. C'est là que la contrainte est la plus forte.</td></tr>
-<tr><td><b>Flèche</b></td><td>Déplacement en tête sous charge, en mm. Limitée à 40 mm ici.</td></tr>
-<tr><td><b>Limite élastique</b></td><td>Contrainte au-delà de laquelle la déformation reste. Toujours sous la résistance à la rupture.</td></tr>
-<tr><td><b>Coefficient de sécurité</b></td><td>Limite ÷ contrainte. Exigé à 3. S'annonce avec sa limite.</td></tr>
-<tr><td><b>Fatigue</b></td><td>Ruine d'une pièce sous des charges répétées, bien en dessous de sa charge de rupture. Hors modèle ici.</td></tr>
-<tr><td><b>Angle mort</b></td><td>Ce qu'un instrument ne peut pas voir. Deux instruments peuvent partager le même.</td></tr>
-<tr><td><b>Hauteur de mesure</b></td><td>2000 mm au-dessus du toit : en dessous, l'anémomètre lit les turbulences et non le vent.</td></tr>
-</table>
+<p class="sub ms-entete">43 mots de l'ouverture et des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<div class="badges ms-entete"><span class="badge niveau">Niveau 3e</span> <span title="Programme 2024 — 3e_C8.1 : Mettre en œuvre une simulation pour valider la tenue mécanique d’un matériau." class="badge code">3e_C8.1</span></div>
+</header>
+<main>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 24 mots</span></h2>
+ <dl>
+  <dt>protocole</dt>
+  <dd>Les décisions et les étapes d&#x27;un essai, écrites avant. En anglais : test protocol. <small class="source">Source : même définition que dans le lexique de 3e_C8.2 ; la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>flèche</dt>
+  <dd>Déplacement en tête sous charge, en mm. Limitée à 40 mm ici. <small class="source">Source : le lexique du lot, écrit à la main le 30/08/2026 (tableau « Mot / Ce qu&#x27;il veut dire ») : définition reprise mot pour mot</small></dd>
+  <dt>coefficient de sécurité</dt>
+  <dd>Limite ÷ contrainte. Exigé à 3. S&#x27;annonce avec sa limite. <small class="source">Source : le lexique du lot, écrit à la main le 30/08/2026 (tableau « Mot / Ce qu&#x27;il veut dire ») : définition reprise mot pour mot</small></dd>
+  <dt>fatigue</dt>
+  <dd>Ruine d&#x27;une pièce sous des charges répétées, bien en dessous de sa charge de rupture. Hors modèle ici. <small class="source">Source : le lexique du lot, écrit à la main le 30/08/2026 (tableau « Mot / Ce qu&#x27;il veut dire ») : définition reprise mot pour mot</small></dd>
+  <dt>hypothèse</dt>
+  <dd>Une explication que tu proposes avant de savoir, et qu&#x27;il faudra vérifier. <small class="source">Source : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se (même définition que dans le lexique de 3e_C8.2)</small></dd>
+  <dt>critère</dt>
+  <dd>Ce qui sert à juger : un critère de réussite dit à quoi on reconnaît un travail réussi. <small class="source">Source : Larousse en ligne, « critère », sens 1 — https://www.larousse.fr/dictionnaires/francais/crit%C3%A8re/20567 (même définition que dans le lexique de 3e_C8.2)</small></dd>
+  <dt>simulation</dt>
+  <dd>Un essai joué par un logiciel. <small class="source">Source : même définition que dans le lexique de 4e_C8.1 ; la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>simulateur</dt>
+  <dd>Un programme qui imite sur l&#x27;écran le fonctionnement d&#x27;une machine. <small class="source">Source : Larousse en ligne, « simulateur », sens 2 : « Programme mis au point pour représenter à l&#x27;aide d&#x27;un ordinateur le fonctionnement d&#x27;une machine » — https://www.larousse.fr/dictionnaires/francais/simulateur (même définition que dans le lexique de 3e_C9.1)</small></dd>
+  <dt>cahier des charges</dt>
+  <dd>Ce que l&#x27;objet doit faire, avec des seuils chiffrés. En anglais : specifications. <small class="source">Source : même définition que dans le lexique de 3e_C7.3 ; la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>anémomètre</dt>
+  <dd>Il mesure la vitesse du vent. En anglais : anemometer. <small class="source">Source : même définition que dans le lexique de 3e_C7.5 ; la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>élastique</dt>
+  <dd>Se dit d&#x27;une pièce qui reprend sa forme quand on retire la charge, comme un ressort. Au-delà de sa limite élastique, elle reste déformée pour toujours. En anglais : elastic. <small class="source">Source : même définition que dans le lexique de 4e_C8.1 ; activité 2 ter de la séquence (l&#x27;essai réel de la console) ; le modèle _generation/console_jardiniere.py</small></dd>
+  <dt>limite élastique</dt>
+  <dd>Contrainte au-delà de laquelle la déformation reste. Toujours sous la résistance à la rupture. <small class="source">Source : le lexique du lot, écrit à la main le 30/08/2026 (tableau « Mot / Ce qu&#x27;il veut dire ») : définition reprise mot pour mot</small></dd>
+  <dt>matériau</dt>
+  <dd>Une matière choisie pour fabriquer une pièce, à cause de ses qualités : solide, légère, transparente… <small class="source">Source : même définition que dans le lexique de 3e_C4.1 ; le vocabulaire de la séquence 5e_C4.1 du site</small></dd>
+  <dt>mât</dt>
+  <dd>Un long poteau dressé. Ici, il porte l&#x27;anémomètre de la station, et il doit tenir au vent. <small class="source">Source : la séquence, « Ce que tu vas apprendre » : « Régler une simulation pour vérifier qu&#x27;un mât tiendra au vent. »</small></dd>
+  <dt>banc d&#x27;essai</dt>
+  <dd>Une installation où l&#x27;on met une vraie pièce à l&#x27;épreuve, en la chargeant et en mesurant. Ici, celui qui a poussé sur les cinq mâts. <small class="source">Source : la séquence, situation déclenchante : « l&#x27;avis rendu après le banc d&#x27;essai des cinq mâts » ; « Le banc a poussé 100 N »</small></dd>
+  <dt>charge</dt>
+  <dd>La force qui s&#x27;applique à une pièce : la poussée du banc, ou celle du vent. <small class="source">Source : la séquence, séance 2 : « Moment sous la poussée du banc ; moment sous le vent »</small></dd>
+  <dt>cas de charge</dt>
+  <dd>La façon dont le calcul charge la pièce. Ici : poussée de 100 N (newtons) en tête, ou vent réparti. <small class="source">Source : le lexique du lot, écrit à la main le 30/08/2026 (tableau « Mot / Ce qu&#x27;il veut dire ») : définition reprise mot pour mot</small></dd>
+  <dt>moment de flexion</dt>
+  <dd>Force × bras de levier, en N·m. Maximal à l&#x27;encastrement. <small class="source">Source : le lexique du lot, écrit à la main le 30/08/2026 (tableau « Mot / Ce qu&#x27;il veut dire ») : définition reprise mot pour mot</small></dd>
+  <dt>pression dynamique</dt>
+  <dd>q = ½ ρ V². À 150 km/h : 1063 Pa (pascals). Dépend du carré de la vitesse. <small class="source">Source : le lexique du lot, écrit à la main le 30/08/2026 (tableau « Mot / Ce qu&#x27;il veut dire ») : définition reprise mot pour mot</small></dd>
+  <dt>profilé</dt>
+  <dd>Une longue barre dont la coupe a partout la même forme : un tube rond, un tube carré, une cornière. <small class="source">Source : la séquence, séance 2, tableau des profilés : « Tube aluminium Ø50 × 3, ronde »</small></dd>
+  <dt>OST</dt>
+  <dd>Abréviation de « objet ou système technique » : le mot du programme pour parler des deux à la fois. <small class="source">Source : programme de technologie du cycle 4, BO n°9 du 29/02/2024, préambule : « les objets ou systèmes techniques (OST) » ; Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10</small></dd>
+  <dt>comparer</dt>
+  <dd>Regarder deux choses côte à côte pour dire ce qu&#x27;elles ont de pareil et ce qu&#x27;elles ont de différent. <small class="source">Source : TLFi (CNRTL), « comparer », sens A (rapprocher pour faire voir les ressemblances et les différences) — https://www.cnrtl.fr/definition/comparer</small></dd>
+  <dt>décrire</dt>
+  <dd>Dire en détail comment est une chose : ce qu&#x27;on voit, ses parties, ce qu&#x27;elle fait. <small class="source">Source : TLFi (CNRTL), « décrire », sens B.1 (représenter en détail, par écrit ou oralement) — https://www.cnrtl.fr/definition/d%C3%A9crire</small></dd>
+  <dt>relever</dt>
+  <dd>Noter par écrit une valeur ou une information qu&#x27;on vient de lire ou de mesurer. <small class="source">Source : TLFi (CNRTL), « relever », sens C.2.b (noter par écrit ; noter le chiffre indiqué par un compteur) — https://www.cnrtl.fr/definition/relever</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 2 mots</span></h2>
+ <dl>
+  <dt>encastrement</dt>
+  <dd>Liaison qui bloque à la fois le déplacement et la rotation. C&#x27;est là que la contrainte est la plus forte. <small class="source">Source : le lexique du lot, écrit à la main le 30/08/2026 (tableau « Mot / Ce qu&#x27;il veut dire ») : définition reprise mot pour mot</small></dd>
+  <dt>verdict</dt>
+  <dd>Un jugement final, qui tranche une question. <small class="source">Source : Larousse en ligne, « verdict », sens 2 : « Jugement sévère, de caractère définitif sur un sujet quelconque » — https://www.larousse.fr/dictionnaires/francais/verdict (même définition que dans le lexique de 5e_C9.1)</small></dd>
+ </dl>
+</section>
+<section id="seance-s2">
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 4 mots</span></h2>
+ <dl>
+  <dt>coefficient de forme</dt>
+  <dd>Chiffre qui dit combien une section freine le vent : 1.2 pour un tube rond, 2 pour un carré. <small class="source">Source : le lexique du lot, écrit à la main le 30/08/2026 (tableau « Mot / Ce qu&#x27;il veut dire ») : définition reprise mot pour mot</small></dd>
+  <dt>galvanisé</dt>
+  <dd>Couvert de zinc pour moins rouiller. En anglais : galvanized. <small class="source">Source : même définition que dans le lexique de 5e_C7.3 ; la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>marge</dt>
+  <dd>Ce qu&#x27;on a en plus du besoin, en pourcentage. En anglais : margin. <small class="source">Source : même définition que dans le lexique de 3e_C7.4 ; la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt><abbr class="sigle" title="polychlorure de vinyle" tabindex="0">PVC</abbr></dt>
+  <dd>Un plastique rigide ; chauffé, il dégage du chlorure d&#x27;hydrogène, un gaz toxique. <small class="source">Source : même définition que dans le lexique de 3e_C7.3 ; la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s3">
+ <h2>📚 Séance 3 — les mots de la séance <span class="compte">· 13 mots</span></h2>
+ <dl>
+  <dt>angle mort</dt>
+  <dd>Ce qu&#x27;un instrument ne peut pas voir. Deux instruments peuvent partager le même. <small class="source">Source : le lexique du lot, écrit à la main le 30/08/2026 (tableau « Mot / Ce qu&#x27;il veut dire ») : définition reprise mot pour mot</small></dd>
+  <dt>conditions de mesure</dt>
+  <dd>Ce qui entoure un essai et peut changer son résultat. <small class="source">Source : même définition que dans le lexique de 3e_C3.1 ; même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 3, schéma du protocole : « la même charge transportée, le même revêtement sec, la même vitesse de départ »</small></dd>
+  <dt>désignation</dt>
+  <dd>Dans le cahier des charges, la phrase qui dit la fonction : elle commence par un verbe à l&#x27;infinitif, comme « résister à la pluie ». <small class="source">Source : même définition que dans le lexique de 4e_C4.1 ; la séquence, séance 4 (encadré « À retenir »)</small></dd>
+  <dt>exigence</dt>
+  <dd>Une ligne du cahier des charges et son seuil. En anglais : requirement. <small class="source">Source : même définition que dans le lexique de 4e_C7.3 ; la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>flexibilité</dt>
+  <dd>L&#x27;écart accepté par le client, de F0 à F3. En anglais : flexibility. <small class="source">Source : même définition que dans le lexique de 4e_C8.1 ; la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>fonction contrainte</dt>
+  <dd>Une condition que l&#x27;objet doit respecter : elle le relie à un seul interacteur. On la note FC. <small class="source">Source : même définition que dans le lexique de 4e_C4.1 ; la séquence, séance 4</small></dd>
+  <dt>fonction principale</dt>
+  <dd>Le service que l&#x27;objet rend : elle relie deux interacteurs en passant par l&#x27;objet. On la note FP. <small class="source">Source : même définition que dans le lexique de 4e_C4.1 ; la séquence, séance 4</small></dd>
+  <dt>hauban</dt>
+  <dd>Un câble tendu qui retient un mât pour l&#x27;empêcher de pencher. <small class="source">Source : la séquence, séance 3 : « Un hauban accroché au toit »</small></dd>
+  <dt>interacteur</dt>
+  <dd>Un élément extérieur à l&#x27;objet, qui agit sur lui ou sur lequel il agit : une personne, la pluie, un autre objet. <small class="source">Source : même définition que dans le lexique de 4e_C4.1 ; la séquence, séance 4</small></dd>
+  <dt>justifier</dt>
+  <dd>Donner la raison, preuve à l&#x27;appui. <small class="source">Source : même définition que dans le lexique de 3e_C7.1 ; Atelier des représentations « Le besoin » (4e), « Les mots de l&#x27;exercice » de « Le besoin évolue : de l&#x27;arrosoir au système connecté », repris dans l&#x27;activité 5</small></dd>
+  <dt>seuil</dt>
+  <dd>La valeur limite à partir de laquelle quelque chose change : une alerte part, une pièce est acceptée ou refusée. <small class="source">Source : Larousse en ligne, « seuil », sens 4 — https://www.larousse.fr/dictionnaires/francais/seuil/72432 (même définition que dans le lexique de 3e_C8.2)</small></dd>
+  <dt>système technique</dt>
+  <dd>Un ensemble d&#x27;éléments reliés entre eux, qui agissent ensemble et avec ce qui les entoure pour rendre un service. <small class="source">Source : Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10 : « Un objet ou un système technique est un ensemble structuré d&#x27;éléments (composants ou sous-ensembles) qui interagissent entre eux et avec leur environnement pour rendre un service (répondre à un ou à plusieurs besoins) » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/college/cycle-4/17103-guide-daccompagnement-du-programme-de-technologie-c4-mai-2024.pdf ; programme de technologie du cycle 4, BO n°9 du 29/02/2024, préambule : « La distinction entre objet et système techniques dépend du niveau d&#x27;observation et d&#x27;analyse de l&#x27;observateur »</small></dd>
+  <dt>verbe à l&#x27;infinitif</dt>
+  <dd>La forme du verbe qu&#x27;on trouve dans le dictionnaire, sans conjugaison : résister, prendre, envoyer, être. <small class="source">Source : même définition que dans le lexique de 3e_C7.1 ; le vocabulaire de la séquence 5e_C4.1 du site, qui cite : la séquence 4e_C4.1 du site (liste « Les mots de cet exercice »)</small></dd>
+ </dl>
+</section>
+<section>
+ <h2>3e_C3.4 <span class="compte">· 10 notions</span></h2>
+ <dl>
+  <dt>L&#x27;attendu écrit d&#x27;avance</dt>
+  <dd>Attendu d&#x27;abord, obtenu ensuite. C&#x27;est l&#x27;écart qui enseigne.</dd>
+  <dt>Le cas frontière</dt>
+  <dd>Un seuil s&#x27;écrit avec son sens de comparaison. Le cas d&#x27;égalité se tranche d&#x27;avance.</dd>
+  <dt>Définir un protocole</dt>
+  <dd>Un protocole s&#x27;écrit avant, et il doit être exécutable sans son auteur.</dd>
+  <dt>Deux critères, une décision</dt>
+  <dd>Des exigences se cumulent. Elles ne se compensent jamais entre elles.</dd>
+  <dt>La hauteur de mesure</dt>
+  <dd>La position d&#x27;un capteur fait partie du protocole : mal placé, il mesure autre chose.</dd>
+  <dt>Une mesure qui n&#x27;a pas de sens</dt>
+  <dd>Une panne silencieuse est pire qu&#x27;une panne visible : elle ne demande rien à personne.</dd>
+  <dt>Mesurer et comparer</dt>
+  <dd>Comparer, c&#x27;est faire varier une seule chose. Sinon on ne compare rien.</dd>
+  <dt>Mesurer ou simuler</dt>
+  <dd>On mesure en vrai ce que le modèle ne contient pas.</dd>
+  <dt>Mesurer une performance</dt>
+  <dd>Une performance s&#x27;écrit avec une grandeur, une valeur et une condition.</dd>
+  <dt>La trace de la mesure</dt>
+  <dd>Pas de trace des conditions, pas de mesure réutilisable.</dd>
+ </dl>
+</section>
+<section>
+ <h2>3e_C8.1 <span class="compte">· 20 notions</span></h2>
+ <dl>
+  <dt>L&#x27;angle mort partagé</dt>
+  <dd>Deux instruments d&#x27;accord peuvent partager un angle mort. Il faut le nommer.</dd>
+  <dt>La barre que le banc désavantageait</dt>
+  <dd>Un banc peut être injuste sans être faux : il applique une charge qui n&#x27;est pas la vraie.</dd>
+  <dt>Bon résultat, mauvais raisonnement</dt>
+  <dd>Un bon résultat obtenu par un mauvais raisonnement ne se reproduira pas.</dd>
+  <dt>Ce qu&#x27;on écrit dans l&#x27;avis</dt>
+  <dd>Un avis technique dit ce qu&#x27;il conclut, comment, et ce qu&#x27;il n&#x27;a pas vu.</dd>
+  <dt>Ce que le banc appliquait</dt>
+  <dd>Le banc applique la même force à tous : même moment pour tous.</dd>
+  <dt>Ce que le simulateur ne règle pas</dt>
+  <dd>Savoir ce qu&#x27;un outil ne permet pas fait partie de sa maîtrise.</dd>
+  <dt>Ce que le vent applique</dt>
+  <dd>La charge du vent dépend de la pièce elle-même. Celle du banc, non.</dd>
+  <dt>La flèche en tête</dt>
+  <dd>Un cahier des charges peut poser deux critères. Il faut les tenir tous les deux.</dd>
+  <dt>La hauteur n&#x27;est pas un réglage libre</dt>
+  <dd>On ne fait pas passer une solution en abaissant une exigence du cahier des charges.</dd>
+  <dt>La limite qu&#x27;on choisit</dt>
+  <dd>Sur la limite élastique, la même pièce a une marge plus faible. C&#x27;est voulu.</dd>
+  <dt>Un mât tordu</dt>
+  <dd>Pour un instrument de mesure, se déformer est une panne complète et silencieuse.</dd>
+  <dt>Mettre en œuvre une simulation</dt>
+  <dd>Mettre en œuvre une simulation, c&#x27;est choisir son réglage : le cas de charge et la limite.</dd>
+  <dt>Un modèle et ses hypothèses</dt>
+  <dd>Une hypothèse de calcul est une promesse : au montage, il faut la tenir.</dd>
+  <dt>Où est le moment maximal</dt>
+  <dd>Sur une pièce encastrée, la contrainte est maximale à l&#x27;encastrement.</dd>
+  <dt>La poutre que le banc avantageait</dt>
+  <dd>À largeur égale, un carré prend presque deux fois plus de vent qu&#x27;un tube rond.</dd>
+  <dt>La pression du vent</dt>
+  <dd>q = ½ ρ V². La pression dépend du CARRÉ de la vitesse.</dd>
+  <dt>Le profilé retenu</dt>
+  <dd>La bonne méthode confirme parfois le résultat connu. Elle en change la valeur de preuve.</dd>
+  <dt>Régler sur une réponse connue</dt>
+  <dd>Un résultat connu aide à vérifier la cohérence ; il ne valide pas à lui seul un modèle.</dd>
+  <dt>Le tube Ø50 et le banc</dt>
+  <dd>Un essai simplifié peut reproduire une grandeur, ici le moment au pied, sans reproduire les autres.</dd>
+  <dt>Vitesse doublée</dt>
+  <dd>Vitesse × 1,2 → pression × 1,44. Le carré rend les écarts de vent très coûteux.</dd>
+ </dl>
+</section>
 </main>
-<footer>Hors ligne, sans compte, aucune donnée envoyée.<style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
+<footer>
+  Les mots des séances viennent de vocabulaire_3e_C8.1.json : chacun porte sa source, et chacun
+  figure dans le texte de sa séance (ou de l'ouverture, pour les mots de base).
+  Les notions viennent mot pour mot des QCM (qcm_3e_C8.1_mat-de-la-station.html) : rien n'a été réécrit ici,
+  ce lexique rassemble ce que les corrections disaient déjà, une par une.
+<style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>
 <!-- hors-ligne v1 : début — règle d'or n°384, le site se garde ; source unique : _outils/hors_ligne/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
