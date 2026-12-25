@@ -49312,3 +49312,14 @@ déclenchée une seule fois : le cas ne s'est pas reproduit. Le correctif n'est 
 
 **Touché (n°302)** : dans chacun des dix lots, `vocabulaire_<lot>.json` (créé), `lexique_<lot>.html` (régénéré),
 `rapport_tests_*.md` ; ce journal ; `_outils/index_complements.json` ; l'index, le catalogue et l'audit, régénérés.
+
+
+### 25/12/2026 — Sentinelle : Shanghai 5e C3, trois relevés exacts et conclusion réellement relue (n°334 et 340)
+
+**Avant.** Deux faux positifs reproduits sur Pages dans la page complète : A3, six choix exacts et « 99 m, 88 m » répétés, reçus 6/6 et activité validée malgré des valeurs absentes du tableau ; A5, deux choix exacts et 45 répétitions de « 12. », reçus 2/2 et activité validée. Un simple seuil de longueur ou une regex comptant les nombres ne vérifie ni la mesure ni la pertinence d'une argumentation.
+
+**Après.** A3 : trois relevés de distances (3,2 ; 5,8 ; 1,6 m, données simulées du CSV) sont contrôlés, décimales avec point ou virgule, retour par solution à revoir sans donner la bonne réponse. Le tableau est rappelé au point d'usage. La conclusion en trois phrases et les trois critères déclarés restent ouverts à la relecture humaine. A5 : les deux choix objectifs gardent le score sur 2 et le texte est enregistré localement après quatre critères de relecture déclarés, sans seuil de longueur et sans prétendre juger le fond ; la limite et l'adaptation martiniquaise restent attendues. Les anciennes validations non démontrées sont remises à vérifier sans perdre le texte ; les nouvelles valeurs et cases sont mémorisées et une modification invalide le contrôle précédent. Les six choix A3, le seuil 5/6 et les deux choix A5 (2/2) sont préservés.
+
+**Vérifié avant PR :** 9/15 avant, 15/15 candidat (`banc_validations_shanghai.mjs`), valeurs recoupées au CSV, syntaxe Node, syntaxe du test Python adapté aux radios, 26 autres scripts identiques, 10 nouveaux ID sans conflit. Captures avant sur Pages : 6/6 et 2/2 injustement interprétés comme une activité complète. Le binaire Chromium local est absent ; ne pas prétendre avoir exécuté la suite Playwright locale intégrale. Recette sur Pages à effectuer après déploiement. Aucun média, objet 3D, voix, film, relief, atelier incrusté, moteur commun ni autre séquence modifié.
+
+**Touché :** la séquence Shanghai 5e C3.1-C3.4, banc ciblé, test du lot, rapport du lot et journal.
