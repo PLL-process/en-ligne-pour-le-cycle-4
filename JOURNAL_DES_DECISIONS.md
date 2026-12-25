@@ -48919,6 +48919,7 @@ définitions à jour, lexique à jour, contrôles et bancs du lot rejoués, essa
 - Le mode mission, rejoué en entier sur l'état final : téléphone 54 / 54 ; ancres 27 / 27 ; barre longue 6 / 6 ; pilote 60 / 60 ; ouverture, sortie et mémoire sur 264 pages ; barre d'étapes 264 / 264 ; 133 documents à lire ; cinq pages à éditeur Python ; 73 séquences et TP joués écran par écran, aucun refus.
 - Les 228 liens directs, à 390 et à 1 280 px : 228 sur 228.
 - Vingt suites qui jouent la mission ou les barres collées ; le schéma sous chaque question (2 521 questions) ; « 🗑 Tout effacer » à portée sur 73 séquences et TP, en mission et en page complète.
+- Six pages imprimées, avant et après : même nombre de feuilles.
 - Captures regardées, avant et après : séquence, synthèse, lexique, trois TP, six pages sans navigation ; debout, couché, et à 1 280 px.
 
 **Non vérifié** : un vrai téléphone, Safari, une classe.
