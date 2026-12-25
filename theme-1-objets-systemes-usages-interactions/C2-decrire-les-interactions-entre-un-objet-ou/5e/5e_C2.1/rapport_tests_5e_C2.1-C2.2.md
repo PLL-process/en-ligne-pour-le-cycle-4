@@ -272,3 +272,13 @@ Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
 - `tests_5e_C2.1-C2.2_shenzhen.py` 158 / 158, n°311 34 / 34.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 25/12/2026 — Les mots de consigne entrent au lexique
+
+Demande de Pascal (25/12/2026, 6 h 27 : « 2 ») : étendre aux thèmes 3 et 1 ce qui est fait dans le thème 2 depuis le 24/12 —
+les mots de consigne entrent au lexique. Skill `lexique-sequence`, « mots de niveau 2 » : ce sont eux qui bloquent un élève fragile.
+Quatre verbes — comparer, identifier, décrire, relever — sont définis **une fois**, dans `_outils/vocabulaire_commun.json`
+(source : TLFi, CNRTL) ; chaque lot y renvoie pour ceux que sa page emploie, à la zone de leur première rencontre.
+
+- **Ce lot** : comparer (ouverture, 9 lignes) ; décrire (s1, 9 lignes) ; relever (s5, 6 lignes). Lexique régénéré ; la page de séquence ne change pas.
+- **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py` : 1 définition(s) circulaire(s) déjà dans ce vocabulaire avant la passe, les mêmes après (aucune ne vient des mots de consigne) ; contrôles de la page et bancs du lot.
