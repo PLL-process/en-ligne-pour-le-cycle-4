@@ -227,3 +227,13 @@ contexte ; ces trois pages ont reçu depuis des reprises, des billets de sortie 
 - **La page** : seul le bloc de `_outils/epingle_contexte/` est ajouté, avant `</head>` ; aucune ligne retirée, le texte lu par l'élève est le même (comparé, balises retirées).
 - **Vérifié** : 6 épinglés fabriqués, 5 montrés à 390 px séance par séance, 5 à 1 280 px ; aucun défilement de côté, aucune erreur ; `banc_epingle.mjs` 23 / 23 ; mode mission joué écran par écran (mode mission : 1 page(s) jouées écran par écran, aucun refus) ; contrôles de la page et bancs du lot rejoués avant et après ; mesure n°375 : 0 question(s) sur 1, dans 0 page(s), dont le contexte sort de la fenêtre — candidates à relire (n°375, en essai : mesure, aucun refus).
 - **Non vérifié** : un vrai téléphone ; ce qu'en font des élèves.
+
+## 25/12/2026 — Les mots de consigne entrent au lexique
+
+Demande de Pascal (25/12/2026, 6 h 27 : « 2 ») : étendre aux thèmes 3 et 1 ce qui est fait dans le thème 2 depuis le 24/12 —
+les mots de consigne entrent au lexique. Skill `lexique-sequence`, « mots de niveau 2 » : ce sont eux qui bloquent un élève fragile.
+Quatre verbes — comparer, identifier, décrire, relever — sont définis **une fois**, dans `_outils/vocabulaire_commun.json`
+(source : TLFi, CNRTL) ; chaque lot y renvoie pour ceux que sa page emploie, à la zone de leur première rencontre.
+
+- **Ce lot** : comparer (ouverture, 8 lignes) ; identifier (ouverture, 2 lignes) ; décrire (s2, 2 lignes). Lexique régénéré ; la page de séquence ne change pas.
+- **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
