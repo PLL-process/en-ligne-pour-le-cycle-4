@@ -49043,3 +49043,73 @@ l'accès rapide de l'index ; ce journal.
 **Vérifié :** banc Node 8/18 avant, 18/18 après, dont réponse vide, répétition de nombres, réponse concise, relecture incomplète et déclarée ; syntaxe des deux scripts modifiés. Les autres scripts, choix, barèmes des activités 1–4, supports, médias et moteur Mission sont inchangés. Le test Chrome avant a été effectué ; recette en ligne après diffusion. Suite Playwright locale intégrale non exécutée, binaire Chromium absent. 
 
 **Touché :** uniquement deux séquences HTML C3, banc de contrôle local, rapport, journal ; aucun film, voix, relief, moteur ou autre séquence.
+
+### 25/12/2026 — Claude : l'épinglé posé dans les trois séquences qui ne l'avaient pas (n°375) ; les mots de consigne au lexique des thèmes 3 et 1
+
+**Ce que Pascal a écrit.** Le 25/12 à 6 h 27 : « 1, 2 », en réponse à deux propositions de la clôture du tri (#1743) — poser
+l'épinglé « 📌 Revoir le document et la consigne » dans les trois séquences où il manque ; continuer les mots de consigne dans
+les thèmes 3 et 1.
+
+**Ce que l'élève voit.**
+- Dans 3e C4.1, 3e C8.1 et 5e C7.5, en page complète : au-dessus d'une série de questions plus haute que l'écran, un dépliant
+  collé en haut rouvre le document et la consigne, sans remonter. Rien en mode mission, rien à l'impression.
+- Dans les lexiques des thèmes 3 et 1 : les verbes de consigne que la page emploie (comparer, identifier, décrire, relever)
+  ont leur définition, rangée à la séance de leur première rencontre.
+
+**Fait.**
+- **L'épinglé**, une PR par séquence : 5e C7.5 (#1747 : 6 dépliants fabriqués, 5 montrés à 390 px), 3e C8.1
+  (#1748 : 12 et 11), 3e C4.1 (#1749 : 16 et 11). Seul le bloc de `_outils/epingle_contexte/` est
+  ajouté ; aucune ligne retirée ; le texte lu par l'élève est le même.
+- **Pourquoi elles ne l'avaient pas.** En novembre, l'outil n'a été posé que sur les pages qui avaient alors une question loin
+  de son contexte (journal du 28/11). Ces trois pages ont reçu depuis des reprises, des billets de sortie et des activités
+  plus longues. `epingle_contexte/poser.py --verifier` sort maintenant 0 sur les soixante séquences.
+- **Les mots de consigne** : 23 lots du thème 3 (#1750 à #1772) et 6 lots du thème 1 (#1773 à #1778), une PR par lot.
+  Avec les 17 du thème 2, 46 lexiques renvoient aux quatre définitions du vocabulaire commun.
+  Sur ces 29 lots, « comparer » entre dans 29 lexiques, « décrire » dans 25, « identifier » dans 12,
+  « relever » dans 18.
+
+**Ce que l'épinglé recopie**, lu dépliant par dépliant dans les trois pages : la consigne et le document de l'activité où il
+se trouve, jamais ceux d'une autre. Dans une « 🔁 Reprise » de mémoire, il ne rouvre que la consigne de la reprise
+(« Réponds de mémoire, sans revenir en arrière ») : il ne donne pas la leçon.
+
+**Vérifié**, sur chaque PR avant la poussée.
+- Épinglé : la page comparée à celle de `main` hors du bloc (identique) ; `banc_epingle.mjs` 23 / 23 ; le mode mission joué
+  écran par écran (`banc_generique.mjs`, aucun refus) ; les contrôles de la page et les bancs du lot rejoués avant et après ;
+  la page ouverte à 390 et 1 280 px, séance par séance : aucune erreur, aucun défilement de côté quand un dépliant est ouvert.
+  Une capture regardée (5e C7.5, reprise de la séance 2).
+- Mots de consigne : `generer_lexique.py` sans refus ; `tests_generer_lexique.py` 34 / 34 ; `controle_definition_circulaire.py
+  --strict` ; contrôles de la page et bancs du lot.
+
+**Non vérifié** : un vrai téléphone, Safari, un lecteur d'écran ; ce que des élèves font de l'épinglé et du lexique.
+
+**Quatre choses vues en route.**
+- **La première rencontre d'un mot n'est pas son nom dans la barre d'onglets.** Trois lexiques ont d'abord été refusés par
+  `generer_lexique.py` (5e C7.4, 3e C1.5, 4e C1.4) : « Relever » est dans le titre d'une séance, donc dans la barre d'onglets,
+  que le générateur ne compte pas dans l'ouverture. Le mot est rangé à la séance où le texte l'emploie (5e C7.4 : séance 2 ;
+  3e C1.5 : séance 3). Dans 4e C1.4, il n'est que dans ce titre : il n'entre pas au lexique.
+- **Des définitions circulaires étaient déjà là** dans cinq vocabulaires du thème 1 (`controle_definition_circulaire.py`,
+  D1, dix en tout) : 3e C1.1 (JRC/EFFIS, Évolution technologique, Innovation de rupture), 3e C1.5 (dioxyde de carbone),
+  4e C1.1 (JRC/EFFIS, mégatonne, Évolution technologique, méthode APTE), 5e C2.1 (méthode APTE), 5e C3.1 (matériau). Les
+  thèmes 2 et 3 n'en ont aucune. Aucune ne vient des mots de consigne : la liste
+  est la même avant et après. Elles ne sont pas réécrites ici — « méthode APTE » est un mot de référence, et « innovation de
+  rupture » a été validée par Pascal le 24/12.
+- **Le flux de fusion a laissé des PR ouvertes, garde verte** : il lit la garde une seule fois, et l'a trouvée « absente »
+  (journal du flux : « perimetre = absent, pas de fusion »), sans réessayer. La session les a fusionnées elle-même, sur le
+  commit que la garde a validé (carte blanche pour les fusions) : #1764 à #1768, #1773 et #1775. Le flux est à Pascal (`.github/`) : à voir avec lui.
+- **Un banc de la station (3e C9.2) est rouge sur `main`**, avant comme après la passe : `tests_3e_C9.2-C8.3.mjs`, 174 sur 176
+  (« ancienne sauvegarde : … 5 / 7 activités validées » et « coches réparties sur les 8 séances »). Signalé au tableau des
+  chantiers.
+
+**Un banc adapté, dans 5e C3.1.** `tests_mots_en_relief_5e_C3.1.py` lisait une définition dans chaque entrée du vocabulaire ; un
+renvoi au vocabulaire commun le faisait tomber (`KeyError: 'definition'`). Il prend maintenant cette définition dans
+`_outils/vocabulaire_commun.json`, comme `generer_lexique.py`. Ce qu'il vérifie ne change pas (chaque notion porte la
+définition du vocabulaire, mot pour mot) ; il passe, avec les autres bancs du lot (#1778).
+
+**Reste, pas traité ici.**
+- Dix séquences n'ont pas de vocabulaire, donc pas de lexique où ranger ces verbes : huit du thème 1 (5e C1.1, 5e C1.2,
+  5e C1.3, 5e C1.5, 3e C2.1, 4e C2.1, 3e C3.1, 4e C3.1), 3e C8.1 et 5e C8.1. C'est un travail de `lexique-sequence`, lot par lot.
+- Le tri des gras à porter dans la source des ateliers incrustés (journal du 25/12, #1743).
+
+**Touché (n°302)** : la page de séquence et le rapport de tests de 3e C4.1, 3e C8.1 et 5e C7.5 ; les vocabulaires, lexiques et
+rapports de tests de 23 lots du thème 3 et de 6 lots du thème 1 ; le banc `tests_mots_en_relief_5e_C3.1.py` ; l'accès
+rapide de l'index ; ce journal.
