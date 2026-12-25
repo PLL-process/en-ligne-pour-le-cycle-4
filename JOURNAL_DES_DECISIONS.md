@@ -49113,3 +49113,31 @@ définition du vocabulaire, mot pour mot) ; il passe, avec les autres bancs du l
 **Touché (n°302)** : la page de séquence et le rapport de tests de 3e C4.1, 3e C8.1 et 5e C7.5 ; les vocabulaires, lexiques et
 rapports de tests de 23 lots du thème 3 et de 6 lots du thème 1 ; le banc `tests_mots_en_relief_5e_C3.1.py` ; l'accès
 rapide de l'index ; ce journal.
+
+### 25/12/2026 — Claude : le flux de fusion relit une garde lue trop tôt (`.github/`, à la demande de Pascal)
+
+**Ce que Pascal a écrit.** Le 25/12 à 7 h 48 : « 1 oui », à la question « Flux de fusion : je prépare un correctif qui réessaie
+quand la garde est lue trop tôt ? Il touche `.github/`, donc il me faut ton accord. »
+
+**Le défaut.** Le 25/12, 7 PR de thème sur 32 sont restées ouvertes, garde verte (#1764 à #1768, #1773, #1775). Le flux
+`fusion-auto-themes.yml` part quand la garde finit ; il lit alors la liste des contrôles du commit, une seule fois. Cette liste
+peut être en retard : le contrôle « perimetre » n'y est pas encore, ou y figure « en file », plus d'une minute après sa
+réussite. Le flux écrivait « perimetre = absent, pas de fusion » et se terminait en succès. Personne ne le voyait.
+
+**Le correctif.**
+- Le flux relit la liste : cinq lectures au plus, espacées de 15 à 60 s (deux minutes et demie en tout), tant que le contrôle
+  est absent, en file ou en cours. Un contrôle rouge ne se relit pas.
+- Si la garde a réussi sur ce commit et que son contrôle ne se montre toujours pas, le flux **échoue** (rouge), avec le
+  remède : le relancer à la main. Il ne fusionne jamais à l'aveugle : la règle reste « perimetre réussi sur le dernier commit ».
+- Rien d'autre ne change : brouillon, fork, étiquette attendre-Pascal, branche hors thème, `--match-head-commit`, les
+  quatre essais de fusion du 24/12.
+
+**Vérifié.** `_outils/tests_fusion_auto_themes.py` joue le script du flux avec un faux `gh` : 20 / 20, dont sept cas neufs
+(absent deux fois puis réussi ; en file puis réussi ; jamais montré ; resté en file ; rouge lu une seule fois ; réussi lu une
+seule fois ; étiquette retirée avant la garde). Le même banc sur le flux d'avant : 15 / 20, les cinq rouges sont les cas neufs.
+
+**Non vérifié** : le flux sur GitHub. Il ne tourne que là ; la preuve viendra des prochaines PR de thème.
+
+**Fusion laissée à Pascal** : `.github/` n'est pas couvert par la carte blanche (skill `session-autonome`).
+
+**Touché (n°302)** : `.github/workflows/fusion-auto-themes.yml`, `_outils/tests_fusion_auto_themes.py`, ce journal.

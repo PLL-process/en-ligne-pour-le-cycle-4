@@ -5,7 +5,10 @@ Le flux ne tourne que sur GitHub. Ce banc en extrait le script et le joue ici, s
 `gh` : rien n'est lu ni écrit sur GitHub. Il vérifie deux choses.
 1. Une fusion refusée est réessayée sur le même commit, et ne passe jamais inaperçue (24/12/2026 : 4 PR de thème sur
    49 restées ouvertes, garde verte, dans un flux terminé « en succès »).
-2. Aucune garde n'a bougé : garde verte, contrôle « perimetre » réussi, pas d'autre contrôle en cours, ni brouillon,
+2. Une garde lue trop tôt est relue : son contrôle « perimetre » absent, en file ou en cours dans la liste des contrôles
+   juste après sa réussite (25/12/2026 : 7 PR de thème sur 32 restées ouvertes sur « perimetre = absent »). Si le
+   contrôle ne se montre toujours pas, le flux échoue ; il ne fusionne jamais à l'aveugle.
+3. Aucune garde n'a bougé : garde verte, contrôle « perimetre » réussi, pas d'autre contrôle en cours, ni brouillon,
    ni fork, ni étiquette attendre-Pascal, ni branche hors thème — et toujours `--match-head-commit`.
 
 Usage : python3 _outils/tests_fusion_auto_themes.py [chemin du flux]        Sortie : 0 vert · 1 rouge · 2 en panne
@@ -27,7 +30,7 @@ DEPOT = "PLL-process/depot-de-banc"
 FAUX_GH = r'''#!/usr/bin/env python3
 import json, os, subprocess, sys
 sc = json.load(open(os.environ["FAUX_GH"])); chemin = os.environ["FAUX_GH"] + ".etat"
-etat = json.load(open(chemin)) if os.path.exists(chemin) else {"fusions": 0, "appels": []}
+etat = json.load(open(chemin)) if os.path.exists(chemin) else {"fusions": 0, "appels": [], "lectures": 0}
 a = sys.argv[1:]
 def pr():
     p = dict(sc["pr"])
@@ -43,7 +46,10 @@ if a[:2] == ["pr", "merge"]:
     sys.exit(0 if issue == "ok" else 1)
 if a[0] == "api":
     url = a[1]
-    if "/check-runs" in url: rep = {"check_runs": sc["controles"]}
+    if "/check-runs" in url:                                # « lectures » : ce que la liste des contrôles montre à la 1re, 2e… lecture
+        etat["lectures"] = etat.get("lectures", 0) + 1; json.dump(etat, open(chemin, "w"))
+        vues = sc.get("lectures") or [sc["controles"]]
+        rep = {"check_runs": vues[min(etat["lectures"], len(vues)) - 1]}
     elif url.endswith("/status"): rep = {"total_count": 0, "state": "pending"}
     elif "/pulls?" in url: rep = [pr()]
     elif "/pulls/" in url: rep = pr()
@@ -57,6 +63,7 @@ sys.stderr.write("faux gh : commande imprévue " + " ".join(a) + "\n"); sys.exit
 PR_VERTE = {"state": "open", "draft": False, "merged": False, "mergeable_state": "clean", "labels": [],
             "branche": "fable/theme-2/relief-banc", "sha": SHA, "origine": DEPOT}
 PERIMETRE = {"name": "perimetre", "status": "completed", "conclusion": "success", "started_at": "2026-12-24T12:00:00Z"}
+EN_FILE = {"name": "perimetre", "status": "queued", "conclusion": None, "started_at": "2026-12-25T11:00:00Z"}
 
 # nom, issues des fusions, PR, état après n fusions, contrôles, garde → code de sortie, nombre de fusions tentées, mot attendu
 CAS = [
@@ -73,6 +80,20 @@ CAS = [
     ("brouillon : aucune fusion", ["ok"], {"draft": True}, {}, [PERIMETRE], "success", 0, 0, "brouillon"),
     ("PR venue d'un fork : aucune fusion", ["ok"], {"origine": "ailleurs/depot"}, {}, [PERIMETRE], "success", 0, 0, "fork"),
     ("branche hors thème : aucune fusion", ["ok"], {"branche": "fable/transversal"}, {}, [PERIMETRE], "success", 0, 0, "hors thème"),
+    # la garde lue trop tôt (25/12/2026) — dernier élément : ce que montre chaque lecture, l'événement, le nombre de lectures attendu
+    ("garde lue trop tôt, contrôle absent deux fois puis réussi : fusion", ["ok"], {}, {}, [PERIMETRE], "success", 0, 1, "relecture",
+     {"lectures": [[], [], [PERIMETRE]], "lues": 3}),
+    ("contrôle encore en file à la première lecture, puis réussi : fusion", ["ok"], {}, {}, [PERIMETRE], "success", 0, 1, "essai 1",
+     {"lectures": [[EN_FILE], [PERIMETRE]], "lues": 2}),
+    ("garde réussie, contrôle jamais montré : le flux échoue, sans fusionner", ["ok"], {}, {}, [], "success", 1, 0, "::error::",
+     {"lectures": [[]], "lues": 5}),
+    ("garde réussie, contrôle resté en file : le flux échoue, sans fusionner", ["ok"], {}, {}, [], "success", 1, 0, "::error::",
+     {"lectures": [[EN_FILE]], "lues": 5}),
+    ("contrôle rouge : une seule lecture, aucune fusion", ["ok"], {}, {}, [dict(PERIMETRE, conclusion="failure")], "success", 0, 0, "pas de fusion",
+     {"lues": 1}),
+    ("contrôle réussi du premier coup : une seule lecture", ["ok"], {}, {}, [PERIMETRE], "success", 0, 1, "essai 1", {"lues": 1}),
+    ("étiquette retirée alors que la garde n'a pas encore tourné : on attend, sans erreur", ["ok"], {}, {}, [], "", 0, 0, "pas de fusion",
+     {"lectures": [[]], "lues": 5, "evenement": "pull_request_target"}),
 ]
 
 
@@ -96,17 +117,19 @@ def main():
         open(gh, "w", encoding="utf-8").write(FAUX_GH)
         os.chmod(gh, os.stat(gh).st_mode | stat.S_IEXEC)
         open(os.path.join(d, "flux.sh"), "w", encoding="utf-8").write(script)
-        for i, (nom, fusions, pr, apres, controles, garde, code, tentatives, mot) in enumerate(CAS):
+        for i, (nom, fusions, pr, apres, controles, garde, code, tentatives, mot, *plus) in enumerate(CAS):
+            plus = plus[0] if plus else {}
             sc = os.path.join(d, "cas%d.json" % i)
-            json.dump({"fusions": fusions, "pr": dict(PR_VERTE, **pr), "apres": apres, "controles": controles}, open(sc, "w"))
+            json.dump({"fusions": fusions, "pr": dict(PR_VERTE, **pr), "apres": apres, "controles": controles, "lectures": plus.get("lectures")}, open(sc, "w"))
             env = dict(os.environ, PATH=d + os.pathsep + os.environ["PATH"], FAUX_GH=sc, PAUSE="0", GH_REPO=DEPOT, GH_TOKEN="banc",
-                       EVENEMENT="workflow_run", GARDE_CONCLUSION=garde, GARDE_SHA=SHA, GARDE_ORIGINE=DEPOT, PR_NUMERO="7")
+                       EVENEMENT=plus.get("evenement", "workflow_run"), GARDE_CONCLUSION=garde, GARDE_SHA=SHA, GARDE_ORIGINE=DEPOT, PR_NUMERO="7")
             r = subprocess.run(["bash", os.path.join(d, "flux.sh")], env=env, capture_output=True, text=True, timeout=120)
-            etat = json.load(open(sc + ".etat")) if os.path.exists(sc + ".etat") else {"fusions": 0, "appels": []}
+            etat = json.load(open(sc + ".etat")) if os.path.exists(sc + ".etat") else {"fusions": 0, "appels": [], "lectures": 0}
             pb = []
             if r.returncode != code: pb.append("code %d au lieu de %d" % (r.returncode, code))
             if etat["fusions"] != tentatives: pb.append("%d fusion(s) tentée(s) au lieu de %d" % (etat["fusions"], tentatives))
             if mot not in r.stdout: pb.append("« %s » absent de la sortie" % mot)
+            if "lues" in plus and etat.get("lectures", 0) != plus["lues"]: pb.append("%d lecture(s) des contrôles au lieu de %d" % (etat.get("lectures", 0), plus["lues"]))
             if any(a[-2:] != ["--match-head-commit", SHA] for a in etat["appels"]): pb.append("fusion tentée sans le commit validé par la garde")
             if pb:
                 echecs += 1
