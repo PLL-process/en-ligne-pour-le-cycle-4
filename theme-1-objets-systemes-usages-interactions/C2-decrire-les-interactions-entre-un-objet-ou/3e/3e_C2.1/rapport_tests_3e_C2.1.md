@@ -203,3 +203,15 @@ un mot neuf est défini d'après la page elle-même, citée en source.
 - **Ce lot** : 37 mots : 22 repris d'un lexique du dépôt, même définition ; 10 écrits pour ce lot (usager, borne, destinataire, décideur, mode de représentation, moyenne, taux d'abandon, incident, acteur, cas d'utilisation) ; 5 par renvoi au vocabulaire commun (objet technique, système technique, comparer, décrire, relever).
 - **Vérifié** : `generer_lexique.py` sans refus (chaque mot est bien dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `tests_generer_lexique.py` 34/34 ; `controle_relief.py --strict` sans écart ; contrôles de la page et bancs du lot.
 - **Non vérifié** : la lecture par des élèves ; le choix des mots reste à relire par Pascal (en cas de doute, le mot est entré).
+
+## 25/12/2026 — Le vocabulaire relu, emploi par emploi
+
+Réponse de Pascal du 25/12/2026 à 11 h 53 (« Ce qui reste ouvert, prends-le en charge ; À toi : tu as carte blanche »). Ce matin, le sens de chaque mot repris d'un autre lexique n'avait été jugé que sur son **premier** emploi. Chaque mot repris est relu ici sur **tous** ses emplois dans la séquence ; un mot dont la définition ne dit pas le sens de la page est retiré, rangé à la bonne séance ou redéfini.
+
+- **« relever » retiré** : le verbe n'est écrit qu'une fois, dans un autre sens (« il ne relève pas du même remède ») ; le nom « relevé » a sa définition.
+- **« exigence » rangé à la séance 1** (au lieu de l'ouverture) : à l'ouverture le mot n'est écrit que dans une note d'aide (« on retire l'obstacle de la rédaction, pas l'exigence ») ; le sens défini, celui du cahier des charges, commence à la séance 1.
+
+La page de la séquence n'est pas modifiée.
+
+- **Vérifié** : `generer_lexique.py` sans refus (chaque mot est dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `controle_relief.py --strict` sans écart.
+- **Non vérifié** : la lecture par des élèves.
