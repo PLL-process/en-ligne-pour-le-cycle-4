@@ -209,3 +209,14 @@ Non exécuté : un vrai téléphone, Safari, un lecteur d'écran, une classe.
 - Après : `node banc_mesures_graphique.mjs` 15/15, à partir du CSV relu indépendamment : deux valeurs par étape, erreurs ciblées, inversions et doublons refusés, décimaux et ordre des étapes libres, libellés explicites maximum puis moyenne acceptés, seuil 3/4 intact. Les phrases et le graphique restent des productions à relire, sans minimum arbitraire de caractères.
 - Le retour sépare les quatre choix du contrôle des dix valeurs, sans révéler les bonnes mesures. La sauvegarde antérieure reste intacte ; la validation d'une activité 2 devenue fausse est remise à vérifier, et une juste demeure.
 - Les questions, réponses, données, aides, corrections, lecteur des voix, films, modèles 3D, bloc Mission et 30 autres scripts sont inchangés. Syntaxe Node du script modifié vérifiée. Le test Playwright existant est aligné sur le nouveau retour ; son exécution intégrale locale reste non réalisée (binaire Chromium absent). Recette Chrome Pages après déploiement.
+
+## 25/12/2026 — Le vocabulaire de la séquence
+
+Réponse de Pascal du 25/12/2026 (« 2. réécris ») : cette séquence n'avait pas de vocabulaire ; son lexique ne portait que les notions du QCM.
+Skill `lexique-sequence` : les mots techniques et les mots simplement difficiles, chacun à la séance où l'élève le rencontre d'abord.
+Un mot déjà défini dans un autre lexique du dépôt garde **la même définition** (l'exemple propre à l'autre séquence est retiré) ;
+un mot neuf est défini d'après la page elle-même, citée en source.
+
+- **Ce lot** : 43 mots : 29 repris d'un lexique du dépôt, même définition ; 8 écrits pour ce lot (usager, borne, ressenti, langage naturel, croquis, contrainte, moyenne, pire cas) ; 6 par renvoi au vocabulaire commun (système technique, comparer, décrire, objet technique, identifier, relever).
+- **Vérifié** : `generer_lexique.py` sans refus (chaque mot est bien dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `tests_generer_lexique.py` 34/34 ; `controle_relief.py --strict` sans écart ; contrôles de la page et bancs du lot.
+- **Non vérifié** : la lecture par des élèves ; le choix des mots reste à relire par Pascal (en cas de doute, le mot est entré).
