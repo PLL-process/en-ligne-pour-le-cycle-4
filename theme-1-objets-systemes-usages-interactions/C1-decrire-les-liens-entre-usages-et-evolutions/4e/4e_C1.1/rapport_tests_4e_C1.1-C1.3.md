@@ -182,3 +182,14 @@ en phrases plus courtes : le sens d'abord, le sigle ou le symbole dans la phrase
 - **mégatonne** — avant : « Un million de tonnes (symbole Mt). » — après : « Un million de tonnes. Son symbole : Mt. »
 
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py` : 4 D1 avant, 2 après. Les 2 qui restent ont pour sujet le mot défini (« Une évolution technologique améliore… ») : ce n'est pas une définition circulaire, et leur texte est celui du QCM et de la page ; le contrôle sera corrigé dans un lot à part. `tests_generer_lexique.py` 34/34 ; la page de séquence ne change pas ; contrôles de la page et bancs du lot.
+
+## 25/12/2026 — Le vocabulaire relu, emploi par emploi
+
+Réponse de Pascal du 25/12/2026 à 11 h 53 (« Ce qui reste ouvert, prends-le en charge ; À toi : tu as carte blanche »). Ce matin, le sens de chaque mot repris d'un autre lexique n'avait été jugé que sur son **premier** emploi. Chaque mot repris est relu ici sur **tous** ses emplois dans la séquence ; un mot dont la définition ne dit pas le sens de la page est retiré, rangé à la bonne séance ou redéfini.
+
+- **« vérifiable » redéfini** : « Qu'on peut vérifier. » ne faisait qu'enlever la fin du mot. Avant : « Qu'on peut vérifier. » ; maintenant : « Qu'on peut vérifier : on peut aller voir, mesurer ou retrouver la source pour savoir si c'est vrai. »
+
+La page de la séquence n'est pas modifiée.
+
+- **Vérifié** : `generer_lexique.py` sans refus (chaque mot est dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `controle_relief.py --strict` sans écart.
+- **Non vérifié** : la lecture par des élèves.
