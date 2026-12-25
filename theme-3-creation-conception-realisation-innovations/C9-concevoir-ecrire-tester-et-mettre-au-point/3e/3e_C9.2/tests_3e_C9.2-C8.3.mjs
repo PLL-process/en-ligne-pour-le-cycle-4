@@ -499,13 +499,13 @@ const run = async () => {
     valid: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: false },
     exp: { lecture: true, niveaux: true, parcours: "tous" } })));
   await page.reload(); await page.waitForTimeout(700);
-  ok("ancienne sauvegarde : relue sans erreur JS, réponses et progression rétablies (6 / 7)",
+  ok("ancienne sauvegarde : relue sans erreur JS, réponses rétablies ; activité 6 à revérifier, son protocole n'a pas les six valeurs (5 / 7)",
      erreursJS.length === erreursAvantAncienne &&
      (await page.inputValue("#a2_s1")) === "178" && (await page.inputValue("#a6_redac")) === "Protocole d'avant." &&
-     (await page.textContent("#progTxt")).includes("6 / 7"), (await page.textContent("#progTxt")));
-  ok("ancienne sauvegarde : coches réparties sur les 8 séances (activités 1 à 6 → séances 1 à 7 ✔, séance 8 non)",
+     (await page.textContent("#progTxt")).includes("5 / 7") && (await page.textContent("#fb6")).includes("vérifie de nouveau"), (await page.textContent("#progTxt")));
+  ok("ancienne sauvegarde : coches réparties sur les 8 séances (activités 1 à 5 → séances 1 à 6 ✔, séances 7 et 8 non)",
      await page.evaluate(() => ["s1","s2","s3","s4","s5","s6","s7","s8"]
-       .map(s => document.getElementById("done-" + s).textContent.trim() ? 1 : 0).join("")) === "11111110");
+       .map(s => document.getElementById("done-" + s).textContent.trim() ? 1 : 0).join("")) === "11111100");
   await page.evaluate(() => localStorage.clear());
   await page.reload(); await page.waitForTimeout(500);
 

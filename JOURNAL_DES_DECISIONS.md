@@ -49233,3 +49233,25 @@ texte courant ; le cours du FAST de 5e C1.2.
 
 **Touché (n°302)** : douze fichiers de `theme-1-…/ateliers-representations/_generation/`, les pages de séquence de 5e C1.2 et
 5e C3.1, ce journal.
+
+### 25/12/2026 — Claude : le guide Impress du Book Train montre le vrai logiciel (4e C4.1, n°389 et n°394)
+
+**Demande de Pascal (25/12)** : remplacer les écrans redessinés d'Impress par de vraies captures. Il y en avait quatre. Cinq captures les remplacent, prises dans LibreOffice Impress 26.2 en français, sur un diaporama qui ne porte que les six titres imposés et un algorigramme d'exemple : elles ne montrent pas la réponse.
+
+**Le vrai logiciel a démenti le guide.**
+
+| Le guide disait | Le logiciel fait |
+|---|---|
+| Tenir Maj pour garder les proportions d'une image | L'inverse : sans Maj, 1,09 avant et après ; avec Maj, 1,09 devient 1,34 : l'image se déforme |
+| Choisir une présentation « vierge » | Ce choix n'existe pas : on clique sur « Fermer » |
+| « Disposition » | « Mise en page » |
+| Fichier → Exporter au format PDF | Fichier → Exporter vers → Exporter au format PDF |
+| Outils → Gestionnaire des extensions | Outils → Extensions (l'ancien nom reste cité) |
+
+**Banc de la station (3e C9.2).** Deux attendus dataient d'avant la reconnaissance des six valeurs exactes : une ancienne sauvegarde au protocole incomplet doit revérifier l'activité 6. 176 sur 176.
+
+**Le reste demande l'ordinateur de Pascal** : liste de travail dans `docs/chantiers/SUR_ORDINATEUR.md`.
+
+**Vérifié** : gestes essayés dans le logiciel ; captures regardées dans la page à 390 et 1 280 px. **Non vérifié** : la version de LibreOffice du collège, une classe.
+
+**Touché (n°302)** : 4e_C4.1_book-train (séquence, cinq images, sources) ; banc de 3e_C9.2 ; `docs/chantiers/` ; ce journal.
