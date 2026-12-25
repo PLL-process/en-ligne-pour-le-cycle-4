@@ -49011,3 +49011,15 @@ qu'avant le tri : l'épinglé de 3e C4.1, 3e C8.1 et 5e C7.5 (voir plus bas). Ca
 vocabulaires et lexiques pour « lux » et « verbe à l'infinitif » ; `_outils/vocabulaire_commun.json` ; les vocabulaires,
 lexiques et rapports de tests de 17 lots du thème 2 ; `docs/chantiers/SUIVI_RELIEF.md` ; le skill `mots-en-relief` ;
 l'accès rapide de l'index ; ce journal.
+
+### 25/12/2026 — Sentinelle : dix valeurs mesurées vraiment vérifiées, Hangzhou 4e (n°334 et 340)
+
+**Inventaire.** 74 supports (60 séquences, 13 TP, un entraînement DNB) téléchargés et vérifiés à l'octet contre l'arbre de main 561ba039 ; repérage des vérificateurs de production écrite et de nombres. Ce filtrage est une liste de candidats, pas un jugement sur chaque exercice. Priorité aux données calculables, dont Hangzhou.
+
+**Avant.** L'activité 2 de Hangzhou 4e C2.1 comptait dix signes numériques, sans les lier aux étapes ni aux mesures. Le maximum de 999 s pour déverrouiller (au lieu de 83 s) recevait 4/4 et validait l'activité en Chrome sur Pages. Banc : 9/15.
+
+**Après.** Les cinq moyennes et les cinq maximums sont vérifiés ligne par ligne avec les 150 observations simulées du CSV (30 par étape) : arriver 8/14, identifier 14/27, choisir 40/62, déverrouiller 29/83, partir 13/23 s à la seconde près. Un mauvais maximum reçoit un retour identifiant l'étape et la mesure à reprendre, sans donner la bonne valeur. Les décimaux et l'ordre des étapes sont recevables ; la lecture et le dessin doivent être comparés au corrigé, et non réputés évalués par la machine. Le score de quatre choix et la validation de l'activité restent séparés ; seuil 3/4 inchangé. Pas de longueur arbitraire imposée aux deux phrases. Les réponses déjà enregistrées sont préservées, une ancienne réussite fausse remise à vérifier.
+
+**Vérifié** : banc `banc_mesures_graphique.mjs` 15/15 après contre 9/15 avant, calcul sur CSV indépendant, syntaxe Node du seul script modifié. Reproduction Chrome avant ; recette Pages après diffusion. Suite Playwright locale intégrale non exécutée, binaire absent. Tous les choix, données, corrigés, voix, films, objets 3D, moteur Mission et trente autres scripts restent intacts.
+
+**Touché :** séquence 4e C2.1 Hangzhou activité 2, banc numérique, test existant, rapport de tests, journal. Aucune autre séquence, aucun moteur commun ni média.

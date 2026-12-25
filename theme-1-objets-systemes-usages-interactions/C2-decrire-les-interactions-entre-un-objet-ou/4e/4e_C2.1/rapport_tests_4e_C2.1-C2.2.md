@@ -201,3 +201,11 @@ Non exécuté : une vraie carte graphique, les postes du collège, un vrai tél�
 - `tests_4e_C2.1-C2.2_hangzhou.py` 66 / 66 (il nomme maintenant ses figures au lieu de les compter) ; n°311 34 / 34 ; objet 3D 78 / 78. Norme ISO 5807 : aucun écart. Six pages A4, comme avant.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran, une classe.
+
+## 25/12/2026 — contrôle numérique du graphique de l’activité 2 (Sentinelle, n°340)
+
+- Les 150 lignes du CSV simulé (30 par étape) donnent les sommes 246, 427, 1194, 879 et 377 s, les moyennes arrondies 8, 14, 40, 29 et 13 s, les maximums 14, 27, 62, 83 et 23 s.
+- Avant : dix nombres et la présence de deux mots suffisaient (maximum de 999 s accepté au lieu de 83 s ; Chrome Pages : 4/4 et 1/4 activités validées). Banc 9/15.
+- Après : `node banc_mesures_graphique.mjs` 15/15, à partir du CSV relu indépendamment : deux valeurs par étape, erreurs ciblées, inversions et doublons refusés, décimaux et ordre des étapes libres, libellés explicites maximum puis moyenne acceptés, seuil 3/4 intact. Les phrases et le graphique restent des productions à relire, sans minimum arbitraire de caractères.
+- Le retour sépare les quatre choix du contrôle des dix valeurs, sans révéler les bonnes mesures. La sauvegarde antérieure reste intacte ; la validation d'une activité 2 devenue fausse est remise à vérifier, et une juste demeure.
+- Les questions, réponses, données, aides, corrections, lecteur des voix, films, modèles 3D, bloc Mission et 30 autres scripts sont inchangés. Syntaxe Node du script modifié vérifiée. Le test Playwright existant est aligné sur le nouveau retour ; son exécution intégrale locale reste non réalisée (binaire Chromium absent). Recette Chrome Pages après déploiement.
