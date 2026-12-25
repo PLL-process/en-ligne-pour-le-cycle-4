@@ -203,10 +203,10 @@ E1 = dict(
           "<p>Pour comprendre comment il est fait, on dessine son <b>diagramme FAST</b> (de l'anglais <i lang=\"en\">Function "
           "Analysis System Technique</i>, «&nbsp;technique d'analyse fonctionnelle&nbsp;»). On le lit dans deux sens&nbsp;: vers "
           "la <b>droite</b>, on répond à «&nbsp;<b>Comment&nbsp;?</b>&nbsp;»&nbsp;; vers la <b>gauche</b>, à «&nbsp;<b>Pourquoi&nbsp;?</b>&nbsp;».</p>",
-    consigne=("<p>Une <b>fonction technique</b> dit ce que l'objet doit <b>faire</b>&nbsp;: elle commence par un "
-              "verbe à l'infinitif (détecter, stocker…). Une <b>solution technique</b> est l'<b>élément</b> de "
-              "l'objet qui le fait&nbsp;: c'est un nom (la batterie…).</p><p>① <b>Range chaque étiquette&nbsp;: "
-              "fonction technique ou solution technique&nbsp;?</b> Les étiquettes viennent de deux objets, le "
+    consigne=("<p>Une <b>fonction technique</b> dit ce que l'objet doit faire&nbsp;: elle commence par un "
+              "verbe à l'infinitif (détecter, stocker…). Une <b>solution technique</b> est l'élément de "
+              "l'objet qui le fait&nbsp;: c'est un nom (la batterie…).</p><p>① Range chaque étiquette&nbsp;: "
+              "fonction technique ou solution technique&nbsp;? Les étiquettes viennent de deux objets, le "
               "lampadaire et le vélo-cargo&nbsp;: c'est la forme des mots qui décide, pas l'objet.<br>"
               "② <b>Lis le schéma</b> une fois vers la droite et une fois vers la gauche.</p>"),
     critere="six étiquettes bien rangées, et deux lectures justes&nbsp;: tu sais dire dans quel sens tu as lu.",
@@ -290,7 +290,7 @@ E2 = dict(
            "la nuit, il ne donne plus rien."),
           ("intrus", "un mot de la banque qui n'a sa place dans aucune case.")],
     intro="<p>Voici le même diagramme FAST du lampadaire. Les trois solutions cachées sont maintenant des cases en pointillés.</p>",
-    consigne=("<p>① <b>Pose une étiquette dans chaque case en pointillés</b> du schéma. La solution d'une case est l'élément "
+    consigne=("<p>① Pose une étiquette dans chaque case en pointillés du schéma. La solution d'une case est l'élément "
               "qui réalise la fonction technique écrite sur sa ligne, à gauche. Un mot de la banque est un "
               "<b>intrus</b>&nbsp;:<br>"
               "② <b>Dis pourquoi</b> il n'a pas de case.<br>"
@@ -333,7 +333,7 @@ E2 = dict(
                            "capter": "Capter l'énergie du soleil, c'est la ligne du panneau solaire : la batterie ne reçoit pas la lumière.",
                            "detecter": "Détecter la nuit, c'est la ligne du capteur de luminosité.",
                            "poids": "Aucune ligne du FAST ne parle de stabilité : la batterie y est pour stocker l'énergie."})],
-    aides=["<p>Pour chaque case, lis la fonction écrite sur sa ligne, puis demande-toi&nbsp;: <b>quel élément sait faire cela&nbsp;?</b> "
+    aides=["<p>Pour chaque case, lis la fonction écrite sur sa ligne, puis demande-toi&nbsp;: quel élément sait faire cela&nbsp;? "
            "Il restera un mot. Pour savoir pourquoi il n'a pas de case, remonte vers la gauche jusqu'à la fonction d'usage.</p>",
            "<p>Détecter un passant → il faut un élément qui sent qu'on bouge → <b>le détecteur de mouvement</b>.<br>"
            "Stocker l'énergie pour la nuit → le panneau ne garde rien → <b>la batterie</b>.<br>"
@@ -358,7 +358,7 @@ E2 = dict(
         ("conclusion", "Une solution a sa place dans le FAST si, en lisant vers la gauche («&nbsp;pourquoi&nbsp;?&nbsp;»), on arrive à la "
                        "fonction d'usage."),
     ],
-    retenir="chaque fonction technique a sa <b>solution</b>&nbsp;: l'élément qui la réalise. Une solution qui ne ramène pas, par "
+    retenir="chaque fonction technique a sa solution&nbsp;: l'élément qui la réalise. Une solution qui ne ramène pas, par "
             "«&nbsp;pourquoi&nbsp;?&nbsp;», à la fonction d'usage n'a rien à faire dans le FAST.",
     piege="mettre le panneau solaire dans la case «&nbsp;stocker l'énergie&nbsp;»&nbsp;: le panneau <b>capte</b>, c'est la batterie qui <b>stocke</b>.",
 )
@@ -429,7 +429,7 @@ E3 = dict(
                                  manque="Parle de la situation de Léa : les côtes à descendre, ou ce qu'elle transporte.")],
                   etayage=["Je choisis le frein à … parce que …",
                            "Sous la pluie, ce frein … ; et comme Léa descend des côtes avec …"])],
-    aides=["<p>Pour chaque propriété, demande-toi <b>où</b> chaque frein frotte&nbsp;: sur la jante, au bord de la roue, ou sur un "
+    aides=["<p>Pour chaque propriété, demande-toi où chaque frein frotte&nbsp;: sur la jante, au bord de la roue, ou sur un "
            "disque, au centre. Puis lis la situation de Léa&nbsp;: quelle propriété compte le plus pour elle&nbsp;?</p>",
            "<p>Pluie → le pneu projette l'eau sur la jante → les patins glissent → le disque, plus à l'abri, freine mieux → <b>disque</b>.<br>"
            "User la jante → seuls les patins frottent dessus → <b>patins</b>.<br>"
@@ -578,9 +578,9 @@ E5 = dict(
           "le fait encore. La branche du bas est vide&nbsp;: c'est à toi de la construire. Ce que tu écris s'affiche dans le schéma.</p>",
     consigne="<p>Une <b>fonction technique</b> dit ce que le système doit <b>faire</b>, avec un verbe à l'infinitif&nbsp;; la "
              "<b>solution</b> est l'élément qui le fait.</p><ol>"
-             "<li><b>Écris la fonction technique qui manque</b> (ce qu'il faut faire, pas l'objet qui le fait).</li>"
+             "<li>Écris la fonction technique qui manque (ce qu'il faut faire, pas l'objet qui le fait).</li>"
              "<li><b>Choisis sa solution technique.</b></li>"
-             "<li><b>Trouve</b> la solution déjà présente qui enverra l'alerte, et <b>ce qui doit changer</b> dans une branche déjà là.</li></ol>",
+             "<li><b>Trouve</b> la solution déjà présente qui enverra l'alerte, et ce qui doit changer dans une branche déjà là.</li></ol>",
     critere="ta fonction commence par un verbe et parle de l'eau de la cuve, sans nommer d'objet&nbsp;; la solution est juste&nbsp;; tu "
             "réutilises le module Wi-Fi et tu vois que le programme de la carte change.",
     widgets=[dict(type="texte", name="ft", lignes=2, miroir="fa-e5-ft", minCar=10,
@@ -626,8 +626,8 @@ E5 = dict(
                            "pompe": "Pomper moins fort ne prévient personne : la demande est d'alerter la gardienne.",
                            "rien": "Un capteur acquiert une mesure, il ne décide pas et n'envoie rien : il faut la carte et le module Wi-Fi.",
                            "cuve": "Une cuve plus grande se viderait plus tard, mais sans prévenir personne : ce n'est pas la fonction demandée."})],
-    aides=["<p>Lis la demande de Mme Joseph et demande-toi&nbsp;: <b>que doit savoir le système</b> pour pouvoir la prévenir&nbsp;? "
-           "C'est la fonction qui manque. Puis cherche, dans les branches déjà là, ce qui sait déjà <b>envoyer</b> au smartphone.</p>",
+    aides=["<p>Lis la demande de Mme Joseph et demande-toi&nbsp;: que doit savoir le système pour pouvoir la prévenir&nbsp;? "
+           "C'est la fonction qui manque. Puis cherche, dans les branches déjà là, ce qui sait déjà envoyer au smartphone.</p>",
            "<p>Prévenir quand la cuve est presque vide → il faut connaître l'eau qui reste → aucune branche ne la mesure.<br>"
            "→ Fonction&nbsp;: «&nbsp;<b>mesurer le niveau d'eau de la cuve</b>&nbsp;» (un verbe, puis sur quoi il porte).<br>"
            "→ Solution&nbsp;: <b>le capteur de niveau d'eau</b> (le capteur d'humidité mesure la terre, pas la cuve).<br>"
@@ -688,7 +688,7 @@ E6 = dict(
           "<p>Avant de fabriquer quoi que ce soit, on le <b>contrôle</b> avec trois questions&nbsp;: chaque case de fonction commence-t-elle "
           "par un verbe&nbsp;? chaque solution répond-elle au «&nbsp;comment&nbsp;?&nbsp;» de sa fonction&nbsp;? chaque branche "
           "ramène-t-elle, par «&nbsp;pourquoi&nbsp;?&nbsp;», à la fonction d'usage&nbsp;?</p>",
-    consigne="<p><b>Coche les trois endroits du FAST qui contiennent une erreur.</b> Puis, pour chacun, <b>choisis la correction</b>. "
+    consigne="<p>Coche les trois endroits du FAST qui contiennent une erreur. Puis, pour chacun, choisis la correction. "
              "Attention&nbsp;: une branche qui a plusieurs solutions reliées par «&nbsp;ou&nbsp;» n'est pas forcément une erreur.</p>",
     critere="exactement les trois erreurs cochées, et quatre corrections justes.",
     widgets=[dict(type="cases", name="err", legende="Coche les endroits du FAST qui contiennent une erreur",
@@ -906,8 +906,8 @@ COURS = {
         "<li><b>Une fonction technique</b>&nbsp;: une action que l'objet doit réaliser pour rendre ce service. Elle commence par un "
         "<b>verbe à l'infinitif</b>&nbsp;: détecter un passant, stocker l'énergie…</li>"
         "<li><b>Une solution technique</b>&nbsp;: l'élément de l'objet — une pièce, un composant — qui réalise la fonction technique. "
-        "C'est un <b>nom</b>&nbsp;: le détecteur de mouvement, la batterie…</li>"
-        "<li>Une fonction peut demander <b>plusieurs</b> solutions, et une même solution peut servir <b>deux</b> fonctions.</li></ul>"
+        "C'est un nom&nbsp;: le détecteur de mouvement, la batterie…</li>"
+        "<li>Une fonction peut demander plusieurs solutions, et une même solution peut servir deux fonctions.</li></ul>"
         "<h3>Le diagramme FAST&nbsp;: une lecture dans les deux sens</h3><ul>"
         "<li>Le <b>diagramme FAST</b> (de l'anglais <i lang=\"en\">Function Analysis System Technique</i>, «&nbsp;technique d'analyse "
         "fonctionnelle&nbsp;») range ces trois mots en colonnes&nbsp;: la fonction d'usage à gauche, les fonctions techniques au "
@@ -920,7 +920,7 @@ COURS = {
         "<li>Un <b>principe technique</b>, c'est la façon physique de réaliser une fonction&nbsp;: quel phénomène, à quel endroit. Pour "
         "«&nbsp;sécher le linge&nbsp;»&nbsp;: l'air chaud d'une machine, ou le soleil et le vent sur un étendoir.</li>"
         "<li>Deux principes pour une même fonction → deux cases reliées par «&nbsp;<b>ou</b>&nbsp;» dans le FAST&nbsp;: c'est une alternative.</li>"
-        "<li>Pour choisir, on <b>compare</b> leurs avantages et leurs inconvénients <b>dans la situation</b>&nbsp;: la météo, le lieu, le prix, "
+        "<li>Pour choisir, on compare leurs avantages et leurs inconvénients dans la situation&nbsp;: la météo, le lieu, le prix, "
         "la charge…</li></ul>"
         '<div class="defile"><table><caption>Lire un FAST&nbsp;: trois gestes</caption>'
         "<tr><th>Je pars de…</th><th>Je vais…</th><th>Je réponds à…</th></tr>"

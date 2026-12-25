@@ -252,9 +252,9 @@ def exercice_mots(ident, id, code, titre, etiquette, objet, objectif_objet, cons
         intro=intro,
         consigne="<p>Les cases de la bête à cornes ont des noms, les mêmes pour tous les objets&nbsp;: ce sont ses <b>mots de "
                  "référence</b>, qui viennent de la méthode APTE.<br>"
-                 "① <b>Dans chaque case du dessin vide, choisis le mot qui la nomme</b>&nbsp;: Utilisateur, Matière d'œuvre, "
+                 "① Dans chaque case du dessin vide, choisis le mot qui la nomme&nbsp;: Utilisateur, Matière d'œuvre, "
                  "Produit ou Fonction. Trois autres mots du menu sont des pièges.<br>"
-                 "② <b>%s</b>.</p>" % (consigne_objet[:1].upper() + consigne_objet[1:]),
+                 "② %s.</p>" % (consigne_objet[:1].upper() + consigne_objet[1:]),
         critere="les quatre cases nommées sans erreur, et tu sais dire pourquoi l'acheteur n'est pas l'utilisateur, ni le "
                 "matériau la matière d'œuvre.",
         widgets=[menus_mots(ident, acheteur)] + choix,
@@ -588,7 +588,7 @@ E1 = dict(
               "transforme)&nbsp;?<br>"
               "<b>Dans quel but</b> existe-t-il (sa <b>fonction</b>)&nbsp;?<br>"
               "<b>① Lis le schéma.</b><br>"
-              "<b>② Choisis, pour chaque question, la phrase qui l'explique.</b></p>"),
+              "② Choisis, pour chaque question, la phrase qui l'explique.</p>"),
     critere="trois réponses justes, et tu sais dire pourquoi les enfants sont la matière d'œuvre (case « sur quoi&nbsp;? ») "
             "et pas l'utilisateur (case « à qui&nbsp;? »).",
     widgets=[dict(type="choix", name="qui",
@@ -848,7 +848,7 @@ E4 = dict(
           "de la cuve devient rare. Le jardin s'équipe donc d'un <b>système d'arrosage connecté</b>. "
           "Deux bêtes à cornes accompagnent cet exercice&nbsp;: celle de l'arrosoir, puis celle du nouveau système, qui n'a pas encore de but.</p>",
     consigne=("<p>Pour <b>justifier</b> l'évolution d'un objet, on compare ce qu'on lui demande avant et après.<br>"
-              "① <b>Compare les deux bêtes à cornes partie par partie</b> — utilisateur, matière d'œuvre, produit, "
+              "① Compare les deux bêtes à cornes partie par partie — utilisateur, matière d'œuvre, produit, "
               "fonction.<br>"
               "② <b>Écris le nouveau but</b>, la nouvelle fonction d'usage&nbsp;: un verbe à l'infinitif, <b>sans "
               "nommer de solution</b> (ni capteur, ni pompe, ni smartphone).<br>"
@@ -950,8 +950,8 @@ E5 = dict(
           "demande une caractéristique.</p>",
     consigne=("<p>Une <b>caractéristique</b>, c'est ce qui décrit un modèle et qu'on peut comparer d'un modèle à "
               "l'autre (une capacité, une consommation, une durée…).<br>"
-              "① <b>Coche les caractéristiques à prendre en compte pour choisir un système qui réponde à ce "
-              "besoin</b>, et laisse celles qui ne le servent pas.<br>"
+              "① Coche les caractéristiques à prendre en compte pour choisir un système qui réponde à ce "
+              "besoin, et laisse celles qui ne le servent pas.<br>"
               "② <b>Relie</b> trois d'entre elles à la partie du besoin qu'elles servent.</p>"),
     critere="les huit cases justes, et chaque caractéristique reliée à la bonne partie du besoin.",
     widgets=[dict(type="cases", name="carac", legende="Coche les caractéristiques à prendre en compte pour choisir le système",
@@ -1041,7 +1041,7 @@ E6 = dict(
           "la fois l'<b>utilisateur</b> et la <b>matière d'œuvre</b>&nbsp;: l'objet leur rend service en agissant sur eux — il "
           "les prévient.</p>",
     consigne="<p>Un <b>OST</b> — un <b>objet ou système technique</b> — est un objet fabriqué, ou plusieurs objets qui "
-             "travaillent ensemble. <b>Établis la liste des OST qui pourraient répondre à ce besoin</b>&nbsp;: au moins quatre, un "
+             "travaillent ensemble. Établis la liste des OST qui pourraient répondre à ce besoin&nbsp;: au moins quatre, un "
              "par ligne, de familles différentes (un son, une lumière ou une image, un téléphone, la voix d'une personne…). Ne "
              "mets dans ta liste <b>ni une personne, ni une action, ni le cyclone lui-même</b>. Puis dis pourquoi une liste "
              "longue vaut mieux qu'une seule idée.</p>",

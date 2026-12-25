@@ -56,7 +56,7 @@ ENTREES = [
          replie="🧠 Piqûre de rappel (2 à 3 min)&nbsp;: les quatre mots de la bête à cornes — ouvre-la si tu ne les as "
                 "plus en tête",
          intro="Tu vas tirer des caractéristiques d'une bête à cornes. Avant, retrouve ses quatre <b>mots de référence</b> — "
-               "utilisateur, matière d'œuvre, produit, fonction — sur <b>ton</b> objet, la flotte de vélos de Hangzhou. Deux "
+               "utilisateur, matière d'œuvre, produit, fonction — sur ton objet, la flotte de vélos de Hangzhou. Deux "
                "à trois minutes&nbsp;; l'exercice se vérifie tout seul et a sa correction complète.",
          note=NOTE_RAPPEL.format(niv="4e", objet="le jardin")),
     dict(id="bcm-3e-shenzhen-c3", module="besoin", niveau="3e", exos=["rappel-local"], cours=False,
@@ -67,7 +67,7 @@ ENTREES = [
          replie="🧠 Piqûre de rappel (2 à 3 min)&nbsp;: les quatre mots de la bête à cornes — ouvre-la si tu ne les as "
                 "plus en tête",
          intro="Établir une liste commence par un besoin bien écrit, dans une bête à cornes. Avant, retrouve ses quatre "
-               "<b>mots de référence</b> — utilisateur, matière d'œuvre, produit, fonction — sur <b>ton</b> problème, le "
+               "<b>mots de référence</b> — utilisateur, matière d'œuvre, produit, fonction — sur ton problème, le "
                "local des serveurs. Deux à trois minutes&nbsp;; l'exercice se vérifie tout seul et a sa correction complète.",
          note=NOTE_RAPPEL.format(niv="3e", objet="l'alerte cyclonique")),
 ]

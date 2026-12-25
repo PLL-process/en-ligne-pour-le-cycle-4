@@ -249,3 +249,10 @@ Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur 
   bancs du lot ; essai au doigt.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 25/12/2026 — Le tri des gras porté dans la source des ateliers
+
+Réponse de Pascal du 25/12 (« 4. oui »). La source des exercices d'atelier (`ateliers-representations/_generation/`) n'écrit plus le gras que le tri
+du 24/12 a retiré : une régénération ne le ramènera pas. Dans cette page, l'exercice incrusté perd les cinq mots d'insistance du cours du FAST (« nom », « plusieurs », « deux », « compare », « dans la situation »), déjà retirés dans 5e C4.1 le 24/12. Aucun mot ne change.
+
+- **Vérifié** : `incrustations.py --verifier` « à jour » ; contrôles de la page et bancs du lot identiques avant et après ; `controle_relief.py --strict` sans écart ; vu à 390 px.

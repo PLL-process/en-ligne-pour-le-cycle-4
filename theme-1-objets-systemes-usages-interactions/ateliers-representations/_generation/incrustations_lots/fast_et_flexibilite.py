@@ -71,8 +71,8 @@ ENTREES = [
          titre="Refaire sur un système qui existe&nbsp;: lui ajouter une fonction",
          # 15/11/2026 (révision, charge de lecture de la séance 2) : l'introduction ne redit plus la consigne
          intro="La sonde que protège ton boîtier arrose toute seule quand la terre est sèche. Voici un système de ce "
-               "genre, dans le jardin partagé d'un autre quartier&nbsp;: sa gardienne lui demande une <b>nouvelle "
-               "fonction</b>. Tu complètes son <b>diagramme FAST</b>, puis tu déroules la démarche sur la jardinière "
+               "genre, dans le jardin partagé d'un autre quartier&nbsp;: sa gardienne lui demande une nouvelle "
+               "fonction. Tu complètes son <b>diagramme FAST</b>, puis tu déroules la démarche sur la jardinière "
                "de balcon. Un exercice d'environ un quart d'heure, qui se vérifie tout seul et a sa correction complète.",
          suite="l'exercice qui relie chaque constituant de ce système à sa fonction, et le QCM de l'atelier"),
 ]

@@ -146,3 +146,10 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 - **Ce lot** : comparer (ouverture, 15 lignes) ; identifier (ouverture, 2 lignes) ; décrire (s1, 1 ligne) ; relever (s4, 1 ligne). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py` : 1 définition(s) circulaire(s) déjà dans ce vocabulaire avant la passe, les mêmes après (aucune ne vient des mots de consigne) ; contrôles de la page et bancs du lot.
 - **Le banc du lot adapté** : `tests_mots_en_relief_5e_C3.1.py` lisait une définition dans chaque entrée du vocabulaire ; un renvoi au vocabulaire commun le faisait tomber (`KeyError: 'definition'`). Il prend maintenant cette définition dans `_outils/vocabulaire_commun.json`, comme `generer_lexique.py`. Ce qu'il vérifie ne change pas : chaque notion porte la définition du vocabulaire, mot pour mot.
+
+## 25/12/2026 — Le tri des gras porté dans la source des ateliers
+
+Réponse de Pascal du 25/12 (« 4. oui »). La source des exercices d'atelier (`ateliers-representations/_generation/`) n'écrit plus le gras que le tri
+du 24/12 a retiré : une régénération ne le ramènera pas. Dans cette page, l'exercice incrusté perd la consigne « ② Choisis, pour chaque question, la phrase qui l'explique. », écrite en gras d'un bout à l'autre (« ① Lis le schéma. » reste un repère en gras). Aucun mot ne change.
+
+- **Vérifié** : `incrustations.py --verifier` « à jour » ; contrôles de la page et bancs du lot identiques avant et après ; `controle_relief.py --strict` sans écart ; vu à 390 px.

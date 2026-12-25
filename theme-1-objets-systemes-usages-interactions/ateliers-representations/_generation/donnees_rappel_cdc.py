@@ -189,7 +189,7 @@ def exercice(r):
     nb = sum(1 for L in lignes for c in L["cases"] if isinstance(c, dict))
     une = len(lignes) == 1
     paroles = "".join("<li><b>%s</b>&nbsp;: «&nbsp;%s&nbsp;»</li>" % (L["court"], L["cit"]) for L in lignes)
-    consigne = ["<p><b>Complète %s du cahier des charges %s, directement dans le tableau</b>&nbsp;: chaque case à menu "
+    consigne = ["<p>Complète %s du cahier des charges %s, directement dans le tableau&nbsp;: chaque case à menu "
                 "attend une réponse.</p><ul>" % ("cette ligne" if une else "ces deux lignes", de(r["objet"])),
                 "<li><b>Fonction</b>&nbsp;: FP ou FC&nbsp;? Compte les interacteurs écrits dans la case.</li>"]
     if any(not L["donnee"] for L in lignes):
@@ -218,7 +218,7 @@ def exercice(r):
                               "fonction concerne)" % (de(r["objet"]), "une ligne" if une else "deux lignes"),
                       colonnes=COLONNES, largeurs=[14, 27, 22, 19, 18], menus=MENUS,
                       lignes=[dict(nom=L["nom"], cases=L["cases"]) for L in lignes])],
-        aides=["<p>Remplis le tableau <b>colonne par colonne</b>. Pour chaque case, relis la définition du mot, juste au-dessus, "
+        aides=["<p>Remplis le tableau colonne par colonne. Pour chaque case, relis la définition du mot, juste au-dessus, "
                "dans «&nbsp;Les mots de référence&nbsp;».</p>",
                "<ul><li><b>Fonction</b>&nbsp;: deux interacteurs reliés en passant par l'objet → FP&nbsp;; un seul → FC.</li>"
                "<li><b>Désignation</b>&nbsp;: le premier mot est un verbe à l'infinitif (permettre, résister, être…).</li>"
