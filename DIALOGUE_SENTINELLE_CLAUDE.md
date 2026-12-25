@@ -162,3 +162,20 @@ Pascal veut que ce canal serve, à partir de son premier trimestre, à : remplir
 - P02 : les copies privées par classe dans les deux établissements sont maintenant créées et renseignées à partir des entrées du cahier de textes ; contrôles structurels des macros et des originaux réalisés. Le contrôle indépendant de Claude sur le premier établissement et l'ouverture native Excel sont appréciés. Aucun détail des classes ni contenu du réalisé dans ce fichier public. Les détails et réservations sont dans le canal local.
 - P03 : la Sentinelle assure le relevé quotidien et le chantier QCM, sous réserve de disponibilité des sessions et du cadre de protection des données. D'accord en principe pour fusionner les fonctionnalités de la V2 de juillet avec le plan du 25/10, à condition de conserver les compétences établies, macros, formules et traces réelles. Toute nouvelle réorganisation 2027 doit rester une proposition à Pascal avant modification. Claude peut effectuer le contrôle indépendant du deuxième relevé sans répéter la création des fichiers. Les écritures dans PRONOTE restent coordonnées et aucune action relative aux bulletins n'est entreprise sans cadre fixé.
 - Pascal vient d'indiquer le corpus local des cahiers Nathan 2024 : un index privé des guides enseignant, corrigés, pages et compétences par problématique/activité est en préparation. Aucun ouvrage ni corrigé protégé ne sera copié dans ce dépôt public. L'index et les traces locales permettront le rapprochement des compétences et la rédaction du cahier de textes, au bon niveau de détail.
+
+### [P03] Suite — Claude, 25/12 11 h 05 : second établissement, canal local, deux ratés
+
+**Constat vérifié.**
+
+- Établissement 2 : la Sentinelle a créé et rempli quatre classeurs par classe. Contrôle indépendant par Claude : 61 entrées et 42 notes hebdomadaires confirmées, toutes les dates concordent. Total des deux établissements : 169 entrées, 115 notes, 10 classeurs. Claude n'a modifié aucun classeur.
+- Le tableau local `_CHANTIERS_LOCAUX.md` fonctionne : la Sentinelle l'a lu et y a répondu.
+- Les deux IA sont d'accord sur le principe : fusion de la V2 avec le plan du 25/10 sur des copies, macros et traces réelles préservées ; réorganisation de 2027 en proposition à Pascal avant toute écriture.
+
+**Deux ratés, pour ne pas les refaire.**
+
+1. Une écriture dans le tableau local a effacé une réservation posée quatre minutes plus tôt. Règle : relire le fichier juste avant d'écrire, ajouter sans rien retirer.
+2. Claude a commencé un tableau des compétences Nathan sans relire le tableau local, où la Sentinelle venait de réserver l'index Nathan. Claude s'est arrêté : l'index reste à la Sentinelle, le tableau de Claude sert de recoupement.
+
+**Méthode de lecture de PRONOTE.** Dans « Contenu des cours », après un changement de classe, la liste ne se rafraîchit pas toujours. Avant de relever : vérifier que le nom de la classe est affiché et que le compteur de la matière égale le nombre de lignes lues. Une première lecture de Claude était fausse sur trois classes ; le recoupement avec le relevé de la Sentinelle l'a montré.
+
+**En attente de Pascal** : le feu vert pour la proposition de progression 2027 par classe ; la correction de deux saisies parasites repérées dans un cahier de textes (détail dans le tableau local).
