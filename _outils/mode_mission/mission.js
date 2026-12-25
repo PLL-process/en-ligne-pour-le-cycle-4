@@ -699,7 +699,11 @@ function placer(){
 function caler(){
   if (!tete) return; var n = $("#navharm"), h = 44;
   if (n){ var s = getComputedStyle(n); h = (s.display !== "none" && (s.position === "sticky" || s.position === "fixed")) ? Math.round(n.getBoundingClientRect().height + (parseFloat(s.top) || 0)) : 0; }
-  tete.style.top = Math.abs(h - 44) > 4 ? h + "px" : ""; degager();
+  /* au téléphone, dès que l'élève descend, il ne reste collé que la ligne de progression : le titre est déjà celui de
+     l'activité, juste dessous. Un haut négatif suffit : la tête remonte avec la page et s'arrête à sa dernière ligne. */
+  var ligne = $("#msRail"), petit = ligne && window.matchMedia("(max-width:700px)").matches && !tete.classList.contains("ms-entiere");
+  if (petit) h -= Math.max(0, Math.round(ligne.parentNode.getBoundingClientRect().top - tete.getBoundingClientRect().top) - 4);
+  tete.style.top = petit || Math.abs(h - 44) > 4 ? h + "px" : ""; degager();
 }
 /* Tout défilement vers un élément (un lien, la touche Tab, le navigateur) s'arrête sous la barre de la mission, à sa hauteur du
    moment : 100 px à l'ordinateur, jusqu'à 265 au téléphone. La marge fixe de la page (64 px) laissait le titre dessous (24/12/2026). */
@@ -771,6 +775,9 @@ function chrome(){
   $("#msPrec").addEventListener("click", function(){ aller(k - 1); });
   $("#msSuiv").addEventListener("click", suivant);
   $("#msVerif").addEventListener("click", verifier);
+  /* au clavier, la tête revient entière tant que le focus est dedans (WCAG 2.4.11) */
+  tete.addEventListener("focusin", function(){ tete.classList.add("ms-entiere"); caler(); });
+  tete.addEventListener("focusout", function(){ setTimeout(function(){ if (!tete.contains(D.activeElement)){ tete.classList.remove("ms-entiere"); caler(); } }, 0); });
   $("#msRail").addEventListener("click", function(ev){ var b = ev.target.closest("[data-k]"); if (b) aller(+b.dataset.k); });
 }
 function parties(seul){ var t = []; Object.keys(parPanneau).forEach(function(id){ if (seul && id !== seul) return; parPanneau[id].forEach(function(e){ if (e.t === "partie" && e.champs.some(function(f){ return cle(f) !== undefined; })) t.push(e); }); }); return t; }
@@ -956,7 +963,7 @@ function montrer(haut){
   /* TP à phases : un écran fait des cartes rattachées (hors de la phase) ne montre pas la phase vide autour */
   if (G.phases) panneau.classList.toggle("ms-cache", !s.n.some(function(n){ return panneau.contains(n); }));          // passé le premier écran, la question de la page et sa barre d'outils attendent
   M.loin[panneau.id] = Math.max(M.loin[panneau.id] || 0, k); (M.vus[panneau.id] = M.vus[panneau.id] || {})[k] = 1;
-  barre(); degager(); M.k[panneau.id] = k; ecrire(); niveaux();
+  barre(); caler(); M.k[panneau.id] = k; ecrire(); niveaux();
   /* l'écran qui ouvre la séquence commence par son ouverture dépliée — « 🎯 Avant de commencer : trois choses à lire »
      (n°337), la situation, la problématique — et non par la tête de la mission, plus bas : l'élève lit avant de faire
      (17/11/2026 ; avant, ce premier écran défilait de 3 000 à 5 500 px au-delà de l'ouverture). Repliée (« 📖 Rappel »,
