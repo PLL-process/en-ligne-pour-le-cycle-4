@@ -410,3 +410,13 @@ Non exécuté : Vittascience en ligne, un vrai téléphone, Safari, un lecteur d
 - Seuil des cinq réponses à choix 5/5 intact. La page affiche séparément le résultat des choix, le contrôle des six valeurs et le statut du texte. Une ancienne validation incorrecte est retirée sur la page qui contient le protocole, sans effacer les saisies.
 - Générateur original : baseline 4/4 pages à l'octet près ; régénération du candidat, puis 4/4 reposes exactes. Les banques de voix (24 fichiers audio lus pour vérification, SHA tous exacts), les blocs Mission/voix, les médias et les autres scripts sont inchangés. Syntaxe Node sur chaque page et sur test existant, réussie.
 - Banc `node banc_six_frontieres_protocole.mjs` : 80/80 contrôles (16 × 5), contre 40/80 avant. Le test Playwright existant est aligné sur ce nouveau contrôle ; son exécution intégrale locale reste non réalisée, binaire Chromium absent. Chrome avant ; recette après déploiement.
+
+## 25/12/2026 — Les mots de consigne entrent au lexique
+
+Demande de Pascal (25/12/2026, 6 h 27 : « 2 ») : étendre aux thèmes 3 et 1 ce qui est fait dans le thème 2 depuis le 24/12 —
+les mots de consigne entrent au lexique. Skill `lexique-sequence`, « mots de niveau 2 » : ce sont eux qui bloquent un élève fragile.
+Quatre verbes — comparer, identifier, décrire, relever — sont définis **une fois**, dans `_outils/vocabulaire_commun.json`
+(source : TLFi, CNRTL) ; chaque lot y renvoie pour ceux que sa page emploie, à la zone de leur première rencontre.
+
+- **Ce lot** : comparer (ouverture, 28 lignes). Lexique régénéré ; la page de séquence ne change pas.
+- **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot (déjà rouge avant la passe, même résultat : tests_3e_C9.2-C8.3.mjs — rejoué sur le lot avant la passe : même résultat).
