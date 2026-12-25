@@ -5597,9 +5597,19 @@ const CHECKS = {
     if($("a6_v4").value.startsWith("chronométrer")) ok++;
     if($("a6_v5").value.startsWith("il faut prouver")) ok++;
     const r=txt("a6_redac");
-    const frontieres = ["62","63","117","118","177","178"].filter(v=>r.includes(v)).length;
-    const redacOk = r.length>=120 && frontieres>=4 && (r.includes("seconde")||r.includes("chrono")||r.includes("temps")) && (r.includes("acquit")||r.includes("bouton")||r.includes("appui"));
-    return {score:ok,total:5,extra: redacOk?"":" Ton protocole rédigé doit contenir les 4 familles : nominaux, les 6 frontières (62/63, 117/118, 177/178), performance (chrono), interaction (bouton) — et une règle de décision.",valide: ok===5 && redacOk};
+    // On vérifie les six nombres entiers du scénario, pas des morceaux de nombres.
+    // Exemple : 162, -62 ou 62,5 ne prouvent pas que le cas limite 62 a été prévu.
+    const nombres=[...r.matchAll(/(?:^|[^\p{L}\d.,])([+−-]?\d+(?:[.,]\d+)?)(?=$|[^\p{L}\p{N}.,]|km\/h\b|[.,](?!\d))/gu)]
+      .map(m=>Number(m[1].replace(",",".").replace("−","-")));
+    const frontieres=[62,63,117,118,177,178].filter(v=>nombres.includes(v)).length;
+    const temps=/seconde|chrono|temps|d[eé]lai|\b1\s*s\b/.test(r);
+    const interaction=/acquit|bouton|appui|appuie|poussoir/.test(r);
+    const redacOk=frontieres===6 && temps && interaction;
+    let message=" "+frontieres+"/6 valeurs de frontière repérées.";
+    if(frontieres!==6) message+=" Reprends les trois seuils : prévois une valeur juste en dessous et une pile au seuil. Sépare les valeurs (espace, virgule avec espace ou /).";
+    else if(!temps || !interaction) message+=" Toutes les frontières sont présentes. Indique aussi "+(!temps && !interaction ? "l’essai de performance et les essais d’interaction." : !temps ? "l’essai de performance chronométré." : "les deux essais d’interaction avec le bouton.");
+    else message+=" Protocole déposé, à relire : contrôle les quatre familles, les résultats attendus et ta règle de décision avec le corrigé et ton professeur. La recette réelle se vérifie dans l’activité 7.";
+    return {score:ok,total:5,extra:message,valide:ok===5 && redacOk};
   },
   7: function(){
     let ok=0;
@@ -5633,7 +5643,8 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
     const fb=$("fb"+n);
     const ratio=r.score/r.total;
     let msg = `${r.score} / ${r.total} réponses correctes.`;
-    if(r.relecture && r.valide){ fb.className="feedback show ok"; msg += " Les essais et leurs verdicts concordent dans le banc simulé."; }
+    if(n==="6"){ fb.className="feedback show" + (r.valide ? " ok" : " mixte"); msg = `${r.score} / ${r.total} réponses à choix correctes.` + (r.valide ? " Protocole à relire." : " Activité à reprendre."); }
+    else if(r.relecture && r.valide){ fb.className="feedback show ok"; msg += " Les essais et leurs verdicts concordent dans le banc simulé."; }
     else if(r.valide){ fb.className="feedback show ok"; msg += " " + ENCOURAGE_OK[r.score%ENCOURAGE_OK.length] + " Tu peux maintenant comparer avec la correction complète."; }
     else if(ratio>=0.5){ fb.className="feedback show mixte"; msg += " " + ENCOURAGE_MI[r.score%ENCOURAGE_MI.length]; }
     else { fb.className="feedback show err"; msg += " " + ENCOURAGE_KO[r.score%ENCOURAGE_KO.length]; }
@@ -5735,6 +5746,14 @@ window.__valid = window.__valid || {};
 
 /* ══════ Init ══════ */
 restore();
+// Sur la page 4 ou la page entière seulement : garder les anciennes saisies,
+// mais retirer la validation de l'activité 6 si les valeurs prévues sont incomplètes.
+if($("a6_redac") && (window.__valid||{})[6] && !CHECKS[6]().valide){
+  window.__valid[6]=false;
+  $("fb6").className="feedback show mixte";
+  $("fb6").textContent=" Tes réponses enregistrées sont conservées. Les six frontières ont maintenant un contrôle précis : vérifie de nouveau l’activité 6.";
+  save(false);
+}
 if((window.__exp||{})["mode_essentiel"]) document.body.classList.add("essentiel");
 simSetVent(42); SIM.mouvements = 0;
 majEssentiel(); majParcours(); majProgress(); majHyp(); majVerrous(); simTick(); majRecetteV3();

@@ -348,9 +348,12 @@ const run = async () => {
   /* séance 7 : activité 6 */
   await page.click('.seance-tab[data-panel="s7"]');
   for (const id of ["a6_v1","a6_v2","a6_v3","a6_v4","a6_v5"]) await page.selectOption("#"+id, { index: 1 });
+  await page.fill("#a6_redac", "Nominaux : 40, 90, 150, 200. Frontières : 162, 163, 1117, 1118, 1177, 1178. Performance : chronométrer le délai entre changement du vent et affichage. Interaction : appui bouton, puis nouvelle alerte. Décision : recette si 13/13 conformes.");
+  await page.click('[data-check="6"]');
+  ok("activité 6 : les six faux nombres voisins ne valident plus", (await page.textContent("#fb6")).includes("0/6 valeurs") && !(await page.evaluate(()=>!!window.__valid[6])));
   await page.fill("#a6_redac", "Essais nominaux : 40 (veille), 90 (tempête tropicale), 150 (ouragan), 200 (ouragan majeur). Frontières : 62 et 63, 117 et 118, 177 et 178, car les bugs vivent aux frontières. Performance : je chronomètre le temps entre le franchissement de 178 et l'affichage, exigence moins d'une seconde. Interaction : appui sur le bouton pendant l'alarme (le son se coupe), puis redescente et remontée (le buzzer repart). Règle de décision : recette prononcée si 13 essais sur 13 sont réussis, sinon ajournée avec réserves.");
   await page.click('[data-check="6"]');
-  ok("activité 6 validée (protocole rédigé, 4 familles + règle)", (await page.textContent("#fb6")).includes("5 / 5") && !(await page.textContent("#fb6")).includes("familles"));
+  ok("activité 6 validée (5 choix, 6 frontières exactes et protocole déposé)", (await page.textContent("#fb6")).includes("5 / 5") && (await page.textContent("#fb6")).includes("6/6 valeurs") && (await page.textContent("#fb6")).includes("à relire") && await page.evaluate(()=>!!window.__valid[6]));
   await shot(page, "act6_protocole_redige");
 
   /* activité 7 (séance 8) : exécution — frontières exactes + chrono */

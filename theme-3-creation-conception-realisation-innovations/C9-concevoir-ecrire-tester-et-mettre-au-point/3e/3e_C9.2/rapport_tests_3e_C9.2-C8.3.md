@@ -402,3 +402,11 @@ Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
 - Papier : 37 pages A4 pour les quatre, comme avant ; la page entière, 7.
 
 Non exécuté : Vittascience en ligne, un vrai téléphone, Safari, un lecteur d'écran, une classe.
+
+## 25/12/2026 — six valeurs de frontière réellement repérées, activité 6 (Sentinelle, n°334 et 340)
+
+- Avant : 4 sous-chaînes sur 6 suffisaient (même des valeurs 162, 163, 1117, 1118, 1177, 1178). Reproduit dans Chrome, page 4 : 5/5 et activité validée malgré ces six faux nombres. Banc 40/80 sur les cinq pages.
+- Après : le contrôle cherche les six valeurs numériques entières distinctes du scénario (62, 63, 117, 118, 177, 178), pas leurs sous-chaînes. Retours 0 à 6/6, nombres proches/négatifs/décimaux voisins et notations exponentielles rejetés ; ordre libre, paires avec / ou tiret, décimaux entiers et unités accolées acceptés. Les mentions de performance et interaction demeurent requises. Le texte concis n'est plus refusé pour sa longueur et la rédaction du protocole reste à relire : résultats attendus, quatre familles et règle de décision. Les 13 essais RÉELS de l'activité 7 dans le banc simulé restent inchangés.
+- Seuil des cinq réponses à choix 5/5 intact. La page affiche séparément le résultat des choix, le contrôle des six valeurs et le statut du texte. Une ancienne validation incorrecte est retirée sur la page qui contient le protocole, sans effacer les saisies.
+- Générateur original : baseline 4/4 pages à l'octet près ; régénération du candidat, puis 4/4 reposes exactes. Les banques de voix (24 fichiers audio lus pour vérification, SHA tous exacts), les blocs Mission/voix, les médias et les autres scripts sont inchangés. Syntaxe Node sur chaque page et sur test existant, réussie.
+- Banc `node banc_six_frontieres_protocole.mjs` : 80/80 contrôles (16 × 5), contre 40/80 avant. Le test Playwright existant est aligné sur ce nouveau contrôle ; son exécution intégrale locale reste non réalisée, binaire Chromium absent. Chrome avant ; recette après déploiement.
