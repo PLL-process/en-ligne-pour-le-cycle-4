@@ -267,3 +267,9 @@ un mot neuf est défini d'après la page elle-même, citée en source.
 - **Ce lot** : 31 mots : 18 repris d'un lexique du dépôt, même définition ; 10 écrits pour ce lot (principe technique, jante, patin, frottement, moyeu, étrier, plaquette, mâchoire, durite, distance d'arrêt) ; 3 par renvoi au vocabulaire commun (comparer, relever, décrire).
 - **Vérifié** : `generer_lexique.py` sans refus (chaque mot est bien dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `tests_generer_lexique.py` 34/34 ; `controle_relief.py --strict` sans écart ; contrôles de la page et bancs du lot.
 - **Non vérifié** : la lecture par des élèves ; le choix des mots reste à relire par Pascal (en cas de doute, le mot est entré).
+
+## 25/12/2026 — Un mot, une seule définition
+
+Le vocabulaire livré ce matin définissait « fonction technique », que le QCM du lot définit déjà sous le même nom, à un article près (« La fonction technique », « Une exigence »…). Le lexique portait donc deux textes pour un même mot. Le mot du vocabulaire est retiré : il reste la phrase du QCM, mot pour mot (skill `lexique-sequence`, « ne pas contredire le QCM »).
+
+- **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` : 0.
