@@ -212,6 +212,28 @@ ambiguïté — donc, car, parce que, « Sinon, » (l) ; les mots cachés ; la l
   perd son gras.
 - **Le code de sortie d'un contrôle se lit sans `| tail`** : derrière un tube, c'est celui du dernier maillon.
 
+### Ce que le tri des soixante séquences a appris (25/12/2026)
+
+- **Le tri retire peu** : 694 gras sur 7 551 (9 %). 38 % sont des réponses de correction, gardées ; puis viennent les libellés
+  de logiciel, les termes d'un cours, les séries. Annoncer ce chiffre avant de commencer évite d'attendre une page « allégée ».
+- **Une phrase-titre n'est pas une insistance** : en tête d'un paragraphe de bilan, d'« À retenir » ou de sécurité, la phrase en
+  gras est le titre du paragraphe — elle reste. Au milieu d'un paragraphe, la même phrase perd son gras.
+- **Changer un gras en vigilance se fait sur place** (`N=v`). Retirer puis envelopper (`N=-` et `--envelopper`) ne marche que si
+  les mots à envelopper sont tous dans l'ancien gras, ou tous dehors ; et sur une longue ligne l'enveloppe peut tomber sur une
+  autre phrase qui dit la même chose : relire où elle s'est posée.
+- **Un gras peut être lu par un script du lot** (un document de QCM tiré de la séquence) : le banc du lot le dit. On garde le
+  gras ; on ne retouche pas le script pour faire passer le tri.
+- **Les repères décident souvent à notre place** : dans un « À retenir » qui a déjà deux notions, une troisième ne se code pas
+  (R2, R3, R5) — elle reste en gras ordinaire avec sa série.
+- **Un banc à la fois** : sur une machine à deux processeurs, deux bancs de lot lancés ensemble font tomber un cas qui passe
+  seul (4e_C4.1 : 74 sur 75, puis 75 sur 75). Les livraisons se font en file, jamais en parallèle.
+- **Un contrôle rouge avant et après se nomme** : relever la ligne du cas (pas seulement « 34 / 35 ») permet de dire qu'il ne
+  vient pas du tri, et de le passer à la session qui le corrigera.
+- **Un exercice d'atelier incrusté est un bloc engendré** (`<!-- ateliers-representations:debut … -->`). Un générateur relancé
+  n'y efface plus un relief (`_outils/couches_posees.py`), mais un gras retiré dans la copie revient quand la source de
+  l'atelier change. Ces choix se font dans la source de l'atelier ; le banc de la séquence pilote refuse un relief dans le bloc.
+- **Ne pas modifier un script pendant qu'il tourne** : une livraison en cours a été coupée ainsi. Écrire à côté, puis renommer.
+
 ### Trois attributs de plus (24/12/2026)
 
 - **Au survol de la souris**, la définition s'ouvre ; elle se ferme quand la souris s'éloigne, reste si on clique. Au
