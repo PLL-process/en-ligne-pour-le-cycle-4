@@ -3,10 +3,15 @@
 
 Page A : trois onglets de séance, sans clavier. Page B : les mêmes, avec le bloc de `onglets_clavier.py` (n°326) qui
 gère déjà ← → : le bloc ne doit pas déplacer une seconde fois.
+Les pages sont servies en http, depuis ce poste (24/12/2026) : ouverte par une adresse file://, une page rechargée perd de
+temps en temps ce qu'elle vient d'enregistrer (voir `banc_effacement.mjs`), et le banc accusait le bloc.
 """
+import functools
+import http.server
 import os
 import sys
 import tempfile
+import threading
 
 from playwright.sync_api import sync_playwright
 
@@ -54,7 +59,15 @@ def ouvert(pg):
     return pg.evaluate("() => [...document.querySelectorAll('.seance-tab')].findIndex(o => o.classList.contains('active'))")
 
 
+class Muet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
 with tempfile.TemporaryDirectory() as d, sync_playwright() as p:
+    serveur = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Muet, directory=d))
+    threading.Thread(target=serveur.serve_forever, daemon=True).start()
+    base = "http://127.0.0.1:%d/" % serveur.server_address[1]
     b = p.chromium.launch()
     for nom, html in (("A", src), ("B", avec_clavier)):
         f = os.path.join(d, "temoin_%s.html" % nom)
@@ -63,7 +76,7 @@ with tempfile.TemporaryDirectory() as d, sync_playwright() as p:
         pg = ctx.new_page()
         err = []
         pg.on("pageerror", lambda e: err.append(str(e)))
-        pg.goto("file://" + f)
+        pg.goto(base + os.path.basename(f))
         pg.evaluate("() => localStorage.clear()")
         pg.reload()
         pg.wait_for_timeout(100)
@@ -87,12 +100,13 @@ with tempfile.TemporaryDirectory() as d, sync_playwright() as p:
         pg.wait_for_timeout(250)
         verifie("%s : rechargée, la page rouvre la séance où l'élève était" % nom, ouvert(pg) == 2, ouvert(pg))
         pg.goto("about:blank")
-        pg.goto("file://" + f + "#s1")
+        pg.goto(base + os.path.basename(f) + "#s1")
         pg.wait_for_timeout(250)
         verifie("%s : une adresse qui vise une ancre l'emporte (rien n'est rouvert)" % nom, ouvert(pg) == 0, ouvert(pg))
         verifie("%s : aucune erreur JavaScript" % nom, not err, err[:1])
         ctx.close()
     b.close()
+    serveur.shutdown()
 
 with tempfile.TemporaryDirectory() as d:
     import subprocess

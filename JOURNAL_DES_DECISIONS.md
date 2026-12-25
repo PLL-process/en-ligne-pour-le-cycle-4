@@ -48805,3 +48805,85 @@ définitions à jour, lexique à jour, contrôles et bancs du lot rejoués, essa
 **Trouvé, pas traité ici.**
 - **Quatorze bancs de `_outils/` sont rouges, sur main comme sur la branche.** Douze montrent un défaut du dépôt réel ou un banc à remettre à jour (pages qu'aucun lien n'atteint, verrous ouverts au chargement, texte perdu à l'impression…) ; deux demandent axe-core, absent de la machine. Prochain lot.
 - **Station, 3e C9.2 : les quatre pages courtes et leur page entière ont divergé.** Les courtes n'ont pas les mots en relief, posent la reprise à la fin de la séance et citent un numéro d'exercice périmé ; la page entière n'a pas les gestes de Vittascience pour le palier 4. La garde empêche désormais une régénération de perdre l'un ou l'autre. Lot suivant.
+
+### 24/12/2026 (nuit) — Claude : chaque texte se lit, chaque lien arrive au bon écran ; les contrôles du dépôt au vert ; la station de 3e dit partout la même chose (pages élèves, `_outils/`)
+
+**La demande.** Suite du « Oui » de Pascal (24/12, 17 h 27), annoncée dans l'entrée précédente : vingt contrôles étaient rouges sur `main`, et les quatre pages courtes de la station avaient divergé de leur page entière. Carte blanche du 05/12.
+
+**Ce que l'élève voit.**
+
+| Où | Avant | Maintenant |
+|---|---|---|
+| Onze séquences (4e C6.2 et dix du thème 3), activité CRCN de 5e C1.2 | « Ouvrir la synthèse élève → », « Ouvrir le banc simulé » : bleu foncé sur bleu nuit, invisibles (contraste 1,7) | bleu clair, comme les autres liens du site |
+| 5e C4.1, planche des composants | le film « Comment ça marche ? » : titre et noms des moments en bleu nuit sur bleu nuit | tout se lit |
+| 5e C1.2, activité CRCN | « 🐢 Plus lent » : blanc sur blanc | encre foncée |
+| 4e C1.4, trois jeux d'étiquettes | titres bleu pâle sur orange, vert ou bleu vif (1,6 à 2,8) | texte blanc, fonds plus foncés |
+| 99 pages, « 🚀 Ouvrir le QCM » et « Parcours complet » | texte blanc qui finit sur du lilas (2,5) | violet uni |
+| Book Train, entraînement DNB, planning (4e, 5e), 3e C4.5 en thème sombre, numéros de ligne en Python | quelques mots pâles | ils se lisent |
+| Mode mission, un lien vers une activité (QCM, synthèses, lexiques, accès rapide) | 91 liens sur 228 arrivaient mal : l'activité cachée (l'écran 1 de la séance à la place), ou son titre sous la barre de la mission | les 228 arrivent à l'écran de l'activité, titre visible |
+| TP domotique (4e C6.2) et binaire (3e C4.5), en mission | la barre de la mission recouvrait le bandeau de la page et ses boutons | le bandeau défile avec la page |
+| Mode mission, dix séquences | « 👥 Seul ou à plusieurs » revenait au-dessus de 58 questions, et les poussait sous le bas de l'écran | il se lit au départ de l'activité, une fois |
+| 4e C2.1 (activité 3) et 3e C6.2 (activité 2) | neuf questions sur l'algorigramme, sans rien à regarder | « Les quatre formes » à côté de chaque question (clé de voûte n°331) |
+| 4e C2.1, correction de l'activité 3 | l'algorigramme demandé, corrigé en six lignes de texte | le même, dessiné : la reprise et la sortie d'échec se voient (n°43) |
+| Treize séquences | un bloc de texte de 110 mots ou plus, sans repère | deux ou trois mots en gras en tête de paragraphe ; aucun mot changé |
+| Cinq corrections (3e C4.1, 4e C4.7, TP des calottes) | la réponse seule | « Pourquoi », en une phrase |
+| Quatorze unités (µg/m³, V, A, ms, Wh, N) | le symbole seul | le nom à la première apparition |
+| 3e C7.7 | une cote barrée par son trait ; lexique : « au-delà de 45°, une couche tombe » | cote dégagée ; « 45° est un choix prudent », comme le QCM |
+| 5e C9.1, situation | « un secret que 9 collégiens sur 10 ignorent » : un chiffre inventé, que la n°111 demandait déjà de retirer | « une notion souvent difficile » |
+
+**Station, 3e C9.2.** La page entière reçoit ce que seule la page 3 avait : les gestes dans Vittascience pour le palier 4, avec leurs captures, et le programme attendu dans la correction. Les quatre pages courtes sont régénérées : mots en relief, reprise au début de la séance (n°369), bon numéro d'exercice. Une seule donnée, celle de la page entière. Le générateur pose aussi la feuille des démonstrations et le bloc des reliefs, et s'arrête si une ligne qu'il doit corriger a changé (une fonction renommée le 22/12 aurait cassé la page 1).
+
+**Un lien vers une activité** (relevé de Sentinelle, 23/12 : « première ouverture, bonne séance mais écran 1 »). Le mode mission s'allume avant que la page n'ouvre la séance de l'ancre : il ne trouvait pas l'activité, puis montrait l'écran 1. Il ouvre maintenant lui-même la séance, ou la phase d'un TP, puis va à l'écran. Et tout défilement s'arrête sous sa barre, à sa hauteur du moment ; la marge fixe de 64 px était faite pour la page complète. Deux liens de l'accès rapide, vers les films de Pékin et de Hangzhou, ramenaient tout en haut de la page : ils mènent au film. `banc_ancre.mjs` : 27 cas, dont onze échouent sur `main`.
+
+**Pourquoi personne ne le voyait.** Deux raisons.
+- **Une liste écrite à la main.** L'audit hebdomadaire ne lançait pas 38 contrôles sur 98 ; six étaient rouges. `rapport_audit.py` lance maintenant tout contrôle présent dans `_outils/` ; `tests_rapport_audit.py` le vérifie.
+- **Une page jugée telle qu'elle s'ouvre.** `controle_axe.mjs` ne voit ni les volets fermés ni les séances suivantes : c'est là que l'élève travaille. **`controle_texte_visible.mjs`** (neuf, 21 cas au banc) lit chaque texte de chaque page, fermé ou non, sur son fond réel. Sur `main` : 262 textes sous le seuil du WCAG, dans 117 pages. Sur la branche : aucun, 188 866 textes lus.
+
+**Ce que les outils font mieux.**
+- **Un essai prédit dit la même chose que sa source.** Quatre avaient divergé, la page faisant foi. `controle_essai_predit.py` compare les deux ; `inserer.py` refuse d'effacer la voix ou les reliefs.
+- **« 🗑 Tout effacer » se prouve vraiment.** Ouverte par une adresse `file://`, une page rechargée perdait parfois ce qu'elle venait d'enregistrer (3 fois sur 40) : le banc croyait tout effacé. Il sert maintenant les pages en http. Les 182 pages rejouées : rien ne reste.
+- **Un générateur de plus remis d'accord avec ses pages** : relancé, celui des exercices de transfert aurait remis « Effacer ma sauvegarde » à la place de « 🗑 Tout effacer » (deux activités). Son test, rouge sur `main`, passe : 37 transferts sur 37, à l'octet près.
+- **Trois bancs de plus attendent l'état**, plus un délai fixe : les vues 3D, les films, les onglets de séance (servis en http, pour la même raison que « Tout effacer »).
+- **Un bloc qui peint son fond peint ses liens** (démonstrations et méthodes, 59 pages) ; un bouton sans fond prend l'encre de la page (voix, 93 pages).
+- **Moins de fausses alertes, sans rien relâcher** ; chaque changement a ses cas au banc : le « oui » posé près d'un losange, un casier vide, un volet qui annonce Internet, un tableau dans un cadre qui défile, un défi du Bonus replié. `_generation/` est la fabrication : ses pages ne sont plus jugées comme des pages d'élève.
+
+**Médias ajoutés**, dessins originaux, CC0 1.0. `corrige_algorigramme_deverrouiller.svg` (4e C2.1, engendré par un script du lot) et `_ressources-communes/Images/Ressources transversales/quatre-formes-algorigramme.svg`. Les exemples du second sont pris ailleurs (« il pleut ? », « afficher l'heure ») : il rappelle la norme sans souffler la réponse.
+
+**Vérifié** (24/12, sur la branche).
+- Les contrôles du dépôt, lancés un par un : 80 contrôles Python et seize contrôles au navigateur, tous à 0. Vingt étaient rouges sur `main`.
+- 179 suites des séquences et des TP : 178 vertes, et une qui guettait un instant du film « Voyage dans la borne » après un délai fixe, sur une machine chargée ; corrigée, cinq passages verts. Les 28 suites que les dernières retouches concernent, rejouées sur l'état final : 28 sur 28.
+- Mode mission : pilote 60 / 60 ; ouverture, sortie et mémoire sur 264 pages ; barre d'étapes 264 / 264 ; 133 documents à lire ; 73 séquences et TP joués écran par écran, aucun refus. Liens directs : 228 sur 228 à 1 280 px et à 390 px ; 633 liens à l'intérieur des pages.
+- « 🗑 Tout effacer » : 182 pages. Pages imprimées : 18 pages comparées, même nombre de feuilles.
+- Captures regardées, avant et après : la question en mode mission, le film de 5e C4.1, les cartes de 4e C1.4, les boutons du QCM, « Plus lent », trois liens directs à 390 et 1 100 px, six légendes d'ouverture.
+
+**Non vérifié** : un vrai téléphone, Safari, un lecteur d'écran, une classe, Vittascience en ligne.
+
+**Trouvé, pas traité ici.**
+- **Au téléphone, les barres collées de la mission prennent 38 % de l'écran** (286 px sur 760, médiane de treize séquences). Essai prêt sur `fable/barre-mission-telephone` : 21 %, seule la progression reste quand l'élève descend. Pas publié : c'est une image du mode que Pascal a validée, à lui de dire.
+- `tp_mbot2_python.html` : les gestes des logiciels attendent des captures prises sur l'ordinateur de Pascal (D4 de la n°394, inscrit au registre du contrôle).
+
+**Touché (n°302)** : 264 pages (bloc du mode mission), 93 (bloc de la voix), 99 (un violet), 59 (feuille des démonstrations) ; les séquences du tableau, leurs lexiques, données et rapports de tests ; la station 3e C9.2 ; `_outils/` (treize contrôles, neuf bancs, `mode_mission/`, `essai_predit/`, `voix_consignes/`, `film_3d/`, `objet3d/`, `demonstration/`, `rapport_audit.py`) ; `_ressources-communes/film3d/film3d.js` ; le skill `identite-visuelle-commune` ; ce journal.
+
+### 24/12/2026 (nuit) — Claude : une histoire inventée le dit (n°111 ; quarante séquences, `_outils/`)
+
+**D'où cela vient.** Même lot. Il a retiré de 5e C9.1 « un secret que 9 collégiens sur 10 ignorent », un chiffre inventé que la n°111 (21/08) demandait déjà d'ôter. La même règle demande qu'un récit inventé le dise. Relevé des 60 séquences : les récits du thème 1 le disaient, quarante autres non. Rien n'empêchait un élève de croire que Coney Island a cette panne, ou que des mécènes modernisent la bibliothèque Schœlcher. Règle décidée, jamais appliquée partout : carte blanche du 05/12.
+
+**Ce que l'élève voit.** Dans la légende de l'image d'ouverture, une phrase : « Histoire inventée pour l'exercice. » Le récit ne change pas. Quand du réel s'y mêle, la phrase fait le tri :
+
+| Séquence | La phrase |
+|---|---|
+| 3e C4.3 | Histoire inventée pour l'exercice : en vrai, c'est Météo-France qui donne la vigilance. |
+| 3e C4.7 | Histoire inventée pour l'exercice ; les câbles sous la mer, eux, existent vraiment. |
+| 3e C4.8 | Partenariat inventé pour l'exercice ; la bibliothèque de New York, elle, existe vraiment. |
+| 4e C4.1, Book Train | Les mécènes et la commande sont inventés pour l'exercice. La bibliothèque Schœlcher et le Book Train existent vraiment. |
+| 5e C9.1 | Le lieu est réel ; le compteur en panne et le message sont inventés pour l'exercice. |
+
+3e C1.1 dit « une équipe fictive », comme la 4e ; 3e C1.5 commence par « Imagine ».
+
+**Deux affirmations sans source.** 3e C4.3 : « on se souvient des dégâts de 2023 » devient « de la dernière tempête ». 4e C1.1 : « la plupart des gens citent la fumée » devient « on pense d'abord à la fumée ». Les autres pages, cherchées par motif (« x % des élèves », « une étude montre »…) : rien d'autre.
+
+**Le contrôle.** `controle_histoire_inventee.py` lit toute séquence qui a un récit d'ouverture ; l'audit hebdomadaire le lance tout seul. Sur `main` : 40 refus. Il ne juge pas si la phrase sépare bien le vrai de l'inventé : cela se relit.
+
+**Vérifié.** Le contrôle et son banc (12 / 12) ; les suites, la mission et l'impression du lot (entrée ci-dessus), jouées avec ces textes ; les consignes enregistrées ne bougent pas (585 sur 585) ; six ouvertures regardées, à 390 et 1 100 px. **Non vérifié** : l'effet sur des élèves.
+
+**Touché (n°302)** : la légende d'ouverture de 35 séquences, une phrase du récit de six autres (thèmes 1 à 3), une phrase de 4e C1.1 ; `_outils/controle_histoire_inventee.py` et son banc ; ce journal.
