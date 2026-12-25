@@ -128,7 +128,7 @@ un mot neuf est défini d'après la page elle-même, citée en source.
 
 ## 25/12/2026 — Le vocabulaire relu, emploi par emploi
 
-Réponse de Pascal du 25/12/2026 à 11 h 53 (« Ce qui reste ouvert, prends-le en charge ; À toi : tu as carte blanche »). Ce matin, le sens de chaque mot repris d'un autre lexique n'avait été jugé que sur son **premier** emploi. Chaque mot repris est relu ici sur **tous** ses emplois dans la séquence ; un mot dont la définition ne dit pas le sens de la page est retiré, rangé à la bonne séance ou redéfini.
+Réponse de Pascal du 25/12/2026 à 11 h 53 (« Ce qui reste ouvert, prends-le en charge ; À toi : tu as carte blanche »). Ce matin, le sens de chaque mot repris d'un autre lexique n'avait été jugé que sur son **premier** emploi. Chaque mot repris est relu ici sur ses premiers emplois (trois à six, dans l'ordre de la page), puis, pour les mots simples, sur un emploi dans chaque séance où il revient ; un mot dont la définition ne dit pas le sens de la page est retiré, rangé à la bonne séance ou redéfini.
 
 - **« relever » retiré** : le verbe n'est écrit nulle part ; le nom n'y est qu'une fois (« un relevé de pannes »).
 - **« exigence » redéfini** : l'exemple « au moins 80 kg » venait d'une autre séquence. Avant : « Ce qu'il faut atteindre, avec son seuil : au moins 80 kg. » ; maintenant : « Ce qu'il faut atteindre, avec son seuil. »

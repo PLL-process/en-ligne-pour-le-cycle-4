@@ -49323,3 +49323,125 @@ déclenchée une seule fois : le cas ne s'est pas reproduit. Le correctif n'est 
 **Vérifié avant PR :** 9/15 avant, 15/15 candidat (`banc_validations_shanghai.mjs`), valeurs recoupées au CSV, syntaxe Node, syntaxe du test Python adapté aux radios, 26 autres scripts identiques, 10 nouveaux ID sans conflit. Captures avant sur Pages : 6/6 et 2/2 injustement interprétés comme une activité complète. Le binaire Chromium local est absent ; ne pas prétendre avoir exécuté la suite Playwright locale intégrale. Recette sur Pages à effectuer après déploiement. Aucun média, objet 3D, voix, film, relief, atelier incrusté, moteur commun ni autre séquence modifié.
 
 **Touché :** la séquence Shanghai 5e C3.1-C3.4, banc ciblé, test du lot, rapport du lot et journal.
+
+### 25/12/2026 — Claude : ce qui restait ouvert — la fabrique des ateliers réparée, deux lexiques rentrés dans le rang, les vocabulaires relus, les lexiques imprimables
+
+**Ce que Pascal a écrit.** Le 25/12 à 11 h 53 : « Ce qui reste ouvert prend le en charge et À toi tu as carte blanche ».
+Restaient ouverts : la fabrique des ateliers en panne (entrée « le tri des gras porté dans la source des ateliers
+incrustés », plus haut) ; le sens des mots repris, jugé sur leur premier emploi seulement ; les avertissements « même
+racine ». Et trois questions : sortir 3e C8.1 et 5e C8.1 de la liste des lexiques écrits à la main ? réparer la fabrique ?
+retirer les mots superflus ?
+
+#### 1. La fabrique des ateliers (#1817)
+
+**Le problème.** Depuis le 21/12, un menu de tableau (cahier des charges, schéma) est remplacé à l'écran par une case à
+toucher et une réserve d'étiquettes. Les bancs, eux, cherchaient encore le menu : ils s'arrêtaient sur une erreur, sans rien
+vérifier. Et l'assemblage ne savait pas poser trois blocs ajoutés depuis : il refusait 21 pages.
+
+**Ce qui est fait.**
+- **Les bancs font le geste de l'élève** : toucher la case, puis l'étiquette (`geste_menu.py`) ; dans un schéma à
+  compléter, la case d'abord. Jamais une valeur posée par script.
+- **L'assemblage** (`build.py`) pose la contre-épreuve de transfert, le bloc du schéma et celui des étiquettes à leur
+  place : 0 page refusée, et un second passage ne change rien. `build_qcm.py` rattrape quatre retards : 7 QCM sur 7
+  reproduits à l'octet. `gouvernance.py` ne s'arrête plus sur une incrustation « figure de référence ».
+- **Un vrai défaut, visible par l'élève depuis le 21/12, est corrigé** : dans une case à étiquettes, un mot se coupait au
+  milieu (« résul-tat », « négo-ciable », « déver-rouillages »). Deux causes dans `reserve_cdc_dock.css` : la césure
+  automatique, et la colonne qui ne gardait plus la place de son plus long mot. Corrigé dans la source, puis reposé dans
+  les pages par `reserve_choix.py --poser` (commande nouvelle, avec `--verifier`).
+- **Régénérés** : 21 pages d'atelier, 3 cahiers, 3 panneaux « bête à cornes », 1 dessin ; fiches, matrices, rapports et
+  manifests des 7 ateliers (ils dataient du 24/10). Le bloc des étiquettes est reposé dans l'en-tête de 16 séquences.
+
+**Décisions prises sur la carte blanche du 05/12/2026.**
+- **À l'impression, un tableau à étiquettes sort vierge**, avec la liste des étiquettes dessous. C'est ce que la page
+  fait depuis le 21/12 et ce que Pascal demande (« à l'impression, la fiche sort vierge pour le travail écrit ») : c'est
+  le contrôle du banc qui était faux (il attendait le choix imprimé), pas la page. Le contrôle est réécrit.
+- **Sur cette fiche vierge, ni retour ni coche** : le retour d'un choix faux (« ✘ C'est une solution, pas une
+  fonction… ») s'imprimait encore, seul, et soufflait la réponse.
+- **Les pages régénérées prennent l'état de leur source** : le tri des gras de ce matin (les consignes en gras d'un
+  bout à l'autre, les mots d'insistance), une phrase du croquis de 4e que le cahier n'avait pas reçue le 21/12, des
+  espaces insécables avant « : » et « ? ». Texte comparé mot à mot avant et après : identique partout ailleurs.
+- **Le contrôle du clavier porte sur les cases** : Tab de case en case, Entrée ouvre la case, Tab mène à une étiquette,
+  Entrée la pose. Vérifié au clavier seul, à 1 280 et 390 px, avant d'écrire le contrôle.
+
+**Vérifié (25/12/2026), après fusion de `main`.**
+- `build.py` : 0 page refusée, second passage sans changement ; `build_qcm.py --verifier` 7 / 7 ; `incrustations.py
+  --verifier` : 25 pages à jour ; `reserve_choix.py --verifier` : 32 pages, 0 en retard.
+- `banc_ateliers.py` 525 / 525 (il s'arrêtait après 4 contrôles) ; `banc_rappels_cdc.py` 321 / 321 (il s'arrêtait après
+  40) ; `tests_incrustations_couches.py` 17 / 17, `_infobulles` 5 / 5, `_niveaux` 17 / 17 ; `tests_epingle.py` 17 / 17 ;
+  `_transfert/test_repose.py` 37 / 37, `tests_parcours.py` 74 / 74 ; `gouvernance.py` va au bout, sortie 0.
+- Les 16 séquences dont l'en-tête est reposé : contrôles de la page et bancs du lot, 226 / 226 verts (dont 50 bancs de lot).
+
+**Vu à l'écran** : le tableau de la pieuvre de 4e à 1 280 et 390 px ; le rappel de la borne de Hangzhou dans sa séquence,
+à l'écran et à l'impression.
+
+#### 2. Les lexiques de 3e C8.1 et 5e C8.1 (#1818)
+
+**Décision prise sur la carte blanche du 05/12/2026** : les deux lots sortent de la liste `EXCLUS` de
+`generer_lexique.py`. Raison : la note laissée là le 09/09/2026 disait comment faire (« faire entrer ses définitions dans
+un vocabulaire, pas l'effacer »), et c'était fait depuis #1800 et #1801. Tant qu'ils restaient exclus, leur page ne
+montrait que douze mots, quand le vocabulaire en portait 43 et 34.
+- Les définitions écrites à la main le 30/08/2026 sont dans le lexique engendré, mot pour mot.
+- « moment de flexion » entre au vocabulaire de 3e C8.1 (la séquence écrit « moment » une trentaine de fois).
+- Trois lignes du tableau ne sont pas reprises : « hauteur de mesure » et « mettre en œuvre une simulation » sont des
+  notions du QCM (le lexique porte leur « à retenir ») ; « galvanisation » est couvert par « galvanisé ».
+- `EXCLUS` est vide, le mécanisme reste ; le banc le prouve sur un lot inscrit pour l'épreuve.
+
+**Vérifié** : `tests_generer_lexique.py` 34 / 34 ; `controle_lexique_a_jour.py` : 60 lexiques comparés, 0 périmé, 0 écrit
+à la main ; `controle_definition_circulaire.py --strict` : 0 ; `controle_relief.py --strict` sans écart.
+**Vu à l'écran** : les deux lexiques à 390 et 1 280 px — aucun défilement de côté, aucune erreur, les ancres `#ouverture` et
+`#seance-sN` présentes.
+
+#### 3. Les mots repris, relus sur plusieurs emplois (#1804 à #1809, #1812, #1813, #1816)
+
+Ce matin, le sens d'un mot repris d'un autre lexique n'avait été jugé que sur son premier emploi. Les 285 mots repris des
+dix vocabulaires ont été relus sur leurs premiers emplois (trois à six, dans l'ordre de la page), puis, pour les mots simples,
+sur un emploi dans chaque séance où ils reviennent. **Pas sur chaque emploi** d'un mot écrit cinquante fois : les rapports de
+sept lots disaient « tous ses emplois », c'était trop dire, et la phrase est corrigée dans cette PR. La seconde lecture,
+séance par séance, a d'ailleurs corrigé la première sur un point (« niveau », 3e C3.1, #1816).
+**Décision prise sur la carte blanche du 05/12/2026 — ce qui est superflu ou faux sort** :
+- **Retirés (13)** : un mot écrit seulement dans une tournure courante (« besoin » dans « avoir besoin de », deux
+  lots) ; un mot dont la définition reprise disait un autre sens (« exigence » et « condition », « avantage »,
+  « coefficient ») ; « table structurée », que la séquence n'écrit nulle part (l'entrée tenait par le mot « table », celui du
+  meuble) ; « relever » là où le verbe n'est pas écrit (cinq lots) ; « relevé » là où il veut dire une observation écrite.
+- **Rangés à la bonne séance (5)** : « niveau » (deux lots), « besoin », « exigence », « limite » — le sens défini commence
+  plus tard que le premier emploi du mot.
+- **Redéfinis (8)** : « problématique » parlait de « l'atelier » (trois lots) ; « exigence » et « autonomie » gardaient
+  l'exemple d'une autre séquence (« au moins 80 kg », le drone) ; « géolocalisation » disait « envoyée sur le réseau »,
+  alors que la séquence parle de la position écrite dans le fichier d'une photo.
+- Rien à changer en 5e C8.1.
+
+#### 4. Les avertissements « même racine » (#1809, #1810, #1811, #1814, #1815)
+
+Les 90 avertissements D2 et les 12 paires D3 de `controle_definition_circulaire.py` ont été lus un par un. **Presque tous
+sont de bonnes définitions** : un mot composé défini par son mot de base (« charge de rupture », « adresse publique »), un
+dérivé défini par un mot plus simple (« mesurable : qu'on peut mesurer, avec un nombre et une unité »). Quatre mots
+tournaient court (sept entrées), et sont réécrits :
+- « vérifiable » (3e C1.1, 4e C1.1, 4e C3.1) : « Qu'on peut vérifier. » reçoit sa suite — « on peut aller voir, mesurer ou
+  retrouver la source pour savoir si c'est vrai » ;
+- « comparabilité » et « argumentaire » (3e C1.1) : un exemple, et « argument » expliqué ;
+- « algorigramme » (4e C6.2, 4e C8.1) : la définition s'appuyait sur « algorithme », que ces deux séquences n'écrivent pas
+  et que leur lexique ne définit donc pas ; la définition d'« algorithme » des autres lexiques y entre en parenthèse.
+Le contrôle affiche toujours ses avertissements : ils sont jugés, pas éteints.
+
+#### 5. L'impression des lexiques (#1819)
+
+**Constat fait en vérifiant les deux lexiques.** À l'impression, la première page d'un lexique sortait presque vide : le
+titre, puis plus rien (27 à 35 mots) ; la liste ne commençait qu'à la page 2. La feuille disait « une section ne se coupe
+pas », et une section de vingt mots est plus longue que la place qui reste sous le titre.
+**Décision prise sur la carte blanche du 05/12/2026** : la règle change dans `generer_lexique.py` — une section se coupe, un
+mot reste avec sa définition, un titre ne reste pas seul en bas de page — et les 60 lexiques sont régénérés (une règle de
+mise en page, aucun mot changé).
+**Vérifié** : les 60 lexiques imprimés en PDF et relus page par page par un script — 350 pages, aucune première page ni page
+du milieu presque vide ; les deux premières pages de 3e C8.1 regardées ; `tests_generer_lexique.py` 34 / 34 ;
+`controle_lexique_a_jour.py` : 0 périmé. **Non vérifié** : une vraie imprimante, Firefox, Safari.
+
+**Flux de fusion.** Les treize PR de thème de cette entrée ont été fusionnées par le flux, sans intervention.
+
+**Non vérifié** : la lecture par des élèves ; un vrai téléphone, Safari, un lecteur d'écran ; l'impression sur papier
+(vue à l'écran, en mode impression du navigateur).
+
+**Touché (n°302)** : `theme-1-…/ateliers-representations/` (générateur, bancs, pages, cahiers, documents de gouvernance),
+`theme-1-…/_transfert/poser.py`, trois panneaux « bête à cornes », l'en-tête de 16 séquences des trois thèmes ;
+`_outils/generer_lexique.py` et son banc, le skill `lexique-sequence` ; le vocabulaire, le lexique et le rapport de 14
+lots ; la feuille d'impression des 60 lexiques ; le mode d'emploi des ateliers (`README.md`, écrit par `gouvernance.py`) ;
+ce journal, l'accès rapide de l'index.
