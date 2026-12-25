@@ -49255,3 +49255,60 @@ texte courant ; le cours du FAST de 5e C1.2.
 **Vérifié** : gestes essayés dans le logiciel ; captures regardées dans la page à 390 et 1 280 px. **Non vérifié** : la version de LibreOffice du collège, une classe.
 
 **Touché (n°302)** : 4e_C4.1_book-train (séquence, cinq images, sources) ; banc de 3e_C9.2 ; `docs/chantiers/` ; ce journal.
+
+### 25/12/2026 — Claude : un vocabulaire pour les dix séquences qui n'en avaient pas ; ce que le flux de fusion a fait depuis son correctif
+
+**Ce que Pascal a écrit.** Le 25/12 à 7 h 48 : « 2. réécris », à la question « Dix séquences sans vocabulaire (huit du
+thème 1, 3e C8.1, 5e C8.1) : je les écris, lot par lot ? »
+
+**Ce qui est fait.** Chaque séquence a maintenant son `vocabulaire_<lot>.json`. Dans huit lots, le lexique, qui ne portait
+que les notions du QCM, s'ouvre sur les mots de chaque séance. Dans les deux lots du thème 3, le lexique est écrit à la main
+et n'a pas bougé (voir « Une erreur de ma part »). Une PR par lot : 4e C3.1 (#1786), 3e C3.1 (#1787), 3e C2.1 (#1788), 4e C2.1
+(#1789), 5e C1.1 (#1790), 5e C1.2 (#1791), 5e C1.3 (#1792), 5e C1.5 (#1793), 3e C8.1 (#1794), 5e C8.1 (#1798).
+- **386 mots** dans les dix lots : 236 repris d'un autre lexique du dépôt, 80 écrits pour ces lots, 50 par renvoi au
+  vocabulaire commun, 20 repris mot pour mot des deux lexiques écrits à la main. Les 56 dossiers de séquence ont maintenant
+  un vocabulaire.
+- **Un mot déjà défini ailleurs garde la même définition.** Seul l'exemple propre à l'autre séquence est retiré (« Pour le
+  système de détection : les pompiers. », « Ici, … »). La source dit de quel lexique vient la définition.
+- **Un mot neuf est défini d'après la page**, citée en source entre guillemets : « Gravimétrie : mesurer une masse en la
+  pesant. », « l'étrier (une pince fixée à la fourche) ». Aucune source de dictionnaire n'est citée sans avoir été lue.
+- **Chaque mot est à la séance de sa première rencontre** : la zone est calculée comme le fait `generer_lexique.py`, qui
+  refuse un lot dont un mot n'est pas dans sa zone.
+
+**Décisions prises sur la carte blanche du 05/12/2026.**
+1. **Un mot que le QCM du lot définit déjà n'entre pas au vocabulaire, même à un article près** (« La fonction technique » et
+   « fonction technique »). L'outil ne refuse que le nom exact : trois lots livrés le matin portaient deux textes pour un même
+   mot. Six mots retirés (#1795 3e C3.1, #1796 4e C2.1, #1797 5e C1.2) ; il reste la phrase du QCM, mot pour mot.
+   Deux exceptions gardées, parce que la phrase du QCM n'y est pas une définition : « seuil » en 4e C3.1 (« Le seuil
+   transforme un constat en décision. ») et « droit à l'image » en 5e C1.5 (« Pour un mineur, l'autorisation vient aussi des
+   responsables légaux. »).
+2. **« donnée » et « information » ont une définition propre à 5e C1.1 et 5e C1.3**, et non celle des autres lexiques (« Une
+   information qui circule… ») : ces deux séquences enseignent justement qu'une donnée n'est pas une information.
+3. **En cas de doute, le mot est entré** (skill `lexique-sequence`). Le choix des mots reste à relire par Pascal, qui retire
+   ce qu'il juge superflu.
+
+**Une erreur de ma part, corrigée le jour même.** Les PR #1794 (3e C8.1) et #1798 (5e C8.1) disaient « lexique régénéré ».
+C'est faux : ces deux lexiques sont écrits à la main depuis le 30/08/2026, et `generer_lexique.py` ne les écrit pas (liste
+`EXCLUS`, règle n°279). Il sort alors en code 0 en disant « EXCLU » : mon script n'a lu que le code. Le vocabulaire livré
+donnait à neuf mots une autre définition que celle que l'élève lit dans son lexique. Corrigé par #1800 et #1801 : chaque mot
+du lexique écrit à la main est au vocabulaire avec sa définition, mot pour mot (20 mots) — c'est ce que demande la note de
+`EXCLUS`. Trois mots n'y sont pas entrés, parce qu'aucune séance de la page ne les écrit : « moment de flexion », « hauteur
+de mesure » (3e C8.1), « galvanisation » (5e C8.1) ; et « mettre en œuvre une simulation », que le QCM définit sous le même
+nom. **Reste à décider par Pascal** : sortir ces deux lots de `EXCLUS`, pour que leur lexique montre aussi les autres mots
+du vocabulaire (41 en tout). Tant que ce n'est pas fait, la page du lexique ne montre que ses douze mots.
+
+**Vérifié (25/12/2026), sur `main` après les fusions.** `generer_lexique.py` sans refus sur les huit lots qu'il écrit ;
+`controle_definition_circulaire.py --strict` : 0 D1 sur 1 787 définitions ; `tests_generer_lexique.py` 34 / 34 ;
+`controle_relief.py --strict` sans écart sur les trois thèmes ; lien « 📖 Lexique » : aucun à poser ; aucun doublon avec un
+QCM hors les deux exceptions ; contrôles de chaque page et bancs de chaque lot identiques avant et après ; un lexique ouvert
+à 390 px (4e C3.1) : cinq sections de séance, pas de défilement de côté, aucune erreur.
+
+**Non vérifié.** La lecture par des élèves. Le sens de chaque mot repris a été jugé sur son premier emploi dans la page, pas
+sur tous. Les avertissements « même racine » (D2) passent de 67 à 89 : à juger un par un, aucun n'est un refus.
+
+**Le flux de fusion depuis son correctif (#1780, fusionnée à 12 h 19 UTC — pas par cette session).** 13 PR de thème sur 13
+fusionnées par le flux, aucune restée ouverte ; le matin, 7 sur 32 l'étaient restées. La relecture de la garde ne s'est pas
+déclenchée une seule fois : le cas ne s'est pas reproduit. Le correctif n'est donc prouvé que par son banc (20 / 20).
+
+**Touché (n°302)** : dans chacun des dix lots, `vocabulaire_<lot>.json` (créé), `lexique_<lot>.html` (régénéré),
+`rapport_tests_*.md` ; ce journal ; `_outils/index_complements.json` ; l'index, le catalogue et l'audit, régénérés.
