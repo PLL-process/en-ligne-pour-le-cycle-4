@@ -300,3 +300,14 @@ Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
 - `tests_5e_C1.5-C1.6_qcm.mjs` : 34 / 34 (il était rouge sur ce point). Séquence 39 / 39, n°311 34 / 34.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 25/12/2026 — Le vocabulaire de la séquence
+
+Réponse de Pascal du 25/12/2026 (« 2. réécris ») : cette séquence n'avait pas de vocabulaire ; son lexique ne portait que les notions du QCM.
+Skill `lexique-sequence` : les mots techniques et les mots simplement difficiles, chacun à la séance où l'élève le rencontre d'abord.
+Un mot déjà défini dans un autre lexique du dépôt garde **la même définition** (l'exemple propre à l'autre séquence est retiré) ;
+un mot neuf est défini d'après la page elle-même, citée en source.
+
+- **Ce lot** : 23 mots : 5 repris d'un lexique du dépôt, même définition ; 13 écrits pour ce lot (compte, mot de passe, publication, réseau social, indice, auteur, ENT, métadonnée, licence, droit à l'image, domaine public, identifiant, rôle) ; 5 par renvoi au vocabulaire commun (système technique, comparer, identifier, relever, décrire).
+- **Vérifié** : `generer_lexique.py` sans refus (chaque mot est bien dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `tests_generer_lexique.py` 34/34 ; `controle_relief.py --strict` sans écart ; contrôles de la page et bancs du lot.
+- **Non vérifié** : la lecture par des élèves ; le choix des mots reste à relire par Pascal (en cas de doute, le mot est entré).
