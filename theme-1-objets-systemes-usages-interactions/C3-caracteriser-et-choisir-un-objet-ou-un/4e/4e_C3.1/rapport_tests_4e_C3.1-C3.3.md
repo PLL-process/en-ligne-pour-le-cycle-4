@@ -125,3 +125,17 @@ un mot neuf est défini d'après la page elle-même, citée en source.
 - **Ce lot** : 49 mots : 38 repris d'un lexique du dépôt, même définition ; 5 écrits pour ce lot (caractéristique, flotte, grandeur, durée de vie, dynamomètre) ; 6 par renvoi au vocabulaire commun (objet technique, système technique, comparer, identifier, décrire, relever).
 - **Vérifié** : `generer_lexique.py` sans refus (chaque mot est bien dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `tests_generer_lexique.py` 34/34 ; `controle_relief.py --strict` sans écart ; contrôles de la page et bancs du lot.
 - **Non vérifié** : la lecture par des élèves ; le choix des mots reste à relire par Pascal (en cas de doute, le mot est entré).
+
+## 25/12/2026 — Le vocabulaire relu, emploi par emploi
+
+Réponse de Pascal du 25/12/2026 à 11 h 53 (« Ce qui reste ouvert, prends-le en charge ; À toi : tu as carte blanche »). Ce matin, le sens de chaque mot repris d'un autre lexique n'avait été jugé que sur son **premier** emploi. Chaque mot repris est relu ici sur **tous** ses emplois dans la séquence ; un mot dont la définition ne dit pas le sens de la page est retiré, rangé à la bonne séance ou redéfini.
+
+- **« relever » retiré** : le verbe n'est écrit nulle part ; le nom n'y est qu'une fois (« un relevé de pannes »).
+- **« exigence » redéfini** : l'exemple « au moins 80 kg » venait d'une autre séquence. Avant : « Ce qu'il faut atteindre, avec son seuil : au moins 80 kg. » ; maintenant : « Ce qu'il faut atteindre, avec son seuil. »
+- **« autonomie » redéfini** : l'exemple du drone venait d'une autre séquence : ici il s'agit du système d'arrosage, qui doit tenir des jours sans la gardienne. Avant : « Le temps pendant lequel un appareil fonctionne sans être rechargé : l'autonomie d'un drone se compte en minutes. » ; maintenant : « Le temps pendant lequel un appareil fonctionne sans être rechargé. »
+- **« vérifiable » redéfini** : « Qu'on peut vérifier. » ne faisait qu'enlever la fin du mot. Avant : « Qu'on peut vérifier. » ; maintenant : « Qu'on peut vérifier : on peut aller voir, mesurer ou retrouver la source pour savoir si c'est vrai. »
+
+La page de la séquence n'est pas modifiée.
+
+- **Vérifié** : `generer_lexique.py` sans refus (chaque mot est dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `controle_relief.py --strict` sans écart.
+- **Non vérifié** : la lecture par des élèves.
