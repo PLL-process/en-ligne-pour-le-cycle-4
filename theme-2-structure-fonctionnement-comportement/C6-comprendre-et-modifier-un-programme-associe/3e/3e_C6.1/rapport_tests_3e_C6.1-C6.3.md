@@ -329,3 +329,13 @@ Demande de Pascal du 24/12/2026 (« puis le tri des gras » ; carte blanche sur 
   bancs du lot ; essai au doigt.
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
+
+## 25/12/2026 — Les mots de consigne entrent au lexique
+
+Décision prise sur la carte blanche (Pascal, 24/12/2026, 12 h 33 : « Pour les trois points tu as carte blanche »), troisième point :
+les mots de consigne entrent au lexique. Skill `lexique-sequence`, « mots de niveau 2 » : ce sont eux qui bloquent un élève fragile.
+Quatre verbes — comparer, identifier, décrire, relever — sont définis **une fois**, dans `_outils/vocabulaire_commun.json`
+(source : TLFi, CNRTL) ; chaque lot y renvoie pour ceux que sa page emploie, à la zone de leur première rencontre.
+
+- **Ce lot** : comparer (ouverture, 21 lignes) ; identifier (s3, 2 lignes) ; relever (s1, 1 ligne). Lexique régénéré ; la page de séquence ne change pas.
+- **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
