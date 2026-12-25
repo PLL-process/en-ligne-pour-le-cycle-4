@@ -184,3 +184,11 @@ Non exécuté : un vrai téléphone, Safari, un lecteur d'écran.
 - Au téléphone (390 px), l'objet et les films prennent maintenant 352 px de large, quels que soient les cadres autour d'eux.
 
 Non exécuté : une vraie carte graphique, les postes du collège, un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 25/12/2026 — contrôle numérique de l’activité 1 (Sentinelle, n°340)
+
+- Source : les 40 observations simulées du CSV d’origine. Abandons/effectifs : habitués 0/14, occasionnels 1/9, touristes 3/7, personnes âgées 3/6, avec poussette 1/4. Les arrondis entiers sont 0, 11, 43, 50, 25 %.
+- Avant : cinq noms et cinq signes « % » suffisaient à valider des taux incorrects. Chrome sur Pages : 99 % pour les occasionnels accepté, 4/4 et 1/4 activités validées. Banc JS extrait de la page : 6/12.
+- Après : le banc `node banc_taux_abandon.mjs` (CSV relu indépendamment) passe 12/12 : permutations, taux erroné, doublons, absence, valeur négative, plusieurs taux, décimaux et phrase. Le calcul est vérifié sans imposer l’ordre des profils, et la phrase reste une production à relire. Le score des quatre choix est séparé du contrôle de l’activité.
+- Les clés, propositions, seuil 3/4, données, correction, aides, ressources, voix, films, autres scripts et moteur Mission sont conservés. Une ancienne validation incorrecte est retirée sans effacer les réponses ; la validation correcte est conservée.
+- Vérification syntaxique Node du seul script modifié : réussie. La suite intégrale Playwright locale n’a pas démarré (binaire Chromium absent). La recette Pages du candidat doit être faite après déploiement.

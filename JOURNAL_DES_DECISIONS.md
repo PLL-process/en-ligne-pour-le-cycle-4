@@ -48925,3 +48925,15 @@ définitions à jour, lexique à jour, contrôles et bancs du lot rejoués, essa
 **Non vérifié** : un vrai téléphone, Safari, une classe.
 
 **Touché (n°302)** : 264 pages (bloc du mode mission) ; `_outils/mode_mission/` (source, README, `banc_telephone.mjs`) ; `_outils/index_complements.json` ; ce journal.
+
+### 25/12/2026 — Sentinelle : les taux d’abandon réellement calculés, Pékin 3e (n°334 et n°340)
+
+**Reprise après Claude.** Les sept bancs de repli papier de `_generation/essais_predits/` sont désormais correctement exclus des contrôles de pages élève par #1728 : aucun ajout de script ni régénération de ces bancs. Les chantiers mis en pause restent intacts.
+
+**Avant.** L’activité 1 pouvait afficher une réussite avec 99 % d’abandon pour les occasionnels au lieu de 11 % (reproduit dans Chrome sur Pages : 4/4, puis 1/4 activités validées). Le vérificateur cherchait cinq noms et cinq signes « % » sans comparer les valeurs aux observations.
+
+**Après.** Les cinq calculs sont contrôlés, profil par profil, à partir des 40 observations simulées du CSV : 0/14, 1/9, 3/7, 3/6 et 1/4, soit 0, 11, 43, 50 et 25 % arrondis. L’ordre demeure libre ; des décimaux correctement arrondis sont recevables. Une valeur erronée déclenche un retour ciblant le profil à reprendre, sans souffler la solution. Le score des quatre réponses à choix est distinct de la réussite de l’activité ; la phrase de comparaison est déposée et doit être relue avec le corrigé, non jugée automatiquement. La sauvegarde reste entière ; une ancienne validation devenue fausse est remise à vérifier, et une juste demeure.
+
+**Vérifié** : banc `banc_taux_abandon.mjs` : 6/12 avant, 12/12 après, calcul indépendant sur CSV ; syntaxe Node du script. Le seuil 3/4, les quatre questions, toutes les réponses, identifiants, ressources, médias, voix, QCM, synthèses et moteur Mission restent identiques. Playwright local n’a pu lancer Chromium (binaire absent) ; recette réelle Pages à effectuer après déploiement.
+
+**Touché :** activité 1 de la séquence 3e C2.1 Pékin, banc numérique, test existant aligné sur le nouveau retour, rapport de tests, journal. Rien dans le socle commun ni dans les autres séquences.

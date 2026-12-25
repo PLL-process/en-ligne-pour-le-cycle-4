@@ -3369,8 +3369,8 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <p>La phrase attendue ne dit pas seulement «&nbsp;ça dépend des profils&nbsp;». Elle nomme
     <b>qui</b> abandonne, et <b>qui n'abandonne jamais</b>.</p></details>
 
-  <p class="critere" style="font-size:.9em;color:var(--sub)">🎯 <b>Critère de réussite&nbsp;:</b> au moins 3 réponses justes sur 4, et ce que le message de «&nbsp;Vérifier&nbsp;» te demande encore.</p>
-  <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
+  <p class="critere" style="font-size:.9em;color:var(--sub)">🎯 <b>Critère de réussite&nbsp;:</b> au moins 3 réponses justes sur 4, cinq taux corrects et une phrase qui nomme les deux profils extrêmes.</p>
+  <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ «&nbsp;Vérifier&nbsp;» contrôle les cinq calculs et la présence des deux profils dans la phrase, pas son interprétation. Compare ta phrase au corrigé&nbsp;; ton professeur peut la relire.</p>
   <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
   <p class="feedback" id="fb1" role="status"></p>
 
@@ -4404,21 +4404,42 @@ const CHECKS = {
                a1_3:"montre qu'elle est utilisable, quand on la connaît déjà",
                a1_4:"est vraie, mais hors sujet : on parle d'usages, pas de pannes"};
     let ok=0; Object.entries(att).forEach(([id,v])=>{ if(val(id)===v) ok++; });
-    const t = val("a1_lecture"); const bas = t.toLowerCase();
-    const lignes = t.split(/\n+/).map(x=>x.trim()).filter(x=>x.length>2).length;
-    /* les cinq profils doivent être nommés, et cinq taux donnés */
-    const profils = [/habitu/, /occasionnel/, /touriste/, /[âa]g/, /poussette/]
-                      .filter(r=>r.test(bas)).length;
-    const taux = (t.match(/\d+\s*%/g)||[]).length;
-    /* la phrase doit nommer les deux extrêmes : ceux qui n'abandonnent jamais, et les autres */
-    /* Attention aux pourcentages : sans garde, « 0 % » se retrouve dans « 30 % » et
-       « 40 % », et une lecture fausse passait pour juste. Le chiffre doit être isolé. */
-    const zero = /aucun|z[ée]ro|(?:^|[^0-9])0\s*%/.test(bas);
-    const haut = /moiti[ée]|(?:^|[^0-9])(?:43|50)\s*%/.test(bas);
-    const extremes = zero && haut;
-    const complet = lignes >= 6 && profils === 5 && taux >= 5 && extremes;
-    return {score:ok,total:4,valide: ok>=3 && complet,
-      extra: complet ? "" : " Il faut les CINQ profils avec leur taux en %, une ligne chacun, puis une phrase qui nomme à la fois ceux qui n'abandonnent JAMAIS et ceux qui abandonnent le plus."};
+    // Les cinq mesures viennent du CSV simulé (abandons / effectif).
+    // Une ligne par profil, puis une phrase libre : seul le calcul est autocorrigé.
+    const profils = [
+      {nom:"habitués", motif:/\bhabitue?s?\b/, abandon:0, total:14},
+      {nom:"occasionnels", motif:/\boccasionnel(?:le)?s?\b/, abandon:1, total:9},
+      {nom:"touristes", motif:/\btouristes?\b/, abandon:3, total:7},
+      {nom:"personnes âgées", motif:/\b(?:personnes?\s+)?agees?\b/, abandon:3, total:6},
+      {nom:"avec poussette", motif:/\bpoussettes?\b/, abandon:1, total:4}
+    ];
+    const normaliser = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    const lignes = val("a1_lecture").split(/\n+/).map(x=>x.trim()).filter(Boolean);
+    const vus = new Set(), erreurs = [];
+    let structure = lignes.length >= 5;
+    lignes.slice(0,5).forEach(ligne=>{
+      const noms = profils.filter(p=>p.motif.test(normaliser(ligne)));
+      const taux = [...ligne.matchAll(/(?:^|[^\w.,+\-−])([+\-−]?\d+(?:[.,]\d+)?)\s*%/g)];
+      if(noms.length !== 1 || taux.length !== 1 || (ligne.match(/%/g)||[]).length !== 1 || vus.has(noms[0].nom)){ structure=false; return; }
+      const p=noms[0]; vus.add(p.nom);
+      const texte=taux[0][1].replace(",",".").replace("−","-");
+      const nombre=Number(texte);
+      const decimales=(texte.split(".")[1]||"").length;
+      const facteur=10**Math.min(decimales,6);
+      if(nombre<0 || nombre>100 || Math.abs(nombre-Math.round(100*p.abandon/p.total*facteur)/facteur)>1e-8){
+        erreurs.push(p.nom);
+      }
+    });
+    const phrase=normaliser(lignes.slice(5).join(" "));
+    const phraseDeposee=profils[0].motif.test(phrase) && profils[3].motif.test(phrase);
+    const calculs=structure && vus.size===5 && erreurs.length===0;
+    const complet=calculs && phraseDeposee;
+    let message;
+    if(!structure || vus.size!==5) message=" Il faut les CINQ profils, une ligne chacun, avec un seul taux en %. Puis rédige une phrase qui compare les deux profils extrêmes.";
+    else if(erreurs.length) message=" Reprends le calcul du taux pour : "+erreurs.join(", ")+". Divise les abandons par l’effectif du profil, puis multiplie par 100.";
+    else if(!phraseDeposee) message=" Cinq taux corrects. Écris ensuite une phrase qui nomme les deux profils extrêmes : les habitués et les personnes âgées.";
+    else message=" Cinq taux corrects. Ta phrase est déposée ; son interprétation reste à relire avec le corrigé et ton professeur.";
+    return {score:ok,total:4,valide:ok>=3 && complet,extra:message};
   },
   2: function(){
     /* Le vocabulaire d'abord : on ne choisit pas parmi des mots qu'on ne connaît pas.
@@ -4501,10 +4522,11 @@ const ENC_KO=["Rien de grave.","On reprend calmement.","Ce n'est pas encore acqu
 document.querySelectorAll("[data-check]").forEach(btn=>{
   btn.addEventListener("click", ()=>{
     const n=btn.dataset.check, r=CHECKS[n](), fb=$("fb"+n), ratio=r.score/r.total;
-    let msg = r.score + " / " + r.total + (n==="0" ? " réponses justes." : n==="3" ? " réponses à choix justes." : " points validés.");
+    let msg = r.score + " / " + r.total + (n==="0" ? " réponses justes." : (n==="1" || n==="3") ? " réponses à choix justes." : " points validés.");
     // Le billet d'entrée n'est ni noté ni commenté comme une activité : il oriente (règle n°26).
     if(n==="0"){ fb.className="feedback show" + (r.valide ? " ok" : ""); }
     else if(n==="3"){ fb.className="feedback show" + (r.score>=3 ? " ok" : " mixte"); }
+    else if(n==="1"){ fb.className="feedback show" + (r.valide ? " ok" : " mixte"); msg += r.valide ? " Activité validée : compare ta phrase à la correction." : " Activité à reprendre."; }
     else if(r.valide){ fb.className="feedback show ok"; msg += " " + ENC_OK[r.score%3] + " Ouvre la correction : elle contient le corrigé complet, à comparer au tien."; }
     else if(ratio>=0.5){ fb.className="feedback show mixte"; msg += " " + ENC_MI[r.score%3]; }
     else { fb.className="feedback show err"; msg += " " + ENC_KO[r.score%3] + " Ouvre l'aide de niveau 2, puis reprends."; }
@@ -4603,6 +4625,14 @@ $("btnEssentiel").addEventListener("click", ()=>{
 
 /* ══════ Init ══════ */
 restore();
+// Une ancienne validation ne vaut plus si les calculs enregistrés sont faux.
+// Conserver toutes les réponses ; la seule activité à reprendre est l'activité 1.
+if(window.__valid[1] && !CHECKS[1]().valide){
+  window.__valid[1]=false;
+  $("fb1").className="feedback show mixte";
+  $("fb1").textContent=" Tes réponses enregistrées sont conservées. Les taux ont maintenant un contrôle précis : vérifie de nouveau l’activité 1.";
+  save();
+}
 if(window.__exp["mode_essentiel"]) document.body.classList.add("essentiel");
 majEssentiel(); majProgress(); majHyp();
 </script>
