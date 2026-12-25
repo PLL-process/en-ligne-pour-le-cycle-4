@@ -124,6 +124,16 @@ vérités pour un mot). Deux issues : copier le « à retenir » dans la
 définition, ou corriger le « à retenir » du QCM si c'est lui qui est obscur
 (et repasser les contrôles du QCM, skill `qcm-html-accessible`).
 
+**Appris le 25/12/2026 (dix vocabulaires écrits d'un coup).**
+- L'outil ne refuse que le nom exact. « La fonction technique » (notion du QCM) et « fonction technique » (mot du
+  vocabulaire) passent tous les deux, et le lexique porte alors deux textes pour un mot : un mot que le QCM définit
+  déjà, **à un article près**, n'entre pas au vocabulaire — sauf si la phrase du QCM n'est pas une définition.
+- Un mot repris d'un autre lot garde sa définition, **sans l'exemple propre à l'autre séquence** (« Pour le système de
+  détection : les pompiers. », « Ici, … »), et sa source dit de quel lexique il vient.
+- `3e_C8.1` et `5e_C8.1` ont un lexique **écrit à la main** (`EXCLUS` de `generer_lexique.py`) : l'outil sort alors en
+  code 0 en disant « EXCLU ». Lire sa sortie, pas son code. Leur vocabulaire reprend mot pour mot les définitions de
+  ce lexique ; le reste n'y paraîtra que si Pascal sort le lot de `EXCLUS`.
+
 ### 5. Engendrer, câbler, contrôler
 ```bash
 python3 _outils/generer_lexique.py <dossier du lot>          # sortie 0, aucun REFUSÉ
