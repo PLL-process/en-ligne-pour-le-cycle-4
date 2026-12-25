@@ -48887,3 +48887,40 @@ définitions à jour, lexique à jour, contrôles et bancs du lot rejoués, essa
 **Vérifié.** Le contrôle et son banc (12 / 12) ; les suites, la mission et l'impression du lot (entrée ci-dessus), jouées avec ces textes ; les consignes enregistrées ne bougent pas (585 sur 585) ; six ouvertures regardées, à 390 et 1 100 px. **Non vérifié** : l'effet sur des élèves.
 
 **Touché (n°302)** : la légende d'ouverture de 35 séquences, une phrase du récit de six autres (thèmes 1 à 3), une phrase de 4e C1.1 ; `_outils/controle_histoire_inventee.py` et son banc ; ce journal.
+
+### 25/12/2026 — Claude : au téléphone, la barre de la mission se réduit à sa ligne de progression (264 pages, `_outils/mode_mission/`)
+
+**D'où cela vient.** Relevé du lot du 24/12 : au téléphone, les barres collées de la mission prenaient 38 % de l'écran. L'essai a été montré à Pascal. Sa réponse : « publie cette barre réduite au téléphone ».
+
+**Ce que l'élève voit.** Au début de chaque écran, la barre est entière : titre, étoiles, « 📄 Page complète », progression. Il descend : elle remonte avec le texte et s'arrête à sa dernière ligne, la progression. Il revient en haut : elle est de nouveau entière. Rien ne saute, rien n'est retiré.
+
+| Part de l'écran prise par les barres, page défilée | Avant | Après |
+|---|---|---|
+| Une séquence (3e C7.7), 390 × 760 | 36 % | 22 % |
+| Une synthèse (5e C1.1) | 40 % | 23 % |
+| Un lexique (5e C4.1) | 34 % | 15 % |
+| Le TP de domotique (4e C6.2) | 25 % | 17 % |
+| Le TP du dé (CAO) | 21 % | 14 % |
+| La même séquence, téléphone couché (844 × 390) | 60 % | 24 % |
+| Le même lexique, couché | 56 % | 24 % |
+
+**Trouvé en regardant les images, corrigé dans le même lot.**
+- **Le téléphone couché.** Dix-sept pages disent « tourne ton téléphone » pour lire une chaîne en ligne (n°376) ; une fois couché, les barres prenaient plus de la moitié de l'écran. La navigation du site défile maintenant avec la page, et la barre basse se serre (boutons de 44 px).
+- **Les pages sans navigation** (58 lexiques et sept autres). La barre s'arrêtait 44 px trop bas, et le texte défilait au-dessus d'elle. Elle se colle en haut, sur ordinateur aussi.
+- **La navigation fait 59 px au doigt**, 47 à la souris. La barre se cale sur la hauteur mesurée ; avec une hauteur supposée, son titre passait dessous.
+- **Un Safari d'avant 15.4** ne connaît pas le sélecteur qui repère le clavier : la mission ne s'y serait plus ouverte. Un repli le remplace.
+- **Un trait de progression sur deux était décalé** dans `atelier_coupes_composants.html`, une page qui espace ses listes.
+
+**Ce qui ne change pas.** La tablette, l'ordinateur (sauf les pages sans navigation), la page complète, l'impression, les adresses. Au clavier, la barre reste entière tant qu'un de ses boutons a le focus (WCAG 2.4.11).
+
+**Le banc.** `banc_telephone.mjs` (neuf) joue huit pages comme un élève, au doigt, à 390 × 760 et couché : 54 cas. Sur `main`, 24 échouent.
+
+**Vérifié** (25/12, sur la branche).
+- Le mode mission, rejoué en entier sur l'état final : téléphone 54 / 54 ; ancres 27 / 27 ; barre longue 6 / 6 ; pilote 60 / 60 ; ouverture, sortie et mémoire sur 264 pages ; barre d'étapes 264 / 264 ; 133 documents à lire ; cinq pages à éditeur Python ; 73 séquences et TP joués écran par écran, aucun refus.
+- Les 228 liens directs, à 390 et à 1 280 px : 228 sur 228.
+- Vingt suites qui jouent la mission ou les barres collées ; le schéma sous chaque question (2 521 questions) ; « 🗑 Tout effacer » à portée sur 73 séquences et TP, en mission et en page complète.
+- Captures regardées, avant et après : séquence, synthèse, lexique, trois TP, six pages sans navigation ; debout, couché, et à 1 280 px.
+
+**Non vérifié** : un vrai téléphone, Safari, une classe.
+
+**Touché (n°302)** : 264 pages (bloc du mode mission) ; `_outils/mode_mission/` (source, README, `banc_telephone.mjs`) ; `_outils/index_complements.json` ; ce journal.
