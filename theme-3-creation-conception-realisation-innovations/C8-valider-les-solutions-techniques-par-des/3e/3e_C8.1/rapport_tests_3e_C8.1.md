@@ -228,3 +228,14 @@ contexte ; ces trois pages ont reçu depuis des reprises, des billets de sortie 
 - **La page** : seul le bloc de `_outils/epingle_contexte/` est ajouté, avant `</head>` ; aucune ligne retirée, le texte lu par l'élève est le même (comparé, balises retirées).
 - **Vérifié** : 12 épinglés fabriqués, 11 montrés à 390 px séance par séance, 10 à 1 280 px ; aucun défilement de côté, aucune erreur ; `banc_epingle.mjs` 23 / 23 ; mode mission joué écran par écran (mode mission : 1 page(s) jouées écran par écran, aucun refus) ; contrôles de la page et bancs du lot rejoués avant et après ; mesure n°375 : 0 question(s) sur 2, dans 0 page(s), dont le contexte sort de la fenêtre — candidates à relire (n°375, en essai : mesure, aucun refus).
 - **Non vérifié** : un vrai téléphone ; ce qu'en font des élèves.
+
+## 25/12/2026 — Le vocabulaire de la séquence
+
+Réponse de Pascal du 25/12/2026 (« 2. réécris ») : cette séquence n'avait pas de vocabulaire ; son lexique ne portait que les notions du QCM.
+Skill `lexique-sequence` : les mots techniques et les mots simplement difficiles, chacun à la séance où l'élève le rencontre d'abord.
+Un mot déjà défini dans un autre lexique du dépôt garde **la même définition** (l'exemple propre à l'autre séquence est retiré) ;
+un mot neuf est défini d'après la page elle-même, citée en source.
+
+- **Ce lot** : 41 mots : 29 repris d'un lexique du dépôt, même définition ; 7 écrits pour ce lot (mât, banc d'essai, charge, cas de charge, pression dynamique, profilé, hauban) ; 5 par renvoi au vocabulaire commun (OST, comparer, décrire, relever, système technique).
+- **Vérifié** : `generer_lexique.py` sans refus (chaque mot est bien dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `tests_generer_lexique.py` 34/34 ; `controle_relief.py --strict` sans écart ; contrôles de la page et bancs du lot.
+- **Non vérifié** : la lecture par des élèves ; le choix des mots reste à relire par Pascal (en cas de doute, le mot est entré).
