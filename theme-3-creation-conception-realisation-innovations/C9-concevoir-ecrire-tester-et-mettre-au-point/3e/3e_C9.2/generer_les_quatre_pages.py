@@ -81,7 +81,7 @@ VOIX = _iu_lis.module_from_spec(_spec_voix); _spec_voix.loader.exec_module(VOIX)
 _spec_ep = _iu_lis.spec_from_file_location("poser_epingle", _racine / "_outils" / "epingle_contexte" / "poser.py")
 EPINGLE = _iu_lis.module_from_spec(_spec_ep); _spec_ep.loader.exec_module(EPINGLE)
 # la bulle des compétences (n°388, 11/12/2026), source unique `_outils/infobulle_competences/` : posée ici, une
-# régénération ne l'efface pas (n°283) — les quatre pages n'ont pas de </head> : le poseur la place avant <body>
+# régénération ne l'efface pas (n°283) — le </head> n'est écrit qu'à la fin : le poseur la place avant <body>
 _spec_ib = _iu_lis.spec_from_file_location("poser_infobulle", _racine / "_outils" / "infobulle_competences" / "poser.py")
 INFOBULLE = _iu_lis.module_from_spec(_spec_ib); _spec_ib.loader.exec_module(INFOBULLE)
 # Les sigles (n°44, décision de Pascal du 22/11/2026) : chaque page s'explique elle-même, QCM en clair, les autres en
@@ -108,7 +108,7 @@ RELIEF = importlib.util.module_from_spec(_spec_rl); _spec_rl.loader.exec_module(
 
 
 def poser_relief(page):
-    """Le bloc des mots en relief, avant <body> : les quatre pages n'écrivent pas leur </head> (facultatif en HTML)."""
+    """Le bloc des mots en relief, avant <body> : les quatre pages ne reçoivent leur </head> qu'à la fin."""
     if not RELIEF.PORTE_UN_RELIEF.search(RELIEF.HORS_TEXTE.sub("", page)):
         return page
     return page.replace("<body>", RELIEF.fabriquer_bloc(*RELIEF.trouver_sources()) + "<body>", 1)
@@ -516,6 +516,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if 'class="demo' in page or 'class="methode"' in page:
         page = DEMONSTRATION.poser_style(page)   # n°394, les réponses et les méthodes ont leur feuille (24/12/2026)
     page = poser_relief(page)                    # n°398, les mots en relief ouvrent leur définition (24/12/2026)
+    # la balise est facultative pour un navigateur ; sans elle, un outil qui lit la page la croit toute en en-tête
+    # (`controle_relief.py` y comptait 0 mot, 24/12/2026)
+    page = page.replace("<body>", "</head>\n<body>", 1)
     # une page retouchée depuis (voix, reliefs, démonstrations) n'est pas réécrite en silence (24/12/2026)
     if couches_posees.refuser(LOT / p["fichier"], page, forcer="--perdre-les-couches" in sys.argv):
         REFUSEES.append(p["fichier"])
