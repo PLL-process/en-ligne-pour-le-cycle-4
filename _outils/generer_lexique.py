@@ -286,7 +286,12 @@ GABARIT = """<!DOCTYPE html>
   footer{{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}}
 {style_vocab}  @media print{{
     body{{background:#fff;color:#000;padding:0}}
-    section{{background:#fff;border:1px solid #666;break-inside:avoid}}
+    /* 25/12/2026 : une section se coupe d'une page à l'autre. « break-inside:avoid » ne pouvait pas être tenu par une
+       section plus longue que la place restante : le navigateur la renvoyait entière à la page suivante, et la première
+       page sortait presque vide (27 à 35 mots, mesuré sur 3e C8.1, 5e C1.1, 4e C7.6). Ce qui ne se coupe pas : un mot
+       et sa définition ; et un titre ne reste pas seul en bas de page. */
+    section{{background:#fff;border:1px solid #666;break-inside:auto}}
+    h2,dt{{break-after:avoid}} dd{{break-inside:avoid}}
     h1,h2,dt{{color:#000}} dd.vide{{color:#444}} nav,footer{{display:none}}
     /* — impression : fond blanc, couleurs conservées (décision de Pascal, 02/09/2026).
        Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
