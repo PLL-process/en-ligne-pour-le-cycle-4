@@ -133,3 +133,15 @@ Prises dans la session Claude, sur le vrai logiciel : draw.io 21.1.6 (paquet `ip
 | `Images/drawio_poser_forme.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
 | `Images/drawio_redresser_boucle.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
 | `Images/drawio_relier.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel JGraph, Apache 2.0 |
+
+## Captures de LibreOffice Impress (25/12/2026, règles n°389 et n°394)
+
+Prises dans la session Claude, sur le vrai logiciel : LibreOffice Impress 26.2.7.3, en français, sous Linux. Le diaporama ouvert ne porte que les six titres du plan imposé ; l'algorigramme « Il pleut ? » a été dessiné pour l'exemple (CC0). Elles remplacent quatre écrans redessinés en SVG. Le cadre jaune est posé par la page, pas dans le fichier.
+
+| Fichier | Type | Usage | Licence |
+|---|---|---|---|
+| `Images/impress_fenetre.png` | **Capture d'écran réelle**, sans retouche | guide Impress, capture 1 | logiciel The Document Foundation, MPL 2.0 |
+| `Images/impress_inserer_image.png` | **Capture d'écran réelle**, sans retouche | guide Impress, capture 2 | logiciel The Document Foundation, MPL 2.0 |
+| `Images/impress_poignees.png` | **Capture d'écran réelle**, sans retouche | guide Impress, capture 3 | logiciel The Document Foundation, MPL 2.0 |
+| `Images/impress_transition.png` | **Capture d'écran réelle**, sans retouche | guide Impress, capture 4 | logiciel The Document Foundation, MPL 2.0 |
+| `Images/impress_extensions.png` | **Capture d'écran réelle**, sans retouche | guide Impress, capture 5 | logiciel The Document Foundation, MPL 2.0 ; extension Grammalecte 7.5, GPL 3 |
