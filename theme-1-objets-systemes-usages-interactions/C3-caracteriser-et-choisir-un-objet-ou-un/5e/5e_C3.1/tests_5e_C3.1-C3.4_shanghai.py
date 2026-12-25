@@ -134,23 +134,34 @@ with sync_playwright() as p:
       pg.evaluate("document.documentElement.scrollWidth<=window.innerWidth+2"))
     pg.set_viewport_size({"width":1280,"height":900})
 
-    # ── le vérificateur de l'activité 3 juge une MESURE, pas une longueur (audit du 08/09, A01) ──
-    # Avant le 09/09, cinq choix justes et 60 caractères validaient l'activité, sans un chiffre.
+    # 25/12 : les relevés déterminés et le dépôt déclaré sont distincts.
     ATT3 = {"a3_1":"parce qu'on ne change qu'une chose à la fois",
             "a3_2":"parce qu'une mesure seule peut être ratée",
             "a3_3":"rien : il compare deux conditions différentes, pas deux véhicules", "a3_4":"S3, le robot",
             "a3_5":"que, de ces deux-là, le plus lourd freine le plus long",
             "a3_6":"le rayon de braquage"}
-    def verif3(conclusion):
-        return pg.evaluate("""([att, conc])=>{ for (const [id,v] of Object.entries(att)) { const s=document.getElementById(id); s.value=v; }
-            const ta=document.getElementById('a3_conc'); ta.value=conc; return CHECKS[3](); }""", [ATT3, conclusion])
+    def verif3(conclusion, mesures, relues):
+        return pg.evaluate("""([att, conc, mesures, relues])=>{
+            for (const [id,v] of Object.entries(att)) document.getElementById(id).querySelectorAll('input[type=radio]').forEach(r=>r.checked=r.value===v);
+            document.getElementById('a3_conc').value=conc;
+            mesures.forEach((v,i)=>document.getElementById('a3_mesure_'+(i+1)).value=v);
+            relues.forEach((v,i)=>document.getElementById('a3_relue_'+(i+1)).checked=v);
+            return CHECKS[3](); }""", [ATT3, conclusion, mesures, relues])
     pg.goto(SEQ); pg.wait_for_timeout(300)
-    bon = ("Le robot S3 s'arrête en 1,6 m et la fourgonnette S2 en 5,8 m, à 15 km/h. Le robot est aussi le moins bruyant, "
-           "49 dB contre 62 dB. Ces mesures ne disent pas pourquoi S2 freine plus loin : la masse, les freins et les pneus changent en même temps.")
-    faible = ("Le robot freine le mieux et la fourgonnette le moins bien. Le vélo est entre les deux. "
-              "Donc le robot est la meilleure solution pour la livraison dans les ruelles de Shanghai.")
-    t("activité 3 : une conclusion mesurée (deux valeurs avec unité + ce que le tableau ne prouve pas) est validée", verif3(bon)["valide"])
-    t("activité 3 : une conclusion longue mais sans mesure ni limite n'est PAS validée", not verif3(faible)["valide"])
+    bon = "S3 s’arrête le plus court. Conditions identiques. La pluie n’a pas été étudiée."
+    t("activité 3 : trois distances exactes et relecture déclarée", verif3(bon,["3,2","5.8","1,60"],[True]*3)["valide"])
+    t("activité 3 : mesures inventées refusées", not verif3("99 m, 88 m. "+"On ne sait pas pourquoi. "*8,["99","88","1,6"],[True]*3)["valide"])
+    t("activité 3 : saisie ambiguë refusée", not verif3(bon,["3,2","5,8","1,6; 2,0"],[True]*3)["valide"])
+    t("activité 3 : relecture incomplète refusée", not verif3(bon,["3,2","5,8","1,6"],[True,False,True])["valide"])
+    def verif5(note, relues):
+        return pg.evaluate("""([note, relues])=>{
+            const att={a5_1:'S2, la fourgonnette',a5_2:"qu'une solution n'est bonne que pour un besoin donné"};
+            for (const [id,v] of Object.entries(att)) document.getElementById(id).querySelectorAll('input[type=radio]').forEach(r=>r.checked=r.value===v);
+            document.getElementById('a5_choix').value=note;
+            relues.forEach((v,i)=>document.getElementById('a5_relue_'+(i+1)).checked=v);
+            return CHECKS[5](); }""", [note,relues])
+    t("activité 5 : chiffres répétés ne valent pas relecture", not verif5("12. "*45,[False]*4)["valide"])
+    t("activité 5 : note concise déposée après relecture", verif5("S2 : 650 kg, 210 km. Limite 165 Wh/km. Protéger des embruns.",[True]*4)["valide"])
 
     errs.clear(); pg.goto(QCM); pg.wait_for_timeout(600)
     t("QCM : aucune erreur JS", not errs, str(errs))
