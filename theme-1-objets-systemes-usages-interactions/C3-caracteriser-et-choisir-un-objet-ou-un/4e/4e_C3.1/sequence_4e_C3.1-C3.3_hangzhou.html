@@ -4122,6 +4122,14 @@ n'est envoyé. Le <b>mode essentiel</b> masque les corrections et les complémen
   <div class="assoc">
     <label for="a5_note">Rédige la note&nbsp;: la flotte retenue, deux raisons chiffrées, <b>une limite assumée</b>, et ce qu'il faudrait changer au cahier des charges si la ville était Fort-de-France plutôt que Hangzhou.</label>
     <textarea id="a5_note" style="min-height:140px" aria-label="Ta note au service technique : flotte retenue, deux raisons chiffrées, une limite, une adaptation martiniquaise"></textarea>
+    <fieldset class="note-autocontrole" style="border:1px solid var(--sub);border-radius:10px;padding:.65rem .8rem;margin:.75rem 0 0">
+      <legend>🔎 Relis ta note avant de la déposer</legend>
+      <p style="font-size:.9em;margin:.2rem 0">Coche uniquement les éléments que tu retrouves dans ton propre texte.</p>
+      <label for="a5_relue_1" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a5_relue_1" style="width:20px;height:20px;flex:none"> <span>J'ai nommé la flotte retenue.</span></label>
+      <label for="a5_relue_2" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a5_relue_2" style="width:20px;height:20px;flex:none"> <span>J'ai appuyé mes deux raisons sur des chiffres du tableau, avec leurs unités.</span></label>
+      <label for="a5_relue_3" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a5_relue_3" style="width:20px;height:20px;flex:none"> <span>J'ai expliqué une limite réelle de mon choix.</span></label>
+      <label for="a5_relue_4" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a5_relue_4" style="width:20px;height:20px;flex:none"> <span>J'ai expliqué ce qui changerait à Fort-de-France.</span></label>
+    </fieldset>
   </div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
     <ul><li>«&nbsp;Je recommande la flotte ____.&nbsp;»</li>
@@ -4129,7 +4137,7 @@ n'est envoyé. Le <b>mode essentiel</b> masque les corrections et les complémen
     <li>«&nbsp;Ensuite parce que ____ (chiffre&nbsp;: ____).&nbsp;»</li>
     <li>«&nbsp;Sa limite est ____&nbsp;: elle ne conviendrait pas si ____.&nbsp;»</li>
     <li>«&nbsp;À Fort-de-France, il faudrait ajouter l'exigence ____, à cause de ____.&nbsp;»</li></ul></details>
-  <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
+  <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ La vérification enregistre sur cet appareil ta note et ta relecture déclarée (1 étape, pas une note de qualité). Compare ensuite au corrigé&nbsp;; ton professeur évaluera le raisonnement.</p>
   <button class="btn check" data-check="5" type="button">✅ Vérifier l'activité 5</button>
   <p class="feedback" id="fb5" role="status"></p>
   <details class="correction"><summary>📖 Correction complète</summary>
@@ -4523,7 +4531,7 @@ function collect(){
   const o={inputs:{}, valid:window.__valid, exp:window.__exp};
   document.querySelectorAll("textarea,fieldset.qcm-groupe").forEach(e=>{ if(e.id) o.inputs[e.id]=val(e.id); });
   // les cases « Avant de commencer » (règle n°304) : cochée ou non, rien d'autre
-  document.querySelectorAll(".rappel-spiralaire input[type=checkbox]").forEach(e=>{ if(e.id) o.inputs[e.id]=e.checked; });
+  document.querySelectorAll(".rappel-spiralaire input[type=checkbox],.note-autocontrole input[type=checkbox]").forEach(e=>{ if(e.id) o.inputs[e.id]=e.checked; });
   return o;
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(collect())); }catch(err){} }
@@ -4658,11 +4666,12 @@ const CHECKS = {
   },
   5: function(){
     const t = val("a5_note").trim();
-    const chiffre = (t.match(/\d/g)||[]).length >= 2;
-    const complet = t.length >= 140 && chiffre;
+    const relus = [1,2,3,4].filter(i => $("a5_relue_"+i).checked).length;
+    const complet = !!t && relus === 4;
     return {score: complet?1:0, total:1, valide: complet,
-      extra: complet ? " Ta note contient une recommandation, des chiffres, une limite et une adaptation." :
-        " Ta note doit contenir la flotte retenue, deux raisons CHIFFRÉES, une limite assumée et l'adaptation martiniquaise."};
+      extra: !t ? " Rédige d'abord ta note." :
+        complet ? " Note enregistrée sur cet appareil, autocontrôle déclaré. Compare au corrigé : la pertinence des arguments reste à évaluer avec ton professeur." :
+        " Relis ton texte : "+relus+"/4 critères déclarés. Reprends les éléments non cochés, puis vérifie de nouveau."};
   }
 };
 
@@ -4679,6 +4688,11 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
     else if(r.valide){ fb.className="feedback show ok"; msg += " " + ENC_OK[r.score%3] + " Ouvre la correction : elle explique aussi les réponses fausses."; }
     else if(ratio>=0.5){ fb.className="feedback show mixte"; msg += " " + ENC_MI[r.score%3]; }
     else { fb.className="feedback show err"; msg += " " + ENC_KO[r.score%3] + " Ouvre l'aide de niveau 2, puis reprends."; }
+    // A5 : une production ouverte, ce point suit le dépôt déclaré, pas la qualité de l'argumentation.
+    if(n==="5"){
+      fb.className="feedback show" + (r.valide ? " ok" : " mixte");
+      msg = r.score + " / 1 étape de dépôt local.";
+    }
     if(r.extra) msg += r.extra;
     fb.textContent = msg;
     if(n!=="0") window.__valid[n] = !!r.valide;
@@ -4748,6 +4762,19 @@ $("btnEssentiel").addEventListener("click", ()=>{
 
 /* ══════ Init ══════ */
 restore();
+// Migration : aucune ancienne validation par longueur/chiffres ne vaut relecture déclarée.
+if(window.__valid[5] && !CHECKS[5]().valide){ window.__valid[5]=false; save(); }
+function noteModifiee(){
+  const fb=$("fb5");
+  if(window.__valid[5] || fb.textContent){ fb.textContent="Note à vérifier de nouveau."; fb.className="feedback show"; }
+  window.__valid[5]=false;
+  majProgress(); save();
+}
+$("a5_note").addEventListener("input",()=>{
+  [1,2,3,4].forEach(i => $("a5_relue_"+i).checked=false);
+  noteModifiee();
+});
+document.querySelectorAll(".note-autocontrole input[type=checkbox]").forEach(c=>c.addEventListener("change",noteModifiee));
 if(window.__exp["mode_essentiel"]) document.body.classList.add("essentiel");
 majEssentiel(); majProgress(); majHyp();
 </script>
