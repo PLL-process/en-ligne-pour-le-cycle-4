@@ -50,3 +50,40 @@ def poser(texte):
     if texte.count(cible) != 1:
         raise ValueError("La réserve attend un </head> ou <body> unique")
     return CASES.poser(AIDE.poser(texte.replace(cible, bloc + cible, 1)))
+
+
+# ── en ligne de commande (25/12/2026) ───────────────────────────────────────────────────────────────────────────────
+# Les pages d'atelier reçoivent le bloc par `build.py`. Les séquences qui incrustent un rappel le reçoivent ici : sans
+# cette commande, une correction de `reserve_choix.css` ou de `reserve_cdc_dock.css` n'atteignait pas les séquences.
+#     python3 reserve_choix.py --verifier     sortie 1 si une page porte un bloc qui n'est plus celui de la source
+#     python3 reserve_choix.py --poser        met le bloc à jour, à sa place, dans les pages qui le portent déjà
+def pages_qui_le_portent():
+    depot = next(d for d in ICI.parents if (d / "_outils").is_dir())
+    return depot, sorted(p for p in depot.glob("theme-*/**/*.html") if DEBUT in p.read_text(encoding="utf-8"))
+
+
+def main(args):
+    if args not in (["--verifier"], ["--poser"]):
+        print(__doc__ + "\n\n    python3 reserve_choix.py --verifier | --poser")
+        return 2
+    depot, pages = pages_qui_le_portent()
+    if not pages:
+        print("⛔ aucune page ne porte le bloc « reserve-choix » : rien n'a été vérifié (n°299)")
+        return 2
+    en_retard = []
+    for p in pages:
+        ancien = p.read_text(encoding="utf-8")
+        neuf = poser(ancien)
+        if neuf != ancien:
+            en_retard.append(p)
+            if args == ["--poser"]:
+                p.write_text(neuf, encoding="utf-8")
+    for p in en_retard:
+        print("%s %s" % ("✏ mise à jour :" if args == ["--poser"] else "⛔ en retard sur la source :", p.relative_to(depot).as_posix()))
+    print("%d page(s) portent le bloc · %d %s" % (len(pages), len(en_retard), "mise(s) à jour" if args == ["--poser"] else "en retard"))
+    return 1 if en_retard and args == ["--verifier"] else 0
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(main(sys.argv[1:]))

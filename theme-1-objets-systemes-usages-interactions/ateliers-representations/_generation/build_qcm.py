@@ -73,11 +73,29 @@ OUVERTURE_NIVEAU = r"""
 """
 
 
+def _outil(dossier):
+    """Le `poser.py` d'un outil du site, chargé sous un nom à lui (ils s'appellent tous « poser »)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("poser_" + dossier, moteur.DEPOT / "_outils" / dossier / "poser.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+INFOBULLE = _outil("infobulle_competences")
+HORS_LIGNE = _outil("hors_ligne")
+
+
 def lisible(fichier, chemin_publie):
     """La lisibilité à l'écran (`_outils/lisibilite_ecran/`), posée en dernier, après la répartition des réponses, comme
     sur les pages d'atelier (`build.ecrire`) : le 28/11/2026, les sept QCM la portaient et leur régénération l'effaçait
     (`--verifier` en échec sur `main` ; n°283). Les règles se choisissent d'après la page publiée (`chemin_publie`)."""
-    fichier.write_text(build.LISIBILITE.poser_page(fichier.read_text(encoding="utf-8"), chemin_publie), encoding="utf-8")
+    s = build.LISIBILITE.poser_page(fichier.read_text(encoding="utf-8"), chemin_publie)
+    # Les couches que les outils du site ont posées depuis sur les sept QCM, et qu'une régénération effaçait
+    # (25/12/2026 : `--verifier` à 0 sur 7) : l'infobulle des étiquettes de compétence, puis le bloc « hors ligne »
+    # (n°384), dont la racine se calcule d'après la page publiée.
+    s = INFOBULLE.poser(s)
+    s = HORS_LIGNE.poser(s, HORS_LIGNE.racine_de(pathlib.Path(chemin_publie)))
+    fichier.write_text(s, encoding="utf-8")
 
 
 def construire(module, verifier=False):

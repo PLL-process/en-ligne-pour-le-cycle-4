@@ -18,6 +18,7 @@ La page tout-en-un de 3e_C9.2 et sa page 1 engendrée sont lues toutes les deux.
 Code de sortie : 0 tout passe · 1 au moins un échec · 2 rien n'a été vérifié.
 """
 import html
+from geste_menu import choisir, remplace, papier_vierge   # le menu, ou la case et son étiquette (reserve_choix.js)
 import json
 import pathlib
 import re
@@ -170,7 +171,7 @@ def page(b, r, chemin):
       % essais, essais == total and total > 0 and not rates, rates[:4])
     # ── juste partout
     for c in cases:
-        pg.select_option('#%s select[name="%s"]' % (uid, c["name"]), value=c["bonne"])
+        choisir(pg, '#%s select[name="%s"]' % (uid, c["name"]), c["bonne"])
     pg.click("#%s button.verifier" % uid)
     pg.wait_for_timeout(80)
     justes = pg.evaluate("s => [...document.querySelectorAll(s + ' td.case-menu')].every(td => td.classList.contains('juste') "
@@ -213,13 +214,15 @@ def page(b, r, chemin):
       not coupes and deb <= 1, (coupes[:4], deb))
     # ── impression
     premier, second = cases[0]["name"], cases[1]["name"]
-    pg.select_option('#%s select[name="%s"]' % (uid, premier), value=cases[0]["bonne"])
-    pg.select_option('#%s select[name="%s"]' % (uid, second), value="")
+    etiquettes = remplace(pg, '#%s select[name="%s"]' % (uid, premier))     # le tableau se remplit par étiquettes
+    choisir(pg, '#%s select[name="%s"]' % (uid, premier), cases[0]["bonne"])
+    choisir(pg, '#%s select[name="%s"]' % (uid, second), "")
     # la fiche papier des séquences prépare l'impression sur « beforeprint » (elle déplie la séance en cours)
     pg.evaluate("() => window.dispatchEvent(new Event('beforeprint'))")
     pg.emulate_media(media="print")
     pg.wait_for_timeout(150)
-    imp = pg.evaluate("""([n1, n2]) => {
+    vierge = papier_vierge(pg, premier, second) if etiquettes else None
+    imp = [None] if etiquettes else pg.evaluate("""([n1, n2]) => {
         const a = document.getElementsByName(n1)[0], b = document.getElementsByName(n2)[0];
         const va = a.parentNode.querySelector('.menu-vu'), vb = b.parentNode.querySelector('.menu-vu');
         return [getComputedStyle(a).display, va.textContent === a.options[a.selectedIndex].text && va.getBoundingClientRect().height > 0,
@@ -227,8 +230,12 @@ def page(b, r, chemin):
                       [premier, second])
     pg.emulate_media(media="screen")
     pg.evaluate("() => window.dispatchEvent(new Event('afterprint'))")
-    t(nom + " : à l'impression, le menu disparaît, le choix s'imprime en texte, une case vide donne une ligne",
-      imp[0] == "none" and imp[1] and imp[2], imp)
+    if etiquettes:
+        t(nom + " : à l'impression, la fiche sort vierge — ni menu, ni case à toucher, ni réserve ; la place d'écrire dans chaque case ; "
+                "la liste des étiquettes sous le tableau", vierge[0], vierge[1])
+    else:
+        t(nom + " : à l'impression, le menu disparaît, le choix s'imprime en texte, une case vide donne une ligne",
+          imp[0] == "none" and imp[1] and imp[2], imp)
     t(nom + " (1280 px) : aucune erreur JavaScript venue du rappel ou du kit",
       not [x for x in err if "TACHES" not in x], err)
     ctx.close()

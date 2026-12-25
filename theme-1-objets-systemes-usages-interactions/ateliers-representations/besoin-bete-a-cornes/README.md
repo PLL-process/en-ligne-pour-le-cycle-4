@@ -29,6 +29,13 @@ Le programme de technologie parle d'exprimer le besoin : dire à qui l'objet ren
 
 | Séquence | Niveau | Exercices |
 |---|---|---|
+| `theme-1-objets-systemes-usages-interactions/_reperes/carte_des_representations.html` | — | figure de référence (`FIG_REFERENCE_CARTE`) |
+| `theme-1-objets-systemes-usages-interactions/C2-decrire-les-interactions-entre-un-objet-ou/5e/5e_C2.1/sequence_5e_C2_shenzhen_station_velos.html` | — | figure de référence (`FIG_REFERENCE_SHENZHEN`) |
+| `theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/5e/5e_C3.1/sequence_5e_C3.1-C3.4_shanghai.html` | — | figure de référence (`FIG_REFERENCE_APTE`) |
+| `theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/4e/4e_C1.1/sequence_4e_C1.1-C1.3_tsinghua_feux.html` | 4e | rappel-feux |
+| `theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/4e/4e_C3.1/sequence_4e_C3.1-C3.3_hangzhou.html` | 4e | rappel-velos |
+| `theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/3e/3e_C3.1/sequence_3e_C3.1-C3.4_shenzhen.html` | 3e | rappel-local |
+| `theme-1-objets-systemes-usages-interactions/C2-decrire-les-interactions-entre-un-objet-ou/5e/5e_C2.1/sequence_5e_C2_shenzhen_station_velos.html` | 5e | e1 |
 | `theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/5e/5e_C3.1/sequence_5e_C3.1-C3.4_shanghai.html` | 5e | e1, e3 |
 | `theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/4e/4e_C3.1/sequence_4e_C3.1-C3.3_hangzhou.html` | 4e | e5 |
 | `theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/3e/3e_C3.1/sequence_3e_C3.1-C3.4_shenzhen.html` | 3e | e6 |

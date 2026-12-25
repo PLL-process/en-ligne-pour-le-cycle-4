@@ -2,7 +2,7 @@
 
 **Niveaux** : 5e, 4e, 3e — une page par niveau, la même ressource.
 **Thème** : 1 — Objets, systèmes, usages et interactions (représentation transversale : elle sert aussi les thèmes 2 et 3 quand ses codes l'y conduisent).
-**Générée** le 2026-10-24 par `_generation/gouvernance.py` à partir de `donnees_cas_utilisation.py` : on corrige la donnée, pas la fiche.
+**Générée** le 2026-12-25 par `_generation/gouvernance.py` à partir de `donnees_cas_utilisation.py` : on corrige la donnée, pas la fiche.
 
 ## Deux noms
 

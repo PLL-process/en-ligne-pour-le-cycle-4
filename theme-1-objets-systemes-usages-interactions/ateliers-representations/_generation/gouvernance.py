@@ -181,7 +181,9 @@ def readme(at):
     if inc:
         L += ["", "## Exercices insérés dans des séquences", "", "| Séquence | Niveau | Exercices |", "|---|---|---|"]
         for i in inc:
-            L.append("| `%s` | %s | %s |" % (i["sequence"], i["niveau"], ", ".join(i["exos"])))
+            # une figure de référence (clé `html`, 21/12/2026) n'a ni niveau ni exercice : elle se dit telle quelle
+            L.append("| `%s` | %s | %s |" % (i["sequence"], i.get("niveau", "—"),
+                                            ", ".join(i["exos"]) if i.get("exos") else "figure de référence (`%s`)" % i.get("html", i["id"])))
     L += ["", "Ne pas modifier ces pages à la main : elles sont produites par `../_generation/` "
           "(`python3 build.py %s`, `python3 build_qcm.py %s`, `python3 gouvernance.py %s`)." % (at.MODULE, at.MODULE, at.MODULE), ""]
     return "\n".join(L)
@@ -235,7 +237,8 @@ def manifest(at):
         "exercices": {niv: [{"id": e["id"], "titre": brut(e["titre"]), "code": e["code"], "duree_min": e["duree"]}
                             for e in N["exercices"]] for niv, N in at.NIVEAUX.items()},
         "qcm": {"questions": n[0], "illustrees": n[1]},
-        "insertions": [{"sequence": i["sequence"], "niveau": i["niveau"], "exercices": i["exos"]} for i in incrustations_de(at)],
+        "insertions": [{"sequence": i["sequence"], "niveau": i["niveau"], "exercices": i["exos"]} if i.get("exos")
+                       else {"sequence": i["sequence"], "figure": i.get("html", i["id"])} for i in incrustations_de(at)],
         "branche": "fable/ateliers-representations",
         "date_production": AUJOURDHUI,
         "source_inspiration": "cahier « 123 Techno » (Bordas 2021), mécaniques seulement — décision de Pascal du 24/10/2026",
