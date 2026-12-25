@@ -53,6 +53,7 @@
     h2 { font-size: clamp(1.2rem, 4vw, 1.4rem); color: var(--vio); margin: 0 0 12px; }
     h3 { font-size: clamp(1rem, 3vw, 1.2rem); color: #bfd3ff; margin: 0 0 12px; }
     h4 { color: var(--subtitle); margin-top: 15px; margin-bottom: 5px; }
+    .pool h4 { color: #fff; }   /* le titre d'une carte colorée se lit sur sa couleur */
     .section { background-color: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 15px; margin: 20px; }
     .btn {
       background: var(--button); color: #fff; border: none; border-radius: 8px;
@@ -3310,7 +3311,7 @@ body.ms details.epingle{display:none!important}
 .voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
 .voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 .voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
-.voix-lent{background:transparent;font-size:.85em}
+.voix-lent{background:transparent;color:inherit;font-size:.85em}   /* sans fond, il prend l'encre de la page : claire ou foncée */
 .voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
 .vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media print{.voix-consigne,.voix-lent{display:none!important}}
@@ -4900,7 +4901,7 @@ window.repriseVerifier = window.repriseVerifier || function(id){
       </div>
 
       <div class="pool" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
-        <div style="background:#F57C00;color:white;padding:16px;border-radius:8px;">
+        <div style="background:#B45309;color:white;padding:16px;border-radius:8px;">
           <h4>Phishing</h4>
           <div id="zSolPh" class="dropzone" data-accept="sol_2fa"></div>
         </div>
@@ -4908,19 +4909,19 @@ window.repriseVerifier = window.repriseVerifier || function(id){
           <h4>Rançongiciel</h4>
           <div id="zSolRa" class="dropzone" data-accept="sol_backup"></div>
         </div>
-        <div style="background:#607D8B;color:white;padding:16px;border-radius:8px;">
+        <div style="background:#4A6572;color:white;padding:16px;border-radius:8px;">
           <h4>Faille</h4>
           <div id="zSolMj" class="dropzone" data-accept="sol_majs"></div>
         </div>
-        <div style="background:#4CAF50;color:white;padding:16px;border-radius:8px;">
+        <div style="background:#2E7D32;color:white;padding:16px;border-radius:8px;">
           <h4>Malware</h4>
           <div id="zSolMal" class="dropzone" data-accept="sol_av"></div>
         </div>
-        <div style="background:#2196F3;color:white;padding:16px;border-radius:8px;">
+        <div style="background:#1565C0;color:white;padding:16px;border-radius:8px;">
           <h4>Suivi <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr></h4>
           <div id="zSolIP" class="dropzone" data-accept="sol_vpn"></div>
         </div>
-        <div style="background:#FF9800;color:white;padding:16px;border-radius:8px;">
+        <div style="background:#8A5A00;color:white;padding:16px;border-radius:8px;">
           <h4>Brute force</h4>
           <div id="zSolBr" class="dropzone" data-accept="sol_pass"></div>
         </div>
@@ -5456,15 +5457,15 @@ window.repriseVerifier = window.repriseVerifier || function(id){
       </div>
 
       <div class="pool" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
-        <div style="background:#4CAF50;color:white;padding:16px;border-radius:8px;">
+        <div style="background:#2E7D32;color:white;padding:16px;border-radius:8px;">
           <h4>Une image trouvée en ligne, sous licence CC</h4>
           <div id="zPI1" class="dropzone" data-accept="cc"></div>
         </div>
-        <div style="background:#2196F3;color:white;padding:16px;border-radius:8px;">
+        <div style="background:#1565C0;color:white;padding:16px;border-radius:8px;">
           <h4>Je veux filmer un camarade</h4>
           <div id="zPI2" class="dropzone" data-accept="ask"></div>
         </div>
-        <div style="background:#F57C00;color:white;padding:16px;border-radius:8px;">
+        <div style="background:#B45309;color:white;padding:16px;border-radius:8px;">
           <h4>Il n'est pas d'accord</h4>
           <div id="zPI3" class="dropzone" data-accept="np"></div>
         </div>
@@ -5472,11 +5473,11 @@ window.repriseVerifier = window.repriseVerifier || function(id){
           <h4>Une image sous licence CC BY-NC</h4>
           <div id="zPI4" class="dropzone" data-accept="ccnc"></div>
         </div>
-        <div style="background:#607D8B;color:white;padding:16px;border-radius:8px;">
+        <div style="background:#4A6572;color:white;padding:16px;border-radius:8px;">
           <h4>Une photo déjà prise, où l'on reconnaît quelqu'un</h4>
           <div id="zPI5" class="dropzone" data-accept="askim"></div>
         </div>
-        <div style="background:#FF9800;color:white;padding:16px;border-radius:8px;">
+        <div style="background:#8A5A00;color:white;padding:16px;border-radius:8px;">
           <h4>Une œuvre sans licence indiquée</h4>
           <div id="zPI6" class="dropzone" data-accept="npcc"></div>
         </div>
@@ -5503,17 +5504,17 @@ window.repriseVerifier = window.repriseVerifier || function(id){
 <span class="draggable tooltip" tabindex="0"
       data-type="cc0"
       data-tip="CC0 n’impose pas de crédit en tant que licence. Vérifie aussi les autres droits, par exemple le droit à l’image si une personne est reconnaissable."
-      style="background:#4CAF50;color:white;">CC0</span>
+      style="background:#2E7D32;color:white;">CC0</span>
 
 <span class="draggable tooltip" tabindex="0"
       data-type="ccby"
       data-tip="📝 CC BY : Attribution obligatoire. Usage commercial OK, modification OK, mais citer l'auteur !"
-      style="background:#2196F3;color:white;">CC BY</span>
+      style="background:#1565C0;color:white;">CC BY</span>
 
 <span class="draggable tooltip" tabindex="0"
       data-type="ccbysa"
       data-tip="🔄 CC BY-SA : Attribution + Partage identique. Modifier OK, mais tes créations doivent être SA aussi !"
-      style="background:#FF9800;color:white;">CC BY-SA</span>
+      style="background:#8A5A00;color:white;">CC BY-SA</span>
 
 <span class="draggable tooltip" tabindex="0"
       data-type="ccbynd"
@@ -5523,7 +5524,7 @@ window.repriseVerifier = window.repriseVerifier || function(id){
 <span class="draggable tooltip" tabindex="0"
       data-type="ccbync"
       data-tip="💰 CC BY-NC : Attribution, NON commercial ! Modifier OK, mais pas pour gagner de l'argent."
-      style="background:#F44336;color:white;">CC BY-NC</span>
+      style="background:#C62828;color:white;">CC BY-NC</span>
 
 <span class="draggable tooltip" tabindex="0"
       data-type="ccbyncsa"
@@ -5533,7 +5534,7 @@ window.repriseVerifier = window.repriseVerifier || function(id){
 <span class="draggable tooltip" tabindex="0"
       data-type="ccbyncnd"
       data-tip="🚫💰 CC BY-NC-ND : Attribution + Non commercial + Pas de modification. Usage perso seulement !"
-      style="background:#607D8B;color:white;">CC BY-NC-ND</span>
+      style="background:#4A6572;color:white;">CC BY-NC-ND</span>
 
       <div class="pool" style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px; margin:20px 0;">
         <div style="background:#2E7D32;color:white;padding:16px;border-radius:8px;">
@@ -5544,7 +5545,7 @@ window.repriseVerifier = window.repriseVerifier || function(id){
           <h4>✏️ Modification autorisée</h4>
           <div id="zMod" class="dropzone" data-multi="1" data-copie="1" style="min-height:80px;"></div>
         </div>
-        <div style="background:#F57C00;color:white;padding:16px;border-radius:8px;">
+        <div style="background:#B45309;color:white;padding:16px;border-radius:8px;">
           <h4>📝 Attribution obligatoire</h4>
           <div id="zAttr" class="dropzone" data-multi="1" data-copie="1" style="min-height:80px;"></div>
         </div>

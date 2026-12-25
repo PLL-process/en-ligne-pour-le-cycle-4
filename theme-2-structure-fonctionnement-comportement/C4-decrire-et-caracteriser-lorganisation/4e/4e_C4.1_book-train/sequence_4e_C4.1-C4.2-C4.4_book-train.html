@@ -332,6 +332,7 @@ table.comparatif td:first-child{background:#08132c}
 .rail-nav button[aria-selected="true"] .quai{background:var(--wagon);border-color:var(--hl)}
 .rail-nav .wagonnet{box-shadow:inset 0 -5px 0 var(--wagon-fonce),0 0 12px rgba(97,218,251,.25)}
 .bloc-entrainement{background:linear-gradient(90deg,#1d4e89,#2966b1);border:1px solid var(--border)}
+@media screen{.bloc-entrainement h2{color:#fff!important}#synthese-eleve-bilan a{color:#fff}}
 a.btn-qcm{background:var(--wagon);color:#08132c;font-weight:800}
 a.btn-qcm:hover{background:#ffa4ad}
 .bloc-bonus{background:rgba(255,180,84,.05);border-color:var(--laiton)}
@@ -2773,7 +2774,7 @@ body.ms details.epingle{display:none!important}
 .voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
 .voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 .voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
-.voix-lent{background:transparent;font-size:.85em}
+.voix-lent{background:transparent;color:inherit;font-size:.85em}   /* sans fond, il prend l'encre de la page : claire ou foncée */
 .voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
 .vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media print{.voix-consigne,.voix-lent{display:none!important}}
@@ -4979,7 +4980,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
       <button type="button" data-fichier="chaine_energie_a_completer.drawio">📄 <strong>chaine_energie_a_completer.drawio</strong> — TON diagramme fonctionnel à remplir (activité 2.2)</button>
       <button type="button" data-fichier="chaine_energie_book-train.drawio">📄 <strong>chaine_energie_book-train.drawio</strong> — le modèle corrigé de la chaîne d'énergie (pour APRÈS l'activité !)</button>
       <button type="button" data-fichier="bibliotheque_chaines_book-train.xml">🧩 <strong>bibliotheque_chaines_book-train.xml</strong> — la bibliothèque de formes « chaînes » : NOS blocs dans TA palette (voir Étape H du guide)</button>
-      <p style="font-size:.88rem;color:#5a6068;margin:.5rem 0 .2rem">Les fichiers sont vierges de toute numérotation — si des pastilles jaunes apparaissent chez toi, c'est un réglage d'affichage : panneau Diagramme (rien de sélectionné) → décoche <em>Numbered</em>.</p>
+      <p style="font-size:.88rem;color:var(--sub);margin:.5rem 0 .2rem">Les fichiers sont vierges de toute numérotation — si des pastilles jaunes apparaissent chez toi, c'est un réglage d'affichage : panneau Diagramme (rien de sélectionné) → décoche <em>Numbered</em>.</p>
     </div>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c69e8991759" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>① <b data-relief="c">Ouvre</b> <code>chaine_information_a_completer.drawio</code> dans draw.io.<br>② <b data-relief="c">Complète</b> la chaîne d'information, étape par étape.<br>③ <b data-relief="c">Coche</b> chaque étape quand elle est faite.<br>④ <b data-relief="c">Vérifie</b>.</div>
     <div id="exo13">
@@ -5431,8 +5432,8 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 
     <p><strong>Étape E — Tracer et étiqueter une flèche</strong> (voir les images, en haut du guide) :</p>
     <ol class="tuto">
-      <li><strong>Survole le bord</strong> d'une forme <em>sans cliquer</em> : quatre <strong style="color:#1a56b8">flèches bleues</strong> apparaissent.</li>
-      <li class="geste"><strong>Clique-tire</strong> l'une d'elles jusqu'à la forme d'arrivée ; lâche quand un <strong style="color:#1e7d4f">point vert</strong> s'affiche (= connexion accrochée : la flèche suivra la forme si tu la déplaces).</li>
+      <li><strong>Survole le bord</strong> d'une forme <em>sans cliquer</em> : quatre <strong style="color:var(--sub)">flèches bleues</strong> apparaissent.</li>
+      <li class="geste"><strong>Clique-tire</strong> l'une d'elles jusqu'à la forme d'arrivée ; lâche quand un <strong style="color:var(--ok)">point vert</strong> s'affiche (= connexion accrochée : la flèche suivra la forme si tu la déplaces).</li>
       <li>Pour l'<strong>étiqueter</strong> (OUI, NON, signaux…) : <strong>double-clique sur la flèche</strong>, tape le mot.</li>
       <li>Flèche dans le mauvais sens ? <strong>Clic droit</strong> dessus → <span class="kbd">Inverser la direction</span>.</li>
       <li>Souviens-toi de la règle : une flèche de bouclage rejoint le <strong>trait vertical</strong> du flux — vise le trait, pas le flanc d'un bloc.</li>
@@ -5552,7 +5553,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   </div>
 
   <div class="carte">
-    <h3>Activité 4.1 — L'expérience du zoom 🔍 <span style="font-size:.7em;font-weight:normal;opacity:.8">(~5 min)</span> <span style="font-size:.8rem;background:var(--laiton);color:#fff;border-radius:999px;padding:.1rem .6rem;vertical-align:middle">manipulation obligatoire</span></h3>
+    <h3>Activité 4.1 — L'expérience du zoom 🔍 <span style="font-size:.7em;font-weight:normal;opacity:.8">(~5 min)</span> <span style="font-size:.8rem;background:var(--laiton);color:#111;border-radius:999px;padding:.1rem .6rem;vertical-align:middle">manipulation obligatoire</span></h3>
     <p class="competence-visee">🎯 <strong>CRCN 3.3 Adapter les documents à leur finalité</strong> — choisir et justifier un format d'export (niveau 2).</p>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2216f16e14" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>Le même losange a été exporté deux fois : à gauche en image <strong>vectorielle</strong> (comme un SVG), à droite en image <strong>matricielle</strong> (comme un PNG basse résolution).<br>① Pousse le zoom au maximum.<br>② <b data-relief="c">Observe</b> la différence.<br>Cette manipulation est exigée par le vérificateur.</div>
     <div class="comparateur">

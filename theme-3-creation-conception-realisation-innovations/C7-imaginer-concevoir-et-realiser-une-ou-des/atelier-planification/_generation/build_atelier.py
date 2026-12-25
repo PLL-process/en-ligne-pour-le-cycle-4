@@ -272,6 +272,7 @@ STYLE_SUP = """
     border-radius:10px;padding:8px}
   figure.gantt img{width:100%;height:auto;display:block}
   figure.gantt figcaption{color:#334155;font-size:.92em;padding:.5em .2em 0}
+  figure.gantt figcaption b{color:#0f3d6e}
   .tablewrap{overflow-x:auto;margin:10px 0}
   .jalon{color:var(--warn);font-size:.85em;white-space:nowrap}
   figure{margin:14px 0;background:var(--panel2);border:1px solid var(--border);

@@ -119,7 +119,7 @@
   .btn:hover,.btn:focus-visible{background:var(--btn-h)}
   .btn.small{padding:6px 12px;font-size:.82em}
   .btn.ghost{background:transparent;border:1px solid var(--input-bd)}
-  .btn.qcm{background:linear-gradient(90deg,#7a3fa0,#c68ef2);font-size:1.05em;padding:14px 26px}
+  .btn.qcm{background:#7a3fa0;font-size:1.05em;padding:14px 26px}
   .progress-wrap{max-width:940px;margin:0 auto 24px;background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:12px 18px}
   .progress-bar{height:14px;background:#08132c;border-radius:999px;overflow:hidden;margin-top:6px}
   .progress-bar>div{height:100%;width:0%;background:linear-gradient(90deg,#1d4e89,var(--hl));transition:width .5s;border-radius:999px}
@@ -184,7 +184,7 @@
   .retenir{background:rgba(129,251,161,.08);border:1px solid #2f6b40;border-radius:10px;padding:10px 14px;margin:10px 0}
   .retenir b{color:var(--ok)}
   .erreurs{background:rgba(255,123,136,.07);border:1px solid #6b2f38;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.92em}
-  .erreurs b{color:var(--err)}
+  .erreurs b{color:#ffb0b8}
   .critere{font-size:.85em;color:var(--sub);border-top:1px dashed var(--border);padding-top:8px;margin-top:10px}
   .critere b{color:var(--warn)}
   .feedback{margin-top:8px;padding:9px 13px;border-radius:8px;font-size:.9em;display:none}
@@ -2710,7 +2710,7 @@ body.ms details.epingle{display:none!important}
 .voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
 .voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 .voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
-.voix-lent{background:transparent;font-size:.85em}
+.voix-lent{background:transparent;color:inherit;font-size:.85em}   /* sans fond, il prend l'encre de la page : claire ou foncée */
 .voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
 .vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media print{.voix-consigne,.voix-lent{display:none!important}}
