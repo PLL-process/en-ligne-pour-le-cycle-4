@@ -22,7 +22,10 @@ Seule la **définition proprement dite** est lue : la première phrase, arrêté
 point-virgule. Ce qui suit est l'exemple (« Qui ne vaut plus : un savoir-faire caduc ne sert plus. », « Ici, H garde
 l'humidité mesurée. ») — et l'exemple a le droit de nommer le mot, c'est son rôle. Un sujet qui répète le mot en tête
 (« Une innovation est une nouveauté… », « Le guet, c'est… ») est retiré avant la lecture : la forme scolaire
-« X est un… » n'est pas circulaire, c'est le prédicat qui définit.
+« X est un… » n'est pas circulaire, c'est le prédicat qui définit. Depuis le 25/12/2026, le verbe peut être un autre
+que « être » (« Une évolution technologique améliore ce qui existe déjà. », « APTE veut dire… », « Un matériau = une
+matière… ») : le sujet en tête est retiré **une fois**, et le mot redit dans le prédicat reste compté (« Un réseau
+relie les machines d'un réseau. »).
 
 LES QUATRE LECTURES
 -------------------
@@ -79,15 +82,16 @@ def premiere_phrase(definition):
 
 
 def sans_exemple(definition, formes=()):
-    """La première phrase, débarrassée d'un sujet qui répète le mot (« Une innovation est… », « Le guet, c'est… »)."""
+    """La première phrase, débarrassée d'un sujet qui répète le mot en tête, quel que soit le verbe qui suit
+    (« Une innovation est… », « Le guet, c'est… », « Une évolution technologique améliore… », « APTE veut dire… »)."""
     corps = premiere_phrase(definition)
     plie = pli(corps)
     for f in sorted((pli(x).strip() for x in formes), key=len, reverse=True):
         if not f:
             continue
-        m = re.match(r"\s*(?:(?:un|une|le|la|les|l|des|du)\s+)?%s\s*,?\s*(?:est|sont|designe|designent|c est|ce sont|:)\s+"
+        m = re.match(r"\s*(?:(?:un|une|le|la|les|l|des|du)\s+)?%s(?![a-z0-9])\s*,?\s*(?:(?:est|sont|designe|designent|c est|ce sont|:|=)\s+)?"
                      % re.escape(f), plie)
-        if m:
+        if m and plie[m.end():].strip():          # il reste un prédicat : c'est lui qui définit
             return plie[m.end():]
     return plie
 
