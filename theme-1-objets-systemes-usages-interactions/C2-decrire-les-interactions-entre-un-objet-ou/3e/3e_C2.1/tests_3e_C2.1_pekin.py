@@ -230,13 +230,13 @@ with sync_playwright() as p:
     pg.fill("#a1_lecture", LECTURE_SANS_EXTREMES)
     pg.click('[data-check="1"]')
     pg.wait_for_timeout(120)
-    t("activité 1 : une lecture qui ne nomme pas les extrêmes est refusée",
-      "CINQ profils" in pg.inner_text("#fb1"))
+    t("activité 1 : les taux erronés sont refusés, même avec les cinq profils",
+      "Reprends le calcul du taux" in pg.inner_text("#fb1") and not pg.evaluate("!!window.__valid[1]"))
     pg.fill("#a1_lecture", LECTURE)
     pg.click('[data-check="1"]')
     pg.wait_for_timeout(120)
     t("activité 1 : validée avec les cinq taux et les deux extrêmes",
-      "4 / 4" in pg.inner_text("#fb1"))
+      "4 / 4" in pg.inner_text("#fb1") and "Cinq taux corrects" in pg.inner_text("#fb1") and pg.evaluate("!!window.__valid[1]"))
 
     # activité 2 — le vocabulaire d'abord
     pg.click("#tab-s2")
