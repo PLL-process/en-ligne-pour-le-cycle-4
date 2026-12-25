@@ -27,6 +27,7 @@
                  font-size:.82em;font-weight:600;color:var(--sub)}
   .badges .badge.code{color:var(--hl)}
   footer{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}
+  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;overflow-wrap:anywhere}
   @media print{
     body{background:#fff;color:#000;padding:0}
     section{background:#fff;border:1px solid #666;break-inside:avoid}
@@ -35,8 +36,10 @@
        Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
        les 59 lexiques engendrés, et la première régénération l'a effacée (règle n°283). — */
     .compte,.sub{color:#1a6af8}
+    small.source{color:#444}
   }
 </style>
+<style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
 <!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
 /* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
@@ -1718,10 +1721,157 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence_3e_C3.1-C3.4_shenzhen.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 3e_C3.1</h1>
-<p class="sub ms-entete">30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">61 mots de l'ouverture et des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 <div class="badges ms-entete"><span class="badge niveau">Niveau 3e</span> <span title="Programme 2024 — 3e_C3.1 : Établir une liste d’objets ou de systèmes techniques possibles en vue de répondre à un besoin." class="badge code">3e_C3.1</span> <span title="Programme 2024 — 3e_C3.2 : Choisir un objet ou système technique et argumenter ce choix en prenant en compte son cycle de vie et les trois piliers du développement durable." class="badge code">3e_C3.2</span> <span title="Programme 2024 — 3e_C3.3 : Évaluer les objets ou systèmes techniques selon des exigences ou des critères identifiés (caractéristiques, performances, coût, indice de réparabilité)." class="badge code">3e_C3.3</span> <span title="Programme 2024 — 3e_C3.4 : Définir et mettre en œuvre un protocole pour mesurer une caractéristique, une performance d’un objet ou système technique." class="badge code">3e_C3.4</span></div>
 </header>
 <main>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 22 mots</span></h2>
+ <dl>
+  <dt>besoin</dt>
+  <dd>Ce qui manque à quelqu&#x27;un, ou ce qui lui est nécessaire. C&#x27;est le point de départ de tout objet technique : on fabrique ou on choisit un objet parce que quelqu&#x27;un en a besoin. <small class="source">Source : même définition que dans le lexique de 4e_C1.1 ; Atelier des représentations « Le besoin » (4e), « Les mots de l&#x27;exercice » de « Le besoin évolue : de l&#x27;arrosoir au système connecté », repris dans l&#x27;activité 5</small></dd>
+  <dt>exigence</dt>
+  <dd>Ce qu&#x27;il faut atteindre, avec son seuil : au moins 80 kg. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 4 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>critère</dt>
+  <dd>Ce qui sert à juger : un critère de réussite dit à quoi on reconnaît un travail réussi. <small class="source">Source : Larousse en ligne, « critère », sens 1 — https://www.larousse.fr/dictionnaires/francais/crit%C3%A8re/20567 (même définition que dans le lexique de 3e_C7.3)</small></dd>
+  <dt>seuil</dt>
+  <dd>La valeur limite. « Au moins 3 » accepte 3. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 4 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>serveur</dt>
+  <dd>Un ordinateur toujours allumé, qui répond aux demandes des autres appareils : il leur envoie des pages, des vidéos, des messages. <small class="source">Source : « Le rôle d&#x27;un terminal, d&#x27;une carte réseau, des liaisons, d&#x27;un commutateur, d&#x27;un routeur, d&#x27;un serveur », fiche de connaissances de l&#x27;académie de Bordeaux (programme 2024) (même définition que dans le lexique de 3e_C1.5)</small></dd>
+  <dt>protocole</dt>
+  <dd>La suite précise des gestes pour mesurer, toujours de la même façon. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>niveau</dt>
+  <dd>Dans un cahier des charges : la valeur à atteindre pour un critère (au moins…, au plus…), avec son unité. <small class="source">Source : même définition que dans le lexique de 4e_C4.1 ; la séquence, séance 4 (encadré « À retenir »)</small></dd>
+  <dt>cycle de vie</dt>
+  <dd>Les étapes d&#x27;un objet, de l&#x27;extraction à la fin de vie. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>justifier</dt>
+  <dd>Donner la raison, preuve à l&#x27;appui. <small class="source">Source : même définition que dans le lexique de 3e_C7.1 ; Atelier des représentations « Le besoin » (4e), « Les mots de l&#x27;exercice » de « Le besoin évolue : de l&#x27;arrosoir au système connecté », repris dans l&#x27;activité 5</small></dd>
+  <dt>hypothèse</dt>
+  <dd>Une explication que tu proposes avant de savoir, et qu&#x27;il faudra vérifier. <small class="source">Source : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se (même définition que dans le lexique de 3e_C7.1)</small></dd>
+  <dt>problématique</dt>
+  <dd>La question à laquelle la séquence cherche à répondre. <small class="source">Source : même définition que dans le lexique de 3e_C1.1 ; Larousse en ligne, « problématique », nom : « Ensemble des questions […] posés par une situation » — https://www.larousse.fr/dictionnaires/francais/probl%C3%A9matique/64043</small></dd>
+  <dt>CRCN</dt>
+  <dd>Cadre de référence des compétences numériques : la liste des compétences numériques, celle qu&#x27;on retrouve dans Pix. <small class="source">Source : même définition que dans le lexique de 3e_C1.1 ; la séquence, légende des étiquettes : « le cadre des compétences numériques, celui qu&#x27;on retrouve dans Pix »</small></dd>
+  <dt>simulé</dt>
+  <dd>Fabriqué pour ressembler au vrai, sans être vrai : des données simulées ne sont pas des mesures. <small class="source">Source : Larousse en ligne, « simuler », sens 3 et « être simulé » (être imité) — https://www.larousse.fr/dictionnaires/francais/simuler/72825 (même définition que dans le lexique de 4e_C1.1)</small></dd>
+  <dt>développement durable</dt>
+  <dd>Penser la matière, l&#x27;énergie et la durée de vie de l&#x27;objet dès sa conception. En anglais : sustainable development. <small class="source">Source : même définition que dans le lexique de 5e_C2.1 ; la séquence, activité 3, b) ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>piliers du développement durable</dt>
+  <dd>Les trois points de vue qu&#x27;un choix durable pèse ensemble : l&#x27;environnement, l&#x27;économie et le social. En anglais : pillars of sustainability. <small class="source">Source : même définition que dans le lexique de 3e_C7.4 ; la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>performance</dt>
+  <dd>Jusqu&#x27;où l&#x27;objet fait bien ce qu&#x27;on attend de lui. <small class="source">Source : même définition que dans le lexique de 5e_C7.1 ; la séquence, « Avant de commencer » et situation de départ ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>dimensionner</dt>
+  <dd>Calculer la taille juste, puis ajouter une marge. En anglais : to size. <small class="source">Source : même définition que dans le lexique de 3e_C4.1 ; le vocabulaire de la séquence 3e_C7.4 du site</small></dd>
+  <dt>solution</dt>
+  <dd>Un moyen de répondre à un besoin. Un même besoin a plusieurs solutions vraiment différentes : trois climatiseurs de marques différentes, c&#x27;est une seule solution. <small class="source">Source : la séquence, « Comment réussir » : « Trois climatiseurs de marques différentes, c&#x27;est une seule solution. »</small></dd>
+  <dt>climatiseur</dt>
+  <dd>Un appareil qui refroidit l&#x27;air d&#x27;une pièce. Il consomme de l&#x27;électricité pour le faire. <small class="source">Source : la séquence, séance 1 : « Installer un climatiseur dans le local des serveurs »</small></dd>
+  <dt>système technique</dt>
+  <dd>Un ensemble d&#x27;éléments reliés entre eux, qui agissent ensemble et avec ce qui les entoure pour rendre un service. <small class="source">Source : Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10 : « Un objet ou un système technique est un ensemble structuré d&#x27;éléments (composants ou sous-ensembles) qui interagissent entre eux et avec leur environnement pour rendre un service (répondre à un ou à plusieurs besoins) » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/college/cycle-4/17103-guide-daccompagnement-du-programme-de-technologie-c4-mai-2024.pdf ; programme de technologie du cycle 4, BO n°9 du 29/02/2024, préambule : « La distinction entre objet et système techniques dépend du niveau d&#x27;observation et d&#x27;analyse de l&#x27;observateur »</small></dd>
+  <dt>comparer</dt>
+  <dd>Regarder deux choses côte à côte pour dire ce qu&#x27;elles ont de pareil et ce qu&#x27;elles ont de différent. <small class="source">Source : TLFi (CNRTL), « comparer », sens A (rapprocher pour faire voir les ressemblances et les différences) — https://www.cnrtl.fr/definition/comparer</small></dd>
+  <dt>identifier</dt>
+  <dd>Reconnaître une chose et dire son nom, ou dire à quelle famille elle appartient. <small class="source">Source : TLFi (CNRTL), « identifier », sens C (reconnaître à certains traits ; reconnaître comme appartenant à une catégorie) — https://www.cnrtl.fr/definition/identifier</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 21 mots</span></h2>
+ <dl>
+  <dt>bête à cornes</dt>
+  <dd>Le nom courant du schéma qui exprime le besoin : deux cases en haut (à qui ? sur quoi ?), le produit au milieu, le but en bas. Sa grande courbe fait penser aux cornes d&#x27;un taureau. Ses quatre mots de référence : utilisateur, matière d&#x27;œuvre, produit, fonction. <small class="source">Source : même définition que dans le lexique de 4e_C1.1 ; Atelier des représentations « Le besoin » (4e), « Les mots de l&#x27;exercice » de « Le besoin évolue : de l&#x27;arrosoir au système connecté », repris dans l&#x27;activité 5</small></dd>
+  <dt>cahier des charges</dt>
+  <dd>La liste des exigences que la solution doit remplir. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 4 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>cyclonique</dt>
+  <dd>Qui concerne les cyclones : la saison cyclonique est celle où ils peuvent se former. <small class="source">Source : Larousse en ligne, « cyclonique » — https://www.larousse.fr/dictionnaires/francais/cyclonique/21308 (même définition que dans le lexique de 3e_C1.1)</small></dd>
+  <dt>ellipse</dt>
+  <dd>Une forme ovale, comme un cercle un peu aplati. Dans la bête à cornes, les deux cases du haut et celle du produit, au centre, sont des ellipses ; dans le diagramme pieuvre, l&#x27;objet et chaque interacteur ont la leur. En anglais : ellipse. <small class="source">Source : même définition que dans le lexique de 5e_C2.1 ; TLFi (CNRTL), « ellipse », sens de géométrie : courbe plane fermée, en forme d&#x27;ovale ; le mot est celui des bêtes à cornes de l&#x27;atelier « Le besoin » et de l&#x27;activité 1 de la séquence</small></dd>
+  <dt>énergie</dt>
+  <dd>Ce qui permet à un objet d&#x27;agir, par exemple de se mettre en mouvement. <small class="source">Source : Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10 : « Pour agir, un objet ou un système technique utilise de l’énergie, des informations » (même définition que dans le lexique de 5e_C3.1)</small></dd>
+  <dt>fabrication</dt>
+  <dd>La matière devient des pièces, puis un objet, dans une usine. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 2, activité 2 : « La fabrication se fait une fois, en usine » ; la synthèse élève du lot, partie 2 : « Les pièces et la batterie sont produites »</small></dd>
+  <dt>fin de vie</dt>
+  <dd>Le moment où l&#x27;objet ne sert plus : on le démonte, on le recycle ou on le jette. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 2, correction de l&#x27;activité 2 : « Un objet qu&#x27;on répare ne part pas à la poubelle »</small></dd>
+  <dt>fonction d&#x27;usage</dt>
+  <dd>Ce à quoi sert l&#x27;objet, pour la personne qui l&#x27;utilise. Elle s&#x27;écrit avec un verbe à l&#x27;infinitif. Dans la bête à cornes, c&#x27;est la réponse à « Dans quel but ? », écrite sans solution. En anglais : use function. <small class="source">Source : l&#x27;atelier des représentations « <abbr class="sigle" title="Function Analysis System Technique, le diagramme des fonctions techniques" tabindex="0">FAST</abbr> » (le mot « fonction d&#x27;usage ») et l&#x27;atelier « Le besoin » (« le but, écrit avec un verbe à l&#x27;infinitif et sans solution, est la fonction d&#x27;usage de l&#x27;objet ») (même définition que dans le lexique de 5e_C2.1)</small></dd>
+  <dt>fonction technique</dt>
+  <dd>Ce que l&#x27;objet doit faire. En anglais : technical function. <small class="source">Source : même définition que dans le lexique de 3e_C7.1 ; la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>limite</dt>
+  <dd>Le cas où la solution choisie ne convient pas. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 4, activité 5 : « Sa limite est ____ : elle ne convient pas si ____ »</small></dd>
+  <dt>matériau</dt>
+  <dd>Une matière choisie pour fabriquer une pièce, à cause de ses qualités : solide, légère, transparente… <small class="source">Source : même définition que dans le lexique de 3e_C4.1 ; le vocabulaire de la séquence 5e_C4.1 du site</small></dd>
+  <dt>matière d&#x27;œuvre</dt>
+  <dd>Le mot de référence de la case « Sur quoi agit-il ? » : ce sur quoi l&#x27;objet agit, une chose ou une personne. Ce n&#x27;est pas le matériau dont l&#x27;objet est fait. En anglais : object acted upon. <small class="source">Source : même définition que dans le lexique de 4e_C1.1 ; Atelier des représentations « Le besoin », exercices de mots de référence ; séance 5, la piqûre de rappel sur le système de détection des feux</small></dd>
+  <dt>méthode APTE</dt>
+  <dd>APTE veut dire APplication aux Techniques d&#x27;Entreprise : la méthode d&#x27;où viennent la bête à cornes et ses quatre mots de référence. En anglais : APTE method. <small class="source">Source : même définition que dans le lexique de 4e_C1.1 ; Atelier des représentations « Le besoin », exercices de mots de référence ; séance 5, la piqûre de rappel sur le système de détection des feux</small></dd>
+  <dt>objet technique</dt>
+  <dd>Un objet fabriqué par l&#x27;être humain pour répondre à un besoin. <small class="source">Source : Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10 : « Un objet ou un système technique est un ensemble structuré d&#x27;éléments (composants ou sous-ensembles) qui interagissent entre eux et avec leur environnement pour rendre un service (répondre à un ou à plusieurs besoins) » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/college/cycle-4/17103-guide-daccompagnement-du-programme-de-technologie-c4-mai-2024.pdf ; TLFi (CNRTL), « objet » : « Chose solide, maniable, généralement fabriquée, […] et répond à une certaine destination »</small></dd>
+  <dt>OST</dt>
+  <dd>Abréviation de « objet ou système technique » : le mot du programme pour parler des deux à la fois. <small class="source">Source : programme de technologie du cycle 4, BO n°9 du 29/02/2024, préambule : « les objets ou systèmes techniques (OST) » ; Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10</small></dd>
+  <dt>rendre service</dt>
+  <dd>Aider quelqu&#x27;un, lui être utile. L&#x27;objet rend service à la personne qui s&#x27;en sert. En anglais : to serve, to help. <small class="source">Source : l&#x27;atelier des représentations « Le besoin » (5e), exercice 1, « Les mots de cet exercice » (même définition que dans le lexique de 5e_C2.1)</small></dd>
+  <dt>solution passive</dt>
+  <dd>Une solution qui agit sans consommer d&#x27;énergie. Une solution active, elle, consomme de l&#x27;énergie pour agir. <small class="source">Source : la séquence, séance 1 : « passive : la solution agit sans consommer d&#x27;énergie ; active : elle consomme de l&#x27;énergie pour agir »</small></dd>
+  <dt>solution technique</dt>
+  <dd>Le moyen concret choisi pour remplir une fonction : elle dit avec quoi, alors que la fonction dit ce que l&#x27;objet doit faire. <small class="source">Source : même définition que dans le lexique de 4e_C4.1 ; la séquence, séance 1</small></dd>
+  <dt>utilisateur</dt>
+  <dd>Le mot de référence de la case « À qui le produit rend-il service ? » de la bête à cornes : la personne à qui l&#x27;objet rend service, celle qui s&#x27;en sert. En anglais : user. <small class="source">Source : même définition que dans le lexique de 4e_C1.1 ; Atelier des représentations « Le besoin », exercices de mots de référence ; séance 5, la piqûre de rappel sur le système de détection des feux</small></dd>
+  <dt>utilisation</dt>
+  <dd>Tout le temps où l&#x27;objet sert. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 2, activité 2 : « L&#x27;utilisation, c&#x27;est quand le véhicule roule »</small></dd>
+  <dt>verbe à l&#x27;infinitif</dt>
+  <dd>La forme du verbe qu&#x27;on trouve dans le dictionnaire, sans conjugaison : résister, prendre, envoyer, être. <small class="source">Source : même définition que dans le lexique de 3e_C7.1 ; le vocabulaire de la séquence 5e_C4.1 du site, qui cite : la séquence 4e_C4.1 du site (liste « Les mots de cet exercice »)</small></dd>
+ </dl>
+</section>
+<section id="seance-s2">
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 14 mots</span></h2>
+ <dl>
+  <dt>autonomie</dt>
+  <dd>Le temps pendant lequel un appareil fonctionne sans être rechargé : l&#x27;autonomie d&#x27;un drone se compte en minutes. <small class="source">Source : Larousse en ligne, « autonomie », sens 5 — https://www.larousse.fr/dictionnaires/francais/autonomie/6779 (même définition que dans le lexique de 3e_C1.1)</small></dd>
+  <dt>batterie</dt>
+  <dd>Un réservoir d&#x27;énergie que l&#x27;on peut recharger : elle la garde sous forme chimique et rend de l&#x27;énergie électrique. <small class="source">Source : même définition que dans le lexique de 3e_C4.1 ; le vocabulaire de la séquence 5e_C4.1 du site</small></dd>
+  <dt>désignation</dt>
+  <dd>Dans le cahier des charges, la phrase qui dit la fonction : elle commence par un verbe à l&#x27;infinitif, comme « résister à la pluie ». <small class="source">Source : même définition que dans le lexique de 4e_C4.1 ; la séquence, séance 4 (encadré « À retenir »)</small></dd>
+  <dt>diagramme des exigences</dt>
+  <dd>Les exigences en blocs, reliées à leurs tests. En anglais : requirement diagram. <small class="source">Source : même définition que dans le lexique de 4e_C8.1 ; la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>flexibilité</dt>
+  <dd>L&#x27;écart accepté par le client, de F0 à F3. En anglais : flexibility. <small class="source">Source : même définition que dans le lexique de 4e_C4.1 ; le vocabulaire de la séquence 4e_C8.1 du site</small></dd>
+  <dt>fonction contrainte</dt>
+  <dd>Une condition que l&#x27;objet doit respecter : elle le relie à un seul interacteur. On la note FC. <small class="source">Source : même définition que dans le lexique de 4e_C4.1 ; la séquence, séance 4</small></dd>
+  <dt>fonction principale</dt>
+  <dd>Le service que l&#x27;objet rend : elle relie deux interacteurs en passant par l&#x27;objet. On la note FP. <small class="source">Source : même définition que dans le lexique de 4e_C4.1 ; la séquence, séance 4</small></dd>
+  <dt>indice de protection (IP)</dt>
+  <dd>Deux chiffres : la poussière, puis l&#x27;eau. En anglais : ingress protection. <small class="source">Source : même définition que dans le lexique de 4e_C7.1 ; la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>interacteur</dt>
+  <dd>Tout ce qui, à l&#x27;extérieur de l&#x27;objet, entre en relation avec lui : il le touche, agit sur lui ou subit son action. En anglais : interactor. <small class="source">Source : même définition que dans le lexique de 5e_C2.1 ; la séquence, activité 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>kilowattheure</dt>
+  <dd>L&#x27;unité de l&#x27;énergie électrique, celle de la facture d&#x27;électricité. Un kilowattheure, c&#x27;est un appareil de 1 000 watts allumé pendant une heure. <small class="source">Source : programme de physique-chimie du cycle 4 (Bulletin officiel n°9 du 29/02/2024) : énergie électrique, puissance et durée (même définition que dans le lexique de 3e_C1.5)</small></dd>
+  <dt>marge</dt>
+  <dd>Ce qu&#x27;on a en plus du besoin, en pourcentage. En anglais : margin. <small class="source">Source : même définition que dans le lexique de 3e_C4.1 ; le vocabulaire de la séquence 3e_C7.4 du site</small></dd>
+  <dt>performant</dt>
+  <dd>Qui obtient de très bons résultats pour les moyens qu&#x27;il utilise. <small class="source">Source : Larousse en ligne, « performant » — https://www.larousse.fr/dictionnaires/francais/performant/59514 (même définition que dans le lexique de 3e_C1.1)</small></dd>
+  <dt>relevé</dt>
+  <dd>Une mesure notée à un moment précis. <small class="source">Source : même définition que dans le lexique de 4e_C6.1 ; la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>relever</dt>
+  <dd>Noter par écrit une valeur ou une information qu&#x27;on vient de lire ou de mesurer. <small class="source">Source : TLFi (CNRTL), « relever », sens C.2.b (noter par écrit ; noter le chiffre indiqué par un compteur) — https://www.cnrtl.fr/definition/relever</small></dd>
+ </dl>
+</section>
+<section id="seance-s3">
+ <h2>📚 Séance 3 — les mots de la séance <span class="compte">· 2 mots</span></h2>
+ <dl>
+  <dt>capteur</dt>
+  <dd>Élément qui mesure une grandeur (chaleur, fumée, lumière) et la transforme en un signal, souvent électrique, qu&#x27;une machine peut utiliser. <small class="source">Source : Larousse en ligne, « capteur » — https://www.larousse.fr/dictionnaires/francais/capteur/13016 (même définition que dans le lexique de 3e_C1.1)</small></dd>
+  <dt>conditions de mesure</dt>
+  <dd>Ce qui entoure un essai et peut changer son résultat. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 3, schéma du protocole : « la même charge transportée, le même revêtement sec, la même vitesse de départ »</small></dd>
+ </dl>
+</section>
+<section id="seance-s4">
+ <h2>📚 Séance 4 — les mots de la séance <span class="compte">· 2 mots</span></h2>
+ <dl>
+  <dt>CO₂</dt>
+  <dd>Le dioxyde de carbone (gaz carbonique) : un gaz sans couleur ni odeur, produit quand quelque chose brûle. <small class="source">Source : TLFi (CNRTL), « carbonique », A : « Gaz incolore et inodore, de formule CO2, […] produit notamment par les combustions » (même définition que dans le lexique de 3e_C1.1)</small></dd>
+  <dt>ventilation</dt>
+  <dd>Le fait de faire circuler l&#x27;air dans un lieu fermé, souvent avec un ventilateur. <small class="source">Source : Dictionnaire de l&#x27;Académie française, 9e édition, « ventilation », sens 1 : « Action de créer une circulation d’air dans un lieu plus ou moins clos » — https://dictionnaire-academie.fr/article/A9V0388 (même définition que dans le lexique de 3e_C9.1)</small></dd>
+ </dl>
+</section>
 <section>
  <h2>C3.1 <span class="compte">· 8 notions</span></h2>
  <dl>
@@ -1804,7 +1954,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </section>
 </main>
 <footer>
-  Chaque ligne provient d'une question de qcm_3e_C3.1-C3.4_shenzhen.html. Rien n'a été réécrit ici :
+  Les mots des séances viennent de vocabulaire_3e_C3.1.json : chacun porte sa source, et chacun
+  figure dans le texte de sa séance (ou de l'ouverture, pour les mots de base).
+  Les notions viennent mot pour mot des QCM (qcm_3e_C3.1-C3.4_shenzhen.html) : rien n'a été réécrit ici,
   ce lexique rassemble ce que les corrections disaient déjà, une par une.
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>
