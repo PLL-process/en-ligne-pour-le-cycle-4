@@ -27,6 +27,7 @@
                  font-size:.82em;font-weight:600;color:var(--sub)}
   .badges .badge.code{color:var(--hl)}
   footer{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}
+  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;overflow-wrap:anywhere}
   @media print{
     body{background:#fff;color:#000;padding:0}
     section{background:#fff;border:1px solid #666;break-inside:avoid}
@@ -35,8 +36,10 @@
        Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
        les 59 lexiques engendrés, et la première régénération l'a effacée (règle n°283). — */
     .compte,.sub{color:#1a6af8}
+    small.source{color:#444}
   }
 </style>
+<style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
 <!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
 /* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
@@ -1718,10 +1721,133 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence_4e_C3.1-C3.3_hangzhou.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 4e_C3.1</h1>
-<p class="sub ms-entete">30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">49 mots de l'ouverture et des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 <div class="badges ms-entete"><span class="badge niveau">Niveau 4e</span> <span title="Programme 2024 — 4e_C3.1 : Identifier les caractéristiques à prendre en compte dans le choix d’un objet ou système technique en vue de répondre à un besoin." class="badge code">4e_C3.1</span> <span title="Programme 2024 — 4e_C3.2 : Comparer qualitativement et/ou quantitativement (incidences environnementales, bilan carbone, efficacité énergétique) plusieurs objets ou systèmes techniques répondant au même besoin et arrêter un choix." class="badge code">4e_C3.2</span> <span title="Programme 2024 — 4e_C3.3 : Choisir les appareils de mesure à utiliser pour mesurer une performance d’un objet ou système technique à partir d’un protocole donné." class="badge code">4e_C3.3</span></div>
 </header>
 <main>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 22 mots</span></h2>
+ <dl>
+  <dt>besoin</dt>
+  <dd>Ce qui manque à quelqu&#x27;un, ou ce qui lui est nécessaire. C&#x27;est le point de départ de tout objet technique : on fabrique ou on choisit un objet parce que quelqu&#x27;un en a besoin. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; l&#x27;atelier des représentations « Le besoin » (5e), « Les mots de cet exercice » ; repris dans l&#x27;activité 1 de la séquence</small></dd>
+  <dt>exigence</dt>
+  <dd>Ce qu&#x27;il faut atteindre, avec son seuil : au moins 80 kg. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 4 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>cahier des charges</dt>
+  <dd>La liste des exigences que la solution doit remplir. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 4 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>protocole</dt>
+  <dd>La suite précise des gestes pour mesurer, toujours de la même façon. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>conditions de mesure</dt>
+  <dd>Ce qui entoure un essai et peut changer son résultat. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 3, schéma du protocole : « la même charge transportée, le même revêtement sec, la même vitesse de départ »</small></dd>
+  <dt>énergie</dt>
+  <dd>Ce qui permet à un objet d&#x27;agir, par exemple de se mettre en mouvement. <small class="source">Source : Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10 : « Pour agir, un objet ou un système technique utilise de l’énergie, des informations » (même définition que dans le lexique de 5e_C3.1)</small></dd>
+  <dt>critère</dt>
+  <dd>Ce qui sert à juger : un critère de réussite dit à quoi on reconnaît un travail réussi. <small class="source">Source : Larousse en ligne, « critère », sens 1 — https://www.larousse.fr/dictionnaires/francais/crit%C3%A8re/20567 (même définition que dans le lexique de 4e_C1.1)</small></dd>
+  <dt>incidence</dt>
+  <dd>L&#x27;effet qu&#x27;une chose a sur une autre ; sa conséquence. <small class="source">Source : Larousse en ligne, « incidence », sens 1 — https://www.larousse.fr/dictionnaires/francais/incidence/42243 (même définition que dans le lexique de 3e_C1.1)</small></dd>
+  <dt>justifier</dt>
+  <dd>Donner la raison, preuve à l&#x27;appui. <small class="source">Source : même définition que dans le lexique de 4e_C1.1 ; Atelier des représentations « Le besoin » (4e), « Les mots de l&#x27;exercice » de « Le besoin évolue : de l&#x27;arrosoir au système connecté », repris dans l&#x27;activité 5</small></dd>
+  <dt>simulé</dt>
+  <dd>Fabriqué pour ressembler au vrai, sans être vrai : des données simulées ne sont pas des mesures. <small class="source">Source : Larousse en ligne, « simuler », sens 3 et « être simulé » (être imité) — https://www.larousse.fr/dictionnaires/francais/simuler/72825 (même définition que dans le lexique de 4e_C1.1)</small></dd>
+  <dt>mesurable</dt>
+  <dd>Qu&#x27;on peut mesurer, avec un nombre et une unité. <small class="source">Source : Larousse en ligne, « mesurable », sens 1 — https://www.larousse.fr/dictionnaires/francais/mesurable/50789 (même définition que dans le lexique de 4e_C1.1)</small></dd>
+  <dt>hypothèse</dt>
+  <dd>Une explication que tu proposes avant de savoir, et qu&#x27;il faudra vérifier. <small class="source">Source : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se (même définition que dans le lexique de 4e_C7.1)</small></dd>
+  <dt>problématique</dt>
+  <dd>La question à laquelle la séquence cherche à répondre. <small class="source">Source : même définition que dans le lexique de 4e_C1.1 ; Larousse en ligne, « problématique », nom : « Ensemble des questions […] posés par une situation » — https://www.larousse.fr/dictionnaires/francais/probl%C3%A9matique/64043</small></dd>
+  <dt>CRCN</dt>
+  <dd>Cadre de référence des compétences numériques : la liste des compétences numériques, celle qu&#x27;on retrouve dans Pix. <small class="source">Source : même définition que dans le lexique de 4e_C1.1 ; la séquence, légende des étiquettes : « le cadre des compétences numériques, celui qu&#x27;on retrouve dans Pix »</small></dd>
+  <dt>caractéristique</dt>
+  <dd>Ce qui décrit un modèle et que l&#x27;on peut comparer d&#x27;un modèle à l&#x27;autre : une capacité, une consommation, une durée, une résistance. Elle n&#x27;est utilisable que si elle porte une grandeur, une unité et un seuil. <small class="source">Source : la séquence, séance 1 : « Une caractéristique décrit un modèle et se compare d&#x27;un modèle à l&#x27;autre : une capacité, une consommation, une durée, une résistance. »</small></dd>
+  <dt>flotte</dt>
+  <dd>Un ensemble de véhicules qui appartiennent au même propriétaire et servent au même travail. Ici, tous les vélos en libre-service de la ville. <small class="source">Source : la séquence, situation de départ : « La ville de Hangzhou renouvelle sa flotte de vélos en libre-service. »</small></dd>
+  <dt>objet technique</dt>
+  <dd>Un objet fabriqué par l&#x27;être humain pour répondre à un besoin. <small class="source">Source : Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10 : « Un objet ou un système technique est un ensemble structuré d&#x27;éléments (composants ou sous-ensembles) qui interagissent entre eux et avec leur environnement pour rendre un service (répondre à un ou à plusieurs besoins) » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/college/cycle-4/17103-guide-daccompagnement-du-programme-de-technologie-c4-mai-2024.pdf ; TLFi (CNRTL), « objet » : « Chose solide, maniable, généralement fabriquée, […] et répond à une certaine destination »</small></dd>
+  <dt>système technique</dt>
+  <dd>Un ensemble d&#x27;éléments reliés entre eux, qui agissent ensemble et avec ce qui les entoure pour rendre un service. <small class="source">Source : Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10 : « Un objet ou un système technique est un ensemble structuré d&#x27;éléments (composants ou sous-ensembles) qui interagissent entre eux et avec leur environnement pour rendre un service (répondre à un ou à plusieurs besoins) » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/college/cycle-4/17103-guide-daccompagnement-du-programme-de-technologie-c4-mai-2024.pdf ; programme de technologie du cycle 4, BO n°9 du 29/02/2024, préambule : « La distinction entre objet et système techniques dépend du niveau d&#x27;observation et d&#x27;analyse de l&#x27;observateur »</small></dd>
+  <dt>comparer</dt>
+  <dd>Regarder deux choses côte à côte pour dire ce qu&#x27;elles ont de pareil et ce qu&#x27;elles ont de différent. <small class="source">Source : TLFi (CNRTL), « comparer », sens A (rapprocher pour faire voir les ressemblances et les différences) — https://www.cnrtl.fr/definition/comparer</small></dd>
+  <dt>identifier</dt>
+  <dd>Reconnaître une chose et dire son nom, ou dire à quelle famille elle appartient. <small class="source">Source : TLFi (CNRTL), « identifier », sens C (reconnaître à certains traits ; reconnaître comme appartenant à une catégorie) — https://www.cnrtl.fr/definition/identifier</small></dd>
+  <dt>décrire</dt>
+  <dd>Dire en détail comment est une chose : ce qu&#x27;on voit, ses parties, ce qu&#x27;elle fait. <small class="source">Source : TLFi (CNRTL), « décrire », sens B.1 (représenter en détail, par écrit ou oralement) — https://www.cnrtl.fr/definition/d%C3%A9crire</small></dd>
+  <dt>relever</dt>
+  <dd>Noter par écrit une valeur ou une information qu&#x27;on vient de lire ou de mesurer. <small class="source">Source : TLFi (CNRTL), « relever », sens C.2.b (noter par écrit ; noter le chiffre indiqué par un compteur) — https://www.cnrtl.fr/definition/relever</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 19 mots</span></h2>
+ <dl>
+  <dt>autonomie</dt>
+  <dd>Le temps pendant lequel un appareil fonctionne sans être rechargé : l&#x27;autonomie d&#x27;un drone se compte en minutes. <small class="source">Source : Larousse en ligne, « autonomie », sens 5 — https://www.larousse.fr/dictionnaires/francais/autonomie/6779 (même définition que dans le lexique de 4e_C1.1)</small></dd>
+  <dt>bête à cornes</dt>
+  <dd>Le nom courant du schéma qui exprime le besoin : deux cases en haut (à qui ? sur quoi ?), le produit au milieu, le but en bas. Sa grande courbe fait penser aux cornes d&#x27;un taureau. Ses quatre mots de référence : utilisateur, matière d&#x27;œuvre, produit, fonction. <small class="source">Source : même définition que dans le lexique de 4e_C1.1 ; Atelier des représentations « Le besoin » (4e), « Les mots de l&#x27;exercice » de « Le besoin évolue : de l&#x27;arrosoir au système connecté », repris dans l&#x27;activité 5</small></dd>
+  <dt>cycle de vie</dt>
+  <dd>Les étapes d&#x27;un objet, de l&#x27;extraction à la fin de vie. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>durée de vie</dt>
+  <dd>Le temps pendant lequel un objet reste en état de servir. Ici, elle se compte en années. <small class="source">Source : la séquence, séance 1 : « la durée de vie, en années, avec un seuil »</small></dd>
+  <dt>ellipse</dt>
+  <dd>Une forme ovale, comme un cercle un peu aplati. Dans la bête à cornes, les deux cases du haut et celle du produit, au centre, sont des ellipses ; dans le diagramme pieuvre, l&#x27;objet et chaque interacteur ont la leur. En anglais : ellipse. <small class="source">Source : même définition que dans le lexique de 5e_C2.1 ; TLFi (CNRTL), « ellipse », sens de géométrie : courbe plane fermée, en forme d&#x27;ovale ; le mot est celui des bêtes à cornes de l&#x27;atelier « Le besoin » et de l&#x27;activité 1 de la séquence</small></dd>
+  <dt>fabrication</dt>
+  <dd>La matière devient des pièces, puis un objet, dans une usine. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 2, activité 2 : « La fabrication se fait une fois, en usine » ; la synthèse élève du lot, partie 2 : « Les pièces et la batterie sont produites »</small></dd>
+  <dt>fin de vie</dt>
+  <dd>Le moment où l&#x27;objet ne sert plus : on le démonte, on le recycle ou on le jette. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 2, correction de l&#x27;activité 2 : « Un objet qu&#x27;on répare ne part pas à la poubelle »</small></dd>
+  <dt>fonction d&#x27;usage</dt>
+  <dd>Ce à quoi sert l&#x27;objet, pour la personne qui l&#x27;utilise. Elle s&#x27;écrit avec un verbe à l&#x27;infinitif. Dans la bête à cornes, c&#x27;est la réponse à « Dans quel but ? », écrite sans solution. En anglais : use function. <small class="source">Source : l&#x27;atelier des représentations « <abbr class="sigle" title="Function Analysis System Technique, le diagramme des fonctions techniques" tabindex="0">FAST</abbr> » (le mot « fonction d&#x27;usage ») et l&#x27;atelier « Le besoin » (« le but, écrit avec un verbe à l&#x27;infinitif et sans solution, est la fonction d&#x27;usage de l&#x27;objet ») (même définition que dans le lexique de 5e_C2.1)</small></dd>
+  <dt>fonction technique</dt>
+  <dd>Ce que l&#x27;objet doit faire, avec un verbe. En anglais : technical function. <small class="source">Source : même définition que dans le lexique de 4e_C7.1 ; la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>grandeur</dt>
+  <dd>Ce qu&#x27;on peut mesurer et écrire avec un nombre et une unité : une masse, une longueur, une durée, une force, une tension. <small class="source">Source : la séquence, séance 3 : « une masse, une longueur, une durée, une force, une tension » ; séance 1 : « une grandeur, une unité, un seuil »</small></dd>
+  <dt>matériau</dt>
+  <dd>Une matière choisie pour fabriquer une pièce, à cause de ses qualités : solide, légère, transparente… <small class="source">Source : même définition que dans le lexique de 4e_C4.1 ; la séquence, séance 1</small></dd>
+  <dt>matière d&#x27;œuvre</dt>
+  <dd>Le mot de référence de la case « Sur quoi agit-il ? » : ce sur quoi l&#x27;objet agit, une chose ou une personne. Ce n&#x27;est pas le matériau dont l&#x27;objet est fait. En anglais : object acted upon. <small class="source">Source : même définition que dans le lexique de 4e_C1.1 ; Atelier des représentations « Le besoin », exercices de mots de référence ; séance 5, la piqûre de rappel sur le système de détection des feux</small></dd>
+  <dt>méthode APTE</dt>
+  <dd>APTE veut dire APplication aux Techniques d&#x27;Entreprise : la méthode d&#x27;où viennent la bête à cornes et ses quatre mots de référence. En anglais : APTE method. <small class="source">Source : même définition que dans le lexique de 4e_C1.1 ; Atelier des représentations « Le besoin », exercices de mots de référence ; séance 5, la piqûre de rappel sur le système de détection des feux</small></dd>
+  <dt>rendre service</dt>
+  <dd>Aider quelqu&#x27;un, lui être utile. L&#x27;objet rend service à la personne qui s&#x27;en sert. En anglais : to serve, to help. <small class="source">Source : l&#x27;atelier des représentations « Le besoin » (5e), exercice 1, « Les mots de cet exercice » (même définition que dans le lexique de 5e_C2.1)</small></dd>
+  <dt>seuil</dt>
+  <dd>La valeur limite. « Au moins 3 » accepte 3. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 4 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>utilisateur</dt>
+  <dd>Le mot de référence de la case « À qui le produit rend-il service ? » de la bête à cornes : la personne à qui l&#x27;objet rend service, celle qui s&#x27;en sert. En anglais : user. <small class="source">Source : même définition que dans le lexique de 4e_C1.1 ; Atelier des représentations « Le besoin », exercices de mots de référence ; séance 5, la piqûre de rappel sur le système de détection des feux</small></dd>
+  <dt>utilisation</dt>
+  <dd>Tout le temps où l&#x27;objet sert. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 2, activité 2 : « L&#x27;utilisation, c&#x27;est quand le véhicule roule »</small></dd>
+  <dt>verbe à l&#x27;infinitif</dt>
+  <dd>La forme du verbe qu&#x27;on trouve dans le dictionnaire, sans conjugaison : résister, prendre, envoyer, être. <small class="source">Source : même définition que dans le lexique de 4e_C6.2 ; le vocabulaire de la séquence 5e_C4.1 du site, qui cite : la séquence 4e_C4.1 du site (liste « Les mots de cet exercice »)</small></dd>
+  <dt>vérifiable</dt>
+  <dd>Qu&#x27;on peut vérifier. <small class="source">Source : Larousse en ligne, « vérifiable » — https://www.larousse.fr/dictionnaires/francais/v%C3%A9rifiable/81535 (même définition que dans le lexique de 4e_C1.1)</small></dd>
+ </dl>
+</section>
+<section id="seance-s2">
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 2 mots</span></h2>
+ <dl>
+  <dt>CO₂</dt>
+  <dd>Le dioxyde de carbone (gaz carbonique) : un gaz sans couleur ni odeur, produit quand quelque chose brûle. <small class="source">Source : TLFi (CNRTL), « carbonique », A : « Gaz incolore et inodore, de formule CO2, […] produit notamment par les combustions » (même définition que dans le lexique de 4e_C1.1)</small></dd>
+  <dt>tableur</dt>
+  <dd>Logiciel qui sert à ranger des nombres dans un tableau et à faire des calculs avec eux. <small class="source">Source : Larousse en ligne, « tableur » — https://www.larousse.fr/dictionnaires/francais/tableur/76312 (même définition que dans le lexique de 4e_C1.1)</small></dd>
+ </dl>
+</section>
+<section id="seance-s3">
+ <h2>📚 Séance 3 — les mots de la séance <span class="compte">· 2 mots</span></h2>
+ <dl>
+  <dt>dynamomètre</dt>
+  <dd>L&#x27;appareil qui mesure une force, en newtons. Ici, il mesure l&#x27;effort qui fait céder un antivol. <small class="source">Source : la séquence, séance 3 : « un dynamomètre, en newtons » ; séance 4 : « un dynamomètre (un capteur de force) »</small></dd>
+  <dt>multimètre</dt>
+  <dd>Il mesure une tension, en volts. En anglais : multimeter. <small class="source">Source : même définition que dans le lexique de 4e_C8.1 ; la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s4">
+ <h2>📚 Séance 4 — les mots de la séance <span class="compte">· 4 mots</span></h2>
+ <dl>
+  <dt>CSV</dt>
+  <dd>Un format de fichier texte qui range un tableau en lignes, les cases étant séparées par un signe (ici le point-virgule). <small class="source">Source : même définition que dans le lexique de 4e_C1.1 ; la séquence, séance 2 (gestes du tableur : « garde Point-virgule coché comme séparateur ») ; IETF, RFC 4180, « Common Format and MIME Type for Comma-Separated Values (CSV) Files »</small></dd>
+  <dt>limite</dt>
+  <dd>Le cas où la solution choisie ne convient pas. <small class="source">Source : même définition que dans le lexique de 5e_C3.1 ; la séquence, séance 4, activité 5 : « Sa limite est ____ : elle ne convient pas si ____ »</small></dd>
+  <dt>traction</dt>
+  <dd>Tirer sur une pièce dans son axe. En anglais : tension. <small class="source">Source : même définition que dans le lexique de 5e_C8.2 ; la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>wattheure (Wh)</dt>
+  <dd>Une quantité d&#x27;énergie : la puissance multipliée par la durée. En anglais : watt-hour. <small class="source">Source : même définition que dans le lexique de 3e_C4.1 ; le vocabulaire de la séquence 3e_C7.4 du site</small></dd>
+ </dl>
+</section>
 <section>
  <h2>C3.1 <span class="compte">· 11 notions</span></h2>
  <dl>
@@ -1799,7 +1925,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </section>
 </main>
 <footer>
-  Chaque ligne provient d'une question de qcm_4e_C3.1-C3.3_hangzhou.html. Rien n'a été réécrit ici :
+  Les mots des séances viennent de vocabulaire_4e_C3.1.json : chacun porte sa source, et chacun
+  figure dans le texte de sa séance (ou de l'ouverture, pour les mots de base).
+  Les notions viennent mot pour mot des QCM (qcm_4e_C3.1-C3.3_hangzhou.html) : rien n'a été réécrit ici,
   ce lexique rassemble ce que les corrections disaient déjà, une par une.
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>
