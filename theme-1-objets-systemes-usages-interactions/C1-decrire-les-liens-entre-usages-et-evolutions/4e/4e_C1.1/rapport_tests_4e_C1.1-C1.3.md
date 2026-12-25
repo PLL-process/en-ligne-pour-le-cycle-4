@@ -170,3 +170,15 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 13 lignes) ; identifier (ouverture, 2 lignes) ; décrire (s1, 3 lignes) ; relever (ouverture, 3 lignes). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py` : 4 définition(s) circulaire(s) déjà dans ce vocabulaire avant la passe, les mêmes après (aucune ne vient des mots de consigne) ; contrôles de la page et bancs du lot.
+
+## 25/12/2026 — Définitions qui nommaient leur sigle : réécrites
+
+Réponse de Pascal du 25/12/2026 (« 3. Carte Blanche ») à la question des définitions circulaires du thème 1.
+Ici, la première phrase de la définition nommait le sigle ou le symbole du mot (« (symbole Mt) », « noté CO₂ », « (EFFIS : …) ») :
+le contrôle `controle_definition_circulaire.py` le compte comme « le mot dans sa définition ». La définition dit la même chose,
+en phrases plus courtes : le sens d'abord, le sigle ou le symbole dans la phrase suivante. Pour JRC/EFFIS, le sigle JRC est expliqué lui aussi.
+
+- **JRC/EFFIS** — avant : « Le service de la Commission européenne qui suit les feux de forêt en Europe (EFFIS : système européen d'information sur les feux de forêt). » — après : « Le service de la Commission européenne qui suit les feux de forêt en Europe. Le sigle EFFIS veut dire : système européen d'information sur les feux de forêt. Le sigle JRC désigne le Centre commun de recherche de la Commission. »
+- **mégatonne** — avant : « Un million de tonnes (symbole Mt). » — après : « Un million de tonnes. Son symbole : Mt. »
+
+- **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py` : 4 D1 avant, 2 après. Les 2 qui restent ont pour sujet le mot défini (« Une évolution technologique améliore… ») : ce n'est pas une définition circulaire, et leur texte est celui du QCM et de la page ; le contrôle sera corrigé dans un lot à part. `tests_generer_lexique.py` 34/34 ; la page de séquence ne change pas ; contrôles de la page et bancs du lot.
