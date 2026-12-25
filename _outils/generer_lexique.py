@@ -286,7 +286,12 @@ GABARIT = """<!DOCTYPE html>
   footer{{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}}
 {style_vocab}  @media print{{
     body{{background:#fff;color:#000;padding:0}}
-    section{{background:#fff;border:1px solid #666;break-inside:avoid}}
+    /* 25/12/2026 : une section se coupe d'une page à l'autre. « break-inside:avoid » ne pouvait pas être tenu par une
+       section plus longue que la place restante : le navigateur la renvoyait entière à la page suivante, et la première
+       page sortait presque vide (27 à 35 mots, mesuré sur 3e C8.1, 5e C1.1, 4e C7.6). Ce qui ne se coupe pas : un mot
+       et sa définition ; et un titre ne reste pas seul en bas de page. */
+    section{{background:#fff;border:1px solid #666;break-inside:auto}}
+    h2,dt{{break-after:avoid}} dd{{break-inside:avoid}}
     h1,h2,dt{{color:#000}} dd.vide{{color:#444}} nav,footer{{display:none}}
     /* — impression : fond blanc, couleurs conservées (décision de Pascal, 02/09/2026).
        Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
@@ -316,12 +321,7 @@ GABARIT = """<!DOCTYPE html>
 # elle élargissait la page à 543 px sur un téléphone de 390 (mesuré sur 3e_C1.1, 23/09/2026).
 STYLE_VOCAB = ("  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;"
                "overflow-wrap:anywhere}\n")
-#: À l'impression, une section de mots est souvent plus longue qu'une page. « break-inside:avoid » (la règle des sections,
-#: plus haut) ne pouvait donc pas être tenue : le navigateur renvoyait toute la section à la page suivante, et la première
-#: page sortait presque vide (35 mots, mesuré le 25/12/2026 sur 3e C8.1, 5e C8.1 et 5e C1.1). La section se coupe ; ce qui
-#: ne se coupe pas, c'est un mot et sa définition, et un titre ne reste pas seul en bas de page.
-STYLE_VOCAB_IMPR = ("    small.source{color:#444}\n"
-                    "    section{break-inside:auto} h2,dt{break-after:avoid} dd{break-inside:avoid}\n")
+STYLE_VOCAB_IMPR = "    small.source{color:#444}\n"
 SOUS_TITRE = "{compte} notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot"
 PIED = ("  Chaque ligne provient d'une question de {sources}. Rien n'a été réécrit ici :\n"
         "  ce lexique rassemble ce que les corrections disaient déjà, une par une.")
