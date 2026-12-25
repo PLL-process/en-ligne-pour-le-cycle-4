@@ -1,10 +1,10 @@
 # Rapport de tests — atelier « La carte mentale »
 
-Écrit le 2026-10-24 par `_generation/gouvernance.py`, **à partir des exécutions faites à l'instant** : rien n'y est déclaré qui n'ait tourné (règle d'or n°299 : un contrôle qui n'a rien vérifié est en panne).
+Écrit le 2026-12-25 par `_generation/gouvernance.py`, **à partir des exécutions faites à l'instant** : rien n'y est déclaré qui n'ait tourné (règle d'or n°299 : un contrôle qui n'a rien vérifié est en panne).
 
 ## Banc de l'atelier (`banc_ateliers.py carte_mentale`, Chromium, 390 px)
 
-Code de sortie : **0** — 43 / 43 tests passés
+Code de sortie : **0** — 55 / 55 tests passés
 
 - ✔ carte-mentale 5e : aucune erreur JavaScript au chargement
 - ✔ carte-mentale 5e : aucun défilement horizontal à 390 px
@@ -26,6 +26,17 @@ Code de sortie : **0** — 43 / 43 tests passés
 - ✔ carte-mentale 4e : la sauvegarde locale du premier exercice existe
 - ✔ carte-mentale 4e : le premier exercice est noté réussi après rechargement
 - ✔ carte-mentale 4e : aucune erreur JavaScript pendant le parcours
+- ✔ carte-mentale 4e · Bonus, défi 1 (la carte se dessine) (1280 px) : un champ nommé pour chaque case de la carte (5), et la carte vide attend
+- ✔ carte-mentale 4e · Bonus, défi 1 (la carte se dessine) (1280 px) : ce que l'élève écrit se dessine dans la carte, case par case, à mesure
+- ✔ carte-mentale 4e · Bonus, défi 1 (la carte se dessine) (1280 px) : après rechargement, chaque réponse revient, et la carte se redessine
+- ✔ carte-mentale 4e · Bonus, défi 1 (la carte se dessine) : à l'impression, la consigne « sur ta feuille » et la carte (avec ce qui est écrit), sans les champs
+- ✔ carte-mentale 4e · Bonus, défi 1 (la carte se dessine) (1280 px) : aucune erreur JavaScript
+- ✔ carte-mentale 4e · Bonus, défi 1 (la carte se dessine) (390 px) : un champ nommé pour chaque case de la carte (5), et la carte vide attend
+- ✔ carte-mentale 4e · Bonus, défi 1 (la carte se dessine) (390 px) : ce que l'élève écrit se dessine dans la carte, case par case, à mesure
+- ✔ carte-mentale 4e · Bonus, défi 1 (la carte se dessine) (390 px) : la carte entière tient à l'écran, sans défiler, et la page ne défile pas de côté
+- ✔ carte-mentale 4e · Bonus, défi 1 (la carte se dessine) (390 px) : après rechargement, chaque réponse revient, et la carte se redessine
+- ✔ carte-mentale 4e · Bonus, défi 1 (la carte se dessine) (390 px) : aucune erreur JavaScript
+- ✔ carte-mentale 4e · Bonus, défi 1 (la carte se dessine) : sans JavaScript, le Bonus se lit (onglets dépliés), la consigne dit « sur ta feuille », la carte et la correction restent
 - ✔ carte-mentale 3e : aucune erreur JavaScript au chargement
 - ✔ carte-mentale 3e : aucun défilement horizontal à 390 px
 - ✔ carte-mentale 3e : un onglet par exercice, plus la clôture (3)
@@ -41,6 +52,7 @@ Code de sortie : **0** — 43 / 43 tests passés
 - ✔ carte-mentale QCM : 30 questions
 - ✔ carte-mentale QCM (1280 px) : aucune erreur JavaScript
 - ✔ carte-mentale QCM (1280 px) : aucun défilement horizontal
+- ✔ carte-mentale QCM : la régénération le reproduit à l'octet
 - ✔ carte-mentale synthèse élève (390 px) : aucune erreur JavaScript
 - ✔ carte-mentale synthèse élève (390 px) : aucun défilement horizontal
 - ✔ carte-mentale synthèse élève (1280 px) : aucune erreur JavaScript

@@ -1,10 +1,10 @@
 # Rapport de tests — atelier « Des fonctions aux solutions techniques »
 
-Écrit le 2026-10-24 par `_generation/gouvernance.py`, **à partir des exécutions faites à l'instant** : rien n'y est déclaré qui n'ait tourné (règle d'or n°299 : un contrôle qui n'a rien vérifié est en panne).
+Écrit le 2026-12-25 par `_generation/gouvernance.py`, **à partir des exécutions faites à l'instant** : rien n'y est déclaré qui n'ait tourné (règle d'or n°299 : un contrôle qui n'a rien vérifié est en panne).
 
 ## Banc de l'atelier (`banc_ateliers.py fast`, Chromium, 390 px)
 
-Code de sortie : **0** — 45 / 45 tests passés
+Code de sortie : **0** — 69 / 69 tests passés
 
 - ✔ fast 5e : aucune erreur JavaScript au chargement
 - ✔ fast 5e : aucun défilement horizontal à 390 px
@@ -38,11 +38,35 @@ Code de sortie : **0** — 45 / 45 tests passés
 - ✔ fast 3e : la sauvegarde locale du premier exercice existe
 - ✔ fast 3e : le premier exercice est noté réussi après rechargement
 - ✔ fast 3e : aucune erreur JavaScript pendant le parcours
+- ✔ fast 3e · e7 (tableau à menus) : un menu par case à remplir (9), et pas plus
+- ✔ fast 3e · e7 (tableau à menus) : chaque menu a un nom lisible « ligne — colonne » et commence vide
+- ✔ fast 3e · e7 (tableau à menus) : les cases données restent du texte (7)
+- ✔ fast 3e · e7 (tableau à menus) : faux partout, chaque case dit « ✘ à revoir » et son retour écrit, dans la case
+- ✔ fast 3e · e7 (tableau à menus) : faux partout, le retour général demande de reprendre
+- ✔ fast 3e · e7 (tableau à menus) : juste partout, chaque case est marquée « ✔ juste », sans retour d'erreur
+- ✔ fast 3e · e7 (tableau à menus) : après rechargement, chaque menu retrouve son choix, écrit en entier dans la case
+- ✔ fast 3e · e7 (tableau à menus) : au clavier, Tab passe d'une case à la suivante
+- ✔ fast 3e · e7 (tableau à menus) : au clavier, Entrée ouvre la case, Tab mène à une étiquette, Entrée la pose ; la case l'écrit et garde le focus, contour visible
+- ✔ fast 3e · e7 (tableau à menus) : à l'impression, la fiche sort vierge — ni menu, ni case à toucher, ni réserve ; la place d'écrire dans chaque case ; la liste des étiquettes sous le tableau
+- ✔ fast 3e · e7 (tableau à menus) : un retour écrit pour chaque option fausse de chaque menu (18 / 18)
+- ✔ fast 3e · e7 (tableau à menus) : chaque option fausse, choisie puis vérifiée, écrit son propre retour sous sa case (18 essais)
+- ✔ fast 3e · e7 (tableau à menus) : aucun mot coupé au milieu, chaque menu passant par toutes ses options, puis les retours
+- ✔ fast 3e · e7 (tableau à menus) : le tableau tient dans son cadre, et ses colonnes ne bougent ni quand on choisit ni quand on vérifie
+- ✔ fast 3e · e7 (tableau à menus) : aucune erreur JavaScript
+- ✔ fast 3e · e7 (tableau à menus) (720 px) : aucun mot coupé au milieu, chaque menu passant par toutes ses options, puis les retours
+- ✔ fast 3e · e7 (tableau à menus) (720 px) : le tableau tient dans son cadre — en cartes s'il ne tiendrait pas sans couper un mot
+- ✔ fast 3e · e7 (tableau à menus) (720 px) : aucune erreur JavaScript
+- ✔ fast 3e · e7 (tableau à menus) (390 px) : aucun défilement horizontal de la page
+- ✔ fast 3e · e7 (tableau à menus) (390 px) : chaque ligne devient une carte, rien ne déborde du cadre
+- ✔ fast 3e · e7 (tableau à menus) (390 px) : chaque case de carte porte le nom de sa colonne
+- ✔ fast 3e · e7 (tableau à menus) (390 px) : aucun mot coupé au milieu, chaque menu passant par toutes ses options, puis les retours
+- ✔ fast 3e · e7 (tableau à menus) (390 px) : aucune erreur JavaScript
 - ✔ fast QCM (390 px) : aucune erreur JavaScript
 - ✔ fast QCM (390 px) : aucun défilement horizontal
 - ✔ fast QCM : 30 questions
 - ✔ fast QCM (1280 px) : aucune erreur JavaScript
 - ✔ fast QCM (1280 px) : aucun défilement horizontal
+- ✔ fast QCM : la régénération le reproduit à l'octet
 - ✔ fast synthèse élève (390 px) : aucune erreur JavaScript
 - ✔ fast synthèse élève (390 px) : aucun défilement horizontal
 - ✔ fast synthèse élève (1280 px) : aucune erreur JavaScript
