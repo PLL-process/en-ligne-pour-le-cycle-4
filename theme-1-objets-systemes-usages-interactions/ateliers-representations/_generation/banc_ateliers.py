@@ -25,6 +25,7 @@ correctifs du site de retard, qu'une régénération aurait effacés).
 Code de sortie : 0 tout passe · 1 au moins un échec · 2 rien n'a été vérifié (règle d'or n°299).
 """
 import importlib
+from geste_menu import choisir, remplace, clavier_cases, papier_vierge   # le menu, ou la case et son étiquette (reserve_choix.js)
 import json
 import pathlib
 import re
@@ -86,12 +87,15 @@ def remplir(pg, uid, d, exs):
                 r = sel + 'input[name="%s"][value="%s"]' % (s["name"], rep)
                 if pg.locator(r).is_visible():
                     pg.check(r)
-                else:   # n°386 : la case est dans le schéma — l'élève touche l'étiquette, puis la case
+                else:   # n°386 : la case est dans le schéma. Depuis le 22/12/2026 les propositions restent
+                    # repliées tant qu'aucune case n'est ouverte : l'élève touche la case, PUIS son étiquette.
                     cible = pg.get_attribute(r, "data-miroir")
-                    lab = pg.locator(sel + ".sac-lab").filter(has_text=rep)
-                    if cible and lab.count():
-                        lab.first.click()
-                        pg.click(sel + '.sac-case[data-case="%s"]' % cible)
+                    case = pg.locator(sel + '.sac-case[data-case="%s"]' % cible) if cible else None
+                    if case is not None and case.count():
+                        case.first.click()
+                        lab = pg.locator(sel + ".sac-lab").filter(has_text=rep)
+                        exact = [i for i in range(lab.count()) if lab.nth(i).get_attribute("data-v") == rep]
+                        (lab.nth(exact[0]) if exact else lab.first).click()
                     else:
                         pg.evaluate("([s, c, v]) => { const r = document.querySelector(s).closest('.sac')._sac; r.poser(r.parId(c), v); r.rendre(); }",
                                     [r, cible, rep])
@@ -105,7 +109,7 @@ def remplir(pg, uid, d, exs):
                 rate.append(w["name"])
         elif ty in ("tableau", "menus"):
             for c in w["cases"]:
-                pg.select_option(sel + 'select[name="%s"]' % c["name"], value=c["bonne"])
+                choisir(pg, sel + 'select[name="%s"]' % c["name"], c["bonne"])
         elif ty == "croquis":
             pg.fill("#%s_desc" % w["name"], "Au centre de mon croquis, on voit l'objet en entier ; les légendes nomment chaque "
                                               "partie, et une flèche rouge montre le geste demandé.")
@@ -266,7 +270,7 @@ def tableaux(b, at, niv):
             # ── vérification fausse : chaque case reçoit une mauvaise option
             for c in cases:
                 opts = pg.eval_on_selector_all('#%s select[name="%s"] option' % (uid, c["name"]), "l => l.map(o => o.value).filter(Boolean)")
-                pg.select_option('#%s select[name="%s"]' % (uid, c["name"]), value=next(o for o in opts if o != c["bonne"]))
+                choisir(pg, '#%s select[name="%s"]' % (uid, c["name"]), next(o for o in opts if o != c["bonne"]))
             pg.click("#%s button.verifier" % uid)
             pg.wait_for_timeout(80)
             etat = pg.evaluate("""s => [...document.querySelectorAll(s + ' select')].map(x => {
@@ -278,7 +282,7 @@ def tableaux(b, at, niv):
             t(nom + " : faux partout, le retour général demande de reprendre", "🔴" in pg.inner_text("#%s .retour" % uid))
             # ── juste
             for c in cases:
-                pg.select_option('#%s select[name="%s"]' % (uid, c["name"]), value=c["bonne"])
+                choisir(pg, '#%s select[name="%s"]' % (uid, c["name"]), c["bonne"])
             pg.click("#%s button.verifier" % uid)
             pg.wait_for_timeout(80)
             justes = pg.evaluate("s => [...document.querySelectorAll(s + ' td.case-menu')].every(td => td.classList.contains('juste') "
@@ -300,39 +304,53 @@ def tableaux(b, at, niv):
               all(v == bonnes[n] and vu for n, v, vu in revenus), [x for x in revenus if x[1] != bonnes[x[0]] or not x[2]][:2])
             # ── clavier : Tab mène au menu suivant, la flèche change le choix, le cadre montre le focus
             premier, second = cases[0]["name"], cases[1]["name"]
-            pg.focus('#%s select[name="%s"]' % (uid, premier))
-            pg.keyboard.press("Tab")
-            focus = pg.evaluate("() => document.activeElement && document.activeElement.name")
-            t(nom + " : au clavier, Tab passe d'un menu au suivant", focus == second, focus)
-            avant = pg.input_value('#%s select[name="%s"]' % (uid, second))
-            pg.keyboard.press("ArrowDown" if pg.evaluate("n => document.getElementsByName(n)[0].selectedIndex", second) <
-                              pg.evaluate("n => document.getElementsByName(n)[0].options.length - 1", second) else "ArrowUp")
-            pg.wait_for_timeout(60)
-            apres = pg.input_value('#%s select[name="%s"]' % (uid, second))
-            vu = pg.evaluate("n => { const x = document.getElementsByName(n)[0]; return x.parentNode.querySelector('.menu-vu').textContent "
-                             "=== (x.value ? x.options[x.selectedIndex].text : ''); }", second)
-            contour = pg.evaluate("n => getComputedStyle(document.getElementsByName(n)[0].parentNode).outlineStyle", second)
-            t(nom + " : au clavier, la flèche change le choix, la case l'écrit, et le cadre montre le focus",
-              avant != apres and vu and contour not in ("none", ""), (avant, apres, vu, contour))
-            # ── impression : le choix s'imprime ; sans réponse, une ligne vide
-            pg.select_option('#%s select[name="%s"]' % (uid, second), value="")
-            pg.evaluate("""n => { const x = document.getElementsByName(n)[0], c = document.createElement('span');
-                c.className = 'pp-papier pp-choix'; c.innerHTML = '<span class="pp-case">F0</span> <span class="pp-case">F1</span>';
-                x.insertAdjacentElement('afterend', c); }""", premier)
-            pg.emulate_media(media="print")
-            pp = pg.evaluate("n => getComputedStyle(document.getElementsByName(n)[0].parentNode.querySelector('.pp-choix')).display", premier)
-            imp = pg.evaluate("""([s, n1, n2]) => {
-                const a = document.getElementsByName(n1)[0], b = document.getElementsByName(n2)[0];
-                const va = a.parentNode.querySelector('.menu-vu'), vb = b.parentNode.querySelector('.menu-vu');
-                const cs = getComputedStyle(vb);
-                return [getComputedStyle(a).display, va.textContent === a.options[a.selectedIndex].text && va.getBoundingClientRect().height > 0,
-                        vb.textContent === '' && parseFloat(cs.borderBottomWidth) > 0 && vb.getBoundingClientRect().width > 40,
-                        getComputedStyle(va, '::before').content]; }""", [sel, premier, second])
-            pg.emulate_media(media="screen")
-            t(nom + " : à l'impression, le menu disparaît, le choix s'imprime en texte, une case vide donne une ligne à remplir",
-              imp[0] == "none" and imp[1] and imp[2], imp)
-            t(nom + " : à l'impression, la liste des options que la fiche papier pose sous un menu (.pp-choix) ne s'imprime pas",
-              pp == "none", pp)
+            etiquettes = remplace(pg, '#%s select[name="%s"]' % (uid, premier))     # le tableau se remplit par étiquettes
+            if etiquettes:
+                tab, change, ecrit, contour = clavier_cases(pg, '#%s select[name="%s"]' % (uid, premier), '#%s select[name="%s"]' % (uid, second))
+                t(nom + " : au clavier, Tab passe d'une case à la suivante", tab)
+                t(nom + " : au clavier, Entrée ouvre la case, Tab mène à une étiquette, Entrée la pose ; la case l'écrit et garde le focus, contour visible",
+                  change and ecrit and contour not in ("none", ""), (change, ecrit, contour))
+                choisir(pg, '#%s select[name="%s"]' % (uid, premier), cases[0]["bonne"])
+                choisir(pg, '#%s select[name="%s"]' % (uid, second), "")
+                pg.emulate_media(media="print")
+                bon, detail = papier_vierge(pg, premier, second)
+                pg.emulate_media(media="screen")
+                t(nom + " : à l'impression, la fiche sort vierge — ni menu, ni case à toucher, ni réserve ; la place d'écrire dans chaque case ; "
+                        "la liste des étiquettes sous le tableau", bon, detail)
+            pg.focus('#%s select[name="%s"]' % (uid, premier)) if not etiquettes else None
+            if not etiquettes:
+                pg.keyboard.press("Tab")
+                focus = pg.evaluate("() => document.activeElement && document.activeElement.name")
+                t(nom + " : au clavier, Tab passe d'un menu au suivant", focus == second, focus)
+                avant = pg.input_value('#%s select[name="%s"]' % (uid, second))
+                pg.keyboard.press("ArrowDown" if pg.evaluate("n => document.getElementsByName(n)[0].selectedIndex", second) <
+                                  pg.evaluate("n => document.getElementsByName(n)[0].options.length - 1", second) else "ArrowUp")
+                pg.wait_for_timeout(60)
+                apres = pg.input_value('#%s select[name="%s"]' % (uid, second))
+                vu = pg.evaluate("n => { const x = document.getElementsByName(n)[0]; return x.parentNode.querySelector('.menu-vu').textContent "
+                                 "=== (x.value ? x.options[x.selectedIndex].text : ''); }", second)
+                contour = pg.evaluate("n => getComputedStyle(document.getElementsByName(n)[0].parentNode).outlineStyle", second)
+                t(nom + " : au clavier, la flèche change le choix, la case l'écrit, et le cadre montre le focus",
+                  avant != apres and vu and contour not in ("none", ""), (avant, apres, vu, contour))
+                # ── impression : le choix s'imprime ; sans réponse, une ligne vide
+                choisir(pg, '#%s select[name="%s"]' % (uid, second), "")
+                pg.evaluate("""n => { const x = document.getElementsByName(n)[0], c = document.createElement('span');
+                    c.className = 'pp-papier pp-choix'; c.innerHTML = '<span class="pp-case">F0</span> <span class="pp-case">F1</span>';
+                    x.insertAdjacentElement('afterend', c); }""", premier)
+                pg.emulate_media(media="print")
+                pp = pg.evaluate("n => getComputedStyle(document.getElementsByName(n)[0].parentNode.querySelector('.pp-choix')).display", premier)
+                imp = pg.evaluate("""([s, n1, n2]) => {
+                    const a = document.getElementsByName(n1)[0], b = document.getElementsByName(n2)[0];
+                    const va = a.parentNode.querySelector('.menu-vu'), vb = b.parentNode.querySelector('.menu-vu');
+                    const cs = getComputedStyle(vb);
+                    return [getComputedStyle(a).display, va.textContent === a.options[a.selectedIndex].text && va.getBoundingClientRect().height > 0,
+                            vb.textContent === '' && parseFloat(cs.borderBottomWidth) > 0 && vb.getBoundingClientRect().width > 40,
+                            getComputedStyle(va, '::before').content]; }""", [sel, premier, second])
+                pg.emulate_media(media="screen")
+                t(nom + " : à l'impression, le menu disparaît, le choix s'imprime en texte, une case vide donne une ligne à remplir",
+                  imp[0] == "none" and imp[1] and imp[2], imp)
+                t(nom + " : à l'impression, la liste des options que la fiche papier pose sous un menu (.pp-choix) ne s'imprime pas",
+                  pp == "none", pp)
             pg.evaluate("() => document.querySelectorAll('.pp-choix').forEach(x => x.remove())")
             if (at.SLUG, niv, e["id"]) in RETOURS_PAR_OPTION:
                 manque, total = [], 0
@@ -449,10 +467,12 @@ JS_REF = """id => { const s = document.getElementById(id); if (!s) return null; 
   return {mots: [...s.querySelectorAll('text')].map(t => t.textContent).join(' '), vb: s.getAttribute('viewBox'),
           titre: f ? f.querySelector('figcaption').textContent : '',
           ell: [...s.querySelectorAll('ellipse')].map(e => ['cx','cy','rx','ry'].map(a => e.getAttribute(a)).join(','))}; }"""
-#: chaque case d'un widget « menus » : son menu est-il dans sa forme (les quatre coins), en unités du dessin ?
+#: chaque case d'un widget « menus » : son menu — ou, depuis le 21/12/2026, la case à toucher qui le remplace à
+#: l'écran (reserve_choix.js) — est-il dans sa forme (les quatre coins), en unités du dessin ?
 JS_MENUS_DANS = """([uid, F]) => { const b = document.getElementById(uid), svg = b.querySelector('.ms-dessin svg').getBoundingClientRect(),
   k = svg.width / 960;
-  return [...b.querySelectorAll('.ms-case')].map(c => { const r = c.querySelector('select').getBoundingClientRect(),
+  return [...b.querySelectorAll('.ms-case')].map(c => { const m = c.querySelector('select'),
+    r = (m.offsetParent === null && c.querySelector('.re-cible') || m).getBoundingClientRect(),   // le menu, ou la case qui le remplace à l'écran
     f = F[c.dataset.pour.split('__')[1]];
     const P = [[r.left, r.top], [r.right, r.top], [r.left, r.bottom], [r.right, r.bottom]].map(([x, y]) => [50 + (x - svg.left) / k, 150 + (y - svg.top) / k]);
     return getComputedStyle(c).position === 'absolute' && (f[0] === 'e' ? P.every(([x, y]) => ((x - f[1]) / f[3]) ** 2 + ((y - f[2]) / f[4]) ** 2 <= 1)
@@ -483,7 +503,7 @@ def exo_menus(b, chemin, uid, w_def, nom):
     for c in w_def["cases"]:
         sel = "#%s select[name=\"%s\"]" % (uid, c["name"])
         for v in pg.eval_on_selector_all(sel + " option", "l => l.map(o => o.value).filter(Boolean)"):
-            pg.select_option(sel, v)
+            choisir(pg, sel, v)
             pg.click("#%s button.verifier" % uid)
             vu = pg.inner_text('#%s .retour-case[data-pour="%s"]' % (uid, c["name"]))
             attendu = c["ok"] if v == c["bonne"] else c["retours"][v]
@@ -491,7 +511,7 @@ def exo_menus(b, chemin, uid, w_def, nom):
             if attendu[:50] not in vu or (vu.startswith("✔") != (v == c["bonne"])):
                 bons = False
                 print("   ", nom, c["name"], v, "→", vu[:70])
-        pg.select_option(sel, c["bonne"])
+        choisir(pg, sel, c["bonne"])
     t(nom + " : chaque mot faux a son retour, propre à sa case (%d retours), et chaque bon mot le sien" % n, bons and n == 6 * len(w_def["cases"]))
     pg.click("#%s button.verifier" % uid)
     mir = pg.evaluate("uid => [...document.querySelectorAll('#' + uid + ' .ms-dessin svg text[data-car]')]"

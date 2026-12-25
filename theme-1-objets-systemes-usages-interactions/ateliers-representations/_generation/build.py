@@ -61,12 +61,12 @@ import reserve_choix
 def avec_schema(contenu):
     """Le moteur du schéma à compléter (n°386), une fois, dans une page qui en porte un ; retiré d'une page qui n'en
     porte plus."""
-    contenu = reserve_choix.poser(contenu)
     if 'class="sac"' in contenu:
-        return SCHEMA.poser(contenu)
-    for b in SCHEMA.blocs_de(contenu):
-        contenu = contenu.replace(b + "\n", "").replace(b, "")
-    return contenu
+        contenu = SCHEMA.poser(contenu)
+    else:
+        for b in SCHEMA.blocs_de(contenu):
+            contenu = contenu.replace(b + "\n", "").replace(b, "")
+    return reserve_choix.poser(contenu)      # après le schéma : l'ordre des pages publiées
 # la synthèse élève de chaque atelier le porte aussi, une partie par écran (26/11/2026, Pascal : « tout doit être en
 # mode mission » ; du 25 au 26/11, c'était le « mode lecture »)
 
@@ -163,12 +163,30 @@ def preparer(at):
         N["avant"] = [(t, code, resoudre(l, at, niv, depuis), lib) for (t, code, l, lib) in N["avant"]]
 
 
+# Les contre-épreuves du thème 1 (`_transfert/`, 20/12/2026) : un exercice de décision posé dans 21 pages d'atelier et
+# de cahier par `_transfert/poser.py`, APRÈS la régénération. Tant que l'assemblage ne le posait pas, il refusait
+# d'écrire ces 21 pages (elles auraient perdu le bloc « transfert t1 » — 25/12/2026). Il le pose maintenant lui-même,
+# avec la fonction de cet outil, à la même place et en dernier : une régénération le garde.
+_spec_tr = _iu_lis.spec_from_file_location("transfert_poser", moteur.THEME1 / "_transfert" / "poser.py")
+TRANSFERT = _iu_lis.module_from_spec(_spec_tr); _spec_tr.loader.exec_module(TRANSFERT)
+if str(moteur.THEME1 / "_transfert") not in sys.path:
+    sys.path.append(str(moteur.THEME1 / "_transfert"))     # son module `voix` (identifiants des lectures)
+
+
+def avec_transfert(chemin, contenu):
+    try:
+        nom = pathlib.Path(chemin).resolve().relative_to(moteur.THEME1.resolve()).as_posix()
+    except ValueError:
+        return contenu
+    cas = TRANSFERT.CAS.get(nom)
+    return TRANSFERT.poser_texte(nom, cas, contenu) if cas else contenu
+
+
 def ecrire(chemin, contenu, mission=False, epingler=False):
     if chemin.suffix == ".html":
         # chaque sigle s'explique : QCM en clair, les autres en infobulle (n°44, décision de Pascal du 22/11/2026) ;
         # posé ici, une régénération ne l'efface pas (n°283)
         contenu = infobuller(contenu)
-        contenu = avec_schema(contenu)
         contenu = LIGNE.intituler_codes.poser_texte(contenu)   # chaque code dit sa compétence (17/11/2026)
         contenu = LIGNE.INFOBULLE.poser(contenu)               # et l'ouvre au doigt comme à la souris (n°388)
         if mission:          # les pages d'atelier, les cahiers (25/11/2026), les synthèses élève (26/11/2026)
@@ -177,7 +195,12 @@ def ecrire(chemin, contenu, mission=False, epingler=False):
         if epingler:         # n°375 (28/11/2026) : un panneau incruste son exercice comme la séquence, sans épinglé du
             contenu = EPINGLE.poser(contenu)   # moteur ; il reçoit celui des séquences (_outils/epingle_contexte/)
         contenu, _ = VOIX.poser(contenu, str(chemin))   # n°379 : chaque consigne s'écoute, si ses fichiers audio sont là
+        # Le schéma à compléter, puis les étiquettes, leur aide et la vérification des cases : à la fin de l'en-tête,
+        # après la voix — là où ces outils les ont posés sur les pages publiées (ils gardent un bloc « à sa place »).
+        # Posés plus tôt, l'assemblage les remontait de 1 700 lignes dans 19 pages (25/12/2026).
+        contenu = avec_schema(contenu)
         contenu = HORS_LIGNE.poser(contenu, HORS_LIGNE.racine_de(chemin))   # le site se garde (n°384), en dernier
+        contenu = avec_transfert(chemin, contenu)   # la contre-épreuve du thème 1, posée après tout le reste
     chemin.parent.mkdir(parents=True, exist_ok=True)
     ancien = chemin.read_text(encoding="utf-8") if chemin.exists() else None
     if ancien != contenu:

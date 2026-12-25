@@ -1,10 +1,10 @@
 # Rapport de tests — atelier « Le croquis »
 
-Écrit le 2026-10-24 par `_generation/gouvernance.py`, **à partir des exécutions faites à l'instant** : rien n'y est déclaré qui n'ait tourné (règle d'or n°299 : un contrôle qui n'a rien vérifié est en panne).
+Écrit le 2026-12-25 par `_generation/gouvernance.py`, **à partir des exécutions faites à l'instant** : rien n'y est déclaré qui n'ait tourné (règle d'or n°299 : un contrôle qui n'a rien vérifié est en panne).
 
 ## Banc de l'atelier (`banc_ateliers.py croquis`, Chromium, 390 px)
 
-Code de sortie : **0** — 37 / 37 tests passés
+Code de sortie : **0** — 38 / 38 tests passés
 
 - ✔ croquis 4e : aucune erreur JavaScript au chargement
 - ✔ croquis 4e : aucun défilement horizontal à 390 px
@@ -35,6 +35,7 @@ Code de sortie : **0** — 37 / 37 tests passés
 - ✔ croquis QCM : 30 questions
 - ✔ croquis QCM (1280 px) : aucune erreur JavaScript
 - ✔ croquis QCM (1280 px) : aucun défilement horizontal
+- ✔ croquis QCM : la régénération le reproduit à l'octet
 - ✔ croquis synthèse élève (390 px) : aucune erreur JavaScript
 - ✔ croquis synthèse élève (390 px) : aucun défilement horizontal
 - ✔ croquis synthèse élève (1280 px) : aucune erreur JavaScript

@@ -2463,14 +2463,29 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
 @media print{
   [data-reserve-cdc] .re-cdc-plus{display:block}
   [data-reserve-cdc] .re-cdc-plus>.re-reserve{display:none!important}
+  /* 25/12/2026 : la fiche sort vierge pour le travail écrit. Le choix ne s'imprime pas ; son retour (« ✘ C'est une
+     solution, pas une fonction… ») et sa coche ne s'impriment donc pas non plus : seuls, ils soufflaient la réponse. */
+  [data-reserve-cdc] .re-cdc-plus .retour-case,[data-reserve-cdc] .re-cdc-plus td.case-menu .encoche{display:none!important}
+  [data-reserve-cdc] .re-cdc-plus td.case-menu .menu-case{border-color:#999!important}
 }
 
 /* Le menu natif réservait une colonne et un chevron. Le bouton qui le remplace
    doit prendre toute la case, pas se ranger dans l'ancienne colonne du chevron. */
 @media screen{
-  [data-reserve-cdc] .re-cdc-plus .menu-case.re-active{grid-template-columns:minmax(0,1fr)}
-  [data-reserve-cdc] .re-cdc-plus .menu-case.re-active .menu-mesure{display:none!important}
-  [data-reserve-cdc] .re-cdc-plus .menu-case.re-active>.re-cible{grid-column:1/-1;grid-row:1;display:block;width:100%;min-width:0;white-space:normal;word-break:normal;overflow-wrap:break-word;hyphens:auto}
+  /* 25/12/2026 : la colonne garde la place de son plus long mot. « .menu-mesure » (les plus longs mots des options, un par
+     ligne, cachés, hauteur nulle — kit.css) reste dans la case, sous le bouton : éteinte, la colonne « Flexibilité » de
+     la pieuvre de 4e tombait à 99 px et « négociable » se coupait au milieu. */
+  /* « .tableau-menus.menus-js.re-cdc-plus » : dans une séquence, la feuille du rappel incrusté arrive après ce bloc, à
+     poids égal (« .atelier-incruste .tableau-menus.menus-js .menu-case ») ; sans ce poids en plus, ses deux colonnes
+     revenaient, et la mesure, à cheval sur les deux, ne retenait plus rien. Une seule colonne, rien à cheval. */
+  [data-reserve-cdc] .tableau-menus.menus-js.re-cdc-plus .menu-case.re-active{grid-template-columns:minmax(min-content,1fr);column-gap:0}
+  /* mêmes marges, même graisse et même taille que le bouton : sinon le plus long mot, écrit dans le bouton, est plus
+     large que sa mesure, et la colonne bouge quand l'élève choisit */
+  [data-reserve-cdc] .tableau-menus.menus-js.re-cdc-plus .menu-case.re-active .menu-mesure{grid-column:1;grid-row:1;box-sizing:border-box;padding:0 .65rem;border:0 solid transparent;border-width:0 1px;font-size:15px;font-weight:600;line-height:1.3}
+  [data-reserve-cdc] .tableau-menus.menus-js.re-cdc-plus .menu-case.re-active>.re-cible{grid-column:1;grid-row:1;display:block;width:100%;min-width:0;white-space:normal;word-break:normal;overflow-wrap:break-word;-webkit-hyphens:manual;hyphens:manual}
+  /* 25/12/2026 : pas de césure automatique. Elle coupait « résul-tat », « protec-tion », « déver-rouillage » au milieu,
+     même quand le mot tenait sur la ligne suivante ; pour un élève qui lit mal, un mot coupé est un mot perdu
+     (banc : « aucun mot coupé au milieu »). */
 }
 
 /* Les cadres et retraits de Mission rognent la largeur utile sur tablette.

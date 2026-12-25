@@ -4,7 +4,7 @@ Une représentation technique par atelier, des exercices en spirale de la 5e à 
 
 | Atelier | Niveaux | Codes | Exercices |
 |---|---|---|---|
-| [Le besoin](besoin-bete-a-cornes/README.md) — Besoin | 5e, 4e, 3e | 3e_C3.1, 4e_C1.3, 4e_C3.1, 5e_C3.3 | 7 |
+| [Le besoin](besoin-bete-a-cornes/README.md) — Besoin | 5e, 4e, 3e | 3e_C3.1, 4e_C1.3, 4e_C3.1, 5e_C3.3 | 10 |
 | [Le diagramme des interacteurs extérieurs](interacteurs-pieuvre/README.md) — Interacteurs | 5e, 4e | 4e_C2.2, 5e_C2.1, 5e_C2.2 | 7 |
 | [Le diagramme des exigences](exigences-sysml/README.md) — Exigences | 4e, 3e | 3e_C3.3, 4e_C2.2, 4e_C8.3 | 6 |
 | [Le diagramme de cas d'utilisation](cas-utilisation-sysml/README.md) — Cas d'utilisation | 5e, 4e, 3e | 3e_C2.1, 4e_C2.1, 5e_C2.1 | 7 |

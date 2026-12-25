@@ -1,10 +1,10 @@
 # Rapport de tests — atelier « Le diagramme de cas d'utilisation »
 
-Écrit le 2026-10-24 par `_generation/gouvernance.py`, **à partir des exécutions faites à l'instant** : rien n'y est déclaré qui n'ait tourné (règle d'or n°299 : un contrôle qui n'a rien vérifié est en panne).
+Écrit le 2026-12-25 par `_generation/gouvernance.py`, **à partir des exécutions faites à l'instant** : rien n'y est déclaré qui n'ait tourné (règle d'or n°299 : un contrôle qui n'a rien vérifié est en panne).
 
 ## Banc de l'atelier (`banc_ateliers.py cas_utilisation`, Chromium, 390 px)
 
-Code de sortie : **0** — 45 / 45 tests passés
+Code de sortie : **0** — 46 / 46 tests passés
 
 - ✔ cas-utilisation-sysml 5e : aucune erreur JavaScript au chargement
 - ✔ cas-utilisation-sysml 5e : aucun défilement horizontal à 390 px
@@ -43,6 +43,7 @@ Code de sortie : **0** — 45 / 45 tests passés
 - ✔ cas-utilisation-sysml QCM : 30 questions
 - ✔ cas-utilisation-sysml QCM (1280 px) : aucune erreur JavaScript
 - ✔ cas-utilisation-sysml QCM (1280 px) : aucun défilement horizontal
+- ✔ cas-utilisation-sysml QCM : la régénération le reproduit à l'octet
 - ✔ cas-utilisation-sysml synthèse élève (390 px) : aucune erreur JavaScript
 - ✔ cas-utilisation-sysml synthèse élève (390 px) : aucun défilement horizontal
 - ✔ cas-utilisation-sysml synthèse élève (1280 px) : aucune erreur JavaScript
