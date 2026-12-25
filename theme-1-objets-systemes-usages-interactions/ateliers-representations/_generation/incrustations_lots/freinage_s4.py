@@ -25,7 +25,7 @@ ENTREES = [
          intro="Pour les vélos du collège, les trois principes de freinage étaient rangés dans un tableau. Les "
                "concepteurs les rangent aussi dans un schéma, le <b>diagramme FAST</b>&nbsp;: quand une fonction peut "
                "être réalisée de deux façons, sa ligne porte <b>deux cases reliées par «&nbsp;ou&nbsp;»</b>. Voici un "
-               "extrait de celui du vélo-cargo de <b>Léa</b>, et un choix à faire pour elle&nbsp;; le cours, juste en "
+               "extrait de celui du vélo-cargo de Léa, et un choix à faire pour elle&nbsp;; le cours, juste en "
                "dessous, présente le schéma. Un exercice d'environ un quart d'heure&nbsp;; il se vérifie tout seul et "
                "a sa correction complète.",
          suite="les exercices qui lisent puis complètent le diagramme FAST d'un lampadaire, et le QCM (questionnaire à choix multiples) de l'atelier"),

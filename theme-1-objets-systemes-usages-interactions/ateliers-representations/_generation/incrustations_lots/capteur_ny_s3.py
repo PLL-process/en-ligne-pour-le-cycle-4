@@ -37,7 +37,7 @@ ENTREES = [
          balise="h3", balise_exo="h4",
          titre="Proposer par des croquis, puis choisir la bonne représentation",
          intro="Ton capteur de confort aura un boîtier, placé pour qu'on voie le voyant depuis la porte. Avant de le "
-               "dessiner pour de bon, on cherche <b>plusieurs façons</b> de le tenir en place, par des croquis rapides. "
+               "dessiner pour de bon, on cherche plusieurs façons de le tenir en place, par des croquis rapides. "
                "Les deux exercices portent sur la même <b>station d'alerte cyclonique</b>&nbsp;: d'abord trois façons de "
                "fixer sa sirène sur son poteau, puis les cinq façons de représenter une solution — croquis, schéma, "
                "graphique, algorithme, modélisation 3D — et laquelle choisir selon ce qu'on veut faire. Ton capteur les "

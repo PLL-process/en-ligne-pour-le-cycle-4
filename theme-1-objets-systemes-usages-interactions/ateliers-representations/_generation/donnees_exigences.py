@@ -579,8 +579,8 @@ E3 = dict(
     consigne=("<p>Un <b>protocole de test</b> dit ce qu'on mesure, avec quel instrument, comment, et le seuil à "
               "atteindre. La <b>flexibilité</b> dit l'écart que le client accepte autour du niveau&nbsp;: un écart "
               "dans la marge se valide, un écart hors de la marge ne se valide pas, et en <b>F0</b> aucun écart "
-              "n'est accepté.</p><p>① <b>Dans le tableau du cahier des charges, choisis pour chaque exigence le "
-              "test qui la vérifie</b> (un des cinq tests ne vérifie rien). <b>Juge</b> ensuite, dans la colonne "
+              "n'est accepté.</p><p>① Dans le tableau du cahier des charges, choisis pour chaque exigence le "
+              "test qui la vérifie (un des cinq tests ne vérifie rien). <b>Juge</b> ensuite, dans la colonne "
               "Verdict, le résultat obtenu sur le prototype.<br>"
               "② <b>Écris</b> enfin le protocole de test d'une nouvelle exigence.</p>"),
     critere="huit réponses justes, et un protocole qui dit ce que tu mesures, avec quel instrument, et le seuil à atteindre.",
@@ -602,7 +602,7 @@ E3 = dict(
                   exemple="Je lance un arrosage. Dès qu'il s'arrête, je démarre un chronomètre et je mesure le temps "
                           "jusqu'à l'arrivée du compte rendu sur le smartphone. L'exigence est validée si le message arrive "
                           "en 5 min au plus.")],
-    aides=["<p>Pour relier, cherche dans chaque test <b>ce qu'il mesure</b>&nbsp;: un volume d'eau, une tension, des gouttes, "
+    aides=["<p>Pour relier, cherche dans chaque test ce qu'il mesure&nbsp;: un volume d'eau, une tension, des gouttes, "
            "une durée. Un test qui ne mesure rien ne vérifie rien. Pour juger, calcule l'écart (résultat − niveau), puis "
            "compare-le à la marge de la flexibilité.</p>",
            "<p><b>Relier.</b> 1.1 → de l'eau qui entre&nbsp;? → T3 l'arrose → <b>T3</b>.<br>"
@@ -812,7 +812,7 @@ E5 = dict(
               "le niveau est impératif&nbsp;; <b>F1</b>, faible — un écart accepté seulement à une condition "
               "précise&nbsp;; <b>F2</b>, moyenne — un petit écart accepté sans condition&nbsp;; <b>F3</b>, forte — "
               "un écart large accepté. On peut aussi l'écrire en chiffres, comme une <b>tolérance</b>.</p><p>① "
-              "<b>Complète la colonne Flexibilité du cahier des charges</b>, d'après chaque réponse de Mme Augustin.<br>"
+              "Complète la colonne Flexibilité du cahier des charges, d'après chaque réponse de Mme Augustin.<br>"
               "② <b>Choisis</b> la bonne écriture chiffrée de la marge de l'exigence 1.4.</p>"),
     critere="six réponses justes&nbsp;; tu sais dire que la classe dépend de l'écart que le client accepte, pas de "
             "l'importance de l'exigence.",

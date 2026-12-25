@@ -759,7 +759,7 @@ E6 = dict(
           "mieux que les autres.</p>",
     consigne=("<p>Un <b>mode de représentation</b> est une façon de montrer une information&nbsp;: un diagramme, "
               "un algorigramme, une suite d'images, un graphique…<br>"
-              "① <b>Pour chaque question, choisis le mode qui y répond le mieux</b>&nbsp;: la raison est écrite à "
+              "① Pour chaque question, choisis le mode qui y répond le mieux&nbsp;: la raison est écrite à "
               "côté de chaque mode.<br>"
               "② <b>Coche</b> les deux modes qui montrent dans quel ordre l'usager agit.<br>"
               "③ <b>Explique</b> pourquoi le diagramme de cas d'utilisation ne suffit pas pour la question 3.</p>"),

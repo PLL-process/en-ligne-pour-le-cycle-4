@@ -795,10 +795,10 @@ E1 = dict(
                     "petite flèche rouge : le verrou recule.</p>"),
     consigne=("<p>Un <b>croquis</b> — on dit souvent <b>croquis à main levée</b> — est un dessin rapide qui montre "
               "l'essentiel. Ses <b>légendes</b> sont des mots reliés au dessin par un trait ; une <b>flèche de "
-              "mouvement</b> montre un geste et son sens.</p><p>① <b>Choisis le croquis qui montre comment on sort "
-              "un vélo de la borne, comme Inès le raconte.</b><br>"
-              "② <b>Dis ce qui ne va pas</b> dans les deux autres.<br>"
-              "③ <b>Coche ce qui rend le bon croquis réussi</b>.</p>"),
+              "mouvement</b> montre un geste et son sens.</p><p>① Choisis le croquis qui montre comment on sort "
+              "un vélo de la borne, comme Inès le raconte.<br>"
+              "② Dis ce qui ne va pas dans les deux autres.<br>"
+              "③ Coche ce qui rend le bon croquis réussi.</p>"),
     critere="tu choisis le bon croquis, tu donnes la bonne raison pour chacun des deux autres, et tu coches les quatre règles "
             "d'un croquis réussi — et rien d'autre.",
     widgets=[dict(type="choix", name="bon",
@@ -1120,7 +1120,7 @@ E4 = dict(
               "côte à côte dans la zone de dessin, numérotés 1, 2 et 3 — environ trois minutes chacun. Sur chacun, "
               "au moins une <b>légende</b>, et une <b>flèche</b> qui montre d'où vient le vent&nbsp;; sur l'un "
               "d'eux au moins, une <b>cote</b>.<br>"
-              "② <b>Dis laquelle tu gardes, et pourquoi</b>.</p>"),
+              "② Dis laquelle tu gardes, et pourquoi.</p>"),
     critere="trois solutions de principes différents, numérotées et légendées, une flèche pour le vent, une cote&nbsp;; un choix "
             "qui nomme la solution gardée et donne deux raisons, dont une liée au vent.",
     widgets=[dict(type="croquis", name="trois", label="Mes trois croquis rapides&nbsp;: fixer la sirène sur le poteau",
@@ -1332,9 +1332,9 @@ E6 = dict(
     consigne=("<p>Un <b>croquis</b> se fait vite, à main levée, pour montrer une idée. Un <b>schéma</b> utilise "
               "des symboles <b>normés</b> (les mêmes pour tous) pour montrer comment c'est relié. Un "
               "<b>graphique</b> montre comment une grandeur change. Un <b>algorithme</b> dit l'ordre des actions. "
-              "Une <b>modélisation 3D</b> donne la forme exacte, en volume, dans un logiciel.</p><p>① <b>Nomme "
-              "chacune des quatre vues de la station.</b><br>"
-              "② <b>Choisis la représentation qui convient à chaque besoin</b>.<br>"
+              "Une <b>modélisation 3D</b> donne la forme exacte, en volume, dans un logiciel.</p><p>① Nomme "
+              "chacune des quatre vues de la station.<br>"
+              "② Choisis la représentation qui convient à chaque besoin.<br>"
               "③ <b>Explique</b> pourquoi on n'envoie pas le croquis directement à l'imprimante 3D.</p>"),
     critere="neuf réponses justes, et une explication qui parle des dimensions exactes et du fichier dont la machine a besoin.",
     widgets=[dict(type="classer", name="vues", categories=REPRESENTATIONS,
@@ -1374,7 +1374,7 @@ E6 = dict(
            "Une grandeur qui change → graphique.<br>"
            "Si… alors… → algorithme.<br>"
            "La forme exacte, pour une machine → modélisation 3D.<br>"
-           "Le croquis est le <b>premier</b> geste&nbsp;: on le reprend en schéma ou en modélisation quand il faut de la précision.</p>"],
+           "Le croquis est le premier geste&nbsp;: on le reprend en schéma ou en modélisation quand il faut de la précision.</p>"],
     jumeau=dict(consigne="Pour le système d'arrosage du jardin&nbsp;: montrer à un camarade, en une minute, où placer le "
                          "capteur&nbsp;; brancher la pompe sur la carte&nbsp;; vérifier si la terre s'est asséchée pendant la semaine. "
                          "Quelle représentation pour chacun&nbsp;?",

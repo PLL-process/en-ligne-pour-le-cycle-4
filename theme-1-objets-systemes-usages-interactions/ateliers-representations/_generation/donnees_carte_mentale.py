@@ -389,7 +389,7 @@ E1 = dict(
                               legende="Branche « %s » — la feuille vide" % NOMS_BRANCHES[i],
                               options=DONNEES_E1, bonnes=[DONNEES_E1[i]], indice=INDICES_E1[i]) for i in range(5)])],
     aides=["<p>Commence par la question « <b>peut-on l'enregistrer dans un fichier&nbsp;?</b> ». Puis, pour chaque donnée, "
-           "demande-toi <b>de quelle nature</b> elle est&nbsp;: une image, des nombres, une instruction, un texte, un dessin. "
+           "demande-toi de quelle nature elle est&nbsp;: une image, des nombres, une instruction, un texte, un dessin. "
            "Chaque nature a sa branche.</p>",
            "<p>« La lampe LED » → on la touche → un objet, pas une donnée → aucune branche.<br>"
            "« 820, 640, 310 et 95 lux » → des nombres avec leur unité → <b>Mesures</b>.<br>"
@@ -600,8 +600,8 @@ E3 = dict(
                                   message="Cette idée est déjà sur la carte : trouve un autre inconvénient.")],
                   etayage=["Il faut … (changer, réparer, payer) …", "Les élèves … (venir, regarder) …"],
                   exemple="les capteurs s'usent, à changer")],
-    aides=["<p>Pour chaque étiquette, pose la question&nbsp;: « <b>est-ce que l'arrosage connecté change quelque chose, en "
-           "mieux ou en moins bien&nbsp;?</b> » En mieux → Avantages. En moins bien → Inconvénients. Rien ne change → hors "
+    aides=["<p>Pour chaque étiquette, pose la question&nbsp;: « est-ce que l'arrosage connecté change quelque chose, en "
+           "mieux ou en moins bien&nbsp;? » En mieux → Avantages. En moins bien → Inconvénients. Rien ne change → hors "
            "sujet.</p>",
            "<p>« n'arrose que si la terre est sèche » → moins d'eau perdue qu'à l'arrosoir → <b>avantage</b>.<br>"
            "« Mme Joseph suit tout sur son téléphone » → elle sait ce qui se passe sans venir → <b>avantage</b>.<br>"
@@ -757,8 +757,8 @@ E5 = dict(
           "l'air chute, elle déclenche une sirène et envoie un message sur les téléphones. La classe a préparé une carte mentale "
           "pour répondre à la question du conseil municipal des jeunes&nbsp;: « <b>Cette station est-elle une bonne chose pour "
           "les habitants&nbsp;?</b> »</p>",
-    consigne="<p>Une <b>incidence sur la société</b>, c'est un effet de l'objet sur la vie des personnes. <b>Trie d'abord six "
-             "feuilles de la carte</b>&nbsp;: incidence positive, incidence négative, ou ni l'une ni l'autre (une feuille qui "
+    consigne="<p>Une <b>incidence sur la société</b>, c'est un effet de l'objet sur la vie des personnes. Trie d'abord six "
+             "feuilles de la carte&nbsp;: incidence positive, incidence négative, ou ni l'une ni l'autre (une feuille qui "
              "décrit le fonctionnement de la station). Puis <b>écris un argumentaire court</b> de 5 à 8 lignes, à partir de la "
              "carte&nbsp;: une incidence positive, une incidence négative introduite par un <b>connecteur d'opposition</b> "
              "(mais, cependant, pourtant…), et une <b>conclusion</b>.</p>",
@@ -797,7 +797,7 @@ E5 = dict(
                           "téléphone. Cependant, elle coûte cher à la commune, à l'achat puis à l'entretien, et une fausse alerte "
                           "ferme les écoles pour rien : on risque de ne plus y croire. En conclusion, je pense que c'est une "
                           "bonne chose, à condition de limiter les fausses alertes.")],
-    aides=["<p>Pour trier, demande-toi&nbsp;: « <b>est-ce un effet sur la vie des personnes&nbsp;?</b> » Si oui, est-il bon ou "
+    aides=["<p>Pour trier, demande-toi&nbsp;: « est-ce un effet sur la vie des personnes&nbsp;? » Si oui, est-il bon ou "
            "mauvais pour elles&nbsp;? Si non, c'est du fonctionnement. Pour écrire, prends <b>une branche positive</b> et "
            "<b>une branche négative</b> de la carte&nbsp;: ce sont tes deux paragraphes.</p>",
            "<p>« l'alerte arrive plus tôt » → les habitants ont le temps de se mettre à l'abri → <b>positive</b>.<br>"

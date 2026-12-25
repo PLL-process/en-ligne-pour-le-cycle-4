@@ -145,7 +145,7 @@ E1 = dict(
                                 "enfants et un sac de courses. Il pleut. Son téléphone, fixé au guidon, lui montre le chemin.</p>")],
     intro="<p>Léa transporte ses deux enfants et ses courses en vélo-cargo — un vélo avec un grand bac devant. "
           "La route monte. Il pleut. Son téléphone, fixé au guidon, lui montre le chemin.</p>",
-    consigne="<p><b>Écris cinq interacteurs extérieurs du vélo-cargo, un par ligne.</b> Un interacteur extérieur, c'est "
+    consigne="<p>Écris cinq interacteurs extérieurs du vélo-cargo, un par ligne.<br>Un interacteur extérieur, c'est "
              "une personne, une chose, une information ou un élément de la nature qui est <b>en dehors</b> du vélo-cargo "
              "et <b>en relation</b> avec lui.</p>",
     critere="ta liste a cinq lignes ; chacune nomme quelque chose qui est en dehors du vélo-cargo ; aucune ne nomme une pièce "
@@ -296,7 +296,7 @@ E3 = dict(
           "<li><b>FC3</b>&nbsp;: … (à retrouver)</li>"
           "<li><b>FC4</b>&nbsp;: tenir le téléphone de Léa sans qu'il tombe.</li>"
           "<li><b>FC5</b>&nbsp;: … (à retrouver)</li></ul>",
-    consigne=("<p>① <b>Complète les trois bulles vides</b> avec les mots de la banque&nbsp;: <i>les enfants · les "
+    consigne=("<p>① Complète les trois bulles vides avec les mots de la banque&nbsp;: <i>les enfants · les "
               "courses · la route en pente · la pédale · la chaîne</i>. Tes choix s'écrivent dans le schéma. Deux "
               "mots de la banque sont des <b>intrus</b>&nbsp;:<br>"
               "② <b>Dis pourquoi</b> ils n'ont pas de bulle.<br>"
@@ -710,7 +710,7 @@ E6 = dict(
           "<li><b>F1</b>&nbsp;: flexibilité faible — le niveau est peu négociable&nbsp;;</li>"
           "<li><b>F2</b>&nbsp;: flexibilité moyenne — le niveau est négociable&nbsp;;</li>"
           "<li><b>F3</b>&nbsp;: flexibilité forte — le niveau est très négociable.</li></ul>",
-    consigne=("<p><b>Complète le cahier des charges du système d'arrosage, directement dans le tableau</b>&nbsp;: "
+    consigne=("<p>Complète le cahier des charges du système d'arrosage, directement dans le tableau&nbsp;: "
               "chaque case à menu attend une réponse.</p><ul><li><b>Fonction</b>&nbsp;: FP ou FC&nbsp;? Compte les "
               "interacteurs écrits dans la case.</li><li><b>Désignation</b>&nbsp;: la phrase de la fonction. "
               "Attention aux pièges&nbsp;: elle commence par un <b>verbe à l'infinitif</b>. Ce n'est ni un nom, ni "
@@ -759,13 +759,13 @@ E6 = dict(
                                  manque="Un nombre sans unité n'est pas un niveau : écris « minutes », « fois par jour »…")],
                   etayage=["Le système doit envoyer … au smartphone au moins … fois par …",
                            "Le message doit arriver sur le smartphone en moins de … (unité) après …"])],
-    aides=["<p>Remplis le tableau <b>colonne par colonne</b>.</p><ul>"
+    aides=["<p>Remplis le tableau colonne par colonne.</p><ul>"
            "<li><b>Fonction</b>&nbsp;: compte les interacteurs écrits dans la case — deux → FP, un seul → FC.</li>"
            "<li><b>Désignation</b>&nbsp;: cherche la phrase qui commence par un <b>verbe à l'infinitif</b> (résister, prendre, être…).</li>"
            "<li><b>Critère</b>&nbsp;: demande-toi <b>qu'est-ce que je mesurerais</b> pour savoir si c'est réussi. Une couleur ne se "
            "mesure pas pour ces contraintes-là.</li>"
            "<li><b>Flexibilité</b>&nbsp;: relis ce que dit la gardienne, au-dessus du tableau.</li></ul>",
-           "<ul><li><b>Fonction.</b> Ligne 1 → la gardienne et les plantes → <b>deux</b> interacteurs → FP. Les cinq autres "
+           "<ul><li><b>Fonction.</b> Ligne 1 → la gardienne et les plantes → deux interacteurs → FP. Les cinq autres "
            "lignes → un seul → FC.</li>"
            "<li><b>Désignation.</b> «&nbsp;Résister à la pluie et au soleil&nbsp;» commence par un verbe à l'infinitif → "
            "c'est la fonction. «&nbsp;Résistance…&nbsp;» est un nom&nbsp;; «&nbsp;Le boîtier résiste…&nbsp;» a un sujet&nbsp;; "
@@ -1072,17 +1072,17 @@ COURS = {
         "Devant chaque bulle, on se demande&nbsp;: «&nbsp;quelle condition cet interacteur impose-t-il à l'objet&nbsp;?&nbsp;»</li>"
         "<li>Chaque fonction commence par un <b>verbe à l'infinitif</b>&nbsp;: «&nbsp;permettre à la gardienne d'arroser…&nbsp;», "
         "«&nbsp;résister à la pluie…&nbsp;» — et non «&nbsp;le système doit…&nbsp;», qui est la forme d'une <b>exigence</b>.</li>"
-        "<li>Un même interacteur peut imposer plusieurs contraintes, et porter <b>à la fois la FP et une FC</b>&nbsp;: la "
+        "<li>Un même interacteur peut imposer plusieurs contraintes, et porter à la fois la FP et une FC&nbsp;: la "
         "gardienne reçoit le service (FP1) et impose une condition (FC4&nbsp;: être facile à régler par elle). Un interacteur "
         "oublié, c'est une contrainte que personne n'écrira.</li></ul>"
         "<h3>Le cahier des charges fonctionnel</h3>"
-        "<ul><li>Le <b>cahier des charges fonctionnel</b> (CdCF) met par écrit ce que le client attend de l'objet, <b>avant</b> de "
+        "<ul><li>Le <b>cahier des charges fonctionnel</b> (CdCF) met par écrit ce que le client attend de l'objet, avant de "
         "chercher des solutions. Il rassemble l'expression du besoin, le diagramme pieuvre et le tableau des fonctions.</li>"
         "<li>Le tableau a cinq colonnes&nbsp;: <b>Fonction</b> (FP1, FC1…) · <b>Désignation</b> (la phrase, verbe à l'infinitif) · "
         "<b>Critère</b> · <b>Niveau</b> · <b>Flexibilité</b>.</li></ul>"
         "<h3>Critère, niveau, flexibilité</h3>"
         "<ul><li>Le <b>critère</b> est ce que l'on observe ou mesure pour savoir si la fonction est remplie&nbsp;: un volume d'eau, "
-        "une durée, un indice de protection. Il a souvent une <b>unité</b>.</li>"
+        "une durée, un indice de protection. Il a souvent une unité.</li>"
         "<li>Le <b>niveau</b> est la valeur à atteindre&nbsp;: «&nbsp;10&nbsp;L par jour&nbsp;», «&nbsp;IPX4 au moins&nbsp;», "
         "«&nbsp;en moins de 2&nbsp;min&nbsp;». Il peut aussi être une qualité&nbsp;: «&nbsp;couleur&nbsp;: vert&nbsp;».</li>"
         "<li>La <b>flexibilité</b> dit l'écart que le client accepte autour du niveau. Elle s'écrit soit comme une marge chiffrée "

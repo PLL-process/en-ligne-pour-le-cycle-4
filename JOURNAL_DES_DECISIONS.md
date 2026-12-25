@@ -49179,3 +49179,57 @@ seule fois ; étiquette retirée avant la garde). Le même banc sur le flux d'av
 **Fusion laissée à Pascal** : `.github/` n'est pas couvert par la carte blanche (skill `session-autonome`).
 
 **Touché (n°302)** : `.github/workflows/fusion-auto-themes.yml`, `_outils/tests_fusion_auto_themes.py`, ce journal.
+
+### 25/12/2026 — Claude : le tri des gras porté dans la source des ateliers incrustés
+
+**Ce que Pascal a écrit.** Le 25/12 à 7 h 48 : « 4. oui », à la question « Tri des gras dans la source des ateliers
+incrustés ? »
+
+**Le problème.** Le tri du 24/12 a retiré du gras dans les exercices d'atelier incrustés dans les séquences (42 blocs, 25
+pages). Mais ces blocs sont engendrés : leur texte vient de `ateliers-representations/_generation/`. Le jour où la source
+d'un exercice change, son bloc est réécrit depuis la source, et le gras retiré revient.
+
+**Ce qui est fait.** Chaque bloc engendré a été aligné sur sa copie dans la page, gras par gras (2 840 gras, texte identique
+partout). Le tri avait touché 60 gras de la source, plus 5 dans les introductions propres à une séquence.
+- **49 gras retirés de la source**, et les 5 des introductions : les consignes écrites en gras d'un bout à l'autre (25 — une
+  phrase entière ne se met pas en relief) et les mots d'insistance (« deux », « plusieurs », « avant », « colonne par
+  colonne »…). Fichiers : `donnees_besoin.py`, `donnees_carte_mentale.py`, `donnees_cas_utilisation.py`, `donnees_croquis.py`,
+  `donnees_exigences.py`, `donnees_fast.py`, `donnees_interacteurs.py`, `donnees_rappel_cdc.py`, et quatre fichiers de
+  `incrustations_lots/`.
+- **11 mots-notions gardés en gras dans la source** — décision prise sur la carte blanche du 05/12/2026. Ce sont
+  « utilisateur », « matière d'œuvre », « fonction d'usage », « diagramme pieuvre », « exigence », « inconvénient », « verbe
+  à l'infinitif ». Le tri les avait retirés dans une séquence parce que la séquence les avait déjà marqués plus haut. La
+  source, elle, écrit aussi pour l'atelier, où l'élève rencontre la notion pour la première fois : là, le gras est à sa
+  place. Conséquence acceptée : si un de ces blocs est réécrit un jour, ces mots reviendront en gras dans la séquence ; le
+  générateur le dit déjà (« à reposer : mots en relief »).
+- **Deux séquences alignées sur les autres** : 5e C1.2 (5 mots d'insistance du cours du FAST, retirés dans 5e C4.1 le 24/12,
+  restés ici) et 5e C3.1 (la consigne « ② Choisis, pour chaque question… », en gras d'un bout à l'autre — celle que la
+  relecture du 25/12 n'avait pas pu retirer, justement parce qu'elle serait revenue). Six balises, aucun mot changé.
+- Une consigne de la source reçoit son retour à la ligne (`<br>`) écrit en dur, pour que le bloc de 5e C2.1 reste le même.
+
+**Vérifié (25/12/2026).**
+- `incrustations.py --verifier` : les 25 pages « à jour » — aucun bloc n'est réécrit, aucune voix ni aucun relief à reposer.
+- Après le changement, le même alignement : plus aucune consigne réduite ; 12 gras de la source que la page n'a pas, ce
+  sont les 11 mots-notions (« exigence » sert dans deux blocs). Aucun gras ordinaire dans une page que la source n'écrit plus.
+- Bancs du générateur : `tests_incrustations_couches.py` 17 / 17, `tests_incrustations_infobulles.py` 5 / 5,
+  `tests_incrustations_niveaux.py` 17 / 17, `tests_epingle.py` 17 / 17.
+- Les deux séquences retouchées : contrôles de la page et bancs du lot identiques avant et après ; banc pilote de 5e C3.1 (`tests_mots_en_relief_5e_C3.1.py`) 33 / 33 ;
+  `controle_relief.py --strict` sans écart.
+
+**Ce qui n'est PAS fait, et pourquoi.** Les pages des ateliers eux-mêmes (21 pages, 3 cahiers) gardent leur gras : elles ne
+se régénèrent pas aujourd'hui. Sur `main`, sans aucun changement de ma part :
+- `build.py` refuse 21 pages (elles perdraient leur voix, leurs reliefs ou un bloc « transfert ») et en réécrirait 4 autres
+  (trois panneaux « bête à cornes », qui perdraient leur bloc d'infobulles de compétences, et un dessin) ;
+- `banc_ateliers.py` s'arrête sur une erreur après 4 contrôles, `banc_rappels_cdc.py` après 40 (un menu que le navigateur
+  de test ne voit pas) ; `gouvernance.py` s'arrête sur `KeyError: 'niveau'` ; `build_qcm.py --verifier` : 0 QCM sur 7
+  reproduit à l'octet.
+Sorties comparées ligne à ligne, avant et après mon changement : identiques. Ces quatre pannes ne viennent pas de ce lot ;
+elles sont signalées dans `CHANTIERS_EN_COURS.md`. La fabrique des ateliers est à réparer avant toute régénération.
+
+**Vu à l'écran** (390 px) : la consigne de 5e C3.1 — « ① Lis le schéma. » reste un repère en gras, « ② Choisis… » se lit en
+texte courant ; le cours du FAST de 5e C1.2.
+
+**Non vérifié** : la lecture par des élèves ; un vrai téléphone.
+
+**Touché (n°302)** : douze fichiers de `theme-1-…/ateliers-representations/_generation/`, les pages de séquence de 5e C1.2 et
+5e C3.1, ce journal.
