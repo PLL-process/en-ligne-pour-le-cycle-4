@@ -12,7 +12,8 @@
 //   F · un lien direct dont le titre n'arrive pas sous la ligne de progression ;
 //   G · le téléphone couché : barres au-delà du budget, bouton sous 44 px, réserve d'étiquettes loin de la barre basse ;
 //   H · un ordinateur ou une tablette où quelque chose change ;
-//   I · une page sans navigation où du texte défile au-dessus de la tête.
+//   I · une page sans navigation où du texte défile au-dessus de la tête ; J · des traits de progression décalés ;
+//   L · un vieux Safari où la mission ne s'ouvre pas.
 // Il joue de vraies pages du dépôt, mode allumé comme chez l'élève. Il n'émule pas Safari, ni un vrai téléphone.
 // Sortie : 0 tout passe · 1 un refus au moins · 2 EN PANNE (page absente, bloc absent, écran trop court — n°299).
 import { chromium } from 'playwright';
@@ -42,9 +43,10 @@ for (const f of Object.values(PAGES)) {
 const T = []; const ok = (nom, cond, detail = '') => T.push({ nom, ok: !!cond, detail });
 const panne = m => { console.log('⛔ EN PANNE : ' + m); process.exit(2); };
 const b = await chromium.launch(); const erreurs = [];
-async function ouvrir(cle, w, h, ancre = '') {
+async function ouvrir(cle, w, h, ancre = '', avant = null) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 1000 });
   await ctx.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));      // un élève, pas un robot de test
+  if (avant) await ctx.addInitScript(avant);
   const p = await ctx.newPage(); p.on('pageerror', e => erreurs.push(cle + ' : ' + e.message));
   await p.goto(pathToFileURL(path.join(RACINE, PAGES[cle])).href + ancre, { waitUntil: 'load' }); await p.waitForTimeout(700);
   if (!await p.evaluate(() => document.body.classList.contains('ms') && !!document.querySelector('#msRail .ms-pas.ici'))) panne(cle + ' : la mission ne s\'est pas ouverte');
@@ -179,6 +181,18 @@ for (const [w, h] of [[390, 760], [1280, 800]]) {
   const { ctx, p } = await ouvrir('coupes', 390, 760);
   const m = await p.evaluate(() => [...new Set([...document.querySelectorAll('#msRail .ms-pas')].map(x => { const q = x.getBoundingClientRect(); return Math.round((q.top + q.bottom) / 2); }))]);
   ok('J · les traits de la progression sont alignés', m.length === 1, JSON.stringify(m));
+  await ctx.close();
+}
+// ── L · un vieux Safari (avant 15.4) : « :focus-visible » inconnu, pas de ResizeObserver
+{
+  const { ctx, p } = await ouvrir('casquette', 390, 760, '', () => {
+    const q = Element.prototype.querySelector; window.ResizeObserver = undefined;
+    Element.prototype.querySelector = function (s) { if (/:focus-visible/.test(s)) throw new DOMException('sélecteur inconnu', 'SyntaxError'); return q.call(this, s); };
+  });
+  await p.evaluate(() => document.getElementById('msSuiv').click()); await p.waitForTimeout(250);
+  if (!await ecranLong(p)) panne('casquette, vieux Safari : aucun écran assez long');
+  await defile(p, 420); const e = await lire(p);
+  ok('L · un navigateur qui ne connaît pas « :focus-visible » : la mission s\'ouvre, la tête se réduit', e.tete[1] - e.nav <= 62 && e.rail, JSON.stringify(e));
   await ctx.close();
 }
 ok('K · aucune erreur JavaScript', erreurs.length === 0, erreurs.slice(0, 3).join(' | '));

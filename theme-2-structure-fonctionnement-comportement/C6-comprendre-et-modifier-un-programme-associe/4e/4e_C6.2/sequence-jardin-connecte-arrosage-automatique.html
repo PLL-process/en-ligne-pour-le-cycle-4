@@ -1646,6 +1646,7 @@ function placer(){
 /* La barre de la mission colle sous la navigation du site. La feuille de style la pose à 44 px (une navigation collante
    d'une ligne, le gabarit des séquences) ; une navigation qui ne colle pas (les TP) la laisserait flotter à 44 px du
    haut, le texte défilant au-dessus d'elle, et une navigation plus haute la recouvrirait : on mesure. */
+function clavierDedans(){ try { return !!tete.querySelector(":focus-visible"); } catch (e) { return tete.contains(D.activeElement); } }          // un vieux Safari (avant 15.4) ne connaît pas « :focus-visible » : la mission doit s'ouvrir quand même
 var basNav = 0;          // ce que la navigation du site garde collé en haut : 47 px à la souris, 59 au doigt, 0 si elle défile ou s'il n'y en a pas
 function caler(){
   if (!tete) return; var n = $("#navharm"), h = 0;          // sans navigation (les lexiques), la tête se colle tout en haut : à 44 px, le texte défilait au-dessus d'elle
@@ -1655,7 +1656,7 @@ function caler(){
      ligne de progression reste collée ; le titre est déjà celui de l'activité, juste dessous. Un haut négatif suffit : la
      tête remonte avec la page et s'arrête à sa dernière ligne, sans que rien ne saute. Elle est entière au début de l'écran,
      et tant que le clavier est dedans (WCAG 2.4.11). « Petit » : étroit, ou couché (peu de hauteur). */
-  var petit = actif && window.matchMedia("(max-width:640px),(max-height:500px)").matches && !tete.querySelector(":focus-visible");
+  var petit = actif && window.matchMedia("(max-width:640px),(max-height:500px)").matches && !clavierDedans();
   if (petit) h -= Math.max(0, Math.round($("#msRail").parentNode.getBoundingClientRect().top - tete.getBoundingClientRect().top) - 4);
   tete.style.top = petit || Math.abs(h - 44) > 4 ? h + "px" : ""; degager();
 }
