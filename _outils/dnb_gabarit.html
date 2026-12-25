@@ -824,7 +824,10 @@ function ouvrirAncre(){
   const pan=cible.classList.contains("seance-panel") ? cible : cible.closest(".seance-panel");
   if(!pan) return;
   if(!pan.classList.contains("active")){ const o=document.querySelector('.seance-tab[data-panel="'+pan.id+'"]'); if(o) o.click(); }
-  setTimeout(()=>{ (cible===pan ? $("seances") : cible).scrollIntoView({block:"start"}); }, 60);
+  setTimeout(()=>{
+    if(cible===pan && document.body.classList.contains("ms")) return;   // en mission, le mode a déjà mis la manche à l'écran
+    (cible===pan ? $("seances") : cible).scrollIntoView({block:"start"});
+  }, 60);
 }
 window.addEventListener("hashchange", ouvrirAncre);
 

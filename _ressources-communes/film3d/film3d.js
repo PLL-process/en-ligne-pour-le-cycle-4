@@ -127,12 +127,13 @@
     /* ── un lien direct vers le film l'ouvre (n°359) ── */
     var volet = boite.closest("details");
     function parLien() { if (volet && location.hash === "#" + volet.id && !volet.open) { volet.open = true; volet.scrollIntoView({ block: "start" }); } }
-    /* en mode mission, une barre reste en haut : le film visé par le lien se pose dessous, pas derrière */
-    function sousLaBarre() {
-      var but = location.hash.length > 1 && D.getElementById(location.hash.slice(1)), t = D.querySelector(".ms-tete"); if (!but || !(but === volet || but.contains(boite)) || !t || !t.getClientRects().length) return;
-      var b = t.getBoundingClientRect().bottom, y = but.getBoundingClientRect().top; if (y < b) window.scrollBy(0, y - b - 10);
+    /* le mode mission affiche son premier écran et remonte la page : une fois la page posée, on revient au film. La marge de
+       défilement de la mission l'arrête sous sa barre. (Avant le 24/12/2026, on reculait de la hauteur de la barre ; quand le
+       film est avant elle, dans la situation, on revenait tout en haut.) */
+    function auFilm() {
+      var but = location.hash.length > 1 && D.getElementById(location.hash.slice(1)); if (but && (but === volet || but.contains(boite))) but.scrollIntoView({ block: "start" });
     }
-    function plusTard() { [80, 600].forEach(function (ms) { setTimeout(sousLaBarre, ms); }); }
+    function plusTard() { [80, 600].forEach(function (ms) { setTimeout(auFilm, ms); }); }
     if (D.readyState === "complete") plusTard(); else window.addEventListener("load", plusTard);
     parLien(); window.addEventListener("hashchange", function () { parLien(); plusTard(); });
   }

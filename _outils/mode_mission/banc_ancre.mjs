@@ -19,7 +19,9 @@ const CAO = 'theme-3-creation-conception-realisation-innovations/C7-imaginer-con
 const TP5 = path.join(RACINE, CAO, 'tp_5e_de_onshape.html'), BIS = path.join(RACINE, CAO, 'tp_5e_de_calottes.html');
 const JARDIN = path.join(RACINE, 'theme-3-creation-conception-realisation-innovations/C9-concevoir-ecrire-tester-et-mettre-au-point/4e/4e_C9.1/sequence_4e_C9_jardin-programme.html');
 const DOMO = path.join(RACINE, 'theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/4e/4e_C6.2/tp_algorigrammes_domotique.html');
-for (const f of [TP5, BIS, JARDIN, DOMO]) {
+const PEKIN = path.join(RACINE, 'theme-1-objets-systemes-usages-interactions/C2-decrire-les-interactions-entre-un-objet-ou/3e/3e_C2.1/sequence_3e_C2_pekin_borne.html');
+const DNB = path.join(RACINE, 'theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/3e/3e_C6.2/entrainement_dnb_algorigrammes.html');
+for (const f of [TP5, BIS, JARDIN, DOMO, PEKIN, DNB]) {
   if (!fs.existsSync(f) || !fs.readFileSync(f, 'utf-8').includes('<!-- mode-mission v1 : début')) {
     console.log('⛔ EN PANNE : page absente ou sans le bloc du mode mission : ' + path.relative(RACINE, f)); process.exit(2);
   }
@@ -86,7 +88,7 @@ const etat = p => p.evaluate(() => {
 // ── C · l'ancre dans une autre séance, ou une autre phase
 const lire = (p, id) => p.evaluate(id => {
   const e = document.getElementById(id), r = e.getBoundingClientRect(), t = document.querySelector('.ms-tete');
-  const barre = document.body.classList.contains('ms') && t ? t.getBoundingClientRect().bottom : 0;
+  const b = document.body.classList.contains('ms') && t ? t.getBoundingClientRect() : null, barre = b && b.top <= 70 ? b.bottom : 0;      // collée en haut, ou encore plus bas dans la page
   return { vu: e.checkVisibility(), dessous: r.top >= barre - 1 && r.top < innerHeight - 60, haut: Math.round(r.top), barre: Math.round(barre) };
 }, id);
 for (const largeur of [390, 1280]) {
@@ -102,6 +104,12 @@ for (const largeur of [390, 1280]) {
   await p.goto(pathToFileURL(DOMO).href + '#bonus-stores', { waitUntil: 'load' }); await p.waitForTimeout(900);
   e = await lire(p, 'bonus-stores');
   ok(`C3 [${largeur}] · un TP à phases, en mission : la phase de l'ancre s'ouvre, à son écran`, e.vu && e.dessous, JSON.stringify(e));
+  await p.goto(pathToFileURL(PEKIN).href + '#vue-pekin-3d-film-volet', { waitUntil: 'load' }); await p.waitForTimeout(1200);
+  e = await lire(p, 'vue-pekin-3d-film-volet');
+  ok(`C8 [${largeur}] · le film de la situation, avant les séances : ouvert, et sous les yeux`, e.vu && e.dessous && e.haut < 300 && await p.evaluate(() => document.getElementById('vue-pekin-3d-film-volet').open), JSON.stringify(e));
+  await p.goto(pathToFileURL(DNB).href + '#m2', { waitUntil: 'load' }); await p.waitForTimeout(1200);
+  e = await lire(p, 'm2');
+  ok(`C9 [${largeur}] · une manche de l'entraînement DNB : ses exercices, pas la rangée d'onglets`, e.vu && e.dessous && e.haut < 500, JSON.stringify(e));      // une page courte ne remonte pas plus haut
   ok(`C4 [${largeur}] · aucune erreur JavaScript`, err.length === 0, err.slice(0, 2).join(' | '));
   await ctx.close();
 }

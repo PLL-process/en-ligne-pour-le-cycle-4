@@ -2175,6 +2175,8 @@ function init(){
   }
   var versAncre = function(nom){
     var but = cible(nom); if (!actif || !but) return;
+    /* l'ancre est hors des séances (un film de la situation, l'ouverture) : le premier écran vient de remonter la page, on y revient */
+    if (!but.closest(G.panneau)){ if (but.getClientRects().length) but.scrollIntoView({ block:"start" }); return; }
     var change = ouvrirPour(but);
     if (!panneau || but === panneau || !panneau.contains(but)) return;
     if (!G.lecture && !change && but.getClientRects().length) return;          // déjà à l'écran (un lien « Aller au contenu ») : le navigateur y mène seul
