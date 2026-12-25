@@ -299,3 +299,14 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 24 lignes) ; relever (s2, 2 lignes). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+## 25/12/2026 — Une définition qui s'appuyait sur un mot non défini
+
+Réponse de Pascal du 25/12/2026 à 11 h 53 (« Ce qui reste ouvert, prends-le en charge ; À toi : tu as carte blanche »). Les avertissements « même racine » du contrôle des définitions (`controle_definition_circulaire.py`, D2 : un mot de la même famille dans la définition) ont été jugés un par un, sur les trois thèmes. Presque tous sont de bonnes définitions (« mesurable : qu'on peut mesurer, avec un nombre et une unité »). Celui de ce lot tournait vraiment court.
+
+- **« algorigramme » redéfini** : la définition s'appuyait sur « algorithme », que cette séquence n'écrit pas et que son lexique ne définit donc pas. Avant : « Un dessin qui montre, avec des formes et des flèches, l'ordre des étapes d'un algorithme : l'ovale (terminal) commence, le parallélogramme porte ce qui entre ou ce qui sort, le rectangle ce que la carte fait en elle-même, le losange pose une question à deux sorties, OUI et NON. » ; maintenant : « Un dessin qui montre, avec des formes et des flèches, l'ordre des étapes d'un algorithme (une suite de règles à suivre, dans l'ordre, pour résoudre un problème) : l'ovale (terminal) commence, le parallélogramme porte ce qui entre ou ce qui sort, le rectangle ce que la carte fait en elle-même, le losange pose une question à deux sorties, OUI et NON. »
+
+La page de la séquence n'est pas modifiée.
+
+- **Vérifié** : `generer_lexique.py` sans refus (chaque mot est dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `controle_relief.py --strict` sans écart.
+- **Non vérifié** : la lecture par des élèves.
