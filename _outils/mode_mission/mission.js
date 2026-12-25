@@ -696,17 +696,21 @@ function placer(){
 /* La barre de la mission colle sous la navigation du site. La feuille de style la pose à 44 px (une navigation collante
    d'une ligne, le gabarit des séquences) ; une navigation qui ne colle pas (les TP) la laisserait flotter à 44 px du
    haut, le texte défilant au-dessus d'elle, et une navigation plus haute la recouvrirait : on mesure. */
+var basNav = 0;          // ce que la navigation du site garde collé en haut : 47 px à la souris, 59 au doigt, 0 si elle défile ou s'il n'y en a pas
 function caler(){
-  if (!tete) return; var n = $("#navharm"), h = 44;
+  if (!tete) return; var n = $("#navharm"), h = 0;          // sans navigation (les lexiques), la tête se colle tout en haut : à 44 px, le texte défilait au-dessus d'elle
   if (n){ var s = getComputedStyle(n); h = (s.display !== "none" && (s.position === "sticky" || s.position === "fixed")) ? Math.round(n.getBoundingClientRect().height + (parseFloat(s.top) || 0)) : 0; }
-  /* au téléphone, dès que l'élève descend, il ne reste collé que la ligne de progression : le titre est déjà celui de
-     l'activité, juste dessous. Un haut négatif suffit : la tête remonte avec la page et s'arrête à sa dernière ligne. */
-  var ligne = $("#msRail"), petit = ligne && window.matchMedia("(max-width:700px)").matches && !tete.classList.contains("ms-entiere");
-  if (petit) h -= Math.max(0, Math.round(ligne.parentNode.getBoundingClientRect().top - tete.getBoundingClientRect().top) - 4);
+  basNav = h;
+  /* Au téléphone (décision de Pascal, 25/12/2026) : les barres prenaient 38 % de l'écran. Quand l'élève descend, seule la
+     ligne de progression reste collée ; le titre est déjà celui de l'activité, juste dessous. Un haut négatif suffit : la
+     tête remonte avec la page et s'arrête à sa dernière ligne, sans que rien ne saute. Elle est entière au début de l'écran,
+     et tant que le clavier est dedans (WCAG 2.4.11). « Petit » : étroit, ou couché (peu de hauteur). */
+  var petit = actif && window.matchMedia("(max-width:640px),(max-height:500px)").matches && !tete.querySelector(":focus-visible");
+  if (petit) h -= Math.max(0, Math.round($("#msRail").parentNode.getBoundingClientRect().top - tete.getBoundingClientRect().top) - 4);
   tete.style.top = petit || Math.abs(h - 44) > 4 ? h + "px" : ""; degager();
 }
 /* Tout défilement vers un élément (un lien, la touche Tab, le navigateur) s'arrête sous la barre de la mission, à sa hauteur du
-   moment : 100 px à l'ordinateur, jusqu'à 265 au téléphone. La marge fixe de la page (64 px) laissait le titre dessous (24/12/2026). */
+   moment : une centaine de pixels. La marge fixe de la page (64 px) laissait le titre dessous (24/12/2026). */
 function degager(){ D.documentElement.style.scrollPaddingTop = actif && tete ? ((tete.style.top ? parseFloat(tete.style.top) : 44) + tete.offsetHeight + 10) + "px" : ""; }
 function voirRevenir(){ if (!revenir) return; var v = !actif && horsVue; if (v && !place) placer(); revenir.classList.toggle("voir", v); }
 /* ═══ Figer les animations (WCAG 2.2.2 ; veille du 16/11/2026) : une boucle sans fin (un flux, un moteur qui tourne,
@@ -775,9 +779,10 @@ function chrome(){
   $("#msPrec").addEventListener("click", function(){ aller(k - 1); });
   $("#msSuiv").addEventListener("click", suivant);
   $("#msVerif").addEventListener("click", verifier);
-  /* au clavier, la tête revient entière tant que le focus est dedans (WCAG 2.4.11) */
-  tete.addEventListener("focusin", function(){ tete.classList.add("ms-entiere"); caler(); });
-  tete.addEventListener("focusout", function(){ setTimeout(function(){ if (!tete.contains(D.activeElement)){ tete.classList.remove("ms-entiere"); caler(); } }, 0); });
+  /* la tête se recale quand le clavier y entre ou en sort, et quand sa hauteur change (un titre qui passe à deux lignes) */
+  tete.addEventListener("focusin", function(){ if (actif) caler(); });
+  tete.addEventListener("focusout", function(){ setTimeout(function(){ if (actif) caler(); }, 0); });
+  if (window.ResizeObserver) new ResizeObserver(function(){ if (actif) caler(); }).observe(tete);
   $("#msRail").addEventListener("click", function(ev){ var b = ev.target.closest("[data-k]"); if (b) aller(+b.dataset.k); });
 }
 function parties(seul){ var t = []; Object.keys(parPanneau).forEach(function(id){ if (seul && id !== seul) return; parPanneau[id].forEach(function(e){ if (e.t === "partie" && e.champs.some(function(f){ return cle(f) !== undefined; })) t.push(e); }); }); return t; }
@@ -988,7 +993,7 @@ function montrer(haut){
   if (k === 0 && premier && h1 && h1.offsetParent && (h1.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
       && (!tete || (h1.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))
       && cible.getBoundingClientRect().top - h1.getBoundingClientRect().top < 400) cible = h1;
-  if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
+  if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - (basNav ? Math.max(52, basNav + 8) : $("#navharm") && window.innerHeight > 500 ? 52 : 8)); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
    de niveau 2 ; un titre de l'écran ne descend que d'un niveau à la fois — « a) » (h4) sous le titre de l'activité (h2)
