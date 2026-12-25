@@ -319,3 +319,17 @@ un mot neuf est défini d'après la page elle-même, citée en source.
 - **Ce lot** : 34 mots : 19 repris d'un lexique du dépôt, même définition ; 10 écrits pour ce lot (donnée, particules fines, principe technique, microgramme (µg), moyenne, diffusion optique, gravimétrie, atténuation, TEOM, anonyme) ; 5 par renvoi au vocabulaire commun (système technique, comparer, identifier, décrire, relever).
 - **Vérifié** : `generer_lexique.py` sans refus (chaque mot est bien dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `tests_generer_lexique.py` 34/34 ; `controle_relief.py --strict` sans écart ; contrôles de la page et bancs du lot.
 - **Non vérifié** : la lecture par des élèves ; le choix des mots reste à relire par Pascal (en cas de doute, le mot est entré).
+
+## 25/12/2026 — Le vocabulaire relu, emploi par emploi
+
+Réponse de Pascal du 25/12/2026 à 11 h 53 (« Ce qui reste ouvert, prends-le en charge ; À toi : tu as carte blanche »). Ce matin, le sens de chaque mot repris d'un autre lexique n'avait été jugé que sur son **premier** emploi. Chaque mot repris est relu ici sur **tous** ses emplois dans la séquence ; un mot dont la définition ne dit pas le sens de la page est retiré, rangé à la bonne séance ou redéfini.
+
+- **« exigence » retiré** : dans cette page le mot veut dire « ce qu'une solution demande » (« chacune a un prix, un délai, une exigence ») ; la définition reprise parlait d'une règle imposée au concepteur, dans le diagramme pieuvre.
+- **« besoin » retiré** : le mot n'est écrit que dans « avoir besoin de » (« tu n'as besoin de rien d'autre ») ; la définition reprise était celle du besoin en technologie, point de départ d'un objet.
+- **« relever » retiré** : le verbe « relever » n'est écrit nulle part dans la séquence : seul le nom « relevé » y est, et il a sa définition.
+- **« problématique » redéfini** : la définition parlait de « l'atelier » : c'est celle des ateliers de programmation, alors que la page est une séquence. Avant : « La grande question à laquelle l'atelier cherche à répondre. » ; maintenant : « La question à laquelle la séquence cherche à répondre. »
+
+La page de la séquence n'est pas modifiée.
+
+- **Vérifié** : `generer_lexique.py` sans refus (chaque mot est dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `controle_relief.py --strict` sans écart.
+- **Non vérifié** : la lecture par des élèves.
