@@ -34,7 +34,7 @@ PARCOURS_SANS_PREUVE = ("1. arriver — gêne\n2. identifier — hésitation\n3.
 GRAPH = ("arriver : 8 s en moyenne, 14 s au maximum\nidentifier : 14 s et 27 s\n"
          "choisir : 40 s et 62 s\ndéverrouiller : 29 s et 83 s\npartir : 13 s et 23 s\n"
          "Ce que le graphique montre : choisir est la plus longue en moyenne, mais déverrouiller "
-         "a le plus grand écart, à cause des 9 reprises.\n"
+         "a le plus grand écart ; les 9 reprises ne prouvent pas la cause du retard.\n"
          "Ce qu'il ne montre pas : le ressenti des usagers.")
 ALGO_SANS_ECHEC = ("DÉBUT\nACTION : la borne ouvre l'ancrage\n"
                    "TEST : l'ancrage s'est-il ouvert ? OUI vers la fin, NON vers l'action\n"
@@ -201,11 +201,16 @@ with sync_playwright() as p:
     pg.wait_for_timeout(120)
     t("activité 2 : le graphique et sa lecture sont exigés",
       "deux phrases de lecture" in pg.inner_text("#fb2"))
+    pg.fill("#a2_graph", GRAPH.replace("29 s et 83 s","29 s et 999 s"))
+    pg.click('[data-check="2"]')
+    pg.wait_for_timeout(120)
+    t("activité 2 : maximum erroné refusé même avec les dix nombres",
+      "déverrouiller (maximum)" in pg.inner_text("#fb2") and not pg.evaluate("!!window.__valid[2]"))
     pg.fill("#a2_graph", GRAPH)
     pg.click('[data-check="2"]')
     pg.wait_for_timeout(120)
-    t("activité 2 : validée une fois le graphique relevé et lu",
-      "4 / 4" in pg.inner_text("#fb2"))
+    t("activité 2 : validée une fois les mesures justes et les phrases déposées",
+      "4 / 4" in pg.inner_text("#fb2") and "dix valeurs sont correctes" in pg.inner_text("#fb2") and pg.evaluate("!!window.__valid[2]"))
     t("n°43 : le corrigé du graphique est présent, replié",
       pg.evaluate("!!document.querySelector('details.correction img[src*=\"corrige\"]')")
       and not pg.evaluate("document.querySelector('details.correction img[src*=\"corrige\"]')"

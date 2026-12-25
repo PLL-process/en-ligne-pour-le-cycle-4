@@ -4368,8 +4368,8 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <p>Regarde l'écart <b>moyenne → maximum</b> de chaque étape. Quatre étapes ont un écart
     modeste. <br>Pour comparer, filtre « déverrouiller », puis lis les durées des lignes « oui » et « non » dans <code>reprise_necessaire</code>. Les témoignages renseignent sur le ressenti : le fichier ne permet pas de les relier aux lignes.</p></details>
 
-  <p class="critere" style="font-size:.9em;color:var(--sub)">🎯 <b>Critère de réussite&nbsp;:</b> au moins 3 réponses justes sur 4, et ce que le message de «&nbsp;Vérifier&nbsp;» te demande encore.</p>
-  <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
+  <p class="critere" style="font-size:.9em;color:var(--sub)">🎯 <b>Critère de réussite&nbsp;:</b> au moins 3 réponses justes sur 4, dix valeurs correctes et deux phrases de lecture déposées.</p>
+  <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ «&nbsp;Vérifier&nbsp;» contrôle les dix valeurs. Il te demande tes deux phrases, mais ne juge ni leur interprétation ni ton graphique&nbsp;: compare-les au corrigé, puis fais-les relire par ton professeur.</p>
   <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
   <p class="feedback" id="fb2" role="status"></p>
 
@@ -5502,16 +5502,48 @@ const CHECKS = {
                a2_3:"dit ce qui se passe, mais pas ce que les gens ressentent",
                a2_4:"l'étape « choisir »"};
     let ok=0; Object.entries(att).forEach(([id,v])=>{ if(val(id)===v) ok++; });
-    const t = val("a2_graph");
-    const lignes = t.split(/\n+/).map(x=>x.trim()).filter(x=>x.length>2).length;
-    /* dix valeurs attendues : cinq moyennes et cinq maximums */
-    const nombres = (t.match(/\d+/g)||[]).length;
-    /* la lecture doit nommer les deux étapes qui portent la leçon */
-    const bas = t.toLowerCase();
-    const lecture = /choisir/.test(bas) && /d[ée]verrouill/.test(bas);
-    const complet = lignes >= 6 && nombres >= 10 && lecture && t.trim().length >= 160;
-    return {score:ok,total:4,valide: ok>=3 && complet,
-      extra: complet ? "" : " Il faut les CINQ étapes avec leurs DEUX valeurs (moyenne et maximum), puis deux phrases de lecture qui nomment « choisir » ET « déverrouiller »."};
+    // 30 retraits simulés par étape : somme / effectif, maximum observé.
+    // Les cinq mesures sont autocorrigées ; le dessin et la lecture restent à relire.
+    const etapes=[
+      {nom:"arriver",motif:/\barriv(?:er|ee)\b/,somme:246,max:14},
+      {nom:"identifier",motif:/\bidentifi(?:er|cation)\b/,somme:427,max:27},
+      {nom:"choisir",motif:/\b(?:choisir|choix)\b/,somme:1194,max:62},
+      {nom:"déverrouiller",motif:/\bdeverrouill(?:er|age)\b/,somme:879,max:83},
+      {nom:"partir",motif:/\b(?:partir|depart)\b/,somme:377,max:23}
+    ];
+    const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    const lignes=val("a2_graph").split(/\n+/).map(x=>x.trim()).filter(Boolean);
+    const vues=new Set(), erreurs=[];
+    let structure=lignes.length>=5;
+    function correct(texte, attendu){
+      const t=texte.replace(",",".").replace("−","-"), n=Number(t);
+      const f=10**Math.min((t.split(".")[1]||"").length,6);
+      return n>=0 && Math.abs(n-Math.round(attendu*f)/f)<1e-8;
+    }
+    lignes.slice(0,5).forEach(ligne=>{
+      const l=norm(ligne).replace(/^\s*(?:etape\s+)?[1-5][.)-]\s*/,"");
+      const noms=etapes.filter(e=>e.motif.test(l));
+      const nombres=[...l.matchAll(/(?:^|[^\w.,+\-−])([+\-−]?\d+(?:[.,]\d+)?)/g)].map(m=>m[1]);
+      if(noms.length!==1 || nombres.length!==2 || vues.has(noms[0].nom)){structure=false;return;}
+      const e=noms[0]; vues.add(e.nom);
+      const moyen=l.search(/moyenne|\bmoy\b/), maximum=l.search(/maximum|\bmax\b/);
+      const inverse=moyen>=0 && maximum>=0 && maximum<moyen;
+      const moy=nombres[inverse?1:0], max=nombres[inverse?0:1];
+      if(!correct(moy,e.somme/30)) erreurs.push(e.nom+" (moyenne)");
+      if(!correct(max,e.max)) erreurs.push(e.nom+" (maximum)");
+    });
+    const suite=lignes.slice(5).join("\n"), lecture=norm(suite);
+    // Deux phrases, sans compter les caractères. La comparaison et son sens sont à relire.
+    const phrases=suite.split(/[.!?]+(?:\s|$)|\n+/).map(x=>x.trim()).filter(Boolean);
+    const depose=phrases.length>=2 && etapes[2].motif.test(lecture) && etapes[3].motif.test(lecture);
+    const valeurs=structure && vues.size===5 && erreurs.length===0;
+    const complet=valeurs && depose;
+    let message;
+    if(!structure || vues.size!==5) message=" Il faut les CINQ étapes, une par ligne, avec deux valeurs en secondes (moyenne puis maximum), puis deux phrases de lecture.";
+    else if(erreurs.length) message=" Reprends les mesures suivantes : "+erreurs.join(", ")+". Vérifie le filtre du CSV, le calcul de la moyenne et la plus grande durée du groupe.";
+    else if(!depose) message=" Les dix valeurs sont correctes. Ajoute deux phrases de lecture : nomme « choisir » et « déverrouiller », puis précise ce que le graphique ne montre pas.";
+    else message=" Les dix valeurs sont correctes. Tes deux phrases sont déposées : compare ton graphique et ton interprétation au corrigé, avec ton professeur.";
+    return {score:ok,total:4,valide:ok>=3 && complet,extra:message};
   },
   3: function(){
     const att={a3_1:"un losange : c'est un test à deux sorties",
@@ -5559,9 +5591,10 @@ const ENC_KO=["Rien de grave.","On reprend calmement.","Ce n'est pas encore acqu
 document.querySelectorAll("[data-check]").forEach(btn=>{
   btn.addEventListener("click", ()=>{
     const n=btn.dataset.check, r=CHECKS[n](), fb=$("fb"+n), ratio=r.score/r.total;
-    let msg = r.score + " / " + r.total + (n==="0" ? " réponses justes." : " points validés.");
+    let msg = r.score + " / " + r.total + (n==="0" ? " réponses justes." : n==="2" ? " réponses à choix justes." : " points validés.");
     // Le billet d'entrée n'est ni noté ni commenté comme une activité : il oriente (règle n°26).
     if(n==="0"){ fb.className="feedback show" + (r.valide ? " ok" : ""); }
+    else if(n==="2"){ fb.className="feedback show" + (r.valide ? " ok" : " mixte"); msg += r.valide ? " Activité validée : relis le graphique et tes phrases." : " Activité à reprendre."; }
     else if(r.valide){ fb.className="feedback show ok"; msg += " " + ENC_OK[r.score%3] + " Ouvre la correction : elle contient le corrigé complet, à comparer au tien."; }
     else if(ratio>=0.5){ fb.className="feedback show mixte"; msg += " " + ENC_MI[r.score%3]; }
     else { fb.className="feedback show err"; msg += " " + ENC_KO[r.score%3] + " Ouvre l'aide de niveau 2, puis reprends."; }
@@ -5667,6 +5700,13 @@ $("btnEssentiel").addEventListener("click", ()=>{
 
 /* ══════ Init ══════ */
 restore();
+// Une ancienne validation ne vaut plus avec des mesures enregistrées incorrectes.
+if(window.__valid[2] && !CHECKS[2]().valide){
+  window.__valid[2]=false;
+  $("fb2").className="feedback show mixte";
+  $("fb2").textContent=" Tes réponses enregistrées sont conservées. Les mesures ont maintenant un contrôle précis : vérifie de nouveau l’activité 2.";
+  save();
+}
 if(window.__exp["mode_essentiel"]) document.body.classList.add("essentiel");
 majEssentiel(); majProgress(); majHyp();
 </script>
