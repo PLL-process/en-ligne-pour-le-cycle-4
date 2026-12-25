@@ -27,6 +27,7 @@
                  font-size:.82em;font-weight:600;color:var(--sub)}
   .badges .badge.code{color:var(--hl)}
   footer{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}
+  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;overflow-wrap:anywhere}
   @media print{
     body{background:#fff;color:#000;padding:0}
     section{background:#fff;border:1px solid #666;break-inside:avoid}
@@ -35,9 +36,9 @@
        Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
        les 59 lexiques engendrés, et la première régénération l'a effacée (règle n°283). — */
     .compte,.sub{color:#1a6af8}
+    small.source{color:#444}
   }
 </style>
-<style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
 <!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
 /* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
@@ -1719,10 +1720,104 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence_C1.3-C1.4_SI_gestion_donnees.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 5e_C1.3</h1>
-<p class="sub ms-entete">30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">37 mots de l'ouverture et des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 <div class="badges ms-entete"><span class="badge niveau">Niveau 5e</span> <span title="Programme 2024 — 5e_C1.3 : Décrire le rôle des systèmes d’information dans le partage d’information." class="badge code">5e_C1.3</span> <span title="Programme 2024 — 5e_C1.4 : Recenser des données, les identifier, les classer, les représenter, les stocker, les retrouver dans une arborescence." class="badge code">5e_C1.4</span></div>
 </header>
 <main>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 19 mots</span></h2>
+ <dl>
+  <dt>CSV</dt>
+  <dd>Un format de fichier texte qui range un tableau en lignes, les cases étant séparées par un signe (ici le point-virgule). <small class="source">Source : même définition que dans le lexique de 5e_C1.1 ; même définition que dans le lexique de 3e_C1.1 ; la séquence, séance 2 (gestes du tableur : « garde Point-virgule coché comme séparateur ») ; IETF, RFC 4180, « Common Format and MIME Type for Comma-Separated Values (CSV) Files »</small></dd>
+  <dt>tableur</dt>
+  <dd>Logiciel qui sert à ranger des nombres dans un tableau et à faire des calculs avec eux. <small class="source">Source : Larousse en ligne, « tableur » — https://www.larousse.fr/dictionnaires/francais/tableur/76312 (même définition que dans le lexique de 3e_C1.1) (même définition que dans le lexique de 5e_C1.1)</small></dd>
+  <dt>hypothèse</dt>
+  <dd>Une explication que tu proposes avant de savoir, et qu&#x27;il faudra vérifier. <small class="source">Source : même définition que dans le lexique de 5e_C4.1 ; le vocabulaire de la séquence 5e_C7.1 du site, qui cite : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se</small></dd>
+  <dt>justifier</dt>
+  <dd>Donner la raison, preuve à l&#x27;appui. <small class="source">Source : même définition que dans le lexique de 5e_C1.1 ; même définition que dans le lexique de 5e_C4.1 ; le vocabulaire de la séquence 5e_C7.1 du site, qui cite : Atelier des représentations « Le besoin » (4e), « Les mots de l&#x27;exercice » de « Le besoin évolue : de l&#x27;arrosoir au système connecté », repris dans l&#x27;activité 5</small></dd>
+  <dt>simulé</dt>
+  <dd>Fabriqué pour ressembler au vrai, sans être vrai : des données simulées ne sont pas des mesures. <small class="source">Source : Larousse en ligne, « simuler », sens 3 et « être simulé » (être imité) — https://www.larousse.fr/dictionnaires/francais/simuler/72825 (même définition que dans le lexique de 4e_C1.1) (même définition que dans le lexique de 3e_C2.1) (même définition que dans le lexique de 5e_C1.1)</small></dd>
+  <dt>CRCN</dt>
+  <dd>Cadre de référence des compétences numériques : la liste des compétences numériques, celle qu&#x27;on retrouve dans Pix. <small class="source">Source : même définition que dans le lexique de 5e_C1.1 ; même définition que dans le lexique de 3e_C1.1 ; la séquence, légende des étiquettes : « le cadre des compétences numériques, celui qu&#x27;on retrouve dans Pix »</small></dd>
+  <dt>problématique</dt>
+  <dd>La grande question à laquelle l&#x27;atelier cherche à répondre. <small class="source">Source : même définition que dans le lexique de 5e_C1.1 ; même définition que dans le lexique de 5e_C9.1 ; Larousse en ligne, « problématique », nom : « Ensemble des questions, des problèmes concernant un domaine de connaissances » — https://www.larousse.fr/dictionnaires/francais/probl%C3%A9matique</small></dd>
+  <dt>système d&#x27;information</dt>
+  <dd>Des personnes, des règles et des machines qui partagent des données. Il sert à collecter, ranger, garder, retrouver et utiliser ces données. <small class="source">Source : la séquence, « Ce que tu vas apprendre » : « un système d&#x27;information : des personnes, des règles et des machines qui partagent des données »</small></dd>
+  <dt>donnée</dt>
+  <dd>Un fait noté tel quel : un nombre, une date, un nom. Choisie et triée pour aider quelqu&#x27;un, elle devient une information. <small class="source">Source : la séquence, tableau des compétences : « Le système d&#x27;information transforme des données en informations utiles à des acteurs. »</small></dd>
+  <dt>information</dt>
+  <dd>Ce qu&#x27;on tire des données pour aider quelqu&#x27;un à comprendre ou à décider. <small class="source">Source : la séquence, séance 3 : « Une information : ____ , parce qu&#x27;elle l&#x27;aide à ____. » ; tableau des compétences : « des informations utiles à des acteurs »</small></dd>
+  <dt>acteur</dt>
+  <dd>Une personne ou un service qui se sert du système d&#x27;information. <small class="source">Source : la séquence, Bilan : « Un système d&#x27;information associe des acteurs, des règles, des données, des matériels, des logiciels et des réseaux. »</small></dd>
+  <dt>arborescence</dt>
+  <dd>Des dossiers rangés les uns dans les autres, comme les branches d&#x27;un arbre. Bien faite, elle aide à chercher, à sauvegarder et à partager. <small class="source">Source : la séquence, séance 2 : « Une arborescence explicite facilite la recherche, la sauvegarde et le partage. »</small></dd>
+  <dt>dossier</dt>
+  <dd>Un endroit de l&#x27;ordinateur où l&#x27;on range des fichiers. Il peut en contenir d&#x27;autres, plus petits. <small class="source">Source : la séquence, « Ce que tu dois savoir faire » : « Classer et nommer des fichiers dans des dossiers clairs. »</small></dd>
+  <dt>sauvegarder</dt>
+  <dd>Garder une copie d&#x27;un fichier à un deuxième endroit, pour le retrouver s&#x27;il est perdu ou abîmé. <small class="source">Source : la séquence, tableau du CRCN : « Sauvegarder des fichiers dans l&#x27;ordinateur utilisé et dans un espace de stockage partagé et sécurisé, afin de pouvoir les réutiliser. »</small></dd>
+  <dt>collecter</dt>
+  <dd>Rassembler des données, une à une, pour s&#x27;en servir ensuite. <small class="source">Source : la séquence, problématique : « collecter, organiser, stocker, retrouver et exploiter des données »</small></dd>
+  <dt>chemin du fichier</dt>
+  <dd>La suite des dossiers à ouvrir pour arriver à un fichier. <small class="source">Source : la séquence, séance 1 : « Cette suite s&#x27;appelle le chemin du fichier. »</small></dd>
+  <dt>comparer</dt>
+  <dd>Regarder deux choses côte à côte pour dire ce qu&#x27;elles ont de pareil et ce qu&#x27;elles ont de différent. <small class="source">Source : TLFi (CNRTL), « comparer », sens A (rapprocher pour faire voir les ressemblances et les différences) — https://www.cnrtl.fr/definition/comparer</small></dd>
+  <dt>identifier</dt>
+  <dd>Reconnaître une chose et dire son nom, ou dire à quelle famille elle appartient. <small class="source">Source : TLFi (CNRTL), « identifier », sens C (reconnaître à certains traits ; reconnaître comme appartenant à une catégorie) — https://www.cnrtl.fr/definition/identifier</small></dd>
+  <dt>décrire</dt>
+  <dd>Dire en détail comment est une chose : ce qu&#x27;on voit, ses parties, ce qu&#x27;elle fait. <small class="source">Source : TLFi (CNRTL), « décrire », sens B.1 (représenter en détail, par écrit ou oralement) — https://www.cnrtl.fr/definition/d%C3%A9crire</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 15 mots</span></h2>
+ <dl>
+  <dt>base de données</dt>
+  <dd>Un ensemble de données rangées de façon à les retrouver vite. Ici, elle est gardée sur le serveur. <small class="source">Source : la séquence, séance 1 : « la base de données du serveur »</small></dd>
+  <dt>capteur</dt>
+  <dd>Élément qui mesure une grandeur (chaleur, fumée, lumière) et la transforme en un signal, souvent électrique, qu&#x27;une machine peut utiliser. <small class="source">Source : Larousse en ligne, « capteur » : « Organe qui élabore, à partir d&#x27;une grandeur physique, une autre grandeur physique » — https://www.larousse.fr/dictionnaires/francais/capteur (même définition que dans le lexique de 5e_C7.4)</small></dd>
+  <dt>carte mentale</dt>
+  <dd>Un schéma qui part d&#x27;une idée centrale et range les idées sur des branches. On dit aussi carte heuristique, et mind map en anglais. <small class="source">Source : Atelier des représentations « La carte mentale » (5e), « Les mots de l&#x27;exercice » de « Ranger les données du projet dans une carte mentale » (même définition que dans le lexique de 4e_C1.1)</small></dd>
+  <dt>critère</dt>
+  <dd>Ce qui sert à juger : un critère de réussite dit à quoi on reconnaît un travail réussi. <small class="source">Source : même définition que dans le lexique de 5e_C4.1 ; le vocabulaire de la séquence 4e_C1.1 du site, qui cite : Larousse en ligne, « critère », sens 1 — https://www.larousse.fr/dictionnaires/francais/crit%C3%A8re/20567</small></dd>
+  <dt>extension</dt>
+  <dd>La fin du nom d&#x27;un fichier, après le point. Elle dit le format : .jpg une image, .csv un tableau de valeurs, .odt un texte. <small class="source">Source : la séquence, séance 1 : « L&#x27;extension, après le point, dit le format : .jpg une image, .csv un tableau de valeurs, .odt un texte. »</small></dd>
+  <dt>format</dt>
+  <dd>En informatique, la façon dont les données d&#x27;un fichier sont rangées (.csv, .ods…). <small class="source">Source : Larousse en ligne, « format », sens 6 (informatique) — https://www.larousse.fr/dictionnaires/francais/format/34637 (même définition que dans le lexique de 3e_C1.1) (même définition que dans le lexique de 5e_C1.1)</small></dd>
+  <dt>LED</dt>
+  <dd>Une petite lampe électronique qui éclaire beaucoup en consommant peu. Le nom vient de l&#x27;anglais ; en français : diode électroluminescente. <small class="source">Source : même définition que dans le lexique de 5e_C4.1 ; la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>luminosité</dt>
+  <dd>La quantité de lumière qu&#x27;il y a : il fait plus ou moins clair. <small class="source">Source : même définition que dans le lexique de 5e_C4.1 ; le vocabulaire de la séquence 4e_C9.1 du site, qui cite : Larousse en ligne, « luminosité », sens 2 : « selon qu&#x27;elle paraît émettre plus ou moins de lumière » ; exemple : « Luminosité insuffisante pour prendre une photo » — https://www.larousse.fr/dictionnaires/francais/luminosit%C3%A9 ; l&#x27;exemple : la séquence, séance 1</small></dd>
+  <dt>lux</dt>
+  <dd>L&#x27;unité qui mesure la lumière reçue. Repères : le crépuscule, 10 à 50 lux ; une salle de classe, 300 à 500 lux. <small class="source">Source : même définition que dans le lexique de 5e_C6.1 ; la séquence, séance 1 (« La lumière se mesure en lux »)</small></dd>
+  <dt>relevé</dt>
+  <dd>Une mesure notée à un moment précis. <small class="source">Source : même définition que dans le lexique de 5e_C1.1 ; même définition que dans le lexique de 3e_C2.1 ; même définition que dans le lexique de 4e_C6.1 ; la séquence, séance 1 (encadré « À retenir »)</small></dd>
+  <dt>relever</dt>
+  <dd>Noter par écrit une valeur ou une information qu&#x27;on vient de lire ou de mesurer. <small class="source">Source : TLFi (CNRTL), « relever », sens C.2.b (noter par écrit ; noter le chiffre indiqué par un compteur) — https://www.cnrtl.fr/definition/relever</small></dd>
+  <dt>réseau</dt>
+  <dd>Ce qui relie des appareils pour qu&#x27;ils échangent des données. <small class="source">Source : la séquence, séance 1 : « le réseau qui relie les vélos »</small></dd>
+  <dt>serveur</dt>
+  <dd>Un ordinateur toujours allumé, qui répond aux demandes des autres appareils : il leur envoie des pages, des vidéos, des messages. <small class="source">Source : même définition que dans le lexique de 5e_C4.1 ; le vocabulaire de la séquence 5e_C4.7 du site, qui cite : « Le rôle d&#x27;un terminal, d&#x27;une carte réseau, des liaisons, d&#x27;un commutateur, d&#x27;un routeur, d&#x27;un serveur », fiche de connaissances de l&#x27;académie de Bordeaux (programme 2024)</small></dd>
+  <dt>table structurée</dt>
+  <dd>Un tableau où chaque ligne est une mesure et chaque colonne une information : on peut alors trier et filtrer. <small class="source">Source : même définition que dans le lexique de 4e_C4.1 ; la séquence, séance 2 (encadré « À retenir »)</small></dd>
+  <dt>technicien</dt>
+  <dd>Un professionnel qui connaît bien une technique et sait l&#x27;utiliser. <small class="source">Source : même définition que dans le lexique de 5e_C5.1 ; le vocabulaire de la séquence 5e_C9.1 du site, qui cite : Larousse en ligne, « technicien », sens 2 : « Professionnel qualifié d&#x27;une technique » — https://www.larousse.fr/dictionnaires/francais/technicien ; l&#x27;exemple : la séquence, l&#x27;ouverture</small></dd>
+ </dl>
+</section>
+<section id="seance-s2">
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 1 mot</span></h2>
+ <dl>
+  <dt>règle de nommage</dt>
+  <dd>La façon convenue d&#x27;écrire le nom d&#x27;un fichier, la même pour tous : la date, le type, le contenu, la version. <small class="source">Source : la séquence, séance 2 : « Règle de nommage : AAAA-MM-JJ_type_contenu_version.ext »</small></dd>
+ </dl>
+</section>
+<section id="seance-s3">
+ <h2>📚 Séance 3 — les mots de la séance <span class="compte">· 2 mots</span></h2>
+ <dl>
+  <dt>maintenance</dt>
+  <dd>L&#x27;entretien et la réparation d&#x27;un objet. En anglais : maintenance. <small class="source">Source : même définition que dans le lexique de 5e_C2.1 ; la séquence, activité 3 (l&#x27;agent de maintenance, la vis unique) ; la synthèse élève du lot</small></dd>
+  <dt>panne</dt>
+  <dd>Un défaut qui empêche un objet de fonctionner. <small class="source">Source : même définition que dans le lexique de 5e_C4.1 ; la séquence, séance 4</small></dd>
+ </dl>
+</section>
 <section>
  <h2>C1.3 <span class="compte">· 16 notions</span></h2>
  <dl>
@@ -1786,7 +1881,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dt>Le séparateur d&#x27;un CSV</dt>
   <dd>À l&#x27;import d&#x27;un CSV, on choisit le signe qui sépare les valeurs dans le fichier : ici, le point-virgule.</dd>
   <dt>La trace d’un rangement réussi</dt>
-  <dd>Une preuve <abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> doit pouvoir être observée après l’activité.</dd>
+  <dd>Une preuve CRCN doit pouvoir être observée après l’activité.</dd>
   <dt>Travailler sur une copie</dt>
   <dd>Les données brutes sont une référence à conserver intacte.</dd>
   <dt>Trier</dt>
@@ -1795,7 +1890,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </section>
 </main>
 <footer>
-  Chaque ligne provient d'une question de qcm_systemes_information_donnees.html. Rien n'a été réécrit ici :
+  Les mots des séances viennent de vocabulaire_5e_C1.3.json : chacun porte sa source, et chacun
+  figure dans le texte de sa séance (ou de l'ouverture, pour les mots de base).
+  Les notions viennent mot pour mot des QCM (qcm_systemes_information_donnees.html) : rien n'a été réécrit ici,
   ce lexique rassemble ce que les corrections disaient déjà, une par une.
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>
