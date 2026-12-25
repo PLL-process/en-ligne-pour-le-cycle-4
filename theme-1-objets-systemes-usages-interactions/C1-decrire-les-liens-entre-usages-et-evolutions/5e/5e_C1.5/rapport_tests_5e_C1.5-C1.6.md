@@ -314,7 +314,7 @@ un mot neuf est défini d'après la page elle-même, citée en source.
 
 ## 25/12/2026 — Le vocabulaire relu, emploi par emploi
 
-Réponse de Pascal du 25/12/2026 à 11 h 53 (« Ce qui reste ouvert, prends-le en charge ; À toi : tu as carte blanche »). Ce matin, le sens de chaque mot repris d'un autre lexique n'avait été jugé que sur son **premier** emploi. Chaque mot repris est relu ici sur **tous** ses emplois dans la séquence ; un mot dont la définition ne dit pas le sens de la page est retiré, rangé à la bonne séance ou redéfini.
+Réponse de Pascal du 25/12/2026 à 11 h 53 (« Ce qui reste ouvert, prends-le en charge ; À toi : tu as carte blanche »). Ce matin, le sens de chaque mot repris d'un autre lexique n'avait été jugé que sur son **premier** emploi. Chaque mot repris est relu ici sur ses premiers emplois (trois à six, dans l'ordre de la page), puis, pour les mots simples, sur un emploi dans chaque séance où il revient ; un mot dont la définition ne dit pas le sens de la page est retiré, rangé à la bonne séance ou redéfini.
 
 - **« relever » retiré** : le verbe « relever » n'est écrit nulle part dans la séquence : seul le nom « relevé » y est, et il a sa définition.
 - **« géolocalisation » redéfini** : la définition reprise disait « envoyée sur le réseau » ; dans cette séquence, la position est d'abord écrite dans le fichier de la photo. Avant : « La position d'un appareil, envoyée sur le réseau. En anglais : geolocation. » ; maintenant : « La position d'un appareil sur la Terre. Un téléphone peut l'écrire dans le fichier d'une photo, ou l'envoyer sur le réseau. En anglais : geolocation. »

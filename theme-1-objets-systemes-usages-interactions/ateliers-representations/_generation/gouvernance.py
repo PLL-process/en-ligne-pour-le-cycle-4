@@ -259,8 +259,12 @@ def readme_general(ateliers):
         L.append("| [%s](%s/README.md) — %s | %s | %s | %d |" % (brut(at.TITRE), at.SLUG, brut(at.ETIQUETTE_COURTE),
                                                             ", ".join(at.NIVEAUX), ", ".join(codes), nb))
     L += ["", "Fabrication : `_generation/` (lire `CONSIGNES_REDACTION.md` avant d'écrire un atelier). "
-          "Assembler : `build.py`, `build_qcm.py`, `incrustations.py` ; tester : `banc_ateliers.py` ; "
-          "gouvernance : `gouvernance.py`.", ""]
+          "Assembler : `build.py`, `build_qcm.py`, `incrustations.py` ; tester : `banc_ateliers.py`, `banc_rappels_cdc.py` ; "
+          "gouvernance : `gouvernance.py`.", "",
+          "Après un changement des étiquettes (`reserve_choix.css`, `reserve_cdc_dock.css`, `reserve_choix.js`) : `build.py` "
+          "pour les ateliers, puis `reserve_choix.py --poser` pour les séquences qui portent le bloc, et `--verifier`. "
+          "Dans un banc, un tableau à étiquettes se remplit par le geste de l'élève (`geste_menu.choisir` : la case, puis "
+          "l'étiquette), jamais par une valeur posée par script.", ""]
     return "\n".join(L)
 
 

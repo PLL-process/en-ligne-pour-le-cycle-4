@@ -229,7 +229,7 @@ Le vocabulaire livré ce matin définissait « exigence », « sécurité », «
 
 ## 25/12/2026 — Le vocabulaire relu, emploi par emploi
 
-Réponse de Pascal du 25/12/2026 à 11 h 53 (« Ce qui reste ouvert, prends-le en charge ; À toi : tu as carte blanche »). Ce matin, le sens de chaque mot repris d'un autre lexique n'avait été jugé que sur son **premier** emploi. Chaque mot repris est relu ici sur **tous** ses emplois dans la séquence ; un mot dont la définition ne dit pas le sens de la page est retiré, rangé à la bonne séance ou redéfini.
+Réponse de Pascal du 25/12/2026 à 11 h 53 (« Ce qui reste ouvert, prends-le en charge ; À toi : tu as carte blanche »). Ce matin, le sens de chaque mot repris d'un autre lexique n'avait été jugé que sur son **premier** emploi. Chaque mot repris est relu ici sur ses premiers emplois (trois à six, dans l'ordre de la page), puis, pour les mots simples, sur un emploi dans chaque séance où il revient ; un mot dont la définition ne dit pas le sens de la page est retiré, rangé à la bonne séance ou redéfini.
 
 - **« condition » retiré** : la définition reprise est celle de la programmation (« une question qui a deux réponses, OUI ou NON ») ; ici le mot veut dire « ce que l'objet doit respecter » et « ce qui entoure un essai », et la page l'explique elle-même.
 - **« niveau » rangé à la séance 3** (au lieu de l'ouverture) : avant la séance 3 le mot désigne la classe ou le niveau d'une aide ; le sens défini, celui du cahier des charges, commence à la séance 3.
