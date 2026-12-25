@@ -11,6 +11,8 @@ name: Fusion automatique des PR de thème
 #   précis (--match-head-commit) : un commit poussé entre-temps n'est jamais
 #   fusionné sans être passé par la garde.
 # - Fusion par commit de fusion, comme les fusions faites à la main.
+# - Garde lue trop tôt (son contrôle n'est pas encore dans la liste) : cinq lectures, espacées de 15 à 60 s.
+#   Si la garde a réussi et que son contrôle ne se montre toujours pas, le flux échoue (rouge).
 # - Fusion refusée (main vient de bouger) : quatre essais, espacés de 15 à 60 s, sur le
 #   même commit. Si le refus tient, ou s'il y a un conflit, le flux échoue (rouge) : une PR
 #   verte restée ouverte ne doit jamais passer inaperçue. Banc : _outils/tests_fusion_auto_themes.py.
@@ -82,14 +84,36 @@ jobs:
             if [ "$DRAFT" = "true" ]; then echo "#$PR : brouillon, on attend."; return 0; fi
             if [ "$ATTENDRE" = "true" ]; then echo "#$PR : étiquette attendre-Pascal, laissée à la main."; return 0; fi
 
-            CR=$(gh api "repos/$R/commits/$SHA/check-runs?per_page=100")
-            PERI=$(jq -r '[.check_runs[] | select(.name == "perimetre")] | sort_by(.started_at) | last | if . == null then "absent" else (.conclusion // .status) end' <<<"$CR")
+            # La garde vient de finir, mais la liste des contrôles peut la montrer en retard : « perimetre » absent,
+            # en file ou en cours, plus d'une minute après (25/12/2026 : 7 PR de thème sur 32 restées ouvertes,
+            # garde verte, dans un flux terminé « en succès » sur « perimetre = absent, pas de fusion »).
+            # On relit, cinq lectures au plus, espacées de 15 à 60 s. Un contrôle rouge, lui, ne se relit pas.
+            local LECTURE
+            for LECTURE in 1 2 3 4 5; do
+              CR=$(gh api "repos/$R/commits/$SHA/check-runs?per_page=100")
+              PERI=$(jq -r '[.check_runs[] | select(.name == "perimetre")] | sort_by(.started_at) | last | if . == null then "absent" else (.conclusion // .status) end' <<<"$CR")
+              case "$PERI" in absent|queued|in_progress|pending|waiting|requested) ;; *) break ;; esac
+              if [ "$LECTURE" = 5 ]; then break; fi
+              echo "#$PR : perimetre = $PERI à la lecture $LECTURE ; relecture dans $((LECTURE * ${PAUSE:-15})) s."
+              sleep $((LECTURE * ${PAUSE:-15}))
+            done
             AUTRES=$(jq -r '[.check_runs[] | select(.name != "perimetre" and .name != "fusion")
                              | select(.status != "completed" or ((.conclusion // "") | IN("success", "neutral", "skipped") | not))
                              | .name] | unique | join(", ")' <<<"$CR")
             ST=$(gh api "repos/$R/commits/$SHA/status" --jq 'if .total_count == 0 then "aucun" else .state end')
 
-            if [ "$PERI" != "success" ]; then echo "#$PR : perimetre = $PERI, pas de fusion."; return 0; fi
+            if [ "$PERI" != "success" ]; then
+              case "$PERI" in
+                absent|queued|in_progress|pending|waiting|requested)
+                  # La garde a réussi sur CE commit (c'est elle qui a lancé ce flux) et son contrôle ne se montre
+                  # toujours pas : on ne fusionne pas à l'aveugle, mais le flux ÉCHOUE, pour que cela se voie.
+                  if [ "$EVENEMENT" = "workflow_run" ] && [ "$SHA" = "$GARDE_SHA" ]; then
+                    echo "::error::#$PR : la garde a réussi sur ce commit, mais le contrôle « perimetre » reste « $PERI » après $LECTURE lectures — relancer ce flux à la main (Run workflow)."
+                    ECHECS=$((ECHECS + 1)); return 0
+                  fi ;;
+              esac
+              echo "#$PR : perimetre = $PERI, pas de fusion."; return 0
+            fi
             if [ -n "$AUTRES" ]; then echo "#$PR : contrôles pas tous verts ($AUTRES), on attend."; return 0; fi
             if [ "$ST" != "aucun" ] && [ "$ST" != "success" ]; then echo "#$PR : statut $ST, on attend."; return 0; fi
 
