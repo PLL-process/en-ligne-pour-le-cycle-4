@@ -153,3 +153,10 @@ Réponse de Pascal du 25/12 (« 4. oui »). La source des exercices d'atelier (`
 du 24/12 a retiré : une régénération ne le ramènera pas. Dans cette page, l'exercice incrusté perd la consigne « ② Choisis, pour chaque question, la phrase qui l'explique. », écrite en gras d'un bout à l'autre (« ① Lis le schéma. » reste un repère en gras). Aucun mot ne change.
 
 - **Vérifié** : `incrustations.py --verifier` « à jour » ; contrôles de la page et bancs du lot identiques avant et après ; `controle_relief.py --strict` sans écart ; vu à 390 px.
+
+
+## 25/12/2026 — A3 et A5 : mesures vérifiées, raisonnements relus
+
+- **Avant, Chrome sur Pages :** A3 validée (6/6) avec « 99 m, 88 m » répétés, sans les mesures du tableau ; A5 validée (2/2) avec 45 répétitions de « 12. ». Les seuils de longueur et les regex n'établissaient pas la pertinence.
+- **Après :** A3 contrôle séparément les trois distances du CSV simulé (3,2 ; 5,8 ; 1,6 m), accepte virgule/point et n'accepte pas une chaîne de valeurs arbitraires. Le tableau est rappelé au point d'usage. La conclusion en trois phrases et les trois critères déclarés sont enregistrés localement pour relecture par le professeur. En A5, les deux choix restent notés sur 2, le texte libre est enregistré après quatre autocontrôles déclarés, sans seuil de longueur ni jugement automatique. Les validations anciennes sont retirées si incomplètes ; les productions sont conservées. Modifier le texte invalide et remet les cases de relecture à zéro.
+- **Banc ciblé :** `node banc_validations_shanghai.mjs sequence_5e_C3.1-C3.4_shanghai.html` : 9/15 avant, 15/15 candidat. Six choix/2 choix et seuils 5/6, 2/2 préservés ; 26 autres scripts identiques, aucun média/relief/moteur commun touché. Test Python du lot actualisé (les réponses sont des radios, pas des selects). Syntaxe vérifiée. Le binaire Chromium local est absent : suite Playwright locale intégrale non exécutée. Recette sur Pages à effectuer après déploiement.
