@@ -299,9 +299,12 @@ const run = async () => {
   /* ════════ ACTIVITÉ 3 ════════ */
   for (const id of ["a3_q1","a3_q2","a3_q3","a3_q4"]) await bonne(id);
   await page.click('[data-check="3"]');
-  ok("verrou de rédaction : act. 3 refusée sans journal chiffré",
-     (await page.textContent("#fb3")).includes("VALEURS"));
+  ok("act. 3 : journal vide refusé",
+     (await page.textContent("#fb3")).includes("Rédige ton journal") && !(await page.evaluate(() => !!window.__valid.act3)));
   await page.fill("#a3_journal", "J'ai mis H = 25 et heure = 8, la console a affiché POMPE ON. Puis H = 55 : POMPE OFF. Enfin H = 25 avec heure = 23 : POMPE OFF, ce qui m'a surpris au début.");
+  await page.click('[data-check="3"]');
+  ok("act. 3 : journal non relu, aucune validation", (await page.textContent("#fb3")).includes("0/3 critères déclarés") && !(await page.evaluate(() => !!window.__valid.act3)));
+  for (let i=1;i<=3;i++) await page.check("#a3_relue_"+i);
   /* n°333 (25/11/2026) : l'élève écrit sa décision dans l'éditeur de l'activité 3 ; la page la juge en l'exécutant sur
      huit cas. Avant ce jour, l'activité se validait sans que personne ne lise ce programme. */
   await page.click('[data-check="3"]');
@@ -311,11 +314,16 @@ const run = async () => {
   await executerBloc(page, "edpy-a3", 'SEUIL = 40\nHEURE_DEBUT = 6\nHEURE_FIN = 10\nH = 25\nheure = 8\nif H < SEUIL and heure >= HEURE_DEBUT and heure <= HEURE_FIN:\n    print("POMPE ON")\nelse:\n    print("POMPE OFF")\n');
   await page.waitForFunction(() => /conformes/.test((document.getElementById("edpy-a3-banc") || {}).textContent || ""));
   await page.waitForTimeout(700);   // l'éditeur sauvegarde 500 ms après la dernière frappe (un « change ») : on vérifie après, comme l'élève
+  for (let i=1;i<=3;i++) await page.check("#a3_relue_"+i);
   await page.click('[data-check="3"]');
   ok("activité 3 validée (4/4 + journal + essais au banc + programme 8 / 8)",
-     (await page.textContent("#fb3")).includes("4 / 4") && !(await page.textContent("#fb3")).includes("banc d'essai"),
+     (await page.textContent("#fb3")).includes("4 / 4") && (await page.evaluate(() => !!window.__valid.act3)),
      await page.textContent("#fb3"));
   await shot(page, "act3_validee");
+  await page.uncheck("#a3_relue_2");
+  ok("act. 3 : décocher un critère retire la validation", !(await page.evaluate(() => !!window.__valid.act3)));
+  await page.check("#a3_relue_2"); await page.click('[data-check="3"]');
+  ok("act. 3 : relecture déclarée à nouveau", await page.evaluate(() => !!window.__valid.act3));
 
   /* ════════ ACTIVITÉ 4 — le jeu d'essais (audit du 19/11/2026) ════════ */
   for (const [id, v] of [["a4_a1","pompe ON"],["a4_a2","pompe OFF"],["a4_a3","pompe OFF"],
@@ -471,6 +479,7 @@ const run = async () => {
   ok("act. 6 · une étiquette posée sur la lampe coche son groupe", (await page.inputValue("#a6_c2")) === "CONVERTIR", await page.inputValue("#a6_c2"));
   await bonne("a6_q1");
   await page.fill("#a6_just", "J'allume à 20 et j'éteins à 60, soit une bande de 40 points, parce que la luminosité varie beaucoup au crépuscule : nuages, phares, reflets.");
+  for (let i=1;i<=2;i++) await page.check("#a6_relue_"+i);
   await page.click('[data-check="6"]');
   ok("act. 6 · refusée tant que le programme n'a pas été exécuté (la page juge ce qu'il fait)", (await page.textContent("#fb6")).includes("exécute-le d'abord"));
   await page.evaluate(() => document.addEventListener("editeur-py:fin", e => { if (e.detail.champ === "reinv") window.__n6 = (window.__n6 || 0) + 1; }));
@@ -506,7 +515,10 @@ const run = async () => {
      rBon.fb.includes("2 / 6") && rBon.fb.includes("chaînes du lampadaire") && !(await page.evaluate(() => window.__valid.act6)), rBon.fb);
   for (const [id, v] of [["a6_c1", "DISTRIBUER"], ["a6_c3", "Ordre"], ["a6_c4", "Énergie électrique"], ["a6_c5", "Énergie cinétique"]]) await page.selectOption("#" + id, v);
   await page.click('[data-check="6"]');
-  ok("activité 6 validée (4 étiquettes justes sur 5 — la sortie de la lampe dite « cinétique » —, programme exécuté sur la nuit simulée, justification chiffrée)",
+  ok("act. 6 : le programme modifié impose une nouvelle relecture", (await page.textContent("#fb6")).includes("0/2 critères déclarés") && !(await page.evaluate(() => !!window.__valid.act6)));
+  for (let i=1;i<=2;i++) await page.check("#a6_relue_"+i);
+  await page.click('[data-check="6"]');
+  ok("activité 6 validée (4 étiquettes justes sur 5 — la sortie de la lampe dite « cinétique » —, programme exécuté sur la nuit simulée, justification et relecture déclarées)",
      (await page.textContent("#fb6")).includes("5 / 6") && (await page.evaluate(() => window.__valid.act6)), await page.textContent("#fb6"));
   await page.selectOption("#a6_c5", "Énergie lumineuse");
   await page.click('[data-check="6"]');
@@ -524,6 +536,7 @@ const run = async () => {
   const n6 = await page.evaluate(() => window.__n6 || 0);
   await page.click("#edpy-a6 .editeur-py-executer");
   await page.waitForFunction(k => (window.__n6 || 0) > k, n6, { timeout: 30000 });
+  for (let i=1;i<=2;i++) await page.check("#a6_relue_"+i);
   await page.click('[data-check="6"]');
   await shot(page, "act6_validee");
 
