@@ -5957,6 +5957,11 @@ heure = <span class="num">8</span>
       <h4>b) Mon journal d'exécution</h4>
       <label for="a3_journal" style="display:block">Note ce que tu as <b>fait</b> et ce que tu as <b>vu</b> :<br>① les valeurs que tu as essayées ;<br>② ce que la console a affiché ;<br>③ ce qui t'a surpris.<br>Pas « ça marche » : des valeurs et des résultats.</label>
       <textarea id="a3_journal" style="min-height:110px" placeholder="J'ai mis H = … et heure = … , la console a affiché …&#10;Puis j'ai essayé …&#10;Ce qui m'a surpris : …"></textarea>
+      <fieldset class="note-autocontrole" style="border:1px solid var(--sub);border-radius:10px;padding:.65rem .8rem;margin:.75rem 0 0"><legend>🔎 Relis ta production avant de la déposer</legend><p style="font-size:.9em;margin:.2rem 0">Coche uniquement les éléments que tu retrouves dans ton propre texte.</p>
+        <label for="a3_relue_1" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a3_relue_1" style="width:20px;height:20px;flex:none"> <span>J’ai indiqué les valeurs d’humidité et d’heure réellement essayées.</span></label>
+        <label for="a3_relue_2" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a3_relue_2" style="width:20px;height:20px;flex:none"> <span>J’ai noté ce que la console a affiché pour mes essais.</span></label>
+        <label for="a3_relue_3" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a3_relue_3" style="width:20px;height:20px;flex:none"> <span>J’ai indiqué ce qui m’a surpris, ou expliqué si le résultat correspondait à mon attente.</span></label>
+      </fieldset>
       <details class="etayage">
         <summary>🪜 Version étayée — des phrases à compléter</summary>
         <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre.</p>
@@ -5967,7 +5972,7 @@ heure = <span class="num">8</span>
           <li>Ce qui m'a surpris : ____ .</li>
         </ul>
       </details>
-      <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
+      <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ «&nbsp;Vérifier&nbsp;» contrôle les réponses à choix et les essais exécutés, puis enregistre le dépôt et ta relecture déclarée. Ton professeur évalue la pertinence de ton texte.</p>
       <button class="btn small" data-check="3" style="margin-top:8px">✔ Vérifier mes réponses (et mes essais au banc)</button>
       <div class="feedback" id="fb3" role="status"></div>
     </div>
@@ -5998,7 +6003,7 @@ heure = <span class="num">8</span>
     </details>
     <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs">oublier les deux-points en fin de ligne <code>if</code> ; ne pas indenter la ligne qui suit (en Python, le décalage est la structure) ; écrire <code>=</code> au lieu de <code>==</code> dans un test ; oublier de télécharger son fichier sous son nom — la page garde le programme sur CET ordinateur seulement.</div></details>
     <div class="retenir" data-relief-cache><b>📌 À retenir :</b> un <b data-relief="n" data-def="Une suite d&#x27;instructions écrites pour une machine, qui réalise un algorithme. Ici, le programme décide d&#x27;allumer ou d&#x27;éteindre la pompe.">programme</b> se compose de <b>réglages</b> (les <b data-relief="n" data-def="Une valeur fixée quand on écrit le programme, et qui ne change pas pendant qu&#x27;il tourne. Ici, SEUIL = 40, écrit en haut : pour changer le réglage, on ne touche qu&#x27;à cette ligne." data-terme="constante">constantes</b>, en haut), d'<b>entrées</b>, d'une <b>décision</b> et d'<b>actions</b>. <code>and</code> exige que tout soit vrai, <code>or</code> se contente d'une seule : la confusion des deux <strong data-relief="v">ne fait pas</strong> planter le programme, elle le fait <b>mentir</b>. Les blocs et le texte disent la même chose.</div>
-    <div class="critere"><b>🎯 Critère de réussite :</b> 4 réponses justes sur 4, un journal qui cite des <b>valeurs</b> et des <b>résultats</b>, et au banc d'essai : l'humidité variée ✔ et l'essai « sol sec hors plage » ✔.</div>
+    <div class="critere"><b>🎯 Critère de réussite :</b> 4 réponses justes sur 4, un journal déposé et ses trois critères de relecture déclarés ; le banc Python (huit cas) réussi et au banc d'essai : l'humidité variée ✔ et l'essai « sol sec hors plage » ✔.</div>
   </div>
 
   <div class="activite" id="act4">
@@ -7115,6 +7120,10 @@ def eteindre_lampadaire():
 </fieldset></div>
       <label for="a6_just" style="display:block;margin-top:10px"><b>Justifie tes deux seuils :</b> quelles valeurs as-tu choisies, et pourquoi cet écart-là plutôt qu'un autre ?</label>
       <textarea id="a6_just" placeholder="J'ai choisi … et … parce que…"></textarea>
+      <fieldset class="note-autocontrole" style="border:1px solid var(--sub);border-radius:10px;padding:.65rem .8rem;margin:.75rem 0 0"><legend>🔎 Relis ta production avant de la déposer</legend><p style="font-size:.9em;margin:.2rem 0">Coche uniquement les éléments que tu retrouves dans ton propre texte.</p>
+        <label for="a6_relue_1" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a6_relue_1" style="width:20px;height:20px;flex:none"> <span>J’ai indiqué les deux seuils utilisés dans mon programme, en distinguant allumage et extinction.</span></label>
+        <label for="a6_relue_2" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a6_relue_2" style="width:20px;height:20px;flex:none"> <span>J’ai expliqué pourquoi j’ai choisi cet écart en lien avec les variations de luminosité.</span></label>
+      </fieldset>
       <details class="etayage">
         <summary>🪜 Version étayée — des phrases à compléter <i>(uniquement pour la justification)</i></summary>
         <p>Le programme, lui, reste <b>à écrire sans modèle</b> : c'est l'objet de l'activité. Ces phrases n'aident qu'à rédiger la justification.</p>
@@ -7124,7 +7133,7 @@ def eteindre_lampadaire():
           <li>Si la bande était plus étroite, ____ . Si elle était plus large, ____ .</li>
         </ul>
       </details>
-      <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
+      <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ «&nbsp;Vérifier&nbsp;» contrôle les réponses à choix et les essais exécutés, puis enregistre le dépôt et ta relecture déclarée. Ton professeur évalue la pertinence de ton texte.</p>
       <button class="btn small" data-check="6" style="margin-top:8px">✔ Vérifier mon réinvestissement</button>
       <div class="feedback" id="fb6" role="status"></div>
     </div>
@@ -7177,7 +7186,7 @@ SEUIL_HAUT = <span class="num">60</span>     <span class="cmt"># il fait vraimen
     </details>
     <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs">recopier le programme de la pompe sans changer les valeurs — le crépuscule n'a rien à voir avec un sol qui sèche ; choisir deux seuils très proches « pour être précis », ce qui ramène exactement le problème qu'on vient de résoudre ; oublier le troisième cas et écrire un simple SINON.</div></details>
     <div class="retenir" data-relief-cache><b>📌 À retenir :</b> une <b>structure</b> de <b data-relief="n" data-def="Une suite d&#x27;instructions écrites pour une machine, qui réalise un algorithme. Ici, le programme décide d&#x27;allumer ou d&#x27;éteindre la pompe.">programme</b> se <b data-relief="n" data-def="Réutiliser ce qu&#x27;on a appris dans une situation nouvelle. Ici, on reprend la structure à deux seuils de la pompe pour programmer un lampadaire." data-terme="réinvestir">réinvestit</b> d'un objet à l'autre : ce qui change, ce sont la grandeur, les valeurs et les noms — pas le squelette. La <b>largeur de la bande morte</b> se choisit d'après la façon dont la grandeur varie en vrai : quelques points pour un sol, plusieurs dizaines pour un crépuscule.</div>
-    <div class="critere"><b>🎯 Critère de réussite :</b> au moins 4 étiquettes justes sur 5 dans les deux chaînes du lampadaire ; un programme complet à trois cas, écrit sans squelette, qui, exécuté sur la nuit simulée, <b>s'allume une fois le soir et s'éteint une fois le matin</b>, <b>et</b> une justification qui relie l'écart choisi au comportement réel de la grandeur mesurée.</div>
+    <div class="critere"><b>🎯 Critère de réussite :</b> la réponse à choix juste et au moins 4 étiquettes justes sur 5 dans les deux chaînes du lampadaire ; un programme complet à trois cas, écrit sans squelette, qui, exécuté sur la nuit simulée, <b>s'allume une fois le soir et s'éteint une fois le matin</b>, <b>et</b> une justification déposée et ses deux critères de relecture déclarés (le professeur apprécie le lien entre l’écart choisi et le comportement de la grandeur mesurée).</div>
   </div>
 </section>
 
@@ -7704,7 +7713,7 @@ function collect(){
   });
   document.querySelectorAll('input[type="radio"][name]:checked').forEach(e=>{ o.radios[e.name] = e.value; });
   // les cases « Avant de commencer » (règle n°304) : cochée ou non, rien d'autre
-  document.querySelectorAll(".rappel-spiralaire input[type=checkbox]").forEach(c => { o.inputs[c.id] = c.checked; });
+  document.querySelectorAll(".rappel-spiralaire input[type=checkbox],.note-autocontrole input[type=checkbox]").forEach(c => { o.inputs[c.id] = c.checked; });
   return o;
 }
 let tSave = null;
@@ -7721,7 +7730,7 @@ function restore(){
   if(!d) return;
   Object.entries(d.inputs||{}).forEach(([id,v])=>{ const e=$(id); if(e && e.type!=="radio") e.value=v; });
   // les cases « Avant de commencer » (règle n°304) : cochée ou non, rien d'autre
-  document.querySelectorAll(".rappel-spiralaire input[type=checkbox]").forEach(c => { const v = (d.inputs || {})[c.id]; if(v !== undefined) c.checked = (v === true); });
+  document.querySelectorAll(".rappel-spiralaire input[type=checkbox],.note-autocontrole input[type=checkbox]").forEach(c => { const v = (d.inputs || {})[c.id]; if(v !== undefined) c.checked = (v === true); });
   Object.entries(d.radios||{}).forEach(([n,v])=>{
     const e=document.querySelector('input[type="radio"][name="'+n+'"][value="'+v+'"]'); if(e) e.checked=true;
   });
@@ -8505,12 +8514,14 @@ const CHECKS = {
     if($("a3_q3").value.startsWith("la pompe s'allume dès qu'UNE")) ok++;
     if($("a3_q4").value.startsWith("les lignes H = 25")) ok++;
     const j = txt("a3_journal");
-    const chiffres = (j.match(/\d+/g) || []).length;
-    const journalOk = j.length >= 80 && chiffres >= 3;
+    const relus = [1,2,3].filter(i => $("a3_relue_"+i).checked).length;
+    const journalOk = !!j && relus === 3;
     const e = window.__exp;
     const bancOk = !!(e.varie && e.plage);
     let extra = "";
-    if(!journalOk) extra += " Ton journal doit citer des VALEURS et des résultats (au moins trois nombres), pas « ça marche ».";
+    if(!j) extra += " Rédige ton journal d’exécution.";
+    else if(!journalOk) extra += " Relis ton journal : "+relus+"/3 critères déclarés.";
+    else extra += " Journal déposé, relecture déclarée. Ton professeur évalue la pertinence du relevé.";
     if(!bancOk)    extra += " Au banc d'essai : fais varier l'humidité, puis vérifie qu'à sol sec HORS plage horaire la pompe reste éteinte.";
     const progOk = beOk("edpy-a3");   /* n°333 : ton programme, exécuté sur huit cas */
     if(!progOk)    extra += " " + beMsg("edpy-a3");
@@ -8579,18 +8590,21 @@ const CHECKS = {
   6: function(){
     let ok = 0;
     if($("a6_q1").value.startsWith("la grandeur")) ok++;
-    /* Le programme du lampadaire est jugé par son EXÉCUTION sur la nuit simulée (05/11/2026), plus par la présence
-       de deux nombres, d'un « sinon si » et des mots « allum » / « teind » dans son texte. */
+    /* Le programme du lampadaire est jugé par son EXÉCUTION sur la nuit simulée (05/11/2026),
+       non par les mots de sa justification. La relecture de cette dernière est déclarée séparément. */
     const lj = lampJuger(window.__lamp);
     const j = txt("a6_just");
-    const justOk = j.length >= 60 && (j.match(/\d+/g) || []).length >= 2;
+    const relus = [1,2].filter(i => $("a6_relue_"+i).checked).length;
+    const justOk = !!j && relus === 2;
     /* les deux chaînes du lampadaire (19/11/2026) : cinq étiquettes, quatre justes au moins */
     const ATT_CHAINES = {a6_c1:"DISTRIBUER", a6_c2:"CONVERTIR", a6_c3:"Ordre", a6_c4:"Énergie électrique", a6_c5:"Énergie lumineuse"};
     const nch = Object.entries(ATT_CHAINES).filter(([id,v])=>$(id) && $(id).value === v).length;
     let extra = "";
     if(nch < 4) extra += " Les deux chaînes du lampadaire : " + nch + " étiquette" + (nch === 1 ? " juste" : "s justes") + " sur 5, il en faut 4. Dans un bloc, ce qui est fait ; sur une flèche, ce qui circule.";
     if(!lj.ok)  extra += " Ton programme, exécuté sur la nuit simulée : " + lj.pourquoi;
-    if(!justOk) extra += " Justifie tes deux valeurs : pourquoi cet écart-là ? (cite les deux nombres)";
+    if(!j) extra += " Justifie tes deux seuils et l’écart choisi.";
+    else if(!justOk) extra += " Relis ta justification : "+relus+"/2 critères déclarés.";
+    else extra += " Justification déposée, relecture déclarée. Ton professeur évalue la pertinence de ton raisonnement.";
     return {score:ok + nch, total:6, extra, valide: ok === 1 && nch >= 4 && lj.ok && justOk};
   }
 };
@@ -8772,6 +8786,10 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
       fb.className = "feedback show ko";
       msg += " " + ENCOURAGE_KO[r.score % ENCOURAGE_KO.length];
     }
+    if(n==="3" || n==="6"){
+      msg = r.score + " / " + r.total + (n==="6" ? " choix et étiquettes justes." : " réponses à choix justes.");
+      if(r.valide) msg += " Essais et dépôt validés ; la qualité du texte reste à apprécier par ton professeur.";
+    }
     if(r.extra) msg += r.extra;
     fb.textContent = msg;
     window.__valid["act" + n] = !!r.valide;
@@ -8920,6 +8938,25 @@ if($("btnEssentiel")) $("btnEssentiel").addEventListener("click", ()=>{
 
 /* ══════ Démarrage ══════ */
 restore();
+// Une ancienne validation par longueur ne prouve pas une relecture déclarée.
+for(const [n,id,k] of [[3,"a3_journal",3],[6,"a6_just",2]]){
+  const cases=Array.from({length:k},(_,i)=>$("a"+n+"_relue_"+(i+1)));
+  function invalider(){
+    window.__valid["act"+n]=false;
+    $("fb"+n).className="feedback show warn";
+    $("fb"+n).textContent="Production à vérifier de nouveau.";
+    majProgress(); majTaches(); save(false);
+  }
+  if(window.__valid["act"+n] && (!txt(id) || !cases.every(c=>c.checked))){
+    invalider();
+    $("fb"+n).textContent="Ton texte enregistré est conservé. Relis-le avec la nouvelle grille, puis vérifie de nouveau.";
+  }
+  function relire(){cases.forEach(c=>c.checked=false);invalider();}
+  $(id).addEventListener("input",relire);
+  // Le code est la source observée : s’il change, les anciens relevés doivent être relus.
+  $(n===3 ? "py_a3" : "reinv").addEventListener("input",relire);
+  cases.forEach(c=>c.addEventListener("change",invalider));
+}
 atelierInit();
 if(window.__exp && window.__exp.essentiel) document.body.classList.add("essentiel");
 majEssentiel(); majParcours(); majProgress(); majTaches(); majHyp(); majVerrous(); bancMaj(false);
