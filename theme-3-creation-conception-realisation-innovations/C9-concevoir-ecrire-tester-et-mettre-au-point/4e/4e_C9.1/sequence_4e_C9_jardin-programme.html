@@ -6393,6 +6393,12 @@ heure = <span class="num">8</span>
 </fieldset></div>
       <label for="a5_diag" style="display:block;margin-top:10px"><b>Ton diagnostic :</b> explique en quelques lignes pourquoi ce comportement est un problème <b>concret</b> — pour la pompe, pour le relais, pour la plante.</label>
       <textarea id="a5_diag" placeholder="Ce comportement pose problème parce que…"></textarea>
+      <fieldset class="note-autocontrole" style="border:1px solid var(--line,#526584);border-radius:8px;padding:12px;margin:10px 0">
+        <legend>🔎 Relis ton diagnostic avant de le déposer</legend>
+        <p style="font-size:.9em">Coche uniquement les éléments présents dans ton texte. Au moins deux conséquences concrètes sont attendues.</p>
+        <label for="a5_relue_1" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a5_relue_1" style="width:20px;height:20px;flex:none"> <span>J’ai nommé au moins deux conséquences concrètes pour la pompe, le relais ou la plante.</span></label>
+        <label for="a5_relue_2" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a5_relue_2" style="width:20px;height:20px;flex:none"> <span>J’ai relié ces conséquences aux allumages et aux arrêts rapprochés que j’ai observés.</span></label>
+      </fieldset>
       <details class="etayage">
         <summary>🪜 Version étayée — des phrases à compléter</summary>
         <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre.</p>
@@ -6627,9 +6633,9 @@ heure = <span class="num">8</span>
         <li>Le <b>programme de départ</b> (bouton ↺ s'il le faut) → <b>▶ Exécuter sur le tremblement</b> → relève le compteur de basculements.</li>
         <li><b>Ton</b> programme à deux seuils → <b>le même</b> tremblement → relève le compteur. Puis, pour voir ce que le tremblement ne montre pas, exécute-le sur <b>🌱 Une vraie matinée</b>.</li>
       </ol>
-      <div class="assoc" style="max-width:460px"><label for="a5_n1">Basculements du programme de départ, sur le tremblement :</label><input type="number" id="a5_n1" min="0" max="99" placeholder="nombre"></div>
-      <div class="assoc" style="max-width:460px"><label for="a5_n2">Basculements de ton programme, sur le même tremblement :</label><input type="number" id="a5_n2" min="0" max="99" placeholder="nombre"></div>
-      <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
+      <div class="assoc" style="max-width:460px"><label for="a5_n1">Basculements du programme de départ, sur le tremblement :</label><input type="number" id="a5_n1" min="0" max="12" step="1" placeholder="nombre"></div>
+      <div class="assoc" style="max-width:460px"><label for="a5_n2">Basculements de ton programme, sur le même tremblement :</label><input type="number" id="a5_n2" min="0" max="12" step="1" placeholder="nombre"></div>
+      <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ «&nbsp;Vérifier&nbsp;» contrôle les réponses à choix, les deux compteurs et les essais exécutés, puis enregistre le dépôt et la relecture déclarée du diagnostic. Ton professeur évalue sa pertinence.</p>
       <button class="btn small" data-check="5" style="margin-top:8px">✔ Vérifier ma mise au point (et ma démonstration au banc)</button>
       <div class="feedback" id="fb5" role="status"></div>
     </div>
@@ -6773,7 +6779,7 @@ pompe_allumee = <span class="kw">False</span>
     </details>
     <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs">chercher un bug dans le code alors qu'il n'y en a pas ; écrire <code>SINON éteindre</code> à la place du troisième cas, ce qui supprime la bande morte — le tremblement ne le montre pas, la vraie matinée si ; inverser les seuils (allumer à 45, éteindre à 35) — le système devient alors instable au lieu de se calmer ; croire le programme juste parce qu'il passe le tremblement ; corriger sans re-tester.</div></details>
     <div class="retenir" data-relief-cache><b>📌 À retenir :</b> <b data-relief="n" data-def="Régler un programme ou un appareil jusqu&#x27;à ce qu&#x27;il fonctionne bien. Ici, mettre au point se fait en quatre temps : observer, expliquer, corriger, puis re-tester." data-terme="mise au point">mettre au point</b> = observer l'écart, en trouver la cause, corriger, re-tester dans les mêmes conditions — on <b data-relief="n" data-def="Faire fonctionner un programme : l&#x27;ordinateur fait ce que disent ses instructions. Ici, on exécute le programme dans Vittascience, puis on lit ce qu&#x27;affiche la console." data-terme="exécuter">exécute</b> l'ancien et le nouveau programme sur la même mesure. Un programme peut être <b>juste et inutilisable</b> : la pompe qui s'affole <strong data-relief="v">n'est pas</strong> un bug, c'est une règle mal choisie. L'<b>hystérésis</b> (deux seuils et une bande morte) stabilise une décision près d'une frontière — au prix d'une mémoire de l'état.</div>
-    <div class="critere"><b>🎯 Critère de réussite :</b><br>① 5 réponses justes sur 5 ;<br>② un diagnostic qui nomme au moins deux conséquences concrètes ;<br>③ ton programme, construit dans l'atelier, passe ses <b>deux essais</b> ;<br>④ les deux compteurs relevés ;<br>⑤ la démonstration dans l'atelier : ✔ programme de départ affolé, ✔ ton programme calme, sur le même tremblement.<details class="repli-lecture"><summary>Les deux essais de ③, en détail</summary><p>Sur le tremblement : au plus un basculement.<br>Sur la vraie matinée : la pompe s'allume quand le sol sèche, reste allumée dans la bande, et s'éteint une fois le sol humide.</p></details></div>
+    <div class="critere"><b>🎯 Critère de réussite :</b><br>① 5 réponses justes sur 5 ;<br>② un diagnostic déposé et ses deux critères de relecture déclarés ;<br>③ ton programme, construit dans l'atelier, passe ses <b>deux essais</b> ;<br>④ les deux compteurs relevés exactement ;<br>⑤ la démonstration dans l’atelier : ✔ programme de départ affolé, ✔ ton programme calme, sur le même tremblement ; puis la vraie matinée exécutée avec ce même programme.<details class="repli-lecture"><summary>Les deux essais de ③, en détail</summary><p>Sur le tremblement : au plus un basculement.<br>Sur la vraie matinée : la pompe s'allume quand le sol sèche, reste allumée dans la bande, et s'éteint une fois le sol humide.</p></details></div>
   </div>
 
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s4">Séance 4 — Vérifier et réinvestir ›</button></p>
@@ -8392,6 +8398,7 @@ function atOptionsTout(){   // toutes les options, le temps de poser des valeurs
   }
 }
 function atApresGeste(message){
+  invaliderA5();
   if(AT.run || AT.timer) atRemettreAZero(message || "Le programme a changé : relance l'essai.");
   atMaj(); save(false);
 }
@@ -8416,6 +8423,7 @@ function atelierInit(){
   at.addEventListener("input", e => { if(e.target.closest(".at-blocs")) atModifie(e); });
   at.addEventListener("change", e => { if(e.target.closest(".at-blocs")) atModifie(e); });
   function atModifie(e){
+    invaliderA5();
     if(e.target.id === "at_n") atOptionsRef();
     $("atAnnuler").hidden = true; AT.cliche = null;
     if(AT.run || AT.timer) atRemettreAZero("Le programme a changé : relance l'essai.");
@@ -8559,19 +8567,34 @@ const CHECKS = {
     if($("a5_q4").value.startsWith("RIEN")) ok++;
     if($("a5_q5").value.startsWith("une mémoire")) ok++;
     const d = txt("a5_diag");
-    const diagOk = d.length >= 70;
+    const relus = [1,2].filter(i => $("a5_relue_"+i).checked).length;
+    const diagOk = !!d && relus === 2;
     /* Le programme est jugé par son EXÉCUTION, sur les deux essais de l'atelier (31/10/2026) — plus par la
        présence de « 35 », « 45 » et « elif » dans son texte : un « SINON éteindre » les contient aussi. */
     const j = atelierJuger();
-    const n1 = num("a5_n1"), n2 = num("a5_n2");
-    const mesureOk = !isNaN(n1) && !isNaN(n2) && n1 >= 4 && n2 <= 1;
+    // Le démonstrateur pas à pas utilise huit mesures, l’atelier en utilise douze :
+    // on juge les relevés de l’atelier, pas les six basculements du premier film.
+    const dep = {n:1,s:40,br:[{cmp:"<",ref:"SEUIL",act:"on"}],sinon:"off"};
+    const attendu1 = atExecuter(dep,"tremblement").n;
+    const entier = (v,attendu) => /^\d+$/.test(v) && Number.isSafeInteger(Number(v)) && Number(v) === attendu;
+    const n1ok = entier(txt("a5_n1"), attendu1);
+    const n2ok = !!j.t && entier(txt("a5_n2"), j.t.n);
+    const mesureOk = n1ok && n2ok;
     const e = window.__exp;
-    const bancOk = !!(e.clignote && e.hysteres);
+    const meme = atVal("at_res_sig") === atSignature(atLire());
+    const traceT = !!j.t && meme && entier(atVal("at_res_t"), j.t.n);
+    const traceM = !!j.a && meme && entier(atVal("at_res_m"), j.a.n);
+    const bancOk = !!(e.clignote && e.hysteres && traceT && traceM);
     let extra = "";
-    if(!diagOk)   extra += " Rédige ton diagnostic : quelles conséquences CONCRÈTES, pour le relais, la pompe et la plante ?";
-    if(!j.ok)     extra += " Ton programme, exécuté dans l'atelier : " + j.pourquoi;
-    if(!mesureOk) extra += " Relève les deux compteurs de l'atelier : le programme de départ sur le tremblement (plusieurs basculements), puis le tien sur le même tremblement (au plus un).";
-    if(!bancOk)   extra += " Fais la démonstration dans l'atelier : exécute le programme de départ sur le tremblement, jusqu'au bout, puis ton programme sur le même tremblement.";
+    if(!d) extra += " Rédige ton diagnostic : au moins deux conséquences concrètes.";
+    else if(!diagOk) extra += " Relis ton diagnostic : "+relus+"/2 critères déclarés.";
+    else extra += " Diagnostic déposé, relecture déclarée. Ton professeur en évalue la pertinence.";
+    if(!j.ok) extra += " Ton programme, exécuté dans l’atelier : " + j.pourquoi;
+    if(!n1ok) extra += " Vérifie le premier compteur : relève un nombre entier sur le programme de départ dans l’atelier (12 mesures).";
+    if(!n2ok) extra += " Vérifie le deuxième compteur : relève le nombre entier réellement obtenu avec ton programme sur le même tremblement.";
+    if(!e.clignote) extra += " Exécute le programme de départ sur le tremblement jusqu’au bout.";
+    if(!traceT || !e.hysteres) extra += " Exécute ton programme actuel sur le tremblement jusqu’au bout.";
+    if(!traceM) extra += " Exécute ce même programme sur la vraie matinée jusqu’au bout.";
     return {score:ok, total:5, extra, valide: ok === 5 && diagOk && j.ok && mesureOk && bancOk};
   },
   7: function(){
@@ -8786,7 +8809,7 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
       fb.className = "feedback show ko";
       msg += " " + ENCOURAGE_KO[r.score % ENCOURAGE_KO.length];
     }
-    if(n==="3" || n==="6"){
+    if(n==="3" || n==="5" || n==="6"){
       msg = r.score + " / " + r.total + (n==="6" ? " choix et étiquettes justes." : " réponses à choix justes.");
       if(r.valide) msg += " Essais et dépôt validés ; la qualité du texte reste à apprécier par ton professeur.";
     }
@@ -8957,6 +8980,24 @@ for(const [n,id,k] of [[3,"a3_journal",3],[6,"a6_just",2]]){
   $(n===3 ? "py_a3" : "reinv").addEventListener("input",relire);
   cases.forEach(c=>c.addEventListener("change",invalider));
 }
+function invaliderA5(){
+  if(window.__valid.act5){
+    window.__valid.act5=false;
+    $("fb5").className="feedback show warn";
+    $("fb5").textContent="Relevés, diagnostic ou programme à vérifier de nouveau.";
+    majProgress(); majTaches(); save(false);
+  }
+}
+if(window.__valid.act5 && !CHECKS[5]().valide){
+  invaliderA5();
+  $("fb5").textContent="Tes réponses et ton programme sont conservés. Relis le diagnostic et vérifie les compteurs et les essais du programme actuel.";
+}
+$("a5_diag").addEventListener("input",()=>{
+  [1,2].forEach(i=>$("a5_relue_"+i).checked=false);
+  invaliderA5();
+});
+for(const id of ["a5_n1","a5_n2","a5_relue_1","a5_relue_2"]) $(id).addEventListener("input",invaliderA5);
+document.querySelectorAll('input[type="radio"][name^="a5_q"]').forEach(r=>r.addEventListener("change",invaliderA5));
 atelierInit();
 if(window.__exp && window.__exp.essentiel) document.body.classList.add("essentiel");
 majEssentiel(); majParcours(); majProgress(); majTaches(); majHyp(); majVerrous(); bancMaj(false);
