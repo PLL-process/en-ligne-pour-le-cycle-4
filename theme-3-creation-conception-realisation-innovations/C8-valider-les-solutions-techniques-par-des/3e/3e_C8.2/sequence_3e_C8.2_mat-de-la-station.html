@@ -4391,23 +4391,21 @@ impératif :
 4. …
 5. …
 6. …"></textarea>
+      <fieldset class="note-autocontrole" style="border:1px solid var(--sub);border-radius:10px;padding:.65rem .8rem;margin:.75rem 0 0"><legend>🔎 Relis ton protocole avant de le déposer</legend><p style="font-size:.9em;margin:.2rem 0">Coche uniquement les éléments que tu retrouves dans ton propre texte. Si tu travailles à plusieurs, vous pouvez relire vos protocoles respectifs.</p>
+        <label for="a2_relue_1" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a2_relue_1" style="width:20px;height:20px;flex:none"> <span>J’ai nommé la sollicitation (la façon de charger le mât).</span></label>
+        <label for="a2_relue_2" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a2_relue_2" style="width:20px;height:20px;flex:none"> <span>J’ai précisé où la charge s’applique et où le mât est tenu.</span></label>
+        <label for="a2_relue_3" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a2_relue_3" style="width:20px;height:20px;flex:none"> <span>J’ai nommé les deux grandeurs mesurées, avec leurs unités.</span></label>
+        <label for="a2_relue_4" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a2_relue_4" style="width:20px;height:20px;flex:none"> <span>J’ai écrit les conditions identiques d’un candidat à l’autre.</span></label>
+        <label for="a2_relue_5" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a2_relue_5" style="width:20px;height:20px;flex:none"> <span>J’ai indiqué les deux seuils chiffrés, avec leurs unités.</span></label>
+        <label for="a2_relue_6" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a2_relue_6" style="width:20px;height:20px;flex:none"> <span>J’ai écrit la règle de décision avant les mesures.</span></label>
+        <label for="a2_relue_7" style="display:flex;align-items:center;gap:.65rem;min-height:44px;margin:0;font-weight:normal"><input type="checkbox" id="a2_relue_7" style="width:20px;height:20px;flex:none"> <span>Mes six étapes sont numérotées et exécutables par une autre personne sans question.</span></label>
+      </fieldset>
+      <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Le vérificateur corrige les six décisions objectives et enregistre ton dépôt et ta relecture déclarée ; ton professeur évalue la qualité du protocole.</p>
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est le même : ces phrases donnent le départ, pas la réponse.</p><ul><li>« 1. Fixer chaque candidat … (comment, à quelle longueur). »</li><li>« 2. Appliquer une poussée de … N à … (où), avec …. »</li><li>« 3. Mesurer … (quoi, avec quel instrument). »</li><li>« 4. Augmenter … jusqu'à …. »</li><li>« 5. Noter … pour chaque candidat. »</li><li>« 6. Retenir un mât seulement si … ET …. »</li></ul></details>
     </div>
     <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
     <div class="feedback" id="fb2"></div>
 
-    <h4 style="margin-top:16px">🤝 Ce que le vérificateur ne peut pas juger — la relecture du protocole</h4>
-    <p style="font-size:.92em;color:var(--sub)">Un vérificateur automatique sait compter des
-    lignes, pas lire un protocole. Relis ton protocole avec les sept critères. Si un camarade est disponible, échangez vos écrans et vérifiez le protocole de l'autre. Le professeur peut aussi relire le protocole.</p>
-    <ul class="grille">
-      <li><b>1.</b> La sollicitation est nommée (on sait si l'on tire ou si l'on pousse).</li>
-      <li><b>2.</b> On sait <em>où</em> la charge s'applique et <em>où</em> le mât est tenu.</li>
-      <li><b>3.</b> Les deux grandeurs mesurées sont nommées, avec leur unité.</li>
-      <li><b>4.</b> Ce qui doit rester identique d'un candidat à l'autre est écrit noir sur blanc.</li>
-      <li><b>5.</b> Les deux seuils chiffrés figurent — 300 N et 40 mm.</li>
-      <li><b>6.</b> La règle de décision est écrite <em>avant</em> les mesures.</li>
-      <li><b>7.</b> Un autre groupe pourrait l'exécuter sans te poser de question.</li>
-    </ul>
     <details class="correction"><summary>📖 Correction — le protocole attendu</summary>
 <!-- questions-394 « a2q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a2q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
@@ -5056,11 +5054,11 @@ function nb(id, attendu, tol){ const e = $(id);
       : !isNaN(v) && Math.abs(v - attendu) <= (tol || 0);
   e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim());
   qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
-function lignes(id, n){ const e = $(id);
-  const l = e.value.split("\n").filter(x => x.trim().length > 8).length;
-  const ok = l >= n && e.value.trim().length >= 150;
-  e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim());
-  qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
+function relectureProtocole(){
+  const t = $("a2proto").value.trim();
+  const relus = [1,2,3,4,5,6,7].filter(i => $("a2_relue_"+i).checked).length;
+  return {depot: !!t && relus === 7, relus, texte: !!t};
+}
 
 const CHECKS = {
   0(){ return {score: sv("a0q1","au ras du socle, là où il est encastré")
@@ -5078,9 +5076,10 @@ const CHECKS = {
              + sv("a2q2","la flèche en tête sous une charge d'essai commune")
              + sv("a2q3","la hauteur, la fixation au pied et le point d'application de la charge")
              + nb("a2q4", Number($("a2q4").dataset.nombreAttendu), Number($("a2q4").dataset.nombreMarge)) + nb("a2q5", Number($("a2q5").dataset.nombreAttendu), Number($("a2q5").dataset.nombreMarge))
-             + sv("a2q6","je retiens un mât seulement s'il tient les DEUX critères")
-             + lignes("a2proto", 5);
-       return {score: s, total: 7, exp: true}; },
+             + sv("a2q6","je retiens un mât seulement s'il tient les DEUX critères");
+       const protocole = relectureProtocole();
+       // Six points objectifs et une étape de dépôt relue (pas un point de qualité rédactionnelle).
+       return {score: s + (protocole.depot ? 1 : 0), total: 7, objectifs:s, protocole, exp: true}; },
   3(){ const n=Object.keys(preuves100()).length;
        if(n!==5 || !window.__exp.flex5) return {score:0,total:10,exp:false,
          expMsg:"Note une lecture à 100 N pour chacun des cinq profilés ("+n+"/5), et joue les cinq ruptures ("+rompus.flex.size+"/5). Une rupture ne remplace pas la lecture à 100 N."};
@@ -5097,6 +5096,16 @@ document.querySelectorAll(".btn.check").forEach(btn => btn.addEventListener("cli
   const n = btn.dataset.check, r = CHECKS[n](), fb = $("fb"+n), ratio = r.score / r.total;
   if(!r.exp){ fb.textContent = "🔒 " + r.expMsg; fb.className = "feedback show warn"; save(); return; }
   if(r.libre && ratio === 1){ fb.textContent = "✍️ Réponse enregistrée, et assez développée pour être relue. Elle n'est pas corrigée automatiquement : ouvre la correction et compare, point par point."; fb.className = "feedback show ok"; save(); return; }
+  if(n==="2"){
+    let msg = r.objectifs + " / 6 décisions justes. ";
+    if(!r.protocole.texte) msg += "Rédige d’abord ton protocole.";
+    else if(!r.protocole.depot) msg += "Relis ton protocole : " + r.protocole.relus + "/7 critères déclarés.";
+    else msg += "Protocole déposé, relecture déclarée. Sa qualité reste à évaluer avec ton professeur.";
+    if(r.objectifs === 6 && r.protocole.depot) msg += " Étape de dépôt accomplie. Ouvre la correction pour comparer.";
+    (window.__exp.valides = window.__exp.valides || {})[2] = r.score === r.total ? 1 : 0;
+    fb.textContent = msg; fb.className = "feedback show " + (r.score === r.total ? "ok" : "warn");
+    majBandeau(); save(); return;
+  }
   if(ratio === 1){ fb.textContent = "🎉 Activité validée — " + r.score + "/" + r.total + ". Ouvre la correction pour comparer."; fb.className = "feedback show ok"; (window.__exp.valides = window.__exp.valides || {})[n] = 1; majBandeau(); }
   else if(ratio >= .5){ fb.textContent = "🟡 " + r.score + "/" + r.total + " — les encoches ✘ te montrent où regarder, puis re-vérifie."; fb.className = "feedback show warn"; }
   else { fb.textContent = "🔴 " + r.score + "/" + r.total + " — reprends l'énoncé, la correction reste à portée, et re-vérifie quand tu veux."; fb.className = "feedback show ko"; }
@@ -5110,7 +5119,7 @@ function save(){
     if(e.type === "radio" && e.closest(".qcm-groupe")) return;   // n°300 : le groupe porte sa valeur, pas ses boutons
     o.inputs[e.id] = e.value; });
   // les cases « Avant de commencer » (règle n°304) : cochée ou non, rien d'autre
-  document.querySelectorAll(".rappel-spiralaire input[type=checkbox]").forEach(c => { o.inputs[c.id] = c.checked; });
+  document.querySelectorAll(".rappel-spiralaire input[type=checkbox],.note-autocontrole input[type=checkbox]").forEach(c => { o.inputs[c.id] = c.checked; });
   // les réponses du billet d'entrée (n°26) : à part, pour que restore() ne réécrive pas leur valeur
   o.billet = {}; document.querySelectorAll("#billet input[type=radio]").forEach(c => { o.billet[c.id] = c.checked; });
   // le positionnement (boutons radio, sans identifiant) et l'onglet en cours (vague n°311, 04/11/2026)
@@ -5124,7 +5133,7 @@ function restore(){
   ongletActif = o.onglet || null;
   Object.entries(o.inputs || {}).forEach(([k, v]) => { const e = $(k); if(e) e.value = v; });
   // les cases « Avant de commencer » (règle n°304) : cochée ou non, rien d'autre
-  document.querySelectorAll(".rappel-spiralaire input[type=checkbox]").forEach(c => { const v = (o.inputs || {})[c.id]; if(v !== undefined) c.checked = (v === true); });
+  document.querySelectorAll(".rappel-spiralaire input[type=checkbox],.note-autocontrole input[type=checkbox]").forEach(c => { const v = (o.inputs || {})[c.id]; if(v !== undefined) c.checked = (v === true); });
   Object.entries(o.billet || {}).forEach(([k, v]) => { const c = document.getElementById(k); if(c) c.checked = (v === true); });
   Object.entries(o.radios || {}).forEach(([name, v]) => { const r = document.querySelector('.positionnement input[name="' + name + '"][value="' + v + '"]'); if(r) r.checked = true; });
   window.__exp = o.exp || {};
@@ -5206,7 +5215,29 @@ function majProto(){
 }
 if($("a2proto")) $("a2proto").addEventListener("input", majProto);
 
-restore(); bascule("flex"); majLecture100();
+restore();
+// Les validations antérieures fondées sur la longueur ne prouvent pas la relecture.
+{
+  const cases = [1,2,3,4,5,6,7].map(i => $("a2_relue_"+i));
+  function invaliderProtocole(){
+    if(window.__exp.valides) window.__exp.valides[2] = 0;
+    $("fb2").textContent="Protocole ou décisions à vérifier de nouveau.";
+    $("fb2").className="feedback show warn";
+    majBandeau(); save();
+  }
+  if(window.__exp.valides && window.__exp.valides[2] && !relectureProtocole().depot){
+    invaliderProtocole();
+    $("fb2").textContent="Ton texte enregistré est conservé. Relis-le avec la grille, puis vérifie de nouveau.";
+  }
+  $("a2proto").addEventListener("input",()=>{cases.forEach(c=>c.checked=false);invaliderProtocole();});
+  cases.forEach(c=>c.addEventListener("change",invaliderProtocole));
+  // Ne pas conserver une réussite après changement d'une des six décisions.
+  document.querySelectorAll('#a2q1 input,#a2q2 input,#a2q3 input,#a2q6 input,#a2q4,#a2q5').forEach(e=>{
+    e.addEventListener("input",invaliderProtocole);
+    e.addEventListener("change",invaliderProtocole);
+  });
+}
+bascule("flex"); majLecture100();
 function afficherRelevesAvis(){
   const corps = document.querySelector("#releves-avis tbody");
   if(!corps) return;

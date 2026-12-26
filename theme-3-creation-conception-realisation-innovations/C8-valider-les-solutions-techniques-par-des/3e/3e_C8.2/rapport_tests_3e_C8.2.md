@@ -346,3 +346,10 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 10 lignes) ; décrire (s4, 2 lignes) ; relever (ouverture, 2 lignes). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+
+## 25/12/2026 — Mât 3e C8.2 : contrôler les décisions, puis relire le protocole (A2)
+
+- Avant : six décisions correctes et six lignes de 99 répétés donnaient 7/7 ; une production concise et pertinente était refusée (6/7), et le bandeau validé persistait après un nouveau seuil faux.
+- Après : six décisions objectives inchangées, sept critères de relecture déjà existants maintenant au pied du protocole ; texte non vide et relecture déclarée pour l'étape de dépôt, sans jugement de qualité automatique. Modification du texte, d'une décision ou d'une case invalide A2 ; migration des anciens états sans perte du texte ni des autres activités. Règle n°340 ; pas de changement de barème, médias, voix, relief, ressources communes.
+- Banc protocole : 4/12 avant, 12/12 après ; banc de sauvegarde (DOM minimal) 5/5. Chrome Windows en contexte isolé avec les deux HTML exacts servis localement, requêtes externes bloquées : avant répétitions acceptées et concis refusé ; après migration conserve texte/décisions, 0/7 déclaration refusée, protocole concis relu accepté, rechargement, seuil 999 refusé, restauration 300, décochage et changement du texte invalident, 390 px sans débordement, zéro erreur JS. Suite historique adaptée et syntaxe vérifiée, non rejouée intégralement ; ni matériel physique, ni médias externes, ni tablette réelle testés.
