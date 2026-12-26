@@ -49520,5 +49520,10 @@ trop basses). Pour revenir en arrière : retirer les deux règles `data-lignes` 
 « mettre en œuvre une simulation » figurent au lexique de 3e C8.1 (notions du QCM), « galvanisation » y est couvert par
 « galvanisé » ; les mots retirés le 25/12 le restent.
 
+**Recette.** `banc_ateliers.py` 525/525, `banc_rappels_cdc.py` 321/321 ; les 46 bancs de lot des 16 séquences sont verts,
+lancés depuis leur dossier quand ils y lisent un fichier ; `controle_impression.mjs` vert. Un rouge antérieur réparé au
+passage : `tests_3e_C8.2_sequence.mjs` (49/50, déjà sur `main`) cherchait encore la liste `.grille`, remplacée le
+25/12 (A2) par sept cases à cocher ; la page est inchangée, le banc compte désormais les cases (50/50).
+
 **Non vérifié.** Une vraie imprimante ; l'écriture d'élèves dans ces cases ; Safari et Firefox.
 
