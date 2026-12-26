@@ -4411,6 +4411,11 @@ body.ms details.epingle{display:none!important}
 </fieldset>
       <label for="a1_just" style="display:block;margin-top:10px"><b>Justification :</b> le panneau solaire fait-il partie de la chaîne d'<em>information</em> ? Explique.</label>
       <textarea id="a1_just" placeholder="Le panneau solaire…"></textarea>
+      <fieldset id="a1_relecture" class="encadre" style="border:1px solid var(--border);border-radius:8px;margin:12px 0;padding:10px">
+        <legend>Relis ton texte avant de le déposer</legend>
+        <label style="display:block;margin:7px 0"><input type="checkbox" id="a1_relue_1"> J’ai expliqué le rôle du panneau dans la station.</label>
+        <label style="display:block;margin:7px 0"><input type="checkbox" id="a1_relue_2"> J’ai distingué la fourniture d’énergie des fonctions de la chaîne d’information.</label>
+      </fieldset>
 <details class="etayage">
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence scientifique. <br>Recopie-les et complète chaque «&nbsp;____&nbsp;».</p>
@@ -4420,6 +4425,7 @@ body.ms details.epingle{display:none!important}
     <li>La chaîne d&#x27;information, elle, sert à ____ — et le panneau n&#x27;y participe pas puisque ____.</li>
   </ul>
 </details>
+      <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ «&nbsp;Vérifier&nbsp;» contrôle les réponses objectives et enregistre ton dépôt et ta relecture déclarée. Ton professeur apprécie la pertinence de ton texte.</p>
       <button class="btn small" data-check="1" style="margin-top:8px">✔ Vérifier mes réponses</button>
       <div class="feedback" id="fb1" role="status"></div>
     </div>
@@ -4591,7 +4597,7 @@ body.ms details.epingle{display:none!important}
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c49b48fa5d9" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① <b data-relief="c">Déplace</b> le curseur du simulateur pour reproduire les situations demandées.<br>② <b data-relief="c">Lis</b> les valeurs.<br>③ Effectue les calculs.<br>Le baromètre simulé mesure de <b>868 hPa (hectopascals)</b> à <b>1018 hPa</b> et son CAN travaille sur <b>10 bits</b> (0 à 1023).</div>
 
     <div class="exo">
-      <p style="font-size:.85em;color:var(--sub)">⚠️ <b>Modèle simplifié</b>&nbsp;: le capteur est parfaitement régulier et sa mesure ne tremble pas. <br>Un vrai capteur a une petite erreur : c'est pour cela qu'on répète une mesure.</p>
+      <p style="font-size:.85em;color:var(--sub)">⚠️ <b>Modèle simplifié</b>&nbsp;: le capteur est parfaitement régulier et sa mesure ne tremble pas. <br>Un vrai capteur a une incertitude de mesure. Les couleurs de ce simulateur illustrent uniquement des seuils fictifs de pression : elles ne constituent pas une vigilance météorologique officielle. Pour un risque réel, consulte les informations de Météo-France et des autorités.</p>
       <div class="simu">
         <div>
           <label for="simPression"><b>🌀 Pression atmosphérique réelle (à toi de la faire varier) :</b></label>
@@ -4612,17 +4618,22 @@ body.ms details.epingle{display:none!important}
       </div>
 
       <h4>a) Lectures au simulateur</h4>
-      <div class="assoc"><label for="a3_l1">Règle la pression sur <b>943 hPa</b> (cœur d'un ouragan). Quelle valeur N sort du CAN ?</label><input type="number" id="a3_l1" data-nombre-attendu="512" data-nombre-marge="2" data-nombre-indice="Règle d’abord la pression demandée, puis relève le nombre entier affiché côté CAN." min="0" max="1023"></div>
+      <div class="assoc"><label for="a3_l1">Règle la pression sur <b>943 hPa</b> (cœur d'un ouragan). Quelle valeur N sort du CAN ?</label><input type="number" id="a3_l1" data-nombre-attendu="512" data-nombre-marge="1" data-nombre-indice="Règle d’abord la pression demandée, puis relève le nombre entier affiché côté CAN." min="0" max="1023"></div>
       <div class="assoc"><label for="a3_l2">Règle N sur sa valeur <b>maximale</b> (pression au maximum). Que vaut N ?</label><input type="number" id="a3_l2" data-nombre-attendu="1023" data-nombre-indice="Amène la pression au maximum et relève le nombre affiché par le convertisseur." min="0" max="1023"></div>
 
       <h4>b) Calculs (méthode au brouillon, résultat ici)</h4>
       <div class="assoc"><label for="a3_c1">Combien de paliers différents un CAN 10 bits peut-il distinguer ?</label><input type="number" id="a3_c1" data-nombre-attendu="1024" data-nombre-indice="Compte les codes possibles sur dix bits, en incluant le code zéro."></div>
-      <div class="assoc"><label for="a3_c2">Quelle est la précision du baromètre, en hPa par palier ? (étendue ÷ N maximal, ta lecture a ; 2 décimales)</label><input type="text" inputmode="decimal" data-nombre-decimal id="a3_c2" data-nombre-attendu="0.15" data-nombre-unite="hPa par palier" data-nombre-marge="0.01" data-nombre-indice="Divise l’étendue de pression par le numéro maximal affiché par le CAN."></div>
-      <div class="assoc"><label for="a3_c3">Le CAN affiche N = 700. Quelle pression en hPa ? <br>Calcule 868 + 700 × 150 ÷ 1023 en une seule fois, sans arrondir avant la fin. Puis arrondis à l'entier.</label><input type="number" id="a3_c3" data-nombre-attendu="971" data-nombre-unite="hPa" data-nombre-marge="1" data-nombre-indice="Ajoute au minimum de pression la variation qui correspond au code demandé, puis arrondis."></div>
+      <div class="assoc"><label for="a3_c2">Quelle est la précision du baromètre, en hPa par palier ? (étendue ÷ N maximal, ta lecture a ; 2 décimales)</label><input type="text" inputmode="decimal" data-nombre-decimal id="a3_c2" data-nombre-attendu="0.15" data-nombre-unite="hPa par palier" data-nombre-marge="0" data-nombre-indice="Divise l’étendue de pression par le numéro maximal affiché par le CAN."></div>
+      <div class="assoc"><label for="a3_c3">Le CAN affiche N = 700. Quelle pression en hPa ? <br>Calcule 868 + 700 × 150 ÷ 1023 en une seule fois, sans arrondir avant la fin. Puis arrondis à l'entier.</label><input type="number" id="a3_c3" data-nombre-attendu="971" data-nombre-unite="hPa" data-nombre-marge="0" data-nombre-indice="Ajoute au minimum de pression la variation qui correspond au code demandé, puis arrondis."></div>
 
       <h4>c) Explication</h4>
       <label for="a3_exp">Pourquoi dit-on que la donnée numérique est une <b>approximation</b> de la grandeur réelle ? Utilise les mots <i>paliers</i> et <i>continu</i>.</label>
       <textarea id="a3_exp" placeholder="La grandeur réelle est…"></textarea>
+      <fieldset id="a3_relecture" class="encadre" style="border:1px solid var(--border);border-radius:8px;margin:12px 0;padding:10px">
+        <legend>Relis ton texte avant de le déposer</legend>
+        <label style="display:block;margin:7px 0"><input type="checkbox" id="a3_relue_1"> J’ai comparé le caractère continu de la grandeur réelle aux paliers du CAN en utilisant le vocabulaire demandé.</label>
+        <label style="display:block;margin:7px 0"><input type="checkbox" id="a3_relue_2"> J’ai expliqué pourquoi la valeur numérique peut être une approximation.</label>
+      </fieldset>
 <details class="etayage">
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence scientifique. <br>Recopie-les et complète chaque «&nbsp;____&nbsp;».</p>
@@ -4632,7 +4643,7 @@ body.ms details.epingle{display:none!important}
     <li>La donnée numérique est donc une approximation, parce que ____.</li>
   </ul>
 </details>
-      <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
+      <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ «&nbsp;Vérifier&nbsp;» contrôle les réponses objectives et enregistre ton dépôt et ta relecture déclarée. Ton professeur apprécie la pertinence de ton texte.</p>
       <button class="btn small" data-check="3" style="margin-top:8px">✔ Vérifier mes réponses</button>
       <div class="feedback" id="fb3" role="status"></div>
     </div>
@@ -4660,7 +4671,7 @@ body.ms details.epingle{display:none!important}
       <p><b>a)</b> à 943 hPa le CAN sort <b>N = 512</b> (à ±1 près, arrondi) ; au maximum (1018 hPa) : <b>N = 1023</b>, jamais 1024 — on compte depuis 0.</p>
       <p><b>b)</b> 2¹⁰ = <b>1024 paliers</b> · précision = 150 ÷ 1023 ≈ <b>0,15 hPa</b> par palier · N = 700 → 868 + 700 × 0,1466 ≈ <b>971 hPa</b> (970,6 arrondi). Avec 0,15 au lieu de 0,1466, on trouve 973 : arrondir trop tôt fausse le résultat. Contrôle : N = 512 redonne bien 943 hPa, la lecture du a).</p>
       <p><b>Méthode générale :</b> valeur = minimum + N × (étendue ÷ 1023). C'est une simple proportionnalité : N va de 0 à 1023 pendant que la pression va de 868 à 1018 hPa.</p>
-      <p><b>c) Explication attendue :</b> la grandeur réelle est <b>continue</b> (une infinité de valeurs possibles) alors que le CAN ne dispose que de 1024 <b>paliers</b> : entre deux paliers, il choisit le plus proche. <br>La donnée est donc une approximation — excellente ici (0,15 hPa), largement suffisante pour détecter un cyclone.</p>
+      <p><b>c) Explication attendue :</b> la grandeur réelle est <b>continue</b> (une infinité de valeurs possibles) alors que le CAN ne dispose que de 1024 <b>paliers</b> : entre deux paliers, il choisit le plus proche. <br>La donnée est donc une approximation. Ici, le pas du modèle vaut environ 0,15 hPa ; cela ne garantit pas la précision réelle du capteur ni la détection d’un cyclone par la pression seule.</p>
       <p><b>Exemple :</b> une pression réelle de 943,07 hPa et une autre de 943,12 hPa donneront le même N : la différence est plus petite qu'un palier.</p>
       <p><b>Limite :</b> plus on veut de précision, plus il faut de bits (12, 16…) — mais les fichiers deviennent plus lourds et le convertisseur plus cher : c'est un choix d'ingénieur.</p>
     </details>
@@ -5085,7 +5096,7 @@ body.ms details.epingle{display:none!important}
       <h4>b) Son CAN</h4>
       <p>Le capteur mesure des vagues de 0 à 12 m avec un CAN <b>8 bits</b>.</p>
       <div class="assoc"><label for="a7_4">Combien de paliers ce CAN distingue-t-il ?</label><input type="number" id="a7_4" data-nombre-attendu="256" data-nombre-indice="Compte les codes possibles, y compris zéro, sans confondre le nombre de paliers et le plus grand code."></div>
-      <div class="assoc"><label for="a7_5">Le CAN sort N = 170. Quelle hauteur de vague en mètres ? (arrondis au dixième : 12 × N ÷ 255)</label><input type="text" inputmode="decimal" data-nombre-decimal id="a7_5" data-nombre-attendu="8.0" data-nombre-unite="m" data-nombre-marge="0.1" data-nombre-indice="Applique la relation donnée, puis arrondis au dixième."></div>
+      <div class="assoc"><label for="a7_5">Le CAN sort N = 170. Quelle hauteur de vague en mètres ? (arrondis au dixième : 12 × N ÷ 255)</label><input type="text" inputmode="decimal" data-nombre-decimal id="a7_5" data-nombre-attendu="8.0" data-nombre-unite="m" data-nombre-marge="0" data-nombre-indice="Applique la relation donnée, puis arrondis au dixième."></div>
       <h4>c) Ses données et son fichier</h4>
       <fieldset class="qcm-groupe" id="a7_6" data-melange="1">
   <legend>De quel type est la donnée hauteur_m, la hauteur que tu viens de calculer ?</legend>
@@ -5103,6 +5114,11 @@ body.ms details.epingle{display:none!important}
 </fieldset>
       <label for="a7_just" style="display:block;margin-top:10px"><b>d) Justifie</b> en 2-3 phrases : pourquoi la bouée stocke-t-elle aussi ses mesures sur une carte mémoire interne alors qu'elle les transmet déjà par satellite ?</label>
       <textarea id="a7_just" placeholder="Parce que…"></textarea>
+      <fieldset id="a7_relecture" class="encadre" style="border:1px solid var(--border);border-radius:8px;margin:12px 0;padding:10px">
+        <legend>Relis ton texte avant de le déposer</legend>
+        <label style="display:block;margin:7px 0"><input type="checkbox" id="a7_relue_1"> J’ai envisagé un problème de transmission par satellite.</label>
+        <label style="display:block;margin:7px 0"><input type="checkbox" id="a7_relue_2"> J’ai expliqué en deux ou trois phrases ce que permet la copie locale des mesures.</label>
+      </fieldset>
 <details class="etayage">
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence scientifique. <br>Recopie-les et complète chaque «&nbsp;____&nbsp;».</p>
@@ -5112,7 +5128,7 @@ body.ms details.epingle{display:none!important}
     <li>Ce double enregistrement sert aussi à ____ après la tempête.</li>
   </ul>
 </details>
-      <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
+      <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ «&nbsp;Vérifier&nbsp;» contrôle les réponses objectives et enregistre ton dépôt et ta relecture déclarée. Ton professeur apprécie la pertinence de ton texte.</p>
       <button class="btn small" data-check="7" style="margin-top:8px">✔ Vérifier mes réponses</button>
       <div class="feedback" id="fb7" role="status"></div>
     </div>
@@ -5333,7 +5349,7 @@ function collect(){
   // n°300 : chaque groupe de boutons radio (fieldset.qcm-groupe) porte sa valeur
   document.querySelectorAll("input[id],textarea[id],select[id],fieldset.qcm-groupe[id]").forEach(el=>{
     if(el.type==="radio") return;
-    o.inputs[el.id] = el.closest("#a6_relecture") && el.type==="checkbox" ? el.checked : el.value;
+    o.inputs[el.id] = el.closest("#a1_relecture, #a3_relecture, #a6_relecture, #a7_relecture") && el.type==="checkbox" ? el.checked : el.value;
   });
   document.querySelectorAll("input[type=radio]").forEach(r=>{ if(r.checked) o.radios[r.name]=r.value; });
   // les cases « Avant de commencer » (n°304) et les réponses du billet d'entrée (n°26) : cochées ou non
@@ -5351,10 +5367,10 @@ function restore(){
   try{ o = JSON.parse(localStorage.getItem(KEY) || "null"); }catch(e){ o = null; }
   if(!o) return;
   Object.entries(o.inputs||{}).forEach(([id,v])=>{ const el=$(id); if(!el) return;
-    if((el.type==="checkbox" || el.type==="radio") && el.closest(".rappel-spiralaire, #billet, #a6_relecture")) el.checked = (v===true); else el.value=v; });
+    if((el.type==="checkbox" || el.type==="radio") && el.closest(".rappel-spiralaire, #billet, #a1_relecture, #a3_relecture, #a6_relecture, #a7_relecture")) el.checked = (v===true); else el.value=v; });
   Object.entries(o.radios||{}).forEach(([n,v])=>{ const r=document.querySelector(`input[name="${n}"][value="${v}"]`); if(r) r.checked=true; });
   window.__valid = o.valid || {};
-  if(window.__valid[6] && !CHECKS[6]().valide) window.__valid[6] = false;
+  [1,3,6,7].forEach(n=>{ if(window.__valid[n] && !CHECKS[n]().valide) window.__valid[n]=false; });
 }
 let saveTimer=null;
 document.addEventListener("input", ()=>{ clearTimeout(saveTimer); saveTimer=setTimeout(()=>save(false), 600); });
@@ -5428,13 +5444,19 @@ const num = id => {
     : parseFloat(String(champ.value).replace(",","."));
 };
 const txt = (id) => String($(id).value||"").trim().toLowerCase();
+// Les productions libres ne sont ni notées ni contrôlées par reconnaissance de mots.
+function depotRelu(n,id){
+  const relues=[1,2].filter(i=>$("a"+n+"_relue_"+i).checked).length;
+  const depot=txt(id).length>0 && relues===2;
+  return {depot,extra:depot?" Texte déposé, relecture déclarée : ton professeur en appréciera la pertinence.":" Rédige ton texte puis relis-le : "+relues+"/2 critères déclarés."};
+}
 const CHECKS = {
   1: function(){
     const attendu={a1_1:"Acquérir",a1_2:"Alimenter",a1_3:"Acquérir",a1_4:"Acquérir",a1_5:"Traiter",a1_6:"Communiquer",a1_7:"Communiquer",a1_8:"Communiquer"};
     let ok=0, tot=8;
     Object.entries(attendu).forEach(([id,v])=>{ if($(id).value===v) ok++; });
-    const justOk = txt("a1_just").length>=15;
-    return {score:ok, total:tot, extra: justOk ? "" : " Pense à rédiger ta justification sur le panneau solaire (2 phrases minimum).", valide: ok>=7 && justOk};
+    const r=depotRelu(1,"a1_just");
+    return {score:ok,total:tot,extra:r.extra,valide:ok>=7 && r.depot};
   },
   2: function(){
     let ok=0;
@@ -5454,9 +5476,8 @@ const CHECKS = {
     if(num("a3_c1")===Number(document.getElementById("a3_c1").dataset.nombreAttendu)) ok++;
     if(window.reponseNumeriqueDansMarge(num("a3_c2"),Number(document.getElementById("a3_c2").dataset.nombreAttendu),Number(document.getElementById("a3_c2").dataset.nombreMarge))) ok++;
     if(window.reponseNumeriqueDansMarge(num("a3_c3"),Number(document.getElementById("a3_c3").dataset.nombreAttendu),Number(document.getElementById("a3_c3").dataset.nombreMarge))) ok++;   // 868 + 700 × 150 ÷ 1023 ≈ 970,6
-    const e=txt("a3_exp");
-    const expOk = e.includes("palier") && e.includes("continu");
-    return {score:ok,total:5,extra: expOk?"":" Ton explication doit utiliser les mots « paliers » et « continu ».",valide: ok===5 && expOk};
+    const r=depotRelu(3,"a3_exp");
+    return {score:ok,total:5,extra:r.extra,valide:ok===5 && r.depot};
   },
   4: function(){
     let ok=0;
@@ -5505,8 +5526,8 @@ const CHECKS = {
     if(window.reponseNumeriqueDansMarge(num("a7_5"),Number(document.getElementById("a7_5").dataset.nombreAttendu),Number(document.getElementById("a7_5").dataset.nombreMarge))) ok++;
     if($("a7_6").value==="nombre décimal") ok++;
     if($("a7_7").value===".csv") ok++;
-    const jOk = txt("a7_just").length>=25;
-    return {score:ok,total:7,extra: jOk?"":" N'oublie pas la justification d) : coupure possible + copie locale.",valide: ok===7 && jOk};
+    const r=depotRelu(7,"a7_just");
+    return {score:ok,total:7,extra:r.extra,valide:ok===7 && r.depot};
   }
 };
 const ENCOURAGE_OK=["Excellent travail : tout est validé !","Bravo, activité maîtrisée !","Très bien : tu peux passer à la suite en confiance."];
@@ -5519,7 +5540,7 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
     const fb=$("fb"+n);
     const ratio=r.score/r.total;
     let msg = `${r.score} / ${r.total} réponses correctes.`;
-    if(r.valide){ fb.className="feedback show ok"; msg += n==="6" ? " Relevés suffisants pour cette étape (3/4 minimum) et dépôt relu déclaré." : " " + ENCOURAGE_OK[r.score%ENCOURAGE_OK.length] + " Tu peux maintenant comparer avec la correction complète."; }
+    if(r.valide){ fb.className="feedback show ok"; msg += n==="6" ? " Relevés suffisants pour cette étape (3/4 minimum) et dépôt relu déclaré." : ["1","3","7"].includes(n) ? " Réponses objectives suffisantes et dépôt relu déclaré." : " " + ENCOURAGE_OK[r.score%ENCOURAGE_OK.length] + " Tu peux maintenant comparer avec la correction complète."; }
     else if(ratio>=0.5){ fb.className="feedback show mixte"; msg += " " + ENCOURAGE_MI[r.score%ENCOURAGE_MI.length]; }
     else { fb.className="feedback show err"; msg += " " + ENCOURAGE_KO[r.score%ENCOURAGE_KO.length]; }
     if(r.extra) msg += r.extra;
@@ -5537,6 +5558,18 @@ document.addEventListener("input", e=>{
   window.__valid[6]=false;
   $("fb6").className="feedback";
   $("fb6").textContent="";
+  majProgress(); save(false);
+});
+
+// Saisie modifiée : retirer immédiatement la validation de la seule activité concernée.
+document.addEventListener("input", e=>{
+  const id=e.target.id;
+  const m=id.match(/^a([137])_(?:[1-8](?:__\d+)?|l[12]|c[123]|just|exp|relue_[12])$/);
+  if(!m) return;
+  const n=Number(m[1]);
+  if(id==="a"+n+"_just" || id==="a"+n+"_exp") [1,2].forEach(i=>{$("a"+n+"_relue_"+i).checked=false;});
+  window.__valid[n]=false;
+  $("fb"+n).className="feedback"; $("fb"+n).textContent="";
   majProgress(); save(false);
 });
 

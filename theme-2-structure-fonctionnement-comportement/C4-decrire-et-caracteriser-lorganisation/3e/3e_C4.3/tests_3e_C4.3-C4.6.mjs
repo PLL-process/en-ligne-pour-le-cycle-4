@@ -160,7 +160,7 @@ const pilotes = Object.values(PLAN).reduce(
 ok(`6 · ${pilotes} champs pilotés, tous extraits de la page (aucune réponse recopiée ici)`,
    Object.keys(PLAN).length === 7 && pilotes >= 40, String(pilotes));
 
-/* la prose est la seule chose que ce fichier rédige — avec les mots exigés */
+/* La prose est rédigée ici ; le contrôle vérifie le dépôt et la relecture déclarée, pas la pertinence. */
 const PROSE = {
   a1_just: "Le panneau solaire alimente la station : sans lui, plus aucune mesure ne part.",
   a3_exp: "Le convertisseur ne rend pas un signal continu mais des paliers : entre deux "
@@ -198,7 +198,7 @@ async function remplir(n) {
     const el = await p.$('#' + id);
     if (el && (await p.inputValue('#' + id)) === '') await p.fill('#' + id, texte);
   }
-  if(n===6) for(const id of ["a6_relue_1","a6_relue_2"]) await p.check("#"+id);
+  if([1,3,6,7].includes(n)) for(const i of [1,2]) await p.check("#a"+n+"_relue_"+i);
 }
 const valider = async n => { await p.click(`[data-check="${n}"]`); await p.waitForTimeout(90); };
 const retour = n => p.textContent('#fb' + n);
@@ -208,12 +208,13 @@ await p.click('.seance-tab[data-panel="s1"]'); await p.waitForTimeout(110);
 for (const [id, v] of Object.entries(PLAN[1].selects)) await p.selectOption('#' + id, v);
 await valider(1);
 ok('4 · activité 1 : les 8 réponses justes mais pas de justification → pas encore validée',
-   /8 \/ 8/.test(await retour(1)) && /justification/i.test(await retour(1)),
+   /8 \/ 8/.test(await retour(1)) && /0\/2 critères déclarés/i.test(await retour(1)),
    (await retour(1)).slice(0, 80));
 await p.fill('#a1_just', PROSE.a1_just);
+for(const i of [1,2]) await p.check('#a1_relue_'+i);
 await valider(1);
 ok('5 · activité 1 validée : 8/8 et la justification rédigée',
-   /8 \/ 8/.test(await retour(1)) && !/justification/i.test(await retour(1)),
+   /8 \/ 8/.test(await retour(1)) && /relecture déclarée/i.test(await retour(1)),
    (await retour(1)).slice(0, 70));
 
 /* ── les six autres activités ────────────────────────────────────────────── */
