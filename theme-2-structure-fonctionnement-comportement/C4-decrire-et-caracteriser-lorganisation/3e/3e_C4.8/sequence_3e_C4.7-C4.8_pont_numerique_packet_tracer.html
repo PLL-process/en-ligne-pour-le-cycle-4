@@ -3822,6 +3822,12 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     <label for="e1c_prod"><b>🖊 TON schéma rédigé (production de concepteur)&nbsp;:</b> décris l'architecture que TU proposes,
     de PC-MQ jusqu'au serveur de New York — nomme les deux rues, le rôle de chaque appareil traversé, et la rue-pont.</label>
     <textarea id="e1c_prod" placeholder="Mon message part de PC-MQ (rue 192.168.10), passe par… puis franchit… et arrive…"></textarea>
+      <fieldset id="e1_relecture" class="encadre" style="border:1px solid var(--border);border-radius:8px;margin:12px 0;padding:10px">
+        <legend>Relis ton texte avant de le déposer</legend>
+        <label style="display:block;margin:7px 0"><input type="checkbox" id="e1_relue_1"> J’ai nommé les deux réseaux distincts et la rue-pont.</label>
+        <label style="display:block;margin:7px 0"><input type="checkbox" id="e1_relue_2"> J’ai décrit le trajet depuis le poste de départ jusqu’au serveur.</label>
+        <label style="display:block;margin:7px 0"><input type="checkbox" id="e1_relue_3"> J’ai expliqué le rôle des appareils traversés.</label>
+      </fieldset>
 <details class="etayage">
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence scientifique. <br>Recopie-les et complète chaque «&nbsp;____&nbsp;».</p>
@@ -3872,7 +3878,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <details class="aide"><summary>💡 Aide niveau 1</summary><p>Relis les vignettes dans l'ordre&nbsp;: deux rues (étape 1), un routeur-porte par quartier (étape 2), la rue-pont 10.0.0.x (étape 3), le commutateur qui reste dans chaque quartier (étape 4). <br>Sur le schéma de référence, suis le trajet de gauche à droite en lisant chaque adresse.</p></details>
   <details class="aide"><summary>💡💡 Aide niveau 2</summary><p>Pense à deux îles : chaque île a ses routes internes (le commutateur) et son port (le routeur). <br>Le pont entre les ports est une route à part entière, avec ses deux extrémités numérotées (10.0.0.1 et 10.0.0.2). <br>Un habitant qui veut envoyer un colis sur l'autre île le dépose à SON port (sa passerelle .1) — jamais directement sur le pont.</p></details>
 
-  <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
+  <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ «&nbsp;Vérifier&nbsp;» contrôle les réponses objectives et enregistre ton dépôt et ta relecture déclarée. Ton professeur apprécie la pertinence de ton texte.</p>
   <button class="btn" data-check="1">✅ Vérifier mes réponses</button>
   <div class="feedback" id="fb1" role="status"></div>
 
@@ -4002,6 +4008,11 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     <b>protocole de routage</b> devient NÉCESSAIRE quand on passe de notre pont (2 quartiers) à Internet
     (des centaines de milliers de réseaux qui changent en permanence).</label>
     <textarea id="e2_just" placeholder="Avec deux quartiers, on peut écrire les tables à la main, mais sur Internet…"></textarea>
+      <fieldset id="e2_relecture" class="encadre" style="border:1px solid var(--border);border-radius:8px;margin:12px 0;padding:10px">
+        <legend>Relis ton texte avant de le déposer</legend>
+        <label style="display:block;margin:7px 0"><input type="checkbox" id="e2_relue_1"> J’ai comparé le petit réseau à la grande échelle d’Internet.</label>
+        <label style="display:block;margin:7px 0"><input type="checkbox" id="e2_relue_2"> J’ai expliqué comment les annonces et les mises à jour des routes répondent aux changements.</label>
+      </fieldset>
 <details class="etayage">
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence scientifique. <br>Recopie-les et complète chaque «&nbsp;____&nbsp;».</p>
@@ -4016,7 +4027,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <details class="aide"><summary>💡 Aide niveau 1</summary><p>La procédure du routeur tient en trois cas&nbsp;: rue dans MA table → j'applique la ligne&nbsp;; <br>rue directement connectée → je distribue&nbsp;; <br>rue inconnue → je détruis. <br>Pour la question 5, imagine devoir écrire À LA MAIN une ligne pour chaque réseau du monde… et la corriger à chaque panne.</p></details>
   <details class="aide"><summary>💡💡 Aide niveau 2</summary><p>Deux quartiers = 1 ligne par table&nbsp;: gérable à la main (c'est notre « route statique »). <br>Des centaines de milliers de réseaux qui apparaissent, disparaissent, tombent en panne à chaque seconde = impossible à suivre humainement. <br>Le protocole de routage est la solution des routeurs&nbsp;: ils BAVARDENT entre eux («&nbsp;moi je sais joindre telle rue&nbsp;») et mettent à jour leurs tables automatiquement. <br>C'est exactement ce que le libellé te demande de justifier.</p></details>
 
-  <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
+  <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ «&nbsp;Vérifier&nbsp;» contrôle les réponses objectives et enregistre ton dépôt et ta relecture déclarée. Ton professeur apprécie la pertinence de ton texte.</p>
   <button class="btn" data-check="2">✅ Vérifier mes décisions</button>
   <div class="feedback" id="fb2" role="status"></div>
 
@@ -5155,6 +5166,7 @@ function restore(){
   Object.entries(o.radios||{}).forEach(([n,v])=>{ const r=document.querySelector(`input[name="${n}"][value="${v}"]`); if(r) r.checked=true; });
   window.__valid = o.valid || {};
   window.__exp = o.exp || {};
+  [1,2].forEach(n=>{ if(window.__valid[n] && !CHECKS[n]().valide) window.__valid[n]=false; });
 }
 let saveTimer=null;
 document.addEventListener("input", ()=>{ clearTimeout(saveTimer); saveTimer=setTimeout(()=>save(false), 600); });
@@ -5211,6 +5223,12 @@ $("btnSimSend").addEventListener("click", ()=>{
 window.__valid = window.__valid || {};
 const txt = id => String($(id).value||"").replace(/\u00a0/g," ").trim().toLowerCase();
 const val = id => String($(id).value||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
+// Les productions libres ne sont ni notées ni contrôlées par reconnaissance de mots.
+function depotRelu(n,id,total){
+  const relues=Array.from({length:total},(_,i)=>i+1).filter(i=>$("e"+n+"_relue_"+i).checked).length;
+  const depot=txt(id).length>0 && relues===total;
+  return {depot,extra:depot?" Texte déposé, relecture déclarée : ton professeur en appréciera la pertinence.":" Rédige ton texte puis relis-le : "+relues+"/"+total+" critères déclarés."};
+}
 const CHECKS = {
   /* Billet d'entrée : diagnostic sans note — il oriente, il ne sanctionne pas. */
   0: function(){
@@ -5235,9 +5253,8 @@ const CHECKS = {
                e1_2:"trois : deux quartiers et la rue-pont",
                e1_3:"le pied « quartier » d'un vrai routeur"};
     Object.entries(att).forEach(([id,v])=>{ if(val(id)===v) ok++; });
-    const p=txt("e1c_prod");
-    const pOk = p.length>=25 && (p.includes("routeur")||p.includes("pont")||p.includes("10.0.0"));
-    return {score:ok,total:7,extra:pOk?"":" Rédige TON schéma (au moins une phrase nommant le routeur ou la rue-pont) : c'est ta production de concepteur.",valide:ok===7&&pOk};
+    const r=depotRelu(1,"e1c_prod",3);
+    return {score:ok,total:7,extra:r.extra,valide:ok===7&&r.depot};
   },
   2: function(){
     let ok=0;
@@ -5247,9 +5264,8 @@ const CHECKS = {
                e2_4:"elle est détruite à la frontière",
                e2_5:"les routeurs eux-mêmes, par un protocole de routage"};
     Object.entries(att).forEach(([id,v])=>{ if(val(id)===v) ok++; });
-    const j=txt("e2_just");
-    const jOk = j.length>=25 && (j.includes("main")||j.includes("automatiqu")||j.includes("protocole")||j.includes("milliers")||j.includes("nombre"));
-    return {score:ok,total:5,extra:jOk?"":" Ta justification doit opposer « tables à la main » (2 quartiers) et l'échelle d'Internet — c'est le mot même du programme.",valide:ok===5&&jOk};
+    const r=depotRelu(2,"e2_just",2);
+    return {score:ok,total:5,extra:r.extra,valide:ok===5&&r.depot};
   },
   3: function(){
     let ok=0;
@@ -5289,7 +5305,7 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
   btn.addEventListener("click", ()=>{
     const n=btn.dataset.check, r=CHECKS[n](), fb=$("fb"+n), ratio=r.score/r.total;
     let msg = r.score + " / " + r.total + " réponses correctes.";
-    if(r.valide){ fb.className="feedback show ok"; msg += " " + ENC_OK[r.score%ENC_OK.length] + " Compare maintenant avec la correction complète."; }
+    if(r.valide){ fb.className="feedback show ok"; msg += ["1","2"].includes(n) ? " Réponses objectives exactes et dépôt relu déclaré. Compare maintenant avec la correction complète." : " " + ENC_OK[r.score%ENC_OK.length] + " Compare maintenant avec la correction complète."; }
     else if(ratio>=0.5){ fb.className="feedback show mixte"; msg += " " + ENC_MI[r.score%ENC_MI.length]; }
     else { fb.className="feedback show err"; msg += " " + ENC_KO[r.score%ENC_KO.length]; }
     if(r.extra) msg += r.extra;
@@ -5299,6 +5315,17 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
   });
 });
 
+// Une nouvelle saisie invalide la seule activité concernée.
+document.addEventListener("input", e=>{
+  const id=e.target.id;
+  const m=id.match(/^e([12])(?:c_)?(?:_)?(?:[1-5](?:__\d+)?|prod|just|relue_[1-3])$/);
+  if(!m) return;
+  const n=Number(m[1]);
+  if(id==="e1c_prod" || id==="e2_just") Array.from({length:n===1?3:2},(_,i)=>i+1).forEach(i=>{$("e"+n+"_relue_"+i).checked=false;});
+  window.__valid[n]=false;
+  $("fb"+n).className="feedback"; $("fb"+n).textContent="";
+  majProgress(); save(false);
+});
 /* ══════ Progression ══════ */
 function majProgress(){
   const v = window.__valid||{};
