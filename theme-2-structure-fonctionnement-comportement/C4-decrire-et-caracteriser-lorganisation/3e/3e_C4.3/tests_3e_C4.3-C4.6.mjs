@@ -141,6 +141,14 @@ const PLAN = await p.evaluate(() => {
       const mots = [...src.matchAll(/\.includes\("([^"]+)"\)/g)].map(x => x[1]);
       plan.prose[m[1]] = mots;
     }
+    // A6 : les quatre valeurs sont déduites du tableau, non recopiées du corrigé.
+    if (n === "6") {
+      const rouge = DATA.find(r=>r[5]==="rouge")[0];
+      plan.nombres.a6_1 = rouge.slice(3,5);
+      plan.nombres.a6_2 = Math.min(...DATA.map(r=>r[3]));
+      plan.nombres.a6_3 = Math.max(...DATA.map(r=>r[2]));
+      plan.nombres.a6_4 = DATA.findIndex(r=>r[5]==="violette") - DATA.findIndex(r=>r[5]==="orange");
+    }
     out[n] = plan;
   }
   return out;
@@ -190,6 +198,7 @@ async function remplir(n) {
     const el = await p.$('#' + id);
     if (el && (await p.inputValue('#' + id)) === '') await p.fill('#' + id, texte);
   }
+  if(n===6) for(const id of ["a6_relue_1","a6_relue_2"]) await p.check("#"+id);
 }
 const valider = async n => { await p.click(`[data-check="${n}"]`); await p.waitForTimeout(90); };
 const retour = n => p.textContent('#fb' + n);
@@ -213,18 +222,15 @@ for (const n of [2, 3, 4, 5, 6, 7]) {
   await remplir(n); await valider(n);
   scores[n] = (await retour(n)).slice(0, 12).trim().replace(/\s+/g, '');
 }
-/* C'est le verdict de la PAGE qui fait foi, pas un score plein supposé : deux
-   activités se valident à un point du maximum (`ok>=8` sur 9, `ok>=3` sur 4),
-   et ce sont justement les deux qui emploient une convention d'écriture que ce
-   fichier ne pilote pas — la concaténation de trois champs binaires (a4_b1..b3)
-   et le texte normalisé de a6_1. La limite est déclarée ici plutôt que masquée
-   par un test plus indulgent. */
+/* Le verdict de la page fait foi. A4 conserve la limite historique du banc :
+   il ne pilote pas la concaténation binaire. A6 désormais pilote les quatre
+   relevés d'après DATA et l'autocontrôle déclaré de la conclusion. */
 const valides = await p.evaluate(() => ({ ...window.__valid }));
 ok('7 · les six autres activités sont VALIDÉES par la page elle-même',
    [2, 3, 4, 5, 6, 7].every(n => valides[n] === true),
    Object.entries(scores).map(([n, s]) => `a${n}:${s}`).join(' · '));
-ok('7 bis · les deux champs non pilotés sont les seuls points manquants (limite déclarée)',
-   scores[4].startsWith('8/9') && scores[6].startsWith('3/4'),
+ok('7 bis · limite binaire A4 déclarée ; quatre relevés A6 exacts',
+   scores[4].startsWith('8/9') && scores[6].startsWith('4/4'),
    `a4:${scores[4]} · a6:${scores[6]}`);
 
 ok('8 · barre de progression : 7 / 7 activités validées',
