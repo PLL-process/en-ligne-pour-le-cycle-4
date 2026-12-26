@@ -4960,6 +4960,11 @@ body.ms details.epingle{display:none!important}
       <div class="assoc"><label for="a6_4">4. Combien d'heures séparent la première ligne « orange » de la première ligne « violette » ?</label><input type="number" id="a6_4"></div>
       <label for="a6_conc" style="display:block;margin-top:10px"><b>5. Conclusion :</b> quand le vent monte, que fait la pression ? En quoi ces deux mesures <em>ensemble</em> rendent-elles l'alerte plus fiable qu'une seule ?</label>
       <textarea id="a6_conc" placeholder="J'observe que… donc…"></textarea>
+      <fieldset id="a6_relecture" class="encadre" style="border:1px solid var(--border);border-radius:8px;margin:12px 0;padding:10px">
+        <legend>Relis ta conclusion avant de la déposer</legend>
+        <label style="display:block;margin:7px 0"><input type="checkbox" id="a6_relue_1"> J’ai relié l’évolution des deux grandeurs aux observations du tableau.</label>
+        <label style="display:block;margin:7px 0"><input type="checkbox" id="a6_relue_2"> J’ai expliqué pourquoi croiser deux mesures peut aider à vérifier l’alerte et ce que ferait une mesure incohérente.</label>
+      </fieldset>
 <details class="etayage">
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence scientifique. <br>Recopie-les et complète chaque «&nbsp;____&nbsp;».</p>
@@ -4969,7 +4974,7 @@ body.ms details.epingle{display:none!important}
     <li>Si les deux capteurs disent la même chose, alors ____ ; s&#x27;ils se contredisent, ____.</li>
   </ul>
 </details>
-      <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
+      <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ «&nbsp;Vérifier&nbsp;» contrôle les quatre relevés et enregistre ton dépôt et ta relecture déclarée. Ton professeur apprécie la pertinence de ta conclusion.</p>
       <button class="btn small" data-check="6" style="margin-top:8px">✔ Vérifier mes réponses</button>
       <div class="feedback" id="fb6" role="status"></div>
     </div>
@@ -5328,7 +5333,7 @@ function collect(){
   // n°300 : chaque groupe de boutons radio (fieldset.qcm-groupe) porte sa valeur
   document.querySelectorAll("input[id],textarea[id],select[id],fieldset.qcm-groupe[id]").forEach(el=>{
     if(el.type==="radio") return;
-    o.inputs[el.id] = el.value;
+    o.inputs[el.id] = el.closest("#a6_relecture") && el.type==="checkbox" ? el.checked : el.value;
   });
   document.querySelectorAll("input[type=radio]").forEach(r=>{ if(r.checked) o.radios[r.name]=r.value; });
   // les cases « Avant de commencer » (n°304) et les réponses du billet d'entrée (n°26) : cochées ou non
@@ -5346,9 +5351,10 @@ function restore(){
   try{ o = JSON.parse(localStorage.getItem(KEY) || "null"); }catch(e){ o = null; }
   if(!o) return;
   Object.entries(o.inputs||{}).forEach(([id,v])=>{ const el=$(id); if(!el) return;
-    if((el.type==="checkbox" || el.type==="radio") && el.closest(".rappel-spiralaire, #billet")) el.checked = (v===true); else el.value=v; });
+    if((el.type==="checkbox" || el.type==="radio") && el.closest(".rappel-spiralaire, #billet, #a6_relecture")) el.checked = (v===true); else el.value=v; });
   Object.entries(o.radios||{}).forEach(([n,v])=>{ const r=document.querySelector(`input[name="${n}"][value="${v}"]`); if(r) r.checked=true; });
   window.__valid = o.valid || {};
+  if(window.__valid[6] && !CHECKS[6]().valide) window.__valid[6] = false;
 }
 let saveTimer=null;
 document.addEventListener("input", ()=>{ clearTimeout(saveTimer); saveTimer=setTimeout(()=>save(false), 600); });
@@ -5469,15 +5475,26 @@ const CHECKS = {
     return {score:ok,total:7,valide:ok===7};
   },
   6: function(){
-    let ok=0;
-    const h1 = txt("a6_1").replace(/[^0-9]/g,"");
-    if(h1==="8"||h1==="08") ok++;
-    if(Math.abs(num("a6_2")-966.8)<=0.11) ok++;
-    if(num("a6_3")===223) ok++;
-    if(num("a6_4")===24) ok++;
-    const c=txt("a6_conc");
-    const concOk = c.length>=30 && (c.includes("baisse")||c.includes("chute")||c.includes("diminue")||c.includes("inverse"));
-    return {score:ok,total:4,extra: concOk?"":" Ta conclusion doit décrire la baisse de pression quand le vent monte, et l'intérêt de croiser deux mesures.",valide: ok>=3 && concOk};
+    const orange = DATA.findIndex(r=>r[5]==="orange"), violette = DATA.findIndex(r=>r[5]==="violette");
+    const heure = DATA.find(r=>r[5]==="rouge")[0].slice(3,5);
+    const h = txt("a6_1").match(/^(\d{1,2})(?:\s*h(?:\s*00)?|:00)?$/i);
+    const strictNum = id => {
+      const t=txt(id).replace(",",".");
+      return /^\d+(?:\.\d+)?$/.test(t) ? Number(t) : NaN;
+    };
+    const exacts=[
+      !!h && Number(h[1])===Number(heure),
+      strictNum("a6_2")===Math.min(...DATA.map(r=>r[3])),
+      strictNum("a6_3")===Math.max(...DATA.map(r=>r[2])),
+      strictNum("a6_4")===violette-orange
+    ];
+    const ok=exacts.filter(Boolean).length;
+    const relues=["a6_relue_1","a6_relue_2"].filter(id=>$(id).checked).length;
+    const depot=txt("a6_conc").length>0 && relues===2;
+    const pistes=["la première heure rouge du jour 29 (0 à 23)","le minimum de pression à une décimale","la rafale maximale","la durée entre les deux premières lignes de vigilance"];
+    const manquants=exacts.map((v,i)=>v?null:pistes[i]).filter(Boolean);
+    return {score:ok,total:4,extra:(manquants.length?" Revois "+manquants.join(" ; ")+".":"")+
+      (depot?" Conclusion déposée, relecture déclarée : ton professeur en appréciera la pertinence.":" Rédige ta conclusion et relis-la : "+relues+"/2 critères déclarés."), valide: ok>=3 && depot};
   },
   7: function(){
     let ok=0;
@@ -5502,7 +5519,7 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
     const fb=$("fb"+n);
     const ratio=r.score/r.total;
     let msg = `${r.score} / ${r.total} réponses correctes.`;
-    if(r.valide){ fb.className="feedback show ok"; msg += " " + ENCOURAGE_OK[r.score%ENCOURAGE_OK.length] + " Tu peux maintenant comparer avec la correction complète."; }
+    if(r.valide){ fb.className="feedback show ok"; msg += n==="6" ? " Relevés suffisants pour cette étape (3/4 minimum) et dépôt relu déclaré." : " " + ENCOURAGE_OK[r.score%ENCOURAGE_OK.length] + " Tu peux maintenant comparer avec la correction complète."; }
     else if(ratio>=0.5){ fb.className="feedback show mixte"; msg += " " + ENCOURAGE_MI[r.score%ENCOURAGE_MI.length]; }
     else { fb.className="feedback show err"; msg += " " + ENCOURAGE_KO[r.score%ENCOURAGE_KO.length]; }
     if(r.extra) msg += r.extra;
@@ -5510,6 +5527,17 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
     window.__valid[n] = !!r.valide;
     save(false); majProgress();
   });
+});
+
+// A6 : toute modification retire le résultat antérieur ; modifier le texte oblige à le relire.
+document.addEventListener("input", e=>{
+  const id=e.target.id;
+  if(!["a6_1","a6_2","a6_3","a6_4","a6_conc","a6_relue_1","a6_relue_2"].includes(id)) return;
+  if(id==="a6_conc") ["a6_relue_1","a6_relue_2"].forEach(x=>{$(x).checked=false;});
+  window.__valid[6]=false;
+  $("fb6").className="feedback";
+  $("fb6").textContent="";
+  majProgress(); save(false);
 });
 
 /* ══════ Progression ══════ */
