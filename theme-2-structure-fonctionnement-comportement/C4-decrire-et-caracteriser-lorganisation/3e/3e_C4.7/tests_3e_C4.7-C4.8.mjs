@@ -125,13 +125,8 @@ const PLAN = await p.evaluate(() => {
     // le nombre attendu vit dans la page (data-nombre-attendu), le CHECKS le lit là
     for (const m of src.matchAll(/getElementById\("([\w.]+)"\)\.dataset\.nombreAttendu/g))
       champs[m[1]] = { mode: 'nombre', v: document.getElementById(m[1]).dataset.nombreAttendu };
-    const proses = [...new Set([...src.matchAll(/txt\("([\w.]+)"\)/g)].map(m => m[1]))];
-    if (proses.length) {
-      const mots = [...src.matchAll(/\.includes\("([^"]+)"\)/g)].map(m => m[1]);
-      const longueur = Math.max(0, ...[...src.matchAll(/length\s*>=\s*(\d+)/g)]
-        .map(m => Number(m[1])));
-      for (const id of proses) champs[id] = { mode: 'prose', mots, longueur };
-    }
+    for (const m of src.matchAll(/depotRelu\(\d+,"([\w.]+)"\)/g))
+      champs[m[1]] = { mode: 'prose' };
     out[n] = champs;
   }
   return out;
@@ -153,10 +148,12 @@ async function ouvrirPour(id) {
   }
   return false;
 }
-const rediger = c => {
-  let t = 'Réponse rédigée pour le contrôle : ' + c.mots.join(', ') + '.';
-  while (t.length < c.longueur + 5) t += ' On le vérifie ensuite point par point.';
-  return t;
+// Textes d'essai : leur pertinence relève de l'enseignant ; le banc vérifie le dépôt et les choix.
+const productions = {
+  b2_cahier: "La station envoie le message au routeur, puis à l’opérateur et par le câble. Il rejoint le centre d’échange, la box et le téléphone.",
+  b4_just: "Des règles compatibles permettent de lire les annonces de routes entre équipements différents. Sinon, elles ne peuvent être interprétées.",
+  b5_exp: "Les chemins multiples et la mise à jour des tables permettent de contourner une coupure. Sans chemin physique, aucun message ne passe.",
+  b6_just: "Les réseaux doivent comprendre les paquets selon des conventions compatibles. Sinon, ils ne peuvent pas les acheminer correctement."
 };
 async function remplir(n, seulement = null) {
   for (const [id, c] of Object.entries(PLAN[n])) {
@@ -164,7 +161,7 @@ async function remplir(n, seulement = null) {
     if (!(await ouvrirPour(id))) continue;
     const el = await p.$('#' + id); if (!el) continue;
     const balise = await el.evaluate(e => e.tagName);
-    if (c.mode === 'prose') { await p.fill('#' + id, rediger(c)); continue; }
+    if (c.mode === 'prose') { await p.fill('#' + id, productions[id]); continue; }
     // n°300 (11/11/2026) : une question est un groupe de boutons radio (FIELDSET), rempli par le shim comme une liste
     if (balise !== 'SELECT' && balise !== 'FIELDSET') { await p.fill('#' + id, String(c.v)); continue; }
     if (c.mode === 'prefixe') {
@@ -172,6 +169,11 @@ async function remplir(n, seulement = null) {
         .find(v => v && v.startsWith(deb)), c.v);
       if (exact) await p.selectOption('#' + id, exact);
     } else await p.selectOption('#' + id, String(c.v));
+  }
+  for (const [id,c] of Object.entries(PLAN[n])) {
+    if (c.mode !== 'prose' || (seulement && !seulement.includes(id))) continue;
+    await ouvrirPour(id);
+    for (const i of [1,2]) await p.check('#b'+n+'_relue_'+i);
   }
 }
 const valider = async n => {
@@ -466,3 +468,4 @@ console.log(T.map(t => `${t.ok ? '✅' : '❌'} ${t.n}${t.d ? ' — ' + t.d : ''
 console.log(`\n${n} / ${T.length}`);
 await b.close();
 process.exit(n === T.length ? 0 : 1);
+
