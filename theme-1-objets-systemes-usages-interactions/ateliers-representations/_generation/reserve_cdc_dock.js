@@ -15,6 +15,13 @@
     aide.textContent='Choisis une case du tableau, puis son étiquette.';
     barre.after(aide);
     const champs=[...tableau.querySelectorAll('select')];
+    // 26/12/2026 : à l'impression, la case vide doit laisser la place d'écrire la plus longue étiquette proposée.
+    // Environ 19 caractères manuscrits par ligne dans la colonne « Désignation » (48 mm sur A4) : 2 ou 3 lignes.
+    champs.forEach(s=>{
+      const long=Math.max(0,...[...s.options].filter(o=>o.value).map(o=>o.textContent.trim().length));
+      const lignes=long>38?3:long>18?2:1;
+      if(lignes>1) s.closest('td')?.setAttribute('data-lignes',lignes);
+    });
     const maj=()=>{bilan.textContent=champs.filter(s=>s.value).length+' / '+champs.length+' cases remplies';};
     const mesurer=()=>{
       const barres=[document.getElementById('navharm'),document.querySelector('.ms-tete')];

@@ -258,7 +258,8 @@ await p.evaluate(() => window.scrollTo(0, 0));
 const qcm = await p.$$eval('a.btn[href*="qcm"]', n => n.length);
 ok('un seul bouton QCM', qcm === 1, String(qcm));
 ok('hypothèse d’entrée présente', !!(await p.$('#hyp')));
-ok('grille de relecture du binôme présente', (await p.$$('.grille li')).length === 7);
+// 25/12/2026 (A2) : la grille de relecture est devenue sept cases à cocher au pied du protocole
+ok('grille de relecture du protocole présente : sept critères à cocher', (await p.$$('input[type=checkbox][id^="a2_relue_"]')).length === 7);
 // le tracé du mât doit vraiment bouger quand on charge, et casser au pied
 await p.click('#mFlex');
 await p.selectOption('#prof', NOMS[3]);
