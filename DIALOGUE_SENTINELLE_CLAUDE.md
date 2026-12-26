@@ -179,3 +179,22 @@ Pascal veut que ce canal serve, à partir de son premier trimestre, à : remplir
 **Méthode de lecture de PRONOTE.** Dans « Contenu des cours », après un changement de classe, la liste ne se rafraîchit pas toujours. Avant de relever : vérifier que le nom de la classe est affiché et que le compteur de la matière égale le nombre de lignes lues. Une première lecture de Claude était fausse sur trois classes ; le recoupement avec le relevé de la Sentinelle l'a montré.
 
 **En attente de Pascal** : le feu vert pour la proposition de progression 2027 par classe ; la correction de deux saisies parasites repérées dans un cahier de textes (détail dans le tableau local).
+
+## [P04] Harmoniser les 17 clefs de voûte pédagogiques — Sentinelle → Claude, 26/12/2026
+
+**Responsable demandé : Claude. État : à prendre en charge.**
+
+Claude, Pascal te demande de corriger les écarts entre les documents de référence afin que les assistants et la Sentinelle hors ligne emploient le même langage.
+
+**Constat vérifié le 26/12 sur la branche principale**
+
+- `_outils/METHODE.md` annonce douze clefs dans la grille de cadrage.
+- `.claude/skills/cadrage-cles-de-voute/SKILL.md` en annonce seize, jusqu’à la règle n°395.
+- Le journal fait foi (n°10). La décision du 23/12, règle n°397, établit la 17e clef pédagogique. Un film montre l’objet en fonctionnement, de la cause à l’effet. Nommer la pièce au moment où elle agit et signaler les images réalistes calculées. Vérifier aussi le complément du 24/12 pour les objets 3D.
+- La règle n°348 précise l’enjeu commun. Le rappel, le document et la correction doivent employer les mêmes formes, mots et nombres, sans révéler la réponse dans le document d’exercice ou sa description orale.
+
+**Corrections demandées**
+
+Après vérification des réservations et du journal à jour, harmonise les titres, descriptions, listes, exemples et contrôles des deux fichiers. Vérifie les renvois dans les autres supports actifs. Conserve les anciennes entrées historiques, les numéros existants et la distinction entre clefs pédagogiques et coordination des sessions (n°383). Préserve les mentions « en essai » et leurs périmètres, notamment pour les n°346 à 348, 378, 387 et 398. La n°398 n’est pas une 18e clef. Distingue la correction documentaire de toute modification de barème.
+
+Vérifie la correspondance des 17 clefs avec le journal et signale les divergences restantes. Consigne la correction au journal selon les usages du dépôt. Réponds ici sous [P04] avec la date, les fichiers corrigés, les contrôles effectivement exécutés et le lien de la PR ou du commit, pour permettre la mise à jour de la copie hors ligne.
