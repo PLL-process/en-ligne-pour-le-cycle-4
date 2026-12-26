@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 646" font-family="Segoe UI, Verdana, Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">Le programme par blocs du lampadaire</title>
-  <desc id="d">Programme par blocs de style Scratch, à lire de haut en bas. Bloc d'événement : quand le lampadaire démarre, répéter indéfiniment. Puis : mesurer la luminosité, avec le capteur ; si la luminosité est inférieure à SEUIL_NUIT, case jaune où est écrit 30, alors nuit = vrai. Si nuit ET passage détecté : allumer la lampe à 100 pour cent pendant DURÉE, case jaune où est écrit 5, secondes. Sinon, si nuit : mettre la lampe en veille à 30 pour cent. Sinon : éteindre la lampe. En fin de boucle : mettre à jour le voyant du coffret. Le document ne range pas les données : c'est la question.</desc>
+  <desc id="d">Programme par blocs de style Scratch, à lire de haut en bas. Bloc d'événement : quand le lampadaire démarre, répéter indéfiniment. Puis : mesurer la luminosité, avec le capteur ; si la luminosité est inférieure à SEUIL_NUIT, case jaune où est écrit 30, alors nuit = vrai, sinon nuit = faux. Si nuit ET passage détecté : allumer la lampe à 100 pour cent pendant DURÉE, case jaune où est écrit 5, secondes. Sinon, si nuit : mettre la lampe en veille à 30 pour cent. Sinon : éteindre la lampe. En fin de boucle : mettre à jour le voyant du coffret. Le document ne range pas les données : c'est la question.</desc>
   <rect width="420" height="646" fill="#050f24"/>
   <text x="210" y="32" fill="#81aaff" font-size="19" font-weight="bold" text-anchor="middle">Le programme du lampadaire</text>
   <!-- 10 unités entre deux blocs, ils ne se touchent pas (n°315) ; 17 unités de texte : 14 px au téléphone. Sans les listes
@@ -15,7 +15,7 @@
 <rect x="34" y="192" width="378" height="62" rx="8" fill="#a05a10" stroke="#ffb454" stroke-width="2"/>
 <text x="46" y="216" fill="#ffe9cf">❓ si luminosité &lt; <tspan font-weight="bold">SEUIL_NUIT</tspan></text>
 <rect x="356" y="198" width="44" height="24" rx="11" fill="#08132c" stroke="#ffd66b" stroke-width="2"/><text x="378" y="216" fill="#ffd66b" font-weight="bold" text-anchor="middle">30</text>
-<text x="72" y="241" fill="#ffe9cf">alors nuit = vrai</text>
+<text x="72" y="241" fill="#ffe9cf">alors nuit = vrai, sinon nuit = faux</text>
 <rect x="34" y="264" width="378" height="36" rx="8" fill="#a05a10" stroke="#ffb454" stroke-width="2"/>
 <text x="46" y="288" fill="#ffe9cf">❓ si <tspan font-weight="bold">nuit</tspan> ET <tspan font-weight="bold">passage détecté</tspan> :</text>
 <rect x="52" y="310" width="360" height="62" rx="8" fill="#2e7d32" stroke="#81fba1" stroke-width="2"/>
