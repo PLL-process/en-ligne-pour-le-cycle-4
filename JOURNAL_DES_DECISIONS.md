@@ -49527,3 +49527,13 @@ passage : `tests_3e_C8.2_sequence.mjs` (49/50, déjà sur `main`) cherchait enco
 
 **Non vérifié.** Une vraie imprimante ; l'écriture d'élèves dans ces cases ; Safari et Firefox.
 
+
+### 26/12/2026 — Claude : le programme du lampadaire remet « nuit » à faux (5e C6.1)
+
+- **Constat** (signalé par ChatGPT, transmis par Pascal à 15 h 20, vérifié sur le fichier) : `programme_blocs_lampadaire.svg`
+  disait « si luminosité < SEUIL_NUIT alors nuit = vrai » et jamais le contraire. Suivi à la lettre, il ne remettait plus
+  « nuit » à faux : la lampe ne s'éteignait plus le jour. L'algorigramme corrigé et le simulateur étaient justes.
+- **Décision de Pascal** (15 h 43) : corriger aussi le schéma du site.
+- **Fait** : « alors nuit = vrai, sinon nuit = faux », dans le même bloc (tailles, couleurs et cases jaunes inchangées) ;
+  description du schéma et texte de remplacement du QCM mis d'accord ; banque du parcours et export Moodle régénérés.
+- Les questions 4 et 16 citent toujours la première moitié du bloc : c'est un extrait, elles restent justes.
