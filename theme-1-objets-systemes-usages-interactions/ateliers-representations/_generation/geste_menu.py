@@ -101,12 +101,16 @@ _PAPIER = """([n1, n2]) => { const a = document.getElementsByName(n1)[0], b = do
   return { vu: [vu(a), vu(b)], menus: cache(a) && cache(b), cases: [a, b].every(s => cache(s.parentElement.querySelector('.re-cible'))),
            reserve: [...(racine ? racine.querySelectorAll('.re-reserve') : [])].every(cache),
            place: vide(a) && vide(b), liste: !!papier && getComputedStyle(papier).display !== 'none' && papier.getBoundingClientRect().height > 0,
-           manquent: options.filter(o => !txt.includes(o)) }; }"""
+           manquent: options.filter(o => !txt.includes(o)),
+           // 26/12/2026 : une réponse longue réserve 2 lignes (17 mm, 64 px) ou 3 (25 mm, 94 px) à l'impression.
+           courtes: [...(racine ? racine.querySelectorAll('td.case-menu') : [])].filter(td => { const h = td.getBoundingClientRect().height;
+             const longue = Math.max(0, ...[...td.querySelectorAll('select option')].filter(o => o.value).map(o => o.textContent.trim().length));
+             return h > 0 && h < (longue > 38 ? 92 : longue > 18 ? 62 : 24); }).map(td => [td.dataset.col || '', Math.round(td.getBoundingClientRect().height)]) }; }"""
 
 
 def papier_vierge(page, premier, second):
     """À l'impression, un tableau à étiquettes sort vierge pour le travail écrit (préférence de Pascal) : ni menu, ni
-    case à toucher, ni réserve ; chaque case laisse la place d'écrire, même celle où l'élève avait choisi à l'écran ;
+    case à toucher, ni réserve ; chaque case laisse la place d'écrire (2 ou 3 lignes quand la réponse est longue), même celle où l'élève avait choisi à l'écran ;
     la liste des étiquettes s'imprime sous le tableau. Rend (tout est bon ?, le détail)."""
     d = page.evaluate(_PAPIER, [premier, second])
-    return d["menus"] and d["cases"] and d["reserve"] and d["place"] and d["liste"] and not d["manquent"], d
+    return d["menus"] and d["cases"] and d["reserve"] and d["place"] and d["liste"] and not d["manquent"] and not d["courtes"], d

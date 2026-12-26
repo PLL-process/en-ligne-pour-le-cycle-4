@@ -49502,3 +49502,23 @@ ce journal, l'accès rapide de l'index.
 **Correction.** Conserver 7/7 et 5/5 pour les choix objectifs ; distinguer la production écrite et la relecture déclarée (A1 : trois critères contextualisés ; A2 : deux). Le texte doit être non vide et les critères cochés. Cette déclaration ne note pas le contenu : la qualité relève de l'enseignant. La migration conserve choix, textes, traces de simulation A5 et les cases existantes ; elle retire les validations antérieures injustifiées de ces activités. Toute modification d'une réponse ou d'une déclaration invalide l'état concerné ; les modifications des textes réinitialisent leurs déclarations. Aucun changement de la simulation A5, des exercices écrits brevet non notés (n°346), des corrections, des voix, des films, du relief ou des ressources partagées.
 
 **Recette.** Banc ciblé `banc_pont_relecture.mjs` : 10/14 avant, 14/14 après (vrai CHECKS, DOM minimal ; quatre permutations de preuves A5 conservées). Chrome Windows en contexte isolé, HTML exacts, service worker désactivé et requêtes hors HTML bloquées : A1 et A2 répétitions acceptées avant ; A2 justification juste refusée avant ; après, 0/3 et 0/2 refusés, les textes pertinents et les déclarations permettent le dépôt ; rechargement, migration, contrôle des modifications, erreurs de choix et cases décochées ; vraie simulation A5 avec livraison puis route absente et 4/4 conservée. À 390 px, aucun débordement horizontal constaté ni erreur JS. Captures avant/après. Une seule balise script modifiée. Les deux suites historiques ont été consultées et laissées intactes ; non rejouées intégralement. Médias, Packet Tracer natif, hors-ligne complet, téléphone physique non testés. Publication uniquement après garde et vérification Pages.
+
+## 26/12/2026 — Claude : à l'impression, la place d'écrire suit la longueur de la réponse
+
+**Constat mesuré.** Sur le PDF A4 de l'atelier « pieuvre » de 4e, une ligne vide du cahier des charges faisait environ 10 mm,
+une seule ligne d'écriture, pour recopier des réponses de près de 60 caractères dans une colonne d'environ 5 cm.
+
+**Décision prise sur la carte blanche du 05/12/2026.** Dans les 22 pages qui portent un tableau à étiquettes, la case
+imprimée réserve 25 mm (trois lignes) si la plus longue étiquette proposée dépasse 38 caractères, 17 mm (deux lignes) au-delà
+de 18, et ne change pas en dessous (« FP », « F0 »). Seules les cases longues grandissent : l'impression reste économe
+(préférence de Pascal). À l'écran, rien ne change. Coût mesuré sur les 32 pages du bloc : 361 → 363 pages imprimées
+(cahier de 4e et atelier « pieuvre », une page chacun). Source : `reserve_cdc_dock.js` (attribut `data-lignes`) et
+`.css` (règle d'impression) ; contrôle ajouté à `geste_menu.papier_vierge`, qui échoue quand on retire la règle (14 cases
+trop basses). Pour revenir en arrière : retirer les deux règles `data-lignes` du `.css`.
+
+**Autres points restés ouverts le 25/12, tranchés sur la même carte blanche : aucun changement.** « Hauteur de mesure » et
+« mettre en œuvre une simulation » figurent au lexique de 3e C8.1 (notions du QCM), « galvanisation » y est couvert par
+« galvanisé » ; les mots retirés le 25/12 le restent.
+
+**Non vérifié.** Une vraie imprimante ; l'écriture d'élèves dans ces cases ; Safari et Firefox.
+
