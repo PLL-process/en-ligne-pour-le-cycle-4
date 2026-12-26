@@ -143,13 +143,25 @@ await p.fill('#a2proto', `1. Fixer chaque candidat par encastrement, hauteur lib
 5. Reprendre un profile neuf pour chaque candidat.
 6. Retenir si rupture >= 300 N ET fleche <= 40 mm.`);
 await p.evaluate(() => document.querySelector('[data-check="2"]').click());
-ok('activité 2 validée 7/7', (await p.textContent('#fb2')).includes('7/7'),
-   (await p.textContent('#fb2')).slice(0, 70));
+ok('protocole non relu : refusé malgré six décisions justes',
+   (await p.textContent('#fb2')).includes('0/7 critères déclarés') && !(await p.evaluate(()=>!!window.__exp.valides?.[2])));
+for (let i=1;i<=7;i++) await p.check('#a2_relue_'+i);
+await p.evaluate(() => document.querySelector('[data-check="2"]').click());
+ok('activité 2 : six décisions justes, dépôt et relecture déclarée',
+   (await p.textContent('#fb2')).includes('6 / 6') && (await p.evaluate(()=>!!window.__exp.valides?.[2])),
+   (await p.textContent('#fb2')).slice(0, 85));
 await p.fill('#a2q4', '500');
+ok('une décision changée retire immédiatement la validation A2', !(await p.evaluate(()=>!!window.__exp.valides?.[2])));
 await p.evaluate(() => document.querySelector('[data-check="2"]').click());
 ok('un seuil faux (500 au lieu de 300) est refusé',
-   (await p.textContent('#fb2')).includes('6/7'), (await p.textContent('#fb2')).slice(0, 40));
+   (await p.textContent('#fb2')).includes('5 / 6') && !(await p.evaluate(()=>!!window.__exp.valides?.[2])));
 await p.fill('#a2q4', '300');
+await p.evaluate(() => document.querySelector('[data-check="2"]').click());
+ok('corriger le seuil rétablit le dépôt validé', await p.evaluate(()=>!!window.__exp.valides?.[2]));
+await p.uncheck('#a2_relue_7');
+ok('décocher un critère retire le dépôt validé', !(await p.evaluate(()=>!!window.__exp.valides?.[2])));
+await p.check('#a2_relue_7');
+await p.evaluate(() => document.querySelector('[data-check="2"]').click());
 
 // ── activité 3 ─────────────────────────────────────────────────────────────
 await seance('s3');
