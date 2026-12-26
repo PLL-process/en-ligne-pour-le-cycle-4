@@ -457,9 +457,11 @@ const run = async () => {
      bonT.n <= 1 && (await page.textContent("#v-hyst")).startsWith("✔"), bonT.n + " basculement(s)");
   await page.fill("#a5_n1", String(dep.n));
   await page.fill("#a5_n2", String(bonT.n));
+  await essaiAtelier(page, "matinee");
+  for(const i of [1,2]) await page.check("#a5_relue_"+i);
   await page.click('[data-check="5"]');
   ok("activité 5 validée (5/5 + diagnostic + programme qui passe les deux essais de l'atelier + démonstration)",
-     (await page.textContent("#fb5")).includes("5 / 5") && !(await page.textContent("#fb5")).includes("Fais la démonstration") && !(await page.textContent("#fb5")).includes("Ton programme, exécuté"),
+     (await page.textContent("#fb5")).includes("5 / 5") && (await page.evaluate(() => window.__valid.act5)),
      await page.textContent("#fb5"));
   const pyBon = await page.inputValue("#prog3");
   await shot(page, "act5_validee", "#atelier");
