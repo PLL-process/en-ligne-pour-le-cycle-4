@@ -164,3 +164,10 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 10 lignes) ; identifier (ouverture, 13 lignes) ; décrire (s1, 2 lignes). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+
+## 27/12/2026 : illustration de la salle réseau, validée par Pascal
+
+- Contrôle ciblé : remplacement réversible de l'unique figure au byte près ; 21 scripts inchangés ; un seul src modifié sur 371 attributs src/href/poster/id. Alt et légende décrivent l'illustration fictive, source IA indiquée ; les 16 ordinateurs restent dans le scénario et non un inventaire visuel. Capture authentique Packet Tracer, questions, exercices, corrections, scripts et voix restent inchangés.
+- PNG validé par Pascal : 1536 × 1024, SHA256 d013b8078f2fe007eb107cdf8f4ea86c88d89bff2ca8c97469b61186b913f3f4. Ancien fichier préservé. Nouvelle référence locale littérale dans la figure ; aucun changement moteur commun.
+- Tests 390 px, coupure réseau, bancs Playwright historiques et Packet Tracer natif non exécutés avant fusion. Contrôle du déploiement à la suite.
