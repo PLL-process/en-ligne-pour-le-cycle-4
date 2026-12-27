@@ -237,3 +237,10 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 8 lignes) ; identifier (ouverture, 2 lignes) ; décrire (s2, 2 lignes). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+
+## 27/12/2026 : nouvelle illustration du préau validée par Pascal
+
+- Contrôle ciblé : remplacement de l'unique figure réversible à l'identique ; 22 scripts inchangés ; un seul src modifié sur 242 attributs src/href/poster/id. Alt adapté, situation-problème et légende descriptive conservées, provenance IA actualisée. Le nouveau dessin rend les personnages et le contraste entre préau non éclairé et rue éclairée perceptibles ; ne dévoile pas le montage.
+- PNG validé par Pascal : 1536 × 1024, SHA256 a36ad903f9a8ff7dc7609875c5d433f5a6a080dc90d7fc0977151026def2b215. Ancienne image Canva intacte. Aucune modification des exercices, des réponses, du simulateur de montage, des règles de sécurité, des schémas ou des voix ; référence locale littérale, aucun changement de moteur commun.
+- Tests 390 px, coupure réseau, bancs Playwright historiques non effectués avant fusion. Contrôle du déploiement ensuite.

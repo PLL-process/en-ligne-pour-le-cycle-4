@@ -49567,3 +49567,9 @@ passage : `tests_3e_C8.2_sequence.mjs` (49/50, déjà sur `main`) cherchait enco
 
 - Pascal valide le réseau après comparaison des deux visuels. Nouveau fichier `Images/situation_salle_imprimante_premium.png` : BD réaliste originale, élèves fictifs et matériel identifiable dans une salle inspirée des Antilles ; l'incident d'impression motive l'enquête sans exposer la configuration du réseau. Ni photographie du collège, ni capture Packet Tracer. Ancienne image Canva conservée.
 - Modification uniquement de la figure (src, alt, source en légende), avec provenance et tests du dossier. Contrôle réversible au caractère près : 21 scripts inchangés ; un seul src modifié sur 371 attributs src/href/poster/id. PNG 1536 × 1024, SHA256 du fichier validé. Captures authentiques de Packet Tracer, programmes, exercices, corrigés, voix et films intacts. Aucun autre dossier pédagogique touché. Tests navigateur mobile, hors ligne et bancs historiques non rejoués avant publication.
+
+
+### 27/12/2026 : Sentinelle, éclairage du préau (5e C7.5)
+
+- Pascal valide explicitement le préau après comparaison des deux visuels. Nouveau fichier `Images/situation_preau_noir_premium.png` : BD réaliste originale, trois élèves fictifs sous un préau non éclairé et contraste lisible avec la rue éclairée. L'attente du bus devient compréhensible ; la solution électrique n'est pas montrée. Illustration de fiction inspirée du contexte tropical, sans prétention de reproduire un collège réel. Ancienne image Canva conservée.
+- Modification uniquement de la figure (src, alt, source en légende), provenance et tests du dossier. Contrôle réversible au caractère près : 22 scripts inchangés ; un seul src modifié sur 242 attributs src/href/poster/id. PNG décodé 1536 × 1024, SHA256 du fichier validé. Exercices, corrigés, programme, sécurité, schémas, audio et autres séquences intacts. Tests navigateur mobile, hors ligne et bancs historiques non rejoués avant publication.

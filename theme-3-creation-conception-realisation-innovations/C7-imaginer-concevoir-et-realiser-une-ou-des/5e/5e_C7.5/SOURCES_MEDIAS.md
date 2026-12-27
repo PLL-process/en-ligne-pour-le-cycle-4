@@ -25,3 +25,8 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 |---|---|---|---|---|
 | `Images/doc_montage_preau.svg` | Les cinq constituants du prototype, où chacun est branché, et le courant qu'il demande. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_5e_C7.5.json`, lui-même LU dans la séquence par `documents_qcm.py` (l'établi : `const CONST`, `const ATTENDU`, `const BUDGET`). | CC0, comme les images du dépôt | QCM, q8, q14 |
 | `Images/doc_programme_preau.svg` | Le programme téléversé dans la carte, ligne par ligne. | Même chaîne, lu dans le bloc « programme » de l'établi de la séquence. | CC0 | QCM, q3, q10, q11, q12, q20 |
+
+
+## 27/12/2026 : illustration du préau (Sentinelle du Continuum)
+
+- `Images/situation_preau_noir_premium.png` : illustration originale de fiction, générée par IA (ChatGPT), PNG 1536 × 1024, SHA256 `a36ad903f9a8ff7dc7609875c5d433f5a6a080dc90d7fc0977151026def2b215`. Comparaison avant/après présentée et explicitement validée par Pascal le 27 décembre 2026 à 14 h 11. Trois collégiens fictifs attendent sous le préau non éclairé ; la rue éclairée et l'arrêt de bus se distinguent, sans présenter les composants ni le câblage de la solution. Contexte tropical martiniquais fictif, ni photo du collège ni reconstruction de la façade. Image Canva précédente préservée sous son nom original.
