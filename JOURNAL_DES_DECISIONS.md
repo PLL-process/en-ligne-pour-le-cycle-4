@@ -49547,3 +49547,10 @@ passage : `tests_3e_C8.2_sequence.mjs` (49/50, déjà sur `main`) cherchait enco
   matrice, clé de réponses et bancs disent 788 et expliquent l'arrondi au-dessus ; « 2 361 à 3 148 » devient
   « 2 364 à 3 152 » (trois à quatre ans). Banque du parcours, export Moodle, recherche et audit régénérés.
 - La case de l'activité 3 garde sa tolérance de 6 : un élève qui répond 787 est toujours accepté.
+
+
+### 27/12/2026 : Sentinelle, illustration initiale de l'énergie de la station (3e C7.4)
+
+- Décision de Pascal : après l'audit visuel, voir le résultat avant/après avant validation ; nouveau visuel validé explicitement le 27/12. Commencer par les images, puis les animations, en conservant les documents techniques et médias récents pertinents.
+- Modification uniquement dans la situation déclenchante de `3e_C7.4` : nouveau fichier `Images/situation_cyclone_nuit_premium.png`, illustration originale générée par IA sur références du modèle 3D de la station. Capteurs, sirène, gyrophare rouge et coffret sont mieux visibles. La scène est fictive, pas une photographie d'un cyclone réel. Elle montre l'alerte avant coupure sans révéler le dispositif de secours ; légende et alt alignés. L'original historique reste intact, provenance dans SOURCES_MEDIAS.
+- Contrôles réalisés : PNG 1536 × 1024 décodé, comparaison avant/après inspectée, SHA validé ; la page est restaurable à l'octet en remettant le seul fragment de figure, 19 scripts intacts, 1 attribut src modifié sur 253 src/href/poster/id. Les chiffres, QCM, exercices, films et voix Claude sont préservés. Référence locale découverte par lecture de src par le service worker. Rapport de tests du dossier actualisé. Les tests navigateur/bancs historiques n'ont pas tourné avant publication (binaire indisponible), à distinguer du contrôle statique. Aucun changement de règle ni de moteur commun.
