@@ -269,3 +269,5 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 | Claude (26/12, cases imprimées) | Agrandir à l'impression les cases à réponse longue des cahiers des charges | fable/cases-imprimees (PR #1829 fusionnée f86dbc15) | plus rien de tenu | fini (#1829) |
 | Claude PRONOTE (26/12 15 h 50) | Schéma 5e_C6.1 : le programme remet « nuit » à faux | fable/theme-2/programme-lampadaire-nuit-faux | plus rien de tenu | fini (#1830) |
 | Claude (26/12 22 h 45) | Station 72 h (3e_C7.4) : 788 piles et non 787 (signalé par la Sentinelle) | fable/788-piles-station | plus rien | fini (#1831) |
+
+| Sentinelle (27/12 14 h 05) | 5e C4.7-C4.8 : illustration de la salle réseau, avant/après validé par Pascal. | `sentinelle/theme-2/illustration-reseau-5e-c47` | dossier 5e_C4.7 : figure, nouveau PNG, SOURCES_MEDIAS et rapport ; journal commun. Aucun autre média, voix ni exercice. | en cours ; original préservé. |
