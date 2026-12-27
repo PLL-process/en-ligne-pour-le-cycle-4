@@ -223,3 +223,8 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 16 lignes) ; identifier (ouverture, 4 lignes) ; décrire (s2, 1 ligne) ; relever (s2, 1 ligne). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+## Journal ciblé du 27/12/2026 — Illustration du jardin de Brooklyn
+
+- Avant : six bacs desséchés, aucun protagoniste. Après : situation d'investigation plus lisible, six bacs individualisés en deux rangées, élèves fictifs et enseignante, sans montrer la solution ni ajouter de mesure. Décor documenté, légende et crédits explicites (voir SOURCES_MEDIAS.md). Validation de Pascal à 19 h 57 ; ancien PNG conservé.
+- Contrôles effectués : original vérifié à l'octet (blob 8446fb1a6c8012169ac103bb6ccfa8db390e01d7), nouveau PNG décodé 1536 × 1024 et inspecté, SHA256 correspondant au fichier approuvé ; remplacement limité à la figure, retour à l'ancien fragment reproduit exactement le HTML ; 23 scripts identiques, 268 attributs src/href/poster/id avant, 271 après (un src modifié et trois href de provenance ajoutés), aucune activité ou voix modifiée. Les tests de CI, déploiement et lecture sur navigateur sont à réaliser avant clôture, pas déclarés réussis ici.
