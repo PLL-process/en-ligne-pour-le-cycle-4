@@ -73,3 +73,9 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 | Fichier | Ce qu'il montre | Provenance | Droits | Où |
 |---|---|---|---|---|
 | `Images/doc_protocole_seuil.svg` | La règle du capteur (alerte si T est strictement supérieure à 28 °C) et les quatre scénarios du protocole d'essai, avec leur température ; les colonnes prédiction et observé sont vides. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_3e_C7.1.json`, lui-même LU dans la séquence par `documents_qcm.py` (le tableau de l'activité 2). | CC0, comme les images du dépôt | QCM, q13, q14, q15, q16 |
+
+
+## Situation déclenchante — décor documenté (27/12/2026)
+
+- `Images/situation_salle_chaude_documentee.png` : illustration originale générée par IA (OpenAI), 1536 × 1024, validée par Pascal le 27 décembre 2026 à 17 h 10. SHA256 `386d2305d26173b56945a6cafd0a0920994e21026bf848cafd60974b389758ec`. Quatre élèves fictifs, salle fictive, décor plausible sans prétention de reproduire une salle réelle ni de démontrer une température ; aucune valeur ni solution révélée. L'ancien PNG est conservé.
+- Références architecturales consultées et utilisées comme entrées visuelles, non republiées : [East Williamsburg July 2026 12](https://commons.wikimedia.org/wiki/File:East_Williamsburg_July_2026_12.jpg), Kidfly182, 7 juillet 2026, CC BY 4.0, SHA256 de l'original `54275e9508b5f34aafd1d56163df0433c1aa4ddcaa6daf78f848a965332069f6` ; [NYC Public Schools - Adams Street Campus](https://commons.wikimedia.org/wiki/File:NYC_Public_Schools_-_Adams_Street_Campus_(55268460558).jpg), Ajay Suresh, 23 avril 2026, CC BY 4.0, SHA256 de l'original `1a3d31a2c4a0e667a746148b803899fe6346409ab567de9447bf913882418b0a`. [Licence](https://creativecommons.org/licenses/by/4.0/deed.fr). Les photos documentent l'architecture uniquement : la situation de chaleur n'est pas attribuée à l'établissement réel. Aucun élève réel ni logo reproduit.
