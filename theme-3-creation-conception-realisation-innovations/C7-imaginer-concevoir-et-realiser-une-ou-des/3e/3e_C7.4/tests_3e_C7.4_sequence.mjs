@@ -259,7 +259,7 @@ ok('les verrous survivent au rechargement', await p.evaluate(() => !!window.__ex
 if (billet) ok('billet : la réponse survit au rechargement', (await p.inputValue('#bs_3e_C7_4_1')) === TXT);
 
 const ANCIENNE = { inputs: { hyp: 'Un panneau solaire suffit, il y a du soleil toute l’année.',
-    src: 'Accu Li-ion 18650 rechargeable', a1besoin: '18,12', a3piles: '787',
+    src: 'Accu Li-ion 18650 rechargeable', a1besoin: '18,12', a3piles: '788',
     a4avis: 'Source normale : le secteur. Réserve : trois accus.', reinv: 'Sur l’îlet, il faudrait un panneau plus grand et cinq accus.' },
   checks: { ck0: true, ck1: true, ck2: true, ck3: true, ck4: true }, exp: { srcAll: true, eteint: true } };
 // ── une sauvegarde faite avec l'ancien découpage (2 séances de 90 min) se relit ──
