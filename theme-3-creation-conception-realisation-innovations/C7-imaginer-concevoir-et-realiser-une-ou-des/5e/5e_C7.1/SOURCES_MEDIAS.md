@@ -65,7 +65,15 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 
 | Fichier | Ce qu'elle montre | Provenance | Droits | Où |
 |---|---|---|---|---|
-| `Images/situation_casiers_hall.png` | Un meuble de casiers ouverts en bois clair, dans un hall : des sacs dans quelques cases, d'autres posés par terre, devant. PNG 1 536 × 1 024, 2.4 Mo. | **Image générée par IA** avec Canva (génération d'image), compte de Pascal, 05/11/2026. Demande : « Realistic photo of a school entrance hall in Brooklyn early in the morning: a wall of twenty open square wooden cubbies without doors, some holding backpacks and some empty, hard to tell apart from a distance, several schoolbags dropped on the floor in front of them, morning light, no people, no text, no logos » | Conditions Canva AI Product Terms : l'image appartient à Pascal, sans attribution exigée ; interdit de la présenter comme faite par un humain (légende « Image générée par IA (Canva) ») et d'en retirer les métadonnées de provenance (manifeste C2PA et XMP Canva gardés : **fichier non modifié**, d'où son poids). | Séquence, situation déclenchante (05/11/2026) |
+| `Images/situation_casiers_hall.png` | Un meuble de casiers ouverts en bois clair, dans un hall : des sacs dans quelques cases, d'autres posés par terre, devant. PNG 1 536 × 1 024, 2.4 Mo. | **Image générée par IA** avec Canva (génération d'image), compte de Pascal, 05/11/2026. Demande : « Realistic photo of a school entrance hall in Brooklyn early in the morning: a wall of twenty open square wooden cubbies without doors, some holding backpacks and some empty, hard to tell apart from a distance, several schoolbags dropped on the floor in front of them, morning light, no people, no text, no logos » | Conditions Canva AI Product Terms : l'image appartient à Pascal, sans attribution exigée ; interdit de la présenter comme faite par un humain (légende « Image générée par IA (Canva) ») et d'en retirer les métadonnées de provenance (manifeste C2PA et XMP Canva gardés : **fichier non modifié**, d'où son poids). | Ancienne situation déclenchante (05/11/2026), conservée comme référence avant la refonte du 27/12/2026 |
+
+## Illustration du hall validée le 27/12/2026
+
+| Fichier | Ce qu'elle montre | Provenance | Droits | Où |
+|---|---|---|---|---|
+| `Images/situation_casiers_hall_premium.png` | Deux collégiens fictifs arrivent dans un hall de Brooklyn, casiers ouverts et sacs au sol. Le point de vue rend le problème concret sans dévoiler l'indicateur ni sa solution. PNG 1 536 × 1 024, 2 590 332 octets. | Illustration originale de style BD réaliste produite avec ChatGPT (génération d'image) le 27/12/2026, sur la référence Canva de la situation initiale. Validée par Pascal après comparaison avant/après. SHA256 `c9d3418d2082ba47022c824b55a2967455dab557982f5a333c79204aaa9b1edb`. | Rendu généré par IA signalé dans la légende ; personnages et établissement fictifs ; utilisation pédagogique sur le dépôt public autorisée par Pascal. Fichier source intact ; ne pas présenter cette illustration comme une photographie d'élèves réels ou une observation. | Séquence, situation déclenchante |
+
+Le fichier Canva historique reste présent, inchangé. Les captures réelles de Vittascience et les schémas scientifiques restent les documents de manipulation et de lecture.
 
 ## Documents du QCM (27/11/2026, règle d'or n°345)
 
