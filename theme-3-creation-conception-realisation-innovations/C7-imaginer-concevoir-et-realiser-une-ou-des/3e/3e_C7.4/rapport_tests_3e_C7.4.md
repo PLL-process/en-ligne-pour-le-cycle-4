@@ -79,10 +79,10 @@ python3 energie.py          # recalcule toutes les valeurs du banc
 ✅ activité 4 validée (4/4) — 🎉 Activité validée — 4/4. Ouvre la correction pour comparer.
 ✅ activité 5 validée (1/1) — 🎉 Activité validée — 1/1. Ouvre la correction pour comparer.
 ✅ un relevé approximatif est refusé (18) — 🟡 4/5 — les encoches ✘ te montrent où regard
-✅ les réponses survivent au rechargement — a3piles = 787
+✅ les réponses survivent au rechargement — a3piles = 788
 ✅ les verrous survivent au rechargement
 ✅ ancienne sauvegarde : la page se recharge sans erreur JS
-✅ ancienne sauvegarde : chaque réponse revient à sa place, séance 3 comprise — hyp=Un panneau sol · src=Accu Li-ion 18 · a1besoin=18,12 · a3piles=787 · a4avis=Source normale · reinv=Sur l’îlet, il
+✅ ancienne sauvegarde : chaque réponse revient à sa place, séance 3 comprise — hyp=Un panneau sol · src=Accu Li-ion 18 · a1besoin=18,12 · a3piles=788 · a4avis=Source normale · reinv=Sur l’îlet, il
 ✅ ancienne sauvegarde : l’idée de départ est rappelée au bilan
 ✅ ancienne sauvegarde : les verrous sont conservés
 ```

@@ -916,7 +916,7 @@ OVERLAY = {
                 "3,8 % de marge : la page renvoie explicitement au bois qui cassait a 41 kg pour 40 "
                 "en 5e_C8.2 et au mat recale pour 1,1 mm en 3e_C8.2 — tout juste n'est pas assez, "
                 "trois fois, sur trois objets sans rapport. Le cycle de vie s'argumente avec un "
-                "nombre : 787 piles 9 V par an pour une seule station. QCM 30 q / 90 refutations "
+                "nombre : 788 piles 9 V par an pour une seule station. QCM 30 q / 90 refutations "
                 "(C7.4 x20, C3.2 x10), lexique 30 notions, deux syntheses, fiche, matrice de 19 "
                 "notions, tests reels 54/54 et 32/32 avec scripts livres.",
         anomalies="Aucune mesure reelle. « Moins d'un dixieme » de recolte solaire sous cyclone est un "

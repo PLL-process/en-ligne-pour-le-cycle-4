@@ -57,7 +57,7 @@ compare les sources (recharger n'est pas tenir, le cycle de vie), la séance 3 d
 transfère (l'avis à la mairie, l'îlet sans secteur). Les 10 min libres de la séance 1 servent
 à la situation, à l'idée de départ et à l'encadré de sécurité ; les 5 min de la séance 3, à la
 synthèse et au bilan. **La séance 2 est pleine (55 min, sans marge)** : si elle déborde, la fin
-de l'activité 3 (le calcul des 787 piles) peut ouvrir la séance 3.
+de l'activité 3 (le calcul des 788 piles) peut ouvrir la séance 3.
 
 ## 3. Ce que le montage consomme
 

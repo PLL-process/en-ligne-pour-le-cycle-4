@@ -49537,3 +49537,13 @@ passage : `tests_3e_C8.2_sequence.mjs` (49/50, déjà sur `main`) cherchait enco
 - **Fait** : « alors nuit = vrai, sinon nuit = faux », dans le même bloc (tailles, couleurs et cases jaunes inchangées) ;
   description du schéma et texte de remplacement du QCM mis d'accord ; banque du parcours et export Moodle régénérés.
 - Les questions 4 et 16 citent toujours la première moitié du bloc : c'est un extrait, elles restent justes.
+
+
+### 26/12/2026 — Claude : la station demande 788 piles 9 V par an, pas 787 (3e C7.4)
+
+- **Constat** (calcul de ChatGPT, transmis par Pascal à 22 h 21, revérifié) : 6,04 × 365 = 2 204,6 Wh ; 787 piles de
+  2,8 Wh n'en donnent que 2 203,6. Une pile ne se coupe pas : il en faut 788.
+- **Fait** (décision prise sur la carte blanche du 05/12/2026) : séquence, démonstration, QCM, synthèse élève, fiche,
+  matrice, clé de réponses et bancs disent 788 et expliquent l'arrondi au-dessus ; « 2 361 à 3 148 » devient
+  « 2 364 à 3 152 » (trois à quatre ans). Banque du parcours, export Moodle, recherche et audit régénérés.
+- La case de l'activité 3 garde sa tolérance de 6 : un élève qui répond 787 est toujours accepté.
