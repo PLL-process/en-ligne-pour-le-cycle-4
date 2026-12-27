@@ -267,3 +267,10 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 10 lignes) ; décrire (s3, 3 lignes). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+
+## Journal ciblé — illustration du confort scolaire (27/12/2026)
+
+Avant : salle vide et dominante jaune ; la couleur ne constitue pas une mesure. Après : quatre élèves fictifs dans une salle new-yorkaise inspirée de photographies réelles datées, contexte d'inconfort visible mais aucune température ni solution donnée. Pascal a validé le visuel à 17 h 10. Les sources et le caractère fictif sont indiqués en légende et dans SOURCES_MEDIAS.md.
+
+Contrôles prépublication : PNG décodé 1536 × 1024, SHA256 `386d2305d26173b56945a6cafd0a0920994e21026bf848cafd60974b389758ec`; comparaison HTML réversible à l'identique, 29 scripts inchangés, un src remplacé et trois liens de provenance ajoutés, aucun autre attribut des ressources modifié. Ancien PNG `14424e7a324e47fa413482a7943dbc590f847e5b` conservé. Aucune modification du scénario, questions, QCM, voix, synthèses, moteurs ni autres séquences. Bancs historiques et hors ligne non rejoués dans ce lot visuel. Le journal global n'est pas réécrit suite au contrôle de sécurité précédent ; ce journal ciblé et la PR assurent la traçabilité.
