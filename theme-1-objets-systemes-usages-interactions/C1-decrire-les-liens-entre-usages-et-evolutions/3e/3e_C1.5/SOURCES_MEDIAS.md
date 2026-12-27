@@ -37,3 +37,8 @@ Toutes ces pages lues le 05/12/2026. Les années ne sont pas toutes les mêmes (
 Prises du 05/12/2026, **toutes écoutées et validées par Pascal le 05/12/2026** : étapes 1 à 7 et 9 à 17 h 49 ; l'étape 8, refaite après l'écoute (« définition » au lieu de « résolution »), jugée « trop rapide », puis refaite avec des pauses de 450 ms entre les gestes, validée à 18 h 22 (`voix.json`, « prises »). Avant la prise, la prononciation
 de chaque étape a été relue en phonèmes (`voix.py --phonemes`) : « CO₂ » est écrit pour la voix « cé o deux »,
 « 80 % » « 80 pour cent », « box » « boxe », « Hexagone » « Hexagonne ».
+
+
+## 27/12/2026 — Illustration de la situation déclenchante (Sentinelle)
+
+`Images/situation_photo_publiee_premium.png` : illustration originale générée par IA (OpenAI), 1536 × 1024. Adolescente martiniquaise fictive, chez elle, observant une publication fictive de son week-end ; visage et indication de commune (Sainte-Luce), sans nom, adresse, coordonnées, compte, ni photographie de personnes réelles. Ni capture de réseau social authentique ni représentation d'un lieu privé réel. Aucun conseil/réponse anticipé. Droits : image originale créée pour ce dépôt, aucun asset tiers repris. Pascal valide explicitement le résultat le 27 décembre 2026 à 16 h 39. SHA256 : `6e2cfeef7fcb9c5c619e099091edd8f63b76e367f5e836b681c17b7e60a1981f`. L'original Canva reste conservé, y compris son usage dans la synthèse élève ; seules figure d'ouverture, alt et provenance de la séquence changent.
