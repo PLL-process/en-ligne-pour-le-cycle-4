@@ -197,3 +197,8 @@ session cloud (demande de Pascal : « il leur faut une production Piper, fais-le
 ## Captures partagées (22/12/2026, règle n°394, tableur)
 
 La méthode de l'activité CRCN reprend, par lien, des captures de LibreOffice Calc de 5e_C1.1 (ouvrir, trier) et de 5e_C3.1 (filtrer). LibreOffice est un logiciel libre (MPL 2.0). La légende dit que le fichier montré est un autre. Le cadre jaune est posé par la page, pas dans le fichier.
+
+
+## 27/12/2026 : illustration du freinage de vélos à Sainte-Luce (Sentinelle du Continuum)
+
+- `Images/situation_velos_college_premium.png` : illustration originale de fiction, générée par IA (ChatGPT), PNG 1536 × 1024, SHA256 `caf581e0f20e4ba41f538dcb6df87817dda63a41ebbc08bb7c7fae6e9008b510`. Comparaison avant/après et référence architecturale présentées, validation explicite de Pascal le 27 décembre 2026 à 15 h 36. Deux collégiens fictifs casqués, vélos à l'arrêt, chaussée humide, stationnement fictif. Utilisation comme référence visuelle (sans republier la photographie) de [l'organisation spatiale publiée sur le site officiel du collège](https://site.ac-martinique.fr/clg-sainteluce/?page_id=57), notamment [la photographie datée de juillet 2015](https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), consultée le 27/12/2026, fichier JPEG SHA256 `117744d39ac6b043c0e3c39de395b69fd12d74fe020832d752705d682acef131` : volumes bleus, murs crème, persiennes horizontales. La scène n'est ni une photographie actuelle, ni un relevé de terrain ni une reconstruction du parking. Aucun élève réel, aucun téléphone, aucun résultat de freinage ni frein recommandé. Ancienne image Canva conservée à son emplacement d'origine.
