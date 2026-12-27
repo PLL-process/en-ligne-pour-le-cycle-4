@@ -287,3 +287,10 @@ La page de la séquence n'est pas modifiée.
 
 - **Vérifié** : `generer_lexique.py` sans refus (chaque mot est dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `controle_relief.py --strict` sans écart.
 - **Non vérifié** : la lecture par des élèves.
+
+
+## 27/12/2026 : illustration du freinage à Sainte-Luce validée par Pascal
+
+- Contrôle ciblé : remplacement de l'unique figure réversible à l'identique ; 26 scripts inchangés ; un seul src modifié sur 403 attributs src/href/poster/id. Alt adapté et légende précise qu'il s'agit d'une fiction inspirée d'une photographie officielle de 2015. Le scénario des quinze vélos, les contraintes météo/sel/pente et l'hypothèse de départ restent inchangés ; le nouveau dessin met en scène un sous-ensemble des vélos à l'arrêt, ne suggère aucun résultat.
+- PNG validé par Pascal : 1536 × 1024, SHA256 caf581e0f20e4ba41f538dcb6df87817dda63a41ebbc08bb7c7fae6e9008b510. Deux collégiens casqués, vérification visuelle de la scène, des appuis et accessoires. Ancienne image Canva intacte. Aucune modification des trois animations mécaniques 3D, des essais de freinage, des exercices, des réponses, des simulations, des voix. Nouvelle référence locale littérale, aucun changement de moteur commun.
+- Tests 390 px, coupure réseau, bancs Playwright historiques non effectués avant fusion. Contrôle du déploiement ensuite.
