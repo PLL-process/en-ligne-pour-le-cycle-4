@@ -49609,3 +49609,9 @@ passage : `tests_3e_C8.2_sequence.mjs` (49/50, déjà sur `main`) cherchait enco
 
 - Pascal valide explicitement à 16 h 39 la nouvelle illustration après comparaison avant/après. Nouveau fichier `Images/situation_photo_publiee_premium.png` : adolescente fictive à domicile découvrant une publication fictive de son week-end avec une indication de commune, Sainte-Luce. Visage reconnaissable du personnage inventé, sans nom ni adresse réelle ; aucun téléphone au collège. Pas d'indice des réponses. Illustration Canva précédente préservée, synthèse élève inchangée.
 - Modification uniquement de la figure (src, alt, provenance en légende), sources et rapport tests dédié. Comparaison réversible au caractère près : 31 scripts inchangés, un src sur 494 attributs src/href/poster/id modifié. PNG décodé 1536 × 1024, SHA256 validé. Questions, exercices, films, voix, synthèses et moteurs inchangés ; bancs historiques et hors ligne non rejoués avant publication.
+
+
+### 27/12/2026 : Sentinelle, livraisons à Shanghai (5e C3.1-C3.4)
+
+- Pascal valide explicitement à 16 h 47 la nouvelle illustration après comparaison avant/après. Nouveau fichier `Images/situation_livraisons_shanghai_premium.png` : dépôt fictif, camionnette thermique actuelle et trois alternatives à l'arrêt, proportions plausibles, aucun panache de fumée ni gagnant visuel. Le paysage évoque Shanghai sans prétendre reproduire un site réel. Les données restent simulées ; le choix est argumenté à partir de celles-ci. Illustration Canva précédente préservée.
+- Modification uniquement de la figure (src, alt, légende et provenance), sources et rapport tests du dossier. Comparaison réversible au caractère près : 27 scripts inchangés, un src sur 460 attributs src/href/poster/id modifié. PNG décodé 1536 × 1024, SHA256 validé. CSV, questions, exercices, films, voix et moteurs inchangés ; bancs historiques et hors ligne non rejoués avant publication.

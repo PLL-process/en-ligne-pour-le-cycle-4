@@ -160,3 +160,11 @@ du 24/12 a retiré : une régénération ne le ramènera pas. Dans cette page, l
 - **Avant, Chrome sur Pages :** A3 validée (6/6) avec « 99 m, 88 m » répétés, sans les mesures du tableau ; A5 validée (2/2) avec 45 répétitions de « 12. ». Les seuils de longueur et les regex n'établissaient pas la pertinence.
 - **Après :** A3 contrôle séparément les trois distances du CSV simulé (3,2 ; 5,8 ; 1,6 m), accepte virgule/point et n'accepte pas une chaîne de valeurs arbitraires. Le tableau est rappelé au point d'usage. La conclusion en trois phrases et les trois critères déclarés sont enregistrés localement pour relecture par le professeur. En A5, les deux choix restent notés sur 2, le texte libre est enregistré après quatre autocontrôles déclarés, sans seuil de longueur ni jugement automatique. Les validations anciennes sont retirées si incomplètes ; les productions sont conservées. Modifier le texte invalide et remet les cases de relecture à zéro.
 - **Banc ciblé :** `node banc_validations_shanghai.mjs sequence_5e_C3.1-C3.4_shanghai.html` : 9/15 avant, 15/15 candidat. Six choix/2 choix et seuils 5/6, 2/2 préservés ; 26 autres scripts identiques, aucun média/relief/moteur commun touché. Test Python du lot actualisé (les réponses sont des radios, pas des selects). Syntaxe vérifiée. Le binaire Chromium local est absent : suite Playwright locale intégrale non exécutée. Recette sur Pages à effectuer après déploiement.
+
+
+## 27/12/2026 — Situation déclenchante, illustration premium
+
+- Comparaison avant/après présentée et explicitement validée par Pascal à 16 h 47, illustration initiale conservée.
+- PNG final effectivement décodé (1536 × 1024), SHA256 `443a65eafc50c5ac4e8d1977defebe83bc013eca01cab24332e419685656657a`. Contrôle visuel : quatre véhicules distincts à l'arrêt, proportions plausibles, aucun panache de fumée ni recommandation technique, environnement fictif. L'image ne démontre ni les émissions ni l'impact global des solutions.
+- Comparaison textuelle réversible : seule la figure d'ouverture change (src, alt, légende et provenance), 27 scripts strictement identiques, 460 attributs src/href/poster/id, un seul src différent. Questions, données CSV, manipulations, corrigés, simulations, films, voix et autres médias préservés.
+- Non rejoués dans cette passe avant publication : bancs historiques, hors ligne et tablette réelle.
