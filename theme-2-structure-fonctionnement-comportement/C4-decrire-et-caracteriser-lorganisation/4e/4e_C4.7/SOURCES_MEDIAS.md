@@ -196,3 +196,8 @@ et les mots anglais sont écrits pour la voix comme ils se disent.
 ## Film « une adresse IP, puis un ping » (23/12/2026)
 
 La méthode « adresse fixe » lit le film de la 5e, `../../5e/5e_C4.7/Films/adresse_ip_puis_ping.*` : origine, licence et voix dans `5e_C4.7/SOURCES_MEDIAS.md`.
+
+
+## 27/12/2026 — Illustration de la situation déclenchante (Sentinelle)
+
+`Images/situation_serre_capteur_muet_premium.png` : illustration originale générée par IA (OpenAI), 1536 × 1024. Serre scolaire tropicale fictive à Sainte-Luce, deux collégiens fictifs, ordinateur, imprimante à étiquettes et capteur d'ambiance ventilé. Aucun établissement ni élève réel identifié ; aucune capture de logiciel fabriquée, aucun diagnostic de panne anticipé. Droits : image originale créée pour ce dépôt ; pas d'asset tiers repris. Pascal a validé explicitement l'avant/après le 27 décembre 2026 à 15 h 53. SHA256 : `ef6cf35a720eb9a42abfb163156a95dd9f30046f9442cdd2e72dad16b678edd2`. L'original Canva reste conservé ; captures Packet Tracer, films et voix inchangés.

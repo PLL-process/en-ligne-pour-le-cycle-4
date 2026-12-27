@@ -198,3 +198,11 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 11 lignes) ; identifier (ouverture, 2 lignes) ; décrire (s1, 3 lignes). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+
+## 27/12/2026 — Situation déclenchante, illustration premium
+
+- Comparaison avant/après présentée et explicitement validée par Pascal à 15 h 53. Image originale préservée.
+- PNG final effectivement décodé (1536 × 1024), SHA256 `ef6cf35a720eb9a42abfb163156a95dd9f30046f9442cdd2e72dad16b678edd2`. Contrôle visuel : capteur, imprimante et ordinateur distincts, élèves fictifs, pas de téléphone ni d'indice de la cause de la panne. La scène n'est pas une photographie réelle de l'établissement.
+- Comparaison textuelle réversible : seule la figure d'ouverture change (src, alt, source en légende) ; 21 scripts strictement identiques, 436 attributs src/href/poster/id, un seul src différent. Questions, manipulations, données, corrigés, simulations, fichiers .pkt, captures et voix préservés.
+- Non rejoués dans cette passe avant publication : bancs historiques, hors ligne et tablette réelle.
