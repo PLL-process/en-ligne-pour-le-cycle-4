@@ -168,3 +168,11 @@ du 24/12 a retiré : une régénération ne le ramènera pas. Dans cette page, l
 - PNG final effectivement décodé (1536 × 1024), SHA256 `443a65eafc50c5ac4e8d1977defebe83bc013eca01cab24332e419685656657a`. Contrôle visuel : quatre véhicules distincts à l'arrêt, proportions plausibles, aucun panache de fumée ni recommandation technique, environnement fictif. L'image ne démontre ni les émissions ni l'impact global des solutions.
 - Comparaison textuelle réversible : seule la figure d'ouverture change (src, alt, légende et provenance), 27 scripts strictement identiques, 460 attributs src/href/poster/id, un seul src différent. Questions, données CSV, manipulations, corrigés, simulations, films, voix et autres médias préservés.
 - Non rejoués dans cette passe avant publication : bancs historiques, hors ligne et tablette réelle.
+
+
+## 27/12/2026 — Révision du décor documenté, Shanghai à l’aube
+
+- Deux photographies réelles de 2025 et 2026, datées et licenciées, réellement consultées, téléchargées, décodées puis observées. Comparaison visuelle de la disposition des repères principaux, du fleuve et du traitement lumineux ; la scène créée n'est pas un relevé réel.
+- PNG final effectivement décodé (1536 × 1024), SHA256 `4e91911fe507270cab8432b28d0344dd067cb0c22b4a19c1e5859897a27dec08`. Quatre véhicules à l'arrêt distincts, mêmes choix pédagogiques, pas de gagnant visuel ; légende explicite la fiction et crédite les photographes. Pascal approuve le résultat à 16 h 56.
+- Comparaison textuelle réversible : seule la figure d'ouverture change (src, alt, source en légende), 27 scripts strictement identiques, 460 attributs src/href/poster/id, un seul src différent. Versions antérieures, CSV, exercices, films et voix préservés.
+- Non rejoués dans cette passe avant publication : bancs historiques, hors ligne et tablette réelle.
