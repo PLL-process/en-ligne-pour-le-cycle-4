@@ -49603,3 +49603,9 @@ passage : `tests_3e_C8.2_sequence.mjs` (49/50, déjà sur `main`) cherchait enco
 
 - Pascal valide explicitement à 16 h 26 la nouvelle illustration après comparaison avant/après. Nouveau fichier `Images/situation_compte_club_premium.png` : trois collégiens martiniquais fictifs discutent avant publication sur tablette scolaire, brouillon du jardin et image de tournesol, aucun véritable compte ou mot de passe, aucun téléphone personnel. Pas d'indice des réponses. Illustration Canva précédente préservée, synthèse élève inchangée.
 - Modification uniquement de la figure (src, alt, provenance en légende), sources et rapport tests du dossier. Comparaison réversible au caractère près : 20 scripts inchangés, un src sur 306 attributs src/href/poster/id modifié. PNG décodé 1536 × 1024, SHA256 validé. Questions, exercices, films, voix, synthèses et moteurs inchangés ; bancs historiques et hors ligne non rejoués avant publication.
+
+
+### 27/12/2026 : Sentinelle, photo publiée (3e C1.5)
+
+- Pascal valide explicitement à 16 h 39 la nouvelle illustration après comparaison avant/après. Nouveau fichier `Images/situation_photo_publiee_premium.png` : adolescente fictive à domicile découvrant une publication fictive de son week-end avec une indication de commune, Sainte-Luce. Visage reconnaissable du personnage inventé, sans nom ni adresse réelle ; aucun téléphone au collège. Pas d'indice des réponses. Illustration Canva précédente préservée, synthèse élève inchangée.
+- Modification uniquement de la figure (src, alt, provenance en légende), sources et rapport tests dédié. Comparaison réversible au caractère près : 31 scripts inchangés, un src sur 494 attributs src/href/poster/id modifié. PNG décodé 1536 × 1024, SHA256 validé. Questions, exercices, films, voix, synthèses et moteurs inchangés ; bancs historiques et hors ligne non rejoués avant publication.
