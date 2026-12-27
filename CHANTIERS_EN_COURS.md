@@ -271,3 +271,5 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 | Claude (26/12 22 h 45) | Station 72 h (3e_C7.4) : 788 piles et non 787 (signalé par la Sentinelle) | fable/788-piles-station | plus rien | fini (#1831) |
 
 | Sentinelle (27/12 14 h 05) | 5e C4.7-C4.8 : illustration de la salle réseau, avant/après validé par Pascal. | `sentinelle/theme-2/illustration-reseau-5e-c47` | dossier 5e_C4.7 : figure, nouveau PNG, SOURCES_MEDIAS et rapport ; journal commun. Aucun autre média, voix ni exercice. | terminé : PR #1834 fusionnée 81b0f6c6 ; garde 52149810067 et Pages 52149991619 réussies ; 5 blobs main et 2 fichiers Pages exacts, image chargée dans Chrome (1536 × 1024). Original préservé ; réservation libérée. |
+
+| Sentinelle (27/12 14 h 12) | 5e C7.5 : illustration du préau avant/après validé par Pascal. | `sentinelle/theme-3/illustration-preau-5e-c75` | dossier 5e_C7.5 : figure, nouveau PNG, SOURCES_MEDIAS et rapport ; journal commun. Aucun autre média, voix ni exercice. | en cours ; original préservé. |
