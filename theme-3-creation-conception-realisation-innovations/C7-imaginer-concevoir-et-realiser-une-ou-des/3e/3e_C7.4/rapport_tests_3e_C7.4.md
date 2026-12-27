@@ -267,3 +267,13 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 13 lignes) ; décrire (s3, 2 lignes). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+
+## 27/12/2026 : illustration de la situation déclenchante
+
+Pascal valide le nouveau visuel après comparaison avec l'ancien. Modification limitée à la figure initiale : nouvelle image originale générée par IA (ChatGPT), texte alternatif et légende alignés sur l'image et le scénario. L'original Canva reste intact dans le dossier. Pas de modification des exercices, chiffres, réponses, barèmes, modèle de simulation, films ou voix.
+
+- Contrôle exécuté sur la source exacte de main : restauration du fragment initial donne la page originale à l'identique ; les 19 scripts inline sont identiques ; sur 253 attributs src/href/poster/id, un seul diff (src de cette figure).
+- Image PNG décodée et inspectée à 1 536 × 1 024, SHA256 `91b4efe9c62108ac3056f3ed08bf2baaf847d75757ef7342ea9f92304ce24892` ; source Canva préservée. Le coffre est fermé, aucun panneau ni batterie visible : pas de révélation de la solution énergétique.
+- Le service worker lit les références littérales src du HTML lors de la sauvegarde d'une séquence ; le nouveau chemin est local. La liste complémentaire hors ligne reste inchangée, aucun moteur commun modifié.
+- Contrôles non exécutés avant publication : navigateur élève complet (binaire local indisponible), bancs Playwright historiques et simulation réelle de coupure réseau. La recette de publication sera vérifiée séparément.
