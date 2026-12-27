@@ -25,3 +25,8 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 |---|---|---|---|---|
 | `Images/doc_criteres_banc.svg` | Les cinq exigences de l'assise du banc, puis, pour les six matériaux, la résistance, la tenue au soleil et au sel, la température au soleil et la masse. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_5e_C7.3.json`, lui-même calculé par `documents_qcm.py` depuis `materiaux.py` (aucun nombre recopié). | CC0, comme les images du dépôt | QCM, q8, q9, q11, q19 |
 | `Images/doc_prix_banc.svg` | Pour les six matériaux : le prix au kilogramme, la masse de l'assise et son prix. | Même chaîne : `materiaux.py` → `documents_qcm.py` → `document_qcm.py`. | CC0 | QCM, q7, q10, q14 |
+
+
+## 27/12/2026 : illustration du banc de la cour (Sentinelle du Continuum)
+
+- `Images/situation_cour_trois_bancs_premium.png` : illustration originale de fiction, générée par IA (ChatGPT), PNG 1536 × 1024, SHA256 `65cd275fd4aeee6e3cdca4264e701fd8beb8f95471772b41cb09c0d64819641e`. Comparaison avant/après présentée et explicitement validée par Pascal le 27 décembre 2026 à 14 h 37. Trois bancs visibles et occupés dans la cour d'un collège fictif inspiré de la Martinique ; d'autres collégiens cherchent une place. La cour ensoleillée et les zones d'ombre contextualisent le besoin sans présenter le résultat de comparaison des six matériaux. Ni photographie du collège ni reconstruction de la façade. L'ancienne image Canva est conservée à son emplacement d'origine.

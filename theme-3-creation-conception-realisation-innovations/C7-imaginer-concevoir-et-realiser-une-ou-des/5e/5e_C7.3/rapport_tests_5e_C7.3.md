@@ -232,3 +232,10 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 13 lignes) ; identifier (ouverture, 2 lignes) ; décrire (ouverture, 7 lignes) ; relever (s2, 1 ligne). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+
+## 27/12/2026 : illustration du banc de la cour validée par Pascal
+
+- Contrôle ciblé : remplacement de l'unique figure réversible à l'identique ; 19 scripts inchangés ; un seul src modifié sur 236 attributs src/href/poster/id. Alt adapté, légende descriptive et situation-problème conservées, provenance IA actualisée. Trois bancs distincts visibles à l'image, aucun nouveau banc ni matériau recommandé.
+- PNG validé par Pascal : 1536 × 1024, SHA256 65cd275fd4aeee6e3cdca4264e701fd8beb8f95471772b41cb09c0d64819641e. Ancienne image Canva intacte. Aucune modification du cahier des charges, des comparaisons de matériaux, des exercices, des réponses, des simulations, des voix. Nouvelle référence locale littérale, aucun changement de moteur commun.
+- Tests 390 px, coupure réseau, bancs Playwright historiques non effectués avant fusion. Contrôle du déploiement ensuite.
