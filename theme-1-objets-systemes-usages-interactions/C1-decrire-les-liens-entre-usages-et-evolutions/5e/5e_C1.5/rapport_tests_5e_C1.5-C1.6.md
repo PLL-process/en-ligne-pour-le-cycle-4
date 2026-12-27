@@ -323,3 +323,11 @@ La page de la séquence n'est pas modifiée.
 
 - **Vérifié** : `generer_lexique.py` sans refus (chaque mot est dans sa zone) ; `controle_definition_circulaire.py --strict` : 0 ; `controle_relief.py --strict` sans écart.
 - **Non vérifié** : la lecture par des élèves.
+
+
+## 27/12/2026 — Situation déclenchante, illustration premium
+
+- Original montré avant création, résultat présenté et explicitement validé par Pascal à 16 h 26. Image initiale préservée.
+- PNG final effectivement décodé (1536 × 1024), SHA256 `1ed63381da0487f30fec3449ac06efdc23656481b99a73202d11b2541886abeb`. Contrôle visuel : collégiens fictifs, écran marqué « Brouillon » et « Publier », photos fictives du jardin et tournesol, aucune donnée privée ni mot de passe ; aucun téléphone individuel. Aucun indice sur les critères de publication.
+- Comparaison textuelle réversible : seule la figure d'ouverture change (src, alt, source en légende), 20 scripts strictement identiques, 306 attributs src/href/poster/id, un seul src différent. Questions, manipulations, corrigés, simulations, synthèses, voix et autres médias préservés.
+- Non rejoués dans cette passe avant publication : bancs historiques, hors ligne et tablette réelle.
