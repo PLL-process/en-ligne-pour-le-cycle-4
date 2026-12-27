@@ -66,3 +66,8 @@ Fable en session cloud (demande de Pascal), par `_outils/voix_consignes/generer.
 - **Attribution exigée** : « Voix de synthèse Piper « fr_FR-siwis-medium », entraînée sur la base SIWIS (Université
   d'Édimbourg), CC BY 4.0. »
 - **État** : prises du 21/12/2026, **à écouter par Pascal** avant d'être dites validées (`voix/consignes.json`, « prise »).
+
+
+## 27/12/2026 — Illustration de la situation déclenchante (Sentinelle)
+
+`Images/situation_compte_pirate_premium.png` : illustration originale générée par IA (OpenAI), 1536 × 1024. Collégien fictif martiniquais à domicile, face à une notification fictive de nouvelle connexion et d'activité inhabituelle. Aucun élève réel, donnée personnelle, marque ou capture authentique. L'alerte est un indice à vérifier, pas une preuve d'intrusion. Aucun mot de passe ni mécanisme d'attaque révélé. Droits : image originale créée pour ce dépôt, aucun asset tiers repris. Pascal valide explicitement l'avant/après le 27 décembre 2026 à 16 h 15. SHA256 : `5f46a0d635d04c5c5ce020386688cec397324ced80bb0abe642be3d002454dc4`. L'original Canva reste conservé ; films, voix et musique inchangés.
