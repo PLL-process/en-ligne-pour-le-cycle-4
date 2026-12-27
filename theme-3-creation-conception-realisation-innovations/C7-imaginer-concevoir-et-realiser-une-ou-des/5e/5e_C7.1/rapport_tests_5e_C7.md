@@ -246,3 +246,13 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 5 lignes) ; décrire (s1, 2 lignes) ; relever (s1, 2 lignes). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+
+## 27/12/2026 : illustration réaliste du hall de Brooklyn
+
+Pascal valide la proposition avant/après. Modification limitée au visuel de la situation déclenchante, avec nouveau fichier PNG, texte alternatif et légende réalistes. L'original Canva reste dans le dossier, aucune capture réelle de Vittascience ni aucun média existant n'est remplacé ailleurs. Les questions, réponses, barèmes, moteurs et voix sont intacts.
+
+- Source HTML avant/après vérifiée : la substitution inverse du fragment de figure restitue la page exacte, 23 scripts inline identiques, unique src modifié sur 271 attributs src/href/poster/id.
+- PNG inspecté et décodé 1536 × 1024, SHA256 `c9d3418d2082ba47022c824b55a2967455dab557982f5a333c79204aaa9b1edb`, provenance indiquée. Personnages et lieu fictifs, pas de voyants ou capteurs révélant la solution.
+- Le chemin est local et référencé directement via src, pris en compte par le mécanisme de sauvegarde hors ligne ; aucune modification d'un moteur commun.
+- Non exécuté avant publication : recette navigateur intégrale à 390 px, réseau coupé, bancs Playwright historiques (binaire local indisponible). Vérification Pages après fusion.
