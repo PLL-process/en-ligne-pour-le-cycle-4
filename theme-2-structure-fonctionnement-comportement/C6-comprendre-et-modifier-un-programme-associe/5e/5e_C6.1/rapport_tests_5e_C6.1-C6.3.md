@@ -257,3 +257,8 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 3 lignes) ; identifier (s1, 2 lignes). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+
+## 27/12/2026 — Illustration programmer le lampadaire (mandat visuels autonome)
+
+Avant : lampadaire allumé dans un parking générique. Après : continuité avec la projection de parking documentée #1849, luminaires éteints alors que le récit décrit un déclenchement trop tardif. Pas de valeur de seuil, temporisation ou programme révélé. PNG 1536 × 1024 décodé et inspecté, original préservé. Vérification statique : rétablir l'ancienne figure restitue exactement le HTML ; 24 blocs script identiques ; 332 → 333 attributs src/href/poster/id, un src et un lien de provenance. Aucun exercice, film, voix, schéma, composant partagé ou synthèse modifié. Recette Pages et navigateur à vérifier après fusion. Non testé sur appareil réel ni en classe.

@@ -56,3 +56,10 @@ pictogramme ✔, « trompé·e », « SEUIL_NUIT » et les symboles mis en toute
 - **Attribution exigée** : « Voix de synthèse Piper « fr_FR-siwis-medium », entraînée sur la base SIWIS (Université
   d'Édimbourg), CC BY 4.0. »
 - **État** : les cinq prises ont été écoutées et validées par Pascal le 19/12/2026 (« Validé »).
+
+
+## 27/12/2026 — Programmer le lampadaire : situation documentée de rentrée
+
+Mandat visuels autonome donné par Pascal à 20 h 40 (Martinique). `Images/situation_programmer_lampadaire_premium.png`, PNG 1536 × 1024, SHA256 039452215111dd240cea3ce5d4e99f51ef4bef83f78bd3b1457a79c1a739e27b. Illustration IA originale et fictive : mêmes équipements et architecture que la séquence 5e C4.1-C4.8 (#1849), mais ciel couvert et luminaires non allumés malgré la présence de parents fictifs, pour illustrer le problème du récit sans en donner le paramétrage. L'ancien visuel avec LED allumée montrait mal ce problème ; `Images/synthese_lampadaire_solaire.png` reste intact (blob 08a85035124a07ffacd3b2e06581267c037c544e).
+
+Référence architecturale de contexte : [site officiel du collège de Sainte-Luce](https://site.ac-martinique.fr/clg-sainteluce/?page_id=57), [photo officielle de juillet 2015](https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), SHA256 117744d39ac6b043c0e3c39de395b69fd12d74fe020832d752705d682acef131, consultée et inspectée ; droits de republication non établis, donc non republiée ni copiée. Inspiration des volumes, couleurs et persiennes uniquement. Parking, personnes et lampadaires fictifs, pas de photographie de l'établissement actuel. Aucune personne identifiable.
