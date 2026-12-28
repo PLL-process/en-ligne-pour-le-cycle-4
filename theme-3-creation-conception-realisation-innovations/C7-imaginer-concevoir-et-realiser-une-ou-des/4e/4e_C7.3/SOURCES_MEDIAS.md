@@ -25,3 +25,8 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 |---|---|---|---|---|
 | `Images/doc_criteres_bac.svg` | Les six exigences du bac, puis, pour les six matériaux, la résistance, la tenue au soleil, au sel et à l'eau, la recyclabilité et la masse. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_4e_C7.3.json`, lui-même calculé par `documents_qcm.py` depuis `materiaux.py` (aucun nombre recopié). | CC0, comme les images du dépôt | QCM, q10, q12, q13 |
 | `Images/doc_cout_bac.svg` | Les trois matériaux retenus : durée de vie, prix d'un bac, coût sur quinze ans. | Même chaîne : `materiaux.py` → `documents_qcm.py` → `document_qcm.py`. | CC0 | QCM, q5, q6, q14, q18 |
+
+## Illustration documentée, 28/12/2026
+- Nouvelle création IA : `Images/situation_huit_emplacements_documentee.png`, 1536 × 1024, SHA256 `1093ce7ab2e856bdb26575858e566c6f8b667567979efcc73c34ecf840d36670`. Huit emplacements entiers (2 × 4), pas de bacs construits ni de matériau proposé ; personnages fictifs et terre humide, sans état mesuré.
+- Référence photographique effectivement consultée de nouveau : [CastIronSeasoner, Sunshine Community Garden, Bushwick, juin 2026](https://commons.wikimedia.org/wiki/File:Sunshine_Community_Garden,_Bushwick,_Brooklyn,_June_2026.jpg), CC BY 4.0, utilisée comme inspiration, non republiée ; école et aménagement fictifs. 
+- PNG Canva original conservé à l’octet, SHA256 `9b25fbd8e8996227c61cf3e7421ad582397bbc00d97050c70384d2b82b882b89`. Mandat Pascal : carte blanche images du 27/12 à 20h40.
