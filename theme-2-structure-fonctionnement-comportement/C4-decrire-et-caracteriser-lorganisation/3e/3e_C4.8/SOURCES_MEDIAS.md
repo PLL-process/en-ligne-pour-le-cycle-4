@@ -44,3 +44,10 @@ Dessins originaux, écrits en code dans la page (SVG en ligne, aucun fichier ima
 | Bloc | Ce que montre le dessin | Source |
 |---|---|---|
 | `#ep-pont-retour` | le pont Martinique–New York en deux rangées (activité 5) : l'aller qui arrive, la réponse détruite à R-NY | `_generation/essais_predits/ep-pont-retour.ep` |
+
+
+## Illustration de situation documentée (28/12/2026)
+
+- `Images/situation_pont_numerique_documentee.png` : illustration originale IA, deux décors séparés, non photographique. Personnages et partenariat fictifs. Création Sentinelle du Continuum ; mandat Pascal du 27/12 à 20 h 40. Aucun tracé ni chemin réseau, ni résultat, ni capture simulée. Licence du dépôt pour la création originale.
+- Références architecturales consultées et inspectées, non reproduites : [collège Sainte-Luce, site officiel](https://site.ac-martinique.fr/clg-sainteluce/?page_id=57), [photo 2015](https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), SHA256 `117744d39ac6b043c0e3c39de395b69fd12d74fe020832d752705d682acef131` ; [Aude, New York Public Library, 29/08/2026](https://commons.wikimedia.org/wiki/File:New_York_Public_Library_Schwarzman_Building_on_August_29,_2026.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), SHA256 `b7037e53b36a2924257e6eddcc7bcb27350ef67f8b155a1298b8ea35bb8c086f`. Nouvelle composition, pas copie de la photo ni affirmation d'une salle réelle ou d'un accord réel.
+- SHA256 nouveau PNG `f2b12b7581363be0a75afaae526844ddecde50b3c0394a6c01f68351e1c6c0fe`, 1536 × 1024. Original Canva `situation_vers_new_york.png` conservé à l'octet (SHA256 `3116735b4519f78da3a4ebd64c5a404d54a3d4f879c21c2eac8700ed773a8c32`).
