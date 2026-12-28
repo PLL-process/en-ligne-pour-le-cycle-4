@@ -352,3 +352,8 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 - Au téléphone (390 px), l'objet et les films prennent maintenant 352 px de large, quels que soient les cadres autour d'eux.
 
 Non exécuté : une vraie carte graphique, les postes du collège, un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+
+## 27/12/2026 — Illustration du lampadaire de Sainte-Luce (validée par Pascal)
+
+Avant : lampadaire isolé dans un parking générique. Après : projection du service dans un environnement scolaire documenté, avec parents fictifs. PNG 1536 × 1024 décodé et inspecté, original conservé. Vérification statique : l'ancienne figure rétablie restitue exactement le HTML ; 38 blocs script identiques ; 941 → 942 attributs src/href/poster/id, un src et un lien de provenance. Aucun exercice, film, voix, schéma, composant partagé ou synthèse modifié. Recette Pages et navigateur à vérifier après fusion. Pas de test hors ligne ni sur appareil physique effectué pour cette retouche.
