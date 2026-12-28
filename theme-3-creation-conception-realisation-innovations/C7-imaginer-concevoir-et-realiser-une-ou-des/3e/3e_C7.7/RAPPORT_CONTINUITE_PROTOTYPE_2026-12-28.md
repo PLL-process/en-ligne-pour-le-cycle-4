@@ -1,0 +1,10 @@
+# Retouche de continuité du prototype — 3e C7.7
+
+28 décembre 2026. Suite au retour de Pascal : le visuel doit correspondre au prototype du TP **et à l'ambiance de la séquence**.
+
+- La première version, issue de la synthèse, montrait une ouverture frontale qui ne correspondait pas au TP. Elle reste conservée dans le dépôt, mais n'est plus utilisée pour la situation déclenchante.
+- Références lues et inspectées : [TP Onshape mutualisé](../../atelier-cao/tp_3e_boitier_etanche.html), captures R3, R4, R5, R6, R7 (rainure, passage circulaire, couvercle supérieur, assemblage en coupe, modèle fini), schéma de coupe de la casquette. Le TP présente une version d'étude 80 × 60 × 35 mm, puis une transposition 200 × 150 × 90 mm dans la séquence. La casquette est une extension à concevoir par l'élève : le visuel montre une interprétation, non une capture exacte de cette extension ni une mesure.
+- Nouvelle illustration IA originale : coque rectangulaire bleu-gris, ouverture circulaire frontale, couvercle orange supérieur à débord, défauts de surface et de fermeture suggérés, atelier de fabrication et lumière naturelle. L'ambiance est fictive, pas une photographie d'un établissement ou d'un essai réel. Défauts de supports documentés par [Prusa Research](https://help.prusa3d.com/article/bad-looking-surface-above-supports_1803), photographie de référence non reproduite.
+- PNG 1536 × 1024, SHA256 : 1b3fef0177a01cfc98511d9573751d7ea653dbb5b1f528d17fdba9ffb5251b81. Inspection 900 × 600 et comparaison avec R7, V1. La nouvelle géométrie respecte l'architecture du prototype sans prétendre reproduire numériquement chaque cote.
+- Substitution inverse de la figure exacte au HTML précédent ; les 24 scripts restent strictement identiques. Aucun code, consigne, corrigé, donnée, animation ni voix changé. Tests historiques non déclarés rejoués.
+- Proposition à intégrer en harmonisation des skills : chaque illustration doit être reliée à l'objet du TP, son état fonctionnel, ses couleurs et son contexte narratif ; distinguer explicitement les variantes et situations fictives.
