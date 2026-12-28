@@ -42,3 +42,10 @@ L'audit proposait une variante légère de `synthese_station_alerte.png` (2 022 
   une photographie ».
 - À reprendre si une page met trop longtemps à s'ouvrir en classe : exporter la création depuis Canva en JPG
   (1 536 px, qualité 80), puis remplacer les huit copies et leurs liens dans le même commit.
+
+
+## 27/12/2026 — Programmer l'alerte, scène documentée de rentrée
+
+Mandat visuels autonome donné par Pascal à 20 h 40 (Martinique). `Images/situation_station_alerte_premium.png`, PNG 1536 × 1024, SHA256 7db59dc153ab304d85cbf5da40be0a87327b10636d94d9da34038ebf889a8623. La scène fictive assure la continuité avec la station 3e C4.1-C4.2 (#1848) et 3e C7.4 (#1832). L'ancien visuel ne montrait pas clairement de gyrophare alors que le texte l'évoque ; la nouvelle image le montre éteint, avec sirène, antenne et capteurs, sans dévoiler de code, seuil ou solution. Le bateau de la première proposition a été retiré avant publication. Ancien PNG `Images/synthese_station_alerte.png` conservé (blob 91065992638cd8880a317033fb352a3162fbc344), notamment les autres usages et synthèses restent intacts.
+
+Référence de contexte consultée, décodée et inspectée : Christelle EL JAMALI, [Sainte-Luce, Martinique](https://commons.wikimedia.org/wiki/File:Sainte-Luce,_Martinique.jpg), 30 juin 2019, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), SHA256 56948efe92023460e118338fab8f258159e035b54f7d7e8eeffe5846c874a76c, relief et maisons uniquement, aucune personne ou photographie recopiée. L'illustration n'est pas une photographie de la météo actuelle, une preuve de fonctionnement ni une représentation de la vigilance officielle. La distinction simulation scolaire/Météo-France déjà présente est préservée.
