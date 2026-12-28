@@ -203,3 +203,9 @@ et état de chaque prise : `voix/consignes.json`.
 - Le « dit » corrige la prononciation sans toucher au texte affiché (« petit a », « inférieur à », « pompe onne »,
   « newtons », les nombres en lettres).
 - **État : validée à l'oreille** (les 15 prises, écoutées par Pascal le 05/12/2026 à 18 h 24 : « Enregistrements validés »).
+
+## 28/12/2026 — Illustration de situation : jardin programmable (Sentinelle)
+
+- `Images/situation_jardin_programmable_brooklyn.png` (1536 × 1024, SHA-256 `e456a21cf5641aeb51855cbc5cc914c590b018aac540b9129ebcfa16c99a0ef7`) : illustration originale générée par IA, scène fictive. Continuité du jardin connecté 4e C4.1-C4.9 ; gros plan pédagogique sur le bac, le capteur, le boîtier et la pompe. Pas de valeur de seuil, d'état de commande ou de solution révélés. Le trajet des fils de signal est distingué des conduites d'eau. Ce n'est pas un plan d'installation.
+- Référence documentaire inspectée : [Sunshine Community Garden, Bushwick, Brooklyn, juin 2026](https://commons.wikimedia.org/wiki/File:Sunshine_Community_Garden,_Bushwick,_Brooklyn,_June_2026.jpg), CastIronSeasoner, CC BY 4.0 ; fichier de référence SHA-256 `1348348d37f8f40c96717d4d31efe2366310738cefe03b414ef67925812a4140`. Utilisée comme référence de décor, pas reproduite. La scène et l'établissement ne sont pas documentaires.
+- `Images/synthese_jardin_new_york.png` reste intacte (SHA-256 `f15300dff96c1e60fc80eab33dd91b7c79bc2ee23cea8ec679cdf8f848eade4e`).
