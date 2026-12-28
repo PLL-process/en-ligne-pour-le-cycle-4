@@ -51,3 +51,12 @@ Dessins originaux, écrits en code dans la page (SVG en ligne, aucun fichier ima
 |---|---|---|
 | `#ep-station-nuit` | la chaîne d'énergie de la station en marche (séance 1) : panneau, régulateur, batterie, basculement, alimentation secteur, convertisseur, carte ; jour ou nuit, secteur disponible ou coupé | `_generation/essais_predits/ep-station-nuit.ep` |
 | `#ep-station-batteries` | deux batteries et le graphique de l'énergie fournie (séance 2) : 6 W pendant 2 h contre 12 W pendant 1 h | `_generation/essais_predits/ep-station-batteries.ep` |
+
+
+## 27/12/2026 — Station en panne, illustration de rentrée
+
+Pascal a validé le comparatif à 20 h 28 (Martinique). `Images/situation_station_reseau_coupe_premium.png`, PNG 1536 × 1024, SHA256 53893755645ebabbd1bede5c0a0d8c7bd3255a16a8a87be2ac9c6b09c81b9a4c. Nouvelle scène générée par IA, fictive : station à l'arrêt sous la pluie, mêmes constituants visibles que la précédente illustration 3e C7.4 (#1832), voyant éteint, petit panneau déjà mentionné par le récit et alimentation raccordée en gaine. Aucun dispositif de dimensionnement ni correction ajoutés. L'ancien PNG (blob a598081d0e41064f9ccd437d21b136bdb0dc29f8) demeure intact.
+
+Références réellement consultées, vues et utilisées pour l'ancrage territorial, non reproduites :
+- Christelle EL JAMALI, [Sainte-Luce, Martinique](https://commons.wikimedia.org/wiki/File:Sainte-Luce,_Martinique.jpg), 30 juin 2019, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), SHA256 56948efe92023460e118338fab8f258159e035b54f7d7e8eeffe5846c874a76c, relief et maisons uniquement (aucune personne reproduite).
+- IGN BD ORTHO® Pléiades 2025, secteur Sainte-Luce, [jeu de données](https://www.data.gouv.fr/datasets/bd-ortho-r), [cartes IGN](https://cartes.ign.fr/explorer-les-cartes/), licence Etalab 2.0 ; extrait consulté SHA256 0a3dd40660a296afdb8e201a97b0cb1fc52c28b2c202f8cf8e920e2f685b07f5. Décor inspiré, non localisation exacte ni photo d'une panne réelle.

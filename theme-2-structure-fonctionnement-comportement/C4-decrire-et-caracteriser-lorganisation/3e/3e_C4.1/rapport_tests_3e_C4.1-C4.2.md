@@ -215,3 +215,8 @@ contexte ; ces trois pages ont reçu depuis des reprises, des billets de sortie 
 - **La page** : seul le bloc de `_outils/epingle_contexte/` est ajouté, avant `</head>` ; aucune ligne retirée, le texte lu par l'élève est le même (comparé, balises retirées).
 - **Vérifié** : 16 épinglés fabriqués, 11 montrés à 390 px séance par séance, 10 à 1 280 px ; aucun défilement de côté, aucune erreur ; `banc_epingle.mjs` 23 / 23 ; mode mission joué écran par écran (mode mission : 1 page(s) jouées écran par écran, aucun refus) ; contrôles de la page et bancs du lot rejoués avant et après ; mesure n°375 : 0 question(s) sur 2, dans 0 page(s), dont le contexte sort de la fenêtre — candidates à relire (n°375, en essai : mesure, aucun refus).
 - **Non vérifié** : un vrai téléphone ; ce qu'en font des élèves.
+
+
+## 27/12/2026 — Visuel station en panne (validé par Pascal)
+
+Avant : station peu identifiable, panneau et alerte peu visibles. Après : station de l'univers pédagogique déjà validé, voyant éteint, panneau modeste existant, gaine, relief littoral documenté. L'image ne démontre ni sécurité réelle ni autonomie. PNG 1536 × 1024 décodé et inspecté, original conservé. Vérification statique : rétablir l'ancienne figure restitue exactement le HTML ; 23 blocs script identiques ; 429 → 431 attributs src/href/poster/id, un src et deux liens de provenance. Aucun exercice, film, voix, schéma, composant partagé ou synthèse modifié. Recette Pages et navigateur à vérifier après fusion. Non testé sur appareil réel ni en classe.
