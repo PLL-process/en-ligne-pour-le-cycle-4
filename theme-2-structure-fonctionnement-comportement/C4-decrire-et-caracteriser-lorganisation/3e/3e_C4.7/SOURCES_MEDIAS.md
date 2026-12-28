@@ -114,3 +114,9 @@ Prises dans la session Claude, sur le vrai logiciel : Filius 2.5.1, paquet Ubunt
 | `Images/filius_routeur_cote_salle.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel Filius, GPL (S. Freischlad, Université de Siegen) |
 | `Images/filius_routeur_interfaces.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel Filius, GPL (S. Freischlad, Université de Siegen) |
 | `Images/filius_simulation.png` | **Capture d'écran réelle** ; sans retouche, réduite à l'échelle | méthode guidée de la page | logiciel Filius, GPL (S. Freischlad, Université de Siegen) |
+
+## 28/12/2026 — Situation de la station et du réseau (Sentinelle)
+
+- `Images/situation_station_reseau_sainte_luce.png` : illustration originale IA, 1536 × 1024, SHA-256 `4e782ffcc9078eb1ee553de8e0d12455843073efb29358ea89822dc92ab6d08c`. Même station fictive que les séquences précédentes (anémomètre, girouette, sirène, gyrophare, panneau, boîtier, pluviomètre) ; câbles protégés et intégration visuelle plausible sur un toit de collège. Pas de chemin d'Internet, adresse, état de commande ou solution dévoilés. Illustration de contexte, non photographie réelle ni plan d'installation.
+- Architecture documentée par [le site du collège de Sainte-Luce (Académie de Martinique)](https://site.ac-martinique.fr/clg-sainteluce/?page_id=57), [photographie 02/07/2015](https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), SHA-256 `117744d39ac6b043c0e3c39de395b69fd12d74fe020832d752705d682acef131`. Photo effectivement inspectée, utilisée seulement comme inspiration architecturale, non reproduite ; toit, position et raccordements fictifs.
+- Original `Images/synthese_station_alerte.png` conservé, SHA-256 `fad44d080f7792304191b70965d436b0c14e27343ab6830654d76e6ca98bddf4`. Captures authentiques de Packet Tracer et de Filius inchangées.
