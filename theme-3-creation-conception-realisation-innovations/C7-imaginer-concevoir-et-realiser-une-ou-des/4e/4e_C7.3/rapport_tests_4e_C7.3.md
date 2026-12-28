@@ -236,3 +236,8 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 25 lignes) ; décrire (s2, 1 ligne). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+## 28/12/2026 — modernisation de la situation déclenchante (Sentinelle)
+Avant : terrain humide en plan rapproché, emplacements partiellement hors champ. Après : deux rangées de quatre parcelles complètes et distinctes, personnages fictifs consultent le projet, fleurs et jardin urbain documenté, sans réponse au choix du matériau. Original conservé ; seulement figure, PNG, sources et ce rapport.
+Contrôles prépublication : fichier PNG décodé, comparaison visuelle 1536 × 1024 et aperçu 640 px, huit emplacements réellement comptés ; substitution inverse restitue le HTML initial exactement ; 23 scripts identiques, attributs src/href/poster/id 236 → 237 (un remplacement src et un lien de crédit). Aucune intervention sur activités, schémas scientifiques, voix, films, QCM. SHA256 PNG : `1093ce7ab2e856bdb26575858e566c6f8b667567979efcc73c34ecf840d36670`.
+Vigilance distincte hors périmètre : terre humide ne signifie pas saturation constante ; l'irrigation se règle d'après les besoins et le sol. La formulation narrative « humide en permanence » mérite une nuance lors d'un audit de fond. L'image n'est pas une mesure d'humidité. Garde, déploiement et lecture navigateur à vérifier après PR.
