@@ -268,3 +268,8 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 10 lignes) ; décrire (s4, 2 lignes) ; relever (s2, 2 lignes). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+## 28/12/2026 — modernisation de la situation déclenchante (Sentinelle)
+Avant : carte nue sur une plage visuelle générique. Après : composants et fils nettement visibles sur mât provisoire, arrière-plan de collège inspiré de la référence photographique 2015. L'image n'est ni un document réel ni un plan de montage. Original conservé. Uniquement figure, PNG, sources et ce rapport.
+Contrôles prépublication : fichier PNG décodé, comparaison visuelle 1536 × 1024 et aperçu 640 px ; substitution inverse de la figure restitue le HTML initial exactement ; 23 scripts identiques, attributs src/href/poster/id 292 → 293 (un remplacement src et un lien de crédit). Aucune intervention sur activités, schémas scientifiques, voix, films, QCM. SHA256 PNG : `8ff731a8e101ce5e5a33cc2aced006b512531d9260218fb968960f4e9fc0d252`.
+Vigilance distincte hors périmètre : récit « fixer d'une main en haut d'une échelle » à revoir dans un audit de sécurité ; la situation n'est pas une procédure de travail en hauteur, aucune manipulation proposée. Le visuel n'établit pas une tenue au vent ou aux embruns. Les tests de garde, déploiement et lecture navigateur sont vérifiés après PR et consignés dans le relais ; pas de test physique.

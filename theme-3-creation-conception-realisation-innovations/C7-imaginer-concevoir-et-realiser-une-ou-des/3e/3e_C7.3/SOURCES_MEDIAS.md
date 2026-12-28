@@ -24,3 +24,8 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 | Fichier | Ce qu'il montre | Provenance | Droits | Où |
 |---|---|---|---|---|
 | `Images/doc_criteres_boitier.svg` | Les cinq exigences du boîtier, puis, pour les six matériaux, la résistance, la tenue au soleil et au sel, l'épaisseur de paroi calculée, la température au soleil et la masse du boîtier. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_3e_C7.3.json`, lui-même calculé par `documents_qcm.py` depuis `materiaux.py` (aucun nombre recopié). | CC0, comme les images du dépôt | QCM, q5, q6, q8, q11, q12, q13, q15 |
+
+## Illustration documentée, 28/12/2026
+- Nouvelle création IA : `Images/situation_carte_exposee_documentee.png`, 1536 × 1024, SHA256 `8ff731a8e101ce5e5a33cc2aced006b512531d9260218fb968960f4e9fc0d252`. La carte reste sans boîtier ; montage provisoire fictif, non alimenté dans le visuel, non reproductible comme installation. Aucune réponse au choix de matière.
+- Référence architecturale effectivement consultée : [collège de Sainte-Luce, photo officielle 2015](https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), [site établissement](https://site.ac-martinique.fr/clg-sainteluce/?page_id=57). Palette bleue/crème, persiennes. Photo utilisée seulement comme inspiration, non republiée ; le toit et l'équipement sont fictifs, état actuel non attesté. Pas de vue inventée sur la côte ou le bourg.
+- Ancien PNG Canva intégralement conservé (SHA256 `c6330d1672c1eddf8ec7df4bc266a7fadce008370a2dd9e706196ee6221694dc`), métadonnées non modifiées. Mandat Pascal : carte blanche images du 27/12 à 20h40.
