@@ -339,3 +339,8 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 21 lignes) ; identifier (s3, 2 lignes) ; relever (s1, 1 ligne). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+
+## 27/12/2026 — Illustration de l'alerte graduée (mandat visuels autonome)
+
+Avant : système générique où le gyrophare annoncé n'est pas identifiable. Après : station de l'univers pédagogique déjà validé, gyrophare visible et éteint, antenne et contexte côtier documenté. La distinction niveau orange de la maquette et vraie vigilance demeure intacte. PNG 1536 × 1024 décodé et inspecté, original préservé. Vérification statique : rétablir l'ancienne figure restitue exactement le HTML ; 18 blocs script identiques ; 313 → 314 attributs src/href/poster/id, un src et un lien de provenance. Aucun exercice, film, voix, schéma, composant partagé ou synthèse modifié. Recette Pages et navigateur à vérifier après fusion. Non testé sur appareil réel ni en classe.
