@@ -274,3 +274,8 @@ qui est sûr, ne retire aucun gras, ne change aucun mot du texte (vérifié par 
   squelette ; page ouverte à 390 px ; bancs du lot ; essai au doigt (définition, mode mission, 0 erreur de script).
 
 Non exécuté : un vrai téléphone, Safari, un lecteur d'écran ; l'essai en classe.
+
+
+## 27/12/2026 — Illustration Hangzhou (validée par Pascal)
+
+Avant : bureau encombré, écran couvert de fichiers, sans acteurs ni lien visible avec la mobilité. Après : trois élèves fictifs comparent des tableaux et fichiers ; vélos en arrière-plan, décor inspiré de deux références documentaires créditées dans SOURCES_MEDIAS. Pas de correction ni de donnée réelle délivrée. PNG décodé (1536 × 1024), image inspectée ; original conservé. Vérification statique avant publication : retour exact à l'HTML d'origine si la figure est rétablie, 24 blocs script identiques, 347 → 349 attributs src/href/poster/id (un src modifié, deux liens de provenance ajoutés). Aucune interaction, question, ressource partagée, voix ni film modifié. Recette Pages et navigateur à vérifier après fusion. Non testé sur appareil réel ni en classe.
