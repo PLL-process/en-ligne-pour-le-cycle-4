@@ -262,3 +262,8 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 ## 27/12/2026 — Illustration programmer le lampadaire (mandat visuels autonome)
 
 Avant : lampadaire allumé dans un parking générique. Après : continuité avec la projection de parking documentée #1849, luminaires éteints alors que le récit décrit un déclenchement trop tardif. Pas de valeur de seuil, temporisation ou programme révélé. PNG 1536 × 1024 décodé et inspecté, original préservé. Vérification statique : rétablir l'ancienne figure restitue exactement le HTML ; 24 blocs script identiques ; 332 → 333 attributs src/href/poster/id, un src et un lien de provenance. Aucun exercice, film, voix, schéma, composant partagé ou synthèse modifié. Recette Pages et navigateur à vérifier après fusion. Non testé sur appareil réel ni en classe.
+
+
+## 27/12/2026 — Retouche nocturne
+
+Demande Pascal : rendre l'obscurité suffisamment nette pour que la panne de réglage soit immédiatement compréhensible. PNG décodé 1536 × 1024, aperçu à 640 px effectivement inspecté : ciel nettement plus sombre, deux luminaires éteints, silhouettes et matériel toujours discernables. Moyenne de luminance numérique 8 bits V1 64,3 / V2 21,9 (contrôle de retouche, **pas** une mesure physique en lux). Anciennes images préservées. Figure seule : src et précision de l'alt ; rétablir l'ancienne figure restitue exactement le HTML ; 24 blocs script identiques ; 333 → 333 attributs src/href/poster/id. Aucun exercice, voix, film, composant partagé ni autre séquence modifié. Recette Pages et navigateur à vérifier après fusion. Non testé sur appareil réel ni en classe.
