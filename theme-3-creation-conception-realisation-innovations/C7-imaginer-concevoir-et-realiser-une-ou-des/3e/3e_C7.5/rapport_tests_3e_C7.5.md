@@ -241,3 +241,12 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 7 lignes) ; décrire (ouverture, 5 lignes). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+## 28/12/2026 : modernisation visuelle ciblée, journal de passage Sentinelle
+
+**Mandat de Pascal :** modernisations d'images en autonomie, avec avant/après, rigueur et décor documenté, sans toucher aux voix et films. Implantation unique dans la situation déclenchante. Base main `a10166f0364ccf3b8ffb2923b551ca3bda6dfd2b`.
+
+- Avant : carton en vue de dessus, pièces difficilement distinguables sous les sachets. Après : déballage en salle de technologie fictive, quatre exemples visibles et distincts, autres sachets au fond, pas de choix suggéré. L'image n'est pas le catalogue complet de dix constituants. Le shield présente 16 connecteurs blancs (4 + 3 × 4) après contrôle visuel et retouche ; le buzzer, le LCD éteint et le câble USB non branché sont distincts. Aucune image n'est assimilée à un schéma de raccordement. Vérifiés à 1536 × 1024 et aperçu 640 × 427 : anatomie, regard, absence de téléphone, éléments débranchés, pas de bourg ou de côte, aucune indication de bonne réponse.
+- Substitution inverse de la seule figure : HTML de référence retrouvé exactement ; 24 scripts identiques, attributs src/href/poster/id 317 → 319 (un src remplacé, deux liens de provenance ajoutés) ; une occurrence de l'ancien src. Original conservé, ressources pédagogiques, QCM, synthèses, voix, films, autres séquences et codes inchangés. Voir SOURCES_MEDIAS.md.
+- Vigilance de contenu distincte : le bandeau de puissance ne doit pas être interprété comme directement alimenté par une broche de la carte. Cette illustration est volontairement non câblée, ne modifie aucun texte ni le banc ; vérifier séparément que la version matérielle est clairement encadrée et conforme au matériel réellement disponible, sans présenter les valeurs du modèle comme une validation industrielle.
+- Pas de test physique, de test sur tablette réelle ni de nouvelle exécution des bancs pédagogiques pour ce seul visuel. Contrôles de publication à effectuer après fusion : garde-périmètre, correspondance des blobs et rendu de la figure sur Pages.
