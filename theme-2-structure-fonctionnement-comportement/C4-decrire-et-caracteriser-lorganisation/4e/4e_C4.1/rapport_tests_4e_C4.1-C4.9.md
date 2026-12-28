@@ -335,3 +335,9 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 10 lignes) ; identifier (s2, 2 lignes) ; décrire (ouverture, 4 lignes) ; relever (s4, 1 ligne). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+## 28/12/2026 : illustration du jardin connecté, révision ciblée
+
+Récit initial : trois bacs, un arrosage connecté, club jardin perplexe. L'ancien visuel cadrait surtout un bac ; le nouveau montre les trois bacs et leurs équipements, les observateurs et un décor documenté de Brooklyn. Après deux retouches, séparation visuelle des fins câbles et tuyaux, collecteur protégé plutôt que schéma de raccordement approximatif. PNG original conservé. Image 1536 × 1024 inspectée, pas de valeur ni solution. La légende précise l'illustration fictive, non destinée au câblage, et crédite la référence.
+
+Contrôle avant publication : remplacement réversible de l'unique figure (égalité du reste de l'HTML), 28 scripts inline et externes identiques, 584 → 585 attributs src/href/poster/id (un src modifié, un lien de crédit ajouté). Aucun média existant supprimé, aucun exercice, capture authentique de Packet Tracer, film, voix, modèle 3D ni simulation touché. Vérification du déploiement et chargement Chrome après fusion ; pas de test sur tablette physique ni de nouvelle recette exhaustive des activités.
