@@ -264,3 +264,15 @@ Quatre verbes — comparer, identifier, décrire, relever — sont définis **un
 
 - **Ce lot** : comparer (ouverture, 3 lignes) ; identifier (ouverture, 1 ligne) ; relever (s4, 3 lignes). Lexique régénéré ; la page de séquence ne change pas.
 - **Vérifié** : `generer_lexique.py` sans refus ; `controle_definition_circulaire.py --strict` ; contrôles de la page et bancs du lot.
+
+
+## 28/12/2026 : visuel de situation après le cyclone
+
+Carte blanche de Pascal pour les futures images (27/12 à 20 h 40). Ancienne illustration avant cyclone : pas de dommage ni témoin d'état visible. Nouveau récit visuel après le passage, lundi matin ; contraste perceptible entre girouette tombante, équipement intact et voyant vert. Réutilisation de la station de toit fictive #1856, façade inspirée de la photo officielle 2015 consultée. Aucun diagnostic révélé. Le silence provient du relevé de symptômes, non d'une image fixe.
+
+- 4 fichiers seulement : figure de situation HTML, nouveau PNG, SOURCES_MEDIAS, présent rapport. Ancien PNG conservé.
+- Contrôle visuel du PNG 1536 × 1024 et aperçu 640 × 427 : fixation rompue, voyant discernable, pluie passée, pas de personne en zone dangereuse. Illustration fictive explicite, alt descriptif et lien source.
+- Substitution inverse de la figure : HTML initial exact. 23 scripts identiques, 345 → 346 attributs src/href/poster/id. Pas de modification de capture, film, voix, exercice, programme ou barème.
+- PNG SHA256 `d747830b7f4c995215cd9289a15c0b6625c9cff01c687f430ef4f9107ab9c37d`.
+- Point de vigilance distinct à traiter lors d'un audit de fiabilité : « fonctionne à 90 % » est une appréciation narrative non quantifiée ; une LED allumée ne certifie pas tous les sous-systèmes. Pas de changement du texte métier dans ce lot visuel.
+- Non exécuté au stade de ce commit : tests physiques, mobile réel, fonctionnement hors ligne. Garde et déploiement à contrôler après PR.

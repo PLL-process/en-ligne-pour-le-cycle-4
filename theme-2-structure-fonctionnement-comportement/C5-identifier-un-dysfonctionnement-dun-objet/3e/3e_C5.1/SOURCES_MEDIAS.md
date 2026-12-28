@@ -51,3 +51,10 @@ pièce est en panne.
 `_generation/captures_film_station/avant-390-activite1.png` (l'activité 1 telle que `main` l'affichait, du relevé vers le
 bas) et `apres-390-activite1.png` (la même zone, avec le film). Captures du navigateur de ce lot (Chromium), 03/12/2026,
 256 couleurs, CC0. Aucune page élève ne les affiche.
+
+
+## 28/12/2026 : station après le cyclone
+
+- `Images/situation_station_apres_cyclone.png`, illustration originale IA, 1536 × 1024, SHA256 `d747830b7f4c995215cd9289a15c0b6625c9cff01c687f430ef4f9107ab9c37d`. Continuité avec la scène de réseau 3e C4.7 (#1856). Girouette suspendue à la fixation cassée, coffret fermé, voyant vert allumé, anémomètre et collecteur de pluie en place; sirène et gyrophare non actifs. La photographie ne prouve pas l'absence de son ni sa cause.
+- Référence architecturale consultée : [collège Sainte-Luce, photo officielle 2015](https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), [site officiel](https://site.ac-martinique.fr/clg-sainteluce/?page_id=57). Photo non republiée ; décor et installation fictifs. L'image ne constitue ni une preuve de dégâts ni un plan technique. Illustration IA du dépôt, mêmes conditions de diffusion que les autres illustrations originales de la séquence.
+- Ancien `Images/synthese_station_alerte.png` conservé à l'identique SHA256 `fad44d080f7792304191b70965d436b0c14e27343ab6830654d76e6ca98bddf4`. Films et captures existants conservés.
