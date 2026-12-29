@@ -3759,7 +3759,12 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
 body:not(.ms) .b6-relecture[data-b6-relecture="variables"],body.ms .b6-relecture[data-b6-relecture="variables"]:not(.ms-dessin-seul){display:none!important}
 @media print{.b6-relecture{display:none!important}}
 </style>
-<style data-b8-transfer-style>.b8-transfer{margin:.5rem 0 .85rem;padding:.65rem;border:1px solid #587888;border-radius:10px;background:#edf7f7;color:#143942;min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}.b8-transfer summary{display:list-item;cursor:pointer;min-height:44px;padding:.5rem 0;box-sizing:border-box;font-weight:700;color:#164b5b}.b8-transfer summary:focus-visible,.b8-tool-link:focus-visible{outline:3px solid #a34a00;outline-offset:2px}.b8-tool-link{display:inline-flex;align-items:center;min-height:44px;margin:.2rem 0;padding:.5rem;border:1px solid #426e7f;border-radius:8px;color:#143942!important;background:#fff!important} @media print{.b8-transfer{display:none!important}}</style></head>
+<style data-b8-transfer-style>.b8-transfer{margin:.5rem 0 .85rem;padding:.65rem;border:1px solid #587888;border-radius:10px;background:#edf7f7;color:#143942;min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}.b8-transfer summary{display:list-item;cursor:pointer;min-height:44px;padding:.5rem 0;box-sizing:border-box;font-weight:700;color:#164b5b}.b8-transfer summary:focus-visible,.b8-tool-link:focus-visible{outline:3px solid #a34a00;outline-offset:2px}.b8-tool-link{display:inline-flex;align-items:center;min-height:44px;margin:.2rem 0;padding:.5rem;border:1px solid #426e7f;border-radius:8px;color:#143942!important;background:#fff!important} @media print{.b8-transfer{display:none!important}}</style><style id="titre-miroir-local-style">
+/* Un titre de sous-partie déjà repris dans la barre Mission ne s'affiche qu'une fois.
+   Page complète et impression : les titres sources et toutes les ancres demeurent. */
+@media screen{body.ms .titre-miroir-local{display:none!important}}
+</style>
+</head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="qcm_3e_C7_capteur-confort-ny.html">🧠 QCM</a><a href="lexique_3e_C7.1.html">📖 Lexique</a></nav>
 
@@ -4293,7 +4298,7 @@ print("2 + 3 =", 2 + 3)
   <p class="rappel-algo-mots">L'<b>algorithme</b> est la suite des étapes&nbsp;; l'<b>algorigramme</b>, son dessin&nbsp;; le <b>programme</b>, sa traduction dans un langage que la machine comprend, comme Python.</p>
 </aside>
 <div class="exo">
-<h4>3a — Construis un algorigramme et vérifie ses repères</h4>
+<h4 class="titre-miroir-local">3a — Construis un algorigramme et vérifie ses repères</h4>
 <section id="confort-algo" aria-labelledby="cf-h">
 <h5 id="cf-h">Construis et fais tourner ton algorigramme</h5>
 <p>Choisis le test et les deux commandes. Prédis l’état de la LED (diode électroluminescente), puis compare ta prévision au résultat du jumeau numérique.</p>
@@ -4374,7 +4379,7 @@ print("2 + 3 =", 2 + 3)
 <p class="feedback" id="fb3" role="status"></p>
 <details class="correction"><summary>📖 Correction bloc par bloc</summary><div>
 <p><b>1 — DÉBUT</b> (ellipse&nbsp;: un algorigramme commence toujours par un terminal). <br><b>2 — Mesurer T</b> (parallélogramme&nbsp;: entrée de la température lue par le capteur). <br><b>3 — T &gt; 28&nbsp;?</b> (losange&nbsp;: une DÉCISION a toujours deux sorties, OUI et NON — jamais une seule). <br><b>4 — OUI → LED allumée</b> (parallélogramme&nbsp;: commande de sortie). <br><b>5 — NON → LED éteinte</b> (commande de sortie). Après <strong>l’une ou l’autre branche</strong>, la flèche revient à la mesure&nbsp;: le capteur surveille en continu. <br>Entrée → décision → sorties → boucle&nbsp;: les quatre familles de blocs y sont.</p></div></details>
-<h4 style="margin-top:16px">3b — Écris le pseudo-code, puis fais-le vivre en Python</h4>
+<h4 style="margin-top:16px" class="titre-miroir-local">3b — Écris le pseudo-code, puis fais-le vivre en Python</h4>
 <figure id="cf-python-algo" class="cf-python-algo" data-cle="385"><figcaption><strong>Ton algorigramme, pour écrire le programme</strong></figcaption>
 <svg viewBox="0 0 430 405" data-loupe="non" class="cf-svg" role="img" id="cf-python-dessin" aria-labelledby="cf-python-title cf-python-desc">
 <title id="cf-python-title">Ton algorigramme du capteur de confort</title>
