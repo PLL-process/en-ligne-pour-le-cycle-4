@@ -45,3 +45,10 @@ mind », help.prusa3d.com, consulté le 05/12/2026 — même page : une impriman
 60° selon la buse et les réglages, et chaque couche doit être posée sur une autre). Décalage d'une couche :
 0,2 mm × tan(angle) — 0,20 mm à 45°, 0,55 mm à 70°. Supposé, et dit dans la note du labo : un cordon tient s'il repose
 au moins à moitié sur la couche du dessous (56 % à 45°, 0 % à 70°).
+
+## Continuité de fabrication — atelier de Brooklyn, 29 décembre 2026
+
+- `Images/situation_produire_boitier_brooklyn.webp` : illustration narrative originale générée par IA (BD contemporaine réaliste), atelier scolaire fictif du thème 3 / New York, projet de station cyclonique destinée à la Martinique. La pièce n'est pas montrée dans la nouvelle image de contexte : aucun défaut ni résultat n'est réinventé.
+- Source géographique : ajay_suresh, [NYC Public Schools - Adams Street Campus](https://commons.wikimedia.org/wiki/File:NYC_Public_Schools_-_Adams_Street_Campus_(55268460558).jpg), 23 avril 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Photographie originale de 6 646 × 4 431 téléchargée et examinée, inspiration architecturale seulement ; aucune photo source republiée, ni partenariat réel prétendu. SHA256 1a3d31a2c4a0e667a746148b803899fe6346409ab567de9447bf913882418b0a.
+- L'illustration nouvelle est une scène originale de contexte sous CC BY-SA 4.0, les ressources historiques du dépôt restent sous leur licence d'origine. Les personnages fictifs et l'atelier assurent la continuité avec C7.3/C7.5.
+- `Images/situation_impression_ratee_prototype_tp.png`, PNG SHA256 1b3fef0177a01cfc98511d9573751d7ea653dbb5b1f528d17fdba9ffb5251b81, demeure affiché à l'identique (document d'observation), sans retouche, ni recadrage, ni occultation, et sous sa légende d'origine. Même géométrie de TP et mêmes défauts, aucune addition d'indice. Voir RAPPORT_CONTINUITE_PROTOTYPE_2026-12-28.md.

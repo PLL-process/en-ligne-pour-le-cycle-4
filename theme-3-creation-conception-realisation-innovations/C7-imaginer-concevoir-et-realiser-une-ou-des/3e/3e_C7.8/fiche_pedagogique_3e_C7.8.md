@@ -75,11 +75,25 @@ séance 3, à la synthèse et au bilan. **La séance 2 est pleine (55 min, sans 
 
 ## 4. Les comportements hors liaison
 
+Le banc accélère le temps : **une nouvelle mesure = 5 minutes simulées**. Couper,
+rétablir ou renvoyer le dernier paquet n'avance pas l'horloge. Le lien est supposé
+sain juste avant la coupure. Après 5 et 10 minutes, le système observe un silence
+sans déclarer l'autre muette ; à 15 minutes (trois envois manqués), le comportement
+choisi est évalué. Le message dégradé affiche la durée effectivement simulée.
+Chaque nouvelle mesure porte un numéro distinct, même en cas de perte. Une copie
+du dernier message conserve son numéro et son heure ; le récepteur ignore un
+doublon numéroté, signale un trou possible sans en affirmer la cause. Le bouton
+« Recommencer le banc » réinitialise le scénario, sans effacer les réponses ni les
+preuves d'activité. « Vider le journal » ne change pas l'état du banc.
+
+Ce modèle ne simule ni deux horloges indépendantes ni les accusés de réception.
+La coupure est une action de l'élève ; il ne s'agit pas d'une alerte réelle.
+
 | Comportement | Ce que le banc en dit |
 |---|---|
 | déclenche seule, sans rien signaler | ⚠ ALERTE déclenchée seule — et personne ne sait qu'elle n'était pas corroborée |
 | ne déclenche jamais sans l'accord de l'autre | ✘ AUCUNE alerte — 124 km/h mesurés, et la sirène reste muette |
-| déclenche seule, et signale qu'elle est seule | ✔ ALERTE déclenchée, marquée « NON CORROBORÉE — Sainte-Anne muette depuis 15 min » |
+| déclenche seule, et signale qu'elle est seule | ✔ ALERTE déclenchée, marquée « NON CORROBORÉE — Sainte-Anne muette depuis 15 min » (au seuil ; durée actualisée ensuite) |
 
 ## 5. Sécurité et usage raisonné
 

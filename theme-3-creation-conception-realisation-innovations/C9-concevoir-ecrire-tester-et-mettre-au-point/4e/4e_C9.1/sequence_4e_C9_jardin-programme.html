@@ -5295,10 +5295,10 @@ body.ms details.epingle{display:none!important}
         <p style="margin:10px 0 4px"><span class="pompe-sim" id="bPompe"></span> <span id="bPompeTxt" style="font-size:.92em">pompe à l'arrêt</span></p>
         <p style="margin:6px 0"><span style="font-size:.9em;color:var(--sub)">Basculements ON/OFF depuis la remise à zéro :</span><br>
           <span class="compteur-bascule" id="bCompteur">0</span></p>
-        <p style="font-size:.85em;color:var(--sub);margin:2px 0 0" id="bDiag">Fais varier l'humidité et regarde ce compteur : c'est lui qui dira si ton programme est nerveux.</p>
+        <p style="font-size:.85em;color:var(--sub);margin:2px 0 0" id="bDiag">Fais varier l’humidité et observe les états ON/OFF. Compare ensuite deux essais de même durée : des commutations rapprochées peuvent fatiguer le relais.</p>
 
         <ul class="verrous-banc" aria-label="Ce que le banc a tracé">
-          <li id="v-varie">☐ J'ai fait varier l'humidité et observé la pompe</li>
+          <li id="v-varie">☐ J’ai observé la marche et l’arrêt en variant l’humidité (un seuil, plage active)</li>
           <li id="v-plage">☐ J'ai vérifié qu'à sol sec mais HORS plage horaire, la pompe reste éteinte</li>
           <li id="v-front">☐ J'ai testé les deux frontières : 39 % et 40 %</li>
           <li id="v-essais">☐ J'ai exécuté les six essais du tableau de l'activité 4 : 0 / 6</li>
@@ -7832,10 +7832,14 @@ function bancDecide(H, heure){
 }
 /* `tracer` dit si l'appel vient d'un GESTE de l'élève. Au chargement, la page doit
    AFFICHER le banc sans compter ce qu'elle affiche comme une observation : sinon
-   `vuSec` est déjà coché à l'ouverture, et le verrou « j'ai fait varier l'humidité »
+   une preuve de variation est déjà cochée à l'ouverture, et le verrou « j'ai fait varier l'humidité »
    n'attend plus qu'une moitié de geste (règles d'or n°226 et n°265, corrigé le
    31/08/2026 — mesuré par `_outils/controle_verrous.mjs`). */
-function bancMaj(tracer){
+function preuveVariationBanc(e){
+  const obs = e.variationBancV2;
+  return !!(obs && obs.on && obs.off);
+}
+function bancMaj(tracer, variationHumidite = false){
   if(!$("bHum")) return;
   BANC.mode = bancMode();
   /* une valeur écrite hors de 0–100 (BANC.brut) est donnée telle quelle à la règle : c'est l'essai de la valeur injectée hors plage */
@@ -7847,7 +7851,7 @@ function bancMaj(tracer){
 
   const avant = BANC.pompe;
   BANC.pompe = bancDecide(H, heure);
-  if(BANC.pompe !== avant){
+  if(tracer && BANC.pompe !== avant){
     BANC.bascules++;
     if($("bCompteur")) $("bCompteur").textContent = BANC.bascules;
   }
@@ -7863,19 +7867,23 @@ function bancMaj(tracer){
 
   const d = $("bDiag");
   if(d){
-    if(BANC.bascules >= 4)      d.textContent = "⚠ " + BANC.bascules + " basculements : à ce rythme, le relais s'use et l'eau n'atteint jamais les racines.";
-    else if(BANC.bascules > 0)  d.textContent = BANC.bascules + " basculement(s) — c'est un comportement calme.";
-    else                        d.textContent = "Fais varier l'humidité et regarde ce compteur : c'est lui qui dira si ton programme est nerveux.";
+    if(BANC.bascules > 0) d.textContent = BANC.bascules + " basculement(s) depuis la remise à zéro. Ce total ne mesure pas leur fréquence : compare deux essais de même durée.";
+    else d.textContent = "Fais varier l’humidité et observe les états ON/OFF. Compare ensuite deux essais de même durée : des commutations rapprochées peuvent fatiguer le relais.";
   }
 
   /* verrous expérientiels — seulement sur un geste */
   const e = window.__exp;
   if(!tracer){ majVerrous(); return; }
-  /* « avoir fait varier » ne se mesure pas au nombre de valeurs touchées, mais au
-     fait d'avoir traversé le seuil : il faut avoir vu la pompe des DEUX côtés. */
-  if(H < SEUIL_UN) e.vuSec = true;
-  if(H > SEUIL_UN) e.vuHumide = true;
-  if(e.vuSec && e.vuHumide) e.varie = true;
+  /* Preuve d'observation : modifier l'humidité dans le même régime (un seuil,
+     plage horaire active), avec une valeur physiquement admissible, et constater
+     deux états distincts de la pompe. Une variation hors plage, un changement
+     d'heure/de mode, une valeur injectée hors plage ou une remise à zéro ne
+     prouvent pas cette observation. Les anciennes cases ne prouvent pas les états. */
+  if(variationHumidite && BANC.mode === "un" && heure >= H_DEBUT && heure <= H_FIN && H >= 0 && H <= 100){
+    const obs = e.variationBancV2 || (e.variationBancV2 = {on:false, off:false});
+    if(BANC.pompe) obs.on = true;
+    else obs.off = true;
+  }
   if(H < SEUIL_UN && (heure < H_DEBUT || heure > H_FIN) && !BANC.pompe) e.plage = true;
   if(H === 39) e.front39 = true;
   if(H === 40) e.front40 = true;
@@ -7889,7 +7897,7 @@ function majVerrous(){
   const L = {
     "v-essais": [!restent.length, "J'ai exécuté les six essais du tableau de l'activité 4 : " + (6 - restent.length) + " / 6"
                                   + (restent.length && restent.length < 6 ? " — il reste le" + (restent.length > 1 ? "s n° " : " n° ") + restent.join(", ") : "")],
-    "v-varie":  [!!e.varie,   "J'ai fait varier l'humidité et observé la pompe"],
+    "v-varie":  [preuveVariationBanc(e), "J’ai observé la marche et l’arrêt en variant l’humidité (un seuil, plage active)"],
     "v-plage":  [!!e.plage,   "J'ai vérifié qu'à sol sec mais HORS plage horaire, la pompe reste éteinte"],
     "v-front":  [!!(e.front39 && e.front40), "J'ai testé les deux frontières : 39 % et 40 %"],
     "v-clign":  [!!e.clignote, "J'ai exécuté le programme de départ sur le tremblement : la pompe s'affole"],
@@ -7901,7 +7909,7 @@ function majVerrous(){
     li.textContent = (fait ? "✔ " : "☐ ") + lib;
   });
 }
-if($("bHum"))   $("bHum").addEventListener("input", ()=>{ BANC.brut = null; bancMaj(true); });
+if($("bHum"))   $("bHum").addEventListener("input", ()=>{ BANC.brut = null; bancMaj(true, true); });
 if($("bHeure")) $("bHeure").addEventListener("input", ()=>bancMaj(true));
 if($("bHumNum")) $("bHumNum").addEventListener("input", ()=>{
   const v = parseInt($("bHumNum").value, 10);
@@ -7910,7 +7918,7 @@ if($("bHumNum")) $("bHumNum").addEventListener("input", ()=>{
      l'activité 4). Le banc la donne telle quelle à la règle. Avant le 19/11/2026 il la ramenait à 100 en silence :
      le champ gardait 250, le banc calculait avec 100, et l'essai demandé ne pouvait pas être exécuté (audit). */
   BANC.brut = (v < 0 || v > 100) ? v : null;
-  $("bHum").value = Math.max(0, Math.min(100, v)); bancMaj(true);
+  $("bHum").value = Math.max(0, Math.min(100, v)); bancMaj(true, true);
 });
 document.querySelectorAll('input[name="bMode"]').forEach(r=>r.addEventListener("change", ()=>{ BANC.mode = bancMode(); bancMaj(true); }));
 /* Le banc est en tête de page. Au téléphone, dès la séance 2, il est replié derrière « ▸ … Le banc d'essai du jardin »
@@ -7950,7 +7958,7 @@ if($("btnTrembler")) $("btnTrembler").addEventListener("click", ()=>{
       return;
     }
     $("bHum").value = TREMBLEMENT[i++];
-    bancMaj(true);
+    bancMaj(true, true);
   }, 220);
 });
 
@@ -8525,12 +8533,12 @@ const CHECKS = {
     const relus = [1,2,3].filter(i => $("a3_relue_"+i).checked).length;
     const journalOk = !!j && relus === 3;
     const e = window.__exp;
-    const bancOk = !!(e.varie && e.plage);
+    const bancOk = !!(preuveVariationBanc(e) && e.plage);
     let extra = "";
     if(!j) extra += " Rédige ton journal d’exécution.";
     else if(!journalOk) extra += " Relis ton journal : "+relus+"/3 critères déclarés.";
     else extra += " Journal déposé, relecture déclarée. Ton professeur évalue la pertinence du relevé.";
-    if(!bancOk)    extra += " Au banc d'essai : fais varier l'humidité, puis vérifie qu'à sol sec HORS plage horaire la pompe reste éteinte.";
+    if(!bancOk)    extra += " Au banc d’essai, observe marche et arrêt en variant l’humidité avec un seuil et dans la plage horaire active ; puis vérifie qu’à sol sec HORS plage horaire la pompe reste éteinte.";
     const progOk = beOk("edpy-a3");   /* n°333 : ton programme, exécuté sur huit cas */
     if(!progOk)    extra += " " + beMsg("edpy-a3");
     return {score:ok, total:4, extra, valide: ok === 4 && journalOk && bancOk && progOk};

@@ -283,6 +283,21 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
     a,a:visited{color:#00309e!important}
     a.btn,a.button,a.bouton{color:#00309e!important;background:#fff!important;border:1px solid #00309e!important}
   }
+
+/* Visuel secondaire : panneau d'observation du banc thermique, sans seuil marqué. */
+.thermo-observation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;text-align:left;margin:0 auto 12px;max-width:600px}
+.thermo-module{background:#132b49;color:#f5f8ff;border:1px solid #536f99;border-radius:12px;padding:16px;min-width:0}
+.thermo-module strong{display:block;color:#b8d5fa;font-size:.88rem;margin-bottom:8px;letter-spacing:.02em}
+.thermo-module p{margin:0;font-size:clamp(1rem,3.8vw,1.2rem);line-height:1.4}
+.thermo-module .tval{font-size:clamp(1.7rem,6vw,2.4rem);color:#e6f4ff}
+.thermo-module .led{margin:0 8px 0 0}
+.thermo-module #simEtat{display:inline}
+.thermo-curseur{max-width:560px;margin:0 auto}
+.thermo-curseur input[type=range]{width:100%;min-height:44px;margin:0}
+.thermo-bornes{display:flex;justify-content:space-between;color:#c9dcf5;font-size:.9rem}
+@media(max-width:520px){.thermo-module{padding:10px}.thermo-observation{gap:6px}.thermo-module .led{width:26px;height:26px;display:block;margin:0 0 8px}}
+@media print{.thermo-module{background:white!important;color:#111827!important}.thermo-module strong,.thermo-module .tval,.thermo-bornes{color:#111827!important}}
+
 </style>
 <style id="roles-css">
 /* Bloc « rôles » — posé par poser_roles.py. Ne pas éditer à la main. */
@@ -3975,9 +3990,14 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <div class="exo">
 <p><strong>Consigne&nbsp;:</strong><br>① AVANT toute définition, fais varier la température de la salle avec le curseur.<br>② Observe la <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr> d'alerte.<br>③ Franchis le seuil dans les deux sens (monter PUIS redescendre).</p>
 <div class="simu">
-<p>Température de la salle&nbsp;: <span class="tval" id="tval">24&nbsp;°C</span></p>
+<div class="thermo-observation">
+<div class="thermo-module"><strong>Température de la salle</strong><p><span class="tval" id="tval">24&nbsp;°C</span></p></div>
+<div class="thermo-module"><strong>Voyant d’alerte</strong><p><span class="led" id="simLed" role="img" aria-label="LED d'alerte"></span><span id="simEtat" style="font-weight:600">éteinte</span></p></div>
+</div>
+<div class="thermo-curseur">
 <input type="range" id="simT" min="15" max="40" value="24" step="1" aria-label="Température simulée de la salle en degrés Celsius">
-<p style="margin:10px 0 4px">LED d'alerte&nbsp;: <span class="led" id="simLed" role="img" aria-label="LED d'alerte"></span> <span id="simEtat" style="font-weight:600">éteinte</span></p>
+<div class="thermo-bornes" aria-hidden="true"><span>15 °C</span><span>40 °C</span></div>
+</div>
 <p style="font-size:.82em;color:var(--sub)">Le seuil est caché quelque part entre 25 et 30&nbsp;°C… à toi de le trouver en manipulant.</p>
 </div>
 <fieldset class="qcm-groupe" id="a0q1">

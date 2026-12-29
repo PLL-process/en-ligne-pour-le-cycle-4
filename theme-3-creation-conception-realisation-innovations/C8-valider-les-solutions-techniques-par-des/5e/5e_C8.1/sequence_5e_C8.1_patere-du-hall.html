@@ -3329,8 +3329,11 @@ avant de casser quoi que ce soit.</p>
   <h4 aria-level="3">🖥️ Le simulateur fourni par le service technique</h4>
   <p style="font-size:.9em;color:var(--sub);margin:0 0 10px">
     Il calcule la contrainte de flexion dans le bras du crochet, et la compare à la
-    <b>limite élastique</b> du matériau — la valeur au-delà de laquelle le crochet
-    reste tordu même une fois le sac enlevé. <br>Tu ne le programmes pas : tu l'utilises.
+    <b>limite élastique</b> tabulée du matériau — au-delà, le modèle élastique ne permet plus
+    de prévoir l'état réel du crochet. Une déformation permanente ou une rupture peut alors se produire.
+    La contrainte calculée hors de ce domaine est une extrapolation, pas une mesure.
+    La résistance à la rupture tabulée caractérise le matériau ; elle ne permet pas de prédire la rupture de la pièce complète.
+    La forme du crochet est schématique ; la jauge s'arrête à la limite élastique. <br>Tu ne le programmes pas : tu l'utilises.
   </p>
   <figure class="situation-photo" style="max-width:460px;margin:12px auto">
     <img src="Images/patere_reference_geometrie.jpg" width="1440" height="1000" loading="lazy"
@@ -3342,8 +3345,9 @@ avant de casser quoi que ce soit.</p>
   <title id="svgT">Le crochet du hall vu de côté, et la contrainte dans son bras</title>
   <desc id="svgD">Un mur vertical à gauche. Un bras horizontal de 60 mm part du mur ;
   une charge est suspendue à son extrémité. La couleur du bras montre la contrainte de
-  flexion : elle est maximale contre le mur, nulle au bout. Un texte donne la valeur en
-  mégapascals et indique si le crochet reste élastique ou plie pour toujours.</desc>
+  flexion selon le modèle élastique : elle est maximale contre le mur, nulle au bout.
+  Le texte compare la contrainte calculée aux valeurs tabulées. La forme du crochet reste schématique ;
+  aucune déformation permanente ni rupture réelle n'est calculée.</desc>
   <defs>
     <linearGradient id="gradC" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ff7b88" id="g0"/>
@@ -3384,10 +3388,12 @@ avant de casser quoi que ce soit.</p>
         <button class="btn" id="ajouter">＋ Reporter dans le tableau</button>
         <p id="releveMessage" class="lecture" role="status" aria-live="polite"></p>
       </div>
-      <p class="lecture">contrainte : <b id="lSigma">—</b> · limite élastique : <b id="lLim">—</b></p>
+      <p class="lecture">contrainte calculée : <b id="lSigma">—</b> · limite élastique tabulée : <b id="lLim">—</b></p>
+      <p class="lecture">résistance à la rupture tabulée : <b id="lRupture">—</b></p>
       <p class="lecture">coefficient de sécurité : <b id="lCoef">—</b> (exigé : 3)</p>
       <div class="jauge" aria-hidden="true"><span id="jSigma"></span><i id="jSeuil" style="left:0"></i></div>
       <p id="lVerdict" style="margin:8px 0 0">—</p>
+      <p id="lEtatModele" role="status" aria-live="polite" style="font-size:.92em;line-height:1.55;color:var(--sub);margin:8px 0 0">Calcule un essai pour connaître le domaine du modèle.</p>
     </div>
   </div>
 
@@ -3565,7 +3571,7 @@ avant de casser quoi que ce soit.</p>
 </ol>
 <p class="demo-temps">Conclusion <span>le résultat</span></p>
 <p class="demo-res">Quatre matériaux retenus. Le bois, à 2,1, est écarté.</p>
-<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> le bois plie pour toujours vers 12 × 2,1 ≈&nbsp;25&nbsp;kg. Deux sacs trempés font déjà 24&nbsp;kg&nbsp;: la marge est vraiment trop petite.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> le bois atteint sa limite élastique tabulée vers 12 × 2,1 ≈&nbsp;25&nbsp;kg. Le modèle ne prédit pas la forme après cette limite. Deux sacs trempés font déjà 24&nbsp;kg&nbsp;: la marge est vraiment trop petite.</p>
 </section>
 <!-- demonstration-394 « demo-coefficients » : fin --><div>
       <p>La contrainte de service est la même pour tous :
@@ -3658,14 +3664,14 @@ avant de casser quoi que ce soit.</p>
 <section class="demo dm-questions" id="reponses-a3q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
 <li><p>1. D'après le banc, le bois aurait-il été retenu&nbsp;?</p><p>✅ <b>oui, son coefficient sur la rupture vaut 3,4</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 41 ÷ 12 =&nbsp;3,4. Le bois porte plus de trois fois le sac avant de casser&nbsp;: le banc l'accepte.</p></li>
-<li><p>2. Pourquoi les deux instruments ne concluent-ils pas pareil sur le bois&nbsp;?</p><p>✅ <b>ils ne mesurent pas la même chose&nbsp;: le banc mesure la rupture, la simulation la déformation permanente</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'un demande «&nbsp;quand est-ce que ça casse&nbsp;?&nbsp;», l'autre «&nbsp;quand est-ce que ça reste tordu&nbsp;?&nbsp;». Une pièce se tord souvent avant de casser.</p></li>
+<li><p>2. Pourquoi les deux instruments ne concluent-ils pas pareil sur le bois&nbsp;?</p><p>✅ <b>ils ne mesurent pas la même chose&nbsp;: le banc mesure la rupture, la simulation la déformation permanente</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le banc observe la rupture. La simulation repère le seuil de la limite élastique, au-delà duquel une déformation permanente est possible ; elle ne calcule pas la forme réelle après ce seuil.</p></li>
 <li><p>3. Au banc, le PVC (53&nbsp;kg) a battu le PLA (51&nbsp;kg). Que dit la simulation de ces deux-là&nbsp;?</p><p>✅ <b>leur limite élastique est la même (45 mégapascals)&nbsp;: le classement du banc ne prouve rien entre eux</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 53 et 51&nbsp;kg, c'est presque pareil. Et leur limite élastique est la même&nbsp;: l'écart du banc peut venir du hasard de l'essai.</p></li>
 </ul></section>
 <!-- questions-394 « a3q1 » : fin --><div>
       <p>Les deux instruments sont justes. Ils répondent à deux questions différentes :</p>
       <ul>
         <li>le <b>banc</b> répond à « <i>quand est-ce que ça casse ?</i> » ;</li>
-        <li>la <b>simulation</b> répond à « <i>quand est-ce que ça reste tordu ?</i> ».</li>
+        <li>la <b>simulation</b> répond à « <i>quand est-ce que la limite élastique tabulée est atteinte ?</i> », sans calculer la forme réelle ni la rupture.</li>
       </ul>
       <p>Pour le bois, la première réponse est 41 kg
       (coefficient 3,4, donc « retenu ») et la seconde
@@ -3984,6 +3990,23 @@ function courant(){ return MAT.filter(m => m.nom === $("mat").value)[0]; }
  *  de la charge et de la forme du bras. C'est le piège n°1 de la séquence. */
 function contrainte(kg){ return kg * GEO.g * GEO.L / GEO.module; }
 
+/** Compare des seuils tabulés ; ne calcule ni forme déformée, ni plasticité,
+ *  ni rupture de la pièce. Au-delà de la limite, la contrainte n'est qu'une
+ *  extrapolation de la formule de flexion élastique. */
+function domaineModele(m, s){
+  if(s > m.sigma_r) return {etat:"rupture-depassee", court:"Rupture tabulée dépassée",
+    explication:"La contrainte calculée dépasse même la résistance à la rupture tabulée du matériau. Le modèle élastique ne calcule pas la rupture de la pièce ni sa forme réelle ; cette valeur est une extrapolation."};
+  if(s === m.sigma_r) return {etat:"rupture-atteinte", court:"Rupture tabulée atteinte",
+    explication:"La contrainte calculée atteint la résistance à la rupture tabulée du matériau. Le modèle élastique ne calcule pas la rupture de la pièce ni sa forme réelle."};
+  if(s > m.sigma_e) return {etat:"hors-domaine", court:"Hors domaine élastique",
+    explication:"La limite élastique tabulée est dépassée. Une déformation permanente ou une rupture est possible ; le modèle élastique ne prévoit pas l'état réel du crochet."};
+  if(s === m.sigma_e) return {etat:"limite", court:"Limite élastique atteinte",
+    explication:"La limite élastique tabulée est atteinte. Le modèle ne calcule pas une éventuelle déformation permanente ni le retour à la forme initiale."};
+  return m.sigma_e / s >= GEO.coef
+    ? {etat:"marge", court:"Élastique, marge exigée", explication:"La contrainte calculée est sous la limite élastique, avec la marge exigée par le cahier des charges."}
+    : {etat:"sans-marge", court:"Élastique, marge insuffisante", explication:"La contrainte calculée est sous la limite élastique, mais la marge exigée n'est pas atteinte."};
+}
+
 function peindre(m, kg){
   const s = contrainte(kg), k = m.sigma_e / s;
   const part = Math.min(s / m.sigma_e, 1);
@@ -3991,13 +4014,15 @@ function peindre(m, kg){
   $("jSeuil").style.left = (100 / GEO.coef) + "%";
   $("lSigma").textContent = fr(s, 1) + " MPa";
   $("lLim").textContent = m.sigma_e + " MPa";
+  $("lRupture").textContent = m.sigma_r + " MPa";
   $("lCoef").textContent = coefficient(k);
   $("svgSigma").textContent = fr(s, 1) + " MPa";
   const ok = k >= GEO.coef;
-  $("svgEtat").textContent = s > m.sigma_e
-    ? "le crochet plie pour toujours"
-    : (ok ? "élastique, avec la marge exigée" : "élastique, mais sans la marge exigée");
-  $("svgEtat").setAttribute("fill", ok ? "#81fba1" : "#ff7b88");
+  const domaine = domaineModele(m, s);
+  $("svgEtat").textContent = domaine.court;
+  $("svgEtat").setAttribute("fill", ok ? "#81fba1" : (s < m.sigma_e ? "#ffd66b" : "#ff7b88"));
+  $("lEtatModele").setAttribute("data-etat", domaine.etat);
+  $("lEtatModele").textContent = domaine.explication;
   $("lVerdict").innerHTML = ok
     ? '<span class="verdict-ok">✔ retenu — ' + coefficient(k) + ' ≥ ' + GEO.coef + '</span>'
     : '<span class="verdict-non">✘ écarté — ' + coefficient(k) + ' &lt; ' + GEO.coef + '</span>';
@@ -4023,7 +4048,7 @@ function tableau(){
   MAT.forEach(m => {
     const r = releves[m.nom]; if(!r || r.kg === GEO.service || !Number.isFinite(r.k)) return;
     const item = document.createElement("li");
-    item.textContent = m.nom+" : "+r.kg+" kg, coefficient "+coefficient(r.k)+" ("+(r.ok?"retenu":"écarté")+").";
+    item.textContent = m.nom+" : "+r.kg+" kg, coefficient "+coefficient(r.k)+" ("+(r.ok?"retenu":"écarté")+"). "+domaineModele(m, contrainte(r.kg)).court+".";
     liste.appendChild(item);
   });
   $("relevesExploration").hidden = !liste.children.length;

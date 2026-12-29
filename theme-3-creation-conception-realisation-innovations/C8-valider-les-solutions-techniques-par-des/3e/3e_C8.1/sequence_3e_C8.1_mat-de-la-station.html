@@ -3617,7 +3617,7 @@ qu'à la question que tu lui as posée.</p>
   <p class="verif-consigne"><button type="button" class="voix-consigne" data-voix="voix/cd676a0201c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
   <ul class="verif">
     <li>
-      <div class="ligne"><input type="checkbox" id="ouv_1"><label for="ouv_1">Je sais distinguer la limite élastique et la rupture : une pièce plie avant de rompre, et plier est déjà une panne. <span class="code-verif">4e_C8.1</span></label></div>
+      <div class="ligne"><input type="checkbox" id="ouv_1"><label for="ouv_1">Je sais distinguer la limite élastique et la rupture : une pièce peut fléchir élastiquement ; une déformation permanente peut être une panne avant même la rupture. <span class="code-verif">4e_C8.1</span></label></div>
       <p class="rattrapage">→ pas encore sûr·e ? <a href="../../5e/5e_C8.1/Synthèses/synthese_eleve_5e_C8.1.html#mots">relis « Plier ou casser : quelle est la différence ? » dans la synthèse 5e_C8.1</a></p>
     </li>
     <li>
@@ -3883,7 +3883,7 @@ qu'à la question que tu lui as posée.</p>
   <desc id="mD">Un mât vertical encastré dans une dalle de toit. En tête, le boîtier de la
   station. Selon le cas de charge choisi, une flèche unique pousse la tête du mât (poussée du
   banc) ou une série de flèches réparties pousse toute sa hauteur (vent). Le mât se courbe
-  d'autant plus que la flèche calculée est grande, et un texte donne sa valeur en millimètres.</desc>
+  selon une forme élastique indicative ; le dessin est amplifié et plafonné, et un texte donne la flèche calculée du tube aluminium de référence en millimètres.</desc>
   <rect x="0" y="252" width="220" height="48" fill="#12305e"/>
   <path d="M0 252h220" stroke="#61dafb" stroke-width="2"/>
   <g id="fleches"></g>
@@ -3892,7 +3892,7 @@ qu'à la question que tu lui as posée.</p>
   <text x="110" y="288" text-anchor="middle" fill="#9bbefc" font-size="11">encastrement au pied</text>
   <text x="8" y="20" fill="#61dafb" font-size="12" id="svgFleche">flèche : —</text>
   <text x="8" y="36" fill="#ffd66b" font-size="12" id="svgMoment">moment : —</text>
-</svg></div>
+</svg><p class="meta">Forme élastique indicative du tube aluminium de référence : dessin amplifié et plafonné. La flèche chiffrée fait foi.</p></div>
     <div>
       <table class="releve" id="tab">
         <thead><tr><th>Profilé</th><th>moment</th><th>σ</th><th>k</th><th>flèche</th><th>verdict</th></tr></thead>
@@ -4109,7 +4109,7 @@ qu'à la question que tu lui as posée.</p>
 <!-- questions-394 « b3q3 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-b3q3" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
 <ul class="dm-q">
-<li><p>3. Quel profilé disparaît, et pourquoi ce choix de limite compte-t-il ici&nbsp;?</p><p>✅ <b>le Tube acier galvanisé Ø33,7 × 2,6&nbsp;: à 2,7, il lui manque la marge exigée contre la déformation permanente — et un mât tordu ne mesure plus rien</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 2,7 est sous les 3 exigés. Le mât ne casserait pas, mais il resterait tordu&nbsp;: l'anémomètre ne serait plus droit.</p></li>
+<li><p>3. Quel profilé disparaît, et pourquoi ce choix de limite compte-t-il ici&nbsp;?</p><p>✅ <b>le Tube acier galvanisé Ø33,7 × 2,6&nbsp;: à 2,7, il lui manque la marge exigée contre la déformation permanente — et un mât tordu ne mesure plus rien</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 2,7 est inférieur aux 3 exigés, mais supérieur à 1&nbsp;: la contrainte calculée reste sous la limite élastique. Le mât peut fléchir sans déformation permanente dans ce modèle. Il est écarté car la marge imposée manque.</p></li>
 </ul></section>
 <!-- questions-394 « b3q3 » : fin --><div>
       <p>Sur la <b>rupture</b>, 2 profilés passent : le Tube aluminium Ø50 × 3 et le
@@ -4117,11 +4117,9 @@ qu'à la question que tu lui as posée.</p>
       1 : le Tube acier galvanisé Ø33,7 × 2,6 tombe à
       2,7, sous le coefficient exigé de
       3.</p>
-      <p>À 150 km/h, le tube acier ne se tord pas encore&nbsp;: sa contrainte reste 2,7 fois sous sa limite élastique.
-      <br>Mais la marge exigée, 3, n'y est pas&nbsp;: un vent plus fort que prévu (au-delà de 240 km/h environ) le
-      tordrait pour de bon, bien avant de le casser. <br>Choisir la rupture, c'est ne se protéger que de la casse.
-      Le mât tordu ne serait pas par terre — il serait penché, et l'anémomètre lirait un vent qui n'existe pas.
-      <br>Pour un instrument de mesure, <b>plier est une panne complète</b>&nbsp;: c'est la limite qu'on choisit.</p>
+      <p>À 150 km/h, le tube acier peut fléchir élastiquement&nbsp;: sa contrainte vaut environ sa limite élastique divisée par 2,7. Le modèle ne prédit donc pas de déformation permanente à cette vitesse.
+      <br>Mais la marge exigée est de 3&nbsp;: à 2,7, elle n'est pas satisfaite. Un vent plus fort pourrait dépasser la limite élastique avant la rupture ; le mât pourrait alors rester déformé.
+      <br>Choisir la rupture, c'est ne se protéger que de la casse. Une déformation permanente peut compromettre la position et la mesure de l'anémomètre. <br>Pour cet instrument, la limite élastique est donc le critère retenu, en plus de la flèche admissible.</p>
     </div></details>
     <div class="retenir">Un coefficient de sécurité ne veut rien dire tant qu'on <strong data-relief="v">n'a pas</strong> dit
     par rapport à quelle limite il est calculé.</div>
@@ -4643,26 +4641,49 @@ function tient(p, h, cas, crit){
 
 function dessiner(h, cas, fMax){
   const g = $("fleches"); g.innerHTML = "";
-  const yTete = 252 - (h / 2000) * 192;
-  $("matPath").setAttribute("d",
-    "M110 252 Q" + (110 + fMax * 0.5) + " " + ((252 + yTete) / 2) + " "
-    + (110 + fMax) + " " + yTete);
+  const yPied = 252, hauteurSvg = (h / 2000) * 192, yTete = yPied - hauteurSvg;
+  // Forme élastique normalisée d'une poutre encastrée, sans modifier la flèche ni les critères calculés.
+  // t = 0 au pied, t = 1 en tête. Charge ponctuelle et charge répartie uniforme :
+  // forme P = t²(3−t)/2 ; forme q = t²(6−4t+t²)/3.
+  // Pour le vent, les poids sont les contributions à la flèche de tête (même modèle que fleche()).
+  const ref = PROFILES[0];
+  const q = pression(), w = q * ref.cd * (ref.largeur / 1000) / 1000;
+  const fb = q * CFG.cdBoitier * CFG.aireBoitier;
+  const apportVent = cas === "banc" ? 0 : w * Math.pow(h, 4) / 8;
+  const apportTete = cas === "banc" ? 1 : fb * Math.pow(h, 3) / 3;
+  const total = apportTete + apportVent;
+  const partVent = total > 0 ? apportVent / total : 0;
+  const forme = t => (1 - partVent) * t * t * (3 - t) / 2
+                   + partVent * t * t * (6 - 4 * t + t * t) / 3;
+  const pente = t => (1 - partVent) * (3 * t - 1.5 * t * t)
+                   + partVent * (12 * t - 12 * t * t + 4 * t * t * t) / 3;
+  const x = t => 110 + fMax * forme(t);
+  const y = t => yPied - hauteurSvg * t;
+  // Huit segments de Bézier cubiques (Hermite) suivent la position et la pente calculées :
+  // le premier contrôle est verticalement au-dessus du pied (pente nulle à l'encastrement).
+  let chemin = "M110 252";
+  const n = 8, dt = 1 / n;
+  for(let i = 0; i < n; i++){
+    const t0 = i * dt, t1 = (i + 1) * dt;
+    chemin += " C" + (x(t0) + fMax * pente(t0) * dt / 3) + " " + (y(t0) - hauteurSvg * dt / 3)
+      + " " + (x(t1) - fMax * pente(t1) * dt / 3) + " " + (y(t1) + hauteurSvg * dt / 3)
+      + " " + x(t1) + " " + y(t1);
+  }
+  $("matPath").setAttribute("d", chemin);
   $("boitier").setAttribute("x", 94 + fMax);
   $("boitier").setAttribute("y", yTete - 22);
-  // Chaque flèche touche le mât là où il est, courbé : sur la courbe, x = 110 + fMax × t, avec
-  // t = 0 au pied et t = 1 en tête (la courbe est une parabole dont le point de contrôle est à mi-hauteur).
-  // En tête, la flèche s'arrête au bord du boîtier, sinon il cache sa pointe.
-  const fl = (y, l) => {
-    const t = (252 - y) / (252 - yTete);
-    const x = y <= yTete + 2 ? 92 + fMax : 104 + fMax * t;
-    return '<path d="M' + (x - 44 - l).toFixed(1) + ' ' + y + ' L' + x.toFixed(1) + ' ' + y
+  // Flèches : la pointe suit le bord gauche du mât courbé ; en tête, le bord du boîtier.
+  const fl = (yy, l) => {
+    const t = hauteurSvg > 0 ? (yPied - yy) / hauteurSvg : 0;
+    const xx = yy <= yTete + 2 ? 92 + fMax : x(t) - 6;
+    return '<path d="M' + (xx - 44 - l).toFixed(1) + ' ' + yy + ' L' + xx.toFixed(1) + ' ' + yy
       + ' l-7 -4 m7 4 l-7 4" stroke="#ffd66b" stroke-width="2" fill="none"/>';
   };
   if(cas === "banc"){ g.innerHTML = fl(yTete, 34); }
   else {
-    let s = "";
-    for(let y = yTete; y <= 250; y += 26) s += fl(y, 22);
-    g.innerHTML = s;
+    let fleches = "";
+    for(let yy = yTete; yy <= 250; yy += 26) fleches += fl(yy, 22);
+    g.innerHTML = fleches;
   }
 }
 

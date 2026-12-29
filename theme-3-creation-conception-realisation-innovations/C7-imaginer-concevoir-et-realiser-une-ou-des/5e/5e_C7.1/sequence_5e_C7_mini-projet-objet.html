@@ -287,6 +287,19 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
     a,a:visited{color:#00309e!important}
     a.btn,a.button,a.bouton{color:#00309e!important;background:#fff!important;border:1px solid #00309e!important}
   }
+
+/* Visuel secondaire : état du casier, synchronisé avec le voyant existant. */
+.hall-visual{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:12px;padding:12px;border:1px solid #536f99;border-radius:12px;background:#132b49;color:#f5f8ff;text-align:left}
+.hall-visual svg{display:block;width:100%;height:auto;max-height:230px}
+.hall-visual .hall-sac{opacity:0}
+.simu:has(#simLed.rouge) .hall-sac{opacity:1}
+@supports not selector(:has(*)){.hall-visual svg{display:none}.hall-visual{grid-template-columns:1fr}}
+.hall-visual .hall-etat{font-size:clamp(1rem,3vw,1.35rem);line-height:1.55}
+.hall-visual .hall-etat p{margin:0 0 6px}
+.hall-visual .led{margin-right:5px}
+@media(max-width:520px){.hall-visual{grid-template-columns:1fr;text-align:center}.hall-visual svg{max-height:180px}}
+@media print{.hall-visual{background:white!important;color:#111827!important}.hall-visual .hall-etat{color:#111827!important}}
+
 </style>
 <!-- fiche-papier v1 : début — la séquence imprimée en fiche d'élève ; source unique : _outils/impression_papier/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
@@ -3416,7 +3429,22 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <section class="outil-commun" id="outilSimu" aria-label="Le simulateur de place">
 <div class="simu">
 <p><button class="btn" id="simBtn" type="button">🎒 Poser / enlever le sac</button></p>
-<p style="margin:10px 0 4px">Place&nbsp;: <b id="simPlace">libre</b> &nbsp;·&nbsp; <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr>&nbsp;: <span class="led verte" id="simLed" aria-hidden="true"></span> <b id="simCouleur">verte</b></p>
+<div class="hall-visual">
+<svg viewBox="0 0 320 210" role="presentation" aria-hidden="true" focusable="false" data-loupe="non">
+  <rect x="17" y="15" width="286" height="180" rx="14" fill="#243f5e" stroke="#90abc5" stroke-width="2"/>
+  <rect x="37" y="35" width="246" height="140" rx="5" fill="#101c2c" stroke="#b0c6d6" stroke-width="3"/>
+  <path d="M37 35h246l-20 20H57z" fill="#45617b"/>
+  <path d="M37 175h246l-20-20H57z" fill="#566d81"/>
+  <path d="M37 35l20 20v100l-20 20zM283 35l-20 20v100l20 20z" fill="#314b64"/>
+  <g class="hall-sac">
+    <path d="M138 90q1-22 22-22t22 22" fill="none" stroke="#8bd0f1" stroke-width="7" stroke-linecap="round"/>
+    <rect x="109" y="92" width="102" height="70" rx="16" fill="#30779d" stroke="#bce3f3" stroke-width="2"/>
+    <rect x="121" y="126" width="78" height="30" rx="9" fill="#1e5273" stroke="#82bad4" stroke-width="2"/>
+    <path d="M131 134h58" stroke="#bce3f3" stroke-width="2"/>
+  </g>
+</svg>
+<div class="hall-etat"><p>Place&nbsp;: <b id="simPlace">libre</b></p><p><abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr>&nbsp;: <span class="led verte" id="simLed" aria-hidden="true"></span> <b id="simCouleur">verte</b></p></div>
+</div>
 <p style="font-size:.82em;color:var(--sub)">Fais au moins deux allers-retours (poser PUIS enlever, deux fois).</p>
 </div>
 </section>

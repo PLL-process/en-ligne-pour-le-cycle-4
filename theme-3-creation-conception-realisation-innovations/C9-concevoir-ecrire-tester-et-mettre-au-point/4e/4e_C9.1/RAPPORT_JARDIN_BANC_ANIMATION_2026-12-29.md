@@ -1,0 +1,9 @@
+# 4e C9.1 — preuve d'observation et compteur de bascules
+
+Base : `52e71818a25e693c080213c354521ca714ea0a18`. URL : https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-3-creation-conception-realisation-innovations/C9-concevoir-ecrire-tester-et-mettre-au-point/4e/4e_C9.1/sequence_4e_C9_jardin-programme.html
+
+Avant : à 23 h, deux mesures 25 % puis 55 % déclenchaient `vuSec` + `vuHumide` et donnaient une fausse preuve « observé la pompe », alors que la pompe restait OFF. Après : seuls les changements d'humidité valides entre 0 et 100 % avec un seuil et dans la plage 6–10 h alimentent la preuve ; ON et OFF doivent être observés dans ce même régime. 25 % puis 55 % à 8 h valide, et la preuve d'arrêt hors plage reste indépendante. Changement de mode/heure, RAZ, ancienne case enregistrée ou injection 250 % ne valident pas la variation. L'affichage au démarrage ne compte plus comme une bascule.
+
+Avant : quatre bascules cumulées suffisaient pour annoncer un rythme impliquant l'usure du relais et affirmer que l'eau n'atteint jamais les racines, sans chronométrage. Après : compteur clairement cumulatif et conseil de comparer des essais de même durée ; la fatigue est un risque, pas un effet certain d'un nombre seul. Le chronogramme et l'atelier des mesures temporelles existants restent inchangés.
+
+Preuves : `preuves.txt` reproduit le défaut avant et le résultat après, 21 assertions sur fonctions réellement extraites du code avant/après, avec DOM minimal ; script modifié contrôlé par `node --check`. 33/34 scripts byte-for-byte identiques, unique script du banc corrigé, images, films, voix, sources, iframes à l'identique. Aucun rendu Chromium : binaire absent dans le cloud. Aucun test de tablette/PC réel, aucune modification GitHub. Vérifier visuellement avant publication et préserver les activités déjà validées ; pour la prochaine validation du banc, une ancienne preuve issue des simples seuils est à refaire.
