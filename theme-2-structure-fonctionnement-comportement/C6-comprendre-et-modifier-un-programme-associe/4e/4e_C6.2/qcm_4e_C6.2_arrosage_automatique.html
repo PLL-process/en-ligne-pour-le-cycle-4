@@ -268,6 +268,13 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b10-qcm-accessibilite">
+#qOptions .option{min-height:44px;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;flex-wrap:wrap}
+#qOptions .option>span:nth-child(2){min-width:0;flex:1 1 12rem;overflow-wrap:anywhere}
+#qOptions .option:focus-visible{outline:3px solid #61dafb;outline-offset:3px}
+#qOptions .b10-option-etat{display:inline-block;margin-left:auto;padding:2px 6px;border:1px solid currentColor;border-radius:6px;color:inherit;font-weight:700;font-size:.81em;line-height:1.35}
+@media (max-width:480px){#qOptions .option{padding:10px;gap:7px}#qOptions .option>span:nth-child(2){flex:1 1 9rem}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -504,18 +511,18 @@ const QUESTIONS = [
  ret:"Analogique = varie sans crans. Numérique = compte par crans."},
 {c:"C4.5",n:"Les bornes de la mesure brute",q:"Dans l’échelle de l’activité 2, la carte convertit le signal du capteur en un entier de 0 à 1023. Que représente 0 ?",
  o:["un seuil que l'on a réglé à zéro","un sol entièrement saturé d'eau","un capteur débranché de la carte","un sol complètement sec, sans eau"],r:3,
- expl:"L'échelle est donnée par le document 1 de l'activité 2 : 0 = sol complètement sec, 1023 = sol saturé. Lire l'échelle AVANT de calculer, c'est la moitié du travail.",
+ expl:"Dans l’échelle fournie par le document de l’activité, 0 représente le sol sec et 1023 le sol saturé. Ce sens n’est pas garanti pour tous les capteurs : il dépend du montage, de la calibration et du traitement.",
  ex:"Une valeur qui reste à 0 en terre humide est un indice à vérifier : branchement, étalonnage ou état du capteur. Ce n'est pas à elle seule une preuve de panne.",
  err:"Deviner le sens de l'échelle au lieu de le lire dans le document.",
  d:["Le seuil est une valeur du PROGRAMME, pas une lecture du capteur.","1023 est la borne haute : c'est elle qui correspond au sol saturé.","Un capteur débranché ne donne pas une mesure valide : il donne une valeur qui ne veut rien dire.",""],
- ret:"0 = sec, 1023 = saturé. On lit l'échelle avant de calculer."},
+ ret:"Dans l’échelle de l’activité 2 : 0 = sec, 1023 = saturé. Pour un autre capteur, lire et vérifier son étalonnage."},
 {c:"C4.5",n:"De la mesure brute au pourcentage",q:"La carte lit le nombre 512 sur le capteur d'humidité, dans une échelle de 0 à 1023. Le programme affiche environ…",
  o:["50 %","5 %","512 %","1023 %"],r:0,
- expl:"512 est à peu près la moitié de 1023 : la moitié de l'échelle, donc environ 50 %. Convertir, ici, c'est ramener une échelle inconnue de l'élève à une échelle qu'il connaît.",
+ expl:"Avec la conversion linéaire prévue dans l’activité, 512 ÷ 1023 × 100 ≈ 50 %. C’est un indice sur l’échelle choisie, pas nécessairement une mesure directe de quantité d’eau dans le sol.",
  ex:"C'est exactement le calcul de l'activité 2 : valeur ÷ 1023 × 100.",
  err:"Recopier le nombre brut en croyant que c'est déjà un pourcentage.",
- d:["","5 %, ce serait une valeur brute d'environ 51, pas 512.","512 % n'a aucun sens : un pourcentage d'humidité ne dépasse pas 100.","1023 % encore moins : c'est la borne de l'échelle brute, pas un pourcentage."],
- ret:"Mesure brute ≠ donnée utile. On convertit pour comparer à ce qu'on connaît."},
+ d:["", "Compare 512 à la moitié de 1023 avant de convertir.", "512 est la lecture brute : retrouve l’échelle avant de lui attribuer une unité.", "1023 marque la borne haute brute : ne recopie pas ce nombre en pourcentage."],
+ ret:"Pour cette échelle, indice (%) = valeur brute ÷ 1023 × 100. La conversion dépend du capteur et de l’étalonnage."},
 {c:"C4.5",n:"Garder la trace des mesures",q:"Pour suivre l'humidité sur plusieurs jours, on enregistre les mesures dans…",
  o:["la mémoire interne du tuyau d'arrosage","un dessin fait à la main sur le cahier","un fichier de données lisible par un tableur","une note écrite et collée sur le pot"],r:2,
  expl:"Une donnée qu'on veut relire, trier et tracer doit être RANGÉE : une ligne par mesure, une colonne par information, et un horodatage pour savoir quand.",
@@ -626,7 +633,7 @@ const QUESTIONS = [
  ex:"C'est pourquoi un prototype réel se vérifie aussi avec sa carte, son relais et sa pompe.",
  err:"Croire qu'un programme qui tourne à l'écran prouve que le montage physique fonctionne.",
  d:["","Aucune pompe n'est reliée à l'éditeur : rien ne bouge dans le jardin.","L'éditeur n'envoie rien à personne ; c'est toi qui rends ton travail.","L'éditeur exécute réellement : c'est même tout son intérêt ici."],
- ret:"Une exécution simulée prouve la logique. Elle ne prouve pas le montage."},
+ ret:"Une exécution simulée montre le résultat du code dans le cas testé. Elle ne valide ni tous les cas, ni le montage physique."},
 {c:"C6.2",n:"Lire l'ordre des instructions",q:"Dans ce programme, pourquoi la ligne « humidite = lire_capteur_pourcent(A0) » vient-elle AVANT le if ?",
  img:{src:"Images/doc_programme_arrosage.svg",alt:"Le programme Python de l'arrosage, ligne par ligne : seuil = 30 / while True: / humidite = lire_capteur_pourcent(A0) / if humidite < seuil: / demarrer_pompe() / else: / arreter_pompe() / attendre(1). Le document ne dit pas ce que fait la pompe pour une mesure donnée."},
  o:["Parce que le capteur est câblé avant le relais dans le boîtier","Parce qu'on ne peut pas comparer une valeur pas encore lue","Parce que les instructions se rangent par ordre alphabétique","Parce que la comparaison s'exécute plus lentement que la lecture"],r:1,
@@ -943,8 +950,14 @@ function rendreQuestion(){
       if(k===etat.reponses[i]&&k!==Q.r) b.classList.add("mauvaise");
     } else {
       if((choixTemp!==null?choixTemp:etat.reponses[i])===k) b.classList.add("choisie");
-      b.addEventListener("click",()=>{ choixTemp=k; rendreQuestion(); });
+      b.addEventListener("click",()=>{ choixTemp=k; const avaitFocus=document.activeElement===b; rendreQuestion(); if(avaitFocus && zone.children[k]) zone.children[k].focus({preventScroll:true}); });
     }
+    const choisi=(etat.validees[i]?etat.reponses[i]:(choixTemp!==null?choixTemp:etat.reponses[i]))===k;
+    b.setAttribute("aria-pressed",String(choisi));
+    const lib=lettres[k]+". "+b.lastElementChild.textContent;
+    const marque=b.classList.contains("bonne")?"Bonne réponse":b.classList.contains("mauvaise")?"Ta réponse : incorrecte":choisi?"Choisie":"";
+    b.setAttribute("aria-label",lib+(marque?" — "+marque:""));
+    if(marque){const chip=document.createElement("span");chip.className="b10-option-etat";chip.setAttribute("aria-hidden","true");chip.textContent=marque;b.appendChild(chip);}
     zone.appendChild(b);
   });
   $("btnValider").disabled=etat.validees[i];

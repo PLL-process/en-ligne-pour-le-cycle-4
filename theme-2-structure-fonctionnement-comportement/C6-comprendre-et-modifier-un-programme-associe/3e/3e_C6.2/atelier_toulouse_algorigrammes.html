@@ -1729,7 +1729,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
    <div><div class="row presets" id="presets" aria-label="Cas d’essai"></div><div class="field-grid" id="fields" role="group" aria-label="Entrées du système"></div>
    <label class="small row" for="acc"><input type="checkbox" id="acc"> Temps accéléré ×60 (attentes uniquement)</label>
    <div class="row twin-actions"><button type="button" class="primary" id="play">Jouer</button><button type="button" id="step">Pas suivant</button><button type="button" id="reset">Nouvel essai</button></div></div>
-   <div><p class="status" id="status" role="status">Choisis les éléments à compléter avant de lancer un essai.</p><details><summary>Journal des instructions</summary><ol id="log" class="log"></ol></details></div>
+   <div><p class="status" id="status" role="status">Choisis les éléments à compléter avant de lancer un essai.</p><details open><summary>Journal des instructions et des entrées au moment du pas</summary><div role="region" aria-label="Journal des pas joués, défilable" tabindex="0" style="max-height:16rem;overflow:auto"><ol id="log" class="log"></ol></div></details></div>
   </section>
  </div>
  <div class="row checks"><button id="check" type="button">Vérifier ma construction</button><button id="clear" type="button">Repartir d’une fiche vierge</button><button id="print" type="button">Imprimer une fiche vierge</button></div>
@@ -2324,7 +2324,8 @@ function stepNow(manual=false){
  if(!chosen()[sim.here]){halt();active=sim.here;redraw();setStatus('Pause au '+(mode==='graph'?'':'bloc ')+nomBloc(sim.here)+' : complète cette case pour poursuivre ton essai.');return false;}
  last=sim.step(env);if(!last)return false;
  active=last.id;const msg=nomBloc(last.id)+' · '+last.label+(last.branch!==null?' → '+(last.branch?'Oui':'Non'):'')+(manual&&last.kind==='wait'?' · délai simulé en un pas':'');
- log.push(msg);if(log.length>32)log.shift();by('log').innerHTML=log.map(t=>'<li>'+esc(t)+'</li>').join('');
+ const entree=current.fields.map(f=>f.label+" : "+(typeof env[f.key]==="boolean"?(env[f.key]?"oui":"non"):String(f.options?.find(o=>String(o.value)===String(env[f.key]))?.label??env[f.key]))).join(" · ");
+ log.push(msg+(entree?" — entrées : "+entree:""));if(log.length>32)log.shift();by('log').innerHTML=log.map(t=>'<li>'+esc(t)+'</li>').join('');
  redraw();scene();setStatus(msg+(sim.done?' · '+sim.reason:''));if(sim.done){halt();return false;}return true;
 }
 function cycle(){

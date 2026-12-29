@@ -268,6 +268,13 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b10-qcm-accessibilite">
+#qOptions .option{min-height:44px;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;flex-wrap:wrap}
+#qOptions .option>span:nth-child(2){min-width:0;flex:1 1 12rem;overflow-wrap:anywhere}
+#qOptions .option:focus-visible{outline:3px solid #61dafb;outline-offset:3px}
+#qOptions .b10-option-etat{display:inline-block;margin-left:auto;padding:2px 6px;border:1px solid currentColor;border-radius:6px;color:inherit;font-weight:700;font-size:.81em;line-height:1.35}
+@media (max-width:480px){#qOptions .option{padding:10px;gap:7px}#qOptions .option>span:nth-child(2){flex:1 1 9rem}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -620,11 +627,11 @@ const QUESTIONS = [
  ret:"Descripteur = nom de colonne court, clair, sans espace, avec l'unité si besoin."},
 {c:"C4.6",n:"Ligne = objet",q:"Dans la table du parc, que représente UNE LIGNE ?",
  o:["Tous les lampadaires à la fois","Une seule donnée du parc","La mairie qui gère le parc","UN lampadaire et toutes ses données"],r:3,
- expl:"Chaque ligne décrit UN objet complet ; chaque colonne (descripteur) une caractéristique. Ce rangement permet de trier, chercher et comparer.",
- ex:"« L4 · portail vélos · 91 · OK · 2025 » = tout ce qu'on sait de L4.",
+ expl:"Dans cette table du parc, une ligne décrit un lampadaire pour les caractéristiques enregistrées. Une colonne représente une caractéristique. Dans un autre tableau, une ligne pourrait représenter une mesure datée plutôt qu’un objet.",
+ ex:"« L4 · portail vélos · 91 · OK · 2025 » : les cinq caractéristiques renseignées pour L4, pas tout ce qui pourrait être connu sur ce lampadaire.",
  err:"Confondre lignes (objets) et colonnes (caractéristiques).",
- d:["Chaque lampadaire a SA ligne.","Une ligne contient PLUSIEURS données (une par colonne).","La mairie lit la table, elle n'y figure pas.",""],
- ret:"Une ligne = un objet complet · une colonne = une caractéristique (descripteur)."},
+ d:["Regarde l’identifiant au début de chaque ligne : combien de lampadaires distincts y sont décrits ?", "Compare les informations réparties dans plusieurs colonnes d’une même ligne.", "La mairie utilise les données ; regarde ce que désigne l’identifiant de la ligne.", ""],
+ ret:"Dans la table du parc : 1 ligne = 1 lampadaire, 1 colonne = 1 caractéristique. Dans une autre table, lire ce que représente chaque ligne."},
 {c:"C4.6",n:"Lire pour agir",q:"Dans la table de données du parc (une ligne par lampadaire), le lampadaire L3 affiche batterie_pct = 12 et le lampadaire L5 affiche « LED en panne ». Lequel dépanner en PRIORITÉ, et pourquoi ?",
  o:["L3 : sa batterie n'est qu'à 12 %","Les deux en même temps, à pied","L5 : il n'éclaire plus du tout","Aucun des deux n'est urgent"],r:2,
  expl:"Lire une table, c'est comprendre ce que les données SIGNIFIENT : une LED morte = fonction perdue (urgent) ; une batterie faible = fonction dégradée (à surveiller).",
@@ -671,11 +678,11 @@ const QUESTIONS = [
  ret:"Filaire (câble) et sans fil (Wi-Fi via la borne) = deux accès au MÊME réseau local."},
 {c:"C4.7",n:"Le serveur",q:"À quoi sert le SERVEUR-COLLEGE ?",
  o:["À stocker les dossiers des classes","À distribuer le courant électrique","À bloquer le réseau du collège","À remplacer le professeur en classe"],r:0,
- expl:"Le serveur est un ordinateur toujours allumé qui rend service aux autres : il stocke les fichiers partagés, que chaque terminal peut ouvrir depuis n'importe où dans le collège.",
+ expl:"Dans le réseau étudié, le serveur du collège fournit notamment un service de stockage partagé. Les utilisateurs autorisés y accèdent depuis un terminal connecté, selon les permissions.",
  ex:"Ton exposé enregistré depuis la salle techno se rouvre au CDI : il est sur le serveur.",
  err:"Croire que les fichiers « sont dans le câble » ou dans chaque machine.",
  d:["","L'énergie ne passe pas par lui.","Il fait tout l'inverse : il rend le réseau utile !","Personne ne remplace le professeur 😉"],
- ret:"Serveur = ordinateur qui stocke et partage pour tous les terminaux du réseau."},
+ ret:"Le serveur du collège fournit un service de stockage partagé aux utilisateurs autorisés. Un serveur peut fournir d’autres services."},
 /* ═══ C4.8 — identifier les terminaux (4 q) ═══ */
 {c:"C4.8",n:"Pourquoi identifier",q:"Pourquoi chaque terminal doit-il avoir une ADRESSE UNIQUE sur le réseau ?",
  o:["Pour faire joli dans les réglages","Parce que les machines aiment les nombres","Pour livrer les messages au bon appareil","Ce n'est pas nécessaire sur un réseau"],r:2,
@@ -1004,8 +1011,14 @@ function rendreQuestion(){
       if(k===etat.reponses[i]&&k!==Q.r) b.classList.add("mauvaise");
     } else {
       if((choixTemp!==null?choixTemp:etat.reponses[i])===k) b.classList.add("choisie");
-      b.addEventListener("click",()=>{ choixTemp=k; rendreQuestion(); });
+      b.addEventListener("click",()=>{ choixTemp=k; const avaitFocus=document.activeElement===b; rendreQuestion(); if(avaitFocus && zone.children[k]) zone.children[k].focus({preventScroll:true}); });
     }
+    const choisi=(etat.validees[i]?etat.reponses[i]:(choixTemp!==null?choixTemp:etat.reponses[i]))===k;
+    b.setAttribute("aria-pressed",String(choisi));
+    const lib=lettres[k]+". "+b.lastElementChild.textContent;
+    const marque=b.classList.contains("bonne")?"Bonne réponse":b.classList.contains("mauvaise")?"Ta réponse : incorrecte":choisi?"Choisie":"";
+    b.setAttribute("aria-label",lib+(marque?" — "+marque:""));
+    if(marque){const chip=document.createElement("span");chip.className="b10-option-etat";chip.setAttribute("aria-hidden","true");chip.textContent=marque;b.appendChild(chip);}
     zone.appendChild(b);
   });
   $("btnValider").disabled=etat.validees[i];

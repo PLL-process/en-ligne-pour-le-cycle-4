@@ -268,6 +268,13 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b10-qcm-accessibilite">
+#qOptions .option{min-height:44px;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;flex-wrap:wrap}
+#qOptions .option>span:nth-child(2){min-width:0;flex:1 1 12rem;overflow-wrap:anywhere}
+#qOptions .option:focus-visible{outline:3px solid #61dafb;outline-offset:3px}
+#qOptions .b10-option-etat{display:inline-block;margin-left:auto;padding:2px 6px;border:1px solid currentColor;border-radius:6px;color:inherit;font-weight:700;font-size:.81em;line-height:1.35}
+@media (max-width:480px){#qOptions .option{padding:10px;gap:7px}#qOptions .option>span:nth-child(2){flex:1 1 9rem}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -564,11 +571,11 @@ const QUESTIONS = [
 {c:"C4.8",n:"Des temps qui varient",q:"Nos pings réels affichent « time<1ms » à « time=17ms » d'un essai à l'autre. Qu'en conclut un dépanneur ?",
  img:{src:"Images/pt_ping_serveur_imprimante_packet_tracer.png",alt:"Le terminal de PC-Prof : ping 192.168.20.100, quatre réponses en moins d'1 ms, 0 % de perte ; puis ping 192.168.20.30, quatre réponses en 1 ms, moins d'1 ms, 17 ms et moins d'1 ms, 0 % de perte",credit:"capture de Cisco Packet Tracer 8.2, interface © Cisco Systems, Inc."},
  o:["que le réseau est en panne : les temps diffèrent","que ces variations sont normales","que l'imprimante triche sur ses réponses","qu'il faut changer le commutateur"],r:1,
- expl:"Sur un réseau local sain, les temps d'aller-retour varient de quelques millisecondes d'un essai à l'autre : c'est du bruit normal, pas un symptôme.",
+ expl:"Dans cette série d’essais, les réponses ont des temps différents et aucune perte observée. La variation seule ne démontre pas une panne. On compare aux besoins, à une référence, aux pertes et à la répétition de l’anomalie, sans seuil universel de 20 ms.",
  ex:"Nos mesures : serveur en moins d'1 ms, imprimante de moins d'1 ms à 17 ms (moyenne 4 ms) — deux appareils joignables, 0% de perte.",
- err:"Chercher une panne dans chaque milliseconde : le dépanneur regarde la PERTE (loss) avant les temps.",
- d:["Des temps différents ne sont pas une panne : la perte à 0% dit que tout va bien.","","Les appareils ne « trichent » pas : ils répondent plus ou moins vite.","Aucune règle ne condamne un réseau à 17 ms."],
- ret:"Réseau local sain : temps de 0 à ~20 ms, perte 0%. La PERTE est le vrai signal d'alerte."},
+ err:"Déduire une panne d’un temps isolé, ou une bonne santé générale d’une seule série sans perte.",
+ d:["Compare cette série à une référence et aux pertes : un temps différent ne suffit pas pour conclure.", "", "Un temps de réponse peut varier sans fraude.", "Un remplacement demande une hypothèse confirmée ; 17 ms seul ne la confirme pas."],
+ ret:"Dans ces essais, les temps varient et la perte observée est nulle. Ce constat ne fixe pas une norme de temps universelle ni une preuve de bonne santé générale."},
 {c:"C4.8",n:"Réseau d'entraînement",q:"Pourquoi la compétence 4e_C4.8 précise-t-elle « simulation ou réseau local DÉCONNECTÉ du réseau pédagogique » ?",
  o:["parce que les élèves n'ont pas le droit d'y toucher","parce que le réseau pédagogique est trop lent","pour provoquer des pannes sans aucun risque","parce que la simulation est plus jolie"],r:2,
  expl:"Dépanner s'apprend en PROVOQUANT des pannes — impensable sur le réseau réel du collège. On s'entraîne donc en simulation ou sur un réseau d'exercice isolé : mêmes gestes, zéro risque.",
@@ -615,11 +622,11 @@ const QUESTIONS = [
  ret:"Event List = le trajet écrit et horodaté du message. La preuve noire sur blanc."},
 {c:"C4.9",n:"Le verdict",q:"Après Play, la ligne du scénario affiche « Successful ». Qu'est-ce que cela VALIDE exactement ?",
  o:["que le fichier est bien sauvegardé sur le disque","que l'aller-retour simulé a réussi","que la simulation s'est affichée sans bug","que l'ordinateur est assez puissant"],r:1,
- expl:"Successful est le verdict du test : le message est parti, arrivé, et la réponse est revenue. C'est la validation demandée par la compétence — le comportement du réseau est prouvé.",
- ex:"Notre scénario réel PC-Prof → Serveur-Serre : « Successful » après le Play — comportement validé de bout en bout.",
+ expl:"Successful signifie que le test simulé d’aller-retour demandé a réussi dans ce scénario. Cela ne valide pas tous les échanges du réseau, ni le matériel réel.",
+ ex:"Pour le scénario PC-Prof → Serveur-Serre, l’aller-retour simulé a réussi ; pour un autre capteur ou un autre service, il faut une preuve distincte.",
  err:"Confondre « la simulation a tourné » et « le test a réussi » : une simulation peut tourner ET afficher Failed.",
  d:["La sauvegarde est une autre opération (Ctrl+S).","","L'affichage sans bug ne dit rien du réseau testé.","La puissance de l'ordinateur n'entre pas dans le verdict."],
- ret:"Successful = aller-retour simulé réussi = comportement du réseau VALIDÉ."},
+ ret:"Successful = succès de l’aller-retour simulé dans le scénario choisi. Le reste du réseau doit être vérifié par des tests adaptés."},
 {c:"C4.9",n:"Trajet dans l'étoile",q:"Dans la simulation de la serre, par où passe TOUJOURS l'enveloppe entre PC-Prof et le serveur ?",
  o:["par l'imprimante, qui sert de relais","directement, en ligne droite d'appareil à appareil","par le commutateur : c'est une étoile","par la passerelle, en 192.168.20.1"],r:2,
  expl:"La topologie en étoile n'a qu'un centre : le commutateur. Chaque message y passe obligatoirement — la simulation le montre image par image.",
@@ -941,8 +948,14 @@ function rendreQuestion(){
       if(k===etat.reponses[i]&&k!==Q.r) b.classList.add("mauvaise");
     } else {
       if((choixTemp!==null?choixTemp:etat.reponses[i])===k) b.classList.add("choisie");
-      b.addEventListener("click",()=>{ choixTemp=k; rendreQuestion(); });
+      b.addEventListener("click",()=>{ choixTemp=k; const avaitFocus=document.activeElement===b; rendreQuestion(); if(avaitFocus && zone.children[k]) zone.children[k].focus({preventScroll:true}); });
     }
+    const choisi=(etat.validees[i]?etat.reponses[i]:(choixTemp!==null?choixTemp:etat.reponses[i]))===k;
+    b.setAttribute("aria-pressed",String(choisi));
+    const lib=lettres[k]+". "+b.lastElementChild.textContent;
+    const marque=b.classList.contains("bonne")?"Bonne réponse":b.classList.contains("mauvaise")?"Ta réponse : incorrecte":choisi?"Choisie":"";
+    b.setAttribute("aria-label",lib+(marque?" — "+marque:""));
+    if(marque){const chip=document.createElement("span");chip.className="b10-option-etat";chip.setAttribute("aria-hidden","true");chip.textContent=marque;b.appendChild(chip);}
     zone.appendChild(b);
   });
   $("btnValider").disabled=etat.validees[i];

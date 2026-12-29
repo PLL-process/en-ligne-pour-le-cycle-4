@@ -268,6 +268,13 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b10-qcm-accessibilite">
+#qOptions .option{min-height:44px;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;flex-wrap:wrap}
+#qOptions .option>span:nth-child(2){min-width:0;flex:1 1 12rem;overflow-wrap:anywhere}
+#qOptions .option:focus-visible{outline:3px solid #61dafb;outline-offset:3px}
+#qOptions .b10-option-etat{display:inline-block;margin-left:auto;padding:2px 6px;border:1px solid currentColor;border-radius:6px;color:inherit;font-weight:700;font-size:.81em;line-height:1.35}
+@media (max-width:480px){#qOptions .option{padding:10px;gap:7px}#qOptions .option>span:nth-child(2){flex:1 1 9rem}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -579,11 +586,11 @@ const QUESTIONS = [
  ret:"Ce scénario rejoue une anomalie d'origine, pour prouver qu'elle a disparu."},
 {c:"C6.3",n:"Couvrir toutes les règles",q:"Pourquoi QUATRE scénarios, et pas un seul ?",
  o:["pour faire durer la séance jusqu'au bout","chaque scénario teste une règle du programme","parce que quatre élèves voulaient jouer","un seul suffirait : les autres sont décoratifs"],r:1,
- expl:"Une modification touche plusieurs règles ; chaque règle mérite SON test. La couverture des scénarios, c'est la carte des preuves : une règle non testée est une règle non validée.",
+ expl:"Les quatre scénarios pédagogiques interrogent quatre comportements différents : démarrage, conservation de l’état, arrêt et restriction horaire. Une couverture plus complète peut nécessiter plusieurs essais par règle, notamment les seuils exacts, les deux états initiaux et les cas combinés.",
  ex:"Tester seulement « 33 % à 6 h → démarre » ne dit RIEN de l'arrêt, de l'hystérésis ni de la plage : trois bugs pourraient s'y cacher.",
  err:"Conclure « ça marche » après un unique essai réussi — l'illusion de validation la plus répandue.",
- d:["La durée n'est pas l'objectif : la COUVERTURE l'est. Quatre scénarios bien choisis suffisent ici.","","Le nombre vient des règles à prouver, pas des volontaires.","Retirer un scénario, c'est accepter une règle sur parole."],
- ret:"Autant de scénarios que de règles modifiées : la couverture fait la validation."},
+ d:["On choisit les scénarios selon les comportements à vérifier, et non pour occuper le temps.", "", "Les volontaires ne déterminent pas les cas de test.", "Cherche quels comportements resteraient non testés si on retire trois scénarios."],
+ ret:"Chaque comportement visé mérite des tests adaptés. Un nombre égal au nombre de règles n’assure pas une couverture complète."},
 {c:"C6.3",n:"Verdict du scénario 3",q:"Avec ce programme, scénario « 46 % à 7 h, pompe allumée » : que fait la pompe ?",
  img:{src:"Images/doc_programme_corrige_jardin.svg",alt:"Le programme corrigé du jardin, relu à chaque mesure. Ligne 1 : SI humidité < 35 % ET (heure < 8 h OU heure > 17 h) ALORS pompe ON. Ligne 2 : SI humidité > 45 % ALORS pompe OFF. SINON : la pompe garde l'état qu'elle avait. Le document ne dit pas ce que fait la pompe dans un cas donné."},
  o:["la pompe continue à tourner jusqu'à 8 h","la pompe s'arrête : 46 % dépasse le seuil","la pompe accélère pour finir plus vite","la pompe attend 17 h pour s'arrêter"],r:1,
@@ -615,11 +622,11 @@ const QUESTIONS = [
  ret:"Échec au banc → corriger → TOUT rejouer. Le réel n'accepte que des simulations parfaites."},
 {c:"C6.3",n:"L'illusion du premier essai",q:"« J'ai essayé une fois, la pompe a démarré : c'est validé. » Le problème de ce raisonnement est…",
  o:["aucun : un essai réussi valide l'ensemble","un essai ne teste qu'une règle, dans un cas","il fallait essayer deux fois la même chose","il fallait faire l'essai un mardi, pas un lundi"],r:1,
- expl:"La validation est une COUVERTURE, pas une anecdote : chaque règle modifiée exige son scénario. Un démarrage réussi ne dit rien de ce que fera la pompe à 46 %… ni à 13 h.",
+ expl:"Un démarrage réussi prouve ce comportement dans les conditions de cet essai. Il ne renseigne pas sur tous les cas de seuil, d’horaire, d’état initial ni sur la non-régression. Des scénarios variés et ciblés sont nécessaires.",
  ex:"L'ancien programme aurait AUSSI réussi ce test-là : démarrer sur sol sec, il savait faire. C'est ailleurs qu'il fallait le piéger.",
  err:"Confondre « j'ai vu marcher une fois » et « j'ai prouvé que ça marche » — le raccourci qui remplit les jardins noyés.",
  d:["Un essai unique valide exactement une trajectoire — les bugs vivent dans les autres.","","Répéter la MÊME situation n'ajoute aucune couverture : il faut varier les scénarios.","Le jour de la semaine n'est pas une variable du programme."],
- ret:"Valider = couvrir toutes les règles, pas réussir une fois."},
+ ret:"Réussir un essai valide son cas. Pour conclure plus largement, prévoir une couverture adaptée et annoncer ses limites."},
 {c:"C6.3",n:"La validation finale",q:"La validation FINALE du jardin corrigé, c'est…",
  o:["l'avis enthousiaste de la présidente du club","un programme qui compile sans aucune erreur","des relevés réels propres, sur plusieurs jours","une semaine entière sans regarder les données"],r:2,
  expl:"La boucle se referme là où elle a commencé : dans les DONNÉES. Les relevés d'après-modification doivent montrer la disparition des deux anomalies ET la survie du comportement normal — la preuve par les mêmes juges qui avaient accusé.",
@@ -929,8 +936,14 @@ function rendreQuestion(){
       if(k===etat.reponses[i]&&k!==Q.r) b.classList.add("mauvaise");
     } else {
       if((choixTemp!==null?choixTemp:etat.reponses[i])===k) b.classList.add("choisie");
-      b.addEventListener("click",()=>{ choixTemp=k; rendreQuestion(); });
+      b.addEventListener("click",()=>{ choixTemp=k; const avaitFocus=document.activeElement===b; rendreQuestion(); if(avaitFocus && zone.children[k]) zone.children[k].focus({preventScroll:true}); });
     }
+    const choisi=(etat.validees[i]?etat.reponses[i]:(choixTemp!==null?choixTemp:etat.reponses[i]))===k;
+    b.setAttribute("aria-pressed",String(choisi));
+    const lib=lettres[k]+". "+b.lastElementChild.textContent;
+    const marque=b.classList.contains("bonne")?"Bonne réponse":b.classList.contains("mauvaise")?"Ta réponse : incorrecte":choisi?"Choisie":"";
+    b.setAttribute("aria-label",lib+(marque?" — "+marque:""));
+    if(marque){const chip=document.createElement("span");chip.className="b10-option-etat";chip.setAttribute("aria-hidden","true");chip.textContent=marque;b.appendChild(chip);}
     zone.appendChild(b);
   });
   $("btnValider").disabled=etat.validees[i];

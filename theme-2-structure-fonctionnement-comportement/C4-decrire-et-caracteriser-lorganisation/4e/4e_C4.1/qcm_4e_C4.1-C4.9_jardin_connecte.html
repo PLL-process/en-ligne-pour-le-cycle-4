@@ -268,6 +268,13 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b10-qcm-accessibilite">
+#qOptions .option{min-height:44px;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;flex-wrap:wrap}
+#qOptions .option>span:nth-child(2){min-width:0;flex:1 1 12rem;overflow-wrap:anywhere}
+#qOptions .option:focus-visible{outline:3px solid #61dafb;outline-offset:3px}
+#qOptions .b10-option-etat{display:inline-block;margin-left:auto;padding:2px 6px;border:1px solid currentColor;border-radius:6px;color:inherit;font-weight:700;font-size:.81em;line-height:1.35}
+@media (max-width:480px){#qOptions .option{padding:10px;gap:7px}#qOptions .option>span:nth-child(2){flex:1 1 9rem}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -574,18 +581,18 @@ const QUESTIONS = [
  ret:"IP = adresse unique d'un appareil sur le réseau."},
 {c:"RES",n:"Pourquoi IP fixe",q:"La carte du jardin est en IP FIXE (192.168.1.50) parce que…",
  o:["elle doit être joignable à la même adresse","les cartes n'acceptent que les adresses fixes","c'est nettement plus rapide sur internet","le DHCP est en panne depuis 2020"],r:0,
- expl:"Un objet qu'on doit CONTACTER (serveur, imprimante, carte du jardin) reçoit une adresse fixe : ses « clients » la connaissent une fois pour toutes. C'est exactement la compétence C4.7.",
+ expl:"Dans notre plan, la carte du jardin doit rester joignable à l'adresse prévue. L’IP fixe manuelle est la solution retenue ; un DHCP configuré avec une réservation peut aussi attribuer une adresse stable.",
  ex:"Une boutique qui changerait d'adresse chaque nuit perdrait tous ses clients.",
  err:"Mettre du fixe partout, ou de l'automatique partout, sans raisonner l'usage.",
  d:["","Les cartes acceptent les deux modes : c'est un CHOIX de configuration.","La vitesse ne dépend pas du mode d'adressage.","Le DHCP fonctionne très bien — pour la tablette, justement."],
- ret:"Objet à joindre = IP fixe, connue de tous ses clients."},
+ ret:"Objet à joindre : adresse stable selon le plan, par IP fixe manuelle ou réservation DHCP."},
 {c:"RES",n:"Pourquoi DHCP",q:"La tablette de la classe, elle, est en DHCP (adresse automatique) car…",
  o:["le DHCP est obligatoire pour les tablettes","personne n'a besoin de la trouver : elle appelle","une adresse fixe la rendrait plus lente sur le réseau","le serveur doit pouvoir la trouver à tout moment"],r:1,
- expl:"Le DHCP distribue automatiquement des adresses aux appareils « clients ». Simple et sans entretien : parfait pour ceux qu'on n'appelle jamais. Fixe pour les serveurs, DHCP pour les clients : la règle des réseaux.",
+ expl:"Dans notre montage, la tablette initie les échanges. Le DHCP lui attribue automatiquement une adresse et facilite l’administration. Une tablette ou un serveur peuvent utiliser les deux modes selon le besoin ; le DHCP peut aussi fournir une adresse réservée stable.",
  ex:"Ton téléphone en DHCP change parfois d'adresse chez toi — et tu ne t'en aperçois jamais.",
  err:"Croire qu'un mode est « meilleur » dans l'absolu.",
- d:["Aucune obligation : c'est l'USAGE qui décide.","","Fixe ou automatique, la vitesse est la même : seul l'usage décide.","C'est l'inverse : ce qu'on doit trouver à tout moment (le serveur, la carte du jardin) a une adresse fixe."],
- ret:"Client qui appelle = DHCP · service qu'on appelle = IP fixe."},
+ d:["Demande-toi si le type d’appareil impose réellement un mode d’attribution.", "", "Le mode d’attribution ne fixe pas le débit : compare les besoins d’identification du montage.", "L’appareil qui doit rester joignable à une adresse connue est celui dont l’adresse doit être stable."],
+ ret:"Dans le jardin, carte à adresse stable et tablette en DHCP. L’usage guide ce choix ; ce n’est pas une règle universelle."},
 {c:"RES",n:"Conflit d'adresses",q:"La tablette obtient par erreur 192.168.1.50 — l'adresse de la carte du jardin. Conséquence ?",
  o:["rien du tout : ils partageront gentiment","un conflit : on ne sait plus à qui parler","le réseau devient deux fois plus rapide","la carte se transforme en tablette"],r:1,
  expl:"Deux appareils au même « numéro de maison » : le réseau livre les messages au hasard, les connexions sautent. Un conflit d'adresses est LA panne classique des IP fixes mal choisies.",
@@ -610,10 +617,10 @@ const QUESTIONS = [
 {c:"RES",n:"Choisir une IP fixe",q:"Pour attribuer une IP fixe à un nouvel objet sans créer de panne, on choisit…",
  o:["l'adresse de la box, la plus fiable","la même qu'un autre objet qui marche bien","n'importe laquelle : le réseau s'adaptera","une adresse libre, hors de la plage DHCP"],r:3,
  expl:"La règle du technicien : hors plage DHCP (sinon le DHCP la redonnera un jour à un autre appareil → conflit différé), et vérifiée libre. C'est le geste précis de C4.7.",
- ex:"Au jardin, la box distribue de .20 à .49 ; la carte est en .50, juste après la plage : aucun télescopage possible.",
+ ex:"La box distribue de .20 à .49 ; .50 est hors de cette plage, mais il faut aussi vérifier le plan d’adressage pour éviter un doublon avec une autre adresse fixe.",
  err:"Choisir une IP « au pif » — la panne arrivera des semaines plus tard.",
  d:["L'adresse de la box est LA plus occupée du réseau : conflit immédiat.","Une adresse « qui marche bien »… parce qu'elle est déjà utilisée : conflit garanti.","Le réseau ne s'adapte pas : il applique des règles.",""],
- ret:"IP fixe : libre + hors plage DHCP."},
+ ret:"Pour une IP fixe manuelle : adresse valide, libre dans le plan et hors de la plage DHCP dynamique, sauf réservation gérée."},
 {c:"RES",n:"Diagnostiquer avec méthode",q:"« Le jardin ne communique plus. » Quelle démarche de diagnostic est la bonne ?",
  o:["tout réinstaller directement, c'est plus sûr","vérifier dans l'ordre : liaison, adresse, passerelle","changer la box tout de suite : c'est forcément elle","attendre que cela revienne tout seul, sans rien toucher"],r:1,
  expl:"Résoudre un problème de communication (C4.8), c'est tester les conditions UNE PAR UNE, dans l'ordre du plus probable : liaison physique → adresses → passerelle. La méthode du dépanneur, appliquée au réseau.",
@@ -941,8 +948,14 @@ function rendreQuestion(){
       if(k===etat.reponses[i]&&k!==Q.r) b.classList.add("mauvaise");
     } else {
       if((choixTemp!==null?choixTemp:etat.reponses[i])===k) b.classList.add("choisie");
-      b.addEventListener("click",()=>{ choixTemp=k; rendreQuestion(); });
+      b.addEventListener("click",()=>{ choixTemp=k; const avaitFocus=document.activeElement===b; rendreQuestion(); if(avaitFocus && zone.children[k]) zone.children[k].focus({preventScroll:true}); });
     }
+    const choisi=(etat.validees[i]?etat.reponses[i]:(choixTemp!==null?choixTemp:etat.reponses[i]))===k;
+    b.setAttribute("aria-pressed",String(choisi));
+    const lib=lettres[k]+". "+b.lastElementChild.textContent;
+    const marque=b.classList.contains("bonne")?"Bonne réponse":b.classList.contains("mauvaise")?"Ta réponse : incorrecte":choisi?"Choisie":"";
+    b.setAttribute("aria-label",lib+(marque?" — "+marque:""));
+    if(marque){const chip=document.createElement("span");chip.className="b10-option-etat";chip.setAttribute("aria-hidden","true");chip.textContent=marque;b.appendChild(chip);}
     zone.appendChild(b);
   });
   $("btnValider").disabled=etat.validees[i];

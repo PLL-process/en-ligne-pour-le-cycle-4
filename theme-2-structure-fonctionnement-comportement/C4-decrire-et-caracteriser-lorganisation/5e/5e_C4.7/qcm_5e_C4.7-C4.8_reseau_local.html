@@ -266,6 +266,13 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b10-qcm-accessibilite">
+#qOptions .option{min-height:44px;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;flex-wrap:wrap}
+#qOptions .option>span:nth-child(2){min-width:0;flex:1 1 12rem;overflow-wrap:anywhere}
+#qOptions .option:focus-visible{outline:3px solid #61dafb;outline-offset:3px}
+#qOptions .b10-option-etat{display:inline-block;margin-left:auto;padding:2px 6px;border:1px solid currentColor;border-radius:6px;color:inherit;font-weight:700;font-size:.81em;line-height:1.35}
+@media (max-width:480px){#qOptions .option{padding:10px;gap:7px}#qOptions .option>span:nth-child(2){flex:1 1 9rem}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -619,11 +626,11 @@ const QUESTIONS = [
  ret:"ping = le test de livraison : messages envoyés, réponses chronométrées."},
 {c:"C4.8",n:"Reply from",q:"Après un ping, PC0 affiche « Reply from 192.168.10.20: bytes=32 time<1ms » (millisecondes). Comment l'interpréter ?",
  o:["le message est parti mais on ignore s'il est arrivé","PC1 a répondu : l'aller ET le retour fonctionnent","PC1 refuse la connexion","le réseau est en panne"],r:1,
- expl:"« Reply from » = « réponse de ». Pour qu'une réponse revienne, il faut que le message soit ARRIVÉ puis que la réponse ait fait le chemin INVERSE : deux trajets prouvés d'un coup.",
- ex:"L'échec s'écrirait « Request timed out » : demande expirée, aucune réponse.",
- err:"Confondre « Reply from » (succès) et « Request timed out » (échec).",
- d:["La réponse PROUVE l'arrivée : c'est tout l'intérêt du ping.","","Un refus n'afficherait pas une réponse en 1 ms.","Une panne donnerait « Request timed out » et 100 % de perte."],
- ret:"« Reply from » = aller-retour réussi · « Request timed out » = pas de réponse."},
+ expl:"Ici, « Reply from 192.168.10.20 » montre que la demande adressée à PC1 a reçu une réponse. Cet échange a donc fonctionné dans les deux sens, dans les conditions de l’essai. Il ne valide pas tous les services ni tous les appareils.",
+ ex:"« Request timed out » signifie qu’aucune réponse n’a été reçue dans le délai. Un essai expiré peut avoir plusieurs causes et ne prouve pas à lui seul une panne matérielle.",
+ err:"Prendre une réponse pour une preuve générale de bon fonctionnement, ou un délai expiré pour la preuve d’une cause unique.",
+ d:["Observe ce que le message dit au sujet de la réception d’une réponse.", "", "Un refus ne se confond pas avec la réponse ICMP reçue.", "Cherche ce que confirme cet échange précis avant d’évaluer tout le réseau."],
+ ret:"Reply from = réponse reçue dans cet essai ; Request timed out = pas de réponse avant le délai. La cause éventuelle exige un autre test."},
 {c:"C4.8",n:"Le trajet de l'enveloppe",q:"En mode Simulation, la liste d'événements affiche : 0.001 PC0 → 0.002 Switch0 → 0.003 PC1. Que prouve-t-elle ?",
  img:{src:"Images/pt_simulation_salle_techno_packet_tracer.png",alt:"Packet Tracer en mode Simulation, sur le plan de la salle : PC0 envoie un message à PC1, et l'enveloppe verte est posée sur le commutateur Switch0, dans la baie réseau ; aucun autre appareil n'a d'enveloppe",credit:"capture de Cisco Packet Tracer 8.2, interface © Cisco Systems, Inc. ; plan de la salle : illustration générée avec Canva"},
  o:["le commutateur a gardé le message","le message va directement de PC0 à PC1","le message visite tous les terminaux du réseau","le message passe par le commutateur"],r:3,
@@ -931,8 +938,14 @@ function rendreQuestion(){
       if(k===etat.reponses[i]&&k!==Q.r) b.classList.add("mauvaise");
     } else {
       if((choixTemp!==null?choixTemp:etat.reponses[i])===k) b.classList.add("choisie");
-      b.addEventListener("click",()=>{ choixTemp=k; rendreQuestion(); });
+      b.addEventListener("click",()=>{ choixTemp=k; const avaitFocus=document.activeElement===b; rendreQuestion(); if(avaitFocus && zone.children[k]) zone.children[k].focus({preventScroll:true}); });
     }
+    const choisi=(etat.validees[i]?etat.reponses[i]:(choixTemp!==null?choixTemp:etat.reponses[i]))===k;
+    b.setAttribute("aria-pressed",String(choisi));
+    const lib=lettres[k]+". "+b.lastElementChild.textContent;
+    const marque=b.classList.contains("bonne")?"Bonne réponse":b.classList.contains("mauvaise")?"Ta réponse : incorrecte":choisi?"Choisie":"";
+    b.setAttribute("aria-label",lib+(marque?" — "+marque:""));
+    if(marque){const chip=document.createElement("span");chip.className="b10-option-etat";chip.setAttribute("aria-hidden","true");chip.textContent=marque;b.appendChild(chip);}
     zone.appendChild(b);
   });
   $("btnValider").disabled=etat.validees[i];

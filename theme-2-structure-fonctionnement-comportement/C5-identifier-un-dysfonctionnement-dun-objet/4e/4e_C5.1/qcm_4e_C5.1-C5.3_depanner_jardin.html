@@ -268,6 +268,13 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b10-qcm-accessibilite">
+#qOptions .option{min-height:44px;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;flex-wrap:wrap}
+#qOptions .option>span:nth-child(2){min-width:0;flex:1 1 12rem;overflow-wrap:anywhere}
+#qOptions .option:focus-visible{outline:3px solid #61dafb;outline-offset:3px}
+#qOptions .b10-option-etat{display:inline-block;margin-left:auto;padding:2px 6px;border:1px solid currentColor;border-radius:6px;color:inherit;font-weight:700;font-size:.81em;line-height:1.35}
+@media (max-width:480px){#qOptions .option{padding:10px;gap:7px}#qOptions .option>span:nth-child(2){flex:1 1 9rem}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -598,11 +605,11 @@ const QUESTIONS = [
  ret:"Un procédé a un domaine de formes : la plaque pliée ne devient pas un volume à ergots."},
 {c:"C5.3",n:"PETG contre PLA",q:"Pour une pièce qui vivra AU JARDIN, on imprime en PETG plutôt qu'en PLA parce que…",
  o:["le PETG revient toujours moins cher","le PETG tient mieux la chaleur et les UV","le PLA est interdit dans les collèges","le PETG s'imprime sans imprimante 3D"],r:1,
- expl:"Le matériau se choisit selon l'ENVIRONNEMENT de la pièce : au soleil d'un été new-yorkais, un PLA ramollit (55-60 °C atteints derrière une vitre ou en plein soleil) et blanchit aux UV ; le PETG tient des années.",
- ex:"Un clip PLA posé en juillet peut se déformer avant la rentrée ; le même en PETG passe les saisons.",
+ expl:"Pour ce clip exposé au soleil et à l’arrosage en Martinique, la meilleure tenue thermique du PETG ordinaire par rapport au PLA ordinaire motive le choix pédagogique. La tenue aux UV et la durée de vie dépendent toutefois de la formulation du filament, de la fabrication et de l’exposition : vérifier sa fiche technique et le prototype.",
+ ex:"Un matériau qui se déforme sous la chaleur ne maintient plus correctement la sonde. On compare les matériaux adaptés à l’usage, sans promettre une durée de vie à partir de leur seul nom.",
  err:"Imprimer « avec la bobine qui est déjà montée » sans penser à l'usage extérieur.",
  d:["Le prix varie, mais l'argument décisif ici est la TENUE — une pièce déformée coûte plus cher que sa bobine.","","Le PLA reste parfait… pour l'intérieur : maquettes, prototypes, pièces de classe.","Le PETG est un filament comme un autre : il exige l'imprimante — réglée un peu plus chaud."],
- ret:"Le matériau suit l'environnement : dehors au soleil → PETG ; à l'intérieur → PLA suffit."},
+ ret:"Pour le clip extérieur étudié, le PETG est privilégié. Vérifier la tenue thermique et UV de la formulation et les conditions réelles ; aucun matériau n’est universel."},
 {c:"C5.3",n:"Le premier geste de la gamme",q:"La gamme de fabrication du clip commence par…",
  o:["mesurer l'ancien clip au pied à coulisse","lancer l'impression tout de suite, pour gagner","poncer soigneusement le futur clip","choisir la couleur du filament à utiliser"],r:0,
  expl:"Impossible de modéliser sans cotes : l'ancien clip, même en deux morceaux, est le PLAN de la pièce neuve. Le pied à coulisse en extrait diamètres, épaisseurs et entraxes au dixième de millimètre.",
@@ -613,11 +620,11 @@ const QUESTIONS = [
 {c:"C5.3",n:"Le jeu fonctionnel",q:"D'après ce document, le capteur fait 10,0 mm (millimètres) de diamètre. Dans le modèle 3D du clip, on dessine le trou à…",
  img:{src:"Images/doc_clip_a_refaire.svg",alt:"Le clip-support du capteur d'humidité, à refaire. La pièce : diamètre du capteur qu'elle tient 10,0 mm (millimètres) ; forme en VOLUME + 2 ergots élastiques ; cassé — introuvable en magasin. Son environnement, le jardin : soleil + UV, arrosage, 30 °C+ chaleur, la pièce vivra DEHORS, des années. Les procédés de l'atelier : Impression 3D (PETG), Découpe-pliage (PVC), Taille du bois. Le document ne dit pas lequel choisir."},
  o:["15 mm, pour être vraiment tranquille","10,0 mm : les cotes ne se discutent pas","9,8 mm, pour que cela tienne bien serré","environ 10,2 mm : c'est le jeu fonctionnel"],r:3,
- expl:"Deux pièces de MÊME cote ne s'assemblent pas : il faut un léger jeu (ici ~0,2 mm) qui absorbe les petites imprécisions de l'impression et autorise le montage — sans ballotter.",
+ expl:"Dans cet exemple de clip, le trou de 10,2 mm pour un capteur de 10,0 mm laisse 0,2 mm de jeu diamétral nominal. Ce choix pédagogique dépend des tolérances, du matériau, du procédé et de la géométrie des ergots ; la compatibilité se vérifie après fabrication.",
  ex:"Une clé USB entre dans son port grâce au jeu prévu par les concepteurs — invisible, mais indispensable.",
  err:"Dessiner « pile la cote » : la pièce imprimée coince, et on lime pendant une heure ce qu'un 0,2 mm aurait offert.",
- d:["15 mm : le capteur ballotte, le clip ne clippe plus rien — le jeu doit rester FONCTIONNEL, pas béant.","10,0 dans 10,0 ne rentre pas : l'impression a toujours de petites variations, et il faut la place de glisser.","9,8 mm : le capteur n'entrera jamais — ou cassera les ergots en forçant.",""],
- ret:"Jeu fonctionnel ≈ 0,2 mm : assez pour monter sans forcer, pas assez pour ballotter."},
+ d:["Compare le jeu de 5 mm au besoin de maintien du capteur.", "Une cote nominale identique ne garantit pas l’ajustement en présence de tolérances.", "Un trou sous-dimensionné risque de forcer ; considère le mode de montage prévu.", ""],
+ ret:"Dans cet exemple : 10,2 − 10,0 = 0,2 mm de jeu diamétral nominal. Ce n’est pas une règle universelle ; vérifier l’ajustement."},
 {c:"C5.3",n:"La gamme complète",q:"La mini-gamme de fabrication du clip, dans l'ordre, est…",
  o:["mesurer → modéliser → imprimer → ajuster → tester","imprimer → mesurer → modéliser → monter → tester","monter → tester → mesurer → imprimer","modéliser → deviner les cotes → imprimer"],r:0,
  expl:"La gamme ordonne les opérations : les cotes nourrissent le modèle, le modèle nourrit la machine, la finition prépare le montage, et le TEST ferme la gamme — comme il fermait le remplacement.",
@@ -937,8 +944,14 @@ function rendreQuestion(){
       if(k===etat.reponses[i]&&k!==Q.r) b.classList.add("mauvaise");
     } else {
       if((choixTemp!==null?choixTemp:etat.reponses[i])===k) b.classList.add("choisie");
-      b.addEventListener("click",()=>{ choixTemp=k; rendreQuestion(); });
+      b.addEventListener("click",()=>{ choixTemp=k; const avaitFocus=document.activeElement===b; rendreQuestion(); if(avaitFocus && zone.children[k]) zone.children[k].focus({preventScroll:true}); });
     }
+    const choisi=(etat.validees[i]?etat.reponses[i]:(choixTemp!==null?choixTemp:etat.reponses[i]))===k;
+    b.setAttribute("aria-pressed",String(choisi));
+    const lib=lettres[k]+". "+b.lastElementChild.textContent;
+    const marque=b.classList.contains("bonne")?"Bonne réponse":b.classList.contains("mauvaise")?"Ta réponse : incorrecte":choisi?"Choisie":"";
+    b.setAttribute("aria-label",lib+(marque?" — "+marque:""));
+    if(marque){const chip=document.createElement("span");chip.className="b10-option-etat";chip.setAttribute("aria-hidden","true");chip.textContent=marque;b.appendChild(chip);}
     zone.appendChild(b);
   });
   $("btnValider").disabled=etat.validees[i];
