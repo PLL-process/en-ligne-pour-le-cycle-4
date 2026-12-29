@@ -366,3 +366,5 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 | Sentinelle (29/12, 14 h 43) | Scratch principal T3 station C9.2, deux versions et renvoi palier1 | `sentinelle/theme-3/scratch-principal-station` | 3 HTML, 1 SVG, rapport et journal, SB3 intact | préparé et testé, attendre T2 publié avant fusion. |
 
 | Sentinelle (29/12, 14 h 47) | Finition Scratch T2 contrastes vérifiés après déploiement, titres lampadaire/jardin | `sentinelle/theme-2/scratch-contrastes-principal` | deux HTML CSS local seulement, deux rapports + journal ; aucun script/contenu/SB3 modifié | préparation testée 127 assertions, vérifier Chrome après fusion. |
+
+| Sentinelle (29/12, 14 h 50) | Scratch principal T2 et T3, sept ateliers | #1899, #1900 | plus rien de tenu sur ces lots | terminé : 057f48ae et 0ddc490c, gardes conformes T2/T3, Pages52588633572/52589241593 success, 9/9 puis4/4 HTTP exacts ; Chrome six ateliers T2 et station T3 visibles, code chargé, correction repliée. Contraste de deux titres à terminer #1901. |
