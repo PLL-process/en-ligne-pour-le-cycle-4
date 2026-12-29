@@ -8,3 +8,7 @@
 # 29/12/2026 — Retouche du contraste, après #1875
 
 Pascal demande à 07 h 29 : davantage de pénombre sous le préau. Nouvelle version assortie au décor de Brooklyn, éclairage intérieur absent et rue éclairée, visages lisibles. Rendus inspectés côte à côte ; comparaison indicative de niveaux de gris (0–255, non photométrique) : zone de toiture 17,4→3,9 ; zone de rue 75,4→71,3 ; zones de visages 46,3→35,5 et 59,1→47,1. L'édition ne prétend pas simuler l'éclairement physique. 22 scripts et 218 IDs identiques, trois substitutions exactement réversibles ; les deux précédentes images demeurent dans un volet facultatif. Test garde puis déploiement à effectuer.
+
+# 29/12/2026 — Éclairage du sac (après #1876)
+
+À 07 h 35 Pascal demande encore plus de pénombre, puis à 07 h 37 propose que les élèves cherchent dans leur sac avec la lampe d'un téléphone. Illustration finale : préau presque noir, unique téléphone dirigé vers le sac, lumière localisée, rue éclairée, personnages cohérents. Scène fictive après cours, pas d'incitation à utiliser des téléphones en classe et pas de solution au besoin collectif révélée. Récit et alternative textuelle cohérents avec l'image. 22 scripts et 218 IDs identiques, cinq substitutions exactement réversibles, toutes les images antérieures conservées. Pas une mesure réelle d'éclairement.

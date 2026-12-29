@@ -40,3 +40,7 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 ## 29/12/2026 — Retouche de pénombre demandée par Pascal
 
 - `Images/situation_preau_brooklyn_penombre.jpg` : retouche IA de l’illustration de Brooklyn, 1536 × 1024, SHA256 `2c30eee99cc335d1c4bae404ced94e4344c3d91a62bc699fbe7db8c96595c977`. Même décor fictif documenté, personnages, saison et situation ; ombres du préau renforcées, éclairage extérieur visible, aucun luminaire intérieur ajouté. Ce n’est ni une photo ni une mesure en lux. Les versions antérieures sont conservées sans modification et restent accessibles dans le volet facultatif.
+
+## 29/12/2026 — Préau presque noir, éclairage ponctuel du sac
+
+- `Images/situation_preau_brooklyn_lampe_sac.jpg` : retouche originale IA (ChatGPT), 1536 × 1024, SHA256 `34d1b7a0e74d4167dd9e3b747f2aed8385f28a128102afb50653ffb175e55016`. À la sortie des cours, un élève fictif aide une camarade en dirigeant la lampe d’un téléphone vers le sac ; un éclairage ponctuel ne résout pas le besoin collectif. Même décor de Brooklyn documenté dans les entrées précédentes, personnes et abri fictifs. L’usage représenté n’est pas une consigne d’utiliser un téléphone au collège, ni une mesure en lux. Trois versions précédentes intactes.
