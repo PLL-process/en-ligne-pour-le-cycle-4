@@ -1,0 +1,9 @@
+# 4e C6.1–C6.3 Jardin : véritable programme Scratch au cœur de la séquence
+
+Avant : atelier Scratch dans un détail facultatif à la fin de l’activité 3 ; aucun rendu de ses scripts. Après : étape b dans l’activité 2, directement après résolution et vérification de l’algorigramme, ouverture/import du véritable fichier de départ, lecture de son rendu, observation initiale et programmation de la touche Espace ; étape de validation Scratch dans l’activité 3 après les prévisions et les quatre essais, sans remplacer le banc de test. L'ancien atelier n’est pas dupliqué. Aucun indice sur les blocs de décision non encore remplis, aucun lien vers le fichier professeur.
+
+Les trois scripts, 20 nœuds de project.json uniques, extraits de l’archive de départ existante, donnent exactement le rendu Scratchblocks : drapeau vert (initialisation et affichage), touche T (saisie de deux valeurs), touche espace (script vide). Rendu SVG autonome, texte source et licence MIT joints, PNG Inkscape inspecté. Aucune capture d'écran prétendue, aucune modification du fichier Scratch ou du code corrigé, aucun essai physique.
+
+Les valeurs du dossier sont conservées strictement : humidité de démarrage <35%, d’arrêt >45%, heure <8 h ou >17 h au démarrage seulement. Les quatre scénarios, les réponses, l'algorigramme, les scripts précédents, les évaluations, la voix et le TP restent inchangés. Sans Scratch, lire le vrai rendu et valider via le banc existant.
+
+Contrôle avant/après : test ancien rouge « Scratch principal absent » ; 18 assertions DOM et structure sur la version nouvelle réussies. Les 22 scripts et tous champs input sont conservés octet pour octet ; anciens avertissements CSS d’impression dans JSDOM sans test navigateur revendiqué. Deux archives Scratch existantes vérifiées CRC ; rapport d’exécution moteur antérieur conservé. Aucun essai physique nouveau.
