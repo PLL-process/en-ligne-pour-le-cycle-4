@@ -106,3 +106,16 @@ Dessins originaux, écrits en code dans la page (aucun fichier image), par l'éc
 - `Images/situation_shenzhen_velos_bd.webp` : illustration originale de style BD contemporaine réaliste, générée par IA pour le dépôt ; scène fictive, matériel conservé selon la version antérieure, référence documentaire au pavage et à la végétation de Shenzhen ; aucune donnée réelle de station déduite.
 - Référence consultée et inspectée : [Shenzhen Public Bicycles near Xili Lake Station](https://commons.wikimedia.org/wiki/File:Shenzhen_Public_Bicycles_near_Xili_Lake_Station.jpg), そらみみ, 14 septembre 2017, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Illustration originale sous CC BY-SA 4.0 par précaution ; aucun logo ni photographie intégrée à l'identique.
 - Ancien visuel `Images/synthese_borne_velos_hangzhou.png` conservé, accessible depuis l'accordéon de comparaison.
+
+
+## Boucle 11 — lecture vectorielle et portabilité (29/12/2026)
+
+Versions dérivées CC0 1.0, Sentinelle du Continuum ; auteurs et documents d’origine conservés ci-dessus. Aucun dessin documentaire ou résultat de mesure ajouté.
+
+| Version | Original préservé | Gain et contrôle |
+|---|---|---|
+| `Images/cinq_choix_sur_la_station_b11.svg` | `Images/cinq_choix_sur_la_station.svg` | Texte et valeur de cote rendus explicitement, traits de repères et marqueurs indépendants de CSS. L’élève peut associer chaque numéro au détail réel, sans réponse sur le domaine. |
+| `Images/la_station_et_sa_limite_b11.svg` | `Images/la_station_et_sa_limite.svg` | Restaurer uniformément les huit noms et leurs traits de repère sans distinguer intérieur et extérieur. Lire le matériel sans recevoir la réponse sur la frontière du système. |
+| `Images/lire_un_choix_de_conception_b11.svg` | `Images/lire_un_choix_de_conception.svg` | Rendre les quatre colonnes et les rangées lisibles, avec la distinction visuelle d’origine matérialisée. Comparer forme, raison, interacteur et domaine sans perdre la relation dans la même ligne. |
+| `Images/shenzhen_sainte_luce_b11.svg` | `Images/shenzhen_sainte_luce.svg` | Restaurer les intitulés, les trois lignes et les repères de transfert sans changer le scénario. L’adaptation à la pluie est maintenant une hypothèse à vérifier, pas une certitude. Relire la comparaison de la station simulée et du transfert martiniquais, dans la correction seule. |
+| `Images/station_A_station_B_portable_b11.svg` | `Images/station_A_station_B_portable.svg` | Conserver la géométrie à la même échelle ; projection de la cote et repère du trottoir commun, légendes alignées. Comparer deux solutions à partir de la même référence de hauteur, sans classement. |

@@ -106,3 +106,14 @@ Blender d'avant et ses deux images (`.png`) ont quitté le site ; ils restent da
 ## Compatibilité des documents SVG — 29 décembre 2026
 
 - Images/six_modes_de_representation_portable.svg : copie de compatibilité inter-moteurs de Images/six_modes_de_representation.svg. Attributs explicites de couleur et taille des textes et, le cas échéant, rayon SVG2 ; intitulés, valeurs, coordonnées et ordre des objets inchangés. Ancien SVG conservé, licence et crédits originaux inchangés. Exports Inkscape vérifiés avant/après.
+
+
+## Boucle 11 — lecture vectorielle et portabilité (29/12/2026)
+
+Versions dérivées CC0 1.0, Sentinelle du Continuum ; auteurs et documents d’origine conservés ci-dessus. Aucun dessin documentaire ou résultat de mesure ajouté.
+
+| Version | Original préservé | Gain et contrôle |
+|---|---|---|
+| `Images/trois_destinataires_b11.svg` | `Images/trois_destinataires.svg` | Restaurer les textes clairs et les tailles exactes dans chaque carte ; export indépendant du moteur. Les trois destinataires restent comparables sans perdre les contraintes de temps ni de vocabulaire. |
+| `Images/algorigramme_borne_avant_b11.svg` | `Images/algorigramme_borne_avant.svg` | Redessin avec losange plus large, repères Oui/Non isolés et branches orthogonales. Lire le parcours fautif sans confondre les issues ; ordre historique conservé. |
+| `Images/six_modes_de_representation_portable_b11.svg` | `Images/six_modes_de_representation_portable.svg` | Six fiches successives : mode, apport et angle mort, avec mots clés alignés. Comparaison par lecture verticale, sans choisir pour l’élève. |

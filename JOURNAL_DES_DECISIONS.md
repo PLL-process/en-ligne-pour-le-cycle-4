@@ -49945,3 +49945,8 @@ Signalement Pascal 17 h 34 : 4e C8.1 Jardin validation « 1a, 1a, 1b et 4 questi
 ### 2026-12-29 — Finition géographique du thème 2 (hors quota boucle 10)
 
 Contrôle ciblé de l’ancrage fixé par Pascal le 29 décembre : 108 HTML + 56 Python vérifiés à leur SHA Git. Sept supports 4e (atelier Pix, cinq QCM, TP d’algorigrammes) portaient le libellé hérité « Thème 2 · New York » : dix occurrences exclusivement dans title/H1, corrigées en « Thème 2 · Martinique ». Aucun exercice, corrigé, donnée, style, voix, film, ID, lien ou script modifié (59 scripts identiques). Le pont numérique Martinique → New York, l’étude du Book Train réel NYPL à Fort-de-France et les illustrations antérieures étiquetées Brooklyn restent intacts. Rapport `RAPPORT_ENTETES_GEOGRAPHIQUES_2026-12-29.md`. Sept supports corrigés, non comptés comme nouvelles innovations. Garde et publication à vérifier.
+
+
+### 2026-12-29 — Boucle 11, thème 1 : 30 images, 30 supports, 40 innovations
+
+Mandat Pascal 18 h 46 et complément 18 h 49. Images techniques et documentaires modernisées dans leur contexte réel, versions originales conservées et accès aux ressources maintenu. 30 supports distincts reçoivent une amélioration ergonomique et une innovation pédagogique contextualisée ; 10 interventions indépendantes supplémentaires sont documentées séparément. Les données, voix et films déjà validés restent protégés ; les corrections scientifiques ou didactiques éventuelles sont tracées explicitement. Comparaisons avant/après des vrais fichiers, sources et tests dans `theme-1-objets-systemes-usages-interactions/RAPPORT_BOUCLE11_VISUELS_ET_DIDACTIQUE_2026-12-29.md` et rapports spécialisés. Garde et Pages à confirmer avant déclaration de publication.

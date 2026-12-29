@@ -63,3 +63,12 @@ Pour les redessiner : `python3 _outils/document_qcm.py documents_qcm_3e_C3.1.jso
 - Référence architecturale de contexte extérieur (illustration fictive, pas un relevé de l'établissement) : **Ayasenene**, [LongchengHighSchoolCampus.jpg](https://commons.wikimedia.org/wiki/File:LongchengHighSchoolCampus.jpg), 08/07/2021, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Photographie originale téléchargée et inspectée (5456 × 3632). Seules les caractéristiques régionales sont évoquées ; l'établissement réel n'est pas associé à une panne.
 - Référence technique indépendante, non localisée à Shenzhen : **Jemimus**, [HP server racks behind glass – IMG 3670.jpg](https://commons.wikimedia.org/wiki/File:HP_server_racks_behind_glass_-_IMG_3670.jpg), 05/07/2008, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Photographie originale (3072 × 2304) téléchargée et inspectée ; elle documente le type de protection des armoires, pas les installations du collège chinois.
 - Ancienne illustration Canva conservée sans modification et accessible via le volet « Comparer avec l’ancienne illustration (facultatif) ». La synthèse reprend désormais la BD de la séquence. Aucun exercice, corrigé, réponse, barème, données, QCM, voix, animation ni film modifié.
+
+
+## Boucle 11 — lecture vectorielle et portabilité (29/12/2026)
+
+Versions dérivées CC0 1.0, Sentinelle du Continuum ; auteurs et documents d’origine conservés ci-dessus. Aucun dessin documentaire ou résultat de mesure ajouté.
+
+| Version | Original préservé | Gain et contrôle |
+|---|---|---|
+| `Images/familles_de_solutions_b11.svg` | `Images/familles_de_solutions.svg` | Restaurer les trois ensembles et leur égalité de présentation, y compris les exemples. La formulation sur les solutions passives distingue l’énergie dédiée à l’usage (pas un bilan de fabrication nul). Explorer trois familles sans sélectionner une solution à la place de l’élève. |

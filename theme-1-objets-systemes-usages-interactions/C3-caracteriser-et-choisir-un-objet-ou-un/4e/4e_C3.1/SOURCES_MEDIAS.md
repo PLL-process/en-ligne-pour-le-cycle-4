@@ -58,3 +58,13 @@ Pour les redessiner : `python3 _outils/document_qcm.py documents_qcm_4e_C3.1.jso
 | `Images/situation_flotte_hangzhou_bd.jpg` | Illustration BD réaliste contemporaine générée par IA (ChatGPT), 1 536 × 1 024, adaptation/composition fictive d'après deux références visuelles historiques | Payton Chung, 21/01/2011 : [station de vélos au lac de l'Ouest](https://commons.wikimedia.org/wiki/File:Hangzhou_bike_sharing_station.jpg) ; Hermann Luyken, 21/11/2014 : [promenade du lac de l'Ouest, Sangongyuan](https://commons.wikimedia.org/wiki/File:2014.11.21.083914_Kiosk_Sangongyuan_Park_Xihu_Hangzhou.jpg) ; adaptation par Sentinelle du Continuum pour Pascal, 29/12/2026 | Références [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) et [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), attribution sous l'image ; adaptation diffusée en CC BY 2.0 | Mise en situation humaine de la démarche de choix de flotte, sans montrer les quatre propositions ni donner des critères/résultats. Les agents, la scène et l'objet sont illustratifs, non documentaires. Les données simulées ne décrivent pas la flotte réelle. |
 
 L'ancienne illustration Canva reste intacte, accessible par le volet comparatif et dans les synthèses. Aucune modification du scénario, des données, des exercices, des scripts ni des médias protégés.
+
+
+## Boucle 11 — lecture vectorielle et portabilité (29/12/2026)
+
+Versions dérivées CC0 1.0, Sentinelle du Continuum ; auteurs et documents d’origine conservés ci-dessus. Aucun dessin documentaire ou résultat de mesure ajouté.
+
+| Version | Original préservé | Gain et contrôle |
+|---|---|---|
+| `Images/appareils_de_mesure_b11.svg` | `Images/appareils_de_mesure.svg` | Attributs explicites pour les valeurs et règles, conservant chaque association d’origine. Choisir un appareil d’après la grandeur et lire l’unité sans confusion de ligne. |
+| `Images/du_besoin_aux_caracteristiques_b11.svg` | `Images/du_besoin_aux_caracteristiques.svg` | Trois colonnes et flèches avec texte explicite et contraste vérifié, sans chiffres ajoutés. Suivre le chemin parole → grandeur / unité / seuil à renseigner, sans seuil fourni. |

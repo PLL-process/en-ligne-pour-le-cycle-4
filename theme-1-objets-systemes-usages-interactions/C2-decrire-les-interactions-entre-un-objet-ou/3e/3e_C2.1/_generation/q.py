@@ -18,7 +18,7 @@ IMG_DEST = {
     "alt": "Trois fiches. Le technicien de maintenance peut réparer et régler la borne ; il a du temps, à l'atelier. L'élue qui vote le budget peut financer ou refuser ; elle a quelques minutes. L'usager debout dans la station peut changer sa façon de faire ; il a trois secondes.",
 }
 IMG_C3 = {
-    "src": "Images/algorigramme_borne_avant.svg",
+    "src": "Images/algorigramme_borne_avant_b11.svg",
     "alt": "Extrait du parcours de l’usagère : la borne encaisse, puis vérifie si le rouleau peut imprimer. Oui mène au titre délivré ; non au titre non délivré.",
 }
 IMG_PROFILS = {
@@ -462,8 +462,7 @@ q(C, "Pourquoi l'algorigramme", "La borne encaisse, puis vérifie si le rouleau 
    "parce que c'est le mode le plus précis des trois",
    "parce que le technicien préfère les schémas",
    "parce que c'est un exercice classique du DNB"],
-  "Un graphique montrerait la fréquence de la panne, un storyboard son effet sur l'usager. Aucun "
-  "des deux ne montre à quel moment le test aurait dû se produire.",
+  "Un graphique montrerait la fréquence de la panne, un storyboard son effet sur l'usager. L’algorigramme indique l’ordre : encaisser, puis tester le papier. Ce document décrit un parcours fautif ; il ne prouve pas à lui seul combien de fois l’incident s’est produit. Pour tester la correction, simule un cas avec papier et un cas sans papier.",
   "Le même incident, sur un graphique : « 3 fois en 30 jours ». Rien sur la cause.",
   "Choisir l'algorigramme par habitude plutôt que par nécessité.",
   ["",

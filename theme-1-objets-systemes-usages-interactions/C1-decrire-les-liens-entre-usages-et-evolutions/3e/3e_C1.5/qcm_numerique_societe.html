@@ -380,7 +380,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><details id="b11-doc-transcript" hidden style="margin:.55rem auto;max-width:42rem;text-align:left;border:1px solid #809caf;border-radius:8px;padding:.65rem;background:#edf5fa;color:#14364a"><summary style="min-height:44px;font-weight:700;cursor:pointer">Lire le document sous forme de texte</summary><p>Lire séparément une valeur, le territoire, la date et la source ; une donnée simulée reste un exemple, pas un chiffre national.</p><p id="b11-doc-text" style="white-space:normal;overflow-wrap:anywhere"></p><p><a id="b11-doc-orig" target="_blank" rel="noopener" style="color:#075985;text-decoration:underline">Comparer avec le document original (nouvel onglet)</a></p></details></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -452,7 +452,7 @@ const QUESTIONS = [
  d:["Un magasin vend des appareils ; il n'héberge aucun service.","Une antenne transmet ; elle ne stocke rien.","","Un centre de données est un bâtiment, pas un programme."],
  ret:"Le « nuage » est fait de bâtiments : des serveurs, de l'électricité et du froid."},
 {c:"C1.5",n:"Le modèle du gratuit",q:"D'après cette fiche, comment ce jeu gratuit se finance-t-il ?",
- img:{src:"Images/doc_jeu_gratuit.svg",alt:"La fiche d'un jeu pour téléphone, données simulées. Prix : 0 euro. Achats dans le jeu : aucun. Publicités : oui, ciblées. Données collectées : âge, position, temps de jeu, contacts."},
+ img:{src:"Images/doc_jeu_gratuit_premium_b11.svg",alt:"La fiche d'un jeu pour téléphone, données simulées. Prix : 0 euro. Achats dans le jeu : aucun. Publicités : oui, ciblées. Données collectées : âge, position, temps de jeu, contacts."},
  o:["par la publicité, ciblée grâce aux données","par les achats faits dans le jeu","par le prix payé au téléchargement","par la générosité de son éditeur"],r:0,
  expl:"Un service gratuit se paie autrement : ici par la publicité, d'autant mieux payée qu'elle est ciblée. Les données collectées — âge, position, temps de jeu — servent à ce ciblage.",
  ex:"Un annonceur paie plus cher pour montrer sa pub à un joueur adulte, près de chez lui, à l'heure où il joue.",
@@ -460,7 +460,7 @@ const QUESTIONS = [
  d:["","La fiche dit : aucun achat dans le jeu. Relis la ligne « Publicités ».","Le jeu coûte 0 euro : personne ne paie au téléchargement. Cherche ce qui rapporte, sur la fiche.","Un éditeur a des salaires à payer. Cherche, sur la fiche, ce qui lui rapporte de l'argent."],
  ret:"Quand c'est gratuit, ce sont souvent la publicité et les données qui paient."},
 {c:"C1.5",n:"La valeur économique des données",q:"D'après cette fiche, pourquoi les données que collecte ce jeu ont-elles une valeur économique ?",
- img:{src:"Images/doc_jeu_gratuit.svg",alt:"La fiche d'un jeu pour téléphone, données simulées. Prix : 0 euro. Achats dans le jeu : aucun. Publicités : oui, ciblées. Données collectées : âge, position, temps de jeu, contacts."},
+ img:{src:"Images/doc_jeu_gratuit_premium_b11.svg",alt:"La fiche d'un jeu pour téléphone, données simulées. Prix : 0 euro. Achats dans le jeu : aucun. Publicités : oui, ciblées. Données collectées : âge, position, temps de jeu, contacts."},
  o:["parce qu'elles permettent de cibler chaque joueur","parce qu'elles occupent beaucoup de place en mémoire","parce qu'elles sont difficiles à produire","parce que la loi en fixe le prix"],r:0,
  expl:"Une publicité montrée à tout le monde touche peu de gens intéressés. Une publicité montrée à qui vient de chercher exactement cela en touche beaucoup. La donnée ne vaut pas par elle-même : elle vaut par le CIBLAGE qu'elle permet.",
  ex:"Un annonceur paie davantage pour toucher mille personnes choisies que dix mille au hasard.",
@@ -503,7 +503,7 @@ const QUESTIONS = [
  d:["Une coupure est un incident ; la fracture est durable.","L'expression ne parle pas d'un objet cassé mais d'un écart entre des personnes.","","L'incompatibilité entre logiciels porte un autre nom."],
  ret:"Équipement, réseau, compétences : trois fractures, et la troisième est la plus tenace."},
 {c:"C1.5",n:"Argumenter sur le rôle du numérique",q:"Laquelle de ces phrases d'élèves peut se défendre devant la classe ?",
- img:{src:"Images/doc_trois_phrases.svg",alt:"Trois phrases d'élèves sur le numérique. A : « Le numérique pollue énormément, tout le monde le sait. » B : « Le numérique, c'est 4,4 %. » C : « Selon l'ADEME et l'Arcep, le numérique pesait 4,4 % de l'empreinte carbone de la France en 2022. »"},
+ img:{src:"Images/doc_trois_phrases_premium_b11.svg",alt:"Trois phrases d'élèves sur le numérique. A : « Le numérique pollue énormément, tout le monde le sait. » B : « Le numérique, c'est 4,4 %. » C : « Selon l'ADEME et l'Arcep, le numérique pesait 4,4 % de l'empreinte carbone de la France en 2022. »"},
  o:["C : elle dit la valeur, de quoi, qui et quand","B : elle donne un chiffre précis","A : elle dit ce que tout le monde sait","A et B : courtes, donc claires"],r:0,
  expl:"Une phrase se défend quand on peut la vérifier : elle dit la valeur (4,4 %), de quoi c'est la part (l'empreinte carbone de la France), qui l'a mesuré (l'ADEME et l'Arcep) et l'année des données (2022).",
  ex:"« 4,4 % de la pollution » n'a que la valeur : impossible de savoir de quoi on parle.",
@@ -512,7 +512,7 @@ const QUESTIONS = [
  ret:"Une phrase défendable : la valeur, de quoi, qui, quand."},
 /* ═══ C1.3 ═══ */
 {c:"C1.3",n:"D'où vient l'empreinte du numérique",q:"D'après ce document, d'où vient la plus grande part de l'empreinte carbone du numérique en France ?",
- img:{src:"Images/doc_empreinte_numerique_france.svg",alt:"L'empreinte carbone du numérique en France en 2022, selon l'ADEME et l'Arcep, par poste : équipements, environ 50 % ; centres de données, environ 46 % ; réseaux, environ 4 %. Le numérique pèse 4,4 % de l'empreinte carbone de la France, soit 29,5 millions de tonnes équivalent CO₂."},
+ img:{src:"Images/doc_empreinte_numerique_france_premium_b11.svg",alt:"L'empreinte carbone du numérique en France en 2022, selon l'ADEME et l'Arcep, par poste : équipements, environ 50 % ; centres de données, environ 46 % ; réseaux, environ 4 %. Le numérique pèse 4,4 % de l'empreinte carbone de la France, soit 29,5 millions de tonnes équivalent CO₂."},
  o:["des équipements : téléphones, ordinateurs, télévisions","des centres de données, à 46 %","des réseaux qui transportent les données","de l'électricité consommée par les box"],r:0,
  expl:"Selon l'ADEME et l'Arcep, en 2022, environ la moitié de l'empreinte du numérique vient des équipements, surtout de leur fabrication ; 46 % des centres de données ; le reste des réseaux. Le numérique pèse en tout 4,4 % de l'empreinte carbone de la France.",
  ex:"Garder son téléphone deux ans de plus agit sur le premier poste.",
@@ -555,7 +555,7 @@ const QUESTIONS = [
  d:["La langue d'affichage est un réglage, pas un biais.","L'alimentation n'a aucun rapport avec le contenu des réponses.","","La lenteur est une question de performance, pas de justesse."],
  ret:"Un biais n'est pas une panne : c'est le reflet des données d'entraînement."},
 {c:"C1.3",n:"Face à une information virale",q:"Cette publication t'inquiète. Que vérifies-tu d'abord ?",
- img:{src:"Images/doc_publication_virale.svg",alt:"Une publication partagée 12 400 fois, données simulées. Texte : « ALERTE ! L'eau sera coupée trois jours dans toute l'île. Partagez ! » Publiée par @alerte_ile_infos, un compte créé il y a 3 jours. Source citée : aucune."},
+ img:{src:"Images/doc_publication_virale_premium_b11.svg",alt:"Une publication partagée 12 400 fois, données simulées. Texte : « ALERTE ! L'eau sera coupée trois jours dans toute l'île. Partagez ! » Publiée par @alerte_ile_infos, un compte créé il y a 3 jours. Source citée : aucune."},
  o:["le nombre de partages : 12 400","qui l'a publiée, et sur quelle source","s'il faut la partager pour prévenir ta famille","si elle est bien écrite, sans faute"],r:1,
  expl:"Une alerte se vérifie à sa source : qui l'a publiée, et d'où vient l'information. Ici, un compte créé il y a trois jours, sans source : on cherche l'information auprès de l'organisme concerné avant de partager.",
  ex:"Une vraie coupure d'eau est annoncée par le service des eaux ou par la mairie.",
@@ -599,7 +599,7 @@ const QUESTIONS = [
  d:["Le prix n'entre dans aucun des deux indices.","","La consommation électrique relève de l'étiquette énergie, un affichage différent.","Les critères sont élargis : ce n'est pas un simple changement de nom."],
  ret:"La durabilité ajoute la fiabilité à la réparabilité : tenir plus longtemps avant de casser."},
 {c:"C1.4",n:"Le geste qui pèse le plus",q:"D'après ce document, quel geste réduit le plus l'empreinte d'un téléphone ?",
- img:{src:"Images/doc_emissions_appareil.svg",alt:"Les émissions d'un smartphone (iPhone 16, selon Apple, 2024) sur toute sa vie, par étape : fabrication, environ 80 % ; transport, usage et fin de vie, environ 20 %."},
+ img:{src:"Images/doc_emissions_appareil_premium_b11.svg",alt:"Les émissions d'un smartphone (iPhone 16, selon Apple, 2024) sur toute sa vie, par étape : fabrication, environ 80 % ; transport, usage et fin de vie, environ 20 %."},
  o:["changer pour un modèle plus économe en énergie","acheter le modèle le plus récent chaque année","garder ses appareils plus longtemps","éteindre l'écran plus tôt le soir"],r:2,
  expl:"Environ 80 % des émissions d'un appareil viennent de sa fabrication, avant même l'achat. Le garder plus longtemps évite d'en fabriquer un autre : c'est le geste qui pèse le plus.",
  ex:"Garder un téléphone quatre ans au lieu de deux, c'est une fabrication de moins.",
@@ -1680,5 +1680,5 @@ function render(){
  body.append(list);box.hidden=false
 }
 new MutationObserver(render).observe(native,{childList:true,subtree:true});render();
-})();</script></body>
+})();</script><script data-b11-transcript>(()=>{const box=document.getElementById('b11-doc-transcript'),img=document.getElementById('qImg'),num=document.getElementById('qNum'),figure=document.getElementById('qFigure');let key=null;function lire(){const src=img.getAttribute('src')||'',label=img.getAttribute('alt')||'',ok=/^Images\/doc_[\w-]+_premium_b11\.svg$/.test(src)&&!figure.hidden;if(!ok){box.hidden=true;box.open=false;key=null;return}const next=src+'|'+num.textContent;if(next!==key){box.open=false;key=next}box.hidden=false;document.getElementById('b11-doc-text').textContent=label;document.getElementById('b11-doc-orig').setAttribute('href',src.replace('_premium_b11.svg','.svg'))}const ob=new MutationObserver(lire);ob.observe(img,{attributes:true,attributeFilter:['src','alt']});ob.observe(num,{childList:true,subtree:true,characterData:true});ob.observe(figure,{attributes:true,attributeFilter:['hidden']});lire()})();</script></body>
 </html>

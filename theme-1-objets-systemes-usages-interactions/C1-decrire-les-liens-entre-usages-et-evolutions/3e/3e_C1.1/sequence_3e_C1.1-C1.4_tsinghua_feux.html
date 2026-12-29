@@ -4078,7 +4078,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
       l'accord qui manque&nbsp;: unité, période ou périmètre.
       <br>La colonne <code>comparable_directement_en_CO2e</code> ne regarde que l'unité&nbsp;: à toi de vérifier la période et le périmètre.
       <br>Dans le tableur, ajoute une colonne <code>accord_manquant</code> en K, et remplis-la pour tes quatre lignes.</label>
-      <textarea id="a2_matrice" style="min-height:150px" aria-label="Quatre lignes de la matrice de comparabilité, avec la justification de chacune"></textarea>
+      <textarea id="a2_matrice" style="min-height:150px" aria-label="Quatre lignes de la matrice de comparabilité, avec la justification de chacune"></textarea><div data-b11-review data-field="#a2_matrice" data-mode="matrix" style="margin:.55rem 0;padding:.65rem;border:1px solid #859faf;border-radius:8px;background:#edf5fa;color:#14364a"><p style="margin:.1rem 0"><b>Repère de relecture, sans note</b> — Quatre indicateurs différents, chacun suivi d’un verdict et de la raison.</p><button type="button" style="min-height:44px;border:1px solid #075985;border-radius:6px;padding:.35rem .7rem;background:#fff;color:#075985;font-weight:700;cursor:pointer">Relire la forme de ma production</button><output role="status" aria-live="polite" style="display:block;margin:.4rem 0 0">Quand quatre verdicts se trouvent sur une seule ligne, le tableau ne démontre pas quatre comparaisons.</output></div>
     </div>
     <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
       <ul>
@@ -5155,16 +5155,16 @@ const CHECKS = {
                a2_5:"une réponse honnête, qui vaut mieux qu'un oui ou un non inventé"};
     let ok=0; Object.entries(att).forEach(([id,v])=>{ if(val(id)===v) ok++; });
     const t = val("a2_matrice"), b = bas(t);
-    /* quatre lignes, chacune avec un verdict */
-    const verdicts = (b.match(/\boui\b|\bnon\b|a verifier|à verifier/g)||[]).length;
-    /* et une justification qui cite l'un des trois accords */
-    const accords = [/unite/, /periode/, /perimetre/].filter(r=>r.test(b)).length;
-    const complet = lignes(t) >= 4 && verdicts >= 4 && accords >= 2 && t.trim().length >= 200;
+    /* La forme d'une matrice est vérifiable ; la comparabilité elle-même se relit avec le professeur. */
+    const lignesDistinctes = [...new Set(t.split(/\n+/).map(x=>bas(x).replace(/^[0-9]+[.) -]+/, "").replace(/\s+/g," ").trim()).filter(Boolean))];
+    const verdicts = lignesDistinctes.filter(x=>/\b(?:oui|non|a verifier)\b/.test(x)).length;
+    const accords = lignesDistinctes.filter(x=>/unite|periode|perimetre|tous.*accord|meme.*accord/.test(x)).length;
+    const complet = lignesDistinctes.length >= 4 && verdicts >= 4 && accords >= 4;
     let manque = "";
-    if(lignes(t) < 4 || verdicts < 4)
-      manque = " Il faut QUATRE lignes, une par indicateur, chacune avec son verdict : oui, non, ou à vérifier.";
-    else if(accords < 2)
-      manque = " Chaque justification doit nommer l'accord qui manque : l'UNITÉ, la PÉRIODE ou le PÉRIMÈTRE. Dire « ce n'est pas comparable » sans dire pourquoi n'apprend rien.";
+    if(lignesDistinctes.length < 4 || verdicts < 4)
+      manque = " Il faut QUATRE lignes distinctes, une par indicateur, chacune avec son verdict : oui, non, ou à vérifier.";
+    else if(accords < 4)
+      manque = " Chaque ligne doit préciser un accord manquant ou expliquer que les accords sont présents. Ce contrôle porte seulement sur la forme : les verdicts sont à relire avec le professeur.";
     return {score:ok,total:5,valide: ok>=4 && complet, extra: manque};
   },
 
@@ -6243,5 +6243,5 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
-</body>
+<script data-b11-review>(()=>{const host=document.querySelector('[data-b11-review]'),f=document.querySelector(host.dataset.field);if(!f)return;const msg=host.querySelector('output'),btn=host.querySelector('button');const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();function process(){const raw=f.value||'',t=norm(raw),lines=raw.split(/\n+/).map(norm).filter(Boolean),distinct=new Set(lines).size;let info='';if(!t){msg.textContent='Écris d’abord ta réponse dans le champ juste au-dessus.';return}switch(host.dataset.mode){case'matrix':{const verdict=lines.filter(x=>/\b(?:oui|non|a verifier)\b/.test(x)).length;info=`${distinct} ligne(s) différente(s) ; ${verdict} ligne(s) avec un verdict repéré. Vérifie que chaque indicateur apparaît une seule fois et explique l’accord manquant.`;break}case'estimate':info=(/\d/.test(t)?'Valeur écrite. ':'Aucune valeur repérée. ')+(/\b(?:20\d\d|source|ue|france|territoire)\b/.test(t)?'Repère de provenance présent. ':'Provenance ou date à relire. ')+(/estim|mesur|incertitud|limit/.test(t)?'Vocabulaire de portée présent.':'Précise la portée du résultat.');break;case'anomalies':{const moments=lines.filter(x=>/\b(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|\d{1,2}[\/:.-]\d{1,2}|\d{1,2}\s*h)\b/.test(x)).length;info=`${distinct} ligne(s) différente(s), ${moments} avec un repère de date ou d’heure. Relis quatre observations distinctes puis tes deux moyennes ; la classification reste à relire.`;break}case'frein':{const vals=[...new Set((t.match(/\d+(?:[,.]\d+)?\s*(?:m\b|g\b|€|\/\s*5|sur\s*5)/g)||[]))];info=`${vals.length} valeur(s) avec unité ou échelle repérée(s). Associe au moins deux valeurs à leurs critères et vérifie ton compromis dans le tableau.`;break}case'hangzhou':info=(/filtr|tri/.test(t)?'Opération citée. ':'Nomme le tri ou le filtre. ')+(/masqu|supprim|effac|visible/.test(t)?'Repère de visibilité présent.':'Dis ce qui arrive aux lignes non affichées.');break;case'club':info=(/photo|visage|nom|lieu|position|indic/.test(t)?'Élément de publication repéré. ':'Relis ce qui doit rester ou être retiré. ')+(/accord|autoris|consent/.test(t)?'Accord évoqué. ':'Vérifie si tu as parlé de l’accord. ')+(/compte|mot de passe|role|acc[eè]s/.test(t)?'Protection du compte évoquée.':'N’oublie pas le compte.');break;case'arg':info=`${lines.length} ligne(s), ${distinct} différente(s). `+(distinct<lines.length?'Des lignes identiques apparaissent : remplace-les par des idées distinctes. ':'Chaque ligne est différente. ')+(/selon|source|annee|etude|20\d\d/.test(t)?'Source ou année repérée.':'Précise l’origine du fait.');break;case'cyber':info=(/quand|avant|apres|chaque|jour|si |lors/.test(t)?'Moment évoqué. ':'Ajoute quand tu accomplis ce geste. ')+(/comment|avec|en utilisant|via|dans |sur /.test(t)?'Manière évoquée.':'Ajoute comment tu t’y prends.');break}msg.textContent=info+' Ce retour contrôle seulement des repères d’écriture, pas la justesse de ton raisonnement.'}btn.addEventListener('click',process);f.addEventListener('input',()=>{msg.textContent='Texte modifié : relis-le de nouveau si tu le souhaites.'});})();</script></body>
 </html>
