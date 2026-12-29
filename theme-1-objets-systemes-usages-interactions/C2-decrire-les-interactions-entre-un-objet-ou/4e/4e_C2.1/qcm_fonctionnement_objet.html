@@ -378,14 +378,15 @@
   <p class="q-texte" id="qTexte">—</p>
   <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
+  <div class="q-actions"><button class="btn" id="btnValider">✔ Valider ma réponse</button></div>
+  <div class="correction-bloc" id="corrBloc" aria-live="polite"></div>
+  <p data-c2-qcm-relecture style="display:none;border-inline-start:3px solid var(--hl);padding:.5rem .65rem;overflow-wrap:anywhere">Après l’indice ou la correction : reformule la règle avec tes mots avant de passer à la question suivante. Si tu as hésité, dis quelle information t’avait manqué.</p><style>#corrBloc.show + [data-c2-qcm-relecture]{display:block!important}</style>
   <div class="q-actions">
-    <button class="btn" id="btnValider">✔ Valider ma réponse</button>
     <button class="btn ghost" id="btnPrec">← Précédente</button>
     <button class="btn ghost" id="btnSuiv">Suivante →</button>
     <button class="btn ghost" id="btnNonRep">⏭ Prochaine non répondue</button>
     <button class="btn warn" id="btnTerminer">🏁 Terminer et voir le bilan</button>
   </div>
-  <div class="correction-bloc" id="corrBloc" aria-live="polite"></div>
 </section>
 
 <section class="card ecran" id="ecranResultat">
