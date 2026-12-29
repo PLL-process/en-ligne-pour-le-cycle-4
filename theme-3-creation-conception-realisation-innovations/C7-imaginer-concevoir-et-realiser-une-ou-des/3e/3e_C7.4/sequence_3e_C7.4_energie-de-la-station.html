@@ -4294,29 +4294,32 @@ function majBanc(tracer){
   const v = $("verdict");
   if(s.type === "secteur"){
     $("sUtile").textContent = "illimitée";
-    v.textContent = "⚡ Autonomie illimitée — tant qu'il y a du réseau.";
-    v.className = "verdict ok";
+    v.textContent = "⚡ Alimentation disponible tant que le réseau fonctionne ; elle ne satisfait pas, à elle seule, l’objectif de 72 h sans secteur.";
+    v.className = "verdict limite";
   } else if(s.type === "solaire"){
     $("sUtile").textContent = fmt(s.jour, 1) + " Wh PAR JOUR";
     if(tot === 0){ v.textContent = "Rien n'est allumé : il n'y a rien à alimenter."; v.className = "verdict"; }
     else if(s.jour >= tot){
       v.textContent = "☀ Il récolte " + fmt(s.jour, 1) + " Wh par jour pour " + fmt(tot, 2)
         + " consommés : il suffit, avec " + fmt((s.jour / tot - 1) * 100, 0) + " % de marge.";
-      v.className = "verdict ok";
+      v.className = "verdict limite";
     } else {
       v.textContent = "☁ Il récolte " + fmt(s.jour, 1) + " Wh par jour pour " + fmt(tot, 2)
         + " consommés : il NE SUFFIT PAS. Il en manque " + fmt(tot - s.jour, 2) + " Wh chaque jour.";
       v.className = "verdict non";
     }
+    if(tot>0) v.textContent += " Bilan journalier sous l’ensoleillement du modèle : il ne prouve pas une autonomie de 72 h sans soleil. Le stockage utile doit aussi être vérifié.";
   } else {
     $("sUtile").textContent = fmt(s.utile, 1) + " Wh";
     if(tot === 0){ v.textContent = "Rien n'est allumé : il n'y a rien à alimenter."; v.className = "verdict"; }
     else {
       const j = s.utile / tot;
       const txt = j >= 2 ? fmt(j, 1) + " jours" : Math.round(j * 24) + " heures";
-      v.textContent = "🔋 Autonomie : " + txt + "  (" + fmt(s.utile, 1) + " Wh utiles ÷ "
-        + fmt(tot, 2) + " Wh par jour)";
-      v.className = "verdict " + (j >= 2 ? "ok" : j >= 1 ? "limite" : "non");
+      const besoin72=tot*3, ecart=s.utile-besoin72;
+      v.textContent = "🔋 Autonomie estimée : " + txt + " (" + fmt(s.utile, 1) + " Wh utiles ÷ "
+        + fmt(tot, 2) + " Wh par jour). Objectif 72 h sans apport : " + fmt(besoin72,2)
+        + " Wh nécessaires dans ce modèle ; " + (ecart>=0 ? "marge "+fmt(ecart,2)+" Wh" : "manque "+fmt(-ecart,2)+" Wh") + ".";
+      v.className = "verdict " + (j >= 3 ? "ok" : j >= 1 ? "limite" : "non");
     }
     if(tracer) window.__exp.stock = true;
   }

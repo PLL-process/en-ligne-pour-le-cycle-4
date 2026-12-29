@@ -4237,7 +4237,8 @@ function majLien(){
   const txt = JSON.stringify(msg, null, 0);
   document.getElementById("trame").textContent = txt;
   document.getElementById("taille").textContent =
-    txt.length + " caractères — un message court coûte moins d'énergie et passe mieux.";
+    [...txt].length + " caractères · " + new TextEncoder().encode(txt).length + " octets de texte en UTF-8. "
+    + "Moins de données peut réduire le trafic ; l’énergie dépend aussi du protocole, de la liaison et des retransmissions. Ce banc ne mesure pas les joules.";
 
   const u = document.getElementById("recu");
   u.innerHTML = "";

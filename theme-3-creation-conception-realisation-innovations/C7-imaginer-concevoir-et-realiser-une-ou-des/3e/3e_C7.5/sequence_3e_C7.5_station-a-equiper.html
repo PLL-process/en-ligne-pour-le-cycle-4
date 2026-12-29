@@ -4948,9 +4948,15 @@ function verdict(cls, txt){
   v.appendChild(d); v.scrollTop = v.scrollHeight;
 }
 
+let b10MontagePrecedent=null;
 document.getElementById("tester").addEventListener("click", () => {
   const [cls, txt, id] = diagnostic();
-  verdict(cls, txt);
+  const actuel=captureMontage();
+  const montesIci=CONST.filter(c=>actuel[c.id]).map(c=>c.nom+" → "+actuel[c.id]);
+  const variations=b10MontagePrecedent?CONST.filter(c=>b10MontagePrecedent[c.id]!==actuel[c.id]).map(c=>c.nom+" : "+(b10MontagePrecedent[c.id]||"retiré")+" → "+(actuel[c.id]||"retiré")):[];
+  const compare=!b10MontagePrecedent?"Essai de référence de cette session.":variations.length===0?"Montage identique au dernier essai.":variations.length===1?"Une modification isolée : "+variations[0]+".":"Plusieurs modifications ("+variations.length+") : "+variations.join(" ; ")+". Impossible d’attribuer l’effet à une seule.";
+  verdict(cls,txt+" | Montage simulé testé : "+(montesIci.join(" ; ")||"aucun constituant")+". "+compare);
+  b10MontagePrecedent=actuel;
   window.__exp.teste = true;
   window.__exp["diag_" + id] = true;   /* on a VU ce diagnostic-là, pas un autre */
   if(cls === "ko") window.__exp.panne = true;
@@ -4958,6 +4964,7 @@ document.getElementById("tester").addEventListener("click", () => {
   save();
 });
 document.getElementById("demonter").addEventListener("click", () => {
+  b10MontagePrecedent=null;
   CONST.forEach(c => { document.getElementById("pt_" + c.id).value = ""; });
   majEtabli(); verdict("ko", "Établi vide.");
 });

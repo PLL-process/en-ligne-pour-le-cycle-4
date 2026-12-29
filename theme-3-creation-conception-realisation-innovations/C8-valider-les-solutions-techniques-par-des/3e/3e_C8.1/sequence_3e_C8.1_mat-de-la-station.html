@@ -4304,6 +4304,7 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
         <div><button class="btn" id="clCalculer" type="button">▶ Calculer mon cas</button></div>
       </div>
       <p class="lecture" id="clResultat" role="status" aria-live="polite">Saisis les cinq valeurs, puis lance le calcul.</p>
+      <p id="b10-comparaison-cas" role="status" aria-live="polite" class="lecture">Lance deux calculs pour comparer leurs conditions.</p>
       <table class="releve" id="clJournal" aria-label="Tes essais">
         <thead><tr><th>essai</th><th>ton cas</th><th>k</th><th>flèche</th><th>masse</th><th>verdict</th></tr></thead>
         <tbody><tr><td colspan="6" style="color:var(--sub)">Tes essais s'inscriront ici, un par ligne.</td></tr></tbody>
@@ -4784,7 +4785,15 @@ function manquesDuCas(c, r){
 const libelleCas = c => c.mat + " Ø" + fr(c.d, 0) + " × " + fr(c.e, 1) + " · " + fr(c.h, 0) + " mm · " + fr(c.v, 0) + " km/h";
 function montrerJournal(){
   const j = (window.__exp || {}).casJournal || [], tb = $("clJournal").tBodies[0];
-  if(!j.length) return;
+  const comparaison=$("b10-comparaison-cas");
+  if(j.length<2){comparaison.textContent="Lance deux calculs pour comparer leurs conditions. Aucune conclusion mécanique réelle n’est déduite.";if(!j.length)return;}
+  else {
+    const A=j[j.length-2], B=j[j.length-1], ra=calculCas(A), rb=calculCas(B);
+    const noms={mat:"matière",d:"diamètre",e:"épaisseur",h:"hauteur",v:"vitesse de vent"};
+    const changes=Object.keys(noms).filter(k=>A[k]!==B[k]);
+    const deltas="Flèche : "+fr(ra.f,1)+" → "+fr(rb.f,1)+" mm ; masse : "+fr(ra.masse,2)+" → "+fr(rb.masse,2)+" kg ; coefficient : "+fr(ra.k,2)+" → "+fr(rb.k,2)+".";
+    comparaison.textContent=(changes.length===1?"Un seul paramètre changé : "+noms[changes[0]]+".":changes.length===0?"Mêmes paramètres : répétition du modèle.":"Plusieurs paramètres changés : "+changes.map(k=>noms[k]).join(", ")+". Ne pas isoler une cause.")+" "+deltas+" Résultats du modèle seulement.";
+  }
   tb.innerHTML = j.map((c, i) => { const r = calculCas(c), ok = !manquesDuCas(c, r).length;
     return '<tr class="' + (ok ? "ok" : "ko") + '"><td>' + (i + 1) + '</td><td>' + libelleCas(c) + '</td><td>' + fr(r.k, 2)
       + '</td><td>' + fr(r.f, 1) + ' mm</td><td>' + fr(r.masse, 2) + ' kg</td><td>'

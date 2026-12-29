@@ -3508,6 +3508,10 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
 </style>
 <h4>Le tableau de recette</h4>
       <p class="saved-note" id="preuveRecetteV3">Essais observés : 0/13.</p>
+<details id="b10-journal-recette"><summary>Relire les observations du banc simulé</summary>
+<p>Ce tableau contient les observations réellement enregistrées par ce module après un essai. Les anciens compteurs sans détail restent des compteurs, pas des mesures reconstruites.</p>
+<div style="overflow-x:auto"><table aria-label="Observations de recette simulée" style="width:100%;text-align:left"><thead><tr><th scope="col">Essai</th><th scope="col">Observation obtenue</th><th scope="col">Verdict du banc</th></tr></thead><tbody id="b10-recette-lignes"></tbody></table></div>
+</details>
       <p class="small"><a href="#bancCard">Ouvrir le banc</a>. Le chrono mesure la simulation dans ce navigateur, pas les performances de la station réelle. Sur le matériel de classe, consigne tes observations à part et fais-les relire : ce vérificateur ne lit que les essais du simulateur.</p>
       <p class="consigne-tableau"><button type="button" class="voix-consigne" data-voix="voix/c8fc88de2d3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>① Pour chaque essai, compare ce que tu observes au banc au résultat attendu.<br>② <b data-relief="c">Choisis</b> : conforme ou non conforme.</p>
       <table class="recette recette-v3-cartes" role="table" aria-label="Tableau de recette à remplir">
@@ -3953,11 +3957,26 @@ function majRecetteV3(){
   const cas = (window.__exp||{}).recetteV3 || {};
   const reste = Array.from({length:13},(_,i)=>i+1).filter(i=>typeof cas[i]!=="boolean");
   cible.textContent = "Essais observés : "+(13-reste.length)+"/13."+(reste.length?" À jouer : "+reste.join(", ")+".":" Compare les observations au résultat attendu avant de signer le PV.");
+  const corps=$("b10-recette-lignes"), details=(window.__exp||{}).recetteDetailsB10||{};
+  if(corps){
+    corps.replaceChildren();
+    for(let i=1;i<=13;i++){
+      if(typeof cas[i]!=="boolean")continue;
+      const tr=document.createElement("tr");
+      [String(i),details[i]||"Ancien essai : observation détaillée non conservée.",cas[i]?"Conforme dans le banc":"Écart dans le banc"].forEach(t=>{const td=document.createElement("td");td.textContent=t;tr.appendChild(td);});
+      corps.appendChild(tr);
+    }
+  }
 }
-function noterRecetteV3(n, conforme){
+function noterRecetteV3(n, conforme, observation){
   if(!$("preuveRecetteV3")) return;
-  const t = window.__exp.recetteV3 || (window.__exp.recetteV3 = {});
-  if(t[n]!==conforme){ t[n]=conforme; majRecetteV3(); save(false); }
+  const t=window.__exp.recetteV3||(window.__exp.recetteV3={});
+  const d=window.__exp.recetteDetailsB10||(window.__exp.recetteDetailsB10={});
+  if(t[n]!==conforme||d[n]!==observation){
+    t[n]=conforme;
+    if(observation)d[n]=observation;
+    majRecetteV3();save(false);
+  }
 }
 function simSetVent(v, mesureEleve){
   if(!$("simVent")) return;   /* page sans banc d'essai */
@@ -4003,7 +4022,7 @@ function simTick(){
   if(SIM.mesureEleve){
     SIM.mesureEleve = false;
     const t=PAR_ESSAI_RECETTE[v];
-    if(t) noterRecetteV3(t[0], SIM.niveau===t[1] && sonne===(t[1]===3));
+    if(t) noterRecetteV3(t[0], SIM.niveau===t[1] && sonne===(t[1]===3),v+" km/h · "+NOM[SIM.niveau]+" · buzzer "+(sonne?"actif":"muet"));
   }
   /* 4. tracer les expériences (verrous) */
   const e = window.__exp;
@@ -4011,8 +4030,8 @@ function simTick(){
   if(SIM.mouvements >= 6) e.lecture = true;
   SIM.niveauxVus[SIM.niveau] = true;
   if(SIM.niveauxVus[0] && SIM.niveauxVus[1] && SIM.niveauxVus[2] && SIM.niveauxVus[3]) e.niveaux = true;
-  if(e.acquitEnCours && SIM.acquittee && SIM.niveau===3){ e.acquit = true; e.acquitEnCours = false; noterRecetteV3(12,!sonne); }
-  if(e.apresAcquit && SIM.niveau===3 && sonne){ e.retrigger = true; e.apresAcquit = false; noterRecetteV3(13,true); }
+  if(e.acquitEnCours && SIM.acquittee && SIM.niveau===3){ e.acquit = true; e.acquitEnCours = false; noterRecetteV3(12,!sonne,v+" km/h · après appui, buzzer "+(sonne?"actif":"muet")); }
+  if(e.apresAcquit && SIM.niveau===3 && sonne){ e.retrigger = true; e.apresAcquit = false; noterRecetteV3(13,true,v+" km/h · alerte réarmée, buzzer actif"); }
   [62,63,117,118,177,178].forEach(b=>{ if(v===b) e["borne"+b] = true; });
   /* 5. chrono de performance */
   if(SIM.chronoArme && SIM.niveau===3){
@@ -4020,7 +4039,7 @@ function simTick(){
     SIM.chronoArme = false;
     e.chrono = true;
     const plusVite = dt < 1;
-    noterRecetteV3(11,plusVite);
+    noterRecetteV3(11,plusVite,dt.toFixed(3).replace(".",",")+" s affichées (arrondi) ; "+(plusVite?"moins de 1 s":"1 s ou plus")+" avant arrondi, navigateur seulement");
     $("chronoNote").textContent = "⏱ Dans ce navigateur : " + dt.toFixed(3).replace(".",",") +
       " s affichées (arrondi) entre le franchissement simulé et l’affichage. Avant arrondi : " +
       (plusVite ? "moins de 1 s" : "1 s ou plus") + ". Ce n’est pas une mesure de la station réelle.";

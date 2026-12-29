@@ -270,6 +270,18 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b10-diagnostic-style">
+.b10-action{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.b10-action:focus-visible,.b10-mesure button:focus-visible,.b10-mesure input:focus-visible{outline:3px solid #126291;outline-offset:3px}
+.b10-note{margin:.5rem 0;color:#25435b;font-size:.95rem;background:#edf6fb;border:1px solid #aac8da;border-radius:10px;padding:.7rem;line-height:1.55}
+.b10-mesure{margin:.75rem 0;border:1px solid #a9c5d5;border-radius:12px;padding:1rem;background:#f4f9fc;color:#25435b}
+.b10-mesure fieldset{margin:.55rem 0;padding:.6rem;min-width:0;border:1px solid #a9c5d5;border-radius:8px}
+.b10-mesure .b10-paires{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem}
+.b10-mesure input{box-sizing:border-box;width:100%;min-height:44px;font:inherit;border:1px solid #52758a;border-radius:7px;padding:.4rem;background:white;color:#25435b}
+.b10-mesure button{min-height:44px;padding:.6rem .9rem;background:#175775;color:white;border:0;border-radius:8px;font:inherit;cursor:pointer}
+.b10-result{min-height:1.5em;margin:.5rem 0;line-height:1.5}
+@media print{.b10-mesure,.b10-note,.b10-action{display:none!important}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -350,6 +362,7 @@
     <button class="btn" data-mode="melange" title="Les compétences alternent : on apprend à les distinguer">🔀 Entraînement mélangé</button>
     <button class="btn" data-mode="cible">Révision ciblée</button>
     <button class="btn" data-mode="erreurs">Uniquement mes erreurs</button>
+    <button class="btn b10-action" data-mode="premieres-erreurs" aria-pressed="false">🧠 Mes erreurs du premier essai</button>
     <button class="btn" data-mode="marquees">Marquées « à revoir »</button>
   </div>
   <div id="cibleChoix" style="display:none;margin-top:10px;text-align:center">
@@ -416,6 +429,8 @@
   <p id="rEncoura" style="margin-top:12px;font-weight:600;color:var(--warn)"></p>
   <div class="q-actions" style="justify-content:center">
     <button class="btn" id="btnRejouerErreurs">🔁 Réessayer mes erreurs</button>
+    <button type="button" class="btn b10-action" id="b10PremierBilan">🧠 Revoir mes premières erreurs</button>
+    <p class="b10-note" role="status" id="b10Diagnostic"></p>
     <button class="btn warn" id="btnRecommencer">♻ Recommencer entièrement</button>
     <button class="btn ghost" id="btnImprimer">🖨 Imprimer / PDF</button>
     <button class="btn ghost" id="btnRetourQ">← Revenir aux questions</button>
@@ -850,6 +865,12 @@ function setMode(mode){
     const pas=base.length/10; etat.sousListe=[...Array(10).keys()].map(k=>base[Math.floor(k*pas)]);
   }
   else if(mode==="cible"){ const c=$("selComp").value; etat.sousListe=[...Array(N).keys()].filter(i=>QUESTIONS[i].c===c); }
+  else if(mode==="premieres-erreurs"){
+    const p=premiersEssais(); etat.sousListe=[...Array(N).keys()].filter(i=>Number.isInteger(p[i])&&p[i]>=0&&p[i]!==QUESTIONS[i].r);
+    if(!etat.sousListe.length){ signale("Aucune erreur de choix au premier essai. Les questions non répondues restent à faire dans le parcours complet."); return setMode("complet"); }
+    if(!etat.sousListe.includes(etat.courante)) choixTemp=null;
+    signale("Tes erreurs du premier essai : "+etat.sousListe.length+" questions, même si tu les as corrigées depuis. Utilise Réessayer pour refaire un choix ; les notes gardent leur fonctionnement habituel.");
+  }
   else if(mode==="erreurs"){ etat.sousListe=[...Array(N).keys()].filter(i=>etat.validees[i]&&etat.reponses[i]!==QUESTIONS[i].r);
     if(!etat.sousListe.length){ signale("Aucune erreur enregistrée pour l'instant — bravo ! Le parcours complet est réactivé."); return setMode("complet"); } }
   else if(mode==="piege"){ const f=etat.piege, idx=questionsDuPiege(f);
@@ -1049,6 +1070,7 @@ $("btnTerminer").addEventListener("click",()=>{
 });
 $("btnRetourQ").addEventListener("click",()=>montrerEcran("q"));
 $("btnImprimer").addEventListener("click",()=>window.print());
+$("b10PremierBilan").addEventListener("click",()=>{ montrerEcran("q"); setMode("premieres-erreurs"); });
 $("btnRejouerErreurs").addEventListener("click",()=>{ montrerEcran("q"); setMode("erreurs"); });
 $("btnRecommencer").addEventListener("click",()=>{
   if(demande("recommencer","Recommencer entièrement ? Toutes tes réponses et ton temps seront effacés.")){
@@ -1109,7 +1131,17 @@ function rendreResultat(){
 
 /* ───── init ───── */
 document.addEventListener("input",()=>save());
-function rendreTout(){ rendreDash(); rendreGrille(); rendreQuestion(); }
+function b10Diagnostic(){
+  const p=premiersEssais(), idx=[...Array(N).keys()].filter(i=>Number.isInteger(p[i])&&p[i]>=0&&p[i]!==QUESTIONS[i].r);
+  const corriges=idx.filter(i=>etat.validees[i]&&etat.reponses[i]===QUESTIONS[i].r).length;
+  const non=p.filter(v=>v===-1).length;
+  const b=document.querySelector('[data-mode="premieres-erreurs"]');
+  if(b){ b.textContent="🧠 Mes erreurs du premier essai ("+idx.length+")"; b.setAttribute("aria-pressed",String(etat.mode==="premieres-erreurs")); }
+  const r=$("b10PremierBilan"); if(r) r.disabled=!idx.length;
+  const notions=[...new Set(idx.map(i=>QUESTIONS[i].n))].slice(0,3);
+  const z=$("b10Diagnostic"); if(z) z.textContent=idx.length+" erreur"+(idx.length===1?"":"s")+" de choix au premier essai ; "+corriges+" correction"+(corriges===1?"":"s")+" réussie"+(corriges===1?"":"s")+" depuis. "+non+" sans réponse au premier essai. Une erreur corrigée n’est pas oubliée : retrouve-la pour réactiver la notion sans refaire toute la banque."+(notions.length?" Priorité dans cette banque : "+notions.join(" · ")+".":"");
+}
+function rendreTout(){ rendreDash(); rendreGrille(); rendreQuestion(); b10Diagnostic(); }
 restore(); majTimer();
 if(etat.sansMinuteur) $("tStart").disabled=true;
 setMode(etat.mode||"complet");

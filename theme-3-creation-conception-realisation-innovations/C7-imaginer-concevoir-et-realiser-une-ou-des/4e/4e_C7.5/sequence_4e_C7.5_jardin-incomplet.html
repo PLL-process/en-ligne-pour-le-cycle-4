@@ -4254,6 +4254,18 @@ a[data-v7-outil-ici]:focus-visible{outline:3px solid #1b6297;outline-offset:3px}
 .v8-preuve details p{margin:.5rem 0 0}
 @media print{.v8-preuve details{display:none!important}.v8-preuve{background:white!important;border:1px solid #777;color:#111;break-inside:avoid}}
 </style>
+<style id="b10-diagnostic-style">
+.b10-action{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.b10-action:focus-visible,.b10-mesure button:focus-visible,.b10-mesure input:focus-visible{outline:3px solid #126291;outline-offset:3px}
+.b10-note{margin:.5rem 0;color:#25435b;font-size:.95rem;background:#edf6fb;border:1px solid #aac8da;border-radius:10px;padding:.7rem;line-height:1.55}
+.b10-mesure{margin:.75rem 0;border:1px solid #a9c5d5;border-radius:12px;padding:1rem;background:#f4f9fc;color:#25435b}
+.b10-mesure fieldset{margin:.55rem 0;padding:.6rem;min-width:0;border:1px solid #a9c5d5;border-radius:8px}
+.b10-mesure .b10-paires{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem}
+.b10-mesure input{box-sizing:border-box;width:100%;min-height:44px;font:inherit;border:1px solid #52758a;border-radius:7px;padding:.4rem;background:white;color:#25435b}
+.b10-mesure button{min-height:44px;padding:.6rem .9rem;background:#175775;color:white;border:0;border-radius:8px;font:inherit;cursor:pointer}
+.b10-result{min-height:1.5em;margin:.5rem 0;line-height:1.5}
+@media print{.b10-mesure,.b10-note,.b10-action{display:none!important}}
+.b10-unite{display:block;color:#25435b;background:#edf6fb;border:1px solid #aac8da;border-radius:8px;margin:.4rem 0;padding:.4rem;line-height:1.4;text-align:left}.b10-unite button{min-height:44px;background:#175775;color:white;font:inherit;border:0;border-radius:7px;padding:.4rem .8rem;white-space:normal}.b10-unite button:focus-visible{outline:3px solid #126291;outline-offset:3px}.b10-unite small{display:block;margin:.25rem 0}.b10-unite [role=status]{display:block;min-height:1.4em}@media print{.b10-unite{display:none!important}}</style>
 </head>
 <body>
 
@@ -4935,7 +4947,7 @@ SI humidite &lt; 35 ALORS
   <div class="exo">
 
     <p id="lib-a2q1"><b>1.</b> Combien de milliampères le montage du cas 2 demande-t-il en tout ?</p>
-    <input aria-labelledby="lib-a2q1" type="text" inputmode="numeric" id="a2q1" placeholder="… mA">
+    <input aria-labelledby="lib-a2q1" type="text" inputmode="numeric" id="a2q1" placeholder="… mA" aria-describedby="b10-hint-a2q1 b10-status-a2q1"><span class="b10-unite"><small id="b10-hint-a2q1">Unité attendue : mA. Nombre seul ou avec cette unité.</small><button type="button" class="b10-action" data-b10-nb="a2q1">Vérifier cette valeur</button><span id="b10-status-a2q1" role="status" aria-live="polite"></span></span>
     <fieldset class="qcm-groupe" id="a2q2" data-melange="1">
   <legend><b>2.</b> Pourquoi la carte redémarre-t-elle exactement au démarrage de la pompe ?</legend>
   <div class="qcm-option"><input type="radio" name="a2q2" id="a2q2__2" value="la pompe envoie de l&#x27;eau sur la carte et provoque un court-circuit" data-pourquoi="Rien ne mouille la carte : le redémarrage tombe pile au démarrage de la pompe. Relis le moment du redémarrage et compare-le au démarrage de la pompe."><label for="a2q2__2">la pompe envoie de l'eau sur la carte et provoque un court-circuit</label></div>
@@ -5211,8 +5223,18 @@ function sv(id, ok){ const e = $(id); if(!e) return 0;
 function pres(id, min){ const e = $(id); const ok = e.value.trim().length >= (min || 15);
   e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim());
   qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
-function nb(id, attendu, tol){ const e = $(id); const v = parseFloat((e.value||"").replace(",", "."));
-  const ok = !isNaN(v) && Math.abs(v - attendu) <= (tol || 0);
+function b10LireNombre(id, brut){
+  const unite = id==="a2q1" ? "mA|milliamp[eè]res?" : id==="rel4" ? "Wh(?:\\s*(?:/\\s*(?:j|jour)|par\\s+jour))" : "Wh|wattheures?";
+  const joli = String(brut||"").trim(), m = joli.match(new RegExp("^([0-9]+(?:[,.][0-9]+)?)\\s*(?:("+unite+"))?$"));
+  return m ? Number(m[1].replace(",",".")) : NaN;
+}
+function nb(id, attendu, tol){ const e = $(id); const brut=e.value.trim(), v=b10LireNombre(id,brut);
+  const ok=Number.isFinite(v) && Math.abs(v-attendu) <= (tol||0)+1e-10;
+  const z=document.getElementById("b10-status-"+id);
+  if(z){ const u=id==="a2q1"?"mA":id==="rel4"?"Wh par jour":"Wh";
+    z.textContent=!brut?"Saisis d’abord la valeur observée.":!Number.isFinite(v)?"Vérifie le nombre et l’unité demandée ("+u+"). Utilise la virgule ou le point, sans autre texte.":ok?"✓ Valeur cohérente avec ce relevé.":id==="a2q1"?"À revoir : additionne les intensités des éléments demandés, en mA.":"À revoir : identifie la source et relis l’énergie utile sur le banc.";
+    e.setAttribute("aria-invalid",String(!!brut&&!ok));
+  }
   e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim());
   qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
 function lignes(id, n, mini){ const e = $(id);
@@ -6939,5 +6961,6 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b10-unites-script">(function(){const c={"a2q1": [800, 0]};document.querySelectorAll("[data-b10-nb]").forEach(b=>{const i=b.dataset.b10Nb,e=document.getElementById(i);b.addEventListener("click",()=>nb(i,c[i][0],c[i][1]));e.addEventListener("input",()=>{document.getElementById("b10-status-"+i).textContent="";e.removeAttribute("aria-invalid");});});})();</script>
 </body>
 </html>
