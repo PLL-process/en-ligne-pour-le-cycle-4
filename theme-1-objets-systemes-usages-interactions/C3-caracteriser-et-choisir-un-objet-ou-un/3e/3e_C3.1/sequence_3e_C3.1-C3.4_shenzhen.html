@@ -4225,10 +4225,37 @@ négociable.</span></td></tr></tbody></table></div></div><fieldset class="qcm-gr
 
   <h4 aria-level="3">d) Mets ton protocole en œuvre <span style="color:var(--sub);font-size:.9em">(~20 min)</span></h4>
   <p>Avant le local des serveurs, essaie ton protocole dans <b>ta salle de classe</b>.
-  <br>Relève la température en <b>trois points</b>&nbsp;: près de la porte, au milieu de la salle, en haut d'une armoire.
+  <br>Relève la température en <b>trois points</b>&nbsp;: près de la porte, au milieu de la salle, en hauteur près d’une armoire, seulement si le point est accessible <b>sans monter ni grimper</b> ; sinon choisis un autre point accessible et note sa hauteur.
   <br>Recommence <b>dix minutes plus tard</b>, aux mêmes endroits. Note aussi la température dehors.</p>
-  <details class="aide"><summary>🌡️ Pas de thermomètre&nbsp;? Voici un relevé à utiliser</summary>
-    <p>Données simulées&nbsp;: une autre classe a fait ces relevés dans sa salle, un matin.</p>
+  <details class="aide" id="releve-spatial-classe"><summary>🌡️ Pas de thermomètre&nbsp;? Explore un relevé simulé</summary>
+    <p>Données simulées&nbsp;: exemple fictif d’une autre classe, un matin. Elles ne proviennent pas d’une mesure réelle.</p>
+    <div data-thermal-map style="border:1px solid #90b4c6;border-radius:16px;padding:12px;background:#f2f8fb;color:#102b3f;margin:12px 0;max-width:100%;box-sizing:border-box">
+      <p style="margin:0 0 8px;font-weight:700;color:#123955">Carte des relevés · salle de classe fictive de Shenzhen</p>
+      <p style="margin:0 0 10px;font-size:.95em">Change l'heure : les quatre valeurs du même relevé s'affichent aux points de mesure. Ce schéma est une représentation des données simulées, pas une mesure réelle ni une carte thermique continue.</p>
+      <div role="group" aria-label="Moment du relevé" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <button type="button" class="btn small" data-thermal-time="0" aria-pressed="true">10 h 00</button>
+        <button type="button" class="btn small" data-thermal-time="1" aria-pressed="false">10 h 10</button>
+      </div>
+      <svg viewBox="0 0 360 264" role="img" aria-labelledby="thermo-map-title thermo-map-desc" style="width:100%;max-width:580px;height:auto;display:block;margin:auto;background:#fff;border-radius:12px;box-shadow:0 2px 6px #20364a20">
+        <title id="thermo-map-title">Coupe schématique : quatre points de mesure</title><desc id="thermo-map-desc">Les points de mesure sont à l'extérieur, près de la porte, au milieu de la classe et en hauteur près d'une armoire. Les chiffres évoluent selon l'heure choisie ; ils proviennent du tableau.</desc>
+        <rect x="11" y="12" width="338" height="240" rx="12" fill="#edf5fa" stroke="#9ab4c3"/>
+        <path d="M94 51H339V234H94" fill="#f9fcff" stroke="#58778b" stroke-width="2"/>
+        <path d="M94 51V142M94 221V234M11 234H349" stroke="#58778b" stroke-width="2" fill="none"/>
+        <path d="M95 142L115 153V221H95Z" fill="#d5e0e7" stroke="#58778b"/>
+        <rect x="244" y="128" width="70" height="105" rx="3" fill="#d0dde4" stroke="#58778b"/><path d="M279 128V233M269 174v13M289 174v13" stroke="#7792a2" fill="none"/>
+        <path d="M154 191h73v9h-73zM162 200v23M218 200v23" fill="#bdcdd5" stroke="#58778b" stroke-width="2"/>
+        <text x="19" y="34" fill="#29485b" font-family="Arial,sans-serif" font-size="10" font-weight="bold">EXTÉRIEUR</text><text x="106" y="34" fill="#29485b" font-family="Arial,sans-serif" font-size="10" font-weight="bold">SALLE · COUPE DE PRINCIPE</text>
+        <g font-family="Arial,sans-serif" font-size="10" fill="#16384d"><path d="M112 161l12-40" stroke="#295465"/><circle cx="112" cy="161" r="4" fill="#19647e" stroke="white"/><rect x="100" y="87" width="80" height="34" rx="7" fill="white" stroke="#759aaf"/><text x="107" y="98">Porte</text><text data-temp-value="0" x="107" y="112" font-weight="bold" font-size="13">22,5 °C</text>
+          <path d="M193 175v-16" stroke="#295465"/><circle cx="193" cy="175" r="4" fill="#19647e" stroke="white"/><rect x="155" y="126" width="79" height="34" rx="7" fill="white" stroke="#759aaf"/><text x="162" y="138">Milieu</text><text data-temp-value="1" x="162" y="152" font-weight="bold" font-size="13">23,1 °C</text>
+          <path d="M279 121v-22" stroke="#295465"/><circle cx="279" cy="121" r="4" fill="#19647e" stroke="white"/><rect x="241" y="66" width="91" height="34" rx="7" fill="white" stroke="#759aaf"/><text x="248" y="78">Haut armoire</text><text data-temp-value="2" x="248" y="92" font-weight="bold" font-size="13">24,0 °C</text>
+          <path d="M54 124v17" stroke="#295465"/><circle cx="54" cy="141" r="4" fill="#19647e" stroke="white"/><rect x="18" y="91" width="68" height="34" rx="7" fill="white" stroke="#759aaf"/><text x="25" y="103">Dehors</text><text data-temp-value="3" x="25" y="117" font-weight="bold" font-size="13">19,0 °C</text></g>
+      </svg>
+      <p data-thermal-status aria-live="polite" style="font-weight:600;margin:10px 0 0;font-size:.9em">10 h 00 · Porte : 22,5 °C ; milieu : 23,1 °C ; haut de l’armoire : 24,0 °C ; dehors : 19,0 °C.</p>
+      <p style="margin:8px 0 0;font-size:.9em">Pour interpréter les différences, compare les mêmes points aux mêmes heures ; la cause d'une variation ne peut pas être déduite des seules températures.</p>
+      <noscript><p>Le changement d’heure nécessite JavaScript. Le tableau ci-dessous contient les deux relevés complets.</p></noscript>
+    </div>
+    <script id="thermo-releve-script">(function(){'use strict';var panel=document.querySelector('[data-thermal-map]');if(!panel)return;var data=[['22,5 °C','23,1 °C','24,0 °C','19,0 °C'],['22,8 °C','23,6 °C','24,7 °C','19,0 °C']];var times=['10 h 00','10 h 10'];var btns=Array.from(panel.querySelectorAll('[data-thermal-time]'));var values=Array.from(panel.querySelectorAll('[data-temp-value]'));var live=panel.querySelector('[data-thermal-status]');function show(i){if(i!==0&&i!==1)return;values.forEach(function(el,k){el.textContent=data[i][k];});btns.forEach(function(el,k){el.setAttribute('aria-pressed',String(i===k));el.style.background=i===k?'#125a77':'#e5f1f7';el.style.color=i===k?'#fff':'#173e54';el.style.border='2px solid #125a77';el.style.fontWeight=i===k?'700':'500';});live.textContent=times[i]+' · Porte : '+data[i][0]+' ; milieu : '+data[i][1]+' ; haut de l’armoire : '+data[i][2]+' ; dehors : '+data[i][3]+'.';}btns.forEach(function(el,k){el.addEventListener('click',function(){show(k);});});show(0);})();</script>
+
     <table>
       <tr><th>Où</th><th>10 h 00</th><th>10 h 10</th></tr>
       <tr><td>Près de la porte</td><td>22,5 °C</td><td>22,8 °C</td></tr>
@@ -4238,7 +4265,7 @@ négociable.</span></td></tr></tbody></table></div></div><fieldset class="qcm-gr
     </table>
   </details>
   <div class="assoc">
-    <label for="a3_essai">Écris tes relevés, ou reprends ceux de l'autre classe. Dis où il fait le plus chaud, et de combien. <br>Puis dis ce que tu changerais dans ton protocole.</label>
+    <label for="a3_essai">Écris tes relevés, ou reprends le jeu de données simulé. Dis où il fait le plus chaud, et de combien. <br>Puis dis ce que tu changerais dans ton protocole.</label>
     <textarea id="a3_essai" style="min-height:110px" aria-label="Tes relevés dans la salle de classe, et ce que tu changerais dans ton protocole"></textarea>
   </div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -4279,10 +4306,10 @@ négociable.</span></td></tr></tbody></table></div></div><fieldset class="qcm-gr
     <p>Enfin, la <b>température extérieure</b> doit figurer dans le protocole. Sans elle, un relevé
     à 30 °C ne veut rien dire&nbsp;: on ne sait pas s'il traduit un local performant ou une journée
     fraîche.</p>
-    <p><b>d) La mise en œuvre.</b> Chaque salle donne ses propres valeurs. Avec le relevé de l'autre classe, à 10 h 10&nbsp;:
+    <p><b>d) La mise en œuvre.</b> Chaque salle donne ses propres valeurs. Avec les relevés simulés, à 10 h 10&nbsp;:
     <br>· le plus chaud est en haut de l'armoire (24,7 °C), le plus frais près de la porte (22,8 °C)&nbsp;;
     <br>· l'écart est de 24,7 − 22,8 = <b>1,9 °C</b>&nbsp;: un seul point de mesure ne suffit pas&nbsp;;
-    <br>· dehors, rien n'a changé (19,0 °C)&nbsp;: la hausse vient de la salle, par exemple des élèves et des appareils allumés.
+    <br>· dehors, le relevé reste à 19,0 °C&nbsp;: dans cet exemple, la température intérieure augmente ; la cause de la hausse n’est pas établie (la présence d’élèves ou d’appareils allumés sont des hypothèses à vérifier).
     <br>Ce qu'on ajoute souvent au protocole après un essai&nbsp;: attendre que l'affichage du thermomètre ne bouge plus, et noter si la porte est ouverte ou fermée.</p>
   </details>
   <p class="retenir">🧠 <b>À retenir</b>&nbsp;: définir un protocole, c'est le rendre exécutable par
