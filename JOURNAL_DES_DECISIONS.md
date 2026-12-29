@@ -49615,3 +49615,9 @@ passage : `tests_3e_C8.2_sequence.mjs` (49/50, déjà sur `main`) cherchait enco
 
 - Pascal valide explicitement à 16 h 47 la nouvelle illustration après comparaison avant/après. Nouveau fichier `Images/situation_livraisons_shanghai_premium.png` : dépôt fictif, camionnette thermique actuelle et trois alternatives à l'arrêt, proportions plausibles, aucun panache de fumée ni gagnant visuel. Le paysage évoque Shanghai sans prétendre reproduire un site réel. Les données restent simulées ; le choix est argumenté à partir de celles-ci. Illustration Canva précédente préservée.
 - Modification uniquement de la figure (src, alt, légende et provenance), sources et rapport tests du dossier. Comparaison réversible au caractère près : 27 scripts inchangés, un src sur 460 attributs src/href/poster/id modifié. PNG décodé 1536 × 1024, SHA256 validé. CSV, questions, exercices, films, voix et moteurs inchangés ; bancs historiques et hors ligne non rejoués avant publication.
+
+
+### 28/12/2026 : Sentinelle, comparaison des mâts au vent (3e C8.1)
+
+- Modernisation dans le mandat visuel autonome de Pascal. Le visuel Canva montrait une barre carrée alors que les profils du modèle de simulation sont ronds : tube aluminium Ø50 × 3 mm et barre pleine acier Ø20 mm, hauteur commune 2 m. Nouvelle illustration IA documentée (relief de Sainte-Luce, Christelle EL JAMALI 2019, photographie non reproduite), sans indication de choix ou preuve physique.
+- Deux rendus et sources de modélisation Blender originaux complémentaires : diamètre extérieur, épaisseur et hauteur vérifiés à 1e-6 m, gros plan des sections creuse/pleine ; aucune simulation mécanique. Ressource facultative intégrée à la question, sans quitter la séquence. Original Canva, QCM, synthèses, questions, voix et films intacts. 23 scripts identiques, inversion exacte du seul bloc visuel, trois médias décodés et inspectés. Rapport et SOURCES_MEDIAS dans le dossier. Garde et déploiement à contrôler avant annonce.
