@@ -49800,3 +49800,12 @@ Palier 2 (version scindée et complète), avec renvoi du palier 1, même projet 
 ### 2026-12-29 — Thème 1, Shenzhen 3e C3.1–C3.4 : visualiser un relevé thermique
 
 Activité 3 d), repli sans matériel : document spatial interactif original à deux heures, quatre points et huit valeurs déjà présentes dans le tableau. La coupe est explicitement schématique et les données fictives, sans interpolation ni mesure réelle ; tableau et réponse écrite conservés. Une mesure en hauteur doit rester accessible sans monter ni grimper ; la hausse observée ne permet pas de prouver sa cause. 27 assertions DOM exécutées (test initial rouge, puis vert), 25 scripts anciens identiques, SVG rendu et retouché après inspection. Rapport ciblé ajouté ; pas de modification des synthèses, QCM, voix, films, TP ou barèmes. Chromium local indisponible : vérification navigateur publiée à suivre, aucun essai physique revendiqué.
+
+
+### 2026-12-29 — Nouvelle boucle, thème 1 : onze modernisations complémentaires
+
+Pascal demande le 29 décembre à 14 h 17 une boucle d’exigence accrue, par lots de trente et dans l’ordre des thèmes. Après le relevé thermique Shenzhen (#1894), onze interventions distinctes sur neuf séquences :
+- 4e C1.4 : HTTPS, exemples de schéma/connexion et distinction chiffrement/confiance du site ; 5e C1.5 : compte partagé/individuel et attribution des traces ; 5e C1.3 Hangzhou : décomposer un nom de fichier fictif ; 3e C1.5 : visualiser les proportions imbriquées 4,4 % puis 50 %, ≈2,2 % du total.
+- 3e C2.1 Pékin : taux et dénominateurs sur exemple fictif distinct ; 4e C2.1 Hangzhou : même moyenne, maximum différent ; 5e C2.1 Shenzhen : quatre schémas de pluie, distinguer écoulement et preuve d’étanchéité.
+- 4e C3.1 Hangzhou : impact par kilomètre et résolution de balance ; 5e C3.1 Shanghai : Wh/kWh et comparabilité des conditions de protocole.
+Rapports ciblés, 100+107+50 scripts existants strictement préservés, nouveaux mini-labos à côté des exercices, aucun film/voix/TP/QCM/synthèse/notation changé. C1 quatre états de document et calculs ; C2 54 assertions DOM ; C3 91 assertions DOM ; contrôles structurels et préservation indépendants. Rendus Inkscape inspectés pour les quatre schémas de pluie. Tests navigateur publiés à suivre et aucune mesure matérielle revendiquée.
