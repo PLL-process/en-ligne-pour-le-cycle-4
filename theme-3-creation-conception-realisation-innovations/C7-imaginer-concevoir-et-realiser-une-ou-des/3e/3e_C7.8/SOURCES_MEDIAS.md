@@ -18,3 +18,12 @@ de l'objet » ; Canva autorisé « pour des images réalistes et autres ». Règ
 |---|---|---|---|---|
 | `Images/doc_message_station.svg` | Les huit champs qu'un message d'une station pourrait porter, avec une valeur d'exemple et ce que dit chacun — sans dire lesquels envoyer. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_3e_C7.8.json`, lui-même LU dans la séquence par `documents_qcm.py` (`const CHAMPS` du banc). | CC0, comme les images du dépôt | QCM, q2, q3, q4, q6, q7 |
 | `Images/doc_essais_station.svg` | Les six essais de la recette de la liaison entre Le Robert et Sainte-Anne — sans dire ce que chacun prouve. | Même chaîne, lu dans l'activité 4 de la séquence. | CC0 | QCM, q24, q25, q26 |
+
+
+## 29/12/2026 — Modernisation BD ancrée à New York (Sentinelle du Continuum)
+
+- `Images/situation_deux_stations_brooklyn_bd.jpg` : création IA originale (ChatGPT), JPEG 1536 × 1024, SHA256 `a4b6e8cc03a29ba9da588e3af1a245beb590a7b0936513fa3e83aacb05bce108`. Avant : une seule station sur un toit martiniquais, illustration peu lisible de la dualité des objets. Après : deux répliques fictives permettent d’identifier la situation de communication, en ancrant l’atelier à Brooklyn. Le cas Robert/Sainte-Anne et ses 30 km est une simulation explicitement conservée ; les identifiants, mesures, exercices et évaluations restent identiques. Aucun diagnostic ou modèle de comportement n’est donné.
+- [Jim.henderson, façade PS 196, East Williamsburg, Brooklyn, 28/10/2017](https://commons.wikimedia.org/wiki/File:Bushwick_Av_%26_Meserole_St_PS_196_jeh.jpg), CC BY-SA 4.0, original SHA1 `20f51ba189697715c39b42cb7d2e246a7aefc0e0`.
+- [Kidfly182, Lower Manhattan depuis Brooklyn Bridge Park, 23/06/2025](https://commons.wikimedia.org/wiki/File:Lower_Manhattan_Skyline_June_2025_024.jpg), CC BY 4.0, original SHA1 `f2b7f46b474cb8ba3e631410cd1aabd2710ee359`.
+- Photos consultées et inspectées comme références architecturales, non reprises dans l’image comme documents réels. Continuité technique assurée d’après le visuel déjà documenté `situation_station_reseau_sainte_luce.png` (3e_C4.7) ; équipement et emplacement fictifs. L’illustration ne remplace ni schéma, ni protocole, ni photo de preuve.
+- L’original est conservé et accessible dans un volet facultatif. Aucun changement de capture authentique, film, voix, QCM (hors éventuel titre), exercices, données ou scripts.

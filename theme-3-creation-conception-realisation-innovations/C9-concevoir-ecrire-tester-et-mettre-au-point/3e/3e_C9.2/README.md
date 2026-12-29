@@ -1,4 +1,4 @@
-# 3e_C9.2 — « La station d'alerte cyclonique se programme » (Thème 3 · Martinique)
+# 3e_C9.2 — « La station d'alerte cyclonique se programme » (Thème 3 · New York)
 
 > Réaliser et mettre au point un programme commandant un système réel incluant
 > une interaction entre un humain et une machine.

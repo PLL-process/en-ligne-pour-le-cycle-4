@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="../../../../_ressources-communes/code-colore/code-colore.css">
 <script src="../../../../_ressources-communes/code-colore/code-colore.js"></script>
-<title>Thème 3 · Martinique — 3e : La station d'alerte cyclonique se programme (3e_C9.2 + 3e_C8.3)</title>
+<title>Thème 3 · New York — 3e : La station d'alerte cyclonique se programme (3e_C9.2 + 3e_C8.3)</title>
 <script>
 /* Règle d'or n°300 — le groupe porte sa valeur (vague du 20/09/2026) : tout ce qui
    lisait ou écrivait `champ.value` sur l'ancienne liste déroulante continue de
@@ -3912,7 +3912,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
 
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="lexique_3e_C9.2.html">📖 Lexique</a></nav>
 <main id="principal">
-<h1>Thème 3 · Martinique — 3e : La station d'alerte cyclonique se programme — Besoin et algorithme</h1>
+<h1>Thème 3 · New York — 3e : La station d'alerte cyclonique se programme — Besoin et algorithme</h1>
 <p class="subtitle">🎯 Page 1 sur 4 · séances 1 et 2 (2 séances de 55 min) — Comprendre ce que la mairie demande, et écrire l'algorithme AVANT de programmer.</p>
 <p class="repli-tout-en-un">📄 Réseau capricieux, ou besoin de tout avoir sous la main ? <a href="sequence_3e_C9.2-C8.3_station_alerte_cyclonique.html">La séquence entière en une seule page</a> — mêmes activités, mêmes réponses enregistrées, aucun chargement entre les séances.</p>
 <div class="badges">
@@ -4024,13 +4024,18 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
 <section class="card">
   <h2>📖 Situation déclenchante</h2>
   <div class="declencheur">
-    <p><b>Lundi matin, Martinique.</b><br>Le principal te tend un courrier arrivé au club techno. <br>La mairie a visité
-    l'exposition du Thème 2 — celle où vous aviez expliqué comment fonctionne une station d'alerte cyclonique. <br>Elle ne veut plus une explication&nbsp;: elle veut la station. En vrai, dans la cour, avant la saison cyclonique.</p>
+    <p><b>Lundi matin, Brooklyn (New York).</b><br>Dans un cadre d’échange pédagogique fictif, la principale remet au club techno un courrier d’une mairie martiniquaise partenaire du collège. <br>Cette mairie a vu l'exposition du Thème 2, où le collège de Martinique expliquait le fonctionnement d’une station d’alerte cyclonique. <br>Elle souhaite faire réaliser et vérifier un prototype pour sa cour ; ton équipe new-yorkaise prépare les preuves de fonctionnement avec ses partenaires avant la saison cyclonique.</p>
   <figure class="situation-photo">
+    <img src="Images/situation_courrier_brooklyn_bd.jpg" width="1536" height="1024" loading="lazy" alt="Deux cases : à Brooklyn, la principale remet une enveloppe fermée aux élèves et à leur professeur ; dans une seconde case, station d’alerte fictive dans un collège de Martinique.">
+    <figcaption>À Brooklyn, le courrier du partenaire martiniquais arrive au club techno. Comment prouver que le prototype respecte son cahier des charges ? <br><i>BD contemporaine originale générée par IA (ChatGPT). Décors fictifs inspirés du <a href="https://commons.wikimedia.org/wiki/File:Bushwick_Av_%26_Meserole_St_PS_196_jeh.jpg" target="_blank" rel="noopener noreferrer">bâtiment scolaire PS 196 à Brooklyn (Jim.henderson, 2017, CC BY-SA 4.0)</a> et de la <a href="https://site.ac-martinique.fr/clg-sainteluce/?page_id=57" target="_blank" rel="noopener noreferrer">référence architecturale du collège de Sainte-Luce (Académie de Martinique, 2015)</a>. Courrier, échange, personnages et implantation de la station fictifs ; aucun document officiel représenté.</i></figcaption>
+  </figure>
+  <details class="etayage"><summary>Voir l’illustration précédente (facultatif)</summary>
+    <figure class="situation-photo">
     <img src="Images/situation_courrier_mairie.png" width="1536" height="1024" loading="lazy"
          alt="Une enveloppe posée sur le rebord d'une fenêtre. Dehors, la cour d'un collège aux bâtiments clairs, sous un ciel d'orage.">
     <figcaption>Le courrier de la mairie, et la saison cyclonique qui approche : la commune veut la vraie station, dans la cour. <br><i>Image générée par IA (Canva).</i></figcaption>
   </figure>
+  </details>
 
   </div>
   <div class="courrier" aria-label="Courrier de commande de la mairie">
@@ -4040,8 +4045,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
     <b>prototype de station d'alerte cyclonique</b> pour la cour du collège. Le prototype devra&nbsp;:</p>
     <ol class="exigences">
       <li><b>Mesurer la vitesse du vent</b> en continu.</li>
-      <li><b>Afficher en permanence</b> le niveau et la vitesse, sur <b>quatre niveaux</b> repris des seuils
-      officiels de l'échelle des cyclones&nbsp;:
+      <li><b>Afficher en permanence</b> le niveau et la vitesse, sur <b>quatre niveaux</b> de la maquette, inspirés de l'échelle des cyclones&nbsp;:
         <ul>
           <li><b>veille</b> — écran vert — en dessous de <b>63 km/h</b>&nbsp;;</li>
           <li><b>tempête tropicale</b> — écran jaune — à partir de <b>63 km/h</b>&nbsp;;</li>
@@ -4058,7 +4062,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
     </ol>
     <p>Avant toute mise en service, vos services fourniront un <b>procès-verbal de recette</b>&nbsp;: la liste des
     essais réalisés prouvant que le prototype respecte chacune de ces exigences. <br>Vous en établirez
-    <b>deux exemplaires</b>&nbsp;: l'un pour nos services, l'autre pour la <b>ville jumelée de New York</b>, qui suit
+    <b>deux exemplaires</b>&nbsp;: l'un pour nos services, l'autre pour la <b>équipe partenaire fictive de New York</b>, qui suit
     nos travaux sur le risque cyclonique depuis l'ouragan Sandy.</p>
     <p style="text-align:right">Le maire-adjoint aux risques majeurs</p>
   </div>
@@ -4118,13 +4122,11 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
   <details class="prof approfondissement" style="margin-top:1rem">
     <summary>🗽 Pourquoi New York lit-elle aussi ce dossier ?</summary>
     <p>Une ligne du courrier a peut-être attiré ton œil : la mairie demande <b>deux exemplaires</b> du procès-verbal de
-    recette. Le second part à <b>New York</b>, ville jumelée avec la commune.</p>
+    recette. Le second part à <b>New York</b>, dans le cadre de cet échange pédagogique inventé (aucun jumelage officiel n’est affirmé).</p>
     <p>Le <b>29 octobre 2012</b>, l'ouragan <b>Sandy</b> a poussé la mer dans le sud de Manhattan : environ
     <b>4 mètres d'eau</b> à la pointe de l'île, des stations de métro et des tunnels noyés, des centaines de milliers de
     foyers privés d'électricité pendant des jours, et <b>plus de quarante morts</b> dans la ville. <br>New York a découvert
-    qu'elle était bien moins préparée au risque cyclonique que les territoires qui le vivent chaque année. <br>Depuis, elle
-    échange avec eux — et la <b>Martinique</b>, où la saison cyclonique revient de juin à novembre, fait partie de ceux
-    qu'on appelle.</p>
+    qu'elle était bien moins préparée au risque cyclonique que les territoires qui le vivent chaque année. <br>Dans notre scénario, on imagine un échange de méthodes entre une équipe de New York et une équipe de <b>Martinique</b>, où la saison cyclonique revient de juin à novembre.</p>
 
     <details style="margin:.8rem 0">
       <summary>🌀 « Mais New York, ce n'est pas les Caraïbes… » — quatre ouragans qui disent le contraire</summary>
