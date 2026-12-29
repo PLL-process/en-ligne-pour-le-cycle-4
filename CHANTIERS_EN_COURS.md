@@ -359,3 +359,5 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 | Sentinelle (29/12, 14 h 36) | Scratch principal : Pékin/Hangzhou T1, mandat 14h25 | `sentinelle/theme-1/scratch-principal-pekin-hangzhou` | deux HTML, deux vrais SVG de départ, rapport, journal (aucun fichier .sb3 modifié) | préparé et testé, attendre T3 boucle 5 publié puis fusion thématique. |
 
 | Sentinelle (29/12, 14 h 38) | Boucle 5 T3 sept interventions, et bilan 30 | #1897 | plus rien de tenu sur le lot 30 | terminé : f6a8ee6e, garde T3 52586615773 et Pages52587183921 success, 7/7 HTTP exact, Chrome sécurité documentaire visible, conclusion limitée, traction/flexion/fixation testées. Bilan 30/30 remis à Pascal. |
+
+| Sentinelle (29/12, 14 h 41) | Scratch principal : six ateliers T2 (lampadaire, jardin, minuterie, Book Train, auto-test, Toulouse). | `sentinelle/theme-2/scratch-principal-six-ateliers` | six HTML, rapports, trois assets jardin et journal ; aucun SB3 modifié. | préparé et testé ; fusion après T1, vérifier mode Mission lampadaire vrai bloc avant repère historique. |
