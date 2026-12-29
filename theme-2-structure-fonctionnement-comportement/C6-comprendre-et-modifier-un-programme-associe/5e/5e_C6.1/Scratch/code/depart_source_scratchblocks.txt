@@ -1,0 +1,33 @@
+quand @greenFlag est cliqué
+mettre [luminosité \(lux\) v] à (60)
+mettre [passage \(0 ou 1\) v] à (0)
+mettre [SEUIL_NUIT \(lux\) v] à (30)
+mettre [DURÉE \(s\) v] à (5)
+mettre [puissance \(%\) v] à (0)
+mettre [passage précédent v] à (0)
+mettre [fin pleine puissance \(s\) v] à (-1)
+réinitialiser le chronomètre
+répéter indéfiniment
+  si <(luminosité \(lux\) :: variables) < (SEUIL_NUIT \(lux\) :: variables)> alors
+    si <<(passage \(0 ou 1\) :: variables) = (1)> et <(passage précédent :: variables) = (0)>> alors
+      mettre [fin pleine puissance \(s\) v] à ((chronomètre) + (DURÉE \(s\) :: variables))
+    fin
+    si <(chronomètre) < (fin pleine puissance \(s\) :: variables)> alors
+    sinon
+    fin
+  sinon
+    mettre [fin pleine puissance \(s\) v] à (-1)
+    mettre [puissance \(%\) v] à (0)
+  fin
+  mettre [passage précédent v] à (passage \(0 ou 1\) :: variables)
+  si <(puissance \(%\) :: variables) = (100)> alors
+    basculer sur le costume [Pleine puissance — 100 % v]
+  sinon
+    si <(puissance \(%\) :: variables) = (30)> alors
+      basculer sur le costume [Veille — 30 % v]
+    sinon
+      basculer sur le costume [Éteint — 0 % v]
+    fin
+  fin
+  attendre (0.05) secondes
+fin
