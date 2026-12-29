@@ -357,3 +357,5 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Sentinelle (29/12, 14 h 36) | Boucle 5 T2, onze interventions | #1896 | plus rien de tenu sur le lot | terminé : c364d345, garde T2 52585979738 success, Pages52586292464 success, 13/13 HTTP exacts, Chrome RTT 100/160 ms, W/Wh 4/4/24, vrai programme Scratch A2 chargé. Affichage Mission à affiner dans PR séparée. |
 | Sentinelle (29/12, 14 h 36) | Scratch principal : Pékin/Hangzhou T1, mandat 14h25 | `sentinelle/theme-1/scratch-principal-pekin-hangzhou` | deux HTML, deux vrais SVG de départ, rapport, journal (aucun fichier .sb3 modifié) | préparé et testé, attendre T3 boucle 5 publié puis fusion thématique. |
+
+| Sentinelle (29/12, 14 h 38) | Boucle 5 T3 sept interventions, et bilan 30 | #1897 | plus rien de tenu sur le lot 30 | terminé : f6a8ee6e, garde T3 52586615773 et Pages52587183921 success, 7/7 HTTP exact, Chrome sécurité documentaire visible, conclusion limitée, traction/flexion/fixation testées. Bilan 30/30 remis à Pascal. |
