@@ -1,0 +1,1060 @@
+{
+  "project_sha256": "5d63de35a71b33f91e57c48399ae426d766aa1b7ffd1151bfc12af6d36fdbfeb",
+  "sb3_sha256": "b8d3416d444e6b868bbedb27bac99179e2a0f58f1a2b6c3d4f8aed04c374d0de",
+  "source_file": "lampadaire_corrige.sb3",
+  "series": {
+    "script_complet": {
+      "source": "quand @greenFlag est cliqué\nmettre [luminosité \\(lux\\) v] à (60)\nmettre [passage \\(0 ou 1\\) v] à (0)\nmettre [SEUIL_NUIT \\(lux\\) v] à (30)\nmettre [DURÉE \\(s\\) v] à (5)\nmettre [puissance \\(%\\) v] à (0)\nmettre [passage précédent v] à (0)\nmettre [fin pleine puissance \\(s\\) v] à (-1)\nréinitialiser le chronomètre\nrépéter indéfiniment\n  si <(luminosité \\(lux\\) :: variables) < (SEUIL_NUIT \\(lux\\) :: variables)> alors\n    si <<(passage \\(0 ou 1\\) :: variables) = (1)> et <(passage précédent :: variables) = (0)>> alors\n      mettre [fin pleine puissance \\(s\\) v] à ((chronomètre) + (DURÉE \\(s\\) :: variables))\n    fin\n    si <(chronomètre) < (fin pleine puissance \\(s\\) :: variables)> alors\n      mettre [puissance \\(%\\) v] à (100)\n    sinon\n      mettre [puissance \\(%\\) v] à (30)\n    fin\n  sinon\n    mettre [fin pleine puissance \\(s\\) v] à (-1)\n    mettre [puissance \\(%\\) v] à (0)\n  fin\n  mettre [passage précédent v] à (passage \\(0 ou 1\\) :: variables)\n  si <(puissance \\(%\\) :: variables) = (100)> alors\n    basculer sur le costume [Pleine puissance — 100 % v]\n  sinon\n    si <(puissance \\(%\\) :: variables) = (30)> alors\n      basculer sur le costume [Veille — 30 % v]\n    sinon\n      basculer sur le costume [Éteint — 0 % v]\n    fin\n  fin\n  attendre (0.05) secondes\nfin",
+      "start": "bloc-0",
+      "stop": null,
+      "only": false,
+      "blocks": [
+        "bloc-0",
+        "bloc-1",
+        "bloc-2",
+        "bloc-3",
+        "bloc-4",
+        "bloc-5",
+        "bloc-6",
+        "bloc-7",
+        "bloc-8",
+        "bloc-37",
+        "bloc-24",
+        "bloc-23",
+        "bloc-15",
+        "bloc-11",
+        "bloc-9",
+        "bloc-10",
+        "bloc-14",
+        "bloc-13",
+        "bloc-12",
+        "bloc-20",
+        "bloc-17",
+        "bloc-16",
+        "bloc-18",
+        "bloc-19",
+        "bloc-21",
+        "bloc-22",
+        "bloc-25",
+        "bloc-35",
+        "bloc-26",
+        "bloc-28",
+        "bloc-27",
+        "bloc-34",
+        "bloc-29",
+        "bloc-31",
+        "bloc-30",
+        "bloc-33",
+        "bloc-32",
+        "bloc-36"
+      ],
+      "opcodes": [
+        "event_whenflagclicked",
+        "data_setvariableto",
+        "data_setvariableto",
+        "data_setvariableto",
+        "data_setvariableto",
+        "data_setvariableto",
+        "data_setvariableto",
+        "data_setvariableto",
+        "sensing_resettimer",
+        "control_forever",
+        "control_if_else",
+        "operator_lt",
+        "control_if",
+        "operator_and",
+        "operator_equals",
+        "operator_equals",
+        "data_setvariableto",
+        "operator_add",
+        "sensing_timer",
+        "control_if_else",
+        "operator_lt",
+        "sensing_timer",
+        "data_setvariableto",
+        "data_setvariableto",
+        "data_setvariableto",
+        "data_setvariableto",
+        "data_setvariableto",
+        "control_if_else",
+        "operator_equals",
+        "looks_switchcostumeto",
+        "looks_costume",
+        "control_if_else",
+        "operator_equals",
+        "looks_switchcostumeto",
+        "looks_costume",
+        "looks_switchcostumeto",
+        "looks_costume",
+        "control_wait"
+      ]
+    },
+    "initialisation": {
+      "source": "quand @greenFlag est cliqué\nmettre [luminosité \\(lux\\) v] à (60)\nmettre [passage \\(0 ou 1\\) v] à (0)\nmettre [SEUIL_NUIT \\(lux\\) v] à (30)\nmettre [DURÉE \\(s\\) v] à (5)\nmettre [puissance \\(%\\) v] à (0)\nmettre [passage précédent v] à (0)\nmettre [fin pleine puissance \\(s\\) v] à (-1)\nréinitialiser le chronomètre",
+      "start": "bloc-0",
+      "stop": "bloc-37",
+      "only": false,
+      "blocks": [
+        "bloc-0",
+        "bloc-1",
+        "bloc-2",
+        "bloc-3",
+        "bloc-4",
+        "bloc-5",
+        "bloc-6",
+        "bloc-7",
+        "bloc-8"
+      ],
+      "opcodes": [
+        "event_whenflagclicked",
+        "data_setvariableto",
+        "data_setvariableto",
+        "data_setvariableto",
+        "data_setvariableto",
+        "data_setvariableto",
+        "data_setvariableto",
+        "data_setvariableto",
+        "sensing_resettimer"
+      ]
+    },
+    "jour_nuit": {
+      "source": "si <(luminosité \\(lux\\) :: variables) < (SEUIL_NUIT \\(lux\\) :: variables)> alors\n  si <<(passage \\(0 ou 1\\) :: variables) = (1)> et <(passage précédent :: variables) = (0)>> alors\n    mettre [fin pleine puissance \\(s\\) v] à ((chronomètre) + (DURÉE \\(s\\) :: variables))\n  fin\n  si <(chronomètre) < (fin pleine puissance \\(s\\) :: variables)> alors\n    mettre [puissance \\(%\\) v] à (100)\n  sinon\n    mettre [puissance \\(%\\) v] à (30)\n  fin\nsinon\n  mettre [fin pleine puissance \\(s\\) v] à (-1)\n  mettre [puissance \\(%\\) v] à (0)\nfin",
+      "start": "bloc-24",
+      "stop": "bloc-25",
+      "only": false,
+      "blocks": [
+        "bloc-24",
+        "bloc-23",
+        "bloc-15",
+        "bloc-11",
+        "bloc-9",
+        "bloc-10",
+        "bloc-14",
+        "bloc-13",
+        "bloc-12",
+        "bloc-20",
+        "bloc-17",
+        "bloc-16",
+        "bloc-18",
+        "bloc-19",
+        "bloc-21",
+        "bloc-22"
+      ],
+      "opcodes": [
+        "control_if_else",
+        "operator_lt",
+        "control_if",
+        "operator_and",
+        "operator_equals",
+        "operator_equals",
+        "data_setvariableto",
+        "operator_add",
+        "sensing_timer",
+        "control_if_else",
+        "operator_lt",
+        "sensing_timer",
+        "data_setvariableto",
+        "data_setvariableto",
+        "data_setvariableto",
+        "data_setvariableto"
+      ]
+    },
+    "front_montant": {
+      "source": "si <<(passage \\(0 ou 1\\) :: variables) = (1)> et <(passage précédent :: variables) = (0)>> alors\n  mettre [fin pleine puissance \\(s\\) v] à ((chronomètre) + (DURÉE \\(s\\) :: variables))\nfin",
+      "start": "bloc-15",
+      "stop": null,
+      "only": true,
+      "blocks": [
+        "bloc-15",
+        "bloc-11",
+        "bloc-9",
+        "bloc-10",
+        "bloc-14",
+        "bloc-13",
+        "bloc-12"
+      ],
+      "opcodes": [
+        "control_if",
+        "operator_and",
+        "operator_equals",
+        "operator_equals",
+        "data_setvariableto",
+        "operator_add",
+        "sensing_timer"
+      ]
+    },
+    "temporisation": {
+      "source": "si <(chronomètre) < (fin pleine puissance \\(s\\) :: variables)> alors\n  mettre [puissance \\(%\\) v] à (100)\nsinon\n  mettre [puissance \\(%\\) v] à (30)\nfin",
+      "start": "bloc-20",
+      "stop": null,
+      "only": true,
+      "blocks": [
+        "bloc-20",
+        "bloc-17",
+        "bloc-16",
+        "bloc-18",
+        "bloc-19"
+      ],
+      "opcodes": [
+        "control_if_else",
+        "operator_lt",
+        "sensing_timer",
+        "data_setvariableto",
+        "data_setvariableto"
+      ]
+    },
+    "memoire": {
+      "source": "mettre [passage précédent v] à (passage \\(0 ou 1\\) :: variables)",
+      "start": "bloc-25",
+      "stop": null,
+      "only": true,
+      "blocks": [
+        "bloc-25"
+      ],
+      "opcodes": [
+        "data_setvariableto"
+      ]
+    },
+    "costumes": {
+      "source": "si <(puissance \\(%\\) :: variables) = (100)> alors\n  basculer sur le costume [Pleine puissance — 100 % v]\nsinon\n  si <(puissance \\(%\\) :: variables) = (30)> alors\n    basculer sur le costume [Veille — 30 % v]\n  sinon\n    basculer sur le costume [Éteint — 0 % v]\n  fin\nfin",
+      "start": "bloc-35",
+      "stop": "bloc-36",
+      "only": false,
+      "blocks": [
+        "bloc-35",
+        "bloc-26",
+        "bloc-28",
+        "bloc-27",
+        "bloc-34",
+        "bloc-29",
+        "bloc-31",
+        "bloc-30",
+        "bloc-33",
+        "bloc-32"
+      ],
+      "opcodes": [
+        "control_if_else",
+        "operator_equals",
+        "looks_switchcostumeto",
+        "looks_costume",
+        "control_if_else",
+        "operator_equals",
+        "looks_switchcostumeto",
+        "looks_costume",
+        "looks_switchcostumeto",
+        "looks_costume"
+      ]
+    },
+    "cadence": {
+      "source": "attendre (0.05) secondes",
+      "start": "bloc-36",
+      "stop": null,
+      "only": true,
+      "blocks": [
+        "bloc-36"
+      ],
+      "opcodes": [
+        "control_wait"
+      ]
+    }
+  },
+  "project_blocks": {
+    "bloc-0": {
+      "opcode": "event_whenflagclicked",
+      "next": "bloc-1",
+      "parent": null,
+      "inputs": {},
+      "fields": {},
+      "shadow": false,
+      "topLevel": true,
+      "x": 50,
+      "y": 40
+    },
+    "bloc-1": {
+      "opcode": "data_setvariableto",
+      "next": "bloc-2",
+      "parent": "bloc-0",
+      "inputs": {
+        "VALUE": [
+          1,
+          [
+            4,
+            "60"
+          ]
+        ]
+      },
+      "fields": {
+        "VARIABLE": [
+          "luminosité (lux)",
+          "lamp-var-0"
+        ]
+      },
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-2": {
+      "opcode": "data_setvariableto",
+      "next": "bloc-3",
+      "parent": "bloc-1",
+      "inputs": {
+        "VALUE": [
+          1,
+          [
+            4,
+            "0"
+          ]
+        ]
+      },
+      "fields": {
+        "VARIABLE": [
+          "passage (0 ou 1)",
+          "lamp-var-1"
+        ]
+      },
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-3": {
+      "opcode": "data_setvariableto",
+      "next": "bloc-4",
+      "parent": "bloc-2",
+      "inputs": {
+        "VALUE": [
+          1,
+          [
+            4,
+            "30"
+          ]
+        ]
+      },
+      "fields": {
+        "VARIABLE": [
+          "SEUIL_NUIT (lux)",
+          "lamp-var-2"
+        ]
+      },
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-4": {
+      "opcode": "data_setvariableto",
+      "next": "bloc-5",
+      "parent": "bloc-3",
+      "inputs": {
+        "VALUE": [
+          1,
+          [
+            4,
+            "5"
+          ]
+        ]
+      },
+      "fields": {
+        "VARIABLE": [
+          "DURÉE (s)",
+          "lamp-var-3"
+        ]
+      },
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-5": {
+      "opcode": "data_setvariableto",
+      "next": "bloc-6",
+      "parent": "bloc-4",
+      "inputs": {
+        "VALUE": [
+          1,
+          [
+            4,
+            "0"
+          ]
+        ]
+      },
+      "fields": {
+        "VARIABLE": [
+          "puissance (%)",
+          "lamp-var-4"
+        ]
+      },
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-6": {
+      "opcode": "data_setvariableto",
+      "next": "bloc-7",
+      "parent": "bloc-5",
+      "inputs": {
+        "VALUE": [
+          1,
+          [
+            4,
+            "0"
+          ]
+        ]
+      },
+      "fields": {
+        "VARIABLE": [
+          "passage précédent",
+          "lamp-var-5"
+        ]
+      },
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-7": {
+      "opcode": "data_setvariableto",
+      "next": "bloc-8",
+      "parent": "bloc-6",
+      "inputs": {
+        "VALUE": [
+          1,
+          [
+            4,
+            "-1"
+          ]
+        ]
+      },
+      "fields": {
+        "VARIABLE": [
+          "fin pleine puissance (s)",
+          "lamp-var-6"
+        ]
+      },
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-8": {
+      "opcode": "sensing_resettimer",
+      "next": "bloc-37",
+      "parent": "bloc-7",
+      "inputs": {},
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-9": {
+      "opcode": "operator_equals",
+      "next": null,
+      "parent": "bloc-11",
+      "inputs": {
+        "OPERAND1": [
+          3,
+          [
+            12,
+            "passage (0 ou 1)",
+            "lamp-var-1"
+          ],
+          [
+            4,
+            "0"
+          ]
+        ],
+        "OPERAND2": [
+          1,
+          [
+            4,
+            "1"
+          ]
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-10": {
+      "opcode": "operator_equals",
+      "next": null,
+      "parent": "bloc-11",
+      "inputs": {
+        "OPERAND1": [
+          3,
+          [
+            12,
+            "passage précédent",
+            "lamp-var-5"
+          ],
+          [
+            4,
+            "0"
+          ]
+        ],
+        "OPERAND2": [
+          1,
+          [
+            4,
+            "0"
+          ]
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-11": {
+      "opcode": "operator_and",
+      "next": null,
+      "parent": "bloc-15",
+      "inputs": {
+        "OPERAND1": [
+          2,
+          "bloc-9"
+        ],
+        "OPERAND2": [
+          2,
+          "bloc-10"
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-12": {
+      "opcode": "sensing_timer",
+      "next": null,
+      "parent": "bloc-13",
+      "inputs": {},
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-13": {
+      "opcode": "operator_add",
+      "next": null,
+      "parent": "bloc-14",
+      "inputs": {
+        "NUM1": [
+          3,
+          "bloc-12",
+          [
+            4,
+            "0"
+          ]
+        ],
+        "NUM2": [
+          3,
+          [
+            12,
+            "DURÉE (s)",
+            "lamp-var-3"
+          ],
+          [
+            4,
+            "0"
+          ]
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-14": {
+      "opcode": "data_setvariableto",
+      "next": null,
+      "parent": "bloc-15",
+      "inputs": {
+        "VALUE": [
+          3,
+          "bloc-13",
+          [
+            4,
+            "0"
+          ]
+        ]
+      },
+      "fields": {
+        "VARIABLE": [
+          "fin pleine puissance (s)",
+          "lamp-var-6"
+        ]
+      },
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-15": {
+      "opcode": "control_if",
+      "next": "bloc-20",
+      "parent": "bloc-24",
+      "inputs": {
+        "CONDITION": [
+          2,
+          "bloc-11"
+        ],
+        "SUBSTACK": [
+          2,
+          "bloc-14"
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-16": {
+      "opcode": "sensing_timer",
+      "next": null,
+      "parent": "bloc-17",
+      "inputs": {},
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-17": {
+      "opcode": "operator_lt",
+      "next": null,
+      "parent": "bloc-20",
+      "inputs": {
+        "OPERAND1": [
+          3,
+          "bloc-16",
+          [
+            4,
+            "0"
+          ]
+        ],
+        "OPERAND2": [
+          3,
+          [
+            12,
+            "fin pleine puissance (s)",
+            "lamp-var-6"
+          ],
+          [
+            4,
+            "0"
+          ]
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-18": {
+      "opcode": "data_setvariableto",
+      "next": null,
+      "parent": "bloc-20",
+      "inputs": {
+        "VALUE": [
+          1,
+          [
+            4,
+            "100"
+          ]
+        ]
+      },
+      "fields": {
+        "VARIABLE": [
+          "puissance (%)",
+          "lamp-var-4"
+        ]
+      },
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-19": {
+      "opcode": "data_setvariableto",
+      "next": null,
+      "parent": "bloc-20",
+      "inputs": {
+        "VALUE": [
+          1,
+          [
+            4,
+            "30"
+          ]
+        ]
+      },
+      "fields": {
+        "VARIABLE": [
+          "puissance (%)",
+          "lamp-var-4"
+        ]
+      },
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-20": {
+      "opcode": "control_if_else",
+      "next": null,
+      "parent": "bloc-15",
+      "inputs": {
+        "CONDITION": [
+          2,
+          "bloc-17"
+        ],
+        "SUBSTACK": [
+          2,
+          "bloc-18"
+        ],
+        "SUBSTACK2": [
+          2,
+          "bloc-19"
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false,
+      "comment": "comment-0"
+    },
+    "bloc-21": {
+      "opcode": "data_setvariableto",
+      "next": "bloc-22",
+      "parent": "bloc-24",
+      "inputs": {
+        "VALUE": [
+          1,
+          [
+            4,
+            "-1"
+          ]
+        ]
+      },
+      "fields": {
+        "VARIABLE": [
+          "fin pleine puissance (s)",
+          "lamp-var-6"
+        ]
+      },
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-22": {
+      "opcode": "data_setvariableto",
+      "next": null,
+      "parent": "bloc-21",
+      "inputs": {
+        "VALUE": [
+          1,
+          [
+            4,
+            "0"
+          ]
+        ]
+      },
+      "fields": {
+        "VARIABLE": [
+          "puissance (%)",
+          "lamp-var-4"
+        ]
+      },
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-23": {
+      "opcode": "operator_lt",
+      "next": null,
+      "parent": "bloc-24",
+      "inputs": {
+        "OPERAND1": [
+          3,
+          [
+            12,
+            "luminosité (lux)",
+            "lamp-var-0"
+          ],
+          [
+            4,
+            "0"
+          ]
+        ],
+        "OPERAND2": [
+          3,
+          [
+            12,
+            "SEUIL_NUIT (lux)",
+            "lamp-var-2"
+          ],
+          [
+            4,
+            "0"
+          ]
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-24": {
+      "opcode": "control_if_else",
+      "next": "bloc-25",
+      "parent": "bloc-37",
+      "inputs": {
+        "CONDITION": [
+          2,
+          "bloc-23"
+        ],
+        "SUBSTACK": [
+          2,
+          "bloc-15"
+        ],
+        "SUBSTACK2": [
+          2,
+          "bloc-21"
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false,
+      "comment": "comment-1"
+    },
+    "bloc-25": {
+      "opcode": "data_setvariableto",
+      "next": "bloc-35",
+      "parent": "bloc-24",
+      "inputs": {
+        "VALUE": [
+          3,
+          [
+            12,
+            "passage (0 ou 1)",
+            "lamp-var-1"
+          ],
+          [
+            4,
+            "0"
+          ]
+        ]
+      },
+      "fields": {
+        "VARIABLE": [
+          "passage précédent",
+          "lamp-var-5"
+        ]
+      },
+      "shadow": false,
+      "topLevel": false,
+      "comment": "comment-2"
+    },
+    "bloc-26": {
+      "opcode": "operator_equals",
+      "next": null,
+      "parent": "bloc-35",
+      "inputs": {
+        "OPERAND1": [
+          3,
+          [
+            12,
+            "puissance (%)",
+            "lamp-var-4"
+          ],
+          [
+            4,
+            "0"
+          ]
+        ],
+        "OPERAND2": [
+          1,
+          [
+            4,
+            "100"
+          ]
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-27": {
+      "opcode": "looks_costume",
+      "next": null,
+      "parent": "bloc-28",
+      "inputs": {},
+      "fields": {
+        "COSTUME": [
+          "Pleine puissance — 100 %",
+          null
+        ]
+      },
+      "shadow": true,
+      "topLevel": false
+    },
+    "bloc-28": {
+      "opcode": "looks_switchcostumeto",
+      "next": null,
+      "parent": "bloc-35",
+      "inputs": {
+        "COSTUME": [
+          1,
+          "bloc-27"
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-29": {
+      "opcode": "operator_equals",
+      "next": null,
+      "parent": "bloc-34",
+      "inputs": {
+        "OPERAND1": [
+          3,
+          [
+            12,
+            "puissance (%)",
+            "lamp-var-4"
+          ],
+          [
+            4,
+            "0"
+          ]
+        ],
+        "OPERAND2": [
+          1,
+          [
+            4,
+            "30"
+          ]
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-30": {
+      "opcode": "looks_costume",
+      "next": null,
+      "parent": "bloc-31",
+      "inputs": {},
+      "fields": {
+        "COSTUME": [
+          "Veille — 30 %",
+          null
+        ]
+      },
+      "shadow": true,
+      "topLevel": false
+    },
+    "bloc-31": {
+      "opcode": "looks_switchcostumeto",
+      "next": null,
+      "parent": "bloc-34",
+      "inputs": {
+        "COSTUME": [
+          1,
+          "bloc-30"
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-32": {
+      "opcode": "looks_costume",
+      "next": null,
+      "parent": "bloc-33",
+      "inputs": {},
+      "fields": {
+        "COSTUME": [
+          "Éteint — 0 %",
+          null
+        ]
+      },
+      "shadow": true,
+      "topLevel": false
+    },
+    "bloc-33": {
+      "opcode": "looks_switchcostumeto",
+      "next": null,
+      "parent": "bloc-34",
+      "inputs": {
+        "COSTUME": [
+          1,
+          "bloc-32"
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-34": {
+      "opcode": "control_if_else",
+      "next": null,
+      "parent": "bloc-35",
+      "inputs": {
+        "CONDITION": [
+          2,
+          "bloc-29"
+        ],
+        "SUBSTACK": [
+          2,
+          "bloc-31"
+        ],
+        "SUBSTACK2": [
+          2,
+          "bloc-33"
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-35": {
+      "opcode": "control_if_else",
+      "next": "bloc-36",
+      "parent": "bloc-25",
+      "inputs": {
+        "CONDITION": [
+          2,
+          "bloc-26"
+        ],
+        "SUBSTACK": [
+          2,
+          "bloc-28"
+        ],
+        "SUBSTACK2": [
+          2,
+          "bloc-34"
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-36": {
+      "opcode": "control_wait",
+      "next": null,
+      "parent": "bloc-35",
+      "inputs": {
+        "DURATION": [
+          1,
+          [
+            4,
+            "0.05"
+          ]
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    },
+    "bloc-37": {
+      "opcode": "control_forever",
+      "next": null,
+      "parent": "bloc-8",
+      "inputs": {
+        "SUBSTACK": [
+          2,
+          "bloc-24"
+        ]
+      },
+      "fields": {},
+      "shadow": false,
+      "topLevel": false
+    }
+  },
+  "opcode_map": {
+    "event_whenflagclicked": "EVENT_WHENFLAGCLICKED",
+    "data_setvariableto": "DATA_SETVARIABLETO",
+    "sensing_resettimer": "SENSING_RESETTIMER",
+    "control_forever": "CONTROL_FOREVER",
+    "control_if": "CONTROL_IF",
+    "control_if_else": "CONTROL_IF",
+    "operator_equals": "OPERATORS_EQUALS",
+    "operator_and": "OPERATORS_AND",
+    "sensing_timer": "SENSING_TIMER",
+    "operator_add": "OPERATORS_ADD",
+    "operator_lt": "OPERATORS_LT",
+    "looks_switchcostumeto": "LOOKS_SWITCHCOSTUMETO",
+    "control_wait": "CONTROL_WAIT"
+  }
+}
