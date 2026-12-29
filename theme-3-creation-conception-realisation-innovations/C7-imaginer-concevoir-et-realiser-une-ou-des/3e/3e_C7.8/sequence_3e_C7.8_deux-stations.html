@@ -5033,6 +5033,15 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<style>
+/* Le mode Mission cache les nœuds historiques entre écrans.
+   Le même banc, une fois déplacé, reste lisible auprès de l'activité active. */
+@media screen{
+ body.ms #rp-act1:not(.ms-cache) > #b6-liaison-1,
+ body.ms #rp-act3:not(.ms-cache) > #b6-liaison-3 {display:block!important}
+ #b6-slot-1 > #outilBanc, #b6-slot-3 > #outilBanc{display:block!important}
+}
+</style>
 <script>
 (function(){
  const bank=document.getElementById('outilBanc'); if(!bank)return;
@@ -5050,8 +5059,17 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
   sync();
  }));
  // Le mécanisme historique des onglets conserve priorité et peut replacer le banc.
- const observer=new MutationObserver(()=>{if(origin&&!buttons.some(b=>bank.parentElement===document.getElementById(b.dataset.b6Move))){origin.remove();origin=null;}sync();});
- observer.observe(document.getElementById('s1'),{childList:true,subtree:true});observer.observe(document.getElementById('s2'),{childList:true,subtree:true});
+ const observer=new MutationObserver(()=>{
+   const slotButton=buttons.find(b=>bank.parentElement===document.getElementById(b.dataset.b6Move));
+   if(origin&&!slotButton){origin.remove();origin=null;}
+   if(origin&&slotButton&&document.body.classList.contains('ms')){
+     const activity=slotButton.closest('section.card');
+     if(activity&&activity.classList.contains('ms-cache')&&origin.parentNode){origin.after(bank);origin.remove();origin=null;}
+   }
+   sync();
+ });
+ observer.observe(document.getElementById('s1'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});observer.observe(document.getElementById('s2'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ observer.observe(document.body,{attributes:true,attributeFilter:['class']});
  sync();
 })();
 </script>

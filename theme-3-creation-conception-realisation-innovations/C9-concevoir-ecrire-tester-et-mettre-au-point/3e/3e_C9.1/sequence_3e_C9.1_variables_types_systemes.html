@@ -3389,6 +3389,17 @@ body.ms details.epingle{display:none!important}
 .b6-print-blank{display:none} #b6-slot-1:not(:empty),#b6-slot-3:not(:empty){background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border-radius:8px;padding:8px} @media(max-width:500px){.b6-panel{padding:9px}.b6-panel > table th,.b6-panel > table td{padding:4px}}
 @media print{.b6-panel{background:white!important;color:#111!important;border:1px solid #777;break-inside:avoid}.b6-panel > button,.b6-interactive{display:none!important}.b6-panel > table select{display:none!important}.b6-panel .b6-print-blank{display:block;min-height:1.6em;border-bottom:1px dotted #777}}
 </style>
+<style id="b6-relecture-css">
+.b6-relecture{margin:8px 0 12px;padding:10px;border:1px solid #85a9bc;border-radius:12px;background:#eff7fb;color:#15394f;clear:both;min-width:0}
+.b6-relecture figcaption{color:#15394f!important;font-weight:700;text-align:left;margin:0 0 4px;font-size:.95rem}
+.b6-relecture p{color:#15394f!important;font-size:.86rem;margin:0 0 7px;text-align:left}
+.b6-relecture table{border-collapse:collapse;table-layout:fixed;width:100%;margin:0;font-size:.9rem}
+.b6-relecture th,.b6-relecture td{border:1px solid #a9c1d0;padding:4px 6px;overflow-wrap:anywhere;white-space:normal;text-align:left;color:#15394f!important}
+.b6-relecture th{background:#dcebf3!important}.b6-relecture td{background:#fff!important}
+.b6-relecture td[data-b6-relecture-vide]{font-style:italic;color:#526b79!important}
+body:not(.ms) .b6-relecture[data-b6-relecture="variables"],body.ms .b6-relecture[data-b6-relecture="variables"]:not(.ms-dessin-seul){display:none!important}
+@media print{.b6-relecture{display:none!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -3867,6 +3878,7 @@ body.ms details.epingle{display:none!important}
 3  passages = passages + groupe
 4  groupe = groupe - 1
 5  passages = passages + groupe</pre>
+<figure data-schema-pour="a2q1 a2q2 a2q3 a2q4 a2q5" class="b6-relecture" data-b6-relecture="variables" aria-label="Ma table de suivi (mes valeurs)"><figcaption>Ma table de suivi (mes valeurs)</figcaption><p>Ce sont tes réponses enregistrées dans le tableau de l’activité, pas le corrigé. Le tiret indique une case non renseignée.</p><table><thead><tr><th scope="col">Ligne</th><th scope="col">passages</th><th scope="col">groupe</th></tr></thead><tbody><tr><th scope="row">1</th><td data-b6-relecture-source="b6_trace_1_passages" data-b6-relecture-vide>—</td><td data-b6-relecture-source="b6_trace_1_groupe" data-b6-relecture-vide>—</td></tr><tr><th scope="row">2</th><td data-b6-relecture-source="b6_trace_2_passages" data-b6-relecture-vide>—</td><td data-b6-relecture-source="b6_trace_2_groupe" data-b6-relecture-vide>—</td></tr><tr><th scope="row">3</th><td data-b6-relecture-source="b6_trace_3_passages" data-b6-relecture-vide>—</td><td data-b6-relecture-source="b6_trace_3_groupe" data-b6-relecture-vide>—</td></tr><tr><th scope="row">4</th><td data-b6-relecture-source="b6_trace_4_passages" data-b6-relecture-vide>—</td><td data-b6-relecture-source="b6_trace_4_groupe" data-b6-relecture-vide>—</td></tr><tr><th scope="row">5</th><td data-b6-relecture-source="b6_trace_5_passages" data-b6-relecture-vide>—</td><td data-b6-relecture-source="b6_trace_5_groupe" data-b6-relecture-vide>—</td></tr></tbody></table></figure>
 <section class="b6-panel" id="b6-trace">
 <h3>Ma table de suivi — après chaque instruction</h3>
 <p>Renseigne chaque case avant de répondre aux cinq questions. « Non définie » signifie que la variable n'a pas encore reçu de valeur.</p>
@@ -6064,5 +6076,30 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b6-relecture-js">
+(function(){
+  function lire(id){
+    const source=document.getElementById(id);
+    if(!source)return '';
+    if(source.tagName==='SELECT'){
+      return source.value ? source.options[source.selectedIndex].text : '';
+    }
+    const radio=source.querySelector('input[type="radio"]:checked');
+    return radio ? radio.value : '';
+  }
+  function actualiser(){
+    document.querySelectorAll('[data-b6-relecture-source]').forEach(cell=>{
+      const value=lire(cell.dataset.b6RelectureSource);
+      cell.textContent=value||'—';
+      cell.toggleAttribute('data-b6-relecture-vide',!value);
+    });
+  }
+  document.addEventListener('change',actualiser);
+  document.addEventListener('input',actualiser);
+  window.addEventListener('pageshow',actualiser);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',actualiser);
+  else actualiser();
+})();
+</script>
 </body>
 </html>

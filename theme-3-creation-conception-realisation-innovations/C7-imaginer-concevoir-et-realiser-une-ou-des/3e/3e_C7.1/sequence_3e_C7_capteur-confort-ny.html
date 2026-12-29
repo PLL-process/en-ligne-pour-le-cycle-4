@@ -3748,6 +3748,17 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
 .b6-print-blank{display:none} #b6-slot-1:not(:empty),#b6-slot-3:not(:empty){background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border-radius:8px;padding:8px} @media(max-width:500px){.b6-panel{padding:9px}.b6-panel > table th,.b6-panel > table td{padding:4px}}
 @media print{.b6-panel{background:white!important;color:#111!important;border:1px solid #777;break-inside:avoid}.b6-panel > button,.b6-interactive{display:none!important}.b6-panel > table select{display:none!important}.b6-panel .b6-print-blank{display:block;min-height:1.6em;border-bottom:1px dotted #777}}
 </style>
+<style id="b6-relecture-css">
+.b6-relecture{margin:8px 0 12px;padding:10px;border:1px solid #85a9bc;border-radius:12px;background:#eff7fb;color:#15394f;clear:both;min-width:0}
+.b6-relecture figcaption{color:#15394f!important;font-weight:700;text-align:left;margin:0 0 4px;font-size:.95rem}
+.b6-relecture p{color:#15394f!important;font-size:.86rem;margin:0 0 7px;text-align:left}
+.b6-relecture table{border-collapse:collapse;table-layout:fixed;width:100%;margin:0;font-size:.9rem}
+.b6-relecture th,.b6-relecture td{border:1px solid #a9c1d0;padding:4px 6px;overflow-wrap:anywhere;white-space:normal;text-align:left;color:#15394f!important}
+.b6-relecture th{background:#dcebf3!important}.b6-relecture td{background:#fff!important}
+.b6-relecture td[data-b6-relecture-vide]{font-style:italic;color:#526b79!important}
+body:not(.ms) .b6-relecture[data-b6-relecture="variables"],body.ms .b6-relecture[data-b6-relecture="variables"]:not(.ms-dessin-seul){display:none!important}
+@media print{.b6-relecture{display:none!important}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="qcm_3e_C7_capteur-confort-ny.html">🧠 QCM</a><a href="lexique_3e_C7.1.html">📖 Lexique</a></nav>
@@ -4146,6 +4157,7 @@ p.querySelectorAll('[data-b6-temp]').forEach(b=>b.addEventListener('click',()=>{
 </table>
 <fieldset class="qcm-groupe" id="a2dec">
   <legend>D'après tes quatre essais, quelle est ta décision globale ?</legend>
+<figure class="b6-relecture" data-b6-relecture="thermo" aria-label="Mes quatre essais (mes choix)"><figcaption>Mes quatre essais (mes choix)</figcaption><p>Ce sont tes réponses enregistrées dans le tableau de l’activité, pas le corrigé. Le tiret indique une case non renseignée.</p><table><thead><tr><th scope="col">T (°C)</th><th scope="col">Prédiction</th><th scope="col">Observation</th></tr></thead><tbody><tr><th scope="row">22</th><td data-b6-relecture-source="a2p1" data-b6-relecture-vide>—</td><td data-b6-relecture-source="a2o1" data-b6-relecture-vide>—</td></tr><tr><th scope="row">28</th><td data-b6-relecture-source="a2p2" data-b6-relecture-vide>—</td><td data-b6-relecture-source="a2o2" data-b6-relecture-vide>—</td></tr><tr><th scope="row">32</th><td data-b6-relecture-source="a2p3" data-b6-relecture-vide>—</td><td data-b6-relecture-source="a2o3" data-b6-relecture-vide>—</td></tr><tr><th scope="row">24</th><td data-b6-relecture-source="a2p4" data-b6-relecture-vide>—</td><td data-b6-relecture-source="a2o4" data-b6-relecture-vide>—</td></tr></tbody></table></figure>
   <div class="qcm-option"><input type="radio" name="a2dec" id="a2dec__1" value="Validée"><label for="a2dec__1">Validée</label></div>
   <div class="qcm-option"><input type="radio" name="a2dec" id="a2dec__2" value="À améliorer" data-pourquoi="Compare tes quatre prédictions à ce que tu as observé : un écart, y en a-t-il un ?"><label for="a2dec__2">À améliorer</label></div>
   <div class="qcm-option"><input type="radio" name="a2dec" id="a2dec__3" value="Rejetée" data-pourquoi="On rejette une solution quand un essai la contredit : est-ce le cas ici ? Relis les essais du tableau et cherche si l'un d'eux contredit la solution."><label for="a2dec__3">Rejetée</label></div>
@@ -6998,6 +7010,31 @@ window.addEventListener("load", () => requestAnimationFrame(() => {
     }
   });
 }));
+</script>
+<script id="b6-relecture-js">
+(function(){
+  function lire(id){
+    const source=document.getElementById(id);
+    if(!source)return '';
+    if(source.tagName==='SELECT'){
+      return source.value ? source.options[source.selectedIndex].text : '';
+    }
+    const radio=source.querySelector('input[type="radio"]:checked');
+    return radio ? radio.value : '';
+  }
+  function actualiser(){
+    document.querySelectorAll('[data-b6-relecture-source]').forEach(cell=>{
+      const value=lire(cell.dataset.b6RelectureSource);
+      cell.textContent=value||'—';
+      cell.toggleAttribute('data-b6-relecture-vide',!value);
+    });
+  }
+  document.addEventListener('change',actualiser);
+  document.addEventListener('input',actualiser);
+  window.addEventListener('pageshow',actualiser);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',actualiser);
+  else actualiser();
+})();
 </script>
 </body>
 </html>
