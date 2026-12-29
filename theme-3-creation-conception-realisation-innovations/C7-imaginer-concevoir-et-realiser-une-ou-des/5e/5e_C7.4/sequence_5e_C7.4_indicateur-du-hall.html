@@ -3708,6 +3708,15 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- relief : fin -->
+<style id="v7-outil-style">
+.v7-pied-outil{margin:1rem 0;max-width:100%;min-width:0;scroll-margin-top:9rem}
+.v7-outil-note{background:#e8f4fc;color:#153c58;border:1px solid #aac8dc;border-left:4px solid #146485;border-radius:10px;padding:.65rem .8rem;font-weight:650;margin:0 0 .45rem}
+.v7-pied-outil>[id]{max-width:100%;min-width:0}
+a[data-v7-outil-ici]{overflow-wrap:anywhere;text-decoration:underline;font-weight:700}
+a[data-v7-outil-ici]:focus-visible{outline:3px solid #1b6297;outline-offset:3px}
+@media screen {body.ms .v7-pied-outil:not([hidden]),body.ms .v7-pied-outil:not([hidden]) > #outilBanc,body.ms .v7-pied-outil:not([hidden]) > #etabli{display:block!important}body.ms .v7-pied-outil[hidden]{display:none!important}}
+@media print {.v7-outil-note{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -4195,7 +4204,7 @@ body.ms details.epingle{display:none!important}
   <h2>📋 Activité 2 — Relever ce que chaque source donne vraiment ⏱ ~20 min</h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> lire au banc, et écrire ce qu'on a lu. <b>Compétence :</b>
   5e_C7.4. <b>Production attendue :</b> 5 relevés.</p></details>
-  <p><a class="lien-outil" href="#outilBanc">Remonte au banc</a>. <br>Attention : pour le panneau, ce n'est pas la même chose —
+  <p><a class="lien-outil" href="#outilBanc" data-v7-outil-ici>Afficher ici le même outil</a>. <br>Attention : pour le panneau, ce n'est pas la même chose —
   c'est une énergie <b data-relief="v">par jour</b>.</p>
   <div class="exo">
     <p class="consigne-grille"><button type="button" class="voix-consigne" data-voix="voix/c20f7280fcb" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Pour chaque source, relève ce que la ligne <b>« Énergie réellement disponible »</b> affiche.</p>
@@ -4235,7 +4244,7 @@ body.ms details.epingle{display:none!important}
 </section>
 
 <section class="card" id="act3">
-  <h2>⚖️ Activité 3 — Choisir, et le dire ⏱ ~20 min</h2>
+  <h2>⚖️ Activité 3 — Choisir, et le dire ⏱ ~20 min</h2><p><a href="#outilBanc" data-v7-outil-ici>Afficher ici le même outil</a> : retrouve les valeurs obtenues dans le banc.</p>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> transformer cinq relevés en une décision. <b>Compétence :</b>
   5e_C7.4. <b>Production attendue :</b> 3 réponses + une justification.</p></details>
   <div class="exo" style="background:#173666">
@@ -4755,11 +4764,90 @@ document.addEventListener("input", () => {
 /* Un outil n'est pas du décor (n°311) : le banc d'énergie sert à plusieurs séances. Un seul nœud dans la page, rangé dans la
    séance ouverte, juste sous son en-tête (question directrice et programme) ; sans JavaScript, il reste à sa place de la séance 1. */
 const OUTIL = $("outilBanc"), SEANCES_OUTIL = ["s1", "s2"];
-function placerOutil(id){
-  if(!OUTIL || !SEANCES_OUTIL.includes(id)) return;
-  const tete = $(id) && $(id).querySelector(".seance-tete");
-  if(tete && tete.nextElementSibling !== OUTIL) tete.insertAdjacentElement("afterend", OUTIL);
+const PLACE_OUTIL = document.createComment(" emplacement initial du seul outil ");
+OUTIL.before(PLACE_OUTIL);
+const PIED_OUTIL = document.createElement("div");
+PIED_OUTIL.className = "v7-pied-outil";
+PIED_OUTIL.id = "v7-pied-outil";
+const EN_TETE_OUTIL = document.createElement("p");
+EN_TETE_OUTIL.className = "v7-outil-note";
+EN_TETE_OUTIL.textContent = "Banc des cinq sources : mêmes commandes, mêmes essais, sans recommencer.";
+OUTIL.before(PIED_OUTIL);
+const FICHE_OUTIL = OUTIL.nextElementSibling && OUTIL.nextElementSibling.classList.contains("pp-enligne") ? OUTIL.nextElementSibling : null;
+PIED_OUTIL.append(EN_TETE_OUTIL, OUTIL);
+if(FICHE_OUTIL) PIED_OUTIL.append(FICHE_OUTIL);
+const ZONES_OUTIL = "#act0, #act2, #act3";
+function visibleOutil(n){
+  return !!n && !n.classList.contains("ms-cache") && !n.classList.contains("ms-tait") && n.getClientRects().length > 0;
 }
+function monterOutil(zone, mission){
+  if(!zone) return;
+  const exos = [...zone.querySelectorAll(":scope > .exo")];
+  const repere = mission ? (exos.find(visibleOutil) || exos[0]) : exos[0];
+  const cible = repere || zone.querySelector(":scope > .meta");
+  if(cible && cible.previousElementSibling !== PIED_OUTIL) cible.before(PIED_OUTIL);
+  else if(!cible && PIED_OUTIL.parentElement !== zone) zone.append(PIED_OUTIL);
+  PIED_OUTIL.hidden = false;
+  PIED_OUTIL.classList.remove("ms-cache", "ms-tait");
+  OUTIL.classList.remove("ms-cache", "ms-tait");
+  OUTIL.classList.toggle("outil-seance", zone.closest(".seance-panel").id !== "s1");
+}
+function placerOutil(id){
+  if(!SEANCES_OUTIL.includes(id)) return;
+  const zone = $(id === "s1" ? "act0" : "act2");
+  monterOutil(zone, false);
+}
+function suivreOutilMission(){
+  const panneau = document.querySelector(".seance-panel.active");
+  if(!panneau) return;
+  if(!document.body.classList.contains("ms")){
+    if(PIED_OUTIL.hidden || !panneau.contains(PIED_OUTIL)) placerOutil(panneau.id);
+    return;
+  }
+  const zone = [...panneau.querySelectorAll(ZONES_OUTIL)].find(z => visibleOutil(z.querySelector(":scope > h2")));
+  if(!zone){
+    PIED_OUTIL.hidden = true;
+    return;
+  }
+  const correction = [...zone.querySelectorAll("details.correction")].some(visibleOutil);
+  const question = [...zone.querySelectorAll("fieldset.qcm-groupe, .exo textarea, .exo input[type=number], .exo input[type=text], .exo select")].some(n => !PIED_OUTIL.contains(n) && visibleOutil(n));
+  if(correction && !question){ PIED_OUTIL.hidden = true; return; }
+  const y = window.scrollY, avant = PIED_OUTIL.parentElement;
+  monterOutil(zone, true);
+  if(PIED_OUTIL.parentElement !== avant || window.scrollY !== y){
+    void document.body.offsetHeight; window.scrollTo({top:y, behavior:"instant"});
+  }
+}
+function brancherSuiviOutil(){
+  const suivi = new MutationObserver(suivreOutilMission);
+  suivi.observe(document.body,{attributes:true,attributeFilter:["class"]});
+  document.querySelectorAll(".seance-panel, "+ZONES_OUTIL).forEach(n => {
+    suivi.observe(n,{attributes:true,attributeFilter:["class","hidden"]});
+    const h = n.querySelector(":scope > h2"); if(h) suivi.observe(h,{attributes:true,attributeFilter:["class","hidden"]});
+  });
+  const titreMission = $("msOu");
+  if(titreMission) suivi.observe(titreMission,{childList:true,characterData:true,subtree:true});
+  else setTimeout(()=>{ const t = $("msOu"); if(t) suivi.observe(t,{childList:true,characterData:true,subtree:true}); suivreOutilMission(); },0);
+  document.querySelectorAll("[data-v7-outil-ici]").forEach(a => a.addEventListener("click",ev=>{
+    const zone = a.closest(ZONES_OUTIL);
+    if(!zone) return;
+    ev.preventDefault(); ev.stopPropagation();
+    monterOutil(zone, document.body.classList.contains("ms"));
+    const commande = OUTIL.querySelector("select, input, button");
+    if(commande) commande.focus({preventScroll:true});
+    PIED_OUTIL.scrollIntoView({block:"start"});
+  }));
+  // Restore canonical placement before the very first Mission construction.
+  document.addEventListener("click",ev=>{
+    if(ev.target.closest("#btnMission,#msRevenir") && !document.body.classList.contains("ms")){
+      placerOutil("s1");
+    }
+  },true);
+  suivreOutilMission();
+}
+placerOutil(document.querySelector(".seance-panel.active")?.id || "s1");
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded",brancherSuiviOutil);
+else brancherSuiviOutil();
 /* ══ Séances à onglets (squelette n°306) — vague du 04/11/2026, sur le modèle du pilote 4e_C8.1 ══
    L'onglet en cours est mémorisé avec le travail (o.onglet), à part des verrous (__exp). */
 function montrerSeance(id, memoriser){

@@ -3241,6 +3241,19 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 })();
 </script>
 <!-- relief : fin -->
+<style>
+/* Boucle 7 : l'outil d'origine au point de question ; aucune duplication. */
+.b7-dock{margin:12px 0;padding:12px;border:1px solid #8eafbe;border-radius:12px;background:#eff7fb;color:#15394f}
+.b7-dock > h3,.b7-dock > p{color:#15394f!important;margin:0 0 8px}
+.b7-dock > button{font:inherit;font-weight:650;color:white;background:#245b79;border:1px solid #245b79;border-radius:8px;padding:8px 12px;cursor:pointer}
+.b7-dock > button:focus-visible{outline:3px solid #a34a00;outline-offset:3px}
+.b7-slot:not(:empty){background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border-radius:8px;padding:8px;margin-top:8px}
+@media screen{
+ body.ms section[data-b7-dock]:has(>h2:not(.ms-cache)) > .b7-dock{display:block!important}
+ .b7-slot > [data-b7-actual-tool]{display:block!important}
+}
+@media print{.b7-dock > button,.b7-dock > h3,.b7-dock > p{display:none!important}.b7-dock:has(.b7-slot:empty){display:none!important}.b7-slot{background:white!important;padding:0!important}}
+</style>
 </head>
 <body>
 
@@ -3633,8 +3646,9 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
   </div>
 </section>
 
-<section class="card" id="rp-act1">
+<section class="card" id="rp-act1" data-b7-dock="1">
   <h2>🔢 Activité 1 — Le besoin sur 72 heures, et ce qu'il faut de réserve ⏱ ~25 min</h2>
+<div class="b7-dock" id="b7-dock-1"><h3>Le banc d’énergie pour relire les données</h3><p>Le même outil de la séquence : ses réglages et tes résultats ne sont pas recréés. Prédis, affiche l’outil et observe tes essais ; referme-le librement pour répondre.</p><p><strong>Limite du modèle :</strong> les valeurs de 9,4 Wh utiles et de production solaire sont celles du scénario. Une perte de 20 % est une hypothèse d’étude, non une durée de vie garantie ; les accus réels ne se câblent pas dans cet exercice.</p><button type="button" aria-expanded="false" aria-controls="b7-slot-1" data-b7-move="b7-slot-1">Afficher le vrai outil ici</button><div class="b7-slot" id="b7-slot-1"></div></div>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> passer d'une consommation journalière à une réserve
   dimensionnée. <b>Compétence :</b> 3e_C7.4. <b>Production attendue :</b> 3 calculs +
   2 réponses.</p></details>
@@ -3750,8 +3764,9 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 </section>
 
 
-<section class="card" id="rp-act2">
+<section class="card" id="rp-act2" data-b7-dock="2">
   <h2>☀ Activité 2 — Pourquoi le panneau ne fait pas l'autonomie ⏱ ~25 min</h2>
+<div class="b7-dock" id="b7-dock-2"><h3>Le banc d’énergie pour comparer les sources</h3><p>Le même outil de la séquence : ses réglages et tes résultats ne sont pas recréés. Prédis, affiche l’outil et observe tes essais ; referme-le librement pour répondre.</p><p><strong>Limite du modèle :</strong> les valeurs de 9,4 Wh utiles et de production solaire sont celles du scénario. Une perte de 20 % est une hypothèse d’étude, non une durée de vie garantie ; les accus réels ne se câblent pas dans cet exercice.</p><button type="button" aria-expanded="false" aria-controls="b7-slot-2" data-b7-move="b7-slot-2">Afficher le vrai outil ici</button><div class="b7-slot" id="b7-slot-2"></div></div>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> distinguer ce qui <em>recharge</em> de ce qui <em>tient</em>.
   <b>Compétence :</b> 3e_C7.4. <b>Production attendue :</b> 3 réponses + une phrase.</p></details>
   <p>« Un panneau solaire, c'est autonome. » C'est la phrase qui vient d'abord, et c'est celle
@@ -4993,5 +5008,33 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b7-proximite">
+(function(){
+ const tool=document.getElementById('outilBanc'); if(!tool)return;
+ tool.setAttribute('data-b7-actual-tool','');
+ const buttons=[...document.querySelectorAll('[data-b7-move]')];let origin=null;let current=null;
+ function sync(){buttons.forEach(b=>{const open=tool.parentElement===document.getElementById(b.dataset.b7Move);const label=open?'Remettre l’outil à sa place':'Afficher le vrai outil ici';if(b.getAttribute('aria-expanded')!==String(open))b.setAttribute('aria-expanded',String(open));if(b.textContent!==label)b.textContent=label;});}
+ function returnHome(){if(origin&&origin.parentNode){origin.after(tool);origin.remove();}origin=null;current=null;sync();}
+ buttons.forEach(b=>b.addEventListener('click',()=>{
+  const slot=document.getElementById(b.dataset.b7Move);
+  if(tool.parentElement===slot){returnHome();return;}
+  if(origin&&origin.parentNode){origin.after(tool);origin.remove();}
+  origin=document.createComment('place de l’outil avant déplacement local');tool.before(origin);slot.appendChild(tool);current=b;sync();
+ }));
+ const observer=new MutationObserver(()=>{
+  if(!origin)return;
+  if(!current||tool.parentElement!==document.getElementById(current.dataset.b7Move)){origin.remove();origin=null;current=null;sync();return;}
+  if(document.body.classList.contains('ms')){
+   const activity=current.closest('section[data-b7-dock]');const heading=activity&&activity.querySelector(':scope > h2');
+   if(activity&&(activity.classList.contains('ms-cache')||(heading&&heading.classList.contains('ms-cache')))){returnHome();return;}
+  }
+  sync();
+ });
+ observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ // En impression, le banc revient à sa position prévue par la fiche papier avant que le navigateur ne compose.
+ window.addEventListener('beforeprint',()=>{if(origin)returnHome();});
+ sync();
+})();
+</script>
 </body>
 </html>

@@ -3733,6 +3733,19 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
 })();
 </script>
 <!-- relief : fin -->
+<style>
+/* Boucle 7 : l'outil d'origine au point de question ; aucune duplication. */
+.b7-dock{margin:12px 0;padding:12px;border:1px solid #8eafbe;border-radius:12px;background:#eff7fb;color:#15394f}
+.b7-dock > h3,.b7-dock > p{color:#15394f!important;margin:0 0 8px}
+.b7-dock > button{font:inherit;font-weight:650;color:white;background:#245b79;border:1px solid #245b79;border-radius:8px;padding:8px 12px;cursor:pointer}
+.b7-dock > button:focus-visible{outline:3px solid #a34a00;outline-offset:3px}
+.b7-slot:not(:empty){background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border-radius:8px;padding:8px;margin-top:8px}
+@media screen{
+ body.ms section[data-b7-dock]:has(>h2:not(.ms-cache)) > .b7-dock{display:block!important}
+ .b7-slot > [data-b7-actual-tool]{display:block!important}
+}
+@media print{.b7-dock > button,.b7-dock > h3,.b7-dock > p{display:none!important}.b7-dock:has(.b7-slot:empty){display:none!important}.b7-slot{background:white!important;padding:0!important}}
+</style>
 </head>
 <body>
 
@@ -4413,11 +4426,12 @@ SINON
   </div>
 </section>
 
-<section class="card" id="rp-act3">
+<section class="card" id="rp-act3" data-b7-dock="1">
   <h2>➖ Activité 3 — Ce que coûte chaque retrait ⏱ ~22 min</h2>
+<div class="b7-dock" id="b7-dock-1"><h3>Le véritable établi pour les retraits</h3><p>Le même outil de la séquence : ses réglages et tes résultats ne sont pas recréés. Prédis, affiche l’outil et observe tes essais ; referme-le librement pour répondre.</p><button type="button" aria-expanded="false" aria-controls="b7-slot-1" data-b7-move="b7-slot-1">Afficher le vrai outil ici</button><div class="b7-slot" id="b7-slot-1"></div></div>
   <p>Ta station fonctionne. Retire un constituant, re-teste, lis le refus, puis
   remets-le. Quatre retraits, quatre refus différents — et c'est cette différence qui
-  prouve qu'aucun de tes choix n'était décoratif.</p>    <p style="font-size:.92em;color:var(--sub);margin:8px 0"><a href="#etabli">↑ Remonte à l'établi</a> — c'est le même, et il a gardé ton montage.</p>
+  prouve qu'aucun de tes choix n'était décoratif.</p>    <p style="font-size:.92em;color:var(--sub);margin:8px 0">Affiche le même outil dans cette activité — c'est le même, et il a gardé ton montage.</p>
 
   <div class="meta"><p data-retrait-v3>Fais d’abord fonctionner le montage complet et teste-le.</p></div>
   <div class="exo">
@@ -4514,12 +4528,13 @@ SINON
 </section>
 
 
-<section class="card">
+<section class="card" id="b7-act4" data-b7-dock="2">
   <h2>🔋 Activité 4 — Le choix qui coûte ⏱ ~20 min</h2>
+<div class="b7-dock" id="b7-dock-2"><h3>Le même établi pour comparer les courants</h3><p>Le même outil de la séquence : ses réglages et tes résultats ne sont pas recréés. Prédis, affiche l’outil et observe tes essais ; referme-le librement pour répondre.</p><button type="button" aria-expanded="false" aria-controls="b7-slot-2" data-b7-move="b7-slot-2">Afficher le vrai outil ici</button><div class="b7-slot" id="b7-slot-2"></div></div>
   <p>Le bandeau est le seul afficheur qui tienne l'exigence 2. <br>Il est aussi celui
   qui coûte vingt-quatre fois le courant de l'écran <abbr class="sigle" title="écran à cristaux liquides" tabindex="0">LCD</abbr>. Le bon choix a créé le
   problème suivant — et c'est normal : c'est ce qu'est une conception.</p>
-  <p>Retire la batterie de ton montage complet, re-teste, et lis les nombres.</p>    <p style="font-size:.92em;color:var(--sub);margin:8px 0"><a href="#etabli">↑ Remonte à l'établi</a> — c'est le même, et il a gardé ton montage.</p>
+  <p>Retire la batterie de ton montage complet, re-teste, et lis les nombres.</p>    <p style="font-size:.92em;color:var(--sub);margin:8px 0">Affiche le même outil dans cette activité — c'est le même, et il a gardé ton montage.</p>
 
   <div class="exo">
 
@@ -6393,5 +6408,33 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b7-proximite">
+(function(){
+ const tool=document.getElementById('outilEtabli'); if(!tool)return;
+ tool.setAttribute('data-b7-actual-tool','');
+ const buttons=[...document.querySelectorAll('[data-b7-move]')];let origin=null;let current=null;
+ function sync(){buttons.forEach(b=>{const open=tool.parentElement===document.getElementById(b.dataset.b7Move);const label=open?'Remettre l’outil à sa place':'Afficher le vrai outil ici';if(b.getAttribute('aria-expanded')!==String(open))b.setAttribute('aria-expanded',String(open));if(b.textContent!==label)b.textContent=label;});}
+ function returnHome(){if(origin&&origin.parentNode){origin.after(tool);origin.remove();}origin=null;current=null;sync();}
+ buttons.forEach(b=>b.addEventListener('click',()=>{
+  const slot=document.getElementById(b.dataset.b7Move);
+  if(tool.parentElement===slot){returnHome();return;}
+  if(origin&&origin.parentNode){origin.after(tool);origin.remove();}
+  origin=document.createComment('place de l’outil avant déplacement local');tool.before(origin);slot.appendChild(tool);current=b;sync();
+ }));
+ const observer=new MutationObserver(()=>{
+  if(!origin)return;
+  if(!current||tool.parentElement!==document.getElementById(current.dataset.b7Move)){origin.remove();origin=null;current=null;sync();return;}
+  if(document.body.classList.contains('ms')){
+   const activity=current.closest('section[data-b7-dock]');const heading=activity&&activity.querySelector(':scope > h2');
+   if(activity&&(activity.classList.contains('ms-cache')||(heading&&heading.classList.contains('ms-cache')))){returnHome();return;}
+  }
+  sync();
+ });
+ observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ // En impression, le banc revient à sa position prévue par la fiche papier avant que le navigateur ne compose.
+ window.addEventListener('beforeprint',()=>{if(origin)returnHome();});
+ sync();
+})();
+</script>
 </body>
 </html>
