@@ -44,3 +44,7 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 ## 29/12/2026 — Préau presque noir, éclairage ponctuel du sac
 
 - `Images/situation_preau_brooklyn_lampe_sac.jpg` : retouche originale IA (ChatGPT), 1536 × 1024, SHA256 `34d1b7a0e74d4167dd9e3b747f2aed8385f28a128102afb50653ffb175e55016`. À la sortie des cours, un élève fictif aide une camarade en dirigeant la lampe d’un téléphone vers le sac ; un éclairage ponctuel ne résout pas le besoin collectif. Même décor de Brooklyn documenté dans les entrées précédentes, personnes et abri fictifs. L’usage représenté n’est pas une consigne d’utiliser un téléphone au collège, ni une mesure en lux. Trois versions précédentes intactes.
+
+## 29/12/2026 — Ciel bleu nuit
+
+- `Images/situation_preau_brooklyn_ciel_nuit.jpg` : retouche IA (ChatGPT), 1536 × 1024, SHA256 `737d7a4ad002ee3b7a7979c3467a1cf5b5d676785d7439f5c2fa6153431529a8`. Ciel désaturé et plus sombre, lampe ponctuelle du sac et éclairages de la rue toujours distincts ; décor et scène fictifs inchangés. Le récit précise début janvier vers 17 h 30, heure locale, cohérente avec les indications astronomiques de début de mois (voir [éphémérides de Brooklyn, janvier 2027](https://daytime.is/sunrise-sunset/Brooklyn/2027-01) et [crépuscule civil](https://sunrisealmanac.com/us/new-york/brooklyn/2027/january/)). Il s'agit d'une illustration narrative, non d'une mesure photométrique. Les quatre images antérieures sont conservées dans le volet facultatif.

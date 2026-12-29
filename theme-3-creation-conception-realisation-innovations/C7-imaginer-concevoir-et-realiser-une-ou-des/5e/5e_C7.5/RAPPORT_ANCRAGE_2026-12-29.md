@@ -12,3 +12,7 @@ Pascal demande à 07 h 29 : davantage de pénombre sous le préau. Nouvelle vers
 # 29/12/2026 — Éclairage du sac (après #1876)
 
 À 07 h 35 Pascal demande encore plus de pénombre, puis à 07 h 37 propose que les élèves cherchent dans leur sac avec la lampe d'un téléphone. Illustration finale : préau presque noir, unique téléphone dirigé vers le sac, lumière localisée, rue éclairée, personnages cohérents. Scène fictive après cours, pas d'incitation à utiliser des téléphones en classe et pas de solution au besoin collectif révélée. Récit et alternative textuelle cohérents avec l'image. 22 scripts et 218 IDs identiques, cinq substitutions exactement réversibles, toutes les images antérieures conservées. Pas une mesure réelle d'éclairement.
+
+# 29/12/2026 — Ciel bleu nuit (après #1877)
+
+À 07 h 45 Pascal remarque le ciel trop clair. Le bleu du ciel extérieur est atténué, la lampe du sac et les lampadaires restent les points lumineux. Le récit est situé vers 17 h 30, début janvier, après les cours. Éphémérides recoupées pour ce contexte, pas de prétention à reproduire une météo réelle. Comparaison illustrative de pixels de l’image, pas de lux : zone du ciel 124,3→30,4 (sur 255), zone de la rue 101,0→90,2, zone de la lampe 67,2→65,8. 22 scripts, 218 IDs identiques, quatre substitutions exactement réversibles, quatre précédentes images intactes et consultables. Aucun changement de programme, matériel, voix ou film.
