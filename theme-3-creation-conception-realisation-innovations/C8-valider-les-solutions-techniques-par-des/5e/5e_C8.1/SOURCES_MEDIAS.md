@@ -21,3 +21,10 @@ Création originale Fable, CC0. Dessinés par `_outils/document_qcm.py` depuis `
 | `Images/doc_deux_coefficients.svg` | le coefficient de sécurité de chaque matériau, sur la rupture et sur la limite élastique | 8, 9 |
 | `Images/doc_plie_casse.svg` | la charge où chaque crochet plie pour toujours (simulation) et celle où il casse (banc) | 10, 11, 12 |
 | `Images/doc_cout_delai.svg` | pour les quatre matériaux qui tiennent : coefficient, coût des 40 patères, heures d'atelier | 25, 30 |
+
+
+## Référence géométrique 3D du simulateur (29/12/2026)
+
+- `Images/patere_reference_geometrie.jpg` : rendu Blender 4.3.2 original Sentinelle du Continuum et Pascal, CC0. Bras rectangulaire 60 × 25 × 12 mm, d'après les constantes de `patere.py`, cohérentes avec la description du schéma interactif. Couleur de repérage sans choix de matériau. Le mur est symbolique, non coté ; aucun dispositif réel de fixation ni fabrication certifiée. Aucune charge ni déformation calculée.
+- Sources reproductibles : `modeles_3d/patere_reference_geometrie.blend`, `modeles_3d/patere_reference_geometrie.py` et `modeles_3d/patere_reference_geometrie.json`, originales CC0. Géométrie vérifiée en mètres à 1e-6 m, connexion des faces à x=0, unités millimètres dans Blender.
+- Le visuel Canva de la situation (crochets recourbés) reste inchangé et identifié comme illustration IA, distincte du modèle idéalisé. La figure du simulateur reste animée et ne change pas.
