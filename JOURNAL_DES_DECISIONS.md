@@ -49638,3 +49638,9 @@ passage : `tests_3e_C8.2_sequence.mjs` (49/50, déjà sur `main`) cherchait enco
 
 - Mandat de Pascal : continuer les modélisations fidèles au prototype du TP. L'illustration Canva présente des crochets courbes ; le modèle de calcul utilise un bras rectangulaire de 60 × 25 × 12 mm. Conserver intégralement le visuel de contexte, et fournir au point d'usage du simulateur une référence Blender exacte, sans simuler la flexion ni choisir un matériau. Le mur est symbolique et non coté.
 - 19 scripts identiques, insertion réversible exactement ; géométrie vérifiée à 1e-6 m. Modèle portable, script et données de contrôle dans le dossier, provenance CC0, rapport de contrôles ciblés. Aucune question, donnée, programme, QCM, synthèse, voix, film ou autre séquence modifié. Garde et Pages à vérifier après PR.
+
+
+### 29/12/2026 : Sentinelle — ancrage géographique du hall, patère (5e C8.1 et C8.2)
+
+- Pascal fixe le 29/12 à 05 h 56 : action du thème 1 en Chine, du thème 2 en Martinique, du thème 3 à New York. L’audit des 36 visuels a confirmé treize écarts et huit à préciser. Pour les deux séquences de patère, situation d’interclasse d’un collège fictif de Brooklyn, décor documenté par la référence externe d’Ajay Suresh (Adams Street Campus, 23/04/2026, CC BY 4.0), légende explicite et illustration Canva caribéenne préservée dans un volet. Les défis Martinique sont des transferts distincts depuis Brooklyn ; contraintes, modèles de calcul et réponses inchangés.
+- C8.1 : bras 60 × 25 × 12 mm publié à #1872 intact. C8.2 : référence 3D facultative à côté du banc, section **5 × 2 mm**, aucun modèle de longueur non documentée ni calcul de rupture ; le tronçon graphique de 12 mm est illustratif. Réouverture Blender et section contrôlées ; sources CC0. Les scripts et identifiants des deux séquences strictement préservés, aucune donnée, voix, film, QCM, synthèse ni fichier commun modifié. Rapports et sources locaux ; garde puis Pages à vérifier.
