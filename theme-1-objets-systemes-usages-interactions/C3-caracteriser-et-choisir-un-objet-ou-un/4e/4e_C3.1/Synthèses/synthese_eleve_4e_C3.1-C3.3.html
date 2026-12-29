@@ -1810,6 +1810,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b8-c3-local">@media screen{.b8-c3{box-sizing:border-box;max-width:100%;margin:1rem 0;padding:1rem;border:1px solid #6b95ad;border-radius:14px;background:#eff7fb!important;color:#16374a!important}.b8-c3 :is(h3,p,dt,dd,strong){color:#16374a!important}.b8-c3 h3{margin:0 0 .45rem;font-size:1.04em}.b8-c3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:.5rem}.b8-c3-grid>div{border:1px solid #8eacbb;border-radius:9px;padding:.65rem;background:#fff}.b8-c3-grid dt{font-weight:750}.b8-c3-grid dd{margin:.25rem 0;overflow-wrap:anywhere}.b8-c3-actions{display:flex;flex-wrap:wrap;gap:.45rem}.b8-c3 button{min-height:44px;background:#195572!important;color:#fff!important;border:2px solid #195572;border-radius:9px;padding:.5rem .75rem;text-align:left;white-space:normal;overflow-wrap:anywhere;font:inherit;cursor:pointer}.b8-c3 button[aria-pressed=true]{background:white!important;color:#16374a!important;border-color:#a34a00}.b8-c3 button:focus-visible{outline:3px solid #a34a00;outline-offset:3px}.b8-c3-status{min-height:2.5em;margin:.65rem 0 0;padding:.6rem;border-left:4px solid #195572;background:#fff;font-weight:600;overflow-wrap:anywhere}.b8-c3 small{display:block;color:#16374a!important}}@media print{.b8-c3{display:none!important}}</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../../index.html">⌂ Accueil</a><a href="../sequence_4e_C3.1-C3.3_hangzhou.html">← Séquence</a></nav>
@@ -1921,6 +1922,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   dis ce que tu <b>privilégies</b>, chiffres à l'appui, et ce que ce choix <b>coûte</b>.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: compenser une exigence ratée par une autre très réussie. L'aluminium est
   confortable, mais son antivol ne suffit pas.</p>
+
+<section class="b8-c3 " id="b8-hz-synth" aria-labelledby="b8-hz-synth-title"><h3 id="b8-hz-synth-title">Rappel actif · Le coût d’un service</h3><small>Défi de 30 secondes • entraînement facultatif, sans note</small><p>Deux flottes fictives couvrent la même distance quotidienne. Le devis indique seulement le prix d’achat.</p><div class="b8-c3-grid"><div><dl><dt>Flotte A</dt><dd>Achat 900 €</dd><dd>Entretien non renseigné</dd></dl></div><div><dl><dt>Flotte B</dt><dd>Achat 1 050 €</dd><dd>Entretien non renseigné</dd></dl></div></div><p><b>Peux-tu établir le coût total du service uniquement avec ces prix ?</b> Prédis, puis choisis.</p><div class="b8-c3-actions" role="group" aria-label="Tes deux hypothèses"><button type="button" aria-pressed="false" data-b8-choice="0">Non, il manque les autres coûts et la durée</button><button type="button" aria-pressed="false" data-b8-choice="1">Oui, A est forcément moins coûteuse</button></div><p role="status" aria-live="polite" class="b8-c3-status" data-b8-status>Choisis une hypothèse pour obtenir une explication.</p><noscript><p>Sans JavaScript, explique ton choix sur papier et compare lors de la reprise du cours.</p></noscript></section>
 </div>
 
 <!-- ══ Les mots ══ -->
@@ -2463,5 +2466,6 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b8-c3-script">(function(){'use strict';var p=document.getElementById("b8-hz-synth");if(!p)return;var out=p.querySelector('[data-b8-status]'),bs=Array.from(p.querySelectorAll('[data-b8-choice]'));var feedback=["Oui. Il faut connaître la période, l’entretien et les autres coûts pertinents.", "Non. Le prix d’achat seul ne détermine pas le coût total."];bs.forEach(function(b,i){b.addEventListener('click',function(){bs.forEach(function(v,j){v.setAttribute('aria-pressed',String(i===j));});out.textContent=feedback[i];});});})();</script>
 </body>
 </html>
