@@ -1739,6 +1739,27 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <!-- lisibilite-ecran v9 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen{nav#navharm{background:rgb(5,15,36)}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}@media screen{.objet figcaption{font-size:max(13px,.78em)}}@media screen and (pointer:coarse){summary{min-height:44px!important;align-content:center}input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=hidden]),select,textarea{min-height:44px!important}nav#navharm a{min-height:44px!important;display:inline-flex;align-items:center}.btn,button.btn,a.btn,.toolbar .btn{min-height:44px!important}.badges .badge[role=button],.badges .badge[data-comp]{position:relative}.badges .badge[role=button]::after,.badges .badge[data-comp]::after{content:"";position:absolute;inset:-7px;border-radius:inherit}}@media screen and (max-width:480px){main p,main li,main dd,main dt,main figcaption,main td,main th,main label,main summary,main legend{font-size:max(16px,1em)}main p a,main li a,main dd a,main td a,main p code,main li code,main dd code,main td code,main label code{overflow-wrap:anywhere}}@media screen{h1,h2,h3{text-wrap:balance}}</style>
 <!-- lisibilite-ecran : fin -->
+<style id="b8-transfert-css">
+/* Un entraînement facultatif au point de consolidation, sans effet sur la progression native. */
+[data-b8-source]{min-width:0;overflow-wrap:anywhere}
+.b8-transfer{margin:12px 0 2px;border:1px solid #6395ab;border-radius:12px;background:#eff7fb;color:#15394f;padding:0 12px 12px;font:inherit;min-width:0;max-width:100%;box-sizing:border-box}
+.b8-transfer>summary{min-height:44px;display:list-item;padding:12px 0;cursor:pointer;font-weight:750;color:#15394f!important;line-height:1.35}
+.b8-transfer:not([open]){padding-bottom:0}
+.b8-transfer p,.b8-transfer strong,.b8-transfer span{color:#15394f!important}
+.b8-transfer .b8-kicker{display:inline-block;background:#d7e9f2;border-radius:999px;padding:2px 8px;font-size:.75rem;line-height:1.4;margin-bottom:6px;color:#15394f}
+.b8-transfer .b8-prompt{margin:4px 0 10px;font-weight:650;font-size:1rem}
+.b8-transfer .b8-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:7px;min-width:0}
+.b8-transfer .b8-option{min-height:44px;display:flex;align-items:center;gap:7px;text-align:left;background:#fff!important;color:#15394f!important;border:1px solid #7d9bac;border-radius:9px;padding:9px;font:inherit;line-height:1.35;white-space:normal;overflow-wrap:anywhere;cursor:pointer;min-width:0}
+.b8-transfer .b8-option[aria-pressed=true]{border:2px solid #14626d;background:#d9f0e9!important}
+.b8-transfer .b8-option[aria-pressed=true]::before{content:attr(data-b8-place);display:inline-flex;align-items:center;justify-content:center;min-width:1.35rem;height:1.35rem;border-radius:50%;background:#14626d;color:#fff;font-weight:bold;flex:none}
+.b8-transfer .b8-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.b8-transfer .b8-actions button{min-height:44px;padding:8px 13px;border:1px solid #245b79;border-radius:8px;background:#245b79!important;color:#fff!important;font:inherit;font-weight:700;cursor:pointer}
+.b8-transfer .b8-actions button[data-b8-reset]{background:#fff!important;color:#15394f!important}
+.b8-transfer button:focus-visible,.b8-transfer summary:focus-visible{outline:3px solid #a34a00;outline-offset:3px}
+.b8-transfer .b8-feedback{margin:10px 0 0;padding:8px;border-left:3px solid #6395ab;background:#fff!important;color:#15394f!important;border-radius:4px;min-height:1.4em;font-size:.91rem;overflow-wrap:anywhere}
+.b8-transfer [hidden]{display:none!important}
+@media print{.b8-transfer{display:none!important}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../../index.html">⌂ Accueil</a><a href="../sequence_5e_C4.7-C4.8_reseau_local_packet_tracer.html">← Séquence</a></nav>
@@ -1797,7 +1818,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </div>
 
 <!-- ══ 2 ══ -->
-<div class="bloc savoir">
+<div class="bloc savoir" data-b8-source="consolidation">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-2" style="margin-top:0">2. Pourquoi chaque appareil a-t-il besoin d'une adresse unique&nbsp;?</h2>
   <p>Au jeu du facteur, deux «&nbsp;Maël&nbsp;» rendaient la livraison impossible. Sur le réseau, l'adresse <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr> joue
@@ -1812,6 +1833,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   livraison n'est plus fiable.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: prêter l'adresse d'un appareil éteint. Il la garde&nbsp;: à son réveil,
   c'est le doublon.</p>
+
+<details class="b8-transfer" data-b8-mode="single" data-b8-expected="[1]" data-b8-hint1="Le nom de l’étiquette et l’adresse réseau n’ont pas le même rôle." data-b8-hint2="Une adresse automatique peut changer sans changer l’objet." data-b8-explanation="Le nom de l’appareil peut rester stable tandis que son adresse change. À un instant donné, l’adresse doit être unique sur le réseau."><summary>🎯 Transfert minute · Identifier sans confondre nom et adresse <small>(facultatif, sans note)</small></summary><span class="b8-kicker">Raisonner · vérifier</span><p class="b8-prompt">Le lundi, l’appareil « Tablette-07 » reçoit une nouvelle adresse automatique. Son étiquette reste identique. Qu’est-ce qui a changé ?</p><p>Choisis une proposition.</p><div class="b8-options" role="group" aria-label="Propositions"><button type="button" class="b8-option" data-b8-choice="0" aria-pressed="false">Le nom visible par les personnes uniquement.</button><button type="button" class="b8-option" data-b8-choice="1" aria-pressed="false">L’adresse utilisée pour l’identifier dans le réseau.</button><button type="button" class="b8-option" data-b8-choice="2" aria-pressed="false">Le modèle physique de tablette.</button></div><div class="b8-actions"><button type="button" data-b8-check>Vérifier</button><button type="button" data-b8-reset>Recommencer</button><button type="button" data-b8-method hidden>Voir la méthode</button></div><p class="b8-feedback" data-b8-feedback role="status" aria-live="polite">À toi de jouer.</p></details>
 </div>
 
 <!-- ══ 3 ══ -->
@@ -2401,5 +2424,33 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b8-transfert-js">
+(function(){
+ document.querySelectorAll('.b8-transfer').forEach(box=>{
+  const mode=box.dataset.b8Mode, expected=JSON.parse(box.dataset.b8Expected);
+  const buttons=[...box.querySelectorAll('[data-b8-choice]')],feedback=box.querySelector('[data-b8-feedback]'),method=box.querySelector('[data-b8-method]');
+  let picked=[],tries=0;
+  function paint(){
+   buttons.forEach((b,i)=>{const index=picked.indexOf(i);b.setAttribute('aria-pressed',String(index>=0));b.dataset.b8Place=mode==='order'?String(index+1):'✓';if(mode==='order')b.setAttribute('aria-label',(index>=0?'Position '+(index+1)+' : ':'')+b.textContent);});
+  }
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>{
+   if(mode==='single')picked=picked[0]===i?[]:[i];
+   else if(picked.includes(i))picked=picked.filter(v=>v!==i);
+   else picked.push(i);
+   feedback.textContent='Choix modifiés. Vérifie quand tu es prêt.';paint();
+  }));
+  box.querySelector('[data-b8-check]').addEventListener('click',()=>{
+   if(!picked.length){feedback.textContent='Fais au moins un choix avant de vérifier.';return;}
+   if(mode==='order'&&picked.length!==buttons.length){feedback.textContent='Place toutes les étapes avant de vérifier.';return;}
+   const a=mode==='order'?picked:[...picked].sort((a,b)=>a-b),e=mode==='order'?expected:[...expected].sort((a,b)=>a-b);
+   if(a.length===e.length&&a.every((v,i)=>v===e[i])){feedback.textContent='Exact. '+box.dataset.b8Explanation;method.hidden=true;return;}
+   tries++;feedback.textContent='À revoir. '+(tries===1?box.dataset.b8Hint1:box.dataset.b8Hint2);if(tries>=2)method.hidden=false;
+  });
+  box.querySelector('[data-b8-reset]').addEventListener('click',()=>{picked=[];tries=0;method.hidden=true;feedback.textContent='À toi de jouer.';paint();});
+  method.addEventListener('click',()=>{feedback.textContent='Méthode : '+box.dataset.b8Explanation;});
+  paint();
+ });
+})();
+</script>
 </body>
 </html>
