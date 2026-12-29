@@ -49844,3 +49844,10 @@ Après le palier 1 (besoin/algorithme), le palier 2 propose réellement l’exé
 ### 2026-12-29 — Finition Scratch, contrastes lampadaire et jardin (thème 2)
 
 Contrôle Chrome réel : vrai bloc Scratch apparaît désormais en premier, mais titre blanc sur panneau clair et résumé peu lisible, également titre jardin blanc sur clair. Correction CSS locale écran, uniquement dans trois blocs concernés (#lamp-scratch-representation, #jardin-scratch-principal et #jardin-scratch-validation). Contraste calculé 11,19:1 titres, 10,46:1 résumés, liens 6,97–8,10:1, boutons 9,01–12,19:1, focus 5,12–5,95:1. 127 assertions CSS/DOM ; retrait du seul ajout restitue strictement les anciens HTML. Scripts, contenus, impression, IDs, programmes, films, TP et évaluations intacts. Rapport par dossier. Vérification des styles calculés en Chrome après publication.
+
+
+### 2026-12-29 — Boucle 6, thème 1 : dix modernisations des ressources au point de question
+
+Nouvelle passe demandée par Pascal : séquences avant les TP, difficulté accrue et preuves avant/après. Quatre interventions C1 : 3e C1.5 document empreinte à cinq questions ; 5e C1.2 Xiamen tableaux d’origine aux productions ; 5e Chengdu CSV et prudence sur valeurs suspectes ; 3e Tsinghua proxy données brutes sans résultat. Trois C2 : Pékin 40 lignes originales et distinction corrélation/causalité ; Hangzhou 150 lignes originales et absence de lien entre durée et témoignage ; Shenzhen 4 solutions et repli sans JS. Trois C3 : Shenzhen 3e quatre volets CSV ; Hangzhou 4e cinq volets de mesures brutes pour calcul au tableur ; Shanghai 5e dix volets, protocole et trois explications sans seuil inventé.
+
+Tests locaux : 12/12 documents C1, 104 scripts préexistants intacts ; C2 194 lignes et 635 contrôles d’exercice inchangés, 110 scripts exacts ; C3 411 assertions, 78 scripts intacts. Voix, films, TP externes, clés des réponses préservés. Deux JSON sources des explications C2 dans _outils à synchroniser au lot T2 pour respecter la garde. Rapports dans les dossiers. Aucun test physique revendiqué ; contrôle Pages à réaliser après la fusion.
