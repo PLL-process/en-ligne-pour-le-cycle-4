@@ -66,3 +66,19 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 | Fichier | Ce qu'elle montre | Provenance | Droits | Où |
 |---|---|---|---|---|
 | `Images/situation_feu_foret.png` | Une colline couverte de pins, l'herbe jaunie au premier plan. Au loin, une colonne de fumée grise monte derrière la crête. PNG 1 536 × 1 024, 2.7 Mo. | **Image générée par IA** avec Canva (génération d'image), compte de Pascal, 05/11/2026. Demande : « Realistic photo of a dry pine forest hillside in midsummer, a thin wisp of grey smoke rising from a distant ridge, hazy hot sky, parched yellow grass in the foreground, wide landscape view, no people, no vehicles, no equipment, no text, no logos » | Conditions Canva AI Product Terms : l'image appartient à Pascal, sans attribution exigée ; interdit de la présenter comme faite par un humain (légende « Image générée par IA (Canva) ») et d'en retirer les métadonnées de provenance (manifeste C2PA et XMP Canva gardés : **fichier non modifié**, d'où son poids). | Séquence, situation déclenchante (05/11/2026) |
+
+## 28/12/2026 : document photographique authentique (situation déclenchante)
+
+- `Images/situation_feu_corbieres_2025_document.jpg` : photographie de T Clvrc,
+  prise le 6 août 2025 à 11 h 12 depuis Montséret (Aude), incendie du massif des
+  Corbières. [Fiche originale et datation](https://commons.wikimedia.org/wiki/File:Feu_Montseret_Jour_6_Aout.jpg) ;
+  [licence CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Image source 4032 × 3024, SHA256 f93219069ce756bd62e67f194acc0970b846504b7bf8ee876ea4e5c8db83a7ae.
+  Dérivé local 1440 × 1080, 295 348 octets, JPEG redimensionné et recompressé sans recadrage
+  ni modification du contenu ; SHA256 951e940d2f21013ef24053f46e4d73fc565adf6f58ee225ab341711cf2c3927c.
+  Aucun hotlinking. Légende et alt explicites : incendie déjà développé en 2025,
+  non une photographie du bilan chiffré de juillet 2026 ni un départ de feu.
+- L'illustration Canva d'origine est toujours disponible, distincte dans un volet facultatif
+  de comparaison avec une situation fictive de détection précoce ; fichier original inchangé.
+- Raison : l'élève peut distinguer un phénomène réellement observé, son ampleur et la nécessité
+  d'une détection précoce, sans que la photographie seule fournisse une solution technique.
