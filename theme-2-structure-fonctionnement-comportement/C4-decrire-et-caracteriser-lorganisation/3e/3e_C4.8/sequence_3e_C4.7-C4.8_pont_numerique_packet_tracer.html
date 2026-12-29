@@ -4544,14 +4544,14 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="qcm-option"><input type="radio" name="e5_1" id="e5_1__2" value="PC-MQ → Switch-MQ → R-MQ → Switch-NY → R-NY → Serveur-NY"><label for="e5_1__2">PC-MQ → Switch-MQ → R-MQ → Switch-NY → R-NY → Serveur-NY</label></div>
 </fieldset></div>
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e5_2" data-melange="1">
-  <legend>Entre 0.002 (R-MQ) et 0.003 (R-NY), que s'est-il passé EXACTEMENT dans R-MQ&nbsp;?</legend>
+  <legend>Entre 0.002 (R-MQ) et 0.003 (R-NY), que s'est-il passé EXACTEMENT dans R-MQ&nbsp;?</legend><figure data-b7="evenements" style="margin:.45rem 0"><img class="capture-pt" src="Images/pt_event_list_retour_packet_tracer.png" width="1086" height="512" loading="lazy" alt="Liste d'événements réelle filtrée sur ICMP, indiquant temps, appareil précédent et appareil courant." style="width:100%;height:auto"><figcaption>Event List de la session réelle, horodatage en secondes · Cisco Packet Tracer 8.2, © Cisco Systems, Inc. <a href="Images/pt_event_list_retour_packet_tracer.png" target="_blank" rel="noopener">Agrandir</a>.</figcaption></figure>
   <div class="qcm-option"><input type="radio" name="e5_2" id="e5_2__4" value="il a attendu une autorisation de New York"><label for="e5_2__4">il a attendu une autorisation de New York</label></div>
   <div class="qcm-option"><input type="radio" name="e5_2" id="e5_2__2" value="il a recopié le message pour tous les appareils"><label for="e5_2__2">il a recopié le message pour tous les appareils</label></div>
   <div class="qcm-option"><input type="radio" name="e5_2" id="e5_2__1" value="il a lu sa table et transmis sur la rue-pont"><label for="e5_2__1">il a lu sa table et transmis sur la rue-pont</label></div>
   <div class="qcm-option"><input type="radio" name="e5_2" id="e5_2__3" value="il a traduit le message en anglais pour New York"><label for="e5_2__3">il a traduit le message en anglais pour New York</label></div>
 </fieldset></div>
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e5_3" data-melange="1">
-  <legend>Dans la liste d’événements de Packet Tracer, les horodatages vont de 0,000 à 0,010 s. Que peut-on affirmer pour cet aller-retour&nbsp;?</legend>
+  <legend>Dans la liste d’événements de Packet Tracer, les horodatages vont de 0,000 à 0,010 s. Que peut-on affirmer pour cet aller-retour&nbsp;?</legend><figure data-b7="evenements" style="margin:.45rem 0"><img class="capture-pt" src="Images/pt_event_list_retour_packet_tracer.png" width="1086" height="512" loading="lazy" alt="Liste d'événements réelle filtrée sur ICMP, indiquant temps, appareil précédent et appareil courant." style="width:100%;height:auto"><figcaption>Event List de la session réelle, horodatage en secondes · Cisco Packet Tracer 8.2, © Cisco Systems, Inc. <a href="Images/pt_event_list_retour_packet_tracer.png" target="_blank" rel="noopener">Agrandir</a>.</figcaption></figure>
   <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__2" value="que cet aller-retour met 10 millisecondes dans cette simulation"><label for="e5_3__2">que cet aller-retour met 10 millisecondes dans cette simulation</label></div>
   <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__4" value="que le simulateur arrondit tous les temps à zéro"><label for="e5_3__4">que le simulateur arrondit tous les temps à zéro</label></div>
   <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__1" value="que la simulation est truquée pour aller vite"><label for="e5_3__1">que la simulation est truquée pour aller vite</label></div>
@@ -4561,7 +4561,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <h3>🛃 Le poste-frontière à l'épreuve — tes deux expériences (obligatoires)</h3>
   <p>Joue les deux cas&nbsp;: le voyage <b>avec</b> la table complète, puis le voyage <b>sans</b> la route de R-MQ.
   La page enregistre tes expériences — le vérificateur les exige.</p>
-  <div class="simulateur" role="group" aria-label="Le poste-frontière — mini-simulateur">
+  <div id="b7-frontiere" class="simulateur" role="group" aria-label="Le poste-frontière — mini-simulateur">
     <svg viewBox="0 0 760 190" style="width:100%;max-width:740px;display:block;margin:0 auto" aria-hidden="true">
       <rect width="760" height="190" fill="#08132c" rx="10"/>
       <rect x="20" y="70" width="100" height="52" rx="8" fill="#173666" stroke="#2e5d9f"/>
@@ -4597,7 +4597,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
       <label style="font-size:.9em"><input type="checkbox" id="simSansRoute"> effacer la route « 192.168.30.0 via 10.0.0.2 » de R-MQ</label>
       <button class="btn small" id="btnSimSend" type="button">📨 Envoyer le message PC-MQ → Serveur-NY</button>
     </div>
-    <p id="simMsg" role="status" aria-live="polite" style="text-align:center;min-height:1.4em;font-size:.92em;color:var(--warn)"></p>
+    <p id="simMsg" role="status" aria-live="polite" style="text-align:center;min-height:1.4em;font-size:.92em;color:var(--warn)"></p><div id="b7-frontiere-trace" role="status" style="white-space:pre-wrap;padding:.5rem;border:1px solid currentColor;border-radius:8px">Effectue les deux essais pour garder tes observations.</div>
   </div>
 
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e5_4" data-melange="1">
@@ -6386,5 +6386,10 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
   });
 })();
 </script>
-</body>
+<style data-b7="mission">@media screen{body.ms section.card:not(.ms-cache):has(.ligne-exo:not(.ms-cache)>#e5_4:not(.ms-cache))>#b7-frontiere{display:block!important}}</style><script data-b7="trace">(function(){
+ const msg=document.getElementById("simMsg"), panel=document.getElementById("b7-frontiere-trace");
+ document.getElementById("simTableTxt").textContent=document.getElementById("simSansRoute").checked?"(vide !)":".30.0 → 10.0.0.2";
+ function render(){const exp=window.__exp||{},x=exp.b7_frontiere||{};panel.textContent=["Avec route","Sans route"].map((n,i)=>n+" : "+(x[i]||((i===0?exp.frontiere_ok:exp.frontiere_sans)?"essai ancien validé, trace détaillée non conservée":"à observer"))).join("\n");}
+ new MutationObserver(()=>{const t=msg.textContent;if(!/^✔ Livré|^🛑 Détruit/.test(t))return;const i=t.startsWith("✔")?0:1;const exp=window.__exp||{};(exp.b7_frontiere||(exp.b7_frontiere={}))[i]=t;save(false);render();}).observe(msg,{childList:true,characterData:true,subtree:true});render();
+})();</script></body>
 </html>
