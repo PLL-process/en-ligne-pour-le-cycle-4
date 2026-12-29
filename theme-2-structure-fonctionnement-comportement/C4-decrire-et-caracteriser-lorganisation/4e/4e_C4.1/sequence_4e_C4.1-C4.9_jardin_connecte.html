@@ -4187,6 +4187,13 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
 })();
 </script>
 <!-- relief : fin -->
+<style id="b7-proximite-css">
+@media screen{
+body.ms .b7-proximite.b7-actif{display:block!important;max-width:100%;min-width:0}
+body.ms .b7-proximite.b7-actif.simu{display:grid!important}
+.b7-proximite.b7-actif:focus-visible{outline:3px solid #61dafb;outline-offset:3px}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -4864,7 +4871,7 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c02c3877898" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Avec l'explorateur, interroge la table pour les TROIS bacs (le compteur doit atteindre 3/3).<br>b) Réponds aux questions sur la transformation et la structure.</div>
     <div class="exo">
       <h4>a) J'interroge la table du serveur</h4>
-      <div class="simu" style="margin:10px 0">
+      <div id="b7-explorateur" data-b7-questions="d3_2 d3_3 d3_4 d3_5 d3_6" class="b7-proximite simu" style="margin:10px 0">
         <div>
           <button class="btn small ghost bacbtn" data-bac="A" type="button">🔎 Filtrer : bac_A</button>
           <button class="btn small ghost bacbtn" data-bac="B" type="button">🔎 Filtrer : bac_B</button>
@@ -5884,6 +5891,8 @@ const BACS = {
 function majBacs(){
   const e = window.__exp.bacs || {};
   const n = Object.keys(e).length;
+  const courant = window.__exp.bacCourant;
+  if(Object.prototype.hasOwnProperty.call(BACS,courant) && e[courant]===true) $("bacTxt").textContent = BACS[courant];
   $("bacCompteur").textContent = "bacs explorés : " + n + " / 3";
   if(n===3){ window.__exp.table = true; }
 }
@@ -5892,6 +5901,7 @@ document.querySelectorAll(".bacbtn").forEach(btn=>{
     const b = btn.dataset.bac;
     window.__exp.bacs = window.__exp.bacs || {};
     window.__exp.bacs[b] = true;
+    window.__exp.bacCourant = b;
     $("bacTxt").textContent = BACS[b];
     majBacs(); save(false);
   });
@@ -8420,5 +8430,30 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- film-reperes v1 : fin -->
+<script id="b7-proximite-js">
+(function(){
+ const sources=[...document.querySelectorAll('[data-b7-questions]')];
+ if(!sources.length)return;
+ let pending=false;
+ function activeQuestion(id){
+   const q=document.getElementById(id);
+   return q && !q.closest('.ms-cache,.ms-tait,.ms-origine,[hidden],[aria-hidden="true"]') &&
+     q.getClientRects().length>0;
+ }
+ function sync(){
+   pending=false;
+   const mission=document.body.classList.contains('ms');
+   sources.forEach(source=>{
+     const on=mission && source.dataset.b7Questions.split(/\s+/).some(activeQuestion);
+     if(source.classList.contains('b7-actif')!==on)source.classList.toggle('b7-actif',on);
+   });
+ }
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(sync);}}
+ const obs=new MutationObserver(schedule);
+ obs.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','style']});
+ document.addEventListener('DOMContentLoaded',schedule);window.addEventListener('pageshow',schedule);
+ schedule();
+})();
+</script>
 </body>
 </html>

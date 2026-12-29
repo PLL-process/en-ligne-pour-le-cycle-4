@@ -3713,6 +3713,15 @@ body.ms .sac-reserve{--sac-bas:84px}
 #jardin-scratch-principal a:focus-visible,#jardin-scratch-validation a:focus-visible,#jardin-scratch-principal button:focus-visible,#jardin-scratch-validation button:focus-visible,#jardin-scratch-principal summary:focus-visible,#jardin-scratch-validation summary:focus-visible,#jardin-scratch-principal [tabindex]:focus-visible,#jardin-scratch-validation [tabindex]:focus-visible{outline:3px solid #a44900!important;outline-offset:3px!important}
 }
 </style>
+<style id="b7-predictions-css">
+.b7-predictions{grid-column:1/-1;margin:0 0 6px;padding:10px;border:1px solid #85a9bc;border-radius:10px;background:#eff7fb;color:#15394f}
+.b7-predictions figcaption,.b7-predictions p{color:#15394f!important;text-align:left;margin:0 0 5px}
+.b7-predictions figcaption{font-weight:700}
+.b7-predictions table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.9rem}
+.b7-predictions th,.b7-predictions td{border:1px solid #a9c1d0;background:#fff!important;padding:5px;color:#15394f!important;text-align:left;overflow-wrap:anywhere}
+.b7-predictions th{background:#dcebf3!important}
+@media print{.b7-predictions{display:none!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -4518,6 +4527,7 @@ body.ms .sac-reserve{--sac-bas:84px}
 </fieldset>
       <h4>b) Je joue les scénarios au banc de test, et je compare</h4>
       <div class="simu" style="margin:10px 0">
+        <figure id="b7-predictions" class="b7-predictions"><figcaption>Mes quatre prédictions (avant l’essai)</figcaption><p>Tes choix dans la partie a, pas le corrigé. Compare avec le résultat du modèle après avoir joué le scénario. « — » = non renseigné.</p><table><thead><tr><th scope="col">Scénario</th><th scope="col">Ma prédiction</th></tr></thead><tbody><tr><th scope="row">1</th><td data-b7-prediction="s3_1">—</td></tr><tr><th scope="row">2</th><td data-b7-prediction="s3_2">—</td></tr><tr><th scope="row">3</th><td data-b7-prediction="s3_3">—</td></tr><tr><th scope="row">4</th><td data-b7-prediction="s3_4">—</td></tr></tbody></table></figure>
         <div>
           <button class="btn small ghost scenbtn" data-scen="1" type="button">🌡 Scénario 1 — 33 % à 6 h (pompe éteinte)</button>
           <button class="btn small ghost scenbtn" data-scen="2" type="button">🌡 Scénario 2 — 38 % à 6 h 30 (pompe DÉJÀ allumée)</button>
@@ -5899,5 +5909,19 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 </script>
 <!-- film-reperes v1 : fin -->
 <script id="c6-history-script">(function(){'use strict';var p=document.getElementById('jardin-historique');if(!p)return;var histories=[[32,40,46],[48,40,46]];var states=[0,0],step=-1;var a=p.querySelector('[data-hist-a]'),b=p.querySelector('[data-hist-b]'),out=p.querySelector('.c6status');function change(prev,h,hour){if(h>45)return 0;if(h<35&&(hour<8||hour>17))return 1;return prev;}function render(){a.textContent=states[0]?'en marche':'arrêtée';b.textContent=states[1]?'en marche':'arrêtée';}function run(i){states=[0,0];for(var k=0;k<=i;k++)states=states.map(function(v,j){return change(v,histories[j][k],7);});step=i;render();out.textContent=i===0?'A : 32 %, B : 48 %.':i===1?'Les deux mesurent 40 % : leurs états diffèrent.':'Les deux mesurent 46 % : les deux pompes sont arrêtées.';}p.querySelectorAll('[data-c6hist]').forEach(function(btn){btn.addEventListener('click',function(){var val=btn.getAttribute('data-c6hist');if(val==='reset'){states=[0,0];step=-1;render();out.textContent='Avant les mesures : deux pompes à l’arrêt.';}else run(Number(val));});});})();</script>
+<script id="b7-predictions-js">
+(function(){
+ const root=document.getElementById('b7-predictions');
+ function sync(){
+   root.querySelectorAll('[data-b7-prediction]').forEach(cell=>{
+     const q=document.getElementById(cell.dataset.b7Prediction);
+     const checked=q&&q.querySelector('input[type="radio"]:checked');
+     cell.textContent=checked?checked.value:'—';
+   });
+ }
+ document.addEventListener('input',sync);document.addEventListener('change',sync);
+ document.addEventListener('DOMContentLoaded',sync);window.addEventListener('pageshow',sync);sync();
+})();
+</script>
 </body>
 </html>

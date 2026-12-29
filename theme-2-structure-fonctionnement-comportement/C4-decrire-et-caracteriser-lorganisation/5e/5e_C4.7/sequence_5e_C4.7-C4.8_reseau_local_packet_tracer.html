@@ -3550,6 +3550,15 @@ body.ms details.epingle{display:none!important}
 </script>
 <!-- relief : fin -->
 <style id="v6-ressources-print">@media print{details[data-v6-ressource]{display:none!important}}</style>
+<style id="b7-predictions-css">
+.b7-predictions{grid-column:1/-1;margin:0 0 6px;padding:10px;border:1px solid #85a9bc;border-radius:10px;background:#eff7fb;color:#15394f}
+.b7-predictions figcaption,.b7-predictions p{color:#15394f!important;text-align:left;margin:0 0 5px}
+.b7-predictions figcaption{font-weight:700}
+.b7-predictions table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.9rem}
+.b7-predictions th,.b7-predictions td{border:1px solid #a9c1d0;background:#fff!important;padding:5px;color:#15394f!important;text-align:left;overflow-wrap:anywhere}
+.b7-predictions th{background:#dcebf3!important}
+@media print{.b7-predictions{display:none!important}}
+body:not(.ms) #b7-traces,body.ms #b7-traces:not(.ms-dessin-seul){display:none!important}</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux séances</a>
@@ -4794,6 +4803,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <div class="qcm-option"><input type="radio" name="e5_2" id="e5_2__2" value="les deux vont exactement à la même vitesse" data-pourquoi="Moins d'1 ms contre 5 à 133 ms : la différence est nette."><label for="e5_2__2">les deux vont exactement à la même vitesse</label></div>
       <div class="qcm-option"><input type="radio" name="e5_2" id="e5_2__3" value="dans ces relevés, le câble répond plus vite"><label for="e5_2__3">dans ces relevés, le câble répond plus vite</label></div>
     </fieldset>
+    <figure id="b7-traces" class="b7-predictions" data-schema-pour="e5_3 e5_4"><figcaption>Mes deux envois dans le mini-simulateur</figcaption><p>Ce sont tes propres observations dans le modèle, pas des mesures Packet Tracer ni le corrigé.</p><table><thead><tr><th scope="col">Cas</th><th scope="col">Mon observation</th></tr></thead><tbody><tr><th scope="row">Adresse unique</th><td data-b7-trace="traceUnique">Pas encore d’essai.</td></tr><tr><th scope="row">Adresse en double</th><td data-b7-trace="traceDoublon">Pas encore d’essai.</td></tr></tbody></table><p data-b7-trace="traceComparaison"></p></figure>
     <fieldset class="qcm-groupe" id="e5_3" data-melange="1">
       <legend>Pendant la panne interdite (tablette ET PC1 en .20), que fait le réseau ?</legend>
       <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__1" value="continue de livrer sans aucun problème" data-pourquoi="Deux appareils avec la même adresse, c'est le pari du facteur : la livraison n'est plus sûre."><label for="e5_3__1">continue de livrer sans aucun problème</label></div>
@@ -6295,5 +6305,20 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b7-traces-js">
+(function(){
+ const root=document.getElementById('b7-traces');
+ const cells=[...root.querySelectorAll('[data-b7-trace]')];
+ function sync(){
+   cells.forEach(cell=>{
+     const src=document.getElementById(cell.dataset.b7Trace);
+     if(src&&cell.textContent!==src.textContent)cell.textContent=src.textContent;
+   });
+ }
+ const obs=new MutationObserver(sync);
+ cells.forEach(cell=>{const src=document.getElementById(cell.dataset.b7Trace);if(src)obs.observe(src,{childList:true,subtree:true,characterData:true});});
+ document.addEventListener('DOMContentLoaded',sync);window.addEventListener('pageshow',sync);sync();
+})();
+</script>
 </body>
 </html>

@@ -4968,7 +4968,7 @@ body.ms details.epingle{display:none!important}
     </div></details>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c23e5d4cca5" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> la station a enregistré 48 h de mesures pendant l'approche d'un cyclone (données simulées à but pédagogique). Fouille la table (ou ouvre le fichier dans LibreOffice Calc) et réponds. Chaque ligne est un enregistrement horodaté.</div>
     <div class="exo">
-      <details class="bonus-replie" id="table48h"><summary>📊 La table des 48 h de mesures — ouvre-la pour fouiller (48 lignes, 6 colonnes)</summary>
+      <details class="bonus-replie" id="table48h" open><summary>📊 Table de travail — 48 lignes, 6 colonnes</summary><p data-b7="tableur" style="margin:.4rem 0">Mesures simulées ; le même jeu de données est disponible ici sans corrigé : <a href="donnees/mesures_station_48h_simulees.ods" download>📥 Classeur .ods</a> · <a href="donnees/mesures_station_48h_simulees.csv" download>📥 Données .csv</a>. Ouvre ton exemplaire dans ton tableur, utilise une cellule libre et conserve ton fichier personnel. Sans tableur, parcours le tableau ci-dessous au clavier ou au toucher.</p>
       <div class="table-scroll" tabindex="0" aria-label="Table des 48 heures de mesures de la station, défilable">
         <table class="donnees" id="tableDonnees">
           <thead><tr><th>horodatage</th><th>vent_kmh</th><th>rafale_kmh</th><th>pression_hpa</th><th>pluie_mm</th><th>vigilance</th></tr></thead>
@@ -6617,5 +6617,5 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- film-reperes v1 : fin -->
-</body>
+<style data-b7="mission">@media screen{body.ms #act6:not(.ms-cache):has(.assoc:not(.ms-cache)>#a6_1:not(.ms-cache),.assoc:not(.ms-cache)>#a6_2:not(.ms-cache),.assoc:not(.ms-cache)>#a6_3:not(.ms-cache),.assoc:not(.ms-cache)>#a6_4:not(.ms-cache),#a6_conc:not(.ms-cache)) .exo:not(.ms-cache)>#table48h{display:block!important}#table48h .table-scroll{max-height:20rem;overflow:auto;max-width:100%}#table48h .table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:3px}}</style></body>
 </html>

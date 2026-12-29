@@ -3824,7 +3824,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   et un essai avec <b>au moins deux organes en panne</b>. Le vérificateur les exige — parce qu'un algorithme
   qu'on n'a vu tourner qu'une fois n'est pas éprouvé.</div>
 
-  <div class="banc">
+  <div class="banc" id="b7-auto-banc">
     <b>Banc d'essai — je choisis l'état des organes :</b>
     <div class="organes">
       <label><input type="checkbox" id="org_anemo" aria-label="anémomètre : coché, l'organe répond correctement ; décoché, il est en panne" checked> anémomètre</label>
@@ -3840,7 +3840,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <div style="padding:.65rem .75rem;border:1px solid currentColor;border-radius:.65rem"><dt>Message préparé</dt><dd id="autoNbPrepares" style="margin:0;font-size:1.45rem;font-weight:700">—</dd></div>
       <div style="padding:.65rem .75rem;border:1px solid currentColor;border-radius:.65rem"><dt>Message reçu (simulé)</dt><dd id="autoNbRecus" style="margin:0;font-size:1.45rem;font-weight:700">—</dd></div>
     </dl>
-    <div class="journal" id="journalBanc" role="status" aria-live="polite">Le journal de l'auto-test s'affichera ici.</div>
+    <div class="journal" id="journalBanc" role="status" aria-live="polite">Le journal de l'auto-test s'affichera ici.</div><p id="b7-auto-etat" role="status" style="font-size:.85em;margin:.4rem 0">Le journal correspond au dernier essai lancé, pas forcément aux cases actuellement cochées.</p>
     <details class="aide" id="auto-test-comparer-radio">
       <summary>Comparer deux essais avec le même compteur</summary>
       <p><b>Essai A :</b> mets la sirène et le gyrophare en panne. <b>Essai B :</b> rétablis le gyrophare et mets la radio en panne, sans changer l’état de la sirène.</p>
@@ -3865,7 +3865,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   <div class="qcm-option"><input type="radio" name="e4_2" id="e4_2__4" value="aucun, le programme s&#x27;arrête à la première panne"><label for="e4_2__4">aucun, le programme s'arrête à la première panne</label></div>
 </fieldset></div>
     <div class="ligne-exo"><fieldset class="qcm-groupe" id="e4_3" data-melange="1">
-  <legend>On teste la radio <b>en dernier</b> au lieu de la tester en premier. Quelle phrase est vraie&nbsp;?</legend>
+  <legend>On teste la radio <b>en dernier</b> au lieu de la tester en premier. Quelle phrase est vraie&nbsp;?</legend><p data-b7="ordre">Le banc précédent suit un ordre fixe : pour cette hypothèse, raisonne sur les mêmes états des organes et un ordre différent, sans prétendre avoir inversé le banc.</p>
   <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__3" value="les organes suivants ne sont pas testés"><label for="e4_3__3">les organes suivants ne sont pas testés</label></div>
   <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__4" value="le message part deux fois"><label for="e4_3__4">le message part deux fois</label></div>
   <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__2" value="le compteur repart de zéro"><label for="e4_3__2">le compteur repart de zéro</label></div>
@@ -5152,5 +5152,18 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
-</body>
+<style data-b7="mission">@media screen{body.ms #banc-essai:not(.ms-cache):has(.ligne-exo:not(.ms-cache)>#e4_1:not(.ms-cache),.ligne-exo:not(.ms-cache)>#e4_2:not(.ms-cache),.ligne-exo:not(.ms-cache)>#e4_4:not(.ms-cache)) > #b7-auto-banc{display:block!important}}</style><script data-b7="trace">(function(){
+ const go=document.getElementById("btnBanc"), j=document.getElementById("journalBanc"), ids=["autoNbDefauts","autoNbPrepares","autoNbRecus"], note=document.getElementById("b7-auto-etat");
+ const noms=["org_anemo","org_gyro","org_sirene","org_radio"];
+ function states(){return noms.map(x=>document.getElementById(x).checked);}
+ function actualise(){const t=(window.__exp||{}).b7_auto_trace;
+ note.textContent=!t?"Aucun journal conservé. Lance un essai pour obtenir une trace.":
+ t.etats.every((v,i)=>v===states()[i])?"Journal du dernier essai : les cases correspondent à cet essai.":"Journal du dernier essai : les cases ont changé depuis. Relance pour obtenir une nouvelle trace.";}
+ const last=(window.__exp||{}).b7_auto_trace;
+ if(last&&Array.isArray(last.etats)&&last.etats.length===4&&last.etats.every(v=>typeof v==="boolean")&&Array.isArray(last.valeurs)&&last.valeurs.length===3&&typeof last.journal==="string"){
+ ids.forEach((id,i)=>document.getElementById(id).textContent=String(last.valeurs[i]));j.textContent=last.journal;
+ }
+ go.addEventListener("click",()=>{window.__exp.b7_auto_trace={etats:states(),valeurs:ids.map(x=>document.getElementById(x).textContent),journal:j.textContent};save(false);actualise();});
+ noms.forEach(x=>document.getElementById(x).addEventListener("change",actualise));actualise();
+})();</script></body>
 </html>

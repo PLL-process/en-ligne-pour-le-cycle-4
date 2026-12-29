@@ -3913,6 +3913,13 @@ body.ms .sac-reserve{--sac-bas:84px}
 #lamp-scratch-representation a:focus-visible,#lamp-scratch-representation button:focus-visible,#lamp-scratch-representation summary:focus-visible,#lamp-scratch-representation [tabindex]:focus-visible{outline:3px solid #a44900!important;outline-offset:3px!important}
 }
 </style>
+<style id="b7-proximite-css">
+@media screen{
+body.ms .b7-proximite.b7-actif{display:block!important;max-width:100%;min-width:0}
+body.ms .b7-proximite.b7-actif.simu{display:grid!important}
+.b7-proximite.b7-actif:focus-visible{outline:3px solid #61dafb;outline-offset:3px}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -4625,7 +4632,7 @@ body.ms .sac-reserve{--sac-bas:84px}
     <div class="exo">
       <h4>a) et b) Le simulateur paramétrable</h4>
       <p style="font-size:.85em;color:var(--sub)">⚠️ <b>Modèle simplifié</b>&nbsp;: la lumière change d'un coup quand tu bouges le curseur. <br>Dehors, elle varie lentement, et un vrai capteur hésite quand elle est tout près du seuil.</p>
-      <div class="simu" style="margin:10px 0">
+      <div id="b7-parametres" data-b7-questions="q3_1 q3_2" class="b7-proximite simu" style="margin:10px 0">
         <div>
           <label for="pSeuil"><b>🎛 SEUIL_NUIT :</b> <b id="pSeuilVal">30</b> lux</label>
           <input type="range" id="pSeuil" min="10" max="60" step="1" value="30">
@@ -5855,5 +5862,30 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b7-proximite-js">
+(function(){
+ const sources=[...document.querySelectorAll('[data-b7-questions]')];
+ if(!sources.length)return;
+ let pending=false;
+ function activeQuestion(id){
+   const q=document.getElementById(id);
+   return q && !q.closest('.ms-cache,.ms-tait,.ms-origine,[hidden],[aria-hidden="true"]') &&
+     q.getClientRects().length>0;
+ }
+ function sync(){
+   pending=false;
+   const mission=document.body.classList.contains('ms');
+   sources.forEach(source=>{
+     const on=mission && source.dataset.b7Questions.split(/\s+/).some(activeQuestion);
+     if(source.classList.contains('b7-actif')!==on)source.classList.toggle('b7-actif',on);
+   });
+ }
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(sync);}}
+ const obs=new MutationObserver(schedule);
+ obs.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','style']});
+ document.addEventListener('DOMContentLoaded',schedule);window.addEventListener('pageshow',schedule);
+ schedule();
+})();
+</script>
 </body>
 </html>

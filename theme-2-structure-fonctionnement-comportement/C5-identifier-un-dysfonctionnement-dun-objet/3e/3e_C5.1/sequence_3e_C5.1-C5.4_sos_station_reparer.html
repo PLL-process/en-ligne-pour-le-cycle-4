@@ -4007,9 +4007,9 @@ body.ms details.epingle{display:none!important}
       <button class="btn small" id="btnRemplacer" type="button">🔧 Remplacer cet élément</button>
       <div id="simVerdict" role="status" aria-live="polite" style="margin-top:8px;font-weight:600;min-height:1.4em"></div>
       <h4 style="margin-top:14px">Questions</h4>
-      <div class="assoc"><label for="c4_q1">Pour la panne n°1, combien de mesures étaient STRICTEMENT nécessaires pour localiser la panne (en mesurant dans l'ordre) ?</label><input type="number" id="c4_q1" data-nombre-attendu="4" data-nombre-indice="Ne compte que les mesures réellement nécessaires après le premier constat, dans l’ordre du diagnostic." min="1" max="8"></div>
+      <div class="assoc"><label for="c4_q1">Pour la panne n°1, combien de mesures étaient STRICTEMENT nécessaires pour localiser la panne (en mesurant dans l'ordre) ?</label><div data-b7="sos-trace" role="status" style="grid-column:1/-1;flex-basis:100%;min-width:0;white-space:pre-wrap;padding:.6rem;border:1px solid currentColor;border-radius:8px">Ton relevé de la panne n°1 apparaîtra après le retest.</div><input type="number" id="c4_q1" data-nombre-attendu="4" data-nombre-indice="Ne compte que les mesures réellement nécessaires après le premier constat, dans l’ordre du diagnostic." min="1" max="8"></div>
       <fieldset class="qcm-groupe" id="c4_q2" data-melange="1">
-  <legend>Après remplacement, pourquoi faut-il relancer un test COMPLET plutôt que se contenter de « ça a l'air bon » ?</legend>
+  <legend>Après remplacement, pourquoi faut-il relancer un test COMPLET plutôt que se contenter de « ça a l'air bon » ?</legend><div data-b7="sos-trace" role="status" style="white-space:pre-wrap;padding:.6rem;border:1px solid currentColor;border-radius:8px">Tes observations et contrôles apparaîtront ici après le retest.</div>
   <div class="qcm-option"><input type="radio" name="c4_q2" id="c4_q2__1" value="pour vérifier que le symptôme initial a disparu ET qu&#x27;aucun autre n&#x27;est apparu"><label for="c4_q2__1">pour vérifier que le symptôme initial a disparu ET qu'aucun autre n'est apparu</label></div>
   <div class="qcm-option"><input type="radio" name="c4_q2" id="c4_q2__3" value="parce que c&#x27;est plus amusant" data-pourquoi="Un dépanneur ne teste pas pour s'amuser : que cherche-t-il à prouver avant de rendre l'appareil ?"><label for="c4_q2__3">parce que c'est plus amusant</label></div>
   <div class="qcm-option"><input type="radio" name="c4_q2" id="c4_q2__4" value="ce n&#x27;est pas nécessaire" data-pourquoi="Un remplacement peut déranger un connecteur voisin : comment le saurais-tu sans tester ?"><label for="c4_q2__4">ce n'est pas nécessaire</label></div>
@@ -4487,6 +4487,7 @@ $("btnTestSirene").addEventListener("click", ()=>{
   }
   if(s.phase==="retest"){
     const panne=PANNES[s.panne].nom;
+    (s.b7_traces||(s.b7_traces={}))[s.panne]={releves:Object.entries(s.releves||{}),resultat:"Sirène sonore au retest dans la simulation."};
     s.resolues.push(s.panne);
     s.panne++; s.releves={}; $("simDiag").value="";
     s.phase=s.panne>=PANNES.length?"fini":"constat";
@@ -5563,5 +5564,19 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- film-reperes v1 : fin -->
-</body>
+<script data-b7="trace">(function(){
+ const btn=document.getElementById("btnTestSirene"), views=[...document.querySelectorAll('[data-b7="sos-trace"]')];
+ function trace(){
+ const s=window.__sim||{}, t=s.b7_traces||{};
+ const lines=[];
+ for(const n of [0,1]){
+ const e=t[n];
+ if(e&&Array.isArray(e.releves)){lines.push("Panne n°"+(n+1)+" — relevés réellement effectués",...e.releves.map(x=>x[0]+" : "+x[1]),"Retest : "+e.resultat);}
+ else if((s.resolues||[]).includes(n))lines.push("Panne n°"+(n+1)+" — validation antérieure conservée, relevés détaillés non enregistrés.");
+ }
+ return lines.length?lines.join("\n"):"Aucun relevé personnel finalisé ; réalise les essais et le retest dans le simulateur.";
+ }
+ function render(){const t=trace();views.forEach(v=>v.textContent=t);}
+ btn.addEventListener("click",render);render();
+})();</script></body>
 </html>

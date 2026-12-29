@@ -5216,6 +5216,13 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
 </script>
 <!-- relief : fin -->
 <style id="v6-ressources-print">@media print{details[data-v6-ressource]{display:none!important}}</style>
+<style id="b7-proximite-css">
+@media screen{
+body.ms .b7-proximite.b7-actif{display:block!important;max-width:100%;min-width:0}
+body.ms .b7-proximite.b7-actif.simu{display:grid!important}
+.b7-proximite.b7-actif:focus-visible{outline:3px solid #61dafb;outline-offset:3px}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -6199,7 +6206,7 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
 </div>
       <h4>b) Aux commandes du simulateur !</h4>
       <p style="font-size:.85em;color:var(--sub)">⚠️ <b>Modèle simplifié</b>&nbsp;: la lumière change d'un coup quand tu bouges le curseur. <br>Dehors, elle baisse lentement au crépuscule, et un nuage peut la faire varier.</p>
-      <div class="simu" style="margin:10px 0">
+      <div id="b7-experiences" data-b7-questions="e3_e1 e3_e2 e3_e3 e3_e4 e3_r1 e3_r2 e3_r3" class="b7-proximite simu" style="margin:10px 0">
         <div>
           <label for="simJour"><b>☀ Lumière du jour :</b></label>
           <input type="range" id="simJour" min="0" max="100" value="80" aria-describedby="simJourVal">
@@ -10620,5 +10627,30 @@ window.SmartCity?.addEventListener('restored',()=>{
 })();
 </script>
 <!-- film-reperes v1 : fin -->
+<script id="b7-proximite-js">
+(function(){
+ const sources=[...document.querySelectorAll('[data-b7-questions]')];
+ if(!sources.length)return;
+ let pending=false;
+ function activeQuestion(id){
+   const q=document.getElementById(id);
+   return q && !q.closest('.ms-cache,.ms-tait,.ms-origine,[hidden],[aria-hidden="true"]') &&
+     q.getClientRects().length>0;
+ }
+ function sync(){
+   pending=false;
+   const mission=document.body.classList.contains('ms');
+   sources.forEach(source=>{
+     const on=mission && source.dataset.b7Questions.split(/\s+/).some(activeQuestion);
+     if(source.classList.contains('b7-actif')!==on)source.classList.toggle('b7-actif',on);
+   });
+ }
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(sync);}}
+ const obs=new MutationObserver(schedule);
+ obs.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','style']});
+ document.addEventListener('DOMContentLoaded',schedule);window.addEventListener('pageshow',schedule);
+ schedule();
+})();
+</script>
 </body>
 </html>
