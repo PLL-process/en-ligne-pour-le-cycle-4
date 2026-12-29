@@ -3694,6 +3694,27 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
 })();
 </script>
 <!-- relief : fin -->
+<style id="b8-transfert-css">
+/* Un entraînement facultatif au point de consolidation, sans effet sur la progression native. */
+[data-b8-source]{min-width:0;overflow-wrap:anywhere}
+.b8-transfer{margin:12px 0 2px;border:1px solid #6395ab;border-radius:12px;background:#eff7fb;color:#15394f;padding:0 12px 12px;font:inherit;min-width:0;max-width:100%;box-sizing:border-box}
+.b8-transfer>summary{min-height:44px;display:list-item;padding:12px 0;cursor:pointer;font-weight:750;color:#15394f!important;line-height:1.35}
+.b8-transfer:not([open]){padding-bottom:0}
+.b8-transfer p,.b8-transfer strong,.b8-transfer span{color:#15394f!important}
+.b8-transfer .b8-kicker{display:inline-block;background:#d7e9f2;border-radius:999px;padding:2px 8px;font-size:.75rem;line-height:1.4;margin-bottom:6px;color:#15394f}
+.b8-transfer .b8-prompt{margin:4px 0 10px;font-weight:650;font-size:1rem}
+.b8-transfer .b8-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:7px;min-width:0}
+.b8-transfer .b8-option{min-height:44px;display:flex;align-items:center;gap:7px;text-align:left;background:#fff!important;color:#15394f!important;border:1px solid #7d9bac;border-radius:9px;padding:9px;font:inherit;line-height:1.35;white-space:normal;overflow-wrap:anywhere;cursor:pointer;min-width:0}
+.b8-transfer .b8-option[aria-pressed=true]{border:2px solid #14626d;background:#d9f0e9!important}
+.b8-transfer .b8-option[aria-pressed=true]::before{content:attr(data-b8-place);display:inline-flex;align-items:center;justify-content:center;min-width:1.35rem;height:1.35rem;border-radius:50%;background:#14626d;color:#fff;font-weight:bold;flex:none}
+.b8-transfer .b8-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.b8-transfer .b8-actions button{min-height:44px;padding:8px 13px;border:1px solid #245b79;border-radius:8px;background:#245b79!important;color:#fff!important;font:inherit;font-weight:700;cursor:pointer}
+.b8-transfer .b8-actions button[data-b8-reset]{background:#fff!important;color:#15394f!important}
+.b8-transfer button:focus-visible,.b8-transfer summary:focus-visible{outline:3px solid #a34a00;outline-offset:3px}
+.b8-transfer .b8-feedback{margin:10px 0 0;padding:8px;border-left:3px solid #6395ab;background:#fff!important;color:#15394f!important;border-radius:4px;min-height:1.4em;font-size:.91rem;overflow-wrap:anywhere}
+.b8-transfer [hidden]{display:none!important}
+@media print{.b8-transfer{display:none!important}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="lexique_4e_C6.2.html">📖 Lexique</a></nav>
@@ -4527,9 +4548,11 @@ while True:
 </div></details>
   </div>
 
-  <div class="retenir" data-relief-cache><b>🧠 À retenir (séance 2) :</b> une <b data-relief="n" data-def="Un ordre du programme qui lit une variable et décide : SI la condition est vraie, ALORS il fait une action, SINON il en fait une autre.">instruction conditionnelle</b> lit une <b data-relief="n" data-def="Une boîte étiquetée dans un programme : elle porte un nom et garde une valeur qui peut changer. Ici, valeur_brute garde le nombre lu sur le capteur.">variable</b> et DÉCIDE ;
+  <div class="retenir" data-relief-cache data-b8-source="consolidation"><b>🧠 À retenir (séance 2) :</b> une <b data-relief="n" data-def="Un ordre du programme qui lit une variable et décide : SI la condition est vraie, ALORS il fait une action, SINON il en fait une autre.">instruction conditionnelle</b> lit une <b data-relief="n" data-def="Une boîte étiquetée dans un programme : elle porte un nom et garde une valeur qui peut changer. Ici, valeur_brute garde le nombre lu sur le capteur.">variable</b> et DÉCIDE ;
   la frontière (égalité pile) se déroule à la main pour choisir entre <code>&lt;</code> et <code>&lt;=</code> ;
-  et un comportement se PROUVE par un banc de tests — jamais par « ça a l'air de marcher ».</div>
+  et un comportement se PROUVE par un banc de tests — jamais par « ça a l'air de marcher ».
+<details class="b8-transfer" data-b8-mode="single" data-b8-expected="[1]" data-b8-hint1="Cherche une valeur pour laquelle leurs conditions n’ont pas le même résultat." data-b8-hint2="Sous 30, les deux sont vraies ; au-dessus, les deux sont fausses." data-b8-explanation="À 30 %, H &lt; 30 est faux et H ≤ 30 est vrai. Le test à la frontière discrimine ces deux variantes hypothétiques."><summary>🎯 Transfert minute · Distinguer deux algorithmes concurrents <small>(facultatif, sans note)</small></summary><span class="b8-kicker">Raisonner · vérifier</span><p class="b8-prompt">Deux programmes utilisent respectivement H &lt; 30 et H ≤ 30 pour décider l’arrosage. Quel essai unique permet de les distinguer ?</p><p>Choisis une proposition.</p><div class="b8-options" role="group" aria-label="Propositions"><button type="button" class="b8-option" data-b8-choice="0" aria-pressed="false">H = 29 %.</button><button type="button" class="b8-option" data-b8-choice="1" aria-pressed="false">H = 30 %.</button><button type="button" class="b8-option" data-b8-choice="2" aria-pressed="false">H = 31 %.</button></div><div class="b8-actions"><button type="button" data-b8-check>Vérifier</button><button type="button" data-b8-reset>Recommencer</button><button type="button" data-b8-method hidden>Voir la méthode</button></div><p class="b8-feedback" data-b8-feedback role="status" aria-live="polite">À toi de jouer.</p></details>
+</div>
 </section>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s3" type="button">Séance 3 — Valider &amp; discuter ›</button></p>
 </div>
@@ -6992,5 +7015,33 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b8-transfert-js">
+(function(){
+ document.querySelectorAll('.b8-transfer').forEach(box=>{
+  const mode=box.dataset.b8Mode, expected=JSON.parse(box.dataset.b8Expected);
+  const buttons=[...box.querySelectorAll('[data-b8-choice]')],feedback=box.querySelector('[data-b8-feedback]'),method=box.querySelector('[data-b8-method]');
+  let picked=[],tries=0;
+  function paint(){
+   buttons.forEach((b,i)=>{const index=picked.indexOf(i);b.setAttribute('aria-pressed',String(index>=0));b.dataset.b8Place=mode==='order'?String(index+1):'✓';if(mode==='order')b.setAttribute('aria-label',(index>=0?'Position '+(index+1)+' : ':'')+b.textContent);});
+  }
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>{
+   if(mode==='single')picked=picked[0]===i?[]:[i];
+   else if(picked.includes(i))picked=picked.filter(v=>v!==i);
+   else picked.push(i);
+   feedback.textContent='Choix modifiés. Vérifie quand tu es prêt.';paint();
+  }));
+  box.querySelector('[data-b8-check]').addEventListener('click',()=>{
+   if(!picked.length){feedback.textContent='Fais au moins un choix avant de vérifier.';return;}
+   if(mode==='order'&&picked.length!==buttons.length){feedback.textContent='Place toutes les étapes avant de vérifier.';return;}
+   const a=mode==='order'?picked:[...picked].sort((a,b)=>a-b),e=mode==='order'?expected:[...expected].sort((a,b)=>a-b);
+   if(a.length===e.length&&a.every((v,i)=>v===e[i])){feedback.textContent='Exact. '+box.dataset.b8Explanation;method.hidden=true;return;}
+   tries++;feedback.textContent='À revoir. '+(tries===1?box.dataset.b8Hint1:box.dataset.b8Hint2);if(tries>=2)method.hidden=false;
+  });
+  box.querySelector('[data-b8-reset]').addEventListener('click',()=>{picked=[];tries=0;method.hidden=true;feedback.textContent='À toi de jouer.';paint();});
+  method.addEventListener('click',()=>{feedback.textContent='Méthode : '+box.dataset.b8Explanation;});
+  paint();
+ });
+})();
+</script>
 </body>
 </html>
