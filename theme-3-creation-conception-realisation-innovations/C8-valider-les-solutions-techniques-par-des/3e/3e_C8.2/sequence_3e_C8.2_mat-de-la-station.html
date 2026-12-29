@@ -3753,6 +3753,19 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
 })();
 </script>
 <!-- relief : fin -->
+<style>
+/* Boucle 7 : l'outil d'origine au point de question ; aucune duplication. */
+.b7-dock{margin:12px 0;padding:12px;border:1px solid #8eafbe;border-radius:12px;background:#eff7fb;color:#15394f}
+.b7-dock > h3,.b7-dock > p{color:#15394f!important;margin:0 0 8px}
+.b7-dock > button{font:inherit;font-weight:650;color:white;background:#245b79;border:1px solid #245b79;border-radius:8px;padding:8px 12px;cursor:pointer}
+.b7-dock > button:focus-visible{outline:3px solid #a34a00;outline-offset:3px}
+.b7-slot:not(:empty){background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border-radius:8px;padding:8px;margin-top:8px}
+@media screen{
+ body.ms section[data-b7-dock]:has(>h2:not(.ms-cache)) > .b7-dock{display:block!important}
+ .b7-slot > [data-b7-actual-tool]{display:block!important}
+}
+@media print{.b7-dock > button,.b7-dock > h3,.b7-dock > p{display:none!important}.b7-dock:has(.b7-slot:empty){display:none!important}.b7-slot{background:white!important;padding:0!important}}
+</style>
 </head>
 <body>
 
@@ -4129,8 +4142,9 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
   <p><b>La question de la séance&nbsp;:</b> l'essai de traction, appliqué sans erreur, désigne-t-il le mât qu'il faut à la mairie&nbsp;?</p>
 </section>
 
-<section class="card" id="act0">
+<section class="card" id="act0" data-b7-dock="1">
   <h2>🖐️ Activité 0 — FAIRE d'abord : casser trois mâts ⏱ ~15 min</h2>
+<div class="b7-dock" id="b7-dock-1"><h3>Le banc de flexion/traction pour tes essais</h3><p>Le même outil de la séquence : ses réglages et tes résultats ne sont pas recréés. Prédis, affiche l’outil et observe tes essais ; referme-le librement pour répondre.</p><p><strong>Simulation uniquement :</strong> les ruptures et sollicitations lourdes sont des résultats du modèle ; aucun essai destructif réel en classe.</p><button type="button" aria-expanded="false" aria-controls="b7-slot-1" data-b7-move="b7-slot-1">Afficher le vrai outil ici</button><div class="b7-slot" id="b7-slot-1"></div></div>
   <p>Avant toute explication. <br>Le banc tient un mât par le pied et pousse en tête, comme le
   vent. <br>Choisis un profilé, augmente la poussée, regarde <em>où</em> et <em>quand</em> il cède.
   <br><b>Casse au moins trois profilés différents</b> avant de continuer.</p>
@@ -4176,8 +4190,9 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
   </div>
 </section>
 
-<section class="card" id="rp-act1">
+<section class="card" id="rp-act1" data-b7-dock="2">
   <h2>🚫 Activité 1 — Le protocole de traction ne répond pas ⏱ ~25 min</h2>
+<div class="b7-dock" id="b7-dock-2"><h3>Le même banc pour comparer les sollicitations</h3><p>Le même outil de la séquence : ses réglages et tes résultats ne sont pas recréés. Prédis, affiche l’outil et observe tes essais ; referme-le librement pour répondre.</p><p><strong>Simulation uniquement :</strong> les ruptures et sollicitations lourdes sont des résultats du modèle ; aucun essai destructif réel en classe.</p><button type="button" aria-expanded="false" aria-controls="b7-slot-2" data-b7-move="b7-slot-2">Afficher le vrai outil ici</button><div class="b7-slot" id="b7-slot-2"></div></div>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> montrer, par la mesure, qu'un protocole juste peut donner la mauvaise
   réponse. <b>Compétence :</b> 3e_C8.2. <b>Production attendue :</b> 5 relevés + 3 réponses
   + une phrase.</p></details>
@@ -4499,11 +4514,12 @@ impératif :
 </section>
 
 
-<section class="card">
+<section class="card" id="b7-act3" data-b7-dock="3">
   <h2>🧪 Activité 3 — Exécuter TON protocole ⏱ ~30 min</h2>
+<div class="b7-dock" id="b7-dock-3"><h3>Le banc pour exécuter ton protocole</h3><p>Le même outil de la séquence : ses réglages et tes résultats ne sont pas recréés. Prédis, affiche l’outil et observe tes essais ; referme-le librement pour répondre.</p><p><strong>Simulation uniquement :</strong> les ruptures et sollicitations lourdes sont des résultats du modèle ; aucun essai destructif réel en classe.</p><button type="button" aria-expanded="false" aria-controls="b7-slot-3" data-b7-move="b7-slot-3">Afficher le vrai outil ici</button><div class="b7-slot" id="b7-slot-3"></div></div>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> appliquer, sans en sauter une ligne, le protocole que tu viens
   d'écrire. <b>Compétences :</b> 3e_C8.2 et 3e_C3.4. <b>Production attendue :</b> 10 relevés.</p></details>
-  <p>Remonte au banc, mode <b>⟂ flexion</b>. Pour chaque candidat : profilé neuf (↺), montée
+  <p>Affiche le banc ici, mode <b>⟂ flexion</b>. Pour chaque candidat : profilé neuf (↺), montée
   par paliers. Arrête-toi à <b>100 N</b> (newtons) exactement, clique sur « Noter une lecture à 100 N », reporte la flèche, puis poursuis jusqu’à la rupture. Ce sont des valeurs du modèle, pas des mesures sur un mât réel.</p>
   <p id="suiviMats100" class="meta">Lectures à 100 N notées : 0/5.</p>
   <p class="meta"><b>Limite du calcul :</b> le modèle de poutre est utilisé pour les petites déformations. Une flèche simulée de plusieurs centaines de millimètres sur un mât de 2 m donne un ordre de grandeur, pas une mesure au dixième près. Compare-la au seuil du cahier des charges, sans en déduire une mesure réelle.</p>
@@ -6607,5 +6623,33 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b7-proximite">
+(function(){
+ const tool=document.getElementById('bancCard'); if(!tool)return;
+ tool.setAttribute('data-b7-actual-tool','');
+ const buttons=[...document.querySelectorAll('[data-b7-move]')];let origin=null;let current=null;
+ function sync(){buttons.forEach(b=>{const open=tool.parentElement===document.getElementById(b.dataset.b7Move);const label=open?'Remettre l’outil à sa place':'Afficher le vrai outil ici';if(b.getAttribute('aria-expanded')!==String(open))b.setAttribute('aria-expanded',String(open));if(b.textContent!==label)b.textContent=label;});}
+ function returnHome(){if(origin&&origin.parentNode){origin.after(tool);origin.remove();}origin=null;current=null;sync();}
+ buttons.forEach(b=>b.addEventListener('click',()=>{
+  const slot=document.getElementById(b.dataset.b7Move);
+  if(tool.parentElement===slot){returnHome();return;}
+  if(origin&&origin.parentNode){origin.after(tool);origin.remove();}
+  origin=document.createComment('place de l’outil avant déplacement local');tool.before(origin);slot.appendChild(tool);current=b;sync();
+ }));
+ const observer=new MutationObserver(()=>{
+  if(!origin)return;
+  if(!current||tool.parentElement!==document.getElementById(current.dataset.b7Move)){origin.remove();origin=null;current=null;sync();return;}
+  if(document.body.classList.contains('ms')){
+   const activity=current.closest('section[data-b7-dock]');const heading=activity&&activity.querySelector(':scope > h2');
+   if(activity&&(activity.classList.contains('ms-cache')||(heading&&heading.classList.contains('ms-cache')))){returnHome();return;}
+  }
+  sync();
+ });
+ observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ // En impression, le banc revient à sa position prévue par la fiche papier avant que le navigateur ne compose.
+ window.addEventListener('beforeprint',()=>{if(origin)returnHome();});
+ sync();
+})();
+</script>
 </body>
 </html>
