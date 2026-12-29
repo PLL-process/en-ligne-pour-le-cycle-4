@@ -266,6 +266,15 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b11-document-zoom-style">
+#qFigure .b11-doc-viewport{max-width:100%;margin:auto;min-width:0}
+#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:auto;max-height:min(65vh,700px);border:1px solid var(--border,#274a8a);border-radius:8px;overscroll-behavior:contain}
+#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:125%!important;max-width:none!important;margin:0!important;border:0;border-radius:4px}
+#qFigure #b11DocZoom{display:block;min-height:44px;margin:6px auto;white-space:normal}
+#qFigure #b11DocZoom:focus-visible,#qFigure .b11-doc-viewport:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:3px}
+@media (min-width:800px){#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:min(125%,900px)!important}}
+@media print{#qFigure #b11DocZoom{display:none!important}#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:visible;max-height:none;border:0}#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:100%!important;max-width:400px!important}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -378,7 +387,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><figcaption id="qImgCap"></figcaption></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -520,11 +529,11 @@ const QUESTIONS = [
  ret:"On compte les créneaux à 1 sur toute la durée."},
 {c:"C6.1",n:"Le défaut du programme",q:"D'après le chronogramme, que peut-on en déduire sur le programme de l'éclairage ?",img:{src:"Images/chronogramme_eclairage_jardin.svg",alt:"Chronogramme de l'éclairage de l'allée, de 16 h à 22 h : la luminosité baisse et passe sous le seuil « nuit » de 50 lux à 19 h ; la présence vaut 1 à 17 h, 20 h et 21 h 30 ; la LED s'allume 10 minutes à chacun de ces trois moments, même à 17 h."},
  o:["Le détecteur de présence ne fonctionne pas du tout", "Il allume à chaque passage, sans regarder la lumière", "La LED est grillée : elle ne s'allume plus jamais", "Il ne détecte plus personne une fois la nuit tombée"],r:1,
- expl:"La LED s'allume aussi à 17 h, en plein jour : le programme ne tient compte que de la présence, pas de la luminosité.",
- ex:"Une condition manque dans le programme : « il fait nuit ».",
- err:"Accuser le matériel quand c'est le programme qui se trompe.",
+ expl:"Sur cet enregistrement, la LED s’allume lors des trois passages, dont celui de 17 h avec plus de 50 lux. Ce comportement est compatible avec un programme fondé sur la présence seule ; un chronogramme ne montre pas le code exécuté. Il faudra lire le programme ou tester d’autres cas pour confirmer la cause.",
+ ex:"Un capteur de lumière mal raccordé pourrait aussi produire un comportement inattendu : l’examen du code et des valeurs aide à distinguer les causes.",
+ err:"Affirmer que le code comporte une erreur en observant un seul comportement sans preuve complémentaire.",
  d:["Le détecteur réagit bien : la piste « Présence » passe à 1 trois fois.", "", "La LED s'allume trois fois : elle n'est pas grillée.", "À 20 h et 21 h 30, il fait nuit, et les passages sont bien détectés."],
- ret:"Les données montrent où le programme se trompe."},
+ ret:"Observation → hypothèse → lecture du code ou test discriminant : la cause reste à confirmer."},
 {c:"C6.1",n:"La modification à faire",q:"Pour que la LED ne s'allume plus en plein jour, quelle modification apporter au programme ?",
  o:["Remplacer la LED par une lampe beaucoup plus puissante", "Débrancher le détecteur de présence de la carte", "Allumer la LED toute la nuit, sans aucune condition", "N'allumer que s'il y a un passage ET qu'il fait nuit"],r:3,
  expl:"Il faut ajouter la luminosité dans la condition : allumer seulement si quelqu'un passe ET s'il fait nuit (moins de 50 lux).",
@@ -1621,5 +1630,9 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-document-zoom-js">(()=>{'use strict';const f=document.getElementById('qFigure'), img=document.getElementById('qImg'), view=document.getElementById('b11DocViewport'), btn=document.getElementById('b11DocZoom'), q=document.getElementById('qTexte');if(!f||!img||!view||!btn||!q)return;let cle=null;
+function mode(on){view.classList.toggle('b11-doc-agrandi',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Ajuster le document à la page':'Agrandir le document ici';if(on){view.setAttribute('tabindex','0');view.setAttribute('role','region');view.setAttribute('aria-label','Document agrandi, défiler pour le lire');}else{view.removeAttribute('tabindex');view.removeAttribute('role');view.removeAttribute('aria-label');view.scrollTop=0;view.scrollLeft=0;}}
+function synchroniser(){const k=q.textContent+'|'+(img.getAttribute('src')||'');if(k!==cle){cle=k;mode(false);}}
+btn.addEventListener('click',()=>{synchroniser();mode(btn.getAttribute('aria-pressed')!=='true');});new MutationObserver(synchroniser).observe(img,{attributes:true,attributeFilter:['src']});new MutationObserver(synchroniser).observe(q,{childList:true,characterData:true,subtree:true});synchroniser();})();</script>
 </body>
 </html>

@@ -69,3 +69,14 @@ Références réellement consultées, vues et utilisées pour l'ancrage territor
 [Hydro, rapport technique Langenuen, §3.9 corrosion et entretien](https://www.hydro.com/contentassets/14e9b5069c2e471186197a3d5de01033/langenuen-suspension-bridge-aluminium-girder-alternative.pdf) : protection par oxyde et corrosion par piqûres en présence de sels ; [worldsteel, Steel Story](https://worldsteel.org/about-steel/steel-story/) : protection de l'acier par galvanisation ; [Vinyl Institute, production](https://www.vinylinfo.org/production/) : formulations et additifs dont modificateurs UV selon usage.
 
 Le document original généré / partagé avec le QCM reste intact, à son URL historique. L'adaptation est destinée à la séquence ; le QCM sera traité séparément. Aucun générateur commun ni autre média modifié.
+
+### 29/12/2026 — Documents de lecture modernisés, boucle 11
+
+Originaux conservés ; nouveaux SVG en dérivation indépendante, sans modifier le générateur. Auteur de la mise en page : Sentinelle du Continuum ; crédits et licences d’origine conservés.
+
+| Nouveau SVG | Document original et source | Usage / changement | Licence |
+|---|---|---|---|
+| `Images/doc_contraintes_site_lecture_b11.svg` | `Images/doc_contraintes_site.svg` (dépôt Pascal, documents_qcm.py + _outils/document_qcm.py) | Cinq contraintes séparées par une bordure verticale et corps renforcé ; aucun classement de matériaux. | CC0 |
+| `Images/doc_dimensionner_batterie_lecture_b11.svg` | `Images/doc_dimensionner_batterie.svg` (dépôt Pascal, documents_qcm.py + _outils/document_qcm.py) | Données d’entrée alignées ; deux relations distinctes ; catalogue en trois cellules, aucun résultat. | CC0 |
+| `Images/doc_pieces_station_lecture_b11.svg` | `Images/doc_pieces_station.svg` (dépôt Pascal, documents_qcm.py + _outils/document_qcm.py) | Chaque pièce isolée avec la quantité d’exemplaires annoncée avant les contraintes : comparaison série/unique rapide. | CC0 |
+| `Images/doc_procedes_station_lecture_b11.svg` | `Images/doc_procedes_station.svg` (dépôt Pascal, documents_qcm.py + _outils/document_qcm.py) | Description découpée par procédé ; le coût et la durée sont séparés du mécanisme, sans associer les pièces. | CC0 |

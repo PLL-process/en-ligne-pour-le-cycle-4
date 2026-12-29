@@ -275,6 +275,7 @@
 #qOptions .b10-option-etat{display:inline-block;margin-left:auto;padding:2px 6px;border:1px solid currentColor;border-radius:6px;color:inherit;font-weight:700;font-size:.81em;line-height:1.35}
 @media (max-width:480px){#qOptions .option{padding:10px;gap:7px}#qOptions .option>span:nth-child(2){flex:1 1 9rem}}
 </style>
+<style id="b11-qcm-parcours-style">#corrBloc h3:focus-visible,#qTexte:focus-visible,#corrBloc:focus-visible{outline:3px solid #61dafb;outline-offset:3px;border-radius:4px}#corrBloc .bloc-detail{overflow-wrap:anywhere;line-height:1.55}#corrBloc .btn,#qOptions .option{min-height:44px}#qOptions .option{white-space:normal;overflow-wrap:anywhere}#qOptions .option>span:nth-child(2){min-width:0;overflow-wrap:anywhere}</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -570,11 +571,11 @@ const QUESTIONS = [
  ret:"Seuil trop bas → on arrose trop tard. Seuil trop haut → on gaspille."},
 {c:"C6.2",n:"Le seuil réglé trop haut",q:"Pour l'arrosage, régler un seuil d'humidité TROP HAUT risque de…",
  o:["effacer le programme","assécher la plante","éteindre l'écran","gaspiller l'eau"],r:3,
- expl:"Un seuil haut veut dire : « arrose dès que la terre n'est pas parfaitement trempée ». La pompe se déclenche presque tout le temps.",
+ expl:"Avec la règle « humidité < seuil », un seuil plus élevé augmente la plage des valeurs qui déclenchent la pompe. Cela peut entraîner trop d’arrosage. La fréquence et la consommation d’eau réelles dépendent aussi de l’humidité, du débit et de la durée : il faut mesurer ces effets.",
  ex:"C'est le réglage à 90 % essayé avec les curseurs, à l'activité 6.",
  err:"Croire qu'un mauvais réglage casse la machine — il fait surtout mal son travail.",
  d:["Un réglage ne modifie pas le programme : c'est précisément l'intérêt d'un paramètre.","Assécher est le risque du seuil trop BAS : on arrose trop tard.","L'écran affiche ce qu'on lui donne, quel que soit le seuil.",""],
- ret:"Un mauvais seuil ne casse rien : il fait mal le travail. C'est plus difficile à voir."},
+ ret:"Seuil plus haut → davantage de valeurs peuvent déclencher ; le gaspillage réel se mesure."},
 {c:"C6.2",n:"Relire la mesure sans arrêt",q:"Dans ce programme, qu'est-ce qui fait relire la mesure régulièrement ?",
  img:{src:"Images/doc_programme_arrosage.svg",alt:"Le programme Python de l'arrosage, ligne par ligne : seuil = 30 / while True: / humidite = lire_capteur_pourcent(A0) / if humidite < seuil: / demarrer_pompe() / else: / arreter_pompe() / attendre(1). Le document ne dit pas ce que fait la pompe pour une mesure donnée."},
  o:["une deuxième carte programmable","un fichier de mesures déjà prises","une boucle qui répète la lecture","un second capteur d'humidité"],r:2,
@@ -1645,5 +1646,12 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-qcm-parcours-clavier">(function(){"use strict";const d=document;
+function vers(el){if(!el)return;el.setAttribute('tabindex','-1');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:'instant'});}
+d.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('button');if(!b)return;const id=b.id,focus=d.activeElement===b;
+if(id==='btnValider'||id==='btnVoirCorr'||id==='btnIndice2') requestAnimationFrame(function(){const c=d.getElementById('corrBloc');if(focus&&c&&c.classList.contains('show'))vers(c.querySelector('h3')||c);});
+if(id==='btnRetenter') requestAnimationFrame(function(){const o=d.getElementById('qOptions');if(focus&&o&&o.querySelector('button:not([disabled])'))vers(d.getElementById('qTexte'));});
+},true);
+})();</script>
 </body>
 </html>

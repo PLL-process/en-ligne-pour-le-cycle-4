@@ -4370,14 +4370,14 @@ const CHECKS = {
     /* Règle d'or n°22 : l'élève conçoit AVANT de voir la référence — la production est exigée. */
     const p = txt("e2_prod");
     const contient = m => p.indexOf(m) >= 0;
-    const prodOk = p.length >= 60
+    const mots = new Set(p.split(/[^a-zà-ÿ0-9+]+/).filter(Boolean));
+    const prodOk = p.length >= 60 && mots.size>=8
       && (contient("pour chaque") || contient("boucle") || contient("chaque organe"))
       && (contient("defaut") || contient("défaut") || contient("compteur") || contient("+ 1") || contient("+1"))
       && (contient("si ") || contient("test"));
-    if(prodOk) ok++;
-    const extra = prodOk ? "" :
-      " Ta conception d'abord : écris ton algorigramme en toutes lettres (60 caractères au moins), en y faisant apparaître la boucle sur les organes, le compteur de défauts et le test. C'est cette production qui est évaluée, pas la copie de la correction.";
-    return {score:ok,total:6,extra:extra,valide:ok===6};
+    const extra = prodOk ? " Conception déposée : repères textuels présents, mais aucune vérification automatique de la logique. Compare TON dessin (départ, boucle, incrément, sortie) à la référence et fais-le relire." :
+      " Dépose ta propre conception (60 caractères et mots variés au moins), puis relis la boucle, le compteur et le test. Une suite de mots répétés ne prouve pas une conception.";
+    return {score:ok,total:5,extra:extra,valide:ok===5&&prodOk};
   },
 
   3: function(){
@@ -4439,7 +4439,7 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
     const n=btn.dataset.check, r=CHECKS[n](), fb=$("fb"+n), ratio=r.score/r.total;
     let msg = r.score + " / " + r.total + (n==="0" ? " réponses justes." : " points validés.");
     if(n === "0"){ fb.className = "feedback show " + (r.valide ? "ok" : "mixte"); }
-    else if(r.valide){ fb.className="feedback show ok"; msg += " " + ENC_OK[r.score%ENC_OK.length] + " Compare maintenant avec la correction complète."; }
+    else if(r.valide){ fb.className="feedback show ok"; msg += n==="2" ? " Choix vérifiés ; conception déposée à relire avec la correction complète." : " " + ENC_OK[r.score%ENC_OK.length] + " Compare maintenant avec la correction complète."; }
     else if(ratio>=0.5){ fb.className="feedback show mixte"; msg += " " + ENC_MI[r.score%ENC_MI.length]; }
     else { fb.className="feedback show err"; msg += " " + ENC_KO[r.score%ENC_KO.length]; }
     if(r.extra) msg += r.extra;

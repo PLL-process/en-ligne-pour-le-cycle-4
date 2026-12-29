@@ -3639,6 +3639,7 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- relief : fin -->
+<style id="b11-r2-focus">@media screen{fieldset[id^="b4_p"].qcm-groupe.qcm-rangee>.qcm-option{min-height:44px;align-items:center}fieldset[id^="b4_p"].qcm-groupe.qcm-rangee>.qcm-option:focus-within{outline:2px solid var(--hl,#61dafb);outline-offset:2px}}</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -4791,32 +4792,32 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 4 paquets correctement aiguillés + 1 justification rédigée.</div>
       <div><b>Ressources :</b> schéma de la table de routage ci-dessous. Version débranchée : mêmes règles, par équipes, avec des enveloppes papier.</div>
     </div></details>
-    <img class="figure" src="Images/doc_table_routage_r2.svg" alt="La table de routage du routeur R2, en trois règles : réseau 198.51.100.x : envoyer vers R1 ; réseau 203.0.113.x : envoyer vers R4 ; tout le reste : envoyer vers R3. Le document n'aiguille aucun paquet." loading="lazy" style="display:block;max-width:min(100%,520px);height:auto;margin:.4rem auto .8rem">
+    <img class="figure" src="Images/doc_table_routage_r2_lecture_b11.svg" alt="La table de routage du routeur R2, en trois règles : réseau 198.51.100.x : envoyer vers R1 ; réseau 203.0.113.x : envoyer vers R4 ; tout le reste : envoyer vers R3. Le document n'aiguille aucun paquet." loading="lazy" style="display:block;max-width:min(100%,520px);height:auto;margin:.4rem auto .8rem">
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c55603b3719" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> tu ES le routeur R2. Ta table : réseau <code>198.51.100.x</code> → R1 · réseau <code>203.0.113.x</code> → R4 · tout le reste → R3. Aiguille chaque paquet, puis justifie.</div>
     <div class="exo">
 <fieldset class="qcm-groupe qcm-rangee" id="b4_p1" data-indice="Compare le début de l'adresse, 203.0.113, avec les réseaux de la table de R2.">
   <legend>Paquet A, destination <code>203.0.113.7</code> : vers quel routeur l'aiguilles-tu ?</legend>
-  <div class="qcm-option"><input type="radio" name="b4_p1" id="b4_p1__1" value="R1"><label for="b4_p1__1">R1</label></div>
-  <div class="qcm-option"><input type="radio" name="b4_p1" id="b4_p1__2" value="R3"><label for="b4_p1__2">R3</label></div>
+  <div class="qcm-option"><input type="radio" name="b4_p1" id="b4_p1__1" value="R1" data-pourquoi="Compare la destination de A au réseau qui mène vers l’issue choisie."><label for="b4_p1__1">R1</label></div>
+  <div class="qcm-option"><input type="radio" name="b4_p1" id="b4_p1__2" value="R3" data-pourquoi="Vérifie d’abord si une règle précise existe pour A."><label for="b4_p1__2">R3</label></div>
   <div class="qcm-option"><input type="radio" name="b4_p1" id="b4_p1__3" value="R4"><label for="b4_p1__3">R4</label></div>
 </fieldset>
       <fieldset class="qcm-groupe qcm-rangee" id="b4_p2" data-indice="Compare le début de l'adresse, 198.51.100, avec les réseaux de la table de R2.">
   <legend>Paquet B, destination <code>198.51.100.42</code> : vers quel routeur l'aiguilles-tu ?</legend>
   <div class="qcm-option"><input type="radio" name="b4_p2" id="b4_p2__1" value="R1"><label for="b4_p2__1">R1</label></div>
-  <div class="qcm-option"><input type="radio" name="b4_p2" id="b4_p2__2" value="R3"><label for="b4_p2__2">R3</label></div>
-  <div class="qcm-option"><input type="radio" name="b4_p2" id="b4_p2__3" value="R4"><label for="b4_p2__3">R4</label></div>
+  <div class="qcm-option"><input type="radio" name="b4_p2" id="b4_p2__2" value="R3" data-pourquoi="Avant d&#x27;utiliser la règle par défaut, cherche une correspondance précise."><label for="b4_p2__2">R3</label></div>
+  <div class="qcm-option"><input type="radio" name="b4_p2" id="b4_p2__3" value="R4" data-pourquoi="Compare le réseau de B aux destinations de la table."><label for="b4_p2__3">R4</label></div>
 </fieldset>
       <fieldset class="qcm-groupe qcm-rangee" id="b4_p3" data-indice="Aucune ligne de la table ne commence par 172.16 : quelle règle s'applique alors ?">
   <legend>Paquet C, destination <code>172.16.9.30</code> : vers quel routeur l'aiguilles-tu ?</legend>
-  <div class="qcm-option"><input type="radio" name="b4_p3" id="b4_p3__1" value="R1"><label for="b4_p3__1">R1</label></div>
+  <div class="qcm-option"><input type="radio" name="b4_p3" id="b4_p3__1" value="R1" data-pourquoi="La destination de C correspond-elle à ce réseau précis ?"><label for="b4_p3__1">R1</label></div>
   <div class="qcm-option"><input type="radio" name="b4_p3" id="b4_p3__2" value="R3"><label for="b4_p3__2">R3</label></div>
-  <div class="qcm-option"><input type="radio" name="b4_p3" id="b4_p3__3" value="R4"><label for="b4_p3__3">R4</label></div>
+  <div class="qcm-option"><input type="radio" name="b4_p3" id="b4_p3__3" value="R4" data-pourquoi="La destination de C correspond-elle à ce réseau précis ?"><label for="b4_p3__3">R4</label></div>
 </fieldset>
-      <fieldset class="qcm-groupe qcm-rangee" id="b4_p4" data-indice="La route normale vers ce réseau est coupée : quelle règle de la table peut servir de secours ?">
-  <legend>Paquet D, destination <code>203.0.113.199</code>, mais la liaison vers R4 vient de tomber ! Vers quel routeur l'aiguilles-tu ?</legend>
-  <div class="qcm-option"><input type="radio" name="b4_p4" id="b4_p4__1" value="R1"><label for="b4_p4__1">R1</label></div>
+      <fieldset class="qcm-groupe qcm-rangee" id="b4_p4" data-indice="La route précise devenue inutilisable a été retirée. Relis les règles qui restent actives.">
+  <legend>Paquet D, destination <code>203.0.113.199</code>, mais la liaison vers R4 vient de tomber et sa route précise a été retirée de la table. Les autres règles restent actives. Vers quel routeur l'aiguilles-tu ?</legend>
+  <div class="qcm-option"><input type="radio" name="b4_p4" id="b4_p4__1" value="R1" data-pourquoi="Relis les règles encore actives après retrait de la route précise."><label for="b4_p4__1">R1</label></div>
   <div class="qcm-option"><input type="radio" name="b4_p4" id="b4_p4__2" value="R3"><label for="b4_p4__2">R3</label></div>
-  <div class="qcm-option"><input type="radio" name="b4_p4" id="b4_p4__3" value="R4"><label for="b4_p4__3">R4</label></div>
+  <div class="qcm-option"><input type="radio" name="b4_p4" id="b4_p4__3" value="R4" data-pourquoi="Le jeu précise que cette route a été retirée de la table."><label for="b4_p4__3">R4</label></div>
 </fieldset>
       <label for="b4_just" style="display:block;margin-top:10px"><b>Justifie :</b> les routeurs du monde entier sont fabriqués par des entreprises différentes. Pourquoi les routeurs qui s’échangent des annonces de routes doivent-ils utiliser des règles compatibles ?</label>
       <textarea id="b4_just" placeholder="Sans règles communes…"></textarea>
@@ -4839,7 +4840,7 @@ body.ms details.epingle{display:none!important}
       <div class="feedback" id="fb4" role="status"></div>
     </div>
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Compare le DÉBUT de l'adresse de destination avec les réseaux de la table : <code>203.0.113.7</code> commence par <code>203.0.113</code>…</p></details>
-    <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Paquet D : la route normale (R4) est morte. <br>La règle « tout le reste → R3 » sert de secours, le temps que les tables se mettent à jour. <br>Pour la justification : pense à deux personnes qui ne parlent pas la même langue et doivent se transmettre un colis avec des consignes précises…</p></details>
+    <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Paquet D : dans le jeu, la route précise vers R4 est retirée de la table après la panne. <br>Les autres règles restent actives : compare la destination à cette table mise à jour. <br>Pour la justification : pense à deux personnes qui ne parlent pas la même langue et doivent se transmettre un colis avec des consignes précises…</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
 <!-- demonstration-394 « demo-aiguillage-r2 » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-aiguillage-r2" aria-label="La réponse démontrée : Lire la table du routeur, paquet par paquet">
@@ -4851,11 +4852,11 @@ body.ms details.epingle{display:none!important}
 <li><div><p>Paquet A.</p><p class="demo-calcul">203.0.113.7 commence par 203.0.113 →&nbsp;R4</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On cherche ce début dans la table, comme on cherche un nom de rue sur un plan. Le dernier nombre, 7, ne sert qu'à l'arrivée.</p></div></li>
 <li><div><p>Paquet B.</p><p class="demo-calcul">198.51.100.42 commence par 198.51.100 →&nbsp;R1</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le geste est le même, avec l'autre ligne de la table.</p></div></li>
 <li><div><p>Paquet C.</p><p class="demo-calcul">172.16.9&nbsp;: absent de la table →&nbsp;R3</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Ce début n'est écrit nulle part. Le routeur ne jette pas le paquet&nbsp;: il suit la ligne «&nbsp;tout le reste&nbsp;», comme un panneau «&nbsp;toutes directions&nbsp;».</p></div></li>
-<li><div><p>Paquet D.</p><p class="demo-calcul">203.0.113 →&nbsp;R4 ✘ coupé →&nbsp;R3</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La table dit R4, mais la liaison est coupée. Il reste la route «&nbsp;tout le reste&nbsp;», le temps que les tables se mettent à jour.</p></div></li>
+<li><div><p>Paquet D.</p><p class="demo-calcul">203.0.113 →&nbsp;R4 ✘ coupé →&nbsp;R3</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Dans le jeu, R2 a retiré la route précise vers R4 après la panne. La route par défaut via R3 est encore active. Une panne seule ne garantit pas un chemin de secours.</p></div></li>
 </ol>
 <p class="demo-temps">Conclusion <span>le résultat</span></p>
 <p class="demo-res">A vers R4, B vers R1, C et D vers R3.</p>
-<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> A et D ont le même début, 203.0.113. Sans la coupure, ils partiraient tous les deux vers R4&nbsp;: c'est bien la panne qui change la route de D.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> A et D ont le même début, 203.0.113. Après retrait de la route précise, R2 utilise une règle différente. Le retrait est une hypothèse du jeu.</p>
 </section>
 <!-- demonstration-394 « demo-aiguillage-r2 » : fin -->
     <object class="figure" data="Images/table_routage_jeu.svg" type="image/svg+xml" aria-label="Le routeur R2 reçoit un paquet pour 203.0.113.25 ; sa table de routage indique de passer par R4 ; en cas de panne de R4 la table se met à jour et le trafic passe par R3">La table de routage du routeur R2 (SVG)</object>
@@ -4863,11 +4864,11 @@ body.ms details.epingle{display:none!important}
       A : vers R4. <br>
       B : vers R1. <br>
       C : vers R3 — aucune règle précise ne correspond, c'est la règle par défaut. <br>
-      D : vers R3 — la liaison R4 est coupée, route de secours ; les tables se mettent à jour.</p>
+      D : vers R3 — dans le jeu, la route précise a été retirée, et la règle par défaut reste active. En réalité, un chemin de secours n’est pas garanti.</p>
       <p><b>Justification attendue :</b> IP donne un format aux paquets et aux adresses. Deux voisins qui échangent des annonces de routes utilisent des règles compatibles pour actualiser leurs tables. Tous les routeurs du monde n’utilisent pas un même protocole de routage.</p>
       <p><b>Exemple :</b> c'est comme le panneau « STOP » : sa forme est la même presque partout. Peu importe la marque de la voiture, chaque conducteur sait quoi faire.</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> envoyer C vers R4 « parce qu'il reste de la place » (la règle par défaut existe pour ça) ; oublier que D doit être re-routé ; justifier seulement par « c'est plus pratique » sans expliquer l'interopérabilité.</div>
+    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> envoyer C vers R4 « parce qu'il reste de la place » (la règle par défaut existe pour ça) ; oublier de relire la table active après le retrait dans le cas D ; justifier seulement par « c'est plus pratique » sans expliquer l'interopérabilité.</div>
     <div class="retenir"><b>📌 À retenir :</b> la table de routage indique la sortie à prendre. Elle peut être configurée ou mise à jour par un protocole de routage. IP permet de lire la destination dans le paquet ; il <strong data-relief="v">ne remplace pas</strong> la table.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 4 aiguillages justes et une justification qui mentionne les règles communes ET la mise à jour des routes.</div>
     <details class="prof"><summary>🅰 Version Filius (au labo, avec le professeur)</summary>

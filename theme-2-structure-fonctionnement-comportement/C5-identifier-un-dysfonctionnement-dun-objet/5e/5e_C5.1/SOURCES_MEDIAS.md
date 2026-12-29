@@ -58,3 +58,13 @@ Dessins originaux, écrits en code dans la page (SVG en ligne, aucun fichier ima
 - `Images/situation_depannage_lampadaire_bd.webp` : illustration originale de style BD contemporaine réaliste générée par IA pour le dépôt ; scène fictive explicitement indiquée, licence CC BY-SA 4.0.
 - Collège de Sainte-Luce, page académique https://site.ac-martinique.fr/clg-sainteluce/?page_id=57 (photo du 2 juillet 2015 : https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), consultée comme référence d’architecture, pas de photographie intégrée. Continuité du matériel avec la représentation pédagogique 5e C4.1–C4.8.
 - L’ancien visuel `Images/synthese_lampadaire_solaire.png` reste intact et accessible dans un accordéon de comparaison.
+
+
+### Boucle 11 — Documents techniques en lecture étroite (29/12/2026)
+
+Les versions `_lecture_b11.svg` sont des redessins vectoriels originaux CC0 par Sentinelle du Continuum à partir des documents CC0 du dépôt. Les descriptions accessibles, données et statuts « muet/corrigé » sont conservés ; l’illustration n’est pas une preuve expérimentale. La page conserve les mêmes questions et les anciens SVG restent disponibles.
+
+| Original | Lecture modernisée | Raison |
+|---|---|---|
+| `atelier_procedes.svg` | `Images/atelier_procedes_lecture_b11.svg` | Identifier le procédé par l’action sur la matière, et non par le seul aspect de la pièce finie. |
+| `protocole_six_etapes.svg` | `Images/protocole_six_etapes_lecture_b11.svg` | Suivre chaque étape du protocole en ordre, notamment la coupure avant toute intervention et le retest. |

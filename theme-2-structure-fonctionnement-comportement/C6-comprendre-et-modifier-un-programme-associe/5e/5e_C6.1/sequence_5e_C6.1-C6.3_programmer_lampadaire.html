@@ -4700,7 +4700,7 @@ body.ms .b7-proximite.b7-actif.simu{display:grid!important}
           <div class="etiquette">ÉTAT DU LAMPADAIRE</div>
           <div id="simLed" style="font-size:2.6em">⚫</div>
           <div id="simLedTxt" class="etiquette">éteint (il fait jour)</div>
-          <div id="simMission" style="font-size:.8em;margin-top:6px;color:var(--sub)">Mission mairie : non vérifiée</div>
+          <div id="simMission" style="font-size:.8em;margin-top:6px;color:var(--sub)">Mission mairie : non vérifiée</div><details id="b11ComparaisonLamp" open style="margin:.5rem 0"><summary style="min-height:44px">📋 Mes preuves au simulateur</summary><p role="status" id="b11ComparaisonLampOut">Aucun essai relevé dans ce carnet.</p></details>
         </div>
       </div>
       <h4>c) Mes prédictions de concepteur</h4>
@@ -5108,11 +5108,17 @@ function majSim(tracer){
   if(passageTentative && (lum !== 45 || seuil !== passageTentative.seuil)) passageTentative = null;
   $("simLed").textContent = icone;
   $("simLedTxt").textContent = txtEtat;
-  if(tracer && seuil===30 && lum===45){ window.__exp["defaut"] = true; }
+  if(tracer && seuil===30 && lum===45){ window.__exp["defaut"] = true; (window.__exp.b11PreuvesLamp=window.__exp.b11PreuvesLamp||{}).origine={seuil,lum,etat:txtEtat}; }
   if(tracer && window.__exp["defaut"] && seuil>45 && lum===45 && nuit){
     window.__exp["mission"] = seuil;
+    if(!window.__passage){ (window.__exp.b11PreuvesLamp=window.__exp.b11PreuvesLamp||{}).modifie={seuil,lum,etat:txtEtat}; }
   }
   const e = window.__exp;
+  const preuves=e.b11PreuvesLamp||{}, l=[];
+  if(preuves.origine)l.push("Origine (mesure "+preuves.origine.lum+" lux, seuil "+preuves.origine.seuil+" lux) : "+preuves.origine.etat);
+  if(preuves.modifie)l.push("Variante (mesure "+preuves.modifie.lum+" lux, seuil "+preuves.modifie.seuil+" lux) : "+preuves.modifie.etat);
+  if(preuves.temporisation)l.push("Passage de "+preuves.temporisation.duree+" s, seuil "+preuves.temporisation.seuil+" lux : retour en veille au terme du passage simulé.");
+  $("b11ComparaisonLampOut").textContent=l.length?l.join(" | "):(e["defaut"]||e["mission"]?"Des essais anciens sont validés, mais ils n’ont pas encore de trace dans ce nouveau carnet. Rejoue-les pour observer les valeurs.":"Aucun essai relevé dans ce carnet.");
   if(e["defaut"] && e["mission"] && e["missionDureeV1"]){
     $("simMission").textContent = "3/3 · Comparaison du seuil et temporisation réelle de 10 s vérifiées à 45 lux.";
     $("simMission").style.color = "#81fba1";
@@ -5141,6 +5147,7 @@ $("btnPassage").addEventListener("click", ()=>{
     if(id !== passageId) return;
     if(passageTentative && parseInt($("simLum").value,10) === 45 && parseInt($("pSeuil").value,10) === passageTentative.seuil){
       window.__exp["missionDureeV1"] = true;
+      (window.__exp.b11PreuvesLamp=window.__exp.b11PreuvesLamp||{}).temporisation={duree:passageDuree,seuil:passageTentative.seuil};
     }
     window.__passage=false; passageTimer=null; passageDuree=null; passageTentative=null; majSim(false);
   }, passageDuree * 1000);

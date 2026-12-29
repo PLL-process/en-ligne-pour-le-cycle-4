@@ -268,6 +268,7 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b11-qcm-parcours-style">#corrBloc h3:focus-visible,#qTexte:focus-visible,#corrBloc:focus-visible{outline:3px solid #61dafb;outline-offset:3px;border-radius:4px}#corrBloc .bloc-detail{overflow-wrap:anywhere;line-height:1.55}#corrBloc .btn,#qOptions .option{min-height:44px}#qOptions .option{white-space:normal;overflow-wrap:anywhere}#qOptions .option>span:nth-child(2){min-width:0;overflow-wrap:anywhere}</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -455,11 +456,11 @@ const QUESTIONS = [
  ret:"Une pièce de protection fissurée = porte ouverte à la panne."},
 {c:"C5.1",n:"Voyant éteint",q:"Le voyant du coffret, habituellement vert, est éteint. Qu'en déduit un bon observateur ?",
  o:["le voyant est purement décoratif","il fait jour : c'est parfaitement normal","le coffret signale un problème à noter","quelqu'un a volé le voyant du coffret"],r:2,
- expl:"Un voyant d'état est fait pour être regardé : vert = tout va bien, éteint ou rouge = problème. C'est l'objet lui-même qui aide son dépanneur.",
+ expl:"Dans notre lampadaire, le voyant vert est l’état habituel. Éteint, il signale un écart à examiner. Il ne prouve pas à lui seul que la batterie ou la carte est défectueuse : le voyant peut avoir sa propre panne. Observer les autres zones et suivre le protocole.",
  ex:"Ta box internet fait pareil : ses voyants changent de couleur pour te dire où ça coince.",
  err:"Ignorer les voyants — alors qu'ils sont là exprès.",
  d:["S'il était décoratif, il ne changerait jamais d'état.","Le voyant d'état fonctionne jour et nuit : éteint n'est pas « normal ».","","L'inspection montre le voyant en place — il est éteint, pas absent."],
- ret:"Les voyants d'état parlent : toujours les lire pendant l'inspection."},
+ ret:"Voyant anormal = indice de diagnostic, pas preuve d’une pièce défectueuse."},
 {c:"C5.1",n:"Panneau sale",q:"D'après ce carnet, le panneau solaire de la zone 1 est sale. Que peut-on en conclure ?",
  img:{src:"Images/doc_carnet_inspection.svg",alt:"Le carnet d'inspection du lampadaire n°3, lundi matin après l'orage. Zone 1, panneau solaire : une couche de poussière et deux feuilles collées après l'orage. Les lampes n°1 et n°2, juste à côté, sont aussi sales… et fonctionnent. Zone 2, lanterne LED : vitre propre, aucune trace noire, aucun impact. Rien d'anormal à l'œil. Zone 3, capot du capteur de luminosité : une FISSURE nette traverse le capot. À l'intérieur, des gouttelettes de condensation. Zone 4, détecteur de passage : lentille propre, boîtier intact, bien fixé. Rien d'anormal à l'œil. Zone 5, coffret : le voyant d'état est ÉTEINT. D'habitude, il est vert fixe. Le coffret signale un problème. Zone 6, câble du capteur : le câble PEND sous le coffret, connecteur sorti de la borne « CAPTEUR ». Le connecteur est humide. Le carnet ne classe aucune observation."},
  o:["la saleté est forcément la cause de la panne","la saleté est une anomalie, sans doute pas la cause","les lampes 1 et 2 vont tomber en panne","il faut remplacer le panneau immédiatement"],r:1,
@@ -558,11 +559,11 @@ const QUESTIONS = [
  ret:"Un bon test simule la situation réelle ; il ne prouve que ce qu'il teste."},
 {c:"C5.2",n:"TBT et secteur",q:"Le lampadaire fonctionne en très basse tension (12 V, en volts). Et le secteur de la maison (230 V) ?",
  o:["danger MORTEL : on n'y touche jamais","c'est pareil, juste un peu plus fort","on peut y toucher avec de bonnes chaussures","le 230 V n'existe plus depuis 2020"],r:0,
- expl:"En TBT (≤ 50 V), le risque est faible — on coupe quand même, par réflexe. Le secteur 230 V, lui, tue. La frontière est absolue : nos réparations d'élèves restent en TBT, toujours.",
+ expl:"Au collège on utilise uniquement la maquette à très basse tension prévue par le professeur, coupée avant toute intervention. Une faible tension ne supprime pas tous les risques (court-circuit, échauffement, batterie). Le secteur 230 V est interdit aux élèves ; seul un professionnel qualifié intervient.",
  ex:"Toutes les manipulations de la séquence (maquette, capteur, LED) sont en TBT. Aucune manipulation d'élève ne touche au secteur.",
  err:"Croire que les réflexes TBT autorisent à toucher au secteur.",
  d:["","230 V n'est pas « un peu plus » que 12 V : c'est un autre monde de danger.","Aucune astuce vestimentaire n'autorise à toucher au secteur.","Le 230 V alimente toujours nos prises — raison de plus pour le respecter."],
- ret:"TBT pour nous · 230 V = adulte qualifié uniquement, sans exception."},
+ ret:"Respecter le périmètre et le protocole de sécurité de la maquette ; ne jamais intervenir sur le secteur."},
 {c:"C5.2",n:"Suivre, puis comprendre",q:"En 5e on SUIT un protocole fourni. Quel est l'intérêt de le COMPRENDRE en plus de le suivre ?",
  o:["aucun : suivre le protocole suffit toujours","comprendre permet de repérer une anomalie","cela permet surtout de briller en société","comprendre est réservé au professeur"],r:1,
  expl:"Le dépanneur qui comprend POURQUOI il coupe l'alimentation saura réagir si quelque chose d'imprévu survient. Et en 3e, c'est toi qui rédigeras des protocoles de test.",
@@ -932,7 +933,7 @@ function rendreQuestion(){
       if(k===etat.reponses[i]&&k!==Q.r) b.classList.add("mauvaise");
     } else {
       if((choixTemp!==null?choixTemp:etat.reponses[i])===k) b.classList.add("choisie");
-      b.addEventListener("click",()=>{ choixTemp=k; rendreQuestion(); });
+      b.addEventListener("click",()=>{ choixTemp=k; const avaitFocus=document.activeElement===b; rendreQuestion(); if(avaitFocus && zone.children[k]) zone.children[k].focus({preventScroll:true}); });
     }
     zone.appendChild(b);
   });
@@ -1621,5 +1622,12 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-qcm-parcours-clavier">(function(){"use strict";const d=document;
+function vers(el){if(!el)return;el.setAttribute('tabindex','-1');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:'instant'});}
+d.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('button');if(!b)return;const id=b.id,focus=d.activeElement===b;
+if(id==='btnValider'||id==='btnVoirCorr'||id==='btnIndice2') requestAnimationFrame(function(){const c=d.getElementById('corrBloc');if(focus&&c&&c.classList.contains('show'))vers(c.querySelector('h3')||c);});
+if(id==='btnRetenter') requestAnimationFrame(function(){const o=d.getElementById('qOptions');if(focus&&o&&o.querySelector('button:not([disabled])'))vers(d.getElementById('qTexte'));});
+},true);
+})();</script>
 </body>
 </html>

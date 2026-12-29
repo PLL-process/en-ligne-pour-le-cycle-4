@@ -112,3 +112,12 @@ Blender d'avant et ses deux images (`.png`) ont quitté le site ; ils restent da
 ## Illustration de situation : station et capteurs (27 décembre 2026)
 
 `Images/situation_station_capteurs_premium.png` (1536 × 1024) : illustration originale générée par IA pour cette séquence, mandat Pascal du 27/12 à 20 h 40. SHA256 `d2822070446f6e335c49addbecd29dd1451ea8b6995922ebcdd581b4123a0f87`. Continuité avec les scènes fictives 3e C4.1 et C6.1 ; un collecteur de pluie distinct est maintenant visible, le gyrophare apparaît mais reste inactif, les organes restent lisibles. Le baromètre n'est pas présenté en vue extérieure. Le décor s'inspire de la photographie [Sainte-Luce, Martinique](https://commons.wikimedia.org/wiki/File:Sainte-Luce,_Martinique.jpg), Christelle EL JAMALI (30 juin 2019, CC BY-SA 4.0), image de référence effectivement consultée, SHA256 `56948efe92023460e118338fab8f258159e035b54f7d7e8eeffe5846c874a76c`. Référence d'ambiance et relief uniquement, pas de photographie originale incorporée ni de personne reproduite ; rendu fictif, ni vue géographique certifiée, ni plan d'installation ou d'implantation métrologique. Ancienne image Canva `Images/synthese_station_alerte.png` conservée à l'octet (blob `91065992638cd8880a317033fb352a3162fbc344`). Pas de film, voix, modèle 3D, capture ou activité retouché.
+
+### 29/12/2026 — Documents de lecture modernisés, boucle 11
+
+Originaux conservés ; nouveaux SVG en dérivation indépendante, sans modifier le générateur. Auteur de la mise en page : Sentinelle du Continuum ; crédits et licences d’origine conservés.
+
+| Nouveau SVG | Document original et source | Usage / changement | Licence |
+|---|---|---|---|
+| `Images/doc_can_barometre_lecture_b11.svg` | `Images/doc_can_barometre.svg` (dépôt Pascal, documents_qcm.py + _outils/document_qcm.py) | Bornes de pression et caractéristiques numériques réparties dans deux tables distinctes : unité attachée aux valeurs, pas de calcul. | CC0 |
+| `Images/doc_extrait_mesures_station_lecture_b11.svg` | `Images/doc_extrait_mesures_station.svg` (dépôt Pascal, documents_qcm.py + _outils/document_qcm.py) | Vraies colonnes séparées, unités directement dans les titres, chiffres alignés et statut écrit ; pas de mise en couleur d’une ligne particulière. | CC0 |

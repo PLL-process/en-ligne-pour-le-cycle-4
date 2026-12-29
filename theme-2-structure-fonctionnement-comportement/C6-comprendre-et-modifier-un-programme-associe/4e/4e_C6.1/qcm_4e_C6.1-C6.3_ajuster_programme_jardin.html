@@ -275,6 +275,7 @@
 #qOptions .b10-option-etat{display:inline-block;margin-left:auto;padding:2px 6px;border:1px solid currentColor;border-radius:6px;color:inherit;font-weight:700;font-size:.81em;line-height:1.35}
 @media (max-width:480px){#qOptions .option{padding:10px;gap:7px}#qOptions .option>span:nth-child(2){flex:1 1 9rem}}
 </style>
+<style id="b11-qcm-parcours-style">#corrBloc h3:focus-visible,#qTexte:focus-visible,#corrBloc:focus-visible{outline:3px solid #61dafb;outline-offset:3px;border-radius:4px}#corrBloc .bloc-detail{overflow-wrap:anywhere;line-height:1.55}#corrBloc .btn,#qOptions .option{min-height:44px}#qOptions .option{white-space:normal;overflow-wrap:anywhere}#qOptions .option>span:nth-child(2){min-width:0;overflow-wrap:anywhere}</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -441,11 +442,11 @@ const QUESTIONS = [
 {c:"C6.1",n:"Ce que crient les relevés",q:"Les relevés du mardi montrent 47 démarrages de pompe entre 6 h et 9 h, par à-coups d'une minute. Que révèlent ces données ?",
  img:{src:"Images/releves_jardin.svg",alt:"Trois extraits des relevés du jardin (données simulées). Mardi, de 6 h à 9 h : l'humidité monte et descend sans arrêt autour de 40 %, la pompe démarre 47 fois. Mercredi : l'humidité passe sous 40 % à 13 h, la pompe démarre une fois. Jeudi : l'humidité passe sous 40 % à 22 h, la pompe démarre une fois. Le document ne dit pas ce qui est normal."},
  o:["que le jardin réclame 47 arrosages","que la pompe est neuve et pleine d'énergie","que le capteur est resté encroûté","que la pompe « bat » autour du seuil"],r:3,
- expl:"Une pompe saine arrose franchement puis se repose. 47 démarrages en 3 heures est un MOTIF dans les données : le battement autour d'un seuil — et ce motif pointe vers le programme, pas vers le matériel.",
+ expl:"47 démarrages en 3 heures, synchronisés avec les franchissements autour de 40 %, révèlent un battement. Ce motif oriente vers la règle au seuil, sans suffire à exclure un capteur bruité ou un défaut matériel. Reproduis le cas sur le modèle de référence, puis compare les relevés après modification.",
  ex:"Le dépannage précédent a prouvé le matériel sain : quand les pièces sont innocentées, les données accusent les règles.",
  err:"Chercher une pièce cassée alors que les données dessinent un motif LOGICIEL.",
  d:["Des à-coups d'une minute n'arrosent rien : l'eau n'a pas le temps d'atteindre les racines.","Une pompe qui claque 47 fois s'use prématurément : ce n'est pas de la vitalité, c'est de la maltraitance.","Le capteur vient d'être remplacé et le test final l'a prouvé sain : la mesure vibre NORMALEMENT autour de 40 %.",""],
- ret:"Un motif anormal dans les données désigne une RÈGLE du programme à corriger."},
+ ret:"Un motif dans les relevés suggère une piste à vérifier ; il ne désigne pas avec certitude la cause."},
 {c:"C6.1",n:"Définition de l'analyse",q:"« Analyser les données » d'un système technique, c'est…",
  o:["regarder uniquement la dernière valeur relevée","recopier tous les chiffres dans un tableau","supprimer du fichier les valeurs qui dérangent","comparer l'observé à l'attendu, écart par écart"],r:3,
  expl:"L'analyse confronte deux choses : ce que le système FAIT (les relevés) et ce qu'il DEVRAIT faire (arroser franchement, aux bonnes heures). Chaque écart devient une piste de modification.",
@@ -541,11 +542,11 @@ const QUESTIONS = [
  ret:"Arrêt : humidité > 45 %, point. La fin d'arrosage appartient au sol."},
 {c:"C6.1",n:"Le journal de bord du système",q:"Pourquoi le club a-t-il bien fait d'EXPORTER les relevés au lieu d'observer le jardin « à l'œil » ?",
  o:["l'observation directe du jardin est interdite aux élèves","les fichiers sont plus jolis que le jardin","pour remplir et rentabiliser la clé USB","les relevés gardent la trace de tout, la nuit comprise"],r:3,
- expl:"Un système s'exprime dans ses données : les relevés voient à 6 h du matin, comptent 47 démarrages sans se tromper, et se relisent autant de fois que nécessaire. L'œil humain n'a ni cette patience ni cette mémoire.",
+ expl:"Un relevé horodaté permet de compter les basculements enregistrés et de relire ce qui s’est produit en ton absence. Il n’enregistre que les données et instants prévus, avec des éventuels trous ou erreurs de mesure. Ici les 47 démarrages sont des données simulées.",
  ex:"Personne n'était au jardin mardi à 6 h — la clé USB, si.",
  err:"Se fier au ressenti (« la pompe fait un drôle de bruit ») sans données : impossible d'en déduire une modification PRÉCISE.",
  d:["Observer reste utile et permis — mais insuffisant pour compter, dater et comparer.","La beauté du fichier importe peu : sa COMPLÉTUDE fait sa valeur.","La clé USB est un moyen de transport, pas un objectif.",""],
- ret:"Les relevés sont la mémoire complète du système : l'analyse commence par eux."},
+ ret:"Un journal est une preuve dans son périmètre, pas une mémoire complète de tout le réel."},
 /* ═══ C6.3 ═══ */
 {c:"C6.3",n:"La méthode en 5 étapes",q:"La méthode complète de modification sans casse est…",
  o:["modifier, espérer, et recommencer au besoin","sauvegarder, modifier, simuler, valider en réel limité","tester d'abord, et modifier seulement ensuite","valider en réel directement : la simulation est pour les débutants"],r:1,
@@ -1631,5 +1632,12 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-qcm-parcours-clavier">(function(){"use strict";const d=document;
+function vers(el){if(!el)return;el.setAttribute('tabindex','-1');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:'instant'});}
+d.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('button');if(!b)return;const id=b.id,focus=d.activeElement===b;
+if(id==='btnValider'||id==='btnVoirCorr'||id==='btnIndice2') requestAnimationFrame(function(){const c=d.getElementById('corrBloc');if(focus&&c&&c.classList.contains('show'))vers(c.querySelector('h3')||c);});
+if(id==='btnRetenter') requestAnimationFrame(function(){const o=d.getElementById('qOptions');if(focus&&o&&o.querySelector('button:not([disabled])'))vers(d.getElementById('qTexte'));});
+},true);
+})();</script>
 </body>
 </html>

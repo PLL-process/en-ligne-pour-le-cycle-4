@@ -272,6 +272,7 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b11-qcm-parcours-style">#corrBloc h3:focus-visible,#qTexte:focus-visible,#corrBloc:focus-visible{outline:3px solid #61dafb;outline-offset:3px;border-radius:4px}#corrBloc .bloc-detail{overflow-wrap:anywhere;line-height:1.55}#corrBloc .btn,#qOptions .option{min-height:44px}#qOptions .option{white-space:normal;overflow-wrap:anywhere}#qOptions .option>span:nth-child(2){min-width:0;overflow-wrap:anywhere}</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -455,11 +456,11 @@ const QUESTIONS = [
  ret:"Beaucoup de lumière → peu de résistance."},
 {c:"CAP",n:"Ce qu'elle mesure",q:"Que mesure exactement une LDR ?",
  o:["le bruit ambiant","la température de la pièce","la lumière qu'elle reçoit","la tension de la carte"],r:2,
- expl:"Une LDR mesure un ÉCLAIREMENT : la quantité de lumière qui tombe sur sa surface. Rien d'autre.",
+ expl:"La lumière qui atteint la surface de la LDR modifie sa résistance. Le montage à pont diviseur transforme cette variation en tension puis la carte en nombre. Sans courbe d’étalonnage, ce nombre est un indice de luminosité, pas une mesure en lux.",
  ex:"Deux LDR côte à côte, l'une à l'ombre, l'autre au soleil, ne donnent pas la même valeur.",
  err:"Croire qu'un capteur mesure « l'ambiance » en général.",
  d:["Le bruit se mesure avec un micro.","La température se mesure avec une thermistance ou un capteur dédié — qui ressemble beaucoup à une LDR, d'ailleurs.","","La carte a bien une tension, et on la mesure — mais c'est la conséquence du montage, pas ce que la LDR mesure."],
- ret:"Un capteur mesure UNE grandeur, et une seule."},
+ ret:"LDR : résistance dépendante de la lumière ; la valeur lue dépend du montage."},
 {c:"CAP",n:"Pourquoi deux composants",q:"Pourquoi place-t-on une résistance fixe en série avec la LDR ?",
  o:["pour la faire clignoter au rythme du programme","pour la refroidir pendant la mesure","pour changer la couleur de la LED","pour former un pont diviseur"],r:3,
  expl:"Une carte ne sait pas lire une résistance : elle lit une TENSION. Le pont diviseur transforme la variation de résistance en variation de tension, que la broche analogique peut mesurer.",
@@ -504,12 +505,12 @@ const QUESTIONS = [
  ret:"Capteur : le monde → une information. Actionneur : une information → le monde."},
 {c:"CAP",n:"Le nombre lu",q:"Sur une carte de type Arduino, la lecture analogique rend un nombre compris entre…",
  o:["0 et 1023","0 et 1","0 et 100","0 et 5"],r:0,
- expl:"Le convertisseur de la carte découpe la tension mesurée en 1024 paliers, numérotés de 0 à 1023. C'est le passage de l'analogique au numérique.",
+ expl:"Dans le montage étudié avec un convertisseur de 10 bits, il existe 2¹⁰ = 1024 valeurs de 0 à 1023. D’autres cartes ou résolutions peuvent produire d’autres plages ; il faut lire la documentation de la carte utilisée.",
  ex:"0 V → 0 · 5 V → 1023 · 2,5 V → environ 512.",
  err:"Croire que la carte rend directement des volts.",
  d:["","Ce serait le cas d'une broche numérique.","C'est un pourcentage, pas ce que rend la carte.","5 est la tension d'alimentation, pas le résultat de la lecture."],
  nuance:"« 1023, ça ne fait pas un compte rond ! » — non, et c'est normal : il y a 1024 paliers, et on compte à partir de 0. Comme les 24 places d'un manège numérotées de 0 à 23.",
- ret:"Lecture analogique → un entier de 0 à 1023."},
+ ret:"Pour ce convertisseur 10 bits : 0 à 1023, soit 1024 valeurs."},
 /* ═══ PRG ═══ */
 {c:"PRG",n:"Le mot qui teste",q:"Dans ce programme, que fait la ligne <code>if (lumiere &lt; seuil)</code> ?",
  img:{src:"Images/doc_programme_eclairage.svg",alt:"Le programme de l'éclairage automatique, ligne par ligne : int seuil = 400; / const int LED = 13; / void setup() { / pinMode(LED, OUTPUT); / } / void loop() { / int lumiere = analogRead(A0); / if (lumiere < seuil) { / digitalWrite(LED, HIGH); / } else { / digitalWrite(LED, LOW); / } / }. Le document ne dit pas ce que fait chaque instruction."},
@@ -946,7 +947,7 @@ function rendreQuestion(){
       if(k===etat.reponses[i]&&k!==Q.r) b.classList.add("mauvaise");
     } else {
       if((choixTemp!==null?choixTemp:etat.reponses[i])===k) b.classList.add("choisie");
-      b.addEventListener("click",()=>{ choixTemp=k; rendreQuestion(); });
+      b.addEventListener("click",()=>{ choixTemp=k; const avaitFocus=document.activeElement===b; rendreQuestion(); if(avaitFocus && zone.children[k]) zone.children[k].focus({preventScroll:true}); });
     }
     zone.appendChild(b);
   });
@@ -1636,5 +1637,12 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-qcm-parcours-clavier">(function(){"use strict";const d=document;
+function vers(el){if(!el)return;el.setAttribute('tabindex','-1');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:'instant'});}
+d.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('button');if(!b)return;const id=b.id,focus=d.activeElement===b;
+if(id==='btnValider'||id==='btnVoirCorr'||id==='btnIndice2') requestAnimationFrame(function(){const c=d.getElementById('corrBloc');if(focus&&c&&c.classList.contains('show'))vers(c.querySelector('h3')||c);});
+if(id==='btnRetenter') requestAnimationFrame(function(){const o=d.getElementById('qOptions');if(focus&&o&&o.querySelector('button:not([disabled])'))vers(d.getElementById('qTexte'));});
+},true);
+})();</script>
 </body>
 </html>

@@ -268,6 +268,15 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b11-document-zoom-style">
+#qFigure .b11-doc-viewport{max-width:100%;margin:auto;min-width:0}
+#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:auto;max-height:min(65vh,700px);border:1px solid var(--border,#274a8a);border-radius:8px;overscroll-behavior:contain}
+#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:125%!important;max-width:none!important;margin:0!important;border:0;border-radius:4px}
+#qFigure #b11DocZoom{display:block;min-height:44px;margin:6px auto;white-space:normal}
+#qFigure #b11DocZoom:focus-visible,#qFigure .b11-doc-viewport:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:3px}
+@media (min-width:800px){#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:min(125%,900px)!important}}
+@media print{#qFigure #b11DocZoom{display:none!important}#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:visible;max-height:none;border:0}#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:100%!important;max-width:400px!important}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -390,7 +399,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><figcaption id="qImgCap"></figcaption></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -493,7 +502,7 @@ const QUESTIONS = [
  d:["Les mots de passe relèvent de la sécurité, pas du trajet.","","La marque n'a aucun rôle fonctionnel.","Le coût n'apparaît pas dans un schéma de circulation."],
  ret:"Un schéma de circulation montre les réseaux traversés + les routeurs + des flèches orientées."},
 {c:"C4.7",n:"Découpage en paquets",q:"D'après ce document, que devient un message d'alerte avant de partir sur Internet ?",
- img:{src:"Images/doc_paquets_arrivee.svg",alt:"Trois paquets d'un même message arrivent dans cet ordre : le paquet n°3 sur 3, qui porte « SAINTE-LUCE » ; le paquet n°1 sur 3, qui porte « ALERTE » ; le paquet n°2 sur 3, qui porte « ROUGE ». Chaque en-tête porte aussi l'adresse IP de l'expéditeur et celle du destinataire. Le document ne dit pas le message reconstitué."},
+ img:{src:"Images/doc_paquets_arrivee_lecture_b11.svg",alt:"Trois paquets d'un même message arrivent dans cet ordre : le paquet n°3 sur 3, qui porte « SAINTE-LUCE » ; le paquet n°1 sur 3, qui porte « ALERTE » ; le paquet n°2 sur 3, qui porte « ROUGE ». Chaque en-tête porte aussi l'adresse IP de l'expéditeur et celle du destinataire. Le document ne dit pas le message reconstitué."},
  o:["converti en musique, puis rejoué","envoyé d'un seul bloc, sans découpage","découpé en paquets numérotés","imprimé sur papier, puis scanné"],r:2,
  expl:"Le transfert utilise des paquets IP de taille limitée, avec adresses source et destination. Le jeu ajoute des numéros d’ordre pour montrer le réassemblage d’un transfert fiable.",
  ex:"« ALERTE ROUGE SAINTE-LUCE » → 3 paquets n°1/3, 2/3, 3/3 dans le simulateur de la séquence.",
@@ -508,7 +517,7 @@ const QUESTIONS = [
  d:["Le mot de passe Wi-Fi sert à entrer sur le réseau local, il ne voyage pas dans les paquets.","La météo est un contenu possible, pas un champ d'en-tête !","L'identité humaine n'est pas nécessaire à la livraison réseau.",""],
  ret:"L’en-tête IP contient notamment les adresses source et destination ; le numéro d’ordre appartient à notre modèle pédagogique."},
 {c:"C4.7",n:"Réassemblage",q:"Les paquets de ce document arrivent dans le désordre. Comment le téléphone reconstitue-t-il le message ?",
- img:{src:"Images/doc_paquets_arrivee.svg",alt:"Trois paquets d'un même message arrivent dans cet ordre : le paquet n°3 sur 3, qui porte « SAINTE-LUCE » ; le paquet n°1 sur 3, qui porte « ALERTE » ; le paquet n°2 sur 3, qui porte « ROUGE ». Chaque en-tête porte aussi l'adresse IP de l'expéditeur et celle du destinataire. Le document ne dit pas le message reconstitué."},
+ img:{src:"Images/doc_paquets_arrivee_lecture_b11.svg",alt:"Trois paquets d'un même message arrivent dans cet ordre : le paquet n°3 sur 3, qui porte « SAINTE-LUCE » ; le paquet n°1 sur 3, qui porte « ALERTE » ; le paquet n°2 sur 3, qui porte « ROUGE ». Chaque en-tête porte aussi l'adresse IP de l'expéditeur et celle du destinataire. Le document ne dit pas le message reconstitué."},
  o:["Il les lit dans l'ordre d'arrivée","Il les remet dans l'ordre grâce à leur numéro","Il demande à l'expéditeur de tout renvoyer dans l'ordre","Il jette les paquets en désordre"],r:1,
  expl:"Le numéro d'ordre de chaque paquet permet la remise en ordre à l'arrivée : 1, 2, 3 — quel que soit leur ordre d'arrivée réel.",
  ex:"Dans le simulateur de la séquence, tu as toi-même remis les paquets en ordre : tu as fait le travail du destinataire.",
@@ -552,7 +561,7 @@ const QUESTIONS = [
  ret:"Transit d'un paquet transatlantique : quelques dizaines de millisecondes (vitesse de la lumière dans la fibre). Le temps d'un aller-retour s'appelle la latence."},
 /* ═══ C4.8 — protocole de routage (15 q) ═══ */
 {c:"C4.8",n:"Table de routage",q:"D'après ce document, qu'est-ce que la table de routage d'un routeur ?",
- img:{src:"Images/doc_table_routage_r2.svg",alt:"La table de routage du routeur R2, en trois règles : réseau 198.51.100.x : envoyer vers R1 ; réseau 203.0.113.x : envoyer vers R4 ; tout le reste : envoyer vers R3. Le document n'aiguille aucun paquet."},
+ img:{src:"Images/doc_table_routage_r2_lecture_b11.svg",alt:"La table de routage du routeur R2, en trois règles : réseau 198.51.100.x : envoyer vers R1 ; réseau 203.0.113.x : envoyer vers R4 ; tout le reste : envoyer vers R3. Le document n'aiguille aucun paquet."},
  o:["la liste des appareils branchés sur le routeur du collège","la liste des mots de passe des utilisateurs","l'historique de tous les sites visités","ses règles : pour chaque destination, une sortie"],r:3,
  expl:"La table de routage associe des réseaux de destination à des sorties (« pour 203.0.113.x → passer par R4 »). Le routeur la consulte pour CHAQUE paquet reçu.",
  ex:"Table de R2 dans la séquence : 198.51.100.x → R1 · 203.0.113.x → R4 · tout le reste → R3.",
@@ -560,7 +569,7 @@ const QUESTIONS = [
  d:["La table ne liste pas les appareils branchés : elle dit, pour chaque destination, par quelle sortie envoyer le paquet.","Les mots de passe ne concernent pas l'aiguillage des paquets.","L'historique de navigation est stocké par le navigateur, pas par la table de routage.",""],
  ret:"Table de routage = règles « réseau de destination → prochaine sortie », consultées pour chaque paquet."},
 {c:"C4.8",n:"Appliquer une table",q:"D'après cette table, où R2 envoie-t-il un paquet destiné à 203.0.113.77 ?",
- img:{src:"Images/doc_table_routage_r2.svg",alt:"La table de routage du routeur R2, en trois règles : réseau 198.51.100.x : envoyer vers R1 ; réseau 203.0.113.x : envoyer vers R4 ; tout le reste : envoyer vers R3. Le document n'aiguille aucun paquet."},
+ img:{src:"Images/doc_table_routage_r2_lecture_b11.svg",alt:"La table de routage du routeur R2, en trois règles : réseau 198.51.100.x : envoyer vers R1 ; réseau 203.0.113.x : envoyer vers R4 ; tout le reste : envoyer vers R3. Le document n'aiguille aucun paquet."},
  o:["Vers R1","Vers R3","Vers R4","Il est détruit"],r:2,
  expl:"L'adresse 203.0.113.77 appartient au réseau 203.0.113.x : la règle correspondante dit « passer par R4 ». Le routeur compare le début de l'adresse aux réseaux de sa table.",
  ex:"Même logique qu'un tri postal : « 97228 » part vers le centre de tri de Martinique, quel que soit le nom de la rue.",
@@ -568,7 +577,7 @@ const QUESTIONS = [
  d:["R1 dessert 198.51.100.x, pas notre destination.","La règle « le reste » ne s'applique que si AUCUNE règle précise ne correspond.","","Un paquet avec une route connue n'est jamais détruit."],
  ret:"Le routeur compare le début de l'adresse de destination aux réseaux de sa table, la règle précise gagne sur la règle par défaut."},
 {c:"C4.8",n:"Règle par défaut",q:"Dans cette table, à quoi sert la ligne « tout le reste → R3 » ?",
- img:{src:"Images/doc_table_routage_r2.svg",alt:"La table de routage du routeur R2, en trois règles : réseau 198.51.100.x : envoyer vers R1 ; réseau 203.0.113.x : envoyer vers R4 ; tout le reste : envoyer vers R3. Le document n'aiguille aucun paquet."},
+ img:{src:"Images/doc_table_routage_r2_lecture_b11.svg",alt:"La table de routage du routeur R2, en trois règles : réseau 198.51.100.x : envoyer vers R1 ; réseau 203.0.113.x : envoyer vers R4 ; tout le reste : envoyer vers R3. Le document n'aiguille aucun paquet."},
  o:["à bloquer les virus venus de l'extérieur du réseau","à doubler la vitesse de la connexion","à jeter les paquets d'origine inconnue","à donner une sortie aux destinations sans règle"],r:3,
  expl:"La route par défaut évite d'énumérer les millions de réseaux du monde : tout ce qui n'a pas de règle précise part vers un routeur « qui en sait plus » (souvent vers le cœur d'Internet).",
  ex:"Le routeur du collège a une règle simple : tout ce qui n'est pas local → l'opérateur.",
@@ -625,13 +634,13 @@ const QUESTIONS = [
  d:["La « ligne droite » n'existe pas s'il n'y a pas de câble direct.","","Les paquets n'ont pas de GPS : les tables de routage guident chaque saut.","Le choix suit des règles précises, jamais le hasard."],
  ret:"Le routage optimise selon les liaisons réelles (existence, capacité, charge), pas selon la distance géographique."},
 {c:"C4.8",n:"Saut par saut",q:"R2 ne connaît que sa table, comme celle-ci. Comment le chemin complet d'un paquet est-il alors décidé ?",
- img:{src:"Images/doc_table_routage_r2.svg",alt:"La table de routage du routeur R2, en trois règles : réseau 198.51.100.x : envoyer vers R1 ; réseau 203.0.113.x : envoyer vers R4 ; tout le reste : envoyer vers R3. Le document n'aiguille aucun paquet."},
+ img:{src:"Images/doc_table_routage_r2_lecture_b11.svg",alt:"La table de routage du routeur R2, en trois règles : réseau 198.51.100.x : envoyer vers R1 ; réseau 203.0.113.x : envoyer vers R4 ; tout le reste : envoyer vers R3. Le document n'aiguille aucun paquet."},
  o:["chaque routeur décide du prochain saut","l'utilisateur choisit lui-même chaque routeur","le paquet demande son chemin aux autres paquets","le premier routeur calcule tout le trajet"],r:0,
- expl:"Le routage est distribué : chaque routeur consulte SA table et choisit la sortie suivante. Personne ne connaît tout le trajet à l'avance — c'est ce qui permet l'adaptation en temps réel.",
+ expl:"Chaque routeur compare la destination aux routes actives de sa table et choisit le prochain saut. Dans ce modèle, il n’impose pas à tous les routeurs le trajet entier. Une mise à jour des routes peut modifier le trajet ; elle ne garantit pas qu’un chemin de secours existe.",
  ex:"Comme demander sa route de carrefour en carrefour : chaque habitant t'indique la prochaine direction.",
- err:"Imaginer un « GPS central » d'Internet : il n'existe pas, et c'est une force (pas de point unique de défaillance).",
- d:["","L'utilisateur ne voit même pas les routeurs traversés.","Les paquets ne communiquent pas entre eux.","Le premier routeur ignore l'état des réseaux lointains."],
- ret:"Routage = décisions locales successives (prochain saut), de proche en proche jusqu'à destination."},
+ err:"Imaginer que la destination est livrée par un seul routeur ou qu’un chemin de remplacement est toujours disponible.",
+ d:["", "Le routage IP ordinaire ne demande pas à l’utilisateur de choisir chaque saut.", "Un paquet n’interroge pas les autres paquets pour trouver sa route.", "Le premier routeur choisit une sortie ; les décisions suivantes appartiennent aux autres routeurs."],
+ ret:"Un routeur choisit le prochain saut à partir de sa table active ; la livraison dépend des liaisons et des routes suivantes."},
 {c:"C4.8",n:"Activité débranchée",q:"Dans le « jeu du routeur » débranché, chaque équipe n'a que SA table de routage. Que modélise cette contrainte ?",
  o:["la lenteur du papier, comparée à celle du câble","le manque de matériel du collège","un routeur ne connaît que ses règles locales","une punition déguisée en activité"],r:2,
  expl:"La contrainte reproduit la réalité : un routeur ne voit que ses voisins et sa table. La livraison mondiale émerge de décisions locales — c'est LE concept du routage distribué.",
@@ -1352,5 +1361,9 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-document-zoom-js">(()=>{'use strict';const f=document.getElementById('qFigure'), img=document.getElementById('qImg'), view=document.getElementById('b11DocViewport'), btn=document.getElementById('b11DocZoom'), q=document.getElementById('qTexte');if(!f||!img||!view||!btn||!q)return;let cle=null;
+function mode(on){view.classList.toggle('b11-doc-agrandi',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Ajuster le document à la page':'Agrandir le document ici';if(on){view.setAttribute('tabindex','0');view.setAttribute('role','region');view.setAttribute('aria-label','Document agrandi, défiler pour le lire');}else{view.removeAttribute('tabindex');view.removeAttribute('role');view.removeAttribute('aria-label');view.scrollTop=0;view.scrollLeft=0;}}
+function synchroniser(){const k=q.textContent+'|'+(img.getAttribute('src')||'');if(k!==cle){cle=k;mode(false);}}
+btn.addEventListener('click',()=>{synchroniser();mode(btn.getAttribute('aria-pressed')!=='true');});new MutationObserver(synchroniser).observe(img,{attributes:true,attributeFilter:['src']});new MutationObserver(synchroniser).observe(q,{childList:true,characterData:true,subtree:true});synchroniser();})();</script>
 </body>
 </html>

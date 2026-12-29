@@ -275,6 +275,15 @@
 #qOptions .b10-option-etat{display:inline-block;margin-left:auto;padding:2px 6px;border:1px solid currentColor;border-radius:6px;color:inherit;font-weight:700;font-size:.81em;line-height:1.35}
 @media (max-width:480px){#qOptions .option{padding:10px;gap:7px}#qOptions .option>span:nth-child(2){flex:1 1 9rem}}
 </style>
+<style id="b11-document-zoom-style">
+#qFigure .b11-doc-viewport{max-width:100%;margin:auto;min-width:0}
+#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:auto;max-height:min(65vh,700px);border:1px solid var(--border,#274a8a);border-radius:8px;overscroll-behavior:contain}
+#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:125%!important;max-width:none!important;margin:0!important;border:0;border-radius:4px}
+#qFigure #b11DocZoom{display:block;min-height:44px;margin:6px auto;white-space:normal}
+#qFigure #b11DocZoom:focus-visible,#qFigure .b11-doc-viewport:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:3px}
+@media (min-width:800px){#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:min(125%,900px)!important}}
+@media print{#qFigure #b11DocZoom{display:none!important}#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:visible;max-height:none;border:0}#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:100%!important;max-width:400px!important}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -391,7 +400,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><figcaption id="qImgCap"></figcaption></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -455,13 +464,13 @@ const QUESTIONS = [
  d:["C'est l'inverse : « éclairer » dit ce que le lampadaire doit faire (la fonction) ; le bloc de LED est l'objet qui le fait (la solution).","","Rien de décoratif : tout élément a un rôle.","Énergie et information sont d'autres notions de la séquence."],
  ret:"Fonction = ce qu'il faut faire · Solution = l'élément choisi pour le faire."},
 {c:"C4.1",n:"Associer sur le schéma",q:"Dans ce document, chaque élément du lampadaire reçoit et donne quelque chose. Lequel assure la fonction « décider d'allumer ou non » ?",
- img:{src:"Images/doc_elements_lampadaire.svg",alt:"Ce que reçoit et ce que donne chaque élément du lampadaire. Panneau solaire : reçoit de la lumière, donne de l'électricité. Batterie : reçoit de l'électricité, donne de l'électricité. Capteur de luminosité : reçoit de la lumière, donne une mesure. Carte électronique : reçoit des mesures, donne un ordre. Mât : ne reçoit rien, ne donne rien."},
+ img:{src:"Images/doc_elements_lampadaire_lecture_b11.svg",alt:"Ce que reçoit et ce que donne chaque élément du lampadaire. Panneau solaire : reçoit de la lumière, donne de l'électricité. Batterie : reçoit de l'électricité, donne de l'électricité. Capteur de luminosité : reçoit de la lumière, donne une mesure. Carte électronique : reçoit des mesures, donne un ordre. Mât : ne reçoit rien, ne donne rien."},
  o:["Le panneau solaire","La batterie","La carte électronique","Le mât"],r:2,
- expl:"C'est la carte électronique qui applique la règle SI…ALORS : elle seule « décide ». Les autres éléments captent, stockent, tiennent ou éclairent.",
- ex:"Dans le document, la carte est la seule à recevoir des mesures et à donner un ordre.",
+ expl:"La carte électronique reçoit des mesures et exécute la règle écrite dans son programme. Elle produit un ordre qui commande l’action ; la partie puissance alimente ensuite la lampe. Ici, « décider » signifie appliquer une règle, pas raisonner comme une personne.",
+ ex:"Le capteur transmet une mesure ; la carte compare cette mesure aux conditions prévues et envoie un ordre.",
  err:"Attribuer la décision à un capteur ou à la batterie.",
  d:["Le panneau capte l'énergie, il ne décide rien.","La batterie stocke l'énergie pour la nuit : elle la garde, elle ne choisit pas quand allumer.","","Le mât porte l'ensemble en hauteur : il ne reçoit aucune information, il ne peut rien décider."],
- ret:"Dans un objet « intelligent », l'élément qui décide est la carte électronique (avec son programme)."},
+ ret:"Dans cette chaîne, traiter = appliquer le programme aux informations et produire une décision de commande."},
 {c:"C4.1",n:"Plusieurs solutions possibles",q:"Pour la fonction « éclairer », on aurait aussi pu choisir une ampoule classique au lieu des LED. Pourquoi les LED ?",
  o:["Elles sont plus lourdes à installer","Elles chauffent davantage que les anciennes","Il n'y avait pas d'autre choix possible","Elles consomment beaucoup moins d'énergie"],r:3,
  expl:"Une même fonction peut avoir PLUSIEURS solutions ; on choisit selon des critères (consommation, durée de vie, prix). Ici, l'énergie est comptée : la sobriété des LED est décisive.",
@@ -1706,5 +1715,9 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-document-zoom-js">(()=>{'use strict';const f=document.getElementById('qFigure'), img=document.getElementById('qImg'), view=document.getElementById('b11DocViewport'), btn=document.getElementById('b11DocZoom'), q=document.getElementById('qTexte');if(!f||!img||!view||!btn||!q)return;let cle=null;
+function mode(on){view.classList.toggle('b11-doc-agrandi',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Ajuster le document à la page':'Agrandir le document ici';if(on){view.setAttribute('tabindex','0');view.setAttribute('role','region');view.setAttribute('aria-label','Document agrandi, défiler pour le lire');}else{view.removeAttribute('tabindex');view.removeAttribute('role');view.removeAttribute('aria-label');view.scrollTop=0;view.scrollLeft=0;}}
+function synchroniser(){const k=q.textContent+'|'+(img.getAttribute('src')||'');if(k!==cle){cle=k;mode(false);}}
+btn.addEventListener('click',()=>{synchroniser();mode(btn.getAttribute('aria-pressed')!=='true');});new MutationObserver(synchroniser).observe(img,{attributes:true,attributeFilter:['src']});new MutationObserver(synchroniser).observe(q,{childList:true,characterData:true,subtree:true});synchroniser();})();</script>
 </body>
 </html>

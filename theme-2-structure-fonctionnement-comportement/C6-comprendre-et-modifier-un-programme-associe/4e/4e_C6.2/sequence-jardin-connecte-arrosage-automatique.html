@@ -4730,10 +4730,10 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
   <div class="qcm-option"><input type="radio" name="a8q1" id="a8q1__2" value="arrose plus souvent, donc plus"><label for="a8q1__2">arrose plus souvent, donc plus</label></div>
 </fieldset>
     <label>Tes 2 arguments pour le débat (économie d'eau, canicule, entretien, limites du capteur…) :
-    <textarea aria-label="Argument 1… Argument 2…" id="a8txt" rows="3" placeholder="Argument 1… Argument 2…"></textarea>
+    <p id="b11A8Crit" class="etayage">Écrit à relire : deux arguments distincts et un seuil choisi relié aux besoins du jardin ; aucune note automatique.</p><textarea aria-label="Argument 1… Argument 2…" aria-describedby="b11A8Crit" id="a8txt" rows="3" placeholder="Argument 1… Argument 2…"></textarea>
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Ce système économise l'eau parce que … »</li><li>« Par rapport à un arrosage à heure fixe, il … quand … »</li><li>« Sa limite : si le capteur … , alors … »</li></ul></details></label>
     <label>Ton seuil (20, 30 ou 40&nbsp;%), et pourquoi&nbsp;:
-    <textarea aria-label="Je choisis un seuil de… parce que…" id="a8seuil" rows="2" placeholder="Je choisis un seuil de… parce que…"></textarea>
+    <textarea aria-label="Je choisis un seuil de… parce que…" aria-describedby="b11A8Crit" id="a8seuil" rows="2" placeholder="Je choisis un seuil de… parce que…"></textarea>
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Je choisis un seuil de … % parce que ma plante … »</li><li>« Avec un seuil plus bas, … »</li><li>« Avec un seuil plus haut, … »</li></ul></details></label>
     <details class="aide"><summary>💡 Aide niveau 1 — un indice</summary><div><p>Que se passe-t-il un jour de pluie avec l'arrosage à heure fixe ? Et avec le nôtre ?</p></div></details>
     <details class="aide"><summary>💡 Aide niveau 2 — la démarche</summary><div><p>Pense aussi aux LIMITES (usage raisonné 4e_C1.4) : un capteur peut dériver ou s'encrasser, le seuil dépend de la plante, et fabriquer le système a aussi un coût. <br>Un bon argument reconnaît les limites.</p></div></details>
@@ -5298,18 +5298,19 @@ const CHECKS = {
   },
   8(){ let s = 0;
     s += sv("a8q1","arrose seulement si le sol est sec");
-    const t = $("a8txt"); const okTxt = t.value.trim().length >= 15;
-    t.classList.toggle("ok", okTxt); qmark(t, t.value.trim() ? okTxt : null); if(okTxt) s++;
-    const se = $("a8seuil"), okSe = se.value.trim().length >= 15 && /\d/.test(se.value);
-    se.classList.toggle("ok", okSe); qmark(se, se.value.trim() ? okSe : null); if(okSe) s++;
-    return {score: s, total: 3, exp: true};
+    const t=$("a8txt"),se=$("a8seuil");
+    const varie=v=>new Set(v.toLowerCase().split(/[^a-zà-ÿ0-9]+/).filter(Boolean)).size>=5;
+    const okTxt=varie(t.value),okSe=varie(se.value)&&/(^|[^0-9.,+-])(?:20|30|40)(?![0-9]|[.,][0-9])/.test(se.value);
+    [t,se].forEach(el=>{el.classList.remove("ok","ko");qmark(el,null);});
+    const recu=okTxt&&okSe;
+    return {score:s,total:1,exp:recu,expMsg:"Écrits à déposer : "+(!okTxt?"deux arguments variés. ":"")+(!okSe?"un seuil proposé (20, 30 ou 40 %) et sa justification.":""),ecrits:recu};
   }
 };
 const par = {s: []};
 document.querySelectorAll(".btn.check").forEach(btn => btn.addEventListener("click", () => {
   const n = btn.dataset.check, r = CHECKS[n](), fb = $("fb"+n), ratio = r.score / r.total;
   if(!r.exp){ fb.textContent = "🔒 " + r.expMsg; fb.className = "feedback show warn"; save(); return; }
-  if(ratio === 1){ fb.textContent = "🎉 Bravo — activité validée ✔ " + r.score + "/" + r.total + " ! Toutes les encoches sont vertes. Ouvre la correction pour consolider, puis passe à la suite."; fb.className = "feedback show ok"; (window.__exp.valides = window.__exp.valides || {})[n] = 1; majBandeau();
+  if(ratio === 1){ fb.textContent = n==="8" ? "Choix objectif correct. Tes arguments et ton seuil sont déposés, pas corrigés automatiquement : relis-les avec les critères et la correction, puis fais-les relire." : "🎉 Bravo — activité validée ✔ " + r.score + "/" + r.total + " ! Toutes les encoches sont vertes. Ouvre la correction pour consolider, puis passe à la suite."; fb.className = "feedback show ok"; (window.__exp.valides = window.__exp.valides || {})[n] = 1; majBandeau();
     if(!par.s.includes(n)){ par.s.push(n); } }
   else if(ratio >= .5){ fb.textContent = "🟡 " + r.score + "/" + r.total + " — il y a du très bon ! Les encoches ✘ te montrent où regarder : reprends ces questions avec l'aide niveau 1, puis re-vérifie."; fb.className = "feedback show warn"; }
   else { fb.textContent = "🔴 " + r.score + "/" + r.total + " — pas de panique : relis le document de l'activité, corrige les réponses marquées ✘ (l'aide niveau 2 te guide pas à pas), et re-vérifie quand tu veux."; fb.className = "feedback show ko"; }

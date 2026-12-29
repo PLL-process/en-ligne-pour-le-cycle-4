@@ -275,6 +275,7 @@
 #qOptions .b10-option-etat{display:inline-block;margin-left:auto;padding:2px 6px;border:1px solid currentColor;border-radius:6px;color:inherit;font-weight:700;font-size:.81em;line-height:1.35}
 @media (max-width:480px){#qOptions .option{padding:10px;gap:7px}#qOptions .option>span:nth-child(2){flex:1 1 9rem}}
 </style>
+<style id="b11-qcm-parcours-style">#corrBloc h3:focus-visible,#qTexte:focus-visible,#corrBloc:focus-visible{outline:3px solid #61dafb;outline-offset:3px;border-radius:4px}#corrBloc .bloc-detail{overflow-wrap:anywhere;line-height:1.55}#corrBloc .btn,#qOptions .option{min-height:44px}#qOptions .option{white-space:normal;overflow-wrap:anywhere}#qOptions .option>span:nth-child(2){min-width:0;overflow-wrap:anywhere}</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -560,11 +561,11 @@ const QUESTIONS = [
  ret:"Le test final provoque une variation réelle et prouve la chaîne de bout en bout."},
 {c:"C5.2",n:"Une valeur enfin crédible",q:"Après remplacement, l'écran affiche « Humidité : 31 % » sur un sol encore sec. C'est…",
  o:["bon signe : la valeur est enfin cohérente","mauvais signe : avant, il affichait 78 %","la preuve que le nouveau capteur est déréglé","sans importance : seuls les voyants comptent"],r:0,
- expl:"Le juge de paix n'est pas « la valeur d'avant », c'est la RÉALITÉ : 31 % sur un sol sec est crédible ; 78 % ne l'était pas. La cohérence mesure/réalité est le premier indice de guérison.",
+ expl:"31 % est cohérent avec le sol sec dans le scénario. Ce nombre n’est pas pour autant une mesure absolue de l’eau du sol : le capteur et son échelle doivent être étalonnés. Il faut surtout provoquer les deux états sec/humide et observer les décisions opposées de la pompe.",
  ex:"Comme après le changement d'une jauge : elle indique enfin « réservoir presque vide »… et c'est vrai.",
  err:"Prendre l'ancienne valeur (fausse !) comme référence de comparaison.",
  d:["","Les 78 % étaient la lecture incohérente du capteur encroûté — y revenir serait rechuter.","Un capteur « déréglé » se testerait… au test final à l'eau : la variation dira la vérité.","Les voyants signalent l'alimentation ; la MESURE, elle, pilote l'arrosage : elle compte au premier chef."],
- ret:"La référence d'une mesure, c'est la réalité observable — jamais l'ancienne valeur fausse."},
+ ret:"Une mesure plausible est un indice. La réparation se vérifie avec des cas sec et humide."},
 {c:"C5.2",n:"Pourquoi la TBT",q:"Le club peut intervenir sur le jardin connecté (12 V, en volts), avec un adulte, mais JAMAIS une installation branchée sur le secteur (230 V), car…",
  o:["les collégiens n'aiment pas le 230 V","le 12 V est plus moderne que le 230 V","le secteur est simplement plus cher à l'usage","la très basse tension réduit le risque, sans le supprimer"],r:3,
  expl:"La règle n'est pas une formalité : en classe, la maquette est en très basse tension (5 V au plus), sous la conduite de l’enseignant. Le 12 V du jardin réduit le risque électrique sans supprimer le risque de court-circuit. Les élèves ne travaillent pas sur le secteur.",
@@ -1639,5 +1640,12 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-qcm-parcours-clavier">(function(){"use strict";const d=document;
+function vers(el){if(!el)return;el.setAttribute('tabindex','-1');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:'instant'});}
+d.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('button');if(!b)return;const id=b.id,focus=d.activeElement===b;
+if(id==='btnValider'||id==='btnVoirCorr'||id==='btnIndice2') requestAnimationFrame(function(){const c=d.getElementById('corrBloc');if(focus&&c&&c.classList.contains('show'))vers(c.querySelector('h3')||c);});
+if(id==='btnRetenter') requestAnimationFrame(function(){const o=d.getElementById('qOptions');if(focus&&o&&o.querySelector('button:not([disabled])'))vers(d.getElementById('qTexte'));});
+},true);
+})();</script>
 </body>
 </html>

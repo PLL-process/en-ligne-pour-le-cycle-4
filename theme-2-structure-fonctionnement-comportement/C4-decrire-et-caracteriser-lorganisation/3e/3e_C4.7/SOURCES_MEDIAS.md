@@ -136,3 +136,12 @@ Prises dans la session Claude, sur le vrai logiciel : Filius 2.5.1, paquet Ubunt
 Normes Internet [RFC 791, IPv4](https://www.rfc-editor.org/rfc/rfc791.html), format de l'en-tête et fragmentation ; [RFC 9293, TCP](https://www.rfc-editor.org/rfc/rfc9293.html), en-tête et numéros de séquence.
 
 Le document original généré / partagé avec le QCM reste intact, à son URL historique. L'adaptation est destinée à la séquence ; le QCM sera traité séparément. Aucun générateur commun ni autre média modifié.
+
+### 29/12/2026 — Documents de lecture modernisés, boucle 11
+
+Originaux conservés ; nouveaux SVG en dérivation indépendante, sans modifier le générateur. Auteur de la mise en page : Sentinelle du Continuum ; crédits et licences d’origine conservés.
+
+| Nouveau SVG | Document original et source | Usage / changement | Licence |
+|---|---|---|---|
+| `Images/doc_paquets_arrivee_lecture_b11.svg` | `Images/doc_paquets_arrivee.svg` (dépôt Pascal, documents_qcm.py + _outils/document_qcm.py) | Rang d’arrivée, numéro de l’en-tête et contenu en colonnes nettement séparées ; ordre reçu intact. | CC0 |
+| `Images/doc_table_routage_r2_lecture_b11.svg` | `Images/doc_table_routage_r2.svg` (dépôt Pascal, documents_qcm.py + _outils/document_qcm.py) | Adresse de destination et prochain routeur en deux colonnes cohérentes, trois règles lisibles avec le même poids visuel. | CC0 |

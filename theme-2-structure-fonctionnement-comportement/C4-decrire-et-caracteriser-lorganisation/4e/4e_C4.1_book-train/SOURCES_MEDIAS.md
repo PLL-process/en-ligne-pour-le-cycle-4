@@ -153,3 +153,12 @@ Prises dans la session Claude, sur le vrai logiciel : LibreOffice Impress 26.2.7
 - Référence du décor : **David Stanley**, [Bibliothèque Schoelcher (49812039262).jpg](https://commons.wikimedia.org/wiki/File:Biblioth%C3%A8que_Schoelcher_(49812039262).jpg), 09/12/2019, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Photographie originale 1024 × 768 téléchargée et examinée ; SHA-1 7bd0651a5169a56f028799b7c1841891d62e82d1. Façade documentée ; scène intérieure fictive.
 - Source technique : [NYPL Visitor Center](https://visitorcenter.nypl.org/) et reportage [Hyperallergic, septembre 2016](https://hyperallergic.com/at-ny-public-library-books-now-ride-the-rails-from-the-stacks-to-the-reading-room/) ; cliché du chariot consulté uniquement comme référence de forme et couleurs, pas reproduit, ni crédit de licence prétendu. Dessin simplifié et non plan d’ingénierie. Préservation intégrale de la ressource vidéo NYPL et de sa traduction.
 - Ancien Canva conservé intact, accessible dans un volet facultatif. La synthèse reprend le nouveau visuel. Le récit, données, questions, exercices, QCM, schémas scientifiques, voix, films et autres documents sont inchangés.
+
+### 29/12/2026 — Documents de lecture modernisés, boucle 11
+
+Originaux conservés ; nouveaux SVG en dérivation indépendante, sans modifier le générateur. Auteur de la mise en page : Sentinelle du Continuum ; crédits et licences d’origine conservés.
+
+| Nouveau SVG | Document original et source | Usage / changement | Licence |
+|---|---|---|---|
+| `Images/doc_constituants_book_train_lecture_b11.svg` | `Images/doc_constituants_book_train.svg` (dépôt Pascal, documents_qcm.py + _outils/document_qcm.py) | Neuf constituants en tableau à deux colonnes constituant/observation, sans séquence fonctionnelle ni couleur par chaîne ; comparaison directe, pas de liste compacte à parcourir. | CC0 |
+| `Images/doc_trajet_book_train_lecture_b11.svg` | `Images/doc_trajet_book_train.svg` (dépôt Pascal, documents_qcm.py + _outils/document_qcm.py) | Deux colonnes distinctes rang/action ; même traitement visuel de toutes les étapes (aucun symbole d’algorigramme ni branche NON). | CC0 |

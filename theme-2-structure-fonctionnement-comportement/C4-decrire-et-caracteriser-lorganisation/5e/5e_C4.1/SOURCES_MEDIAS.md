@@ -175,3 +175,11 @@ Principe : distinguer entrée et sortie du liquide dans une pompe. Grundfos, doc
 Même fichier SVG original, dessin dérivé du dépôt, licence CC0 conservée ; URL inchangée. Aucun autre média modifié.
 
 Version de lecture fontaine_de_la_cour_lecture_premium.svg : correction ciblée détaillée dans le rapport du 29 décembre ; original fontaine_de_la_cour.svg intact, mêmes droits.
+
+### 29/12/2026 — Documents de lecture modernisés, boucle 11
+
+Originaux conservés ; nouveaux SVG en dérivation indépendante, sans modifier le générateur. Auteur de la mise en page : Sentinelle du Continuum ; crédits et licences d’origine conservés.
+
+| Nouveau SVG | Document original et source | Usage / changement | Licence |
+|---|---|---|---|
+| `Images/doc_elements_lampadaire_lecture_b11.svg` | `Images/doc_elements_lampadaire.svg` (dépôt Pascal, documents_qcm.py + _outils/document_qcm.py) | Comparaison horizontale reçoit/donne dans chaque ligne du tableau ; lectures de la même grandeur sans scroller entre cartes. | CC BY-NC-SA 4.0 |

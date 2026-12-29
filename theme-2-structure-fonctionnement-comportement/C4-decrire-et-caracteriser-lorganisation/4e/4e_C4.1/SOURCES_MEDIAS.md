@@ -143,3 +143,12 @@ La méthode Packet Tracer de la page reprend, par lien, des captures de 4e_C4.7 
 Même fichier SVG original, dessin dérivé du dépôt, licence CC0 conservée ; URL inchangée. Aucun autre média modifié.
 
 Version de lecture abaque_procedes_jardin_lecture_premium.svg : correction ciblée détaillée dans le rapport du 29 décembre ; original abaque_procedes_jardin.svg intact, mêmes droits.
+
+### 29/12/2026 — Documents de lecture modernisés, boucle 11
+
+Originaux conservés ; nouveaux SVG en dérivation indépendante, sans modifier le générateur. Auteur de la mise en page : Sentinelle du Continuum ; crédits et licences d’origine conservés.
+
+| Nouveau SVG | Document original et source | Usage / changement | Licence |
+|---|---|---|---|
+| `Images/doc_pieces_energie_jardin_lecture_b11.svg` | `Images/doc_pieces_energie_jardin.svg` (dépôt Pascal, documents_qcm.py + _outils/document_qcm.py) | Observations jour/nuit et entrée/sortie isolées dans trois fiches, sans attribuer une fonction énergie. | CC0 |
+| `Images/doc_table_mesures_jardin_lecture_b11.svg` | `Images/doc_table_mesures_jardin.svg` (dépôt Pascal, documents_qcm.py + _outils/document_qcm.py) | L’heure et le capteur occupent enfin deux cases distinctes ; humidité et action gardent une colonne propre. | CC0 |

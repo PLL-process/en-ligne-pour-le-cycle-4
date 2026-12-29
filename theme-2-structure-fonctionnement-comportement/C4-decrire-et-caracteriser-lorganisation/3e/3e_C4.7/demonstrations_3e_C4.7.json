@@ -518,12 +518,12 @@
     },
     {
      "fait": "Paquet D.",
-     "pourquoi": "La table dit R4, mais la liaison est coupée. Il reste la route « tout le reste », le temps que les tables se mettent à jour.",
+     "pourquoi": "Dans le jeu, R2 a retiré la route précise vers R4 après la panne. La route par défaut via R3 est encore active. Une panne seule ne garantit pas un chemin de secours.",
      "calcul": "203.0.113 → R4 ✘ coupé → R3"
     }
    ],
    "resultat": "A vers R4, B vers R1, C et D vers R3.",
-   "verifie": "A et D ont le même début, 203.0.113. Sans la coupure, ils partiraient tous les deux vers R4 : c'est bien la panne qui change la route de D.",
+   "verifie": "A et D ont le même début, 203.0.113. Après retrait de la route précise, R2 utilise une règle différente. Le retrait est une hypothèse du jeu.",
    "correction": "4"
   }
  ]

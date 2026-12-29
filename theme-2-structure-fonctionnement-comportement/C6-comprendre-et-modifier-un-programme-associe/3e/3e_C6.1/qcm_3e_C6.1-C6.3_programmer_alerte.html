@@ -266,6 +266,7 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b11-qcm-parcours-style">#corrBloc h3:focus-visible,#qTexte:focus-visible,#corrBloc:focus-visible{outline:3px solid #61dafb;outline-offset:3px;border-radius:4px}#corrBloc .bloc-detail{overflow-wrap:anywhere;line-height:1.55}#corrBloc .btn,#qOptions .option{min-height:44px}#qOptions .option{white-space:normal;overflow-wrap:anywhere}#qOptions .option>span:nth-child(2){min-width:0;overflow-wrap:anywhere}</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -489,11 +490,11 @@ const QUESTIONS = [
  ret:"Avec des elif sur des seuils, tester du plus FORT au plus FAIBLE."},
 {c:"C6.1",n:"Donnée lue non utilisée",q:"Le programme lit pression_hpa mais ne s'en sert dans aucun test. Que peut-on dire ?",
  o:["c'est une erreur qui empêche l'exécution","la pression est donc inutile en météo","c'est une entrée disponible, inexploitée","il faut supprimer le baromètre du montage"],r:2,
- expl:"Lire une donnée sans l'exploiter ne fait pas planter le programme — mais c'est un potentiel gâché : croiser vent ET pression fiabiliserait l'alerte (souviens-toi de l'enquête de la séquence C4).",
+ expl:"pression_hpa est une entrée lue mais jamais employée dans un test de cette version. On peut imaginer une règle utilisant la pression ; il faudrait une spécification justifiée et des jeux d’essai indépendants pour savoir si elle améliore vraiment l’alerte.",
  ex:"Le bonus « défi pression » propose justement d'écrire cette condition croisée.",
  err:"Confondre « non utilisé dans la décision » et « erreur de programme ».",
  d:["Le programme fonctionne : la variable est juste inexploitée.","La pression est un excellent indicateur — c'est le programme qui est incomplet.","","Le capteur pourra servir dès la v3 !"],
- ret:"Identifier les données révèle aussi les entrées INEXPLOITÉES : des pistes d'amélioration."},
+ ret:"Entrée inexploitée : piste à étudier, pas amélioration déjà démontrée."},
 {c:"C6.1",n:"Sorties vers le système",q:"La version 1 d'origine lit vent_kmh et pression_hpa, règle SEUIL_ORANGE = 50, puis écrit vigilance = \"verte\", sirene_active = False et message = \"Vigilance \" + vigilance. Vu depuis la fonctionnalité (ce que le programme calcule), quelles sont ses TROIS données produites ?",
  img:{src:"Images/programme_entrees_sorties_muet.svg",alt:"Schéma à compléter : à gauche, trois cases « ? » pour les données utilisées (entrées) ; au centre, le programme qui lit, compare et décide ; à droite, trois cases « ? » pour les données produites (sorties)"},
  o:["vigilance, sirene_active, message","vent_kmh, pression_hpa, SEUIL_ORANGE","anemometre, barometre, sirene","50, 90, 118"],r:0,
@@ -540,11 +541,11 @@ const QUESTIONS = [
 /* ═══ C6.3 — modifier et tester (15 q) ═══ */
 {c:"C6.3",n:"Modifier un paramètre",q:"Pour passer le seuil orange de 50 à 60 km/h, la modification correcte est :",
  o:["Chercher tous les 50 du programme et les remplacer","Réécrire tout le programme","SEUIL_ORANGE = 60 (une seule ligne, la constante)","Ajouter un deuxième programme"],r:2,
- expl:"Le paramètre vit dans sa constante : UNE ligne à changer, effet garanti partout où elle est utilisée. Remplacer « tous les 50 » toucherait peut-être un 50 qui n'a rien à voir.",
+ expl:"Changer SEUIL_ORANGE modifie la valeur lue partout où le programme utilise cette constante. Vérifie cependant le comportement avec des cas juste au-dessous, au seuil et juste au-dessus. Remplacer tous les « 50 » risque de toucher d’autres données.",
  ex:"Activité 3 : la ligne 2 devient SEUIL_ORANGE = 60, rien d'autre ne bouge.",
  err:"Le rechercher-remplacer aveugle : l'arme de destruction massive du débutant.",
  d:["Un 50 peut apparaître ailleurs avec un autre sens.","Disproportionné et risqué.","","Deux programmes pour un seuil ?!"],
- ret:"Modifier un paramètre = changer SA constante, en un seul point."},
+ ret:"Modifier le bon paramètre, puis vérifier son effet aux limites."},
 {c:"C6.3",n:"Prédire l'effet",q:"Après SEUIL_ORANGE = 60, que devient un vent de 55 km/h (avant : orange) ?",
  o:["toujours orange, quelle que soit la valeur","rouge, dans tous les cas de figure","violette, dans tous les cas de figure","plus aucune branche ne s'active"],r:3,
  expl:"Toute modification s'accompagne d'une PRÉDICTION : 55 > 60 est faux, donc plus d'orange. Prédire avant, vérifier après — c'est la boucle de C6.3.",
@@ -936,7 +937,7 @@ function rendreQuestion(){
       if(k===etat.reponses[i]&&k!==Q.r) b.classList.add("mauvaise");
     } else {
       if((choixTemp!==null?choixTemp:etat.reponses[i])===k) b.classList.add("choisie");
-      b.addEventListener("click",()=>{ choixTemp=k; rendreQuestion(); });
+      b.addEventListener("click",()=>{ choixTemp=k; const avaitFocus=document.activeElement===b; rendreQuestion(); if(avaitFocus && zone.children[k]) zone.children[k].focus({preventScroll:true}); });
     }
     zone.appendChild(b);
   });
@@ -1629,5 +1630,12 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-qcm-parcours-clavier">(function(){"use strict";const d=document;
+function vers(el){if(!el)return;el.setAttribute('tabindex','-1');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:'instant'});}
+d.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('button');if(!b)return;const id=b.id,focus=d.activeElement===b;
+if(id==='btnValider'||id==='btnVoirCorr'||id==='btnIndice2') requestAnimationFrame(function(){const c=d.getElementById('corrBloc');if(focus&&c&&c.classList.contains('show'))vers(c.querySelector('h3')||c);});
+if(id==='btnRetenter') requestAnimationFrame(function(){const o=d.getElementById('qOptions');if(focus&&o&&o.querySelector('button:not([disabled])'))vers(d.getElementById('qTexte'));});
+},true);
+})();</script>
 </body>
 </html>

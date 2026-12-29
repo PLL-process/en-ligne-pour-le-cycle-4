@@ -58,3 +58,15 @@ bas) et `apres-390-activite1.png` (la même zone, avec le film). Captures du nav
 - `Images/situation_station_apres_cyclone.png`, illustration originale IA, 1536 × 1024, SHA256 `d747830b7f4c995215cd9289a15c0b6625c9cff01c687f430ef4f9107ab9c37d`. Continuité avec la scène de réseau 3e C4.7 (#1856). Girouette suspendue à la fixation cassée, coffret fermé, voyant vert allumé, anémomètre et collecteur de pluie en place; sirène et gyrophare non actifs. La photographie ne prouve pas l'absence de son ni sa cause.
 - Référence architecturale consultée : [collège Sainte-Luce, photo officielle 2015](https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), [site officiel](https://site.ac-martinique.fr/clg-sainteluce/?page_id=57). Photo non republiée ; décor et installation fictifs. L'image ne constitue ni une preuve de dégâts ni un plan technique. Illustration IA du dépôt, mêmes conditions de diffusion que les autres illustrations originales de la séquence.
 - Ancien `Images/synthese_station_alerte.png` conservé à l'identique SHA256 `fad44d080f7792304191b70965d436b0c14e27343ab6830654d76e6ca98bddf4`. Films et captures existants conservés.
+
+
+### Boucle 11 — Documents techniques en lecture étroite (29/12/2026)
+
+Les versions `_lecture_b11.svg` sont des redessins vectoriels originaux CC0 par Sentinelle du Continuum à partir des documents CC0 du dépôt. Les descriptions accessibles, données et statuts « muet/corrigé » sont conservés ; l’illustration n’est pas une preuve expérimentale. La page conserve les mêmes questions et les anciens SVG restent disponibles.
+
+| Original | Lecture modernisée | Raison |
+|---|---|---|
+| `arbre_diagnostic_sirene.svg` | `Images/arbre_diagnostic_sirene_lecture_b11.svg` | Lire chaque question et ses deux issues sans perdre le chemin ; mêmes quatre décisions et actions. |
+| `chaine_sirene_points_test.svg` | `Images/chaine_sirene_points_test_lecture_b11.svg` | Repérer précisément où mesurer et éviter de comparer un signal de commande à une tension de 12 V. |
+| `plan_cote_support_girouette.svg` | `Images/plan_cote_support_girouette_lecture_b11.svg` | Distinguer diamètre, épaisseur et entraxe sans modifier les dimensions du TP. |
+| `procedes_fabrication_piece.svg` | `Images/procedes_fabrication_piece_lecture_b11.svg` | Comparer les mêmes critères même en lecture sur écran étroit, sans choisir à la place de l’élève. |
