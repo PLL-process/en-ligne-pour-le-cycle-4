@@ -3243,6 +3243,11 @@ body.ms details.epingle{display:none!important}
 @media screen{.v9-masque>:not(h2):not(.v9-rappel){display:none!important}.v9-mot-cache{display:none!important}}
 @media print{.v9-rappel{display:none!important}}
 </style>
+<style id="titre-miroir-local-style">
+/* Un titre de sous-partie déjà repris dans la barre Mission ne s'affiche qu'une fois.
+   Page complète et impression : les titres sources et toutes les ancres demeurent. */
+@media screen{body.ms .titre-miroir-local{display:none!important}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="qcm_5e_C7_mini-projet.html">🧠 <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr></a><a href="lexique_5e_C7.1.html">📖 Lexique</a></nav>
@@ -3513,7 +3518,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <section class="card" id="act1">
 <h2>🔧 Activité 1 — Suivre le planning, puis imaginer <span style="font-size:.72em;opacity:.85">(5e_C7.1)</span> <span class="chrono">⏱ ~30 min</span></h2>
 <div class="exo">
-<h4 aria-level="3">1a — Suivre le planning du projet</h4><p>Le planning de l'indicateur est <b>déjà fait</b>&nbsp;: en 5e, tu ne le construis pas, tu le <b>suis</b>. <br>Une ligne par tâche&nbsp;: sa durée en séances, la tâche qu'elle attend, et la séance où elle est prévue.</p>
+<h4 aria-level="3" class="titre-miroir-local">1a — Suivre le planning du projet</h4><p>Le planning de l'indicateur est <b>déjà fait</b>&nbsp;: en 5e, tu ne le construis pas, tu le <b>suis</b>. <br>Une ligne par tâche&nbsp;: sa durée en séances, la tâche qu'elle attend, et la séance où elle est prévue.</p>
 <div class="tablewrap"><table class="refs" id="a1planning"><tr><th>Tâche</th><th>Attend</th><th>Prévue</th></tr>
 <tr data-tache="A"><td><b>A</b>&nbsp;· Observer le hall aux heures de pointe et noter ce qui traîne <i>(1&nbsp;séance)</i></td><td>—</td><td>séance 1</td></tr>
 <tr data-tache="B"><td><b>B</b>&nbsp;· Choisir ce que l'indicateur doit signaler <i>(1&nbsp;séance)</i></td><td>A</td><td>séance 2</td></tr>
@@ -3544,7 +3549,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
   <div class="qcm-option"><input type="radio" name="a1p3" id="a1p3__3" value="E" data-pourquoi="F attend E : un retard sur E décale F, puis G."><label for="a1p3__3">E</label></div>
   <div class="qcm-option"><input type="radio" name="a1p3" id="a1p3__4" value="F" data-pourquoi="G attend F : un retard sur F décale G tout de suite."><label for="a1p3__4">F</label></div>
 </fieldset>
-<h4 aria-level="3" style="margin-top:12px">1b — Tes deux solutions et ton choix</h4><p>Décris ce que chaque solution détecte. Compare-les avec le <strong>même critère</strong> (prix, solidité ou facilité d’installation). Indique ensuite ce qu’il resterait à vérifier sur la solution choisie.</p>
+<h4 aria-level="3" style="margin-top:12px" class="titre-miroir-local">1b — Tes deux solutions et ton choix</h4><p>Décris ce que chaque solution détecte. Compare-les avec le <strong>même critère</strong> (prix, solidité ou facilité d’installation). Indique ensuite ce qu’il resterait à vérifier sur la solution choisie.</p>
 <label for="a1sol">✍ Deux solutions vraiment différentes, puis ton choix justifié :</label>
 <textarea rows="3" id="a1sol" placeholder="Solution A… / Solution B… / Je choisis… parce que…" aria-label="Mes deux solutions et mon choix"></textarea>
 <details class="etayage">
@@ -3759,7 +3764,7 @@ print("2 + 3 =", 2 + 3)
 </aside>
 </details>
 <div class="exo rgt-hall" id="algorigramme-hall">
-<h4 aria-level="3">3a — Complète et lis l’algorigramme</h4>
+<h4 aria-level="3" class="titre-miroir-local">3a — Complète et lis l’algorigramme</h4>
 <div id="rgt-trajet" aria-labelledby="rgt-titre">
 <h5 id="rgt-titre">Algorigramme à compléter : le voyant du hall</h5>
 <svg id="rgt-diagram" viewBox="0 0 400 355" width="400" height="355" data-loupe="non" role="group" aria-labelledby="rgt-svg-titre rgt-svg-desc">
@@ -3849,7 +3854,7 @@ print("2 + 3 =", 2 + 3)
 <p class="feedback" id="fb3" role="status"></p>
 <details class="correction"><summary>📖 Correction bloc par bloc</summary><div>
 <p><b>1 — DÉBUT</b> (un algorigramme commence par un terminal). <br><b>2 — Lire le capteur</b> (parallélogramme&nbsp;: l'ENTRÉE de l'information). <br><b>3 — Place occupée&nbsp;?</b> (losange&nbsp;: la DÉCISION, toujours deux sorties). <br><b>4 — OUI → LED rouge</b> et <b>5 — NON → LED verte</b> sont deux commandes de sortie, en parallélogrammes. Une seule s’exécute par tour. Les deux chemins se rejoignent et la flèche revient juste avant la lecture du capteur : l’indicateur surveille en continu.</p></div></details>
-<h4 aria-level="3" id="programme-hall" style="margin-top:14px;scroll-margin-top:9rem">3b — Écris la règle, puis fais-la vivre en Python</h4>
+<h4 aria-level="3" id="programme-hall" style="margin-top:14px;scroll-margin-top:9rem" class="titre-miroir-local">3b — Écris la règle, puis fais-la vivre en Python</h4>
 <figure class="rgt-local" id="rgt-python-schema">
  <figcaption>Ton algorigramme du hall</figcaption>
  <svg id="rgt-python-dessin" viewBox="0 0 400 355" width="400" height="355" data-loupe="non" role="img" aria-labelledby="rgt-python-svg-titre rgt-python-svg-desc">

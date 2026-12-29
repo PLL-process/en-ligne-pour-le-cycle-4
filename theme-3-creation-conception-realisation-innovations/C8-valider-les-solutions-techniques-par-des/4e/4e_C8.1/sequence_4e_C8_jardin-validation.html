@@ -3913,6 +3913,11 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
 .v8-preuve details p{margin:.5rem 0 0}
 @media print{.v8-preuve details{display:none!important}.v8-preuve{background:white!important;border:1px solid #777;color:#111;break-inside:avoid}}
 </style>
+<style id="c8-un-seul-intitule">
+/* C8.1 : la barre Mission annonce déjà exactement le titre de la sous-activité.
+   Le titre source reste affiché dans la page complète et à l'impression. */
+@media screen{body.ms #rp-act1 .c8-sous-activite{display:none!important}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="qcm_4e_C8_jardin-validation.html">🧠 QCM</a><a href="lexique_4e_C8.1.html">📖 Lexique</a></nav>
@@ -4348,8 +4353,8 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <section class="card" id="rp-act1">
 <h2>📐 Activité 1 — Le protocole en diagramme de flux, puis en tableau (C8.3) · trace <abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 1.3 Traiter des données <span class="chrono">⏱ ~20 min</span></h2>
 <div class="exo">
-<h4 aria-level="3">1a — Remets le raisonnement de validation en ordre (représentation schématique)</h4>
-<p>Les cinq étapes sont mélangées. Donne à chacune son rang, de 1 à 5&nbsp;:</p>
+<h4 aria-level="3" class="c8-sous-activite">1a — Ordonne les cinq étapes du raisonnement de validation</h4>
+<p>Les cinq étapes sont mélangées. Tu traites les cinq propositions A à E : donne à chacune son rang de 1 à 5, sans utiliser deux fois le même rang. Ensuite, tu rédigeras le protocole de la partie 1b.</p>
 <div class="algostep"><span class="algoshape">étape A</span><fieldset class="qcm-groupe" id="a1o3">
   <legend>Quel rang donnes-tu à l'étape « Exécuter le test et noter l'observé » ?</legend>
   <div class="qcm-option"><input type="radio" name="a1o3" id="a1o3__1" value="1" data-pourquoi="On teste un prototype prêt, avec un attendu déjà écrit. Relis l'ordre : cherche ce qui doit venir juste avant le test."><label for="a1o3__1">1</label></div>
@@ -4394,8 +4399,8 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <p class="feedback" id="fb1" role="status"></p>
 <details class="correction"><summary>📖 Correction bloc par bloc</summary><div>
 <p><b>1 — Le prototype est prêt</b> (le début&nbsp;: un ovale, le terminal). <br><b>2 — Écrire l'attendu</b> AVANT d'essayer (le cœur du protocole — c'est ce que le banc t'a montré). <br><b>3 — Exécuter et noter</b> (l'observé est un FAIT, pas une impression). <br><b>4 — Observé = attendu&nbsp;?</b> (le losange&nbsp;: la conformité est une comparaison, pas un avis). <br><b>5 — Les deux sorties</b>&nbsp;: valider, ou améliorer PUIS retester — la flèche qui remonte est la boucle d'amélioration. <br>Ce diagramme est le même squelette que l'algorigramme d'un programme&nbsp;: étapes, décision, boucle.</p></div></details>
-<h4 aria-level="3" style="margin-top:14px">1b — Ton protocole (CRCN 1.3 Traiter des données)</h4>
-<p><b>Consigne&nbsp;:</b> complète le protocole (étapes + résultat attendu). Cette table <b>est</b> la représentation du raisonnement de validation.</p>
+<h4 aria-level="3" class="c8-sous-activite" style="margin-top:14px">1b — Rédige ton protocole en quatre lignes (CRCN 1.3)</h4>
+<p><b>Consigne&nbsp;:</b> complète les quatre lignes de ton protocole : une action et un résultat attendu pour chacune (huit cases au total). Ce tableau traduit le raisonnement de validation de la partie 1a.</p>
 <table class="refs"><tr><th>#</th><th>Action</th><th>Résultat attendu</th></tr>
 <tr><td>1</td><td><input id="a1p1a" placeholder="Fixer le support…" aria-label="Protocole, étape 1 — action"></td><td><input id="a1p1b" placeholder="Reste stable" aria-label="Protocole, étape 1 — résultat attendu"></td></tr>
 <tr><td>2</td><td><input id="a1p2a" placeholder="Simuler pluie…" aria-label="Protocole, étape 2 — action"></td><td><input id="a1p2b" placeholder="Aucune infiltration" aria-label="Protocole, étape 2 — résultat attendu"></td></tr>
