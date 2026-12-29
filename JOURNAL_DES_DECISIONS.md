@@ -49762,3 +49762,8 @@ En complément du support Chengdu (#1885), six séquences du thème 1:
 
 Rapports et preuves locaux annexés. Scripts, films, voix, réponses et données préservés sauf changements ciblés des vérificateurs ; pas de synthèse ni de ressource commune modifiée. Les contrôles Node et rendus Inkscape ne constituent pas des tests matériels en salle. Garde GitHub et navigation publiée à vérifier.
 - 3e C2.1 Pékin et 5e C3.1 Shanghai : trois supports vectoriels rendus portables par attributs de présentation explicites ; exports Inkscape avant/après, aucune donnée ou géométrie modifiée, originaux conservés. Comparatifs réalisés. Shanghai reste une seule séquence dans le bilan.
+
+
+### 2026-12-29 — Thème 1, neuvième séquence : découvrir les vrais freins
+
+5e C1.2 : complément documentaire à la suite des films 3D et avant manipulation. Trois photographies réelles et créditées (V-brake, frein à disque hydraulique Shimano, frein à tambour ouvert) avec légendes précisant ce qui est visible et ce qui ne l'est pas, panneau replié, agrandissement existant. Sources et licences propres à chaque photographie vérifiées et documentées. Ancrage Xiamen et transfert Sainte-Luce inchangés. Les anciens rendus, les 26 scripts, les 6 vidéos, les 309 identifiants, les activités, voix et QCM sont préservés. Les trois JPEG ont été décodés et inspectés, comparatif avant/après disponible. Contrôle navigateur après déploiement, sans affirmation de manipulation réelle.
