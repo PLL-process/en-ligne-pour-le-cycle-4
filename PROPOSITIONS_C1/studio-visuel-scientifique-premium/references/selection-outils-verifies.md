@@ -1,0 +1,10 @@
+# Sélection de techniques/outils — proposition pour C2 Claude (29/12/2026)
+
+Documentation officielle consultée. Ce sont des options à éprouver, non une liste installée. Priorité aux logiciels déjà présents ; employer un nouveau logiciel uniquement s'il améliore un besoin réel. Tester une mire isolée et contrôler licence, provenance, poids et compatibilité hors ligne.
+
+- Krita : moteurs de pinceaux et masques, [concepts](https://docs.krita.org/en/user_manual/getting_started/basic_concepts.html), [masked brush](https://docs.krita.org/en/reference_manual/brushes/brush_settings/masked_brush.html), [gestion des bundles](https://docs.krita.org/en/reference_manual/resource_management.html). Encrage, texture, masque et retouche localisée : sélectionner uniquement les brushes compatibles, vérifiées et licenciées, pas de kit de provenance obscure.
+- GIMP/GEGL : [filtres non destructifs](https://docs.gimp.org/3.0/en/gimp-filters-common.html) et [opérations GEGL](https://docs.gimp.org/3.0/fr/gimp-tool-gegl.html). Ajustements modulables, courbes, balance, opacité, masques ; séparation du master et export.
+- Blender : [gestion colorimétrique AgX et vues](https://docs.blender.org/manual/en/5.1/render/color_management/displays_views.html), [passes de rendu et compositing](https://docs.blender.org/manual/en/latest/render/layers/passes.html). Variations d'exposition et PBR, passes normales/profondeur/lumière, denoising contrôlé, vérifier les couleurs des conventions scientifiques.
+- FFmpeg : [catalogue officiel des filtres](https://ffmpeg.org/ffmpeg-filters.html), [ffprobe](https://ffmpeg.org/ffprobe-all.html) ; vérification LUT et décodage, waveform/vectorscope lorsque disponibles. Ne pas altérer une courbe ou une capture technique pour obtenir une jolie colorimétrie.
+
+Pour notre workflow : première priorité si besoin réel = palette de brushes et filtres natifs de Krita/GIMP ; Blender pour 3D, FFmpeg/Shotcut pour montage et contrôle. ArtCraft demeure pilote à tester comparativement, non substitut garanti. Aucune installation ni activation supplémentaire réalisée dans ce lot. Harmoniser C2/C3 avant mise à disposition dans l'IA hors ligne.
