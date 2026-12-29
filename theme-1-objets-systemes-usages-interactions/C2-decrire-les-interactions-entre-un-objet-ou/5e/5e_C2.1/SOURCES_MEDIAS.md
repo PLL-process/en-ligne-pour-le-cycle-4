@@ -99,3 +99,9 @@ Dessins originaux, écrits en code dans la page (aucun fichier image), par l'éc
 |---|---|---|
 | « La pluie sur deux têtes de borne » (dans la page) | Deux têtes de borne sous une averse, le lecteur en coupe ; l'eau reste et entre, ou glisse et tombe. | SVG original, engendré par `_generation/anim_pluie/dessiner.py`. Aucun média extérieur. |
 | « Angle vif ou angle arrondi ? » (dans la page) | La borne coupée et vue de dessus, un bras qui touche le coin ; la zone de contact est calculée par la géométrie (un sommet, ou l'arc commun aux deux cercles). | SVG original, engendré par `_generation/anim_angle/dessiner.py`. Aucun média extérieur. |
+
+## Modernisation de la situation Shenzhen — 29 décembre 2026
+
+- `Images/situation_shenzhen_velos_bd.webp` : illustration originale de style BD contemporaine réaliste, générée par IA pour le dépôt ; scène fictive, matériel conservé selon la version antérieure, référence documentaire au pavage et à la végétation de Shenzhen ; aucune donnée réelle de station déduite.
+- Référence consultée et inspectée : [Shenzhen Public Bicycles near Xili Lake Station](https://commons.wikimedia.org/wiki/File:Shenzhen_Public_Bicycles_near_Xili_Lake_Station.jpg), そらみみ, 14 septembre 2017, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Illustration originale sous CC BY-SA 4.0 par précaution ; aucun logo ni photographie intégrée à l'identique.
+- Ancien visuel `Images/synthese_borne_velos_hangzhou.png` conservé, accessible depuis l'accordéon de comparaison.

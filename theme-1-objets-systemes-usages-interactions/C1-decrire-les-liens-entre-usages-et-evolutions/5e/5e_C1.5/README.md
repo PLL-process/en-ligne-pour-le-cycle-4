@@ -6,8 +6,8 @@
 
 ## Deux codes, une situation
 
-Le club robotique publie la photo du jardin connecté sur le compte du collège : six élèves, un
-compte, un mot de passe écrit au tableau. De cette seule publication sortent les deux codes.
+Dans un collège fictif de Xiamen, le club robotique prépare une publication pour un collège français partenaire : six élèves, un
+compte, un mot de passe écrit au tableau. Le dossier fictif conserve le cadre français/UE (et le 3018 français), non le droit chinois. De cette seule publication sortent les deux codes.
 
 | Code | Intitulé du programme 2024 |
 |---|---|

@@ -42,10 +42,12 @@ remplacé, un réglage justifié), pas une définition récitée.
 L'élève y répond une première fois à l'ouverture (version libre ou version étayée, même niveau attendu), puis au bilan,
 et compare ses deux réponses.
 
+> Repère géographique : enquête fictive à Shanghai. Les exemples du collège français, le RGPD, le 3018 et le film Fort-de-France sont des transferts en contexte France/UE, sans assimilation au droit chinois. Les activités et contenus évalués restent inchangés.
+
 ## Le déroulé
 
 L'ouverture tient sur le premier écran : les trois lignes « Avant de commencer », le billet d'entrée (trois questions de
-5e, sans note), la mise en situation générale (un compte piraté parce que le mot de passe était trop simple) et la
+5e, sans note), la mise en situation générale (une alerte de connexion inhabituelle à Shanghai, à vérifier avant de conclure) et la
 problématique.
 
 | Séance | Titre | Activités | Production évaluée |
