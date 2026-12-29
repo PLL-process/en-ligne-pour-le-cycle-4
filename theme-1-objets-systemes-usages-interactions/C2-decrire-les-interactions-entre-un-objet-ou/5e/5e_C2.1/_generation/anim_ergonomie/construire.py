@@ -85,6 +85,7 @@ def bloc():
     .erg .erg-note{{font-size:.9em;color:#9bbefc}}
   </style>
   <p class="erg-consigne">Déplace l'écran. Trouve une hauteur où les trois personnes lisent bien.</p>
+  <p>Teste plusieurs hauteurs. Si tu penses qu’aucune ne convient à tous les profils, vérifie aussi cette hypothèse.</p>
   <svg viewBox="0 0 400 330" role="img" aria-label="Une règle graduée de 0 à 1,8 mètre, un écran réglable à gauche et trois personnes : un adulte, un enfant et une personne en fauteuil. À côté de chaque personne, une zone verte pointillée montre sa hauteur de lecture confortable. Une ligne jaune pointillée part de l'écran vers les personnes.">
       {svg()}
   </svg>
@@ -95,6 +96,8 @@ def bloc():
   </div>
   <div class="erg-boutons" role="group" aria-label="Aller directement à la hauteur d'une personne">{boutons}</div>
   <p class="erg-bilan" id="erg-bilan" role="status"></p>
+  <button type="button" class="erg-bt" id="erg-verifier" aria-controls="erg-conclusion" aria-expanded="false">Vérifier mon hypothèse</button>
+  <p class="erg-bilan" id="erg-conclusion" role="status" hidden></p>
   <p class="erg-note">Valeurs <b>inventées</b> pour cet essai&nbsp;: ce ne sont pas des normes.</p>
   <script>
   (function(){{
@@ -102,24 +105,46 @@ def bloc():
         ec=document.getElementById("erg-ecran"), ni=document.getElementById("erg-niveau"), bil=document.getElementById("erg-bilan"),
         SOL={SOL}, ECH={ECH};
     function m(h){{return h.toFixed(2).replace(".",",")+" m";}}
+    function convient(h,p){{return h>=p.b-0.001 && h<=p.h+0.001;}}
+    function bilanCommun(){{
+      var min=Math.max.apply(null,P.map(function(p){{return p.b;}}));
+      var max=Math.min.apply(null,P.map(function(p){{return p.h;}}));
+      var debut=Number(cur.min), fin=Number(cur.max), pas=Number(cur.step), maximum=0, commun=[];
+      for(var cm=debut;cm<=fin;cm+=pas){{
+        var n=P.filter(function(p){{return convient(cm/100,p);}}).length;
+        maximum=Math.max(maximum,n);
+        if(n===P.length) commun.push(cm/100);
+      }}
+      if(commun.length) return "Dans cet essai, une hauteur commune existe : de "+m(commun[0])+" à "+m(commun[commun.length-1])+", aux pas du curseur.";
+      if(min>max) return "Aucune hauteur fixe commune dans cet essai. La plus haute des limites basses est "+m(min)+" ; la plus basse des limites hautes est "+m(max)+". Les zones ne se recouvrent pas. Le meilleur compromis convient à "+maximum+" personnes sur "+P.length+". Il faudrait envisager un écran réglable.";
+      return "Les plages se recouvrent, mais aucun pas de ce curseur ne tombe dans la zone commune. Un réglage plus fin serait nécessaire.";
+    }}
     function maj(){{
       var h=cur.value/100, y=SOL-h*ECH, bien=0, mots=[];
       sor.textContent=m(h); ec.setAttribute("y",(y-18).toFixed(1)); ni.setAttribute("y1",y.toFixed(1)); ni.setAttribute("y2",y.toFixed(1));
       P.forEach(function(p){{
-        var v=h<p.b-0.001?"✘ trop bas":(h>p.h+0.001?"✘ trop haut":"✔ bien");
+        var v=convient(h,p)?"✔ bien":(h<p.b?"✘ trop bas":"✘ trop haut");
         if(v.charAt(0)==="✔") bien++;
         document.getElementById("erg-v-"+p.c).textContent=v;
         document.getElementById("erg-zone-"+p.c).style.strokeDasharray=v.charAt(0)==="✔"?"none":"5 3";
         mots.push(p.n+" "+(v.charAt(0)==="✔"?"lit bien":v.slice(2)));
       }});
-      bil.textContent="À "+m(h)+" : "+bien+" personne"+(bien>1?"s":"")+" sur 3 lisent bien"+(bien===3?" — les trois !":"")+" — "+mots.join(", ")+".";
+      bil.textContent="À "+m(h)+" : personnes lisant bien : "+bien+" sur "+P.length+" — "+mots.join(", ")+".";
     }}
     cur.addEventListener("input",maj);
-    Array.prototype.forEach.call(document.querySelectorAll("#ergonomie-ecran .erg-bt"),function(b){{
+    Array.prototype.forEach.call(document.querySelectorAll("#ergonomie-ecran .erg-bt[data-pour]"),function(b){{
       b.addEventListener("click",function(){{
         var p=P.filter(function(q){{return q.c===b.getAttribute("data-pour");}})[0];
         cur.value=Math.round((p.b+p.h)/2*100/5)*5; maj();
       }});
+    }});
+    var hypothese=document.getElementById("erg-verifier"), conclusion=document.getElementById("erg-conclusion");
+    hypothese.addEventListener("click",function(){{
+      var ouvrir=conclusion.hidden;
+      conclusion.hidden=!ouvrir;
+      hypothese.setAttribute("aria-expanded",String(ouvrir));
+      if(ouvrir) conclusion.textContent=bilanCommun();
+      hypothese.textContent=ouvrir?"Masquer la vérification":"Vérifier mon hypothèse";
     }});
     maj();
   }})();
@@ -133,7 +158,12 @@ def main():
     i, j = t.find(DEBUT), t.find(FIN)
     if i < 0 or j < 0:
         sys.exit("repères du widget absents de la page : à poser à la main une fois")
-    neuf = t[:i] + bloc() + t[j + len(FIN):]
+    ancien_bloc = t[i:j + len(FIN)]
+    nouveau_bloc = bloc()
+    voix = re.search(r'(<p class="erg-consigne">)(<button\b[^>]*class="voix-consigne"[^>]*>.*?</button>)', ancien_bloc, re.S)
+    if voix:
+        nouveau_bloc = nouveau_bloc.replace(voix.group(1), voix.group(1) + voix.group(2), 1)
+    neuf = t[:i] + nouveau_bloc + t[j + len(FIN):]
     if "--verifier" in sys.argv:
         print("✔ bloc à jour" if neuf == t else "✘ bloc périmé : relancer construire.py")
         sys.exit(0 if neuf == t else 1)

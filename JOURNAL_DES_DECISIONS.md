@@ -49749,3 +49749,16 @@ Contrôles pré-intégration : 21 HTML, 334 blocs scripts strictement identiques
 ### 2026-12-29 — Thème 1 Chengdu P2 : les deux pesées sur le support papier
 
 À la demande de Pascal de poursuivre les séquences avant les synthèses, par thème et à qualité professionnelle constante, audit de 43 rasters secondaires. Le document de gravimétrie imprimable présentait seulement la filtration (air/filtre/pompe) : il ne montrait pas la balance ni la pesée avant/après, pourtant nécessaires pour comprendre la méthode hors écran. Ajout des deux photogrammes exacts du film 3D existant (8,30 s et 34,00 s, 100000 puis 100020 µg, exemple simulé, pas mesure réelle) ; ancien schéma conservé dans le montage, pas de chiffre inventé ni de réponse ajoutée. Original, film, VTT et générateur strictement inchangés. Nouveau JPEG 1440 × 1014, figure accessible, crédits, rapport. 28 scripts identiques, 21 contrôles syntaxiques Node réels, identifiants/valeurs intacts. Impression navigateur à vérifier après déploiement. Aucun autre thème ou voix touchés.
+
+### 2026-12-29 — Modernisation des séquences T1 (lot de 30, contrôle par thème)
+
+En complément du support Chengdu (#1885), six séquences du thème 1:  
+- 5e C2.1 Shenzhen : le défi de hauteur d'écran ne possède pas de solution commune (27 positions vérifiées). Vérification d'hypothèse accessible et conclusion à la demande ; générateur local conservé et synchronisé.
+- 4e Tsinghua : association des quatre activités, quantités, échelles et unités, question critique présente mais fond à relire ; 21 assertions.
+- 3e Shenzhen : cinq étapes distinctes du protocole et repères méthodologiques, aucun jugement de fond automatique ; 17 assertions.
+- 4e C3.1 Hangzhou : distinguer dépôt/relecture déclarée et contrôle des six choix, trois faux positifs de saisie répétée reproduits et éliminés ; migration et syntaxe vérifiées.
+- 3e C1.1 Tsinghua : distinguer les quatre QCM et la relecture déclarée des deux argumentaires ; aucune autocorrection arbitraire du texte.
+- 5e C3.2 Shanghai : nouveau diagramme vectoriel du cycle de vie, corrigé dimensionnellement (Wh/km × km = Wh), cinq étapes pertinentes et recyclage pouvant alimenter la fabrication ; trois données étudiées conservées, portée des affirmations nuancée. Original conservé ; deux sources institutionnelles dans les crédits.
+
+Rapports et preuves locaux annexés. Scripts, films, voix, réponses et données préservés sauf changements ciblés des vérificateurs ; pas de synthèse ni de ressource commune modifiée. Les contrôles Node et rendus Inkscape ne constituent pas des tests matériels en salle. Garde GitHub et navigation publiée à vérifier.
+- 3e C2.1 Pékin et 5e C3.1 Shanghai : trois supports vectoriels rendus portables par attributs de présentation explicites ; exports Inkscape avant/après, aucune donnée ou géométrie modifiée, originaux conservés. Comparatifs réalisés. Shanghai reste une seule séquence dans le bilan.
