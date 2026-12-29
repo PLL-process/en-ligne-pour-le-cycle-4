@@ -1983,15 +1983,19 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
   const badge2fa = document.getElementById('chk2fa');
   function setValidated(){
     badge2fa.classList.add('validated');
-    try { sessionStorage.setItem('cyber_v5_2fa_valid','1'); } catch (e) {}   // le temps de l'onglet : rien ne reste pour l'élève suivant (n°322)
+    try { sessionStorage.setItem('cyber_v5_2fa_valid','1'); sessionStorage.setItem('cyber_v5_2fa_selection','v'); } catch (e) {}   // le temps de l'onglet : rien ne reste pour l'élève suivant (n°322)
   }
   try { localStorage.removeItem('cyber_v5_2fa_valid'); } catch (e) {}   // l'ancien drapeau, laissé par une version précédente
-  try { if(sessionStorage.getItem('cyber_v5_2fa_valid')==='1'){ setValidated(); } } catch (e) {}
+  function retirerValidation(){badge2fa.classList.remove('validated');try{sessionStorage.removeItem('cyber_v5_2fa_valid');sessionStorage.removeItem('cyber_v5_2fa_selection')}catch(e){}}
+  const cases2fa=[...document.querySelectorAll('input[name="q2fa"]')];
+  let validePrecedent=false;try{validePrecedent=sessionStorage.getItem('cyber_v5_2fa_valid')==='1'&&sessionStorage.getItem('cyber_v5_2fa_selection')==='v'}catch(e){}
+  if(validePrecedent){cases2fa.forEach(b=>b.checked=b.value==='v');setValidated();res2fa.textContent='✔ Choix vérifié conservé dans cet onglet.'}else retirerValidation();
+  cases2fa.forEach(b=>b.addEventListener('change',()=>{retirerValidation();res2fa.textContent='Choix modifié : vérifie-le de nouveau.'}));
   chkBtn?.addEventListener('click',()=>{
     const boxes = [...document.querySelectorAll('input[name="q2fa"]')];
     const ok = boxes.find(b=>b.value==='v' && b.checked) && !boxes.find(b=>b.value!=='v' && b.checked);
     if(ok){ res2fa.textContent='🎉 Oui : deux preuves différentes.'; res2fa.className='badge'; setValidated(); }
-    else { res2fa.textContent='⚠️ Pas encore : relis « Comprendre la 2FA », puis réessaie.'; res2fa.className='badge'; }
+    else { retirerValidation(); const causes=[]; if(boxes.some(b=>b.value==='r'&&b.checked))causes.push('Revois ce que la seconde preuve ajoute à la première.'); if(boxes.some(b=>b.value==='r2'&&b.checked))causes.push('Revois à quels services ce mécanisme peut s’appliquer.'); if(!boxes.some(b=>b.checked))causes.push('Sélectionne d’abord une proposition.'); if(!causes.length)causes.push('Relis la distinction entre preuve et mot de passe.'); res2fa.textContent='⚠️ Pas encore : '+causes.join(' '); res2fa.className='badge'; }
   });
 </script>
 

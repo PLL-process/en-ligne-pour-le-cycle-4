@@ -50,3 +50,16 @@ de chaque étape a été relue en phonèmes (`voix.py --phonemes`) : « CO₂ »
 - Référence : **travelourplanet.com**, [Xintiandi, Shanghai, China (9734263917).jpg](https://commons.wikimedia.org/wiki/File:Xintiandi,_Shanghai,_China_(9734263917).jpg), prise le 19/08/2013, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Photographie et métadonnées consultées le 29/12/2026 ; inspiration architecturale (briques grises, pavage piétonnier, canopée arborée), pas de reproduction des personnes réelles. Reconstitution contemporaine plausible, pas un relevé actuel du quartier. Licence citée pour la photographie de référence.
 - Anciennes illustrations Canva et OpenAI conservées sans modification. La version Sainte-Luce du 27/12 reste accessible via le volet « Comparer avec l’ancienne illustration (facultatif) ». La synthèse élève reprend désormais la BD Shanghai.
 - Le cadre juridique France/UE (RGPD) est signalé dans la séquence et la synthèse, sans transposer les règles françaises au droit chinois. Les activités et les ressources documentaires de transfert France/Martinique (dont l'animation avec sa voix validée) sont conservées. QCM, corrections, barèmes et médias audio inchangés.
+
+
+## Boucle 11 — documents à lire, versions accessibles
+
+Les versions ci-dessous sont des adaptations vectorielles originales CC0 des documents déjà référencés, créées par la Sentinelle du Continuum le 29/12/2026. Aucune photographie ni capture réelle : contenus et sources des documents originaux conservés. Le générateur `_outils/document_qcm.py` continue de produire les SVG d’origine ; seules les références de lecture utilisent les variantes.
+
+| Variante | Original conservé | Amélioration |
+|---|---|---|
+| `Images/doc_emissions_appareil_premium_b11.svg` | `Images/doc_emissions_appareil.svg` | Échelle commune 0–100 % matérialisée par une barre à fond complet, valeur centrée et unité visible. |
+| `Images/doc_empreinte_numerique_france_premium_b11.svg` | `Images/doc_empreinte_numerique_france.svg` | Même échelle de 0 à 100 % pour les trois postes ; total national isolé avec son propre périmètre et unité. |
+| `Images/doc_jeu_gratuit_premium_b11.svg` | `Images/doc_jeu_gratuit.svg` | Véritable fiche de décision à quatre champs de même poids visuel : le tarif n’écrase plus les autres conditions. |
+| `Images/doc_publication_virale_premium_b11.svg` | `Images/doc_publication_virale.svg` | Message séparé des métadonnées en champs lisibles ; l’auteur, l’âge du compte et la source sont repérables sans signal de bonne réponse. |
+| `Images/doc_trois_phrases_premium_b11.svg` | `Images/doc_trois_phrases.svg` | Trois citations en cartes identiquement codées, retrait lisible et interligne renforcé, sans suggérer la bonne. |

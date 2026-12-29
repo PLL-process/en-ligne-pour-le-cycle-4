@@ -382,7 +382,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><details id="b11-doc-transcript" hidden style="margin:.55rem auto;max-width:42rem;text-align:left;border:1px solid #809caf;border-radius:8px;padding:.65rem;background:#edf5fa;color:#14364a"><summary style="min-height:44px;font-weight:700;cursor:pointer">Lire le document sous forme de texte</summary><p>Observe l’information fournie, l’origine ou le réglage actuel, puis distingue le constat de l’action à entreprendre. Ne saisis aucun mot de passe réel.</p><p id="b11-doc-text" style="white-space:normal;overflow-wrap:anywhere"></p><p><a id="b11-doc-orig" target="_blank" rel="noopener" style="color:#075985;text-decoration:underline">Comparer avec le document original (nouvel onglet)</a></p></details></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -440,7 +440,7 @@
 const QUESTIONS = [
 /* ═══ C1.5 ═══ */
 {c:"C1.5",n:"Ce qui rend un mot de passe solide",q:"Lequel de ces trois mots de passe est le plus difficile à deviner ?",
- img:{src:"Images/doc_trois_mots_de_passe.svg",alt:"Trois mots de passe proposés pour le compte d'une console de jeu. A : Kenzo2012, le prénom et l'année de naissance de son propriétaire, 9 caractères. B : Soleil!, 7 caractères. C : cocotier-Pluie-47-banane, 24 caractères."},
+ img:{src:"Images/doc_trois_mots_de_passe_premium_b11.svg",alt:"Trois mots de passe proposés pour le compte d'une console de jeu. A : Kenzo2012, le prénom et l'année de naissance de son propriétaire, 9 caractères. B : Soleil!, 7 caractères. C : cocotier-Pluie-47-banane, 24 caractères."},
  o:["Kenzo2012 : il mêle lettres et chiffres","cocotier-Pluie-47-banane : long et varié","Soleil! : il a un signe spécial","Kenzo2012 : il est facile à retenir"],r:1,
  expl:"Plus un mot de passe est long et varié, plus il faut d'essais pour le trouver. C est de loin le plus long des trois. Une vraie phrase de passe va plus loin : au moins sept mots sans lien entre eux. Un prénom et une année se devinent.",
  ex:"« cocotier-Pluie-47-banane » : 24 caractères, des minuscules, une majuscule, des chiffres, des tirets.",
@@ -462,7 +462,7 @@ const QUESTIONS = [
  d:["","Deux comptes, c'est deux fois la même serrure. Rien n'est ajouté.","Retaper le même secret ne prouve rien de plus : c'est toujours la même chose que tu sais.","Le navigateur ne prouve pas ton identité. Il ne fait qu'afficher la page."],
  ret:"Une chose que tu SAIS, plus une chose que tu AS. Le vol du premier ne suffit plus."},
 {c:"C1.5",n:"Reconnaître un hameçonnage",q:"Dans ce message, quel élément trahit le plus sûrement une tentative d'hameçonnage ?",
- img:{src:"Images/doc_message_colis.svg",alt:"Un SMS reçu un dimanche à 7 h 12, données simulées. Expéditeur : un numéro de portable inconnu. Texte : « Votre colis est bloqué. Réglez 1,99 € de frais de livraison avant ce soir : colis-suivi-livraison.top/payer »."},
+ img:{src:"Images/doc_message_colis_premium_b11.svg",alt:"Un SMS reçu un dimanche à 7 h 12, données simulées. Expéditeur : un numéro de portable inconnu. Texte : « Votre colis est bloqué. Réglez 1,99 € de frais de livraison avant ce soir : colis-suivi-livraison.top/payer »."},
  o:["le lien, qui mène à colis-suivi-livraison.top","l'envoi un dimanche, à 7 h 12","le petit montant demandé : 1,99 €","le vouvoiement du message"],r:0,
  expl:"Un escroc peut copier un texte, un logo, un ton. Il ne peut pas utiliser le nom de domaine d'un vrai transporteur : son lien mène ailleurs, ici vers une adresse en .top sans rapport avec un service connu. C'est l'adresse qu'on vérifie avant de cliquer.",
  ex:"Un vrai suivi de colis se consulte depuis le site officiel, tapé soi-même, jamais depuis le lien d'un SMS.",
@@ -506,7 +506,7 @@ const QUESTIONS = [
  d:["","C'est l'inverse de sa raison d'être.","Un gestionnaire ne partage rien : c'est même exactement ce qu'il empêche.","Il n'existe pas de mot de passe « trop long » pour un gestionnaire : c'est lui qui les tape."],
  ret:"Un mot de passe unique par site, et un seul à retenir : le maître, qui doit être le plus long."},
 {c:"C1.5",n:"Les permissions d'une application",q:"Une application de lampe de poche demande ces autorisations. De laquelle a-t-elle vraiment besoin ?",
- img:{src:"Images/doc_autorisations_lampe.svg",alt:"Les autorisations demandées par une application de lampe de poche, données simulées : appareil photo et flash ; contacts ; position précise ; micro."},
+ img:{src:"Images/doc_autorisations_lampe_premium_b11.svg",alt:"Les autorisations demandées par une application de lampe de poche, données simulées : appareil photo et flash ; contacts ; position précise ; micro."},
  o:["l'appareil photo, pour allumer le flash","les contacts, pour partager la lampe","la position, pour éclairer selon le lieu","le micro, pour s'allumer à la voix"],r:0,
  expl:"Une autorisation se justifie par la fonction de l'application. Une lampe a besoin du flash, qui dépend de l'appareil photo ; contacts, position et micro ne servent pas à éclairer. Les demander, c'est collecter des données.",
  ex:"On peut refuser une autorisation dans les réglages du téléphone : la lampe marche toujours.",
@@ -522,7 +522,7 @@ const QUESTIONS = [
  d:["Un cookie ne s'exécute pas. Ce n'est pas un programme, c'est un fichier de texte.","","Il ne contient pas de mot de passe : au mieux un identifiant de session, qui expire.","Il n'est pas joint à un message : il est déposé par le site pendant la navigation."],
  ret:"Un cookie est un fichier déposé pour te reconnaître. Ce n'est pas un programme."},
 {c:"C1.4",n:"Refuser les cookies non essentiels",q:"Sur ce bandeau, tu cliques sur « Tout refuser sauf les essentiels ». Que change ce choix ?",
- img:{src:"Images/doc_bandeau_cookies.svg",alt:"Le bandeau de cookies d'un site, données simulées. Cookies essentiels, pour le panier et la connexion : toujours actifs. Mesure d'audience : à choisir. Publicité personnalisée : à choisir. Trois boutons : Tout accepter, Tout refuser sauf les essentiels, Personnaliser."},
+ img:{src:"Images/doc_bandeau_cookies_premium_b11.svg",alt:"Le bandeau de cookies d'un site, données simulées. Cookies essentiels, pour le panier et la connexion : toujours actifs. Mesure d'audience : à choisir. Publicité personnalisée : à choisir. Trois boutons : Tout accepter, Tout refuser sauf les essentiels, Personnaliser."},
  o:["le site cesse de fonctionner","ton panier ne se garde plus","le site oublie que tu l'as visité","le suivi publicitaire est limité"],r:3,
  expl:"Refuser les cookies non essentiels, c'est refuser la mesure d'audience et la publicité personnalisée. Les essentiels, eux, restent : le panier, la connexion. Le site marche, et il te suit moins.",
  ex:"Même après le refus, tu restes connecté et ton panier est gardé.",
@@ -558,7 +558,7 @@ const QUESTIONS = [
  d:["Une adresse enregistrée est une donnée parmi d'autres, pas l'image d'ensemble.","Le pseudo n'en est qu'une partie. Les traces et ce que d'autres publient en font aussi partie.","Une carte d'identité est un document officiel. L'identité numérique n'a rien d'officiel.",""],
  ret:"L'identité numérique est une image construite — par toi, par les autres, et par tes traces."},
 {c:"C1.4",n:"La géolocalisation permanente",q:"Une application garde cet historique de positions. Que révèle-t-il ?",
- img:{src:"Images/doc_historique_positions.svg",alt:"L'historique de positions gardé par une application, données simulées. Lundi 7 h 40 : domicile. Lundi 7 h 58 : collège. Lundi 17 h 30 : stade. Mardi 7 h 41 : domicile. Mardi 7 h 57 : collège. Mercredi 14 h : stade."},
+ img:{src:"Images/doc_historique_positions_premium_b11.svg",alt:"L'historique de positions gardé par une application, données simulées. Lundi 7 h 40 : domicile. Lundi 7 h 58 : collège. Lundi 17 h 30 : stade. Mardi 7 h 41 : domicile. Mardi 7 h 57 : collège. Mercredi 14 h : stade."},
  o:["des lieux, mais pas les heures","rien de personnel : ce sont des lieux publics","tes trajets, tes horaires et donc tes habitudes","où tu étais lundi, pas les autres jours"],r:2,
  expl:"Une suite de lieux et d'heures dessine une vie : où tu dors, à quelle heure tu pars, où tu vas le mercredi. Ce sont des habitudes, donc des données personnelles, même si personne ne les lit en direct.",
  ex:"Deux jours suffisent pour savoir à quelle heure ta maison est vide.",
@@ -573,7 +573,7 @@ const QUESTIONS = [
  d:["La visibilité n'est pas une autorisation. Un livre en vitrine ne se prend pas non plus.","Modifier une œuvre ne fait pas disparaître les droits de son auteur — c'est même un droit supplémentaire qu'il faut demander.","","Retirer une signature aggrave le cas : c'est le droit de paternité de l'auteur qu'on efface."],
  ret:"Visible ne veut pas dire libre. On vérifie la licence, et on cite la source."},
 {c:"C1.4",n:"Les paramètres de confidentialité",q:"Le réglage est sur « Public ». Qui peut voir la photo que tu publies ?",
- img:{src:"Images/doc_reglage_confidentialite.svg",alt:"Le réglage « Qui peut voir tes publications ? » d'un compte, données simulées. Trois choix : Public, tout le monde, même sans compte ; Amis, les personnes que tu as acceptées ; Moi uniquement. Le choix coché est Public."},
+ img:{src:"Images/doc_reglage_confidentialite_premium_b11.svg",alt:"Le réglage « Qui peut voir tes publications ? » d'un compte, données simulées. Trois choix : Public, tout le monde, même sans compte ; Amis, les personnes que tu as acceptées ; Moi uniquement. Le choix coché est Public."},
  o:["tout le monde, même sans compte","tes amis acceptés","les élèves de ton collège","toi, tant que tu ne la partages pas"],r:0,
  expl:"Les paramètres de confidentialité décident qui voit ce que tu publies. « Public » : tout le monde, même sans compte, et même un moteur de recherche. Le réglage se vérifie avant de publier.",
  ex:"Passer en « Amis » limite la photo aux personnes que tu as acceptées.",
@@ -1686,5 +1686,5 @@ function render(){
  body.append(list);box.hidden=false
 }
 new MutationObserver(render).observe(native,{childList:true,subtree:true});render();
-})();</script></body>
+})();</script><script data-b11-transcript>(()=>{const box=document.getElementById('b11-doc-transcript'),img=document.getElementById('qImg'),num=document.getElementById('qNum'),figure=document.getElementById('qFigure');let key=null;function lire(){const src=img.getAttribute('src')||'',label=img.getAttribute('alt')||'',ok=/^Images\/doc_[\w-]+_premium_b11\.svg$/.test(src)&&!figure.hidden;if(!ok){box.hidden=true;box.open=false;key=null;return}const next=src+'|'+num.textContent;if(next!==key){box.open=false;key=next}box.hidden=false;document.getElementById('b11-doc-text').textContent=label;document.getElementById('b11-doc-orig').setAttribute('href',src.replace('_premium_b11.svg','.svg'))}const ob=new MutationObserver(lire);ob.observe(img,{attributes:true,attributeFilter:['src','alt']});ob.observe(num,{childList:true,subtree:true,characterData:true});ob.observe(figure,{attributes:true,attributeFilter:['hidden']});lire()})();</script></body>
 </html>

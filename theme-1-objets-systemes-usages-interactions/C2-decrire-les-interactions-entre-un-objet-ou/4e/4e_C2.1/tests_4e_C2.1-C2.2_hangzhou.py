@@ -129,7 +129,7 @@ with sync_playwright() as p:
                   "document.querySelector(`label[for=\"${e.id}\"]`)||e.getAttribute('aria-label'))"))
     # leurs noms plutôt que leur nombre : une figure ajoutée ne casse pas la suite, une figure perdue se nomme (24/12/2026)
     figs = pg.evaluate("[...document.querySelectorAll('.fig img')].map(i=>[decodeURIComponent(i.src).split('/').pop(), i.alt.length])")
-    voulues = {"du_verbatim_a_l_algorigramme.svg", "six_familles_d_exigences.svg", "corrige_temps_par_etape.svg", "doc_six_familles_questions.svg",
+    voulues = {"du_verbatim_a_l_algorigramme_b11.svg", "six_familles_d_exigences_b11.svg", "corrige_temps_par_etape.svg", "doc_six_familles_questions.svg",
                "quatre-formes-algorigramme.svg", "corrige_algorigramme_deverrouiller.svg"}
     t("chaque figure de la séquence est là, avec une alternative longue (n°1)",
       voulues <= {n for n, _ in figs} and all(a > 120 for _, a in figs), f"manque {sorted(voulues - {n for n, _ in figs})} · courtes {[n for n, a in figs if a <= 120]}")

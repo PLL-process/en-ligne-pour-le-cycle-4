@@ -77,3 +77,17 @@ Fable en session cloud (demande de Pascal), par `_outils/voix_consignes/generer.
 - `Images/situation_cyber_shanghai_bd.jpg`, JPEG 1536 × 1024, SHA256 `995ce0bb218577b9f014b3505206415659d8f58232e10f2c9c4840534723716b`. BD originale générée par IA ; trois cases, Shanghai nuit, collégien francophone fictif chez lui, alerte fictive 21 h 42, aucune donnée identifiable ni marque réelle. Référence documentaire : [Suicasmo, Lujiazui depuis le Bund, 3 mai 2025](https://commons.wikimedia.org/wiki/File:Lujiazui_from_the_Bund_in_night_20250503.jpg), CC0, original 5184 × 3456 SHA1 `e60821f80044f808c92c9b669df502eca7acc7e5`, effectivement téléchargé et examiné. Premier plan séparé du logement, pas photographie ni vue depuis site réel.
 - Lumière contrôlée : ciel nocturne et ville allumée, éclairage domestique chaud uniforme, notification fortement lisible ; l'heure a été retouchée de 16 h 42 à 21 h 42 pour la cohérence nocturne. Scène et indices ne prouvent pas une intrusion.
 - Repères : [CNIL, article 3 du RGPD](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre1) ; [Cybermalveillance.gouv.fr, piratage de compte](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/piratage-de-compte), [double authentification](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/double-authentification). Les exemples juridiques et institutionnels France/UE restent des transferts, animation/voix intactes. L'original de Martinique est conservé dans le volet facultatif.
+
+
+## Boucle 11 — documents à lire, versions accessibles
+
+Les versions ci-dessous sont des adaptations vectorielles originales CC0 des documents déjà référencés, créées par la Sentinelle du Continuum le 29/12/2026. Aucune photographie ni capture réelle : contenus et sources des documents originaux conservés. Le générateur `_outils/document_qcm.py` continue de produire les SVG d’origine ; seules les références de lecture utilisent les variantes.
+
+| Variante | Original conservé | Amélioration |
+|---|---|---|
+| `Images/doc_autorisations_lampe_premium_b11.svg` | `Images/doc_autorisations_lampe.svg` | Vraie liste d’autorisations de même poids, aucun choix précoché ; chaque donnée demandée est distincte. |
+| `Images/doc_bandeau_cookies_premium_b11.svg` | `Images/doc_bandeau_cookies.svg` | Séparation entre catégories et actions, boutons également visibles et non hiérarchisés ; aucun choix encouragé. |
+| `Images/doc_historique_positions_premium_b11.svg` | `Images/doc_historique_positions.svg` | Tableau alterné avec en-têtes foncés, trois colonnes stables et lignes hautes pour suivre jour, heure et lieu sans décalage. |
+| `Images/doc_message_colis_premium_b11.svg` | `Images/doc_message_colis.svg` | Métadonnées, corps du SMS et adresse séparés ; lien affiché en texte non cliquable, lecture aisée de l’intégralité. |
+| `Images/doc_reglage_confidentialite_premium_b11.svg` | `Images/doc_reglage_confidentialite.svg` | Boutons radio neutres, sélection actuelle conservée, légende de portée sur une ligne séparée ; aucune option évaluée par couleur. |
+| `Images/doc_trois_mots_de_passe_premium_b11.svg` | `Images/doc_trois_mots_de_passe.svg` | Chaque proposition possède une ligne distincte pour longueur, aucune échelle de sécurité ni couleur de justesse : on compare la donnée, pas la réponse. |

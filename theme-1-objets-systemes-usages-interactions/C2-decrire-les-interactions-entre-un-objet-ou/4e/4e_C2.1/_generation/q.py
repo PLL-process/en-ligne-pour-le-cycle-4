@@ -11,12 +11,12 @@ l'élève avait en tête.
 """
 
 IMG_TRAJET = {
-    "src": "Images/du_verbatim_a_l_algorigramme.svg",
+    "src": "Images/du_verbatim_a_l_algorigramme_b11.svg",
     # 21/11/2026 (n°345) : la description dit tout ce que montre la figure, pour répondre sans la voir
     "alt": "Quatre représentations d'une même expérience, de gauche à droite, reliées par des flèches. 1. Langage naturel, ce qu'on dit : « tu tires, ça résiste, et tu ne sais pas si c'est toi ou la borne » ; il donne le ressenti tel qu'il est vécu, mais rien n'est comparable. 2. Schéma, le parcours en étapes : arriver, identifier, choisir, déverrouiller, partir ; tout le monde parle du même endroit, mais on ne sait pas encore où le temps part. 3. Graphique, les durées mesurées en secondes, par étape ; ce qui coûte du temps devient comparable, mais il ne dit pas ce que la machine décide. 4. Algorithme, actions et tests : présenter la carte, si reconnue alors ouvrir l'ancrage, sinon recommencer ; les cas d'échec apparaissent, mais il ne dit rien du ressenti. En bas : on n'efface pas les étapes précédentes ; un ressenti n'est pas une mesure, et une mesure n'est pas un ressenti.",
 }
 IMG_EXIG = {
-    "src": "Images/six_familles_d_exigences.svg",
+    "src": "Images/six_familles_d_exigences_b11.svg",
     "alt": "Tableau des six familles d'exigences du programme — sécurité, incidences "
            "environnementales, formes et fonctions, ergonomie, qualité, fiabilité — avec la "
            "question que chacune pose et ce qu'elle donne sur la borne de Hangzhou.",

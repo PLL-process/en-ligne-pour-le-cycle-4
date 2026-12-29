@@ -110,3 +110,13 @@ Blender d'avant et ses deux images (`.png`) ont quitté le site ; ils restent da
 | `Images/situation_borne_hangzhou_bd.jpg` | Illustration originale de style BD réaliste contemporaine, 1 536 × 1 024, générée par IA (ChatGPT) ; adaptation visuelle d'une référence photographique de Hangzhou, personnages et borne ajoutés, décor recomposé | MNXANL, *201812 Hangzhou Public Bicycle Rack Station near Zhalongkou Station.jpg*, 21/12/2018, 30.287978° N, 120.186692° E ([source](https://commons.wikimedia.org/wiki/File:201812_Hangzhou_Public_Bicycle_Rack_Station_near_Zhalongkou_Station.jpg)) ; adaptation par Sentinelle du Continuum pour Pascal, 29/12/2026 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) pour cette adaptation ; attribution à la référence photographique figurant sous l'image | Déclencher l'enquête sur le délai de location sans montrer quelle étape ralentit le parcours. La scène est fictive, les délais de la séquence sont simulés ; ce visuel ne constitue pas un relevé de l'équipement réel. |
 
 Ancienne illustration Canva conservée, non modifiée, toujours accessible dans le volet comparatif et dans les synthèses. Aucune donnée, capture, question, correction, voix, film, prototype, ressource ou autre exercice n'a été changé.
+
+
+## Boucle 11 — lecture vectorielle et portabilité (29/12/2026)
+
+Versions dérivées CC0 1.0, Sentinelle du Continuum ; auteurs et documents d’origine conservés ci-dessus. Aucun dessin documentaire ou résultat de mesure ajouté.
+
+| Version | Original préservé | Gain et contrôle |
+|---|---|---|
+| `Images/du_verbatim_a_l_algorigramme_b11.svg` | `Images/du_verbatim_a_l_algorigramme.svg` | Styles des textes, flèches et couleurs incorporés en attributs explicites. Distinguer ce que montre chaque représentation et ce qu'elle ne dit pas, même hors navigateur. |
+| `Images/six_familles_d_exigences_b11.svg` | `Images/six_familles_d_exigences.svg` | En-têtes, familles, corps et traits des lignes inscrits directement dans les objets. Lire la famille, sa question et le cas de Hangzhou sans se tromper de ligne. |

@@ -382,7 +382,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><details id="b11-doc-transcript" hidden style="margin:.55rem auto;max-width:42rem;text-align:left;border:1px solid #809caf;border-radius:8px;padding:.65rem;background:#edf5fa;color:#14364a"><summary style="min-height:44px;font-weight:700;cursor:pointer">Lire le document sous forme de texte</summary><p>Repère l’identifiant ou le fichier, puis lis la ligne ou le chemin complet. Ne tire pas de résultat d’une seule colonne si la règle en demande deux.</p><p id="b11-doc-text" style="white-space:normal;overflow-wrap:anywhere"></p><p><a id="b11-doc-orig" target="_blank" rel="noopener" style="color:#075985;text-decoration:underline">Comparer avec le document original (nouvel onglet)</a></p></details></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -511,7 +511,7 @@ const QUESTIONS = [
  err:"Créer des dossiers vagues ou dépendants de la date du jour.",
  d:["« Divers » ne dit rien de ce qu'il contient. Au bout d'un mois, il faut ouvrir chaque fichier pour savoir.", "Le Bureau n'est pas un rangement : c'est l'endroit où l'on pose ce qu'on n'a pas rangé.", "Ces noms racontent l'histoire de celui qui a travaillé, pas le contenu. Et « final_vraiment » annonce déjà un « final_vraiment2 ».", ""],
  ret:"Une arborescence doit permettre à une autre personne de retrouver les fichiers.",
- img:{src:"Images/doc_trois_fichiers_velos.svg",alt:"Trois fichiers du projet vélos, données simulées. releves_velos.csv : reçu du service, jamais modifié. moyennes_velos.ods : un calcul du groupe. synthese_velos.pdf : le document à rendre."}},
+ img:{src:"Images/doc_trois_fichiers_velos_premium_b11.svg",alt:"Trois fichiers du projet vélos, données simulées. releves_velos.csv : reçu du service, jamais modifié. moyennes_velos.ods : un calcul du groupe. synthese_velos.pdf : le document à rendre."}},
 {c:"C1.4",
  n:"L'extension d'un fichier",
  q:"Dans le nom `2026-07-25_analyse_velos_v03.ods`, que signifie `.ods` ?",
@@ -543,7 +543,7 @@ const QUESTIONS = [
  d:["Deux copies, c'est une raison précise : la panne. Ce n'est pas la même chose que dix fichiers éparpillés.", "Un espace partagé SÉCURISÉ n'est pas un espace public : le partage y est réglé, pas ouvert.", "", "Deux copies mal nommées font deux problèmes au lieu d'un."],
  ret:"Sauvegarder ne signifie pas diffuser à tout le monde."},
 {c:"C1.4",n:"Ce qu'on archive",q:"Le groupe vient d'enregistrer la v03 de son analyse. D'après ce document, où ranger la v02, qu'elle remplace ?",
- img:{src:"Images/doc_dossier_projet_velos.svg",alt:"Le dossier du projet, Hangzhou_velos_groupe3, et ses quatre dossiers. 01_donnees_brutes contient donnees_velos_hangzhou_simulees.csv. 02_analyses contient 2026-07-18_analyse_velos_v02.ods et 2026-07-25_analyse_velos_v03.ods. 03_exports contient velos_prioritaires.pdf. 99_archive est vide."},
+ img:{src:"Images/doc_dossier_projet_velos_premium_b11.svg",alt:"Le dossier du projet, Hangzhou_velos_groupe3, et ses quatre dossiers. 01_donnees_brutes contient donnees_velos_hangzhou_simulees.csv. 02_analyses contient 2026-07-18_analyse_velos_v02.ods et 2026-07-25_analyse_velos_v03.ods. 03_exports contient velos_prioritaires.pdf. 99_archive est vide."},
  o:["dans 02_analyses, à côté de la v03","dans 99_archive","dans 01_donnees_brutes","dans 03_exports"],r:1,
  expl:"Une version remplacée ne se jette pas : on la garde à part, pour pouvoir revenir en arrière. Le dossier 99_archive est fait pour cela, et son numéro le range en dernier.",
  ex:"02_analyses ne garde que la v03, celle en cours ; la v02 part dans 99_archive.",
@@ -622,9 +622,9 @@ const QUESTIONS = [
  err:"Appliquer ET à la place de OU.",
  d:["La règle a DEUX conditions, et il suffit qu'une seule soit remplie. Ne lire qu'un critère, c'est appliquer la moitié de la règle.", "Rien ne manque : les incidents et l'autonomie sont dans le document. Compare chacun à la règle.", "Les deux à la fois, ce serait « ET ». Relis le mot qui relie les deux conditions de la règle.", ""],
  ret:"Avec OU, une seule condition vraie suffit.",
- img:{src:"Images/doc_regle_priorite_v112.svg",alt:"Deux fiches, données simulées. La règle du service : un vélo est prioritaire si ses incidents valent 3 ou plus, OU si son autonomie est inférieure à 35 %. Vélo V-112 : incidents 2, autonomie 28 %."}},
+ img:{src:"Images/doc_regle_priorite_v112_premium_b11.svg",alt:"Deux fiches, données simulées. La règle du service : un vélo est prioritaire si ses incidents valent 3 ou plus, OU si son autonomie est inférieure à 35 %. Vélo V-112 : incidents 2, autonomie 28 %."}},
 {c:"C1.4",n:"Le sens d'un tri décroissant",q:"On trie ce tableau par incidents, en ordre décroissant. Quel vélo arrive en tête ?",
- img:{src:"Images/doc_tri_incidents_velos.svg",alt:"Tableau de cinq vélos, données simulées. V-101 : 0 incident, autonomie 82 %. V-112 : 2 incidents, 28 %. V-108 : 3 incidents, 52 %. V-104 : 4 incidents, 47 %. V-106 : 2 incidents, 63 %."},
+ img:{src:"Images/doc_tri_incidents_velos_premium_b11.svg",alt:"Tableau de cinq vélos, données simulées. V-101 : 0 incident, autonomie 82 %. V-112 : 2 incidents, 28 %. V-108 : 3 incidents, 52 %. V-104 : 4 incidents, 47 %. V-106 : 2 incidents, 63 %."},
  o:["le vélo V-101","le vélo V-112","le vélo V-104","le vélo V-108"],r:2,
  expl:"Un tri décroissant range du plus grand au plus petit. Dans la colonne des incidents, le plus grand nombre est 4 : V-104 passe en tête, et chaque ligne entière se déplace avec lui.",
  ex:"Après le tri : V-104 (4), V-108 (3), V-112 et V-106 (2), V-101 (0).",
@@ -1711,5 +1711,5 @@ function render(){
  body.append(list);box.hidden=false
 }
 new MutationObserver(render).observe(native,{childList:true,subtree:true});render();
-})();</script></body>
+})();</script><script data-b11-transcript>(()=>{const box=document.getElementById('b11-doc-transcript'),img=document.getElementById('qImg'),num=document.getElementById('qNum'),figure=document.getElementById('qFigure');let key=null;function lire(){const src=img.getAttribute('src')||'',label=img.getAttribute('alt')||'',ok=/^Images\/doc_[\w-]+_premium_b11\.svg$/.test(src)&&!figure.hidden;if(!ok){box.hidden=true;box.open=false;key=null;return}const next=src+'|'+num.textContent;if(next!==key){box.open=false;key=next}box.hidden=false;document.getElementById('b11-doc-text').textContent=label;document.getElementById('b11-doc-orig').setAttribute('href',src.replace('_premium_b11.svg','.svg'))}const ob=new MutationObserver(lire);ob.observe(img,{attributes:true,attributeFilter:['src','alt']});ob.observe(num,{childList:true,subtree:true,characterData:true});ob.observe(figure,{attributes:true,attributeFilter:['hidden']});lire()})();</script></body>
 </html>

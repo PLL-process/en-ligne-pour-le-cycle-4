@@ -225,3 +225,13 @@ Blender d'avant et ses deux images (`.png`) ont quitté le site ; ils restent da
 
 - Images/trois_solutions_shanghai_portable.svg : copie de compatibilité inter-moteurs de Images/trois_solutions_shanghai.svg. Attributs explicites de couleur et taille des textes et, le cas échéant, rayon SVG2 ; intitulés, valeurs, coordonnées et ordre des objets inchangés. Ancien SVG conservé, licence et crédits originaux inchangés. Exports Inkscape vérifiés avant/après.
 - Images/protocole_freinage_portable.svg : copie de compatibilité inter-moteurs de Images/protocole_freinage.svg. Attributs explicites de couleur et taille des textes et, le cas échéant, rayon SVG2 ; intitulés, valeurs, coordonnées et ordre des objets inchangés. Ancien SVG conservé, licence et crédits originaux inchangés. Exports Inkscape vérifiés avant/après.
+
+
+## Boucle 11 — lecture vectorielle et portabilité (29/12/2026)
+
+Versions dérivées CC0 1.0, Sentinelle du Continuum ; auteurs et documents d’origine conservés ci-dessus. Aucun dessin documentaire ou résultat de mesure ajouté.
+
+| Version | Original préservé | Gain et contrôle |
+|---|---|---|
+| `Images/protocole_freinage_portable_b11.svg` | `Images/protocole_freinage_portable.svg` | Cote à deux extrémités, lignes d’attache et conditions présentées séparément. Identifier une distance de freinage et les variables contrôlées sans fournir de résultat. |
+| `Images/trois_solutions_shanghai_portable_b11.svg` | `Images/trois_solutions_shanghai_portable.svg` | Matrice avec une rangée par caractéristique, valeurs et unités homogènes, sans couleur de classement. Comparer les mêmes grandeurs entre les trois véhicules sans révéler un choix. |

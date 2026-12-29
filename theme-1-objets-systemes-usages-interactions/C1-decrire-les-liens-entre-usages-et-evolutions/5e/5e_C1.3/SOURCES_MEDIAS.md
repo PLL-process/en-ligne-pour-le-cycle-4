@@ -83,3 +83,15 @@ Pascal a validé le comparatif avant/après à 20 h 21 (Martinique). L'ancienne 
 Références documentaires effectivement consultées et examinées, non reproduites :
 - Payton Chung, 21 janvier 2011, [station de vélos partagés près du lac de l'Ouest](https://commons.wikimedia.org/wiki/File:Hangzhou_bike_sharing_station.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), SHA256 bb2ad82124069a0f701d5d2cc0136cc6fe9cef3e22c36d6c735e916e45d0f867 (référence historique des vélos rouges à panier).
 - Benteds, juin 2026, [abords de la station Wujiang Road](https://commons.wikimedia.org/wiki/File:Elevator_exit_of_Wujiang_Road_Station_and_a_Hangzhou_Public_Bicycle_rental_under_maintenance,_202606.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), SHA256 66aaf2d0513e10cff844e198bd2eb9ec7b140dced668c9029067fdbb6e35ee60 (végétation et architecture environnante uniquement, pas copie de l'image ni de son cadrage). Aucun lieu scolaire réel ni élève identifiable représenté.
+
+
+## Boucle 11 — documents à lire, versions accessibles
+
+Les versions ci-dessous sont des adaptations vectorielles originales CC0 des documents déjà référencés, créées par la Sentinelle du Continuum le 29/12/2026. Aucune photographie ni capture réelle : contenus et sources des documents originaux conservés. Le générateur `_outils/document_qcm.py` continue de produire les SVG d’origine ; seules les références de lecture utilisent les variantes.
+
+| Variante | Original conservé | Amélioration |
+|---|---|---|
+| `Images/doc_dossier_projet_velos_premium_b11.svg` | `Images/doc_dossier_projet_velos.svg` | Arborescence à retrait constant et liens graphiques parent/enfant ; fichiers et dates conservés sans couper un nom. |
+| `Images/doc_regle_priorite_v112_premium_b11.svg` | `Images/doc_regle_priorite_v112.svg` | Règle séparée graphiquement des observations ; OU reste typographiquement lisible, aucun critère n’est mis en vert. |
+| `Images/doc_tri_incidents_velos_premium_b11.svg` | `Images/doc_tri_incidents_velos.svg` | Tableau aligné, rangées alternées et colonnes distinctes ; ordre de départ volontairement inchangé pour laisser faire le tri. |
+| `Images/doc_trois_fichiers_velos_premium_b11.svg` | `Images/doc_trois_fichiers_velos.svg` | Nom complet en première ligne et description d’usage en deuxième avec séparation stable, sans imposer de dossier. |
