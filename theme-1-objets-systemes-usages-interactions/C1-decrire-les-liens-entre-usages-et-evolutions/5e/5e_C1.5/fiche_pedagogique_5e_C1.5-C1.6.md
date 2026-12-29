@@ -9,6 +9,8 @@
 | **Socle** | D2 · D3 |
 | **Matériel** | aucun — la page fonctionne hors ligne, sans compte et sans connexion |
 
+> **29/12/2026 — T1 :** scénario d’échange fictif Xiamen–France. Les élèves observent un brouillon destiné au compte du collège français partenaire ; données, droits, QCM et 3018 relèvent du cadre français/UE. Ne pas extrapoler au droit chinois. Les activités et la variante en classe restent inchangées.
+
 ## Problématique
 
 > Une publication ne dit pas seulement ce qu'on a voulu écrire. Que révèle-t-elle en plus, et qui en devient responsable ?

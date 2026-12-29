@@ -49686,3 +49686,20 @@ passage : `tests_3e_C8.2_sequence.mjs` (49/50, déjà sur `main`) cherchait enco
 - Récit et synthèses/fiche alignés sur Xiamen ; QCM conserve questions/réponses et données historiques comme transfert explicite Sainte-Luce ; CRCN Shenzhen → Sainte-Luce inchangé. URL, sauvegardes, fichiers de mesures, films, voix, captures et méthodes précédentes préservés.
 - 25/26 scripts séquence strictement identiques ; seul titre du papier facultatif ajusté. Scripts QCM/synthèses identiques, 29 contrôles syntaxe Node réussis. Rapport et sources, garde/Pages/Chrome à contrôler.
 
+
+
+### 2026-12-29 — Thème 1 : dix situations déclenchantes modernisées en BD documentaire
+
+Demande Pascal : traiter dix modernisations sans arrêt, style BD originale ultra premium si pertinent, luminosité professionnelle. Respect de l’ancrage Chine du thème 1, décors documentés et crédits, illustrations créées distinctes des observations réelles. Les anciens médias restent accessibles ; les films, voix choisies, TP, questions, scripts et barèmes ne sont pas modifiés.
+
+- 4e C1.4 Shanghai : alerte de connexion chez soi à 21 h 42, pas une preuve d’intrusion ; contraste de lumière nocturne cohérent. Distinguer les conseils universels et le cadre juridique France/UE.
+- 5e C1.5 Xiamen : décision éditoriale du club, extérieur documenté à Jimei et cadre France/UE explicite.
+- 3e C1.5 Shanghai : photo publiée, deux lieux et moments distincts ; droit français/UE signalé.
+- 4e et 3e C1.1 Tsinghua Pékin : cadre scolaire fictif documenté, photographies réelles de terrain en France/États-Unis conservées comme documents comparatifs distincts.
+- 3e C2.1 Pékin : borne et station documentées ; panne à diagnostiquer sans révéler la réponse.
+- 5e C2.1 Shenzhen : station et vélos cohérents avec la documentation locale ; pluie et reflets maîtrisés.
+- 4e C2.1 Hangzhou : borne et abri documentés, usagers et attente sans indice causal.
+- 5e C1.1 Chengdu : cour et capteur crédibles ; ni le ciel ni une photographie ne constituent une mesure.
+- 3e C3.1 Shenzhen : local serveurs fictif, 41 °C lisible, élèves côté couloir ; aucune manipulation électrique ni solution dévoilée.
+
+Contrôles pré-intégration : inspection visuelle des dix compositions (anatomie, lumière, géographie, cohérence du matériel, absence d’indice-réponse), comparaison des scripts/identifiants/contrôles et vérifications syntaxiques JavaScript selon les rapports locaux ; conservation des anciens médias. Vérification du déploiement et du navigateur à réaliser après la fusion ; ne pas assimiler ces tests locaux aux résultats de la CI ni à un essai en classe.

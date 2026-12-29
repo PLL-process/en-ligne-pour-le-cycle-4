@@ -1,0 +1,7 @@
+# 4e C1.4 — Cybersécurité, enquête BD à Shanghai
+
+Mandat de Pascal : thème 1 en Chine, BD réaliste premium et luminosité professionnelle. Avant : illustration martiniquaise. Après : trois cases, Shanghai nuit d'après photographie CC0 de Suicasmo (3 mai 2025, original téléchargé SHA1 conforme), collégien francophone chez lui, alerte fictive. Pas de preuve de piratage ou de mécanisme révélé. Le cadrage du Bund est séparé du logement, intérieur fictif ; lampe chaude et ciel sombre/ville allumée, statut du téléphone retouché à 21 h 42, texte lisible, anatomie et source lumineuse contrôlées à l'œil. Ancienne image dans volet facultatif. Aucune capture réelle ni donnée personnelle.
+
+Scénarios adaptés (services génériques en Chine, téléphone à domicile), hypothèses séparées des faits ; Python décrit comme langage possible, non preuve qu'une application spécifique l'utilise. Repères du droit France/UE explicites, notamment RGPD art. 3, 3018 et film Fort-de-France ; aucune prétention sur droit chinois. Sources CNIL/Cybermalveillance dans SOURCES_MEDIAS. Le fond des exercices, questions, données, résultats, films et voix reste intact.
+
+Contrôles : 25 scripts de séquence intégralement identiques, attributs ID/name/value/data-check/data-voix identiques ; QCM et synthèses scripts exacts, 32 blocs JS validés par Node. Déploiement puis Chrome à vérifier ; pas d'essai matériel, ni hors-ligne ni mobile déclaré.

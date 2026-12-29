@@ -53,3 +53,11 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 ## 27/12/2026 — Illustration de la situation déclenchante (Sentinelle)
 
 `Images/situation_compte_club_premium.png` : illustration originale générée par IA (OpenAI), 1536 × 1024. Trois collégiens fictifs martiniquais s'interrogent devant une tablette pédagogique présentant le brouillon d'une publication (jardin connecté, figurant fictif, tournesol). Aucun élève, compte, mot de passe, donnée privée, établissement ou interface réelle. Aucun téléphone personnel ni réponse soufflée. Droits : image originale créée pour ce dépôt, aucun asset tiers repris. Pascal valide explicitement le résultat le 27 décembre 2026 à 16 h 26. SHA256 : `1ed63381da0487f30fec3449ac06efdc23656481b99a73202d11b2541886abeb`. L'original Canva reste conservé, y compris son usage dans la synthèse élève ; seules figure d'ouverture, alt et provenance de la séquence changent.
+
+
+## 29/12/2026 — BD Xiamen (Sentinelle du Continuum)
+
+- `Images/situation_compte_club_xiamen_bd.jpg` : BD originale IA (ChatGPT), JPEG 1536 × 1024, SHA256 `26220b4d80bee0cc4828aba82e56deffc53716fd8a7d95d7365c20927076a11e`. Collège fictif, personnages fictifs et interface fictive, aucune donnée privée réelle, aucune identité d’élève réelle, ni réponse donnée.
+- Décor régional documenté par [Han Zheng, Xiamen Jimei Middle School, 27 janvier 2023](https://commons.wikimedia.org/wiki/File:Xiamen_Jimei_Middle_School_(53048320438).jpg), CC BY-SA 2.0, fichier original SHA1 `1017513011aa7b8226fc95a543604384c5f1e90e`. Photo examinée ; seuls matériaux/volumes/architecture régionale inspirent la composition, aucun relevé d’intérieur.
+- Droit à l’image : [CNIL](https://www.cnil.fr/fr/partage-de-photos-et-videos-de-votre-enfant-sur-les-reseaux-sociaux-quels-sont-les-risques), cadre français. [Éduscol : 3018](https://eduscol.education.gouv.fr/5028/lutter-contre-le-harcelement-entre-eleves), service national français.
+- Les deux illustrations antérieures sont conservées ; la première reste en synthèse élève, la seconde en comparaison facultative. Exercices, scripts, questions, évaluations et voix inchangés.
