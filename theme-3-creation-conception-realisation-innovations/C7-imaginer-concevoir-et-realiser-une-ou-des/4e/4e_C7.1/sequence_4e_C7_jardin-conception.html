@@ -4196,6 +4196,23 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
 .v8-preuve details p{margin:.5rem 0 0}
 @media print{.v8-preuve details{display:none!important}.v8-preuve{background:white!important;border:1px solid #777;color:#111;break-inside:avoid}}
 </style>
+<style id="v9-restitution-style">
+.v9-rappel{margin:.65rem 0 1rem;padding:.7rem;border:1px solid #a7c7da;border-left:4px solid #146485;border-radius:12px;background:#edf6fb;color:#12344b;break-inside:avoid}
+.v9-rappel p,.v9-rappel label{color:#25435b!important;line-height:1.45}
+.v9-rappel label{font-weight:700;display:block;margin:.55rem 0 .25rem}
+.v9-rappel button{margin:.25rem .25rem .25rem 0;max-width:100%;min-height:44px;background:white;color:#174f73!important;border:2px solid #487995;border-radius:9px;padding:.45rem .7rem;line-height:1.25;font:inherit;font-weight:700;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.v9-rappel button[data-v9-compare]{background:#175775;color:#fff!important}
+.v9-rappel button:disabled{background:#e2eef5;color:#465c6a!important;cursor:not-allowed;border-color:#95b2c2}
+.v9-rappel button:focus-visible,.v9-rappel textarea:focus-visible,.v9-rappel input:focus-visible{outline:3px solid #1b6297;outline-offset:3px}
+.v9-rappel textarea{box-sizing:border-box;display:block;width:100%;max-width:100%;min-height:7rem;border:1px solid #487995;border-radius:9px;padding:.65rem;background:white;color:#12344b;font:inherit;line-height:1.5;resize:vertical}
+.v9-rappel .v9-paper{display:flex;align-items:center;gap:.55rem;min-height:44px;font-weight:500}
+.v9-rappel input[type=checkbox]{width:1.3rem;height:1.3rem;flex:none}
+.v9-rappel small,.v9-rappel .v9-status{display:block;color:#25435b!important;line-height:1.45;margin:.35rem 0}
+.v9-rappel .v9-actions{display:flex;flex-wrap:wrap;gap:.25rem;align-items:center}
+.v9-rappel [hidden]{display:none!important}
+@media screen{.v9-masque>:not(h2):not(.v9-rappel){display:none!important}.v9-mot-cache{display:none!important}}
+@media print{.v9-rappel{display:none!important}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="qcm_4e_C7_jardin-conception.html">🧠 <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr></a><a href="lexique_4e_C7.1.html">📖 Lexique</a></nav>
@@ -4766,7 +4783,13 @@ impératif.</span></td></tr></tbody></table></div></div><p><button type="button"
 <section class="card">
 <h2>📝 Synthèse</h2>
 <p>Besoin → idées → choix par critères → réalisation → test. <br>Tu as d'abord <b>FAIT</b> (le banc météo). <br>Puis tu as <b>COMPRIS</b> (les contraintes et les critères, la démarche dessinée en diagramme de flux). <br>Puis tu as <b>REFAIT</b> (la jardinière de Brooklyn). <br>Ce qui ne change pas d'un objet à l'autre s'appelle la <b data-relief="n" data-def="Le chemin d&#x27;un projet : du besoin au test, en boucle. En anglais : design process.">démarche de projet</b>. <br>Son diagramme est de la même famille que l'algorigramme que tu retrouveras dans la séquence 4e_C9&nbsp;: des étapes, une décision, une boucle. <br>Tes <b>traces</b> (le planning, le choix écrit, la sauvegarde) montrent deux compétences du <abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr>&nbsp;: 3.1 Développer des documents textuels et 1.2 Gérer des données.</p>
-<aside class="v8-preuve" id="v8-preuve-4e_c7-1" aria-labelledby="v8-preuve-4e_c7-1-titre"><span class="v8-type">ENTRAÎNEMENT FACULTATIF · 1 minute · sans note</span><h3 id="v8-preuve-4e_c7-1-titre">Contrat de conception : trois phrases, trois statuts</h3><p>Dans un exemple fictif du jardin de Brooklyn, le projet prévoit un repère de remplissage du bac.</p><dl class="v8-grille"><div><dt>Phrase A</dt><dd>Le jardinier veut savoir quand le bac doit être rempli.</dd></div><div><dt>Phrase B</dt><dd>Indiquer le niveau d’eau.</dd></div><div><dt>Phrase C</dt><dd>Utiliser un voyant lumineux.</dd></div></dl><p><strong>Classe oralement A, B, C : besoin, fonction, solution technique.</strong></p><details><summary>Indice (si besoin)</summary><p>Demande-toi : pourquoi l’objet existe-t-il ? que doit-il faire ? avec quoi le fait-il ?</p></details><details><summary>Comparer mon raisonnement</summary><p>A exprime le besoin ; B exprime la fonction, indépendante du moyen ; C propose une solution technique qui pourrait être remplacée par une autre.</p></details></aside>
+<aside class="v8-preuve" id="v8-preuve-4e_c7-1" aria-labelledby="v8-preuve-4e_c7-1-titre"><span class="v8-type">ENTRAÎNEMENT FACULTATIF · 1 minute · sans note</span><h3 id="v8-preuve-4e_c7-1-titre">Contrat de conception : trois phrases, trois statuts</h3><p>Dans un exemple fictif du jardin de Brooklyn, le projet prévoit un repère de remplissage du bac.</p><dl class="v8-grille"><div><dt>Phrase A</dt><dd>Le jardinier veut savoir quand le bac doit être rempli.</dd></div><div><dt>Phrase B</dt><dd>Indiquer le niveau d’eau.</dd></div><div><dt>Phrase C</dt><dd>Utiliser un voyant lumineux.</dd></div></dl><p><strong>Classe oralement A, B, C : besoin, fonction, solution technique.</strong></p><details><summary>Indice (si besoin)</summary><p>Demande-toi : pourquoi l’objet existe-t-il ? que doit-il faire ? avec quoi le fait-il ?</p></details><div class="v9-rappel" data-v9-preuve="4e_C7.1">
+<p><strong>Restitution personnelle :</strong> Écris A, B et C avec leur statut puis justifie l’une des distinctions en une phrase. Ne recopie pas l’indice.</p>
+<label>Ma réponse écrite<textarea rows="3" maxlength="800"></textarea></label>
+<label class="v9-paper"><input type="checkbox" data-v9-paper> J’ai essayé sur papier avant de comparer.</label>
+<div class="v9-actions"><button type="button" data-v9-compare disabled>Comparer avec le retour original</button><button type="button" data-v9-second hidden>Masquer pour réessayer</button></div><p class="v9-status" role="status" aria-live="polite"></p>
+<small>Sans note ; brouillon conservé seulement dans cet onglet si disponible. N’écris aucune donnée personnelle. <button type="button" data-v9-effacer>Effacer cette restitution</button></small></div>
+<details><summary>Comparer mon raisonnement</summary><p>A exprime le besoin ; B exprime la fonction, indépendante du moyen ; C propose une solution technique qui pourrait être remplacée par une autre.</p></details></aside>
 </section>
 
 <section class="card" id="billetSortie">
@@ -6467,5 +6490,23 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="v9-restitution-script">
+(function(){
+  "use strict";
+  const p=document.querySelector(".v9-rappel[data-v9-preuve]");if(!p)return;
+  const carte=p.parentElement, ds=[...carte.querySelectorAll(":scope > details")], correction=ds[ds.length-1];
+  if(!correction||ds.length!==2)return;
+  const cle="restitution:v9:4e_C7.1",texte=p.querySelector("textarea"),papier=p.querySelector("[data-v9-paper]"),cmp=p.querySelector("[data-v9-compare]"),second=p.querySelector("[data-v9-second]"),eff=p.querySelector("[data-v9-effacer]"),statut=p.querySelector(".v9-status");
+  let compare=false;
+  try {const x=JSON.parse(sessionStorage.getItem(cle)||"{}");if(x&&typeof x.texte==="string")texte.value=x.texte.slice(0,800);}catch(e){}
+  function rendre(){correction.hidden=!compare;correction.open=compare;second.hidden=!compare;cmp.disabled=compare||!(texte.value.trim()||papier.checked);statut.textContent=compare?"Le retour original est affiché juste au-dessous : confronte-le à ta réponse.":"Écris ton essai, ou coche l’essai sur papier, avant de comparer."}
+  function conserver(){try{sessionStorage.setItem(cle,JSON.stringify({texte:texte.value.slice(0,800)}));}catch(e){}}
+  texte.addEventListener("input",()=>{conserver();rendre()});papier.addEventListener("change",rendre);
+  cmp.addEventListener("click",()=>{if(cmp.disabled)return;compare=true;rendre()});
+  second.addEventListener("click",()=>{compare=false;papier.checked=false;rendre();texte.focus()});
+  eff.addEventListener("click",()=>{texte.value="";papier.checked=false;compare=false;conserver();rendre();texte.focus()});
+  rendre();
+})();
+</script>
 </body>
 </html>

@@ -1960,6 +1960,23 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="v9-restitution-style">
+.v9-rappel{margin:.65rem 0 1rem;padding:.7rem;border:1px solid #a7c7da;border-left:4px solid #146485;border-radius:12px;background:#edf6fb;color:#12344b;break-inside:avoid}
+.v9-rappel p,.v9-rappel label{color:#25435b!important;line-height:1.45}
+.v9-rappel label{font-weight:700;display:block;margin:.55rem 0 .25rem}
+.v9-rappel button{margin:.25rem .25rem .25rem 0;max-width:100%;min-height:44px;background:white;color:#174f73!important;border:2px solid #487995;border-radius:9px;padding:.45rem .7rem;line-height:1.25;font:inherit;font-weight:700;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.v9-rappel button[data-v9-compare]{background:#175775;color:#fff!important}
+.v9-rappel button:disabled{background:#e2eef5;color:#465c6a!important;cursor:not-allowed;border-color:#95b2c2}
+.v9-rappel button:focus-visible,.v9-rappel textarea:focus-visible,.v9-rappel input:focus-visible{outline:3px solid #1b6297;outline-offset:3px}
+.v9-rappel textarea{box-sizing:border-box;display:block;width:100%;max-width:100%;min-height:7rem;border:1px solid #487995;border-radius:9px;padding:.65rem;background:white;color:#12344b;font:inherit;line-height:1.5;resize:vertical}
+.v9-rappel .v9-paper{display:flex;align-items:center;gap:.55rem;min-height:44px;font-weight:500}
+.v9-rappel input[type=checkbox]{width:1.3rem;height:1.3rem;flex:none}
+.v9-rappel small,.v9-rappel .v9-status{display:block;color:#25435b!important;line-height:1.45;margin:.35rem 0}
+.v9-rappel .v9-actions{display:flex;flex-wrap:wrap;gap:.25rem;align-items:center}
+.v9-rappel [hidden]{display:none!important}
+@media screen{.v9-masque>:not(h2):not(.v9-rappel){display:none!important}.v9-mot-cache{display:none!important}}
+@media print{.v9-rappel{display:none!important}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="sequence_5e_C7.4_indicateur-du-hall.html">← Séquence</a><a href="qcm_5e_C7.4_indicateur-du-hall.html">🧠 <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr></a><a href="lexique_5e_C7.4.html">📖 Lexique</a></nav>
@@ -1989,7 +2006,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <p>Référentiel de calcul : banc comparatif historique Martinique (5,3 heures d’équivalent plein soleil et 30 % de pertes). Ces valeurs ne décrivent pas Brooklyn ni le hall.</p>
   <div class="cartes">
     <a href="#partie-1"><span class="q">🔋 1. Qu'est-ce qu'une source d'énergie&nbsp;?</span>
-      <span class="r">Ce qui va devenir de l'électricité&nbsp;: la pile contient de l'énergie chimique.</span></a>
+      <span class="r">Ce qui fournit de l’énergie : la pile stocke de l’énergie chimique, le secteur fournit déjà une énergie électrique.</span></a>
     <a href="#partie-2"><span class="q">⛓️ 2. Comment l'énergie change-t-elle de forme&nbsp;?</span>
       <span class="r">De la pile à la lumière de la DEL, bloc après bloc.</span></a>
     <a href="#partie-3"><span class="q">🚰 3. Une pile et un panneau se comparent-ils pareil&nbsp;?</span>
@@ -1997,7 +2014,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <a href="#partie-4"><span class="q">📏 4. Combien de temps chaque source tient-elle&nbsp;?</span>
       <span class="r">Autonomie = énergie utile ÷ consommation d'une journée.</span></a>
     <a href="#partie-5"><span class="q">🏫 5. Quelle source pour le hall&nbsp;?</span>
-      <span class="r">Le secteur&nbsp;: une prise est là, et il n'y a pas de soleil.</span></a>
+      <span class="r">Le secteur est disponible ; la production du panneau sous l’éclairage réel du hall n’est pas connue.</span></a>
     <a href="#partie-6"><span class="q">🕳️ 6. Que ne dit pas le banc&nbsp;?</span>
       <span class="r">Le déchet et le lieu&nbsp;: c'est pourtant eux qui tranchent.</span></a>
   </div>
@@ -2007,16 +2024,27 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc savoir">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-1" style="margin-top:0">1. Qu'est-ce qu'une source d'énergie, et que contient-elle&nbsp;?</h2>
+<div class="v9-rappel" data-v9-part="partie-1">
+<button type="button" data-v9-start>✍ Restituer cette notion sans modèle</button>
+<p class="v9-status" role="status" aria-live="polite"></p>
+<div class="v9-form" hidden>
+<p><strong>Ton essai :</strong> Distingue la source et la forme d’énergie qu’elle fournit.</p>
+<label for="v9-texte-partie-1">Ta réponse personnelle (sans recopier)</label>
+<textarea id="v9-texte-partie-1" rows="4" maxlength="800" placeholder="Écris en quelques mots ou phrases…"></textarea>
+<label class="v9-paper"><input type="checkbox" data-v9-paper> J’ai essayé sur papier avant de comparer.</label>
+<div class="v9-actions"><button type="button" data-v9-compare disabled>Comparer avec le vrai cours</button><button type="button" data-v9-second hidden>Masquer pour réessayer</button><button type="button" data-v9-close>Revenir à la lecture</button></div>
+<div class="v9-marques" hidden><button type="button" data-v9-mark="compare">Réponse comparée</button><button type="button" data-v9-mark="revoir">À revoir</button></div>
+<small>Sans note. Ton brouillon reste dans cet onglet si la sauvegarde est disponible (même après rechargement), pas dans une copie serveur. N’écris aucune donnée personnelle. <button type="button" data-v9-effacer>Effacer cette restitution</button></small>
+</div></div>
   <p>Dans le hall, aucun ordinateur n'alimente l'indicateur. Repérer la forme d'énergie, c'est lire&nbsp;; choisir la source,
-  c'est décider. Ce que contient chaque source au départ&nbsp;:</p>
+  c'est décider. La forme d’énergie fournie ou stockée au départ&nbsp;:</p>
   <div class="chaine">
     <div><b>Pile 9 V (volts), 4 piles AA</b>Énergie chimique&nbsp;: une réaction dans la pile.</div>
     <div><b>Accu rechargeable</b>Énergie chimique aussi, mais on peut la remettre dedans.</div>
     <div><b>Secteur</b>L'énergie arrive déjà électrique, par l'adaptateur <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> fermé.</div>
     <div><b>Panneau solaire</b>Énergie lumineuse, le rayonnement du soleil&nbsp;: de la lumière, pas du courant.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: une <b>source d'énergie</b> est le premier maillon de la chaîne&nbsp;: ce qui va
-  <b>devenir</b> de l'électricité. Une pile contient de l'énergie <b>chimique</b>, pas de l'électricité.</p>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: une <b>source d'énergie</b> est ce qui fournit de l’énergie à la chaîne, sous forme électrique ou après conversion d’une autre forme. Une pile contient de l'énergie <b>chimique</b>, pas de l'électricité.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: appeler «&nbsp;source&nbsp;» l'électricité du milieu. Elle est la même, quelle que
   soit la source choisie.</p>
 </div>
@@ -2025,6 +2053,18 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc savoir" id="chaine">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-2" style="margin-top:0">2. Comment l'énergie change-t-elle de forme dans l'indicateur&nbsp;?</h2>
+<div class="v9-rappel" data-v9-part="partie-2">
+<button type="button" data-v9-start>✍ Restituer cette notion sans modèle</button>
+<p class="v9-status" role="status" aria-live="polite"></p>
+<div class="v9-form" hidden>
+<p><strong>Ton essai :</strong> Retrace le trajet de l’énergie et les conversions.</p>
+<label for="v9-texte-partie-2">Ta réponse personnelle (sans recopier)</label>
+<textarea id="v9-texte-partie-2" rows="4" maxlength="800" placeholder="Écris en quelques mots ou phrases…"></textarea>
+<label class="v9-paper"><input type="checkbox" data-v9-paper> J’ai essayé sur papier avant de comparer.</label>
+<div class="v9-actions"><button type="button" data-v9-compare disabled>Comparer avec le vrai cours</button><button type="button" data-v9-second hidden>Masquer pour réessayer</button><button type="button" data-v9-close>Revenir à la lecture</button></div>
+<div class="v9-marques" hidden><button type="button" data-v9-mark="compare">Réponse comparée</button><button type="button" data-v9-mark="revoir">À revoir</button></div>
+<small>Sans note. Ton brouillon reste dans cet onglet si la sauvegarde est disponible (même après rechargement), pas dans une copie serveur. N’écris aucune donnée personnelle. <button type="button" data-v9-effacer>Effacer cette restitution</button></small>
+</div></div>
   <p>Avec une pile 9 V (volts). Dans chaque case, la fonction et son composant&nbsp;; sur chaque flèche, l'énergie&nbsp;:</p>
   <div class="cel fonctions" style="grid-template-columns:1fr auto 1fr auto 1fr auto 1fr auto minmax(5.8em,.8fr)">
     <div class="f ali"><b>STOCKER</b>Pile 9&nbsp;V&nbsp;: <i class="stocke">énergie chimique stockée</i></div>
@@ -2049,13 +2089,25 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc savoir" id="mots">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-3" style="margin-top:0">3. Une pile et un panneau se comparent-ils de la même façon&nbsp;?</h2>
+<div class="v9-rappel" data-v9-part="partie-3">
+<button type="button" data-v9-start>✍ Restituer cette notion sans modèle</button>
+<p class="v9-status" role="status" aria-live="polite"></p>
+<div class="v9-form" hidden>
+<p><strong>Ton essai :</strong> Compare une quantité stockée et un apport d’énergie.</p>
+<label for="v9-texte-partie-3">Ta réponse personnelle (sans recopier)</label>
+<textarea id="v9-texte-partie-3" rows="4" maxlength="800" placeholder="Écris en quelques mots ou phrases…"></textarea>
+<label class="v9-paper"><input type="checkbox" data-v9-paper> J’ai essayé sur papier avant de comparer.</label>
+<div class="v9-actions"><button type="button" data-v9-compare disabled>Comparer avec le vrai cours</button><button type="button" data-v9-second hidden>Masquer pour réessayer</button><button type="button" data-v9-close>Revenir à la lecture</button></div>
+<div class="v9-marques" hidden><button type="button" data-v9-mark="compare">Réponse comparée</button><button type="button" data-v9-mark="revoir">À revoir</button></div>
+<small>Sans note. Ton brouillon reste dans cet onglet si la sauvegarde est disponible (même après rechargement), pas dans une copie serveur. N’écris aucune donnée personnelle. <button type="button" data-v9-effacer>Effacer cette restitution</button></small>
+</div></div>
   <p>Au banc, deux sources n'affichent pas de durée en jours&nbsp;: le secteur et le panneau.</p>
   <div class="chaine">
     <div><b>🔋 Les réservoirs</b>La pile et l'accu stockent une quantité d'énergie, puis se vident.</div>
-    <div><b>🚰 Les robinets</b>Le secteur donne tant qu'il y a du réseau. Le panneau donne 3,7&nbsp;Wh (wattheures) chaque jour.</div>
+    <div><b>🚰 Les robinets</b>Le secteur donne tant qu'il y a du réseau. Le panneau produit 3,7&nbsp;Wh par jour dans l’hypothèse extérieure du banc.</div>
   </div>
   <p class="retenir">🧠 <b>À retenir</b>&nbsp;: une pile est un <b>réservoir</b>&nbsp;: elle stocke, puis s'épuise. Le secteur et
-  le panneau sont des <b>robinets</b>&nbsp;: ils ne stockent rien, ils <b>donnent</b>.</p>
+  le panneau sont modélisés comme des apports. L’accumulateur associé au panneau, lui, stocke une réserve.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: chercher en combien de jours un panneau se vide. On demande plutôt s'il
   couvre la journée.</p>
 </div>
@@ -2064,6 +2116,18 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc faire">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-4" style="margin-top:0">4. Combien de temps chaque source tient-elle&nbsp;?</h2>
+<div class="v9-rappel" data-v9-part="partie-4">
+<button type="button" data-v9-start>✍ Restituer cette notion sans modèle</button>
+<p class="v9-status" role="status" aria-live="polite"></p>
+<div class="v9-form" hidden>
+<p><strong>Ton essai :</strong> Écris la méthode de calcul d’une durée dans le modèle, avec unités.</p>
+<label for="v9-texte-partie-4">Ta réponse personnelle (sans recopier)</label>
+<textarea id="v9-texte-partie-4" rows="4" maxlength="800" placeholder="Écris en quelques mots ou phrases…"></textarea>
+<label class="v9-paper"><input type="checkbox" data-v9-paper> J’ai essayé sur papier avant de comparer.</label>
+<div class="v9-actions"><button type="button" data-v9-compare disabled>Comparer avec le vrai cours</button><button type="button" data-v9-second hidden>Masquer pour réessayer</button><button type="button" data-v9-close>Revenir à la lecture</button></div>
+<div class="v9-marques" hidden><button type="button" data-v9-mark="compare">Réponse comparée</button><button type="button" data-v9-mark="revoir">À revoir</button></div>
+<small>Sans note. Ton brouillon reste dans cet onglet si la sauvegarde est disponible (même après rechargement), pas dans une copie serveur. N’écris aucune donnée personnelle. <button type="button" data-v9-effacer>Effacer cette restitution</button></small>
+</div></div>
   <p>L'indicateur consomme 2,78&nbsp;Wh (wattheures) par jour. Un courant seul ne suffit pas à le dire&nbsp;: la carte tire
   45&nbsp;mA (milliampères) pendant 10&nbsp;heures, soit 2,25&nbsp;Wh. Pour chaque source, le banc relève l'énergie qui arrive au bout&nbsp;:</p>
   <div class="chaine">
@@ -2091,23 +2155,46 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc faire">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-5" style="margin-top:0">5. Quelle source choisir pour l'indicateur du hall&nbsp;?</h2>
+<div class="v9-rappel" data-v9-part="partie-5">
+<button type="button" data-v9-start>✍ Restituer cette notion sans modèle</button>
+<p class="v9-status" role="status" aria-live="polite"></p>
+<div class="v9-form" hidden>
+<p><strong>Ton essai :</strong> Relie le besoin du hall à un critère de choix d’énergie.</p>
+<label for="v9-texte-partie-5">Ta réponse personnelle (sans recopier)</label>
+<textarea id="v9-texte-partie-5" rows="4" maxlength="800" placeholder="Écris en quelques mots ou phrases…"></textarea>
+<label class="v9-paper"><input type="checkbox" data-v9-paper> J’ai essayé sur papier avant de comparer.</label>
+<div class="v9-actions"><button type="button" data-v9-compare disabled>Comparer avec le vrai cours</button><button type="button" data-v9-second hidden>Masquer pour réessayer</button><button type="button" data-v9-close>Revenir à la lecture</button></div>
+<div class="v9-marques" hidden><button type="button" data-v9-mark="compare">Réponse comparée</button><button type="button" data-v9-mark="revoir">À revoir</button></div>
+<small>Sans note. Ton brouillon reste dans cet onglet si la sauvegarde est disponible (même après rechargement), pas dans une copie serveur. N’écris aucune donnée personnelle. <button type="button" data-v9-effacer>Effacer cette restitution</button></small>
+</div></div>
   <p>Le voyant doit marcher tous les jours, de 7&nbsp;h&nbsp;30 à 17&nbsp;h&nbsp;30. Le hall a une prise à trois mètres&nbsp;:</p>
   <div class="chaine">
-    <div class="ko"><b>Le panneau ✘</b>3,7&nbsp;Wh (wattheures) pour 2,78&nbsp;: il suffit sur le papier. Mais il n'y a pas de soleil dans un hall.</div>
+    <div class="ko"><b>Le panneau ✘</b>3,7&nbsp;Wh (wattheures) pour 2,78&nbsp;: il suffit sur le papier. Mais ce calcul extérieur ne dit pas ce que le panneau produirait dans ce hall.</div>
     <div class="ko"><b>Les piles ✘</b>Les meilleures tiennent 4&nbsp;jours de classe et demi&nbsp;: 160 piles par an pour un voyant.</div>
     <div class="ok"><b>Le secteur ✔</b>Une prise est là, l'objet ne bouge pas. L'adaptateur fermé donne du 5&nbsp;V (volts). On utilise seulement la sortie USB et on évite tout court-circuit.</div>
   </div>
-  <p>Sur le portail à vélos, sans prise et en plein soleil, le même indicateur prend le panneau. Aucun chiffre n'a changé.</p>
+  <p>Sur un portail à vélos, sans prise et en plein soleil, le panneau peut devenir une option ; il faut vérifier l’ensoleillement et le stockage pour ce lieu.</p>
   <p class="retenir">🧠 <b>À retenir</b>&nbsp;: on choisit une source pour un objet <b>dans un lieu</b>. Change le lieu, et
   la bonne source change avec lui.</p>
-  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire un calcul juste sans regarder le lieu. Le panneau gagne au banc et ne
-  marche pas dans le hall.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire un calcul juste sans regarder le lieu. Le résultat du banc ne se transpose pas au hall sans connaître l’éclairage réel.</p>
 </div>
 
 <!-- ══ 6 ══ -->
 <div class="bloc pieges">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-6" style="margin-top:0">6. Qu'est-ce que le banc ne compte pas&nbsp;?</h2>
+<div class="v9-rappel" data-v9-part="partie-6">
+<button type="button" data-v9-start>✍ Restituer cette notion sans modèle</button>
+<p class="v9-status" role="status" aria-live="polite"></p>
+<div class="v9-form" hidden>
+<p><strong>Ton essai :</strong> Nomme un facteur réel non mesuré par le banc.</p>
+<label for="v9-texte-partie-6">Ta réponse personnelle (sans recopier)</label>
+<textarea id="v9-texte-partie-6" rows="4" maxlength="800" placeholder="Écris en quelques mots ou phrases…"></textarea>
+<label class="v9-paper"><input type="checkbox" data-v9-paper> J’ai essayé sur papier avant de comparer.</label>
+<div class="v9-actions"><button type="button" data-v9-compare disabled>Comparer avec le vrai cours</button><button type="button" data-v9-second hidden>Masquer pour réessayer</button><button type="button" data-v9-close>Revenir à la lecture</button></div>
+<div class="v9-marques" hidden><button type="button" data-v9-mark="compare">Réponse comparée</button><button type="button" data-v9-mark="revoir">À revoir</button></div>
+<small>Sans note. Ton brouillon reste dans cet onglet si la sauvegarde est disponible (même après rechargement), pas dans une copie serveur. N’écris aucune donnée personnelle. <button type="button" data-v9-effacer>Effacer cette restitution</button></small>
+</div></div>
   <p>Le banc ne compte que l'énergie. Pour chaque source, il ignore une chose qui pèse dans le choix&nbsp;:</p>
   <div class="chaine">
     <div><b>Pile</b>Le déchet&nbsp;: une pile par jour au bac de collecte.</div>
@@ -2125,7 +2212,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc mots">
   <h2 id="les-mots" style="margin-top:0">📖 Les mots de la séquence</h2>
   <dl class="lexique">
-    <div><dt>source d'énergie <span class="en">— energy source</span></dt><dd>le premier maillon, ce qui va devenir de l'électricité.</dd></div>
+    <div><dt>source d'énergie <span class="en">— energy source</span></dt><dd>ce qui fournit de l’énergie au système, sous forme électrique ou sous une autre forme.</dd></div>
     <div><dt>forme d'énergie <span class="en">— form of energy</span></dt><dd>la nature de l'énergie, comme chimique ou lumineuse.</dd></div>
     <div><dt>chaîne d'énergie <span class="en">— energy chain</span></dt><dd>le trajet de l'énergie, de la source à l'effet.</dd></div>
     <div><dt>pile <span class="en">— battery</span></dt><dd>une réserve d'énergie chimique qu'on ne recharge pas.</dd></div>
@@ -2655,5 +2742,38 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="v9-restitution-script">
+(function(){
+  "use strict";
+  const panneaux=[...document.querySelectorAll(".v9-rappel[data-v9-part]")];
+  const cle="restitution:v9:5e_C7.4";
+  let mem={};
+  try { const src=JSON.parse(sessionStorage.getItem(cle)||"{}"); if(src&&typeof src==="object"&&!Array.isArray(src)) mem=src; }catch(e){}
+  function lire(id){const x=mem[id];return x&&typeof x==="object"?x:{}}
+  function sauver(id,txt,mark){mem[id]={texte:String(txt).slice(0,800),marque:["revoir","compare"].includes(mark)?mark:""};try{sessionStorage.setItem(cle,JSON.stringify(mem));}catch(e){}}
+  function brancher(p){
+    const id=p.dataset.v9Part, bloc=p.parentElement, start=p.querySelector("[data-v9-start]"), zone=p.querySelector(".v9-form"), texte=p.querySelector("textarea"), papier=p.querySelector("[data-v9-paper]"), cmp=p.querySelector("[data-v9-compare]"), fermer=p.querySelector("[data-v9-close]"), second=p.querySelector("[data-v9-second]"), eff=p.querySelector("[data-v9-effacer]"), statut=p.querySelector(".v9-status"), marques=p.querySelector(".v9-marques");
+    const ancien=lire(id);texte.value=typeof ancien.texte==="string"?ancien.texte.slice(0,800):"";
+    let marque=["revoir","compare"].includes(ancien.marque)?ancien.marque:"", etat="lecture";
+    function info(){
+      cmp.disabled=etat!=="restitution" || !(texte.value.trim()||papier.checked);
+      const mot=marque==="revoir"?"À revoir.":marque==="compare"?"Réponse comparée.":"";
+      statut.textContent=etat==="restitution"?"Le cours est masqué pour cette question. Écris ta réponse ou fais ton essai sur papier.":etat==="comparison"?"Le cours original est de nouveau visible sous ta réponse : compare les idées, puis décide si tu dois retravailler cette notion. "+mot:((texte.value.trim()?"Brouillon retrouvé. ":"")+mot);
+    }
+    function ouvrir(){etat="restitution";zone.hidden=false;start.hidden=true;papier.checked=false;marques.hidden=true;second.hidden=true;bloc.classList.add("v9-masque");info();texte.focus();}
+    function lecture(){etat="lecture";zone.hidden=true;start.hidden=false;bloc.classList.remove("v9-masque");marques.hidden=true;second.hidden=true;info();start.focus();}
+    start.addEventListener("click",ouvrir);
+    fermer.addEventListener("click",lecture);
+    second.addEventListener("click",ouvrir);
+    function garder(){sauver(id,texte.value,marque);info();}
+    texte.addEventListener("input",garder);papier.addEventListener("change",info);
+    cmp.addEventListener("click",()=>{if(cmp.disabled||etat!=="restitution")return;etat="comparison";bloc.classList.remove("v9-masque");marques.hidden=false;second.hidden=false;garder();});
+    [...marques.querySelectorAll("[data-v9-mark]")].forEach(b=>b.addEventListener("click",()=>{if(etat!=="comparison")return;marque=b.dataset.v9Mark;garder();}));
+    eff.addEventListener("click",()=>{texte.value="";papier.checked=false;marque="";garder();ouvrir();});
+    info();
+  }
+  panneaux.forEach(brancher);
+})();
+</script>
 </body>
 </html>

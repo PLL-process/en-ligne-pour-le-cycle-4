@@ -1824,6 +1824,23 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="v9-restitution-style">
+.v9-rappel{margin:.65rem 0 1rem;padding:.7rem;border:1px solid #a7c7da;border-left:4px solid #146485;border-radius:12px;background:#edf6fb;color:#12344b;break-inside:avoid}
+.v9-rappel p,.v9-rappel label{color:#25435b!important;line-height:1.45}
+.v9-rappel label{font-weight:700;display:block;margin:.55rem 0 .25rem}
+.v9-rappel button{margin:.25rem .25rem .25rem 0;max-width:100%;min-height:44px;background:white;color:#174f73!important;border:2px solid #487995;border-radius:9px;padding:.45rem .7rem;line-height:1.25;font:inherit;font-weight:700;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.v9-rappel button[data-v9-compare]{background:#175775;color:#fff!important}
+.v9-rappel button:disabled{background:#e2eef5;color:#465c6a!important;cursor:not-allowed;border-color:#95b2c2}
+.v9-rappel button:focus-visible,.v9-rappel textarea:focus-visible,.v9-rappel input:focus-visible{outline:3px solid #1b6297;outline-offset:3px}
+.v9-rappel textarea{box-sizing:border-box;display:block;width:100%;max-width:100%;min-height:7rem;border:1px solid #487995;border-radius:9px;padding:.65rem;background:white;color:#12344b;font:inherit;line-height:1.5;resize:vertical}
+.v9-rappel .v9-paper{display:flex;align-items:center;gap:.55rem;min-height:44px;font-weight:500}
+.v9-rappel input[type=checkbox]{width:1.3rem;height:1.3rem;flex:none}
+.v9-rappel small,.v9-rappel .v9-status{display:block;color:#25435b!important;line-height:1.45;margin:.35rem 0}
+.v9-rappel .v9-actions{display:flex;flex-wrap:wrap;gap:.25rem;align-items:center}
+.v9-rappel [hidden]{display:none!important}
+@media screen{.v9-masque>:not(h2):not(.v9-rappel){display:none!important}.v9-mot-cache{display:none!important}}
+@media print{.v9-rappel{display:none!important}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="sequence_4e_C7.7_support-du-capteur.html">← Séquence</a><a href="qcm_4e_C7.7_support-du-capteur.html">🧠 <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr></a><a href="lexique_4e_C7.7.html">📖 Lexique</a></nav>
@@ -1872,6 +1889,18 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc savoir">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-1" style="margin-top:0">1. Une machine est-elle meilleure qu'une autre&nbsp;?</h2>
+<div class="v9-rappel" data-v9-part="partie-1">
+<button type="button" data-v9-start>✍ Restituer cette notion sans modèle</button>
+<p class="v9-status" role="status" aria-live="polite"></p>
+<div class="v9-form" hidden>
+<p><strong>Ton essai :</strong> Explique la compatibilité entre forme, matériau et procédé.</p>
+<label for="v9-texte-partie-1">Ta réponse personnelle (sans recopier)</label>
+<textarea id="v9-texte-partie-1" rows="4" maxlength="800" placeholder="Écris en quelques mots ou phrases…"></textarea>
+<label class="v9-paper"><input type="checkbox" data-v9-paper> J’ai essayé sur papier avant de comparer.</label>
+<div class="v9-actions"><button type="button" data-v9-compare disabled>Comparer avec le vrai cours</button><button type="button" data-v9-second hidden>Masquer pour réessayer</button><button type="button" data-v9-close>Revenir à la lecture</button></div>
+<div class="v9-marques" hidden><button type="button" data-v9-mark="compare">Réponse comparée</button><button type="button" data-v9-mark="revoir">À revoir</button></div>
+<small>Sans note. Ton brouillon reste dans cet onglet si la sauvegarde est disponible (même après rechargement), pas dans une copie serveur. N’écris aucune donnée personnelle. <button type="button" data-v9-effacer>Effacer cette restitution</button></small>
+</div></div>
   <p>L'atelier du collège a cinq moyens. Chacun a des formes qu'il ne sait pas produire&nbsp;:</p>
   <div class="chaine">
     <div><b>La découpe laser</b>Elle grave en surface, mais pas de trou borgne à la cote, ni de forme en volume.</div>
@@ -1889,6 +1918,18 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc savoir">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-2" style="margin-top:0">2. Dans quel ordre écarter les moyens&nbsp;?</h2>
+<div class="v9-rappel" data-v9-part="partie-2">
+<button type="button" data-v9-start>✍ Restituer cette notion sans modèle</button>
+<p class="v9-status" role="status" aria-live="polite"></p>
+<div class="v9-form" hidden>
+<p><strong>Ton essai :</strong> Reconstitue l’ordre des vérifications avant de comparer les durées.</p>
+<label for="v9-texte-partie-2">Ta réponse personnelle (sans recopier)</label>
+<textarea id="v9-texte-partie-2" rows="4" maxlength="800" placeholder="Écris en quelques mots ou phrases…"></textarea>
+<label class="v9-paper"><input type="checkbox" data-v9-paper> J’ai essayé sur papier avant de comparer.</label>
+<div class="v9-actions"><button type="button" data-v9-compare disabled>Comparer avec le vrai cours</button><button type="button" data-v9-second hidden>Masquer pour réessayer</button><button type="button" data-v9-close>Revenir à la lecture</button></div>
+<div class="v9-marques" hidden><button type="button" data-v9-mark="compare">Réponse comparée</button><button type="button" data-v9-mark="revoir">À revoir</button></div>
+<small>Sans note. Ton brouillon reste dans cet onglet si la sauvegarde est disponible (même après rechargement), pas dans une copie serveur. N’écris aucune donnée personnelle. <button type="button" data-v9-effacer>Effacer cette restitution</button></small>
+</div></div>
   <p>Le support est une plaque de <abbr class="sigle" title="polyméthacrylate de méthyle, le « plexiglas » : un plastique transparent et rigide" tabindex="0">PMMA</abbr> de 60 × 40&nbsp;mm et 3&nbsp;mm d'épaisseur. Sa fente de 20 × 3&nbsp;mm
   est tolérée à 0,3&nbsp;mm près, et il a deux perçages de 4&nbsp;mm&nbsp;:</p>
   <div class="chaine">
@@ -1907,6 +1948,18 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc savoir">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-3" style="margin-top:0">3. Le même dessin donne-t-il la même pièce&nbsp;?</h2>
+<div class="v9-rappel" data-v9-part="partie-3">
+<button type="button" data-v9-start>✍ Restituer cette notion sans modèle</button>
+<p class="v9-status" role="status" aria-live="polite"></p>
+<div class="v9-form" hidden>
+<p><strong>Ton essai :</strong> Distingue dimensions du dessin et dimensions obtenues.</p>
+<label for="v9-texte-partie-3">Ta réponse personnelle (sans recopier)</label>
+<textarea id="v9-texte-partie-3" rows="4" maxlength="800" placeholder="Écris en quelques mots ou phrases…"></textarea>
+<label class="v9-paper"><input type="checkbox" data-v9-paper> J’ai essayé sur papier avant de comparer.</label>
+<div class="v9-actions"><button type="button" data-v9-compare disabled>Comparer avec le vrai cours</button><button type="button" data-v9-second hidden>Masquer pour réessayer</button><button type="button" data-v9-close>Revenir à la lecture</button></div>
+<div class="v9-marques" hidden><button type="button" data-v9-mark="compare">Réponse comparée</button><button type="button" data-v9-mark="revoir">À revoir</button></div>
+<small>Sans note. Ton brouillon reste dans cet onglet si la sauvegarde est disponible (même après rechargement), pas dans une copie serveur. N’écris aucune donnée personnelle. <button type="button" data-v9-effacer>Effacer cette restitution</button></small>
+</div></div>
   <p>Le même fichier part au laser et à la fraiseuse. La fente est dessinée à 20 × 3&nbsp;mm, comme le méplat de la sonde&nbsp;:</p>
   <div class="chaine">
     <div class="ok"><b>Au laser&nbsp;: 3,20&nbsp;mm de large</b>Le faisceau brûle un trait de 0,2&nbsp;mm. Toléré à 0,3&nbsp;: ça passe.</div>
@@ -1922,6 +1975,18 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc faire">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-4" style="margin-top:0">4. Comment corriger le dessin pour que la machine le produise&nbsp;?</h2>
+<div class="v9-rappel" data-v9-part="partie-4">
+<button type="button" data-v9-start>✍ Restituer cette notion sans modèle</button>
+<p class="v9-status" role="status" aria-live="polite"></p>
+<div class="v9-form" hidden>
+<p><strong>Ton essai :</strong> Donne un exemple de modification compatible avec le procédé.</p>
+<label for="v9-texte-partie-4">Ta réponse personnelle (sans recopier)</label>
+<textarea id="v9-texte-partie-4" rows="4" maxlength="800" placeholder="Écris en quelques mots ou phrases…"></textarea>
+<label class="v9-paper"><input type="checkbox" data-v9-paper> J’ai essayé sur papier avant de comparer.</label>
+<div class="v9-actions"><button type="button" data-v9-compare disabled>Comparer avec le vrai cours</button><button type="button" data-v9-second hidden>Masquer pour réessayer</button><button type="button" data-v9-close>Revenir à la lecture</button></div>
+<div class="v9-marques" hidden><button type="button" data-v9-mark="compare">Réponse comparée</button><button type="button" data-v9-mark="revoir">À revoir</button></div>
+<small>Sans note. Ton brouillon reste dans cet onglet si la sauvegarde est disponible (même après rechargement), pas dans une copie serveur. N’écris aucune donnée personnelle. <button type="button" data-v9-effacer>Effacer cette restitution</button></small>
+</div></div>
   <p>Pour garder la fraiseuse, tu dessines deux <b>dégagements d'angle</b>&nbsp;: deux petits perçages aux bouts de la
   fente. La longueur droite redevient 20&nbsp;mm. Un collège sans laser a deux chemins&nbsp;:</p>
   <div class="chaine">
@@ -1938,6 +2003,18 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc savoir">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-5" style="margin-top:0">5. Quatre pièces ou trente&nbsp;: est-ce le même choix&nbsp;?</h2>
+<div class="v9-rappel" data-v9-part="partie-5">
+<button type="button" data-v9-start>✍ Restituer cette notion sans modèle</button>
+<p class="v9-status" role="status" aria-live="polite"></p>
+<div class="v9-form" hidden>
+<p><strong>Ton essai :</strong> Compare préparation unique et temps de chaque pièce.</p>
+<label for="v9-texte-partie-5">Ta réponse personnelle (sans recopier)</label>
+<textarea id="v9-texte-partie-5" rows="4" maxlength="800" placeholder="Écris en quelques mots ou phrases…"></textarea>
+<label class="v9-paper"><input type="checkbox" data-v9-paper> J’ai essayé sur papier avant de comparer.</label>
+<div class="v9-actions"><button type="button" data-v9-compare disabled>Comparer avec le vrai cours</button><button type="button" data-v9-second hidden>Masquer pour réessayer</button><button type="button" data-v9-close>Revenir à la lecture</button></div>
+<div class="v9-marques" hidden><button type="button" data-v9-mark="compare">Réponse comparée</button><button type="button" data-v9-mark="revoir">À revoir</button></div>
+<small>Sans note. Ton brouillon reste dans cet onglet si la sauvegarde est disponible (même après rechargement), pas dans une copie serveur. N’écris aucune donnée personnelle. <button type="button" data-v9-effacer>Effacer cette restitution</button></small>
+</div></div>
   <p>L'atelier a 3&nbsp;heures de machine avant la date. Le laser prépare en 10&nbsp;minutes, puis 2 par pièce&nbsp;;
   la fraiseuse en 25, puis 12 par pièce&nbsp;:</p>
   <div class="chaine">
@@ -1954,6 +2031,18 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc savoir">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-6" style="margin-top:0">6. Que dit la forme d'une pièce sur sa fabrication&nbsp;?</h2>
+<div class="v9-rappel" data-v9-part="partie-6">
+<button type="button" data-v9-start>✍ Restituer cette notion sans modèle</button>
+<p class="v9-status" role="status" aria-live="polite"></p>
+<div class="v9-form" hidden>
+<p><strong>Ton essai :</strong> Relie un indice visible à un procédé, en formulant la limite.</p>
+<label for="v9-texte-partie-6">Ta réponse personnelle (sans recopier)</label>
+<textarea id="v9-texte-partie-6" rows="4" maxlength="800" placeholder="Écris en quelques mots ou phrases…"></textarea>
+<label class="v9-paper"><input type="checkbox" data-v9-paper> J’ai essayé sur papier avant de comparer.</label>
+<div class="v9-actions"><button type="button" data-v9-compare disabled>Comparer avec le vrai cours</button><button type="button" data-v9-second hidden>Masquer pour réessayer</button><button type="button" data-v9-close>Revenir à la lecture</button></div>
+<div class="v9-marques" hidden><button type="button" data-v9-mark="compare">Réponse comparée</button><button type="button" data-v9-mark="revoir">À revoir</button></div>
+<small>Sans note. Ton brouillon reste dans cet onglet si la sauvegarde est disponible (même après rechargement), pas dans une copie serveur. N’écris aucune donnée personnelle. <button type="button" data-v9-effacer>Effacer cette restitution</button></small>
+</div></div>
   <p>Sur une pièce du commerce, quatre indices désignent le procédé&nbsp;:</p>
   <div class="chaine">
     <div><b>Moulée</b>Une épaisseur constante et de légères pentes, pour sortir du moule.</div>
@@ -1971,6 +2060,18 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc pieges">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-7" style="margin-top:0">7. Que t'interdit l'atelier, et pourquoi&nbsp;?</h2>
+<div class="v9-rappel" data-v9-part="partie-7">
+<button type="button" data-v9-start>✍ Restituer cette notion sans modèle</button>
+<p class="v9-status" role="status" aria-live="polite"></p>
+<div class="v9-form" hidden>
+<p><strong>Ton essai :</strong> Explique le rôle préventif d’une règle d’atelier, sans refaire de manipulation.</p>
+<label for="v9-texte-partie-7">Ta réponse personnelle (sans recopier)</label>
+<textarea id="v9-texte-partie-7" rows="4" maxlength="800" placeholder="Écris en quelques mots ou phrases…"></textarea>
+<label class="v9-paper"><input type="checkbox" data-v9-paper> J’ai essayé sur papier avant de comparer.</label>
+<div class="v9-actions"><button type="button" data-v9-compare disabled>Comparer avec le vrai cours</button><button type="button" data-v9-second hidden>Masquer pour réessayer</button><button type="button" data-v9-close>Revenir à la lecture</button></div>
+<div class="v9-marques" hidden><button type="button" data-v9-mark="compare">Réponse comparée</button><button type="button" data-v9-mark="revoir">À revoir</button></div>
+<small>Sans note. Ton brouillon reste dans cet onglet si la sauvegarde est disponible (même après rechargement), pas dans une copie serveur. N’écris aucune donnée personnelle. <button type="button" data-v9-effacer>Effacer cette restitution</button></small>
+</div></div>
   <div class="chaine">
     <div class="ko"><b>Le laser&nbsp;: jamais de <abbr class="sigle" title="polychlorure de vinyle" tabindex="0">PVC</abbr></b>Chauffé, il dégage du chlorure d'hydrogène. Ce gaz brûle les voies respiratoires.</div>
     <div class="ko"><b>La fraiseuse&nbsp;: jamais de gant</b>Un gant happé entraîne la main. Pièce bridée, lunettes, cheveux attachés.</div>
@@ -2516,5 +2617,38 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="v9-restitution-script">
+(function(){
+  "use strict";
+  const panneaux=[...document.querySelectorAll(".v9-rappel[data-v9-part]")];
+  const cle="restitution:v9:4e_C7.7";
+  let mem={};
+  try { const src=JSON.parse(sessionStorage.getItem(cle)||"{}"); if(src&&typeof src==="object"&&!Array.isArray(src)) mem=src; }catch(e){}
+  function lire(id){const x=mem[id];return x&&typeof x==="object"?x:{}}
+  function sauver(id,txt,mark){mem[id]={texte:String(txt).slice(0,800),marque:["revoir","compare"].includes(mark)?mark:""};try{sessionStorage.setItem(cle,JSON.stringify(mem));}catch(e){}}
+  function brancher(p){
+    const id=p.dataset.v9Part, bloc=p.parentElement, start=p.querySelector("[data-v9-start]"), zone=p.querySelector(".v9-form"), texte=p.querySelector("textarea"), papier=p.querySelector("[data-v9-paper]"), cmp=p.querySelector("[data-v9-compare]"), fermer=p.querySelector("[data-v9-close]"), second=p.querySelector("[data-v9-second]"), eff=p.querySelector("[data-v9-effacer]"), statut=p.querySelector(".v9-status"), marques=p.querySelector(".v9-marques");
+    const ancien=lire(id);texte.value=typeof ancien.texte==="string"?ancien.texte.slice(0,800):"";
+    let marque=["revoir","compare"].includes(ancien.marque)?ancien.marque:"", etat="lecture";
+    function info(){
+      cmp.disabled=etat!=="restitution" || !(texte.value.trim()||papier.checked);
+      const mot=marque==="revoir"?"À revoir.":marque==="compare"?"Réponse comparée.":"";
+      statut.textContent=etat==="restitution"?"Le cours est masqué pour cette question. Écris ta réponse ou fais ton essai sur papier.":etat==="comparison"?"Le cours original est de nouveau visible sous ta réponse : compare les idées, puis décide si tu dois retravailler cette notion. "+mot:((texte.value.trim()?"Brouillon retrouvé. ":"")+mot);
+    }
+    function ouvrir(){etat="restitution";zone.hidden=false;start.hidden=true;papier.checked=false;marques.hidden=true;second.hidden=true;bloc.classList.add("v9-masque");info();texte.focus();}
+    function lecture(){etat="lecture";zone.hidden=true;start.hidden=false;bloc.classList.remove("v9-masque");marques.hidden=true;second.hidden=true;info();start.focus();}
+    start.addEventListener("click",ouvrir);
+    fermer.addEventListener("click",lecture);
+    second.addEventListener("click",ouvrir);
+    function garder(){sauver(id,texte.value,marque);info();}
+    texte.addEventListener("input",garder);papier.addEventListener("change",info);
+    cmp.addEventListener("click",()=>{if(cmp.disabled||etat!=="restitution")return;etat="comparison";bloc.classList.remove("v9-masque");marques.hidden=false;second.hidden=false;garder();});
+    [...marques.querySelectorAll("[data-v9-mark]")].forEach(b=>b.addEventListener("click",()=>{if(etat!=="comparison")return;marque=b.dataset.v9Mark;garder();}));
+    eff.addEventListener("click",()=>{texte.value="";papier.checked=false;marque="";garder();ouvrir();});
+    info();
+  }
+  panneaux.forEach(brancher);
+})();
+</script>
 </body>
 </html>

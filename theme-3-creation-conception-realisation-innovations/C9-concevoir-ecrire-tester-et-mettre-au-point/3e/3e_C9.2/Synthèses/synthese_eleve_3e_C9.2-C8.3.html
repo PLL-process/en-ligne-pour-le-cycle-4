@@ -1821,6 +1821,21 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b9-retrieval-style">
+@media screen{
+.b9-toolbar{margin:12px 0;padding:14px;background:#eff8fb;color:#15394f;border:1px solid #9dbbc8;border-radius:12px}
+.b9-toolbar button,.b9-actions button{background:#14516b;color:#fff;border:2px solid #14516b;border-radius:8px;min-height:44px;padding:.55rem .8rem;font-weight:700;cursor:pointer}
+.b9-toolbar button:focus-visible,.b9-actions button:focus-visible,.b9-actions [contenteditable]:focus-visible{outline:3px solid #965000;outline-offset:3px}
+.b9-toolbar p,.b9-actions p{margin:.5rem 0}.b9-toolbar a{color:#14516b;font-weight:700;min-height:44px;display:inline-flex;align-items:center;margin-right:.65rem}
+.b9-actions{display:none;background:#eef8fc;color:#15394f;border:1px solid #9dbbc8;padding:12px;margin:10px 0;border-radius:10px;overflow-wrap:anywhere;min-width:0}
+body.b9-memory .b9-actions{display:block}
+body.b9-memory .cartes .r{display:none!important}
+body.b9-memory .bloc[data-b9-hidden="true"] > :not(h2):not(.b9-actions){display:none!important}
+.b9-actions [contenteditable]{min-height:70px;white-space:pre-wrap;overflow-wrap:anywhere;border:2px solid #64869a;background:white;color:#15394f;border-radius:7px;padding:8px;margin:.45rem 0}
+.b9-expected[hidden]{display:none!important}.b9-expected{border-left:4px solid #176a56;background:#e8f4ec;padding:9px;color:#164b3d}
+}
+@media print{.b9-toolbar,.b9-actions{display:none!important}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../../index.html">⌂ Accueil</a><a href="../sequence_3e_C9.2-C8.3_station_alerte_cyclonique.html">← Séquence</a></nav>
@@ -1829,7 +1844,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <h1>📌 Synthèse élève — La station d'alerte cyclonique se programme</h1>
 <p class="pb">Programmer la station, la faire dialoguer avec l'agent, puis prouver à la mairie qu'elle marche.</p>
 <div class="badges ligne-comp"><span class="badge niveau">Niveau 3e</span> <span title="Programme 2024 — 3e_C9.2 : Réaliser et mettre au point un programme commandant un système réel incluant une interaction entre un humain et une machine." class="badge code">3e_C9.2</span> <span title="Programme 2024 — 3e_C8.3 : Proposer un protocole de test pour valider le comportement et les performances d’un objet technique." class="badge code">3e_C8.3</span></div>
-<div class="toolbar"><button class="btn" onclick="window.print()">🖨 Imprimer (2 pages A4)</button></div>
+<div class="toolbar"><button class="btn" onclick="window.print()">🖨 Imprimer (2 pages A4)</button></div><aside class="b9-toolbar" aria-label="Mode mémoire de la synthèse"><strong>Réviser activement, sans note</strong><p>En mode mémoire, les réponses courtes de la carte et les explications des deux repères ci-dessous se masquent. Retrouve l'idée, teste-la sur un exemple inédit, puis compare. La synthèse complète reste disponible à tout moment.</p><button id="b9-memory-toggle" type="button" aria-pressed="false">Passer en mode mémoire</button><p>Accès direct&nbsp;: <a href="#partie-3">Repère 3</a> <a href="#partie-7">Repère 7</a></p></aside>
 
 <!-- ══ La carte « Ce que je dois retenir » (règle d'or n°316) ══ -->
 <section class="carte" aria-labelledby="carte-titre">
@@ -1901,9 +1916,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </div>
 
 <!-- ══ 3 ══ -->
-<div class="bloc faire">
+<div class="bloc faire" data-b9-retrieval="3" data-b9-hidden="false">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
-  <h2 id="partie-3" style="margin-top:0">3. Dans quel ordre le programme décide-t-il&nbsp;?</h2>
+  <h2 id="partie-3" style="margin-top:0">3. Dans quel ordre le programme décide-t-il&nbsp;?</h2><div class="b9-actions" aria-label="Rappel actif facultatif — repère 3"><strong>Cas de transfert · fictif, sans note</strong><p>Cas de simulation indépendant : un voyant s’allume dès que la mesure atteint 12 unités. Prédire le voyant à 11, 12 et 13.</p><p>Réponds oralement, sur papier ou dans la zone ci-dessous. Ton texte n’est ni noté ni enregistré par ce module.</p><div contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mon explication pour le repère 3" tabindex="0"></div><button type="button" data-b9-reveal aria-expanded="false" aria-controls="b9-expected-3">Comparer mon explication</button> <button type="button" data-b9-clear>Effacer mon brouillon</button><div class="b9-expected" id="b9-expected-3" hidden><strong>Repère de comparaison :</strong> 11 : éteint ; 12 et 13 : allumé. Le seuil inclusif utilise ≥.<p>Vérifie les termes et l’argument, puis reformule avec tes mots. Ce retour n’est pas une note.</p></div></div>
   <p>L'algorithme s'écrit en français, avant tout bloc. Il recommence sans fin, environ cinq fois par seconde&nbsp;:</p>
   <div class="chaine etapes cinq">
     <div><b>1. Lire</b>la vitesse du vent.</div>
@@ -1974,9 +1989,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </div>
 
 <!-- ══ 7 ══ -->
-<div class="bloc faire">
+<div class="bloc faire" data-b9-retrieval="7" data-b9-hidden="false">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
-  <h2 id="partie-7" style="margin-top:0">7. Quels essais prouvent que la station est conforme&nbsp;?</h2>
+  <h2 id="partie-7" style="margin-top:0">7. Quels essais prouvent que la station est conforme&nbsp;?</h2><div class="b9-actions" aria-label="Rappel actif facultatif — repère 7"><strong>Cas de transfert · fictif, sans note</strong><p>Les trois comportements précédents sont conformes. Peut-on signer que la durée de réaction respecte aussi son exigence ?</p><p>Réponds oralement, sur papier ou dans la zone ci-dessous. Ton texte n’est ni noté ni enregistré par ce module.</p><div contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mon explication pour le repère 7" tabindex="0"></div><button type="button" data-b9-reveal aria-expanded="false" aria-controls="b9-expected-7">Comparer mon explication</button> <button type="button" data-b9-clear>Effacer mon brouillon</button><div class="b9-expected" id="b9-expected-7" hidden><strong>Repère de comparaison :</strong> Non. Il faut un essai chronométré distinct puis comparer au délai attendu. Les résultats d’un test de comportement ne démontrent pas la performance.<p>Vérifie les termes et l’argument, puis reformule avec tes mots. Ce retour n’est pas une note.</p></div></div>
   <p>Tu rédiges le protocole avant de toucher au banc&nbsp;: treize essais, chacun avec son résultat attendu.</p>
   <div class="chaine">
     <div><b>4 essais nominaux</b>40, 90, 150, 200 km/h.</div>
@@ -2525,5 +2540,14 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b9-retrieval-script">
+(function(){
+ const mode=document.getElementById('b9-memory-toggle');if(!mode)return;
+ const blocks=[...document.querySelectorAll('[data-b9-retrieval]')];let active=false;
+ function setBlock(b,hidden){b.dataset.b9Hidden=String(hidden);const q=b.querySelector('[data-b9-reveal]'),e=b.querySelector('.b9-expected');q.setAttribute('aria-expanded',String(!hidden));q.textContent=hidden?'Comparer mon explication':'Masquer à nouveau';e.hidden=hidden;}
+ mode.addEventListener('click',()=>{active=!active;document.body.classList.toggle('b9-memory',active);mode.setAttribute('aria-pressed',String(active));mode.textContent=active?'Quitter le mode mémoire':'Passer en mode mémoire';blocks.forEach(b=>setBlock(b,active));});
+ blocks.forEach(b=>{b.querySelector('[data-b9-reveal]').addEventListener('click',()=>{setBlock(b,b.dataset.b9Hidden!=='true')});b.querySelector('[data-b9-clear]').addEventListener('click',()=>{b.querySelector('[contenteditable]').textContent='';setBlock(b,true);b.querySelector('[contenteditable]').focus()});});
+})();
+</script>
 </body>
 </html>

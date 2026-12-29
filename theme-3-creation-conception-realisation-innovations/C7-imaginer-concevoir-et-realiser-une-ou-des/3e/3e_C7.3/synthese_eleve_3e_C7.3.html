@@ -1819,6 +1819,21 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b9-retrieval-style">
+@media screen{
+.b9-toolbar{margin:12px 0;padding:14px;background:#eff8fb;color:#15394f;border:1px solid #9dbbc8;border-radius:12px}
+.b9-toolbar button,.b9-actions button{background:#14516b;color:#fff;border:2px solid #14516b;border-radius:8px;min-height:44px;padding:.55rem .8rem;font-weight:700;cursor:pointer}
+.b9-toolbar button:focus-visible,.b9-actions button:focus-visible,.b9-actions [contenteditable]:focus-visible{outline:3px solid #965000;outline-offset:3px}
+.b9-toolbar p,.b9-actions p{margin:.5rem 0}.b9-toolbar a{color:#14516b;font-weight:700;min-height:44px;display:inline-flex;align-items:center;margin-right:.65rem}
+.b9-actions{display:none;background:#eef8fc;color:#15394f;border:1px solid #9dbbc8;padding:12px;margin:10px 0;border-radius:10px;overflow-wrap:anywhere;min-width:0}
+body.b9-memory .b9-actions{display:block}
+body.b9-memory .cartes .r{display:none!important}
+body.b9-memory .bloc[data-b9-hidden="true"] > :not(h2):not(.b9-actions){display:none!important}
+.b9-actions [contenteditable]{min-height:70px;white-space:pre-wrap;overflow-wrap:anywhere;border:2px solid #64869a;background:white;color:#15394f;border-radius:7px;padding:8px;margin:.45rem 0}
+.b9-expected[hidden]{display:none!important}.b9-expected{border-left:4px solid #176a56;background:#e8f4ec;padding:9px;color:#164b3d}
+}
+@media print{.b9-toolbar,.b9-actions{display:none!important}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="sequence_3e_C7.3_boitier-de-la-station.html">← Séquence</a><a href="qcm_3e_C7.3_boitier-de-la-station.html">🧠 <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr></a><a href="lexique_3e_C7.3.html">📖 Lexique</a></nav>
@@ -1827,7 +1842,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <h1>📌 Synthèse élève — Le boîtier de la station</h1>
 <p class="pb">Aucun matériau ne passe&nbsp;: rouvrir le cahier des charges, et dire qui paie.</p>
 <div class="badges ligne-comp"><span class="badge niveau">Niveau 3e</span> <span title="Programme 2024 — 3e_C7.3 : Choisir un matériau constitutif d’un objet et/ou système technique." class="badge code">3e_C7.3</span> <span title="Programme 2024 — 3e_C4.2 : Justifier le choix d’un matériau et de son procédé de mise en forme au regard des contraintes techniques et environnementales." class="badge code">3e_C4.2 (appui)</span></div>
-<div class="toolbar"><button class="btn" onclick="window.print()">🖨 Imprimer (2 pages A4)</button></div>
+<div class="toolbar"><button class="btn" onclick="window.print()">🖨 Imprimer (2 pages A4)</button></div><aside class="b9-toolbar" aria-label="Mode mémoire de la synthèse"><strong>Réviser activement, sans note</strong><p>En mode mémoire, les réponses courtes de la carte et les explications des deux repères ci-dessous se masquent. Retrouve l'idée, teste-la sur un exemple inédit, puis compare. La synthèse complète reste disponible à tout moment.</p><button id="b9-memory-toggle" type="button" aria-pressed="false">Passer en mode mémoire</button><p>Accès direct&nbsp;: <a href="#partie-2">Repère 2</a> <a href="#partie-5">Repère 5</a></p></aside>
 
 <!-- ══ La carte « Ce que je dois retenir » (règle d'or n°316) ══ -->
 <section class="carte" aria-labelledby="carte-titre">
@@ -1880,9 +1895,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </div>
 
 <!-- ══ 2 ══ -->
-<div class="bloc savoir">
+<div class="bloc savoir" data-b9-retrieval="2" data-b9-hidden="false">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
-  <h2 id="partie-2" style="margin-top:0">2. Un matériau plus dense donne-t-il un boîtier plus lourd&nbsp;?</h2>
+  <h2 id="partie-2" style="margin-top:0">2. Un matériau plus dense donne-t-il un boîtier plus lourd&nbsp;?</h2><div class="b9-actions" aria-label="Rappel actif facultatif — repère 2"><strong>Cas de transfert · fictif, sans note</strong><p>Deux échantillons fictifs : A, 4 g/cm³ sur 12 cm³ ; B, 2 g/cm³ sur 30 cm³. Calcule les deux masses.</p><p>Réponds oralement, sur papier ou dans la zone ci-dessous. Ton texte n’est ni noté ni enregistré par ce module.</p><div contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mon explication pour le repère 2" tabindex="0"></div><button type="button" data-b9-reveal aria-expanded="false" aria-controls="b9-expected-2">Comparer mon explication</button> <button type="button" data-b9-clear>Effacer mon brouillon</button><div class="b9-expected" id="b9-expected-2" hidden><strong>Repère de comparaison :</strong> A : 48 g ; B : 60 g. La densité seule ne détermine pas la masse ; le volume compte.<p>Vérifie les termes et l’argument, puis reformule avec tes mots. Ce retour n’est pas une note.</p></div></div>
   <p>Un mètre cube d'aluminium pèse 2&nbsp;700&nbsp;kg&nbsp;; un mètre cube de <abbr class="sigle" title="polychlorure de vinyle" tabindex="0">PVC</abbr>, 1&nbsp;400&nbsp;kg. Pourtant, les
   deux boîtiers pèsent presque pareil&nbsp;:</p>
   <div class="chaine">
@@ -1933,9 +1948,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </div>
 
 <!-- ══ 5 ══ -->
-<div class="bloc faire">
+<div class="bloc faire" data-b9-retrieval="5" data-b9-hidden="false">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
-  <h2 id="partie-5" style="margin-top:0">5. Qu'est-ce qu'une justification complète&nbsp;?</h2>
+  <h2 id="partie-5" style="margin-top:0">5. Qu'est-ce qu'une justification complète&nbsp;?</h2><div class="b9-actions" aria-label="Rappel actif facultatif — repère 5"><strong>Cas de transfert · fictif, sans note</strong><p>A est plus léger. Est-ce suffisant pour choisir un matériau de boîtier ? Formule une justification avec une limite.</p><p>Réponds oralement, sur papier ou dans la zone ci-dessous. Ton texte n’est ni noté ni enregistré par ce module.</p><div contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mon explication pour le repère 5" tabindex="0"></div><button type="button" data-b9-reveal aria-expanded="false" aria-controls="b9-expected-5">Comparer mon explication</button> <button type="button" data-b9-clear>Effacer mon brouillon</button><div class="b9-expected" id="b9-expected-5" hidden><strong>Repère de comparaison :</strong> Non. Il faut vérifier les exigences du cahier des charges (tenue, fabrication, etc.). Le calcul ne prouve que les masses de ces deux exemples.<p>Vérifie les termes et l’argument, puis reformule avec tes mots. Ce retour n’est pas une note.</p></div></div>
   <p>Pour la sortie C, le bureau d'études écrit sa justification. Elle porte trois marques&nbsp;:</p>
   <div class="chaine">
     <div class="ok"><b class="se">Le seuil déplacé</b>«&nbsp;Tenue au soleil, de 10 à 5 ans.&nbsp;» Et non «&nbsp;on assouplit un peu&nbsp;».</div>
@@ -2517,5 +2532,14 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b9-retrieval-script">
+(function(){
+ const mode=document.getElementById('b9-memory-toggle');if(!mode)return;
+ const blocks=[...document.querySelectorAll('[data-b9-retrieval]')];let active=false;
+ function setBlock(b,hidden){b.dataset.b9Hidden=String(hidden);const q=b.querySelector('[data-b9-reveal]'),e=b.querySelector('.b9-expected');q.setAttribute('aria-expanded',String(!hidden));q.textContent=hidden?'Comparer mon explication':'Masquer à nouveau';e.hidden=hidden;}
+ mode.addEventListener('click',()=>{active=!active;document.body.classList.toggle('b9-memory',active);mode.setAttribute('aria-pressed',String(active));mode.textContent=active?'Quitter le mode mémoire':'Passer en mode mémoire';blocks.forEach(b=>setBlock(b,active));});
+ blocks.forEach(b=>{b.querySelector('[data-b9-reveal]').addEventListener('click',()=>{setBlock(b,b.dataset.b9Hidden!=='true')});b.querySelector('[data-b9-clear]').addEventListener('click',()=>{b.querySelector('[contenteditable]').textContent='';setBlock(b,true);b.querySelector('[contenteditable]').focus()});});
+})();
+</script>
 </body>
 </html>

@@ -1818,6 +1818,21 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b9-retrieval-style">
+@media screen{
+.b9-toolbar{margin:12px 0;padding:14px;background:#eff8fb;color:#15394f;border:1px solid #9dbbc8;border-radius:12px}
+.b9-toolbar button,.b9-actions button{background:#14516b;color:#fff;border:2px solid #14516b;border-radius:8px;min-height:44px;padding:.55rem .8rem;font-weight:700;cursor:pointer}
+.b9-toolbar button:focus-visible,.b9-actions button:focus-visible,.b9-actions [contenteditable]:focus-visible{outline:3px solid #965000;outline-offset:3px}
+.b9-toolbar p,.b9-actions p{margin:.5rem 0}.b9-toolbar a{color:#14516b;font-weight:700;min-height:44px;display:inline-flex;align-items:center;margin-right:.65rem}
+.b9-actions{display:none;background:#eef8fc;color:#15394f;border:1px solid #9dbbc8;padding:12px;margin:10px 0;border-radius:10px;overflow-wrap:anywhere;min-width:0}
+body.b9-memory .b9-actions{display:block}
+body.b9-memory .cartes .r{display:none!important}
+body.b9-memory .bloc[data-b9-hidden="true"] > :not(h2):not(.b9-actions){display:none!important}
+.b9-actions [contenteditable]{min-height:70px;white-space:pre-wrap;overflow-wrap:anywhere;border:2px solid #64869a;background:white;color:#15394f;border-radius:7px;padding:8px;margin:.45rem 0}
+.b9-expected[hidden]{display:none!important}.b9-expected{border-left:4px solid #176a56;background:#e8f4ec;padding:9px;color:#164b3d}
+}
+@media print{.b9-toolbar,.b9-actions{display:none!important}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="sequence_3e_C8.2_mat-de-la-station.html">📘 La séquence</a><a href="lexique_3e_C8.2.html">📖 Lexique</a></nav>
@@ -1826,7 +1841,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <h1>📌 Synthèse élève — Le mât de la station&nbsp;: proposer un protocole</h1>
 <p class="pb">Inventer l'essai qui répond à la question de la mairie, puis dire ce qu'il ne prouve pas.</p>
 <div class="badges ligne-comp"><span class="badge niveau">Niveau 3e</span> <span title="Programme 2024 — 3e_C8.2 : Proposer un protocole de test pour valider la tenue mécanique d’un matériau." class="badge code">3e_C8.2</span> <span title="Programme 2024 — 3e_C3.4 : Définir et mettre en œuvre un protocole pour mesurer une caractéristique, une performance d’un objet ou système technique." class="badge code">3e_C3.4 (appui)</span></div>
-<div class="toolbar"><button class="btn" onclick="window.print()">🖨 Imprimer (2 pages A4)</button></div>
+<div class="toolbar"><button class="btn" onclick="window.print()">🖨 Imprimer (2 pages A4)</button></div><aside class="b9-toolbar" aria-label="Mode mémoire de la synthèse"><strong>Réviser activement, sans note</strong><p>En mode mémoire, les réponses courtes de la carte et les explications des deux repères ci-dessous se masquent. Retrouve l'idée, teste-la sur un exemple inédit, puis compare. La synthèse complète reste disponible à tout moment.</p><button id="b9-memory-toggle" type="button" aria-pressed="false">Passer en mode mémoire</button><p>Accès direct&nbsp;: <a href="#partie-3">Repère 3</a> <a href="#partie-6">Repère 6</a></p></aside>
 
 <!-- ══ La carte « Ce que je dois retenir » (règle d'or n°316) ══ -->
 <section class="carte" aria-labelledby="carte-titre">
@@ -1893,9 +1908,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </div>
 
 <!-- ══ 3 ══ -->
-<div class="bloc faire">
+<div class="bloc faire" data-b9-retrieval="3" data-b9-hidden="false">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
-  <h2 id="partie-3" style="margin-top:0">3. Quelles décisions prendre avant l'essai&nbsp;?</h2>
+  <h2 id="partie-3" style="margin-top:0">3. Quelles décisions prendre avant l'essai&nbsp;?</h2><div class="b9-actions" aria-label="Rappel actif facultatif — repère 3"><strong>Cas de transfert · fictif, sans note</strong><p>Deux maquettes simulées affichent 3 mm et 5 mm de déplacement à même sollicitation. Quels éléments du protocole faut-il maintenir identiques pour comparer ?</p><p>Réponds oralement, sur papier ou dans la zone ci-dessous. Ton texte n’est ni noté ni enregistré par ce module.</p><div contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mon explication pour le repère 3" tabindex="0"></div><button type="button" data-b9-reveal aria-expanded="false" aria-controls="b9-expected-3">Comparer mon explication</button> <button type="button" data-b9-clear>Effacer mon brouillon</button><div class="b9-expected" id="b9-expected-3" hidden><strong>Repère de comparaison :</strong> Mêmes conditions de fixation, même sollicitation, même méthode et point de mesure ; préciser le facteur comparé, éventuellement la géométrie.<p>Vérifie les termes et l’argument, puis reformule avec tes mots. Ce retour n’est pas une note.</p></div></div>
   <p>Proposer un protocole, c'est décider avant d'essayer. Le protocole attendu tient en six lignes&nbsp;:</p>
   <div class="chaine etapes six">
     <div><b>1. La sollicitation</b>Pousser à l'horizontale en tête, par paliers, comme le vent.</div>
@@ -1945,9 +1960,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </div>
 
 <!-- ══ 6 ══ -->
-<div class="bloc savoir">
+<div class="bloc savoir" data-b9-retrieval="6" data-b9-hidden="false">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
-  <h2 id="partie-6" style="margin-top:0">6. Que ton essai ne voit-il pas&nbsp;?</h2>
+  <h2 id="partie-6" style="margin-top:0">6. Que ton essai ne voit-il pas&nbsp;?</h2><div class="b9-actions" aria-label="Rappel actif facultatif — repère 6"><strong>Cas de transfert · fictif, sans note</strong><p>Peut-on conclure que la maquette à 3 mm résiste mieux à la rupture ?</p><p>Réponds oralement, sur papier ou dans la zone ci-dessous. Ton texte n’est ni noté ni enregistré par ce module.</p><div contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mon explication pour le repère 6" tabindex="0"></div><button type="button" data-b9-reveal aria-expanded="false" aria-controls="b9-expected-6">Comparer mon explication</button> <button type="button" data-b9-clear>Effacer mon brouillon</button><div class="b9-expected" id="b9-expected-6" hidden><strong>Repère de comparaison :</strong> Non. On observe ici une déformation moindre dans la simulation ; la charge de rupture n’a pas été mesurée. Ne pas confondre rigidité et résistance.<p>Vérifie les termes et l’argument, puis reformule avec tes mots. Ce retour n’est pas une note.</p></div></div>
   <p>Le banc pousse une fois, sur un profilé neuf, dans une salle sèche. Chaque candidat garde un angle mort&nbsp;:</p>
   <div class="chaine cinq">
     <div><b>Tube aluminium</b>La fatigue&nbsp;: il vibre sans cesse au vent.</div>
@@ -2508,5 +2523,14 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b9-retrieval-script">
+(function(){
+ const mode=document.getElementById('b9-memory-toggle');if(!mode)return;
+ const blocks=[...document.querySelectorAll('[data-b9-retrieval]')];let active=false;
+ function setBlock(b,hidden){b.dataset.b9Hidden=String(hidden);const q=b.querySelector('[data-b9-reveal]'),e=b.querySelector('.b9-expected');q.setAttribute('aria-expanded',String(!hidden));q.textContent=hidden?'Comparer mon explication':'Masquer à nouveau';e.hidden=hidden;}
+ mode.addEventListener('click',()=>{active=!active;document.body.classList.toggle('b9-memory',active);mode.setAttribute('aria-pressed',String(active));mode.textContent=active?'Quitter le mode mémoire':'Passer en mode mémoire';blocks.forEach(b=>setBlock(b,active));});
+ blocks.forEach(b=>{b.querySelector('[data-b9-reveal]').addEventListener('click',()=>{setBlock(b,b.dataset.b9Hidden!=='true')});b.querySelector('[data-b9-clear]').addEventListener('click',()=>{b.querySelector('[contenteditable]').textContent='';setBlock(b,true);b.querySelector('[contenteditable]').focus()});});
+})();
+</script>
 </body>
 </html>
