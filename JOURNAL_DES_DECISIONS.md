@@ -49632,3 +49632,9 @@ passage : `tests_3e_C8.2_sequence.mjs` (49/50, déjà sur `main`) cherchait enco
 
 - Mandat visuel autonome de Pascal : photographie authentique de professionnels et drone civil au sol lors d’un brûlage dirigé dans la forêt nationale d’Inyo, Californie, 24/06/2023 (Lisa Cox / USDA Forest Service, domaine public aux États-Unis, provenance et statut dans SOURCES_MEDIAS). Le lieu et la date sont explicitement distingués du scénario fictif Tsinghua et des données françaises. Aucune consigne de vol ; ancienne illustration Canva inchangée, volet facultatif et synthèse conservée.
 - Dérivé local 1500 × 939 sans recadrage ni retouche ; 19 scripts identiques, inversion exacte du seul fragment figure, rapport de contrôles ciblés. Aucune activité, donnée, programme, QCM, synthèse, voix ou film modifié. Garde et Pages à vérifier après PR.
+
+
+### 29/12/2026 : Sentinelle, référence géométrique de la patère (5e C8.1)
+
+- Mandat de Pascal : continuer les modélisations fidèles au prototype du TP. L'illustration Canva présente des crochets courbes ; le modèle de calcul utilise un bras rectangulaire de 60 × 25 × 12 mm. Conserver intégralement le visuel de contexte, et fournir au point d'usage du simulateur une référence Blender exacte, sans simuler la flexion ni choisir un matériau. Le mur est symbolique et non coté.
+- 19 scripts identiques, insertion réversible exactement ; géométrie vérifiée à 1e-6 m. Modèle portable, script et données de contrôle dans le dossier, provenance CC0, rapport de contrôles ciblés. Aucune question, donnée, programme, QCM, synthèse, voix, film ou autre séquence modifié. Garde et Pages à vérifier après PR.
