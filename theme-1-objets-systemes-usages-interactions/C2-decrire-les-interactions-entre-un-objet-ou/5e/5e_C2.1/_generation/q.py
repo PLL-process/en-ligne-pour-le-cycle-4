@@ -207,13 +207,12 @@ q("C2.1", "Un interacteur non vivant", "La pluie est un interacteur de la statio
   "Un interacteur n'a pas besoin d'être vivant.")
 
 q("C2.1", "Un interacteur invisible", "Le réseau informatique auquel la borne est reliée…",
-  ["est un interacteur : sans lui, rien ne se débloque",
+  ["est un interacteur extérieur : dans ce scénario, la borne en dépend",
    "n'est pas un interacteur, car on ne le voit pas",
    "fait partie intégrante de la station elle-même",
    "ne compte que les jours où la connexion est coupée"],
-  "Un interacteur peut être immatériel. Le test est toujours le même : si on l'enlève, l'objet "
-  "rend-il encore son service ?",
-  "Réseau coupé : la borne s'allume toujours, mais plus aucun vélo ne sort.",
+  "<b>Relation.</b> Le réseau se trouve en dehors de la borne et échange des informations avec elle, via des équipements matériels.<br><b>Limite.</b> Un interacteur n’est pas défini par son caractère indispensable : même la pluie peut entrer en relation avec l’objet.",
+  "Dans ce scénario connecté, une coupure empêche la délivrance du vélo.",
   "Ne recenser que ce qu'on peut toucher.",
   ["",
    "La visibilité n'est pas un critère : l'électricité non plus ne se voit pas, et personne ne doute qu'elle soit indispensable à la borne.",
@@ -248,7 +247,7 @@ q("C2.1", "Ce qui alimente", "Parmi ces interacteurs, lequel apporte de l'énerg
   "Sans courant, ni écran, ni lecteur, ni verrou électrique.",
   "Oublier l'énergie et le réseau, parce qu'ils ne se voient pas.",
   ["",
-   "Le vandalisme menace la station, il ne lui apporte rien : c'est un interacteur, mais de la deuxième question, pas de la première.",
+   "Le vandalisme est une action qui menace la station, pas une source d’énergie. On peut identifier les personnes ou les éléments extérieurs concernés.",
    "La largeur du trottoir contraint l'implantation : elle limite ce qu'on peut installer, sans rien fournir à la station.",
    "Le riverain subit la présence de la station et peut s'en plaindre ; il ne lui fournit ni énergie ni information."],
   "Trois questions à se poser : qu'est-ce qui alimente, menace, contraint ?")
@@ -322,14 +321,13 @@ q("C2.1", "Le sel marin", "En bord de mer, l'air salin est un interacteur parce 
    "rend l'air plus lourd à respirer pour les usagers",
    "modifie la couleur des vélos avec le temps",
    "n'agit que sur les bateaux"],
-  "Le sel agit chimiquement sur les matériaux : il transforme l'objet sans que personne n'y touche. "
-  "C'est un interacteur de la famille « environnement ».",
-  "Une vis en acier ordinaire rouille en quelques mois à 200 m du rivage.",
+  "<b>Effet possible.</b> Les sels et l’humidité peuvent accélérer la corrosion de certains métaux.<br><b>À vérifier.</b> Le rythme dépend du matériau, du traitement de surface et de l’exposition.",
+  "Comparer l’état de pièces de même matériau, protégées et non protégées, dans des conditions précisées.",
   "Choisir des matériaux sans regarder où l'objet sera installé.",
   ["",
    "L'effet sur les personnes ne concerne pas la relation avec la station : ce qui compte ici, c'est ce que le sel fait au métal de la borne.",
-   "Le ternissement existe, mais il est superficiel ; le vrai problème est la corrosion, qui fait céder des pièces porteuses et des fixations.",
-   "Le sel voyage dans l'air jusqu'à plusieurs centaines de mètres à l'intérieur des terres : tout mobilier littoral est concerné."],
+   "Une variation d’aspect peut signaler une dégradation, mais elle ne permet pas à elle seule de juger la tenue mécanique.",
+   "Du sel peut être transporté par l’air sur le littoral : les objets exposés peuvent aussi être concernés."],
   "L'air salin transforme l'objet sans que personne n'y touche.")
 
 q("C2.1", "Le geste de recensement", "Pour ne rien oublier en recensant, la bonne méthode est…",
@@ -486,18 +484,17 @@ q("C2.2", "Deux domaines à la fois", "Un même choix peut-il servir deux domain
   "Quand deux domaines se recoupent, dis lequel domine.")
 
 q("C2.2", "Le coût d'un choix", "Un boîtier soudé plutôt que vissé…",
-  ["résiste mieux, mais alourdit la maintenance",
+  ["peut mieux résister à certaines dégradations, mais compliquer la maintenance",
    "est un meilleur choix dans absolument tous les cas",
    "ne change rien pour ceux qui l'utilisent",
    "coûte forcément plus cher à fabriquer"],
-  "Un choix technique n'est jamais gratuit : il déplace le problème ailleurs. Savoir dire OÙ, "
-  "c'est lire un objet.",
-  "Soudé : impossible d'ouvrir sans découper. Chaque réparation devient un chantier.",
+  "<b>Compromis envisagé.</b> Une fermeture soudée peut rendre un accès plus difficile, mais aussi compliquer une réparation.<br><b>Preuve manquante.</b> La résistance et la réparabilité dépendent de la conception ; elles se comparent avec des critères et des essais adaptés.",
+  "Un capot soudé non démontable peut demander une intervention plus lourde qu’un capot accessible.",
   "Évaluer un choix sur un seul critère.",
   ["",
-   "Aucun choix n'est meilleur sur tous les plans : celui-ci gagne en résistance et perd en réparabilité, ce qui peut condamner l'objet entier à la première panne.",
+   "Aucun choix n'est meilleur partout : les bénéfices et limites dépendent des conditions et de la conception.",
    "L'agent de maintenance, lui, le sent immédiatement — et l'usager aussi, le jour où la borne reste hors service en attendant une intervention lourde.",
-   "Une soudure est souvent MOINS chère à produire qu'un assemblage vissé : ce qu'elle coûte, elle le coûte plus tard, à l'entretien."],
+   "Le coût de fabrication dépend des procédés, des matériaux et de la série ; il faut aussi considérer le coût d'entretien."],
   "Un choix technique déplace le problème ailleurs.")
 
 q("C2.2", "Deux réponses au même problème", "Une autre station abrite ses bornes sous un auvent au lieu de les incliner. Cela montre que…",
@@ -547,17 +544,16 @@ q("C2.2", "Justifier, pas décrire", "Laquelle de ces phrases explique vraiment 
   "Expliquer, c'est relier la forme à un interacteur.")
 
 q("C2.2", "Le développement durable comme domaine", "Les pièces de la borne se remplacent une par une plutôt que de former un bloc soudé. Ce choix relève du développement durable parce que…",
-  ["un objet réparable dure, donc use moins de matière",
+  ["un objet réparable peut durer davantage et éviter de remplacer tout l’objet",
    "les pièces sont faites de matériaux naturels",
    "le recyclage en fin de vie sera plus facile",
    "cela rend la borne plus agréable à regarder"],
-  "Un choix « en lien avec le développement durable » porte sur la matière, l'énergie et la durée "
-  "de vie de l'objet — et il se prend dès la conception, pas à la fin.",
-  "Bloc soudé : une seule panne condamne toute la borne, qu'il faut alors reproduire entièrement.",
+  "<b>Intention.</b> Remplacer une seule pièce peut réduire les ressources mobilisées par la réparation.<br><b>Condition.</b> Le bénéfice dépend de la durée réelle, des pièces disponibles et des ressources employées. Un objet réparable n’est pas automatiquement durable.",
+  "Si une pièce seule est en panne et remplaçable, on peut réparer plutôt que remplacer toute la borne.",
   "Croire que le développement durable ne concerne que le tri et le recyclage.",
   ["",
    "La nature du matériau n'est pas le critère : une pièce en plastique remplaçable évite plus de gaspillage qu'une pièce en bois soudée à tout le reste.",
-   "Le recyclage n'est que la dernière étape ; l'essentiel se joue bien avant, en faisant durer l'objet — un objet réparé n'a pas besoin d'être recyclé.",
+   "La possibilité de démontage peut aussi aider au recyclage, mais le mécanisme demandé ici est la prolongation de la durée d’usage.",
    "L'apparence ne change pas selon que les pièces sont vissées ou soudées, et de toute façon l'esthétique n'est pas l'un des trois domaines de ce code."],
   "Développement durable : la matière, l'énergie, la durée de vie — dès la conception.")
 

@@ -253,6 +253,11 @@ def construire(gabarit: str, sortie: str) -> None:
     s = intituler_codes.poser_texte(s)   # chaque étiquette de code dit sa compétence au survol
     s = _poser_aides(s, sortie)   # les aides et les pièges du lot (n°339) : sans cela, régénérer les effacerait
     s = LISIBILITE.poser_page(s, sortie)   # la lisibilité à l'écran, en dernier (n°283)
+    # B10 : source unique locale au C1, jamais le moteur commun ni la banque.
+    from pathlib import Path as _B10Path
+    sys.path.insert(0, str(_B10Path(__file__).resolve().parents[3] / "_generation"))
+    from poser_plan_relecture import poser_plan_relecture
+    s = poser_plan_relecture(s, "qcm_5e_C1.1-C1.6_chengdu.html")
     open(sortie, "w", encoding="utf-8").write(s)
     print("QCM écrit : %s (%d questions, %d illustrées)"
           % (sortie, len(banque.Q), sum(1 for x in banque.Q if "img" in x)))

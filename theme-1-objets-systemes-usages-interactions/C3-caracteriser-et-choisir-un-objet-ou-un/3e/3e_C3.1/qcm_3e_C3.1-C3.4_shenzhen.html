@@ -1055,7 +1055,8 @@ function rendreResultat(){
   $("rTemps").textContent=etat.sansMinuteur?"sans minuteur":fmt(etat.tempsMs);
   /* bilan par compétence */
   const tb=document.querySelector("#tblBilan tbody"); tb.innerHTML="";
-  const acquis=[],arevoir=[];
+  const acquis=[],corriges=[],arevoir=[];
+  const premiers=premiersEssais();
   Object.keys(COMP_LABELS).forEach(c=>{
     const idx=[...Array(N).keys()].filter(i=>QUESTIONS[i].c===c);
     const okC=idx.filter(i=>etat.validees[i]&&etat.reponses[i]===QUESTIONS[i].r).length;
@@ -1070,13 +1071,18 @@ function rendreResultat(){
     tb.insertAdjacentHTML("beforeend",`<tr><td>${COMP_LABELS[c]}</td><td>${okC} / ${idx.length}</td><td class="${cls}">${lbl}</td></tr>`);
     /* notions */
     idx.forEach(i=>{
-      if(etat.validees[i]&&etat.reponses[i]===QUESTIONS[i].r) acquis.push(QUESTIONS[i].n);
+      if(etat.validees[i]&&etat.reponses[i]===QUESTIONS[i].r){
+        if(premiers[i]===QUESTIONS[i].r) acquis.push(QUESTIONS[i].n);
+        else corriges.push(QUESTIONS[i].n);
+      }
       else if(etat.validees[i]) arevoir.push(QUESTIONS[i].n+" ("+c+")");
     });
   });
   let html="";
-  if(acquis.length) html+=`<p><b style="color:var(--ok)">Notions maîtrisées :</b> ${[...new Set(acquis)].join(" · ")}</p>`;
-  if(arevoir.length) html+=`<p><b style="color:var(--err)">Notions à revoir :</b> ${[...new Set(arevoir)].join(" · ")} — utilise le mode « Uniquement mes erreurs » puis relis la séquence.</p>`;
+  if(acquis.length) html+=`<p><b style="color:var(--ok)">Réussies dès le premier essai :</b> ${[...new Set(acquis)].join(" · ")} — vérifie que tu sais expliquer le pourquoi de mémoire.</p>`;
+  if(corriges.length) html+=`<p><b style="color:var(--title)">Réussies après reprise :</b> ${[...new Set(corriges)].join(" · ")} — refais-les plus tard sans indice pour vérifier la mémorisation.</p>`;
+  if(acquis.length||corriges.length) html+="<p>Une notion peut apparaître dans plusieurs groupes : ces résultats concernent les questions faites, pas une maîtrise certifiée.</p>";
+  if(arevoir.length) html+=`<p><b style="color:var(--err)">Erreurs encore présentes :</b> ${[...new Set(arevoir)].join(" · ")} — utilise le mode « Uniquement mes erreurs » puis relis la séquence.</p>`;
   /* les pièges où l'élève s'est trompé, et la révision qui les travaille (audit du 17/11/2026) */
   const rates={}; [...Array(N).keys()].forEach(i=>{ const f=piege(i); if(f&&etat.validees[i]&&etat.reponses[i]!==QUESTIONS[i].r) rates[f]=(rates[f]||0)+1; });
   const fs=Object.keys(rates).sort((a,b)=>rates[b]-rates[a]);
