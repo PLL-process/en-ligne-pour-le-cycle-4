@@ -1,0 +1,13 @@
+# 4e C4.1–C4.2–C4.4 · Book Train / Schœlcher, Fort-de-France
+
+Base exacte GitHub 79035f21acdde363ba033f49b8b245e7ebeaffdd (arbre 77d32b6c21c414846a0139027521becfa27c20de). Fichiers utiles téléchargés et SHA Git vérifiés.
+
+**Avant** : petite illustration Canva d’un wagonnet approximatif sur rail vertical dans la réserve, employée seulement dans la synthèse. Situation déclenchante textuelle, sans image martiniquaise.
+
+**Après** : BD réaliste premium en deux plans. La façade de la bibliothèque Schœlcher est reconnaissable ; à Fort-de-France, deux élèves et une bibliothécaire fictifs étudient sur ordinateur un dessin de wagonnet du véritable Book Train de New York, nettement indiqué sur l’écran. Aucun système n’est représenté comme installé dans la bibliothèque martiniquaise. Le wagonnet rouge avec bac gris correspond à la forme étudiée dans la référence photographique ; dessin simplifié de contexte, et non document technique ni modèle à l’échelle. Une seule nacelle, pas de réponse sur la circulation. Le vrai fonctionnement reste à rechercher dans les ressources inchangées.
+
+**Références** : photographie de façade David Stanley (09/12/2019, CC BY 2.0) https://commons.wikimedia.org/wiki/File:Biblioth%C3%A8que_Schoelcher_(49812039262).jpg, original 1024×768 téléchargé et examiné ; source technique officielle NYPL https://visitorcenter.nypl.org/ et photographie du chariot consultée dans le reportage Hyperallergic de septembre 2016, uniquement pour vérifier forme et couleurs, sans reproduire la photographie. La scène intérieure est fictive, non un relevé de la bibliothèque réelle. Crédits fournis dans la légende et SOURCES_MEDIAS.
+
+**Contrôle artistique** : lumière tropicale naturelle devant façade, ciel bleu et ombres crédibles ; lumière intérieure ambiante et lisibilité du chariot ; proportions des personnages, posture et doigts inspectés, aucune anomalie flagrante. Le contexte martiniquais prime ; New York est le système de référence. Ni réponse à un exercice ni données supplémentaires.
+
+**Contrôles réels** : JPEG 1536×1024, 624735 octets, SHA256 7fab9c74d814a87c9127373b2a7dc8b7a7cdfa6e8d8a1ee055be3d94a988b861. 18+6 scripts identiques, 14+5 exécutables vérifiés par Node --check. 495+11 IDs uniques inchangés ; 684+1 contrôles HTML inchangés. Tous les exercices, données, QCM, corrections, schémas scientifiques, voix, films, TP et captures restent intacts. Ancien Canva non modifié, volet historique facultatif ajouté. Comparatifs AVANT.jpg, APRES.jpg, AVANT.png natif. Aucun test navigateur ou tactile revendiqué ; publication et contrôle pages par orchestrateur. Aucun GitHub écrit.

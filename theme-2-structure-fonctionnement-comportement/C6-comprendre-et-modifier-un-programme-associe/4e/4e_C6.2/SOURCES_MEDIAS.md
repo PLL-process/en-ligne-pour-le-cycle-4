@@ -104,3 +104,10 @@ Dessins originaux, écrits en code dans la page (SVG en ligne, aucun fichier ima
 | Bloc | Ce que montre le dessin | Source |
 |---|---|---|
 | `#ep-domotique-stores` | deux algorigrammes de store côte à côte (Bonus), dessinés par le script de la page, et deux stores | `_generation/essais_predits/ep-domotique-stores.ep` |
+
+
+## 29/12/2026 — Arrosage automatique : ancrage Martinique
+
+- `Images/situation_arrosage_sainte_luce_bd.jpg` : BD originale IA (ChatGPT), JPEG 1536×1024, SHA256 `35701bb7f448c250cd056e2a3d821c8d6771c2b3c8befa2dbb32f7d02d30c613`. Fiction pédagogique dans l'architecture documentée du collège de Sainte-Luce (photo Académie de Martinique, 2015, [lien](https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), consultée ; non republiée). Continuité des personnages et décor de l'illustration précédente du T2 C4.1 `situation_jardin_connecte_martinique.jpg` du dépôt ; prototype simplifié un bac. Aucun câblage électrique exact n'est revendiqué, aucun code ni réponse révélée.
+- Premier rendu rejeté : circuit hydraulique retournant à la cuve ; deuxième rendu avec raccords ambigus rejeté ; troisième rendu inspecté et revu indépendamment : conduite de la cuve vers la pompe puis le bac, deux ports, câble de sonde distinct ; connexions électriques non représentées. Lumière de fin d'après-midi, ombres physiques, lisibilité du matériel.
+- Ancien Canva Brooklyn inchangé, conservé dans le volet de comparaison avec sa légende d'origine. Les autres médias, schémas scientifiques, captures, code, exercices, films et voix restent inchangés.
