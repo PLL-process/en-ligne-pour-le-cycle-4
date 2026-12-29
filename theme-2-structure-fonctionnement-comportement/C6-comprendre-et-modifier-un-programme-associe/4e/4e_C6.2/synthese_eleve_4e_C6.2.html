@@ -1846,6 +1846,24 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 .b8-transfer [hidden]{display:none!important}
 @media print{.b8-transfer{display:none!important}}
 </style>
+<style id="b9-restitution-css">
+.b9-restitution{margin:8px 0 12px;padding:12px;border:1px solid #6395ab;border-radius:10px;background:#fff;color:#15394f;min-width:0}
+.b9-restitution .b9-prompt{margin:2px 0 8px;font-size:1rem;font-weight:650;color:#15394f!important;line-height:1.45}
+.b9-restitution .b9-draft{min-height:100px;padding:10px;border:2px solid #7899aa;border-radius:8px;background:#f8fbfc;color:#15394f!important;box-sizing:border-box;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap;cursor:text}
+.b9-restitution .b9-draft:empty::before{content:attr(data-placeholder);color:#4b6575;pointer-events:none}
+.b9-restitution .b9-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:7px;margin:9px 0}
+.b9-restitution button{min-height:44px;padding:8px 10px;border:1px solid #245b79;border-radius:8px;background:#245b79!important;color:#fff!important;font:inherit;font-weight:700;line-height:1.35;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.b9-restitution button[data-b9-oral],.b9-restitution button[data-b9-clear]{background:#fff!important;color:#15394f!important}
+.b9-restitution button[data-b9-oral][aria-pressed=true]{background:#d9f0e9!important;border:2px solid #14626d}
+.b9-restitution button:disabled{background:#e5edf1!important;color:#526b79!important;cursor:not-allowed;border-color:#a2b9c5}
+.b9-restitution :is(button,[contenteditable]):focus-visible{outline:3px solid #a34a00;outline-offset:3px}
+.b9-restitution .b9-example{margin:8px 0 0;padding:10px;border-left:3px solid #14626d;background:#eff7fb;border-radius:6px;color:#15394f}
+.b9-restitution p{margin:5px 0;color:#15394f!important;line-height:1.45}
+.b9-restitution .b9-status{font-size:.875rem;min-height:1.4em}
+.b9-restitution [hidden],.b9-assiste[hidden]{display:none!important}
+@media (max-width:480px){.b9-restitution{padding:9px}.b9-restitution .b9-actions{grid-template-columns:1fr}}
+@media print{.b9-restitution,.b9-assiste{display:none!important}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="sequence-jardin-connecte-arrosage-automatique.html">← Séquence</a><a href="qcm_4e_C6.2_arrosage_automatique.html">🧠 <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr></a><a href="lexique_4e_C6.2.html">📖 Lexique</a></nav>
@@ -1921,7 +1939,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: lire 512 comme un pourcentage. 512 sur 1&nbsp;023, c'est à peu près la
   moitié&nbsp;: 50&nbsp;%.</p>
 
-<details class="b8-transfer" data-b8-mode="single" data-b8-expected="[0]" data-b8-hint1="Les nombres ne portent pas automatiquement les mêmes unités." data-b8-hint2="La conversion dépend du capteur et du programme." data-b8-explanation="Une valeur brute ne devient un indice en pourcentage qu’après la conversion prévue et, si nécessaire, un étalonnage."><summary>🎯 Transfert minute · Échelle et unité — une valeur brute n’est pas un pourcentage <small>(facultatif, sans note)</small></summary><span class="b8-kicker">Raisonner · vérifier</span><p class="b8-prompt">Une entrée analogique renvoie 512. Une autre page affiche 50 %. Quelle précaution dois-tu prendre avant de dire que ces valeurs décrivent la même humidité ?</p><p>Choisis une proposition.</p><div class="b8-options" role="group" aria-label="Propositions"><button type="button" class="b8-option" data-b8-choice="0" aria-pressed="false">Vérifier la plage, la formule de conversion et l’étalonnage utilisés.</button><button type="button" class="b8-option" data-b8-choice="1" aria-pressed="false">Lire 512 comme 512 %.</button><button type="button" class="b8-option" data-b8-choice="2" aria-pressed="false">Diviser toujours par 10, quelle que soit la sonde.</button></div><div class="b8-actions"><button type="button" data-b8-check>Vérifier</button><button type="button" data-b8-reset>Recommencer</button><button type="button" data-b8-method hidden>Voir la méthode</button></div><p class="b8-feedback" data-b8-feedback role="status" aria-live="polite">À toi de jouer.</p></details>
+<details class="b8-transfer" data-b8-mode="single" data-b8-expected="[0]" data-b8-hint1="Les nombres ne portent pas automatiquement les mêmes unités." data-b8-hint2="La conversion dépend du capteur et du programme." data-b8-explanation="Une valeur brute ne devient un indice en pourcentage qu’après la conversion prévue et, si nécessaire, un étalonnage."><summary>🎯 Restitution minute · Échelle et unité — une valeur brute n’est pas un pourcentage <small>(facultatif, sans note)</small></summary><span class="b8-kicker">Raisonner · vérifier</span><p class="b8-prompt">Une entrée analogique renvoie 512. Une autre page affiche 50 %. Quelle précaution dois-tu prendre avant de dire que ces valeurs décrivent la même humidité ?</p><section class="b9-restitution" aria-label="Rappel actif avant les propositions"><span class="b8-kicker">1 · Je restitue de mémoire</span><p class="b9-prompt">Rédige une phrase indiquant ce qu’est 512, puis explique quelles informations sont nécessaires pour l’interpréter comme un pourcentage.</p><p>Ton brouillon reste sur cette page jusqu’à son rechargement, sans note ni sauvegarde séparée. Il ne fait l’objet d’aucune correction automatique.</p><div class="b9-draft" data-b9-draft contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mon essai de restitution" spellcheck="true" data-placeholder="Écris ici les éléments dont tu te souviens…"></div><div class="b9-actions"><button type="button" data-b9-oral aria-pressed="false">Je formule ma réponse à voix haute</button><button type="button" data-b9-compare aria-controls="b9-exemple" aria-expanded="false">Comparer avec un exemple</button><button type="button" data-b9-reveal aria-controls="b9-propositions" aria-expanded="false">Voir les propositions si besoin</button><button type="button" data-b9-clear>Effacer mon brouillon</button></div><p class="b9-status" role="status" aria-live="polite">Écris ton essai, ou formule-le à voix haute avant de comparer.</p><aside class="b9-example" id="b9-exemple" hidden aria-label="Exemple et critères de comparaison"><strong>2 · Je compare ma formulation</strong><p>512 est une valeur numérique brute de l’entrée analogique. Pour l’interpréter comme un pourcentage, je dois connaître la plage, la formule de conversion et la calibration propre à cette sonde.</p><p><strong>Critères à retrouver :</strong> Valeur brute ; plage, formule de conversion et calibration adaptées.</p><p>Relis ton propre essai au-dessus : qu’est-ce qui manque ou mérite d’être précisé ?</p></aside><noscript><p>Sans JavaScript : formule d’abord ta réponse à l’oral ou sur papier ; utilise ensuite les propositions d’entraînement ci-dessous.</p></noscript></section><div class="b9-assiste" id="b9-propositions" aria-label="Aide facultative par propositions"><p>Choisis une proposition.</p><div class="b8-options" role="group" aria-label="Propositions"><button type="button" class="b8-option" data-b8-choice="0" aria-pressed="false">Vérifier la plage, la formule de conversion et l’étalonnage utilisés.</button><button type="button" class="b8-option" data-b8-choice="1" aria-pressed="false">Lire 512 comme 512 %.</button><button type="button" class="b8-option" data-b8-choice="2" aria-pressed="false">Diviser toujours par 10, quelle que soit la sonde.</button></div><div class="b8-actions"><button type="button" data-b8-check>Vérifier</button><button type="button" data-b8-reset>Recommencer</button><button type="button" data-b8-method hidden>Voir la méthode</button></div><p class="b8-feedback" data-b8-feedback role="status" aria-live="polite">À toi de jouer.</p></div></details>
 </div>
 
 <!-- ══ 3 ══ -->
@@ -2564,6 +2582,39 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   box.querySelector('[data-b8-reset]').addEventListener('click',()=>{picked=[];tries=0;method.hidden=true;feedback.textContent='À toi de jouer.';paint();});
   method.addEventListener('click',()=>{feedback.textContent='Méthode : '+box.dataset.b8Explanation;});
   paint();
+ });
+})();
+</script>
+<script id="b9-restitution-js">
+(function(){
+ document.querySelectorAll('.b8-transfer').forEach(box=>{
+  const root=box.querySelector('.b9-restitution'),assist=box.querySelector('.b9-assiste');
+  if(!root||!assist)return;
+  const draft=root.querySelector('[data-b9-draft]'),oral=root.querySelector('[data-b9-oral]'),reveal=root.querySelector('[data-b9-reveal]'),compare=root.querySelector('[data-b9-compare]'),clear=root.querySelector('[data-b9-clear]'),example=root.querySelector('.b9-example'),status=root.querySelector('.b9-status');
+  let spoken=false,wasReady=null;
+  function showAssist(show){assist.hidden=!show;reveal.setAttribute('aria-expanded',String(show));reveal.textContent=show?'Masquer les propositions':'Voir les propositions si besoin';}
+  function showExample(show){example.hidden=!show;compare.setAttribute('aria-expanded',String(show));compare.textContent=show?'Masquer l’exemple':'Comparer avec un exemple';}
+  function update(){
+   const ready=spoken||draft.textContent.trim().length>0;
+   reveal.disabled=compare.disabled=!ready;
+   if(ready!==wasReady){status.textContent=ready?'Ton essai est prêt à être comparé. Il reste à vérifier toi-même les critères.':'Écris ton essai, ou formule-le à voix haute avant de comparer.';wasReady=ready;}
+   if(!ready){showAssist(false);showExample(false);}
+  }
+  draft.addEventListener('input',update);
+  draft.addEventListener('paste',e=>{
+   const clip=e.clipboardData;if(!clip)return;
+   e.preventDefault();const text=clip.getData('text/plain');const sel=window.getSelection();
+   if(sel&&sel.rangeCount&&draft.contains(sel.anchorNode)){
+    const range=sel.getRangeAt(0);range.deleteContents();const n=document.createTextNode(text);range.insertNode(n);range.setStartAfter(n);range.collapse(true);sel.removeAllRanges();sel.addRange(range);
+   }else{draft.append(document.createTextNode(text));}
+   update();
+  });
+  draft.addEventListener('drop',e=>e.preventDefault());
+  oral.addEventListener('click',()=>{spoken=!spoken;oral.setAttribute('aria-pressed',String(spoken));oral.textContent=spoken?'Réponse formulée à voix haute':'Je formule ma réponse à voix haute';update();});
+  reveal.addEventListener('click',()=>{if(!reveal.disabled)showAssist(assist.hidden);});
+  compare.addEventListener('click',()=>{if(!compare.disabled)showExample(example.hidden);});
+  clear.addEventListener('click',()=>{draft.textContent='';spoken=false;oral.setAttribute('aria-pressed','false');oral.textContent='Je formule ma réponse à voix haute';box.querySelector('[data-b8-reset]').click();showAssist(false);showExample(false);update();draft.focus();});
+  showAssist(false);showExample(false);update();
  });
 })();
 </script>
