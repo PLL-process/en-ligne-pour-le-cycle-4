@@ -268,6 +268,15 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b11-document-zoom-style">
+#qFigure .b11-doc-viewport{max-width:100%;margin:auto;min-width:0}
+#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:auto;max-height:min(65vh,700px);border:1px solid var(--border,#274a8a);border-radius:8px;overscroll-behavior:contain}
+#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:125%!important;max-width:none!important;margin:0!important;border:0;border-radius:4px}
+#qFigure #b11DocZoom{display:block;min-height:44px;margin:6px auto;white-space:normal}
+#qFigure #b11DocZoom:focus-visible,#qFigure .b11-doc-viewport:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:3px}
+@media (min-width:800px){#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:min(125%,900px)!important}}
+@media print{#qFigure #b11DocZoom{display:none!important}#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:visible;max-height:none;border:0}#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:100%!important;max-width:400px!important}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -378,7 +387,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><figcaption id="qImgCap"></figcaption></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -482,7 +491,7 @@ const QUESTIONS = [
  d:["","S'ils étaient pareils, on n'aurait pas deux unités.","Ce n'est pas une question de taille mais de nature.","La tension se mesure en volts."],
  ret:"Énergie (Wh) = puissance (W) × durée (h)."},
 {c:"C4.1",n:"Calcul d'énergie",q:"D'après ce document, quelle énergie faut-il pour que la station tienne son autonomie exigée ?",
- img:{src:"Images/doc_dimensionner_batterie.svg",alt:"Les données pour dimensionner la batterie de la station. Le besoin : la station consomme 6 W (watts) en continu ; elle doit tenir 72 h (heures) sans réseau, pendant un cyclone ; sa batterie est sous 12 V (volts). Les deux relations : énergie (Wh, wattheures) = puissance (W) × durée (h) ; capacité (Ah, ampères-heures) = énergie (Wh) ÷ tension (V). Le catalogue propose des batteries de 20, 40 et 100 Ah. Le document ne donne aucun résultat de calcul."},
+ img:{src:"Images/doc_dimensionner_batterie_lecture_b11.svg",alt:"Les données pour dimensionner la batterie de la station. Le besoin : la station consomme 6 W (watts) en continu ; elle doit tenir 72 h (heures) sans réseau, pendant un cyclone ; sa batterie est sous 12 V (volts). Les deux relations : énergie (Wh, wattheures) = puissance (W) × durée (h) ; capacité (Ah, ampères-heures) = énergie (Wh) ÷ tension (V). Le catalogue propose des batteries de 20, 40 et 100 Ah. Le document ne donne aucun résultat de calcul."},
  o:["78 Wh (wattheures)","12 Wh (wattheures)","432 Wh (wattheures)","4 320 Wh (wattheures)"],r:2,
  expl:"E = P × t = 6 W × 72 h = 432 Wh. C'est LE calcul de dimensionnement de l'activité 2.",
  ex:"Ensuite : 432 Wh ÷ 12 V (volts) = 36 Ah (ampères-heures) de capacité minimale.",
@@ -490,7 +499,7 @@ const QUESTIONS = [
  d:["6 + 72 = 78 : c'est une addition. Relis la première relation : puissance × durée.","12 serait 2 heures de fonctionnement : relis l'autonomie exigée.","","4 320 serait 720 h, un mois : relis l'autonomie exigée."],
  ret:"6 W × 72 h = 432 Wh."},
 {c:"C4.1",n:"Capacité de batterie",q:"Il faut 432 Wh (wattheures). D'après ce document, quelle capacité minimale pour la batterie ?",
- img:{src:"Images/doc_dimensionner_batterie.svg",alt:"Les données pour dimensionner la batterie de la station. Le besoin : la station consomme 6 W (watts) en continu ; elle doit tenir 72 h (heures) sans réseau, pendant un cyclone ; sa batterie est sous 12 V (volts). Les deux relations : énergie (Wh, wattheures) = puissance (W) × durée (h) ; capacité (Ah, ampères-heures) = énergie (Wh) ÷ tension (V). Le catalogue propose des batteries de 20, 40 et 100 Ah. Le document ne donne aucun résultat de calcul."},
+ img:{src:"Images/doc_dimensionner_batterie_lecture_b11.svg",alt:"Les données pour dimensionner la batterie de la station. Le besoin : la station consomme 6 W (watts) en continu ; elle doit tenir 72 h (heures) sans réseau, pendant un cyclone ; sa batterie est sous 12 V (volts). Les deux relations : énergie (Wh, wattheures) = puissance (W) × durée (h) ; capacité (Ah, ampères-heures) = énergie (Wh) ÷ tension (V). Le catalogue propose des batteries de 20, 40 et 100 Ah. Le document ne donne aucun résultat de calcul."},
  o:["432 Ah (ampères-heures)","12 Ah (ampères-heures)","5 184 Ah (ampères-heures)","36 Ah (ampères-heures)"],r:3,
  expl:"Capacité (Ah) = énergie (Wh) ÷ tension (V) = 432 ÷ 12 = 36 Ah.",
  ex:"D'où le choix d'une 40 Ah du commerce : 36 + une marge.",
@@ -498,20 +507,20 @@ const QUESTIONS = [
  d:["432 est l'énergie en Wh, pas la capacité : relis la seconde relation.","12 V est la tension de la batterie : relis la seconde relation, on divise par elle.","5 184 = 432 × 12 : une multiplication au lieu de la division de la seconde relation.",""],
  ret:"Ah = Wh ÷ V."},
 {c:"C4.1",n:"La marge de sécurité",q:"Le calcul donne 36 Ah (ampères-heures). Dans ce catalogue, pourquoi choisir la batterie de 40 Ah, plutôt qu'une de 36 Ah pile ?",
- img:{src:"Images/doc_dimensionner_batterie.svg",alt:"Les données pour dimensionner la batterie de la station. Le besoin : la station consomme 6 W (watts) en continu ; elle doit tenir 72 h (heures) sans réseau, pendant un cyclone ; sa batterie est sous 12 V (volts). Les deux relations : énergie (Wh, wattheures) = puissance (W) × durée (h) ; capacité (Ah, ampères-heures) = énergie (Wh) ÷ tension (V). Le catalogue propose des batteries de 20, 40 et 100 Ah. Le document ne donne aucun résultat de calcul."},
+ img:{src:"Images/doc_dimensionner_batterie_lecture_b11.svg",alt:"Les données pour dimensionner la batterie de la station. Le besoin : la station consomme 6 W (watts) en continu ; elle doit tenir 72 h (heures) sans réseau, pendant un cyclone ; sa batterie est sous 12 V (volts). Les deux relations : énergie (Wh, wattheures) = puissance (W) × durée (h) ; capacité (Ah, ampères-heures) = énergie (Wh) ÷ tension (V). Le catalogue propose des batteries de 20, 40 et 100 Ah. Le document ne donne aucun résultat de calcul."},
  o:["la batterie vieillit, et le cyclone dure","parce que 40 est un chiffre bien rond","pour dépenser un peu plus d'argent","36 Ah n'existe pas physiquement"],r:0,
- expl:"Un dimensionnement de concepteur inclut une marge : vieillissement (une batterie perd de la capacité), imprévus (72 h peuvent devenir 80). Mais pas de surdimensionnement absurde (100 Ah : coût, poids, impact).",
- ex:"36 → 40 Ah : ~10 % de marge, le bon ordre de grandeur.",
+ expl:"Dans le modèle idéal, le besoin vaut 36 Ah et 40 Ah laisse 4 Ah de marge nominale. Le vieillissement, la température, la capacité réellement utilisable et les pertes peuvent réduire cette marge. Une autonomie réelle se confirme par la fiche de la batterie et un essai adapté.",
+ ex:"40 − 36 = 4 Ah, soit environ 11 % au-dessus du besoin nominal ; cela ne garantit pas 72 h réelles.",
  err:"Choisir « pile-poil » ou, à l'inverse, « énorme pour être tranquille ».",
  d:["","Le rond ne protège de rien.","La marge a une raison technique, pas commerciale.","Des batteries de toutes capacités existent."],
- ret:"Dimensionner = calcul + marge RAISONNÉE (ni trop juste, ni démesurée)."},
+ ret:"Dimensionner : comparer le besoin calculé à la capacité utilisable et justifier une marge, puis vérifier par un essai."},
 {c:"C4.1",n:"Lecture du simulateur",q:"Avec la batterie de 20 Ah (ampères-heures) de ce catalogue : 20 × 12 ÷ 6 = 40 h. Que se passe-t-il ?",
- img:{src:"Images/doc_dimensionner_batterie.svg",alt:"Les données pour dimensionner la batterie de la station. Le besoin : la station consomme 6 W (watts) en continu ; elle doit tenir 72 h (heures) sans réseau, pendant un cyclone ; sa batterie est sous 12 V (volts). Les deux relations : énergie (Wh, wattheures) = puissance (W) × durée (h) ; capacité (Ah, ampères-heures) = énergie (Wh) ÷ tension (V). Le catalogue propose des batteries de 20, 40 et 100 Ah. Le document ne donne aucun résultat de calcul."},
+ img:{src:"Images/doc_dimensionner_batterie_lecture_b11.svg",alt:"Les données pour dimensionner la batterie de la station. Le besoin : la station consomme 6 W (watts) en continu ; elle doit tenir 72 h (heures) sans réseau, pendant un cyclone ; sa batterie est sous 12 V (volts). Les deux relations : énergie (Wh, wattheures) = puissance (W) × durée (h) ; capacité (Ah, ampères-heures) = énergie (Wh) ÷ tension (V). Le catalogue propose des batteries de 20, 40 et 100 Ah. Le document ne donne aucun résultat de calcul."},
  o:["elle tient les 72 h sans aucun problème","la station s'éteint après 40 h","elle fonctionne simplement plus vite","le panneau compense forcément le manque"],r:1,
- expl:"40 h < 72 h : la batterie se vide avant la fin du scénario. Sous cyclone, ciel couvert : le panneau ne compense presque pas. C'est exactement l'essai « insuffisant » du verrou.",
+ expl:"Dans le modèle, 20 Ah × 12 V ÷ 6 W = 40 h, inférieur au besoin de 72 h. Aucune recharge solaire n’est comptée dans ce calcul ; on ne connaît pas la production réelle pendant le cyclone. La durée réelle dépend aussi des pertes et de la capacité utilisable.",
  ex:"Voilà pourquoi le calcul AVANT l'achat évite la catastrophe APRÈS.",
- err:"Compter sur le panneau en plein cyclone.",
- d:["40 < 72 : relis l'autonomie exigée, le compte n'y est pas.","","Une station ne « fonctionne pas plus vite » : elle fonctionne ou pas.","Ciel de cyclone : recharge quasi nulle. Le document ne compte aucun panneau dans l'autonomie."],
+ err:"Ajouter une production photovoltaïque non mesurée au calcul d’autonomie.",
+ d:["Compare la durée donnée au besoin exigé.", "", "La vitesse de fonctionnement n’est pas ce que mesure ce calcul.", "Le calcul fourni ne contient aucune recharge solaire : on ne peut pas lui attribuer cette production."],
  ret:"Autonomie (h) = capacité (Ah) × tension (V) ÷ consommation (W) — à comparer au besoin."},
 {c:"C4.1",n:"Le basculement",q:"Le bloc « basculement secteur / batterie » sert à…",
  o:["recharger la batterie avec le réseau EDF seulement","couper la station pendant la nuit","utiliser EDF, puis basculer sans coupure","recharger le réseau EDF avec le panneau"],r:2,
@@ -550,7 +559,7 @@ const QUESTIONS = [
  d:["Le prix seul n'est pas une justification technique.","L'esthétique n'est pas une contrainte du site.","","Nommer n'est pas justifier."],
  ret:"Justifier = argumenter avec les contraintes techniques ET environnementales."},
 {c:"C4.2",n:"Contrainte embruns",q:"Pourquoi l'acier BRUT est-il exclu pour le mât, alors qu'il est moins cher ?",
- img:{src:"Images/doc_contraintes_site.svg",alt:"Ce que le lieu fait subir à la station, en bord de mer, à la Martinique. Vent : jusqu'à 230 km/h (kilomètres par heure) pendant un cyclone ; il pousse et secoue toutes les pièces. Embruns : le vent porte de l'eau de mer salée jusqu'à la station, toute l'année. Soleil : des rayons UV (ultraviolets) très forts, toute l'année. Chaleur et humidité : l'air est chaud et humide, les pluies sont fortes, et l'électronique chauffe aussi. Environnement : fabriquer, transporter et jeter une pièce pollue. Le document ne dit pas quel matériau choisir."},
+ img:{src:"Images/doc_contraintes_site_lecture_b11.svg",alt:"Ce que le lieu fait subir à la station, en bord de mer, à la Martinique. Vent : jusqu'à 230 km/h (kilomètres par heure) pendant un cyclone ; il pousse et secoue toutes les pièces. Embruns : le vent porte de l'eau de mer salée jusqu'à la station, toute l'année. Soleil : des rayons UV (ultraviolets) très forts, toute l'année. Chaleur et humidité : l'air est chaud et humide, les pluies sont fortes, et l'électronique chauffe aussi. Environnement : fabriquer, transporter et jeter une pièce pollue. Le document ne dit pas quel matériau choisir."},
  o:["les embruns salins le feraient rouiller","il est trop lourd pour être transporté","il attire la foudre plus que les autres","il est formellement interdit par la loi"],r:0,
  expl:"Au bord de mer, le sel accélère énormément la corrosion. La galvanisation (couche de zinc) protège l'acier : on garde sa solidité SANS sa faiblesse.",
  ex:"Un lampadaire de bord de mer pose le même problème : l'acier galvanisé, contre le sel.",
@@ -1621,5 +1630,9 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-document-zoom-js">(()=>{'use strict';const f=document.getElementById('qFigure'), img=document.getElementById('qImg'), view=document.getElementById('b11DocViewport'), btn=document.getElementById('b11DocZoom'), q=document.getElementById('qTexte');if(!f||!img||!view||!btn||!q)return;let cle=null;
+function mode(on){view.classList.toggle('b11-doc-agrandi',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Ajuster le document à la page':'Agrandir le document ici';if(on){view.setAttribute('tabindex','0');view.setAttribute('role','region');view.setAttribute('aria-label','Document agrandi, défiler pour le lire');}else{view.removeAttribute('tabindex');view.removeAttribute('role');view.removeAttribute('aria-label');view.scrollTop=0;view.scrollLeft=0;}}
+function synchroniser(){const k=q.textContent+'|'+(img.getAttribute('src')||'');if(k!==cle){cle=k;mode(false);}}
+btn.addEventListener('click',()=>{synchroniser();mode(btn.getAttribute('aria-pressed')!=='true');});new MutationObserver(synchroniser).observe(img,{attributes:true,attributeFilter:['src']});new MutationObserver(synchroniser).observe(q,{childList:true,characterData:true,subtree:true});synchroniser();})();</script>
 </body>
 </html>

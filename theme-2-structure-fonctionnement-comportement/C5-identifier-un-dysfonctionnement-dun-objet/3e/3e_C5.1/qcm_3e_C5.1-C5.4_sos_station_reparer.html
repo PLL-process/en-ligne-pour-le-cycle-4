@@ -266,6 +266,7 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b11-qcm-parcours-style">#corrBloc h3:focus-visible,#qTexte:focus-visible,#corrBloc:focus-visible{outline:3px solid #61dafb;outline-offset:3px;border-radius:4px}#corrBloc .bloc-detail{overflow-wrap:anywhere;line-height:1.55}#corrBloc .btn,#qOptions .option{min-height:44px}#qOptions .option{white-space:normal;overflow-wrap:anywhere}#qOptions .option>span:nth-child(2){min-width:0;overflow-wrap:anywhere}</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -441,11 +442,11 @@ const QUESTIONS = [
 {c:"C5.1",n:"Lire les constats",q:"La LED d'alimentation du boîtier est ALLUMÉE et l'application reçoit encore les mesures. Que peut-on en déduire ?",
  img:{src:"Images/station_en_panne_symptomes.svg",alt:"Relevé des symptômes de la station : sirène muette, LED allumée, mesures reçues, girouette cassée"},
  o:["la batterie est certainement morte","batterie et microcontrôleur sont peu suspects","la sirène fonctionne correctement","on ne peut rien en déduire pour l'instant"],r:1,
- expl:"Les constats POSITIFS sont aussi des indices : si le boîtier est alimenté et transmet, la batterie et le microcontrôleur travaillent. Le diagnostic peut se concentrer sur la branche de la sirène.",
+ expl:"Dans le scénario, la LED allumée et les mesures reçues montrent qu’au moins une partie de l’alimentation et du traitement fonctionne. Cela rend une coupure totale moins probable, mais n’écarte pas une batterie qui chute sous charge ni une alimentation locale défectueuse. Pour poursuivre, suivre les points de test de la sirène dans l’ordre.",
  ex:"Sur le schéma, les constats 2 et 3 (en vert) innocentent l'alimentation et le traitement.",
  err:"Ne relever que les constats négatifs et suspecter tout le système.",
  d:["C'est l'inverse : LED allumée = boîtier alimenté.","","Le constat 1 dit justement qu'elle est muette !","Si : deux suspects deviennent peu probables."],
- ret:"Les constats positifs innocentent des éléments : ils réduisent le champ des hypothèses."},
+ ret:"Un constat positif circonscrit la recherche ; il ne valide pas toute la chaîne."},
 {c:"C5.1",n:"Formuler des hypothèses",q:"Après un cyclone, la sirène extérieure est muette (le reste fonctionne). Quelle liste d'hypothèses est la plus pertinente ?",
  o:["Satellite en panne · Wi-Fi coupé · site Web fermé","La station est trop vieille · il pleut trop","Le professeur a éteint la sirène · les élèves ont rêvé","Câble arraché · fusible grillé · sirène endommagée"],r:3,
  expl:"De bonnes hypothèses sont PLAUSIBLES (cohérentes avec l'événement : vent violent → câble, eau dans un connecteur, court-circuit → fusible) et TESTABLES (on peut les vérifier une par une).",
@@ -955,7 +956,7 @@ function rendreQuestion(){
       if(k===etat.reponses[i]&&k!==Q.r) b.classList.add("mauvaise");
     } else {
       if((choixTemp!==null?choixTemp:etat.reponses[i])===k) b.classList.add("choisie");
-      b.addEventListener("click",()=>{ choixTemp=k; rendreQuestion(); });
+      b.addEventListener("click",()=>{ choixTemp=k; const avaitFocus=document.activeElement===b; rendreQuestion(); if(avaitFocus && zone.children[k]) zone.children[k].focus({preventScroll:true}); });
     }
     zone.appendChild(b);
   });
@@ -1644,5 +1645,12 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-qcm-parcours-clavier">(function(){"use strict";const d=document;
+function vers(el){if(!el)return;el.setAttribute('tabindex','-1');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:'instant'});}
+d.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('button');if(!b)return;const id=b.id,focus=d.activeElement===b;
+if(id==='btnValider'||id==='btnVoirCorr'||id==='btnIndice2') requestAnimationFrame(function(){const c=d.getElementById('corrBloc');if(focus&&c&&c.classList.contains('show'))vers(c.querySelector('h3')||c);});
+if(id==='btnRetenter') requestAnimationFrame(function(){const o=d.getElementById('qOptions');if(focus&&o&&o.querySelector('button:not([disabled])'))vers(d.getElementById('qTexte'));});
+},true);
+})();</script>
 </body>
 </html>

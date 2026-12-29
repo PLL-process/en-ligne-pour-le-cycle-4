@@ -3722,9 +3722,9 @@ body.ms details.epingle{display:none!important}
     <br>Une donnée <b>produite</b> est calculée par le programme&nbsp;: un <b>état</b> (la station retient «&nbsp;rouge&nbsp;»), une <b>décision</b> mémorisée (<code>sirene_active = True</code>), un <b>message</b>.
     <br>La <b>commande</b> vient ensuite&nbsp;: <code>activer_sirene()</code> fait vraiment sonner.</div>
         <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux">
-      <object class="figure" data="Images/programme_entrees_sorties_muet.svg" type="image/svg+xml" aria-label="Schéma à compléter : au centre, le programme d&#x27;alerte qui lit les entrées, compare aux seuils et produit les sorties. À gauche trois cases pour les données utilisées, à droite trois cases pour les données produites : elles sont à trouver dans le programme.">Données utilisées et produites par le programme — à compléter (SVG)</object>
+      <object class="figure" data="Images/programme_entrees_sorties_muet_lecture_b11.svg" type="image/svg+xml" aria-label="Schéma à compléter : au centre, le programme d&#x27;alerte qui lit les entrées, compare aux seuils et produit les sorties. À gauche trois cases pour les données utilisées, à droite trois cases pour les données produites : elles sont à trouver dans le programme.">Données utilisées et produites par le programme — à compléter (SVG)</object>
       <figcaption>La carte d'identité du programme, à compléter&nbsp;: les six données se trouvent dans la version 1 d'origine.</figcaption>
-      <p class="agrandir"><a href="Images/programme_entrees_sorties_muet.svg" target="_blank" rel="noopener">🔍 Ouvrir le schéma en grand</a></p>
+      <p class="agrandir"><a href="Images/programme_entrees_sorties_muet_lecture_b11.svg" target="_blank" rel="noopener">🔍 Ouvrir le schéma en grand</a></p>
     </figure>
     <div class="exo">
       <fieldset class="qcm-groupe" id="d1_1">
@@ -3805,7 +3805,7 @@ body.ms details.epingle{display:none!important}
 </ul></section>
 <!-- questions-394 « d1_1 » : fin -->
       <p><b>Le schéma complet</b>&nbsp;: compare-le avec tes réponses.</p>
-      <object class="figure" data="Images/programme_entrees_sorties.svg" type="image/svg+xml" aria-label="Schéma : à gauche les données utilisées, deux mesures (vent_kmh lue sur l'anémomètre, pression_hpa lue sur le baromètre mais jamais testée) et un paramètre (SEUIL_OURAGAN choisi par le concepteur) ; à droite les données produites : l'état vigilance, la décision sirene_active et le message envoyé">Données utilisées et produites par le programme (SVG)</object>
+      <object class="figure" data="Images/programme_entrees_sorties_lecture_b11.svg" type="image/svg+xml" aria-label="Schéma : à gauche les données utilisées, deux mesures (vent_kmh lue sur l'anémomètre, pression_hpa lue sur le baromètre mais jamais testée) et un paramètre (SEUIL_OURAGAN choisi par le concepteur) ; à droite les données produites : l'état vigilance, la décision sirene_active et le message envoyé">Données utilisées et produites par le programme (SVG)</object>
 
       <p><b>D'où vient chaque donnée&nbsp;:</b>
       <br><code>vent_kmh</code>&nbsp;: utilisée — une mesure, lue sur l'anémomètre ligne 6.
@@ -4145,10 +4145,10 @@ message = "Vigilance " + vigilance</pre>
     <tr><td>60 ou moins</td><td>« Vigilance verte »</td><td>arrêtée</td><td>arrêté</td></tr>
   </table>
     <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux">
-      <object class="figure" data="Images/plan_de_tests_jeux_essai_muet.svg" type="image/svg+xml" aria-label="Plan de tests de la version 1 d'origine (seuils 50, 90, 118, pas de gyrophare), essayé sur une copie appelée copie B : six essais, 49, 50, 51, 117, 118 et 119, avec la sortie attendue, la sortie obtenue et le verdict. À 118, on attend rouge avec la sirène active et la copie B donne violette avec la sirène active. Deux questions restent à résoudre : pourquoi ces valeurs, et d'où vient l'écart.">Le plan de tests de la version 1, essayé sur la copie B — à analyser (SVG)</object>
+      <object class="figure" data="Images/plan_de_tests_jeux_essai_muet_lecture_b11.svg" type="image/svg+xml" aria-label="Plan de tests de la version 1 d'origine (seuils 50, 90, 118, pas de gyrophare), essayé sur une copie appelée copie B : six essais, 49, 50, 51, 117, 118 et 119, avec la sortie attendue, la sortie obtenue et le verdict. À 118, on attend rouge avec la sirène active et la copie B donne violette avec la sirène active. Deux questions restent à résoudre : pourquoi ces valeurs, et d'où vient l'écart.">Le plan de tests de la version 1, essayé sur la copie B — à analyser (SVG)</object>
       <figcaption>Le plan de tests de la <b>version 1 d'origine</b> (seuil orange 50, pas de gyrophare), essayé sur une copie fautive, la copie B.
       <br>Il sert à la partie c.</figcaption>
-      <p class="agrandir"><a href="Images/plan_de_tests_jeux_essai_muet.svg" target="_blank" rel="noopener">🔍 Ouvrir le schéma en grand</a></p>
+      <p class="agrandir"><a href="Images/plan_de_tests_jeux_essai_muet_lecture_b11.svg" target="_blank" rel="noopener">🔍 Ouvrir le schéma en grand</a></p>
     </figure>
     <div class="exo">
       <h4>a) Mes prévisions, d'après le cahier des charges de la version 2</h4>
@@ -4248,7 +4248,7 @@ message = "Vigilance " + vigilance</pre>
 </ul></section>
 <!-- questions-394 « d5_6 » : fin -->
       <p><b>Le schéma complet</b>&nbsp;: compare-le avec tes réponses.</p>
-      <object class="figure" data="Images/plan_de_tests_jeux_essai.svg" type="image/svg+xml" aria-label="Plan de tests de la version 1 d'origine essayé sur la copie B : les essais encadrent deux seuils, 49, 50, 51 et 117, 118, 119 ; seul l'essai à 118 sépare un test écrit avec plus grand que d'un test écrit avec plus grand ou égal : la copie B a écrit plus grand ou égal à 118.">Le plan de tests de la version 1 et la copie B (SVG)</object>
+      <object class="figure" data="Images/plan_de_tests_jeux_essai_lecture_b11.svg" type="image/svg+xml" aria-label="Plan de tests de la version 1 d'origine essayé sur la copie B : les essais encadrent deux seuils, 49, 50, 51 et 117, 118, 119 ; seul l'essai à 118 sépare un test écrit avec plus grand que d'un test écrit avec plus grand ou égal : la copie B a écrit plus grand ou égal à 118.">Le plan de tests de la version 1 et la copie B (SVG)</object>
       <p><b>a) Les prévisions (cahier des charges de la version 2)&nbsp;:</b>
       <br>55&nbsp;km/h&nbsp;: verte · sirène arrêtée · gyrophare arrêté.
       <br>60&nbsp;km/h&nbsp;: verte · sirène arrêtée · gyrophare arrêté — 60 n'est pas «&nbsp;plus de 60&nbsp;».
@@ -5928,10 +5928,10 @@ const CHECKS = {
     if($("d2_b1").value==='"rouge"') ok++;
     const j=String($("d2_just").value||"").trim();
     const mots=new Set(j.toLowerCase().split(/[^0-9a-zà-ÿ<>=]+/).filter(Boolean));
-    const ecrite = mots.size>=6 && /118/.test(j);
+    const ecrite = mots.size>=6 && /(^|[^0-9.,+-])118(?![0-9]|[.,][0-9])/.test(j);
     const m = "Choix : " + ok + " / 3 corrects" + (ok===3 ? " ✔" : " — relis l'aide de niveau 1, puis vérifie de nouveau.")
       + "\nJustification : " + (ecrite ? "écrite ✔ — à relire par ton professeur. Compare-la maintenant à la correction : dit-elle quel test est faux à 118, et lequel est vrai ensuite ?"
-                                       : "pas encore écrite — une phrase d'au moins six mots, qui parle de 118 : quel test est faux, et lequel est vrai ensuite ?");
+                                       : "pas encore déposée avec le seuil 118 isolé — explique dans une phrase le cas exact demandé. Un autre nombre contenant 118 ne suffit pas.");
     return {score:ok,total:3,valide:ok===3&&ecrite,message:m};
   },
   /* Audit du 21/11/2026 : le seuil se LIT dans le programme exécuté (60.5 n'est pas 60), et son effet se vérifie */

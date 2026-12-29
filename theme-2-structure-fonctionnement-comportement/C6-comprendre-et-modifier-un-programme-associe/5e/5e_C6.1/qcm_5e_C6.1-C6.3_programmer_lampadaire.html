@@ -275,6 +275,7 @@
 #qOptions .b10-option-etat{display:inline-block;margin-left:auto;padding:2px 6px;border:1px solid currentColor;border-radius:6px;color:inherit;font-weight:700;font-size:.81em;line-height:1.35}
 @media (max-width:480px){#qOptions .option{padding:10px;gap:7px}#qOptions .option>span:nth-child(2){flex:1 1 9rem}}
 </style>
+<style id="b11-qcm-parcours-style">#corrBloc h3:focus-visible,#qTexte:focus-visible,#corrBloc:focus-visible{outline:3px solid #61dafb;outline-offset:3px;border-radius:4px}#corrBloc .bloc-detail{overflow-wrap:anywhere;line-height:1.55}#corrBloc .btn,#qOptions .option{min-height:44px}#qOptions .option{white-space:normal;overflow-wrap:anywhere}#qOptions .option>span:nth-child(2){min-width:0;overflow-wrap:anywhere}</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -614,11 +615,11 @@ const QUESTIONS = [
  ret:"Chaque réglage est un compromis service / énergie."},
 {c:"C6.3",n:"Effet de la durée",q:"On passe la DURÉE de pleine puissance de 5 s à 10 s. Effet ?",
  o:["la lampe s'allume plus tôt le soir venu","le seuil de nuit change automatiquement","la pleine puissance dure deux fois plus","le détecteur de passage voit bien plus loin"],r:2,
- expl:"La durée ne concerne QUE l'épisode de pleine puissance après un passage. Deux fois plus long = environ deux fois plus d'énergie par passage. Le seuil, lui, n'a pas bougé.",
+ expl:"Passer de 5 s à 10 s double la durée de pleine puissance pour un passage isolé, sans changer le seuil. À puissance stable et sans nouveau passage, l’énergie de cet épisode est donc doublée. On ne peut pas en déduire que toute l’énergie consommée pendant la nuit double.",
  ex:"Confort du gardien en hausse — autonomie de la batterie en baisse.",
  err:"Mélanger les effets des deux paramètres.",
  d:["Ça, c'est l'affaire du SEUIL.","Chaque paramètre a SON effet propre.","","La portée du détecteur est matérielle, pas logicielle."],
- ret:"Chaque paramètre a un effet précis et séparé — ne pas les confondre."},
+ ret:"Comparer une même puissance et un même passage ; ne pas confondre épisode et bilan de nuit."},
 {c:"C6.3",n:"La mission mairie",q:"Pour que le parking soit éclairé quand la luminosité vaut 45 lux (soir nuageux), il faut régler SEUIL_NUIT…",
  o:["au-dessus de 45, par exemple 50","en dessous de 45, par exemple 40","exactement à 45, ni plus ni moins","à zéro, pour tout désactiver"],r:0,
  expl:"La condition est « luminosité < seuil ». Pour que 45 lux déclenchent la nuit, le seuil doit dépasser 45 lux. À seuil = 45 exactement, 45 < 45 est FAUX — le strict compte déjà en 5e !",
@@ -1639,5 +1640,12 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-qcm-parcours-clavier">(function(){"use strict";const d=document;
+function vers(el){if(!el)return;el.setAttribute('tabindex','-1');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:'instant'});}
+d.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('button');if(!b)return;const id=b.id,focus=d.activeElement===b;
+if(id==='btnValider'||id==='btnVoirCorr'||id==='btnIndice2') requestAnimationFrame(function(){const c=d.getElementById('corrBloc');if(focus&&c&&c.classList.contains('show'))vers(c.querySelector('h3')||c);});
+if(id==='btnRetenter') requestAnimationFrame(function(){const o=d.getElementById('qOptions');if(focus&&o&&o.querySelector('button:not([disabled])'))vers(d.getElementById('qTexte'));});
+},true);
+})();</script>
 </body>
 </html>

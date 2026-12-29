@@ -49950,3 +49950,8 @@ Contrôle ciblé de l’ancrage fixé par Pascal le 29 décembre : 108 HTML + 56
 ### 2026-12-29 — Boucle 11, thème 1 : 30 images, 30 supports, 40 innovations
 
 Mandat Pascal 18 h 46 et complément 18 h 49. Images techniques et documentaires modernisées dans leur contexte réel, versions originales conservées et accès aux ressources maintenu. 30 supports distincts reçoivent une amélioration ergonomique et une innovation pédagogique contextualisée ; 10 interventions indépendantes supplémentaires sont documentées séparément. Les données, voix et films déjà validés restent protégés ; les corrections scientifiques ou didactiques éventuelles sont tracées explicitement. Comparaisons avant/après des vrais fichiers, sources et tests dans `theme-1-objets-systemes-usages-interactions/RAPPORT_BOUCLE11_VISUELS_ET_DIDACTIQUE_2026-12-29.md` et rapports spécialisés. Garde et Pages à confirmer avant déclaration de publication.
+
+
+### 2026-12-29 — Boucle 11, thème 2 : 30 images, 30 supports, 40 innovations
+
+Mandat Pascal 18 h 46 et complément 18 h 49. Images techniques et documentaires modernisées dans leur contexte réel, versions originales conservées et accès aux ressources maintenu. 30 supports distincts reçoivent une amélioration ergonomique et une innovation pédagogique contextualisée ; 10 interventions indépendantes supplémentaires sont documentées séparément. Les données, voix et films déjà validés restent protégés ; les corrections scientifiques ou didactiques éventuelles sont tracées explicitement. Comparaisons avant/après des vrais fichiers, sources et tests dans `theme-2-structure-fonctionnement-comportement/RAPPORT_BOUCLE11_VISUELS_ET_DIDACTIQUE_2026-12-29.md` et rapports spécialisés. Garde et Pages à confirmer avant déclaration de publication.

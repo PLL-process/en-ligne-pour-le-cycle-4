@@ -268,6 +268,7 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b11-qcm-parcours-style">#corrBloc h3:focus-visible,#qTexte:focus-visible,#corrBloc:focus-visible{outline:3px solid #61dafb;outline-offset:3px;border-radius:4px}#corrBloc .bloc-detail{overflow-wrap:anywhere;line-height:1.55}#corrBloc .btn,#qOptions .option{min-height:44px}#qOptions .option{white-space:normal;overflow-wrap:anywhere}#qOptions .option>span:nth-child(2){min-width:0;overflow-wrap:anywhere}</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -593,11 +594,11 @@ const QUESTIONS = [
  ret:"Un compteur de défauts ne redescend jamais."},
 {c:"C6.2",n:"La défaillance silencieuse",q:"Que se passe-t-il si c'est la LIAISON RADIO qui est en panne ?",
  o:["la sirène se met à sonner à la place du message","rien : le message part quand même","le programme plante et s'arrête","il détecte la panne sans pouvoir la dire"],r:3,
- expl:"Un système qui dépend d'un organe pour signaler la panne de cet organe a un angle mort. Seule l'absence du message du matin peut alerter le gardien.",
+ expl:"Dans le scénario, le programme local détecte le défaut de la liaison radio mais ne peut pas envoyer son message par cette liaison. L’absence de message attendu peut signaler une anomalie, sans prouver que le défaut est précisément la radio : une coupure d’alimentation peut aussi empêcher l’envoi.",
  ex:"Un détecteur de fumée dont la pile est morte : il ne peut pas signaler qu'il ne fonctionne plus.",
  err:"Ne tester que les organes « actifs » et oublier le canal de signalement lui-même.",
  d:["Rien n'a été programmé pour cela — c'est précisément ce qu'il faudrait ajouter.","Le message passe justement par la radio.","Aucune erreur technique : le programme s'exécute normalement.",""],
- ret:"Toujours se demander ce qui se passe quand le moyen d'alerter est lui-même en panne."},
+ ret:"Absence de message ≠ preuve du défaut radio. Vérifier un canal indépendant."},
 {c:"C6.2",n:"Le remède",q:"Quel remède raisonnable à la défaillance silencieuse de la radio ?",
  o:["envoyer le message deux fois de suite","supprimer purement et simplement le test radio","un second canal local et indépendant","arrêter la station jusqu'à réparation"],r:2,
  expl:"La parade à une défaillance silencieuse est la redondance : un second moyen, indépendant du premier. Un signal local n’est utile que s’il reste disponible et qu’une personne peut le voir sans le confondre avec l’alerte cyclonique.",
@@ -621,11 +622,11 @@ const QUESTIONS = [
  ret:"Lire, modifier, écrire : trois gestes différents. Ici, on écrit."},
 {c:"C6.2",n:"L'auto-surveillance",q:"Pourquoi un système technique doit-il surveiller son propre état ?",
  o:["pour consommer nettement moins d'énergie","pour connaître la panne avant d'en avoir besoin","pour remplacer complètement la maintenance humaine","parce que c'est obligatoire pour tout objet"],r:1,
- expl:"Une station d'alerte ne sert qu'un jour par an — mais ce jour-là, elle doit marcher. L'auto-test transforme une panne invisible en information exploitable, à un moment où l'on peut encore agir.",
+ expl:"Une station d’alerte doit pouvoir rendre le service dès qu’un événement survient ; la date et la fréquence ne sont pas garanties. L’auto-test périodique signale des défauts détectés avant une éventuelle utilisation, pour organiser la maintenance. Il ne garantit pas tout fonctionnement futur.",
  ex:"Un défibrillateur public se teste seul, à intervalle régulier.",
  err:"Croire que « ça marchait la dernière fois » vaut vérification.",
  d:["L'auto-test consomme un peu plus, pas moins.","","Il la guide et la déclenche, il ne la remplace pas.","Ce n'est pas une obligation générale, mais un choix de conception justifié par la criticité."],
- ret:"Un système critique qui ne se surveille pas est un système dont on ignore l'état."},
+ ret:"L’auto-test périodique aide à préparer la disponibilité, sans garantie absolue."},
 {c:"C6.2",n:"La fréquence",q:"Un auto-test toutes les minutes serait-il meilleur ?",
  o:["oui : plus on teste, et mieux c'est","non : cela userait la batterie sans rien apporter","oui, car les pannes arrivent à toute heure du jour","cela n'a vraiment aucune importance"],r:1,
  expl:"Choisir une fréquence, c'est arbitrer entre la fraîcheur de l'information, l'énergie disponible et l'usure. Le bon rythme est celui qui laisse le temps de réparer avant le besoin.",
@@ -931,7 +932,7 @@ function rendreQuestion(){
       if(k===etat.reponses[i]&&k!==Q.r) b.classList.add("mauvaise");
     } else {
       if((choixTemp!==null?choixTemp:etat.reponses[i])===k) b.classList.add("choisie");
-      b.addEventListener("click",()=>{ choixTemp=k; rendreQuestion(); });
+      b.addEventListener("click",()=>{ choixTemp=k; const avaitFocus=document.activeElement===b; rendreQuestion(); if(avaitFocus && zone.children[k]) zone.children[k].focus({preventScroll:true}); });
     }
     zone.appendChild(b);
   });
@@ -1620,5 +1621,12 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-qcm-parcours-clavier">(function(){"use strict";const d=document;
+function vers(el){if(!el)return;el.setAttribute('tabindex','-1');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:'instant'});}
+d.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('button');if(!b)return;const id=b.id,focus=d.activeElement===b;
+if(id==='btnValider'||id==='btnVoirCorr'||id==='btnIndice2') requestAnimationFrame(function(){const c=d.getElementById('corrBloc');if(focus&&c&&c.classList.contains('show'))vers(c.querySelector('h3')||c);});
+if(id==='btnRetenter') requestAnimationFrame(function(){const o=d.getElementById('qOptions');if(focus&&o&&o.querySelector('button:not([disabled])'))vers(d.getElementById('qTexte'));});
+},true);
+})();</script>
 </body>
 </html>

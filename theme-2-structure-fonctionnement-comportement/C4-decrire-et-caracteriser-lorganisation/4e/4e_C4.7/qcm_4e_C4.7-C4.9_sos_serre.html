@@ -275,6 +275,15 @@
 #qOptions .b10-option-etat{display:inline-block;margin-left:auto;padding:2px 6px;border:1px solid currentColor;border-radius:6px;color:inherit;font-weight:700;font-size:.81em;line-height:1.35}
 @media (max-width:480px){#qOptions .option{padding:10px;gap:7px}#qOptions .option>span:nth-child(2){flex:1 1 9rem}}
 </style>
+<style id="b11-document-zoom-style">
+#qFigure .b11-doc-viewport{max-width:100%;margin:auto;min-width:0}
+#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:auto;max-height:min(65vh,700px);border:1px solid var(--border,#274a8a);border-radius:8px;overscroll-behavior:contain}
+#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:125%!important;max-width:none!important;margin:0!important;border:0;border-radius:4px}
+#qFigure #b11DocZoom{display:block;min-height:44px;margin:6px auto;white-space:normal}
+#qFigure #b11DocZoom:focus-visible,#qFigure .b11-doc-viewport:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:3px}
+@media (min-width:800px){#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:min(125%,900px)!important}}
+@media print{#qFigure #b11DocZoom{display:none!important}#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:visible;max-height:none;border:0}#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:100%!important;max-width:400px!important}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -386,7 +395,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><figcaption id="qImgCap"></figcaption></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -494,13 +503,13 @@ const QUESTIONS = [
  d:["Le hasard produit des doublons et des trous inexplicables.","Brancher d'abord, c'est l'inverse de la méthode : le plan précède les câbles.","","Le DHCP distribue des adresses temporaires : ce n'est pas un plan."],
  ret:"Plan d'adressage : recenser → choisir la rue → numéros uniques (.1 réservé) → masque."},
 {c:"C4.7",n:"Adresse valable",q:"Voici le plan de la serre : la rue est 192.168.20, et le .1 est réservé. Laquelle de ces adresses est VALABLE pour un cinquième appareil ?",
- img:{src:"Images/doc_plan_adressage_serre.svg",alt:"Le plan d'adressage du réseau de la serre. PC-Prof : adresse IP 192.168.20.10, masque 255.255.255.0, passerelle 192.168.20.1. Imprimante : adresse IP 192.168.20.30, masque 255.255.255.0, passerelle 192.168.20.1. Capteur-Serre : adresse IP 192.168.20.50, masque 255.255.255.0, passerelle 192.168.20.1. Serveur-Serre : adresse IP 192.168.20.100, masque 255.255.255.0, passerelle 192.168.20.1. La passerelle 192.168.20.1 est prévue au plan, mais pas encore installée."},
+ img:{src:"Images/doc_plan_adressage_serre_lecture_b11.svg",alt:"Le plan d'adressage du réseau de la serre. PC-Prof : adresse IP 192.168.20.10, masque 255.255.255.0, passerelle 192.168.20.1. Imprimante : adresse IP 192.168.20.30, masque 255.255.255.0, passerelle 192.168.20.1. Capteur-Serre : adresse IP 192.168.20.50, masque 255.255.255.0, passerelle 192.168.20.1. Serveur-Serre : adresse IP 192.168.20.100, masque 255.255.255.0, passerelle 192.168.20.1. La passerelle 192.168.20.1 est prévue au plan, mais pas encore installée."},
  o:["192.168.20.1","192.168.20.50","192.168.21.60","192.168.20.60"],r:3,
- expl:"Il faut : la bonne rue (192.168.20), un numéro non utilisé (10, 30, 50 et 100 sont pris), et pas le .1 (réservé). 60 remplit les trois conditions.",
- ex:"Vérification de dépanneur : bonne rue ? numéro libre ? .1 intact ? — trois oui = adresse valable.",
+ expl:"Dans le plan fourni, au masque /24 (255.255.255.0), le poste doit rester dans 192.168.20.x. Les numéros 10, 30, 50 et 100 sont attribués, et .1 est réservé. .60 est le seul choix qui respecte ces contraintes. Dans un réseau avec DHCP, il faut aussi vérifier la plage attribuable ou la réservation prévue.",
+ ex:"Contrôle = réseau correct selon le masque, adresse d’hôte libre, réservations respectées.",
  err:"Choisir un numéro déjà pris : le doublon casse la livraison des DEUX appareils (souvenir de 5e !).",
  d:["Le .1 est réservé à la passerelle.","Le .50 appartient déjà au capteur : doublon garanti.","192.168.21 est une AUTRE rue : l'appareil disparaîtrait du réseau de la serre.",""],
- ret:"Adresse valable = bonne rue + numéro unique + .1 respecté."},
+ ret:"Choisir une adresse d’hôte libre dans le réseau défini par le masque, hors adresses réservées ou attribuées autrement."},
 {c:"C4.7",n:"Le plan de référence",q:"Dans le réseau de la serre, quels appareils ont la MÊME valeur dans la case « masque » ?",
  o:["aucun : chaque appareil a son propre masque","tous : le masque est commun à la rue","seulement le serveur et le capteur","seulement la passerelle du réseau"],r:1,
  expl:"Le masque décrit le DÉCOUPAGE de la rue : il est identique pour tous les habitants du même réseau. Un masque différent = un appareil qui lit la rue autrement = pannes bizarres garanties.",
@@ -1643,5 +1652,9 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-document-zoom-js">(()=>{'use strict';const f=document.getElementById('qFigure'), img=document.getElementById('qImg'), view=document.getElementById('b11DocViewport'), btn=document.getElementById('b11DocZoom'), q=document.getElementById('qTexte');if(!f||!img||!view||!btn||!q)return;let cle=null;
+function mode(on){view.classList.toggle('b11-doc-agrandi',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Ajuster le document à la page':'Agrandir le document ici';if(on){view.setAttribute('tabindex','0');view.setAttribute('role','region');view.setAttribute('aria-label','Document agrandi, défiler pour le lire');}else{view.removeAttribute('tabindex');view.removeAttribute('role');view.removeAttribute('aria-label');view.scrollTop=0;view.scrollLeft=0;}}
+function synchroniser(){const k=q.textContent+'|'+(img.getAttribute('src')||'');if(k!==cle){cle=k;mode(false);}}
+btn.addEventListener('click',()=>{synchroniser();mode(btn.getAttribute('aria-pressed')!=='true');});new MutationObserver(synchroniser).observe(img,{attributes:true,attributeFilter:['src']});new MutationObserver(synchroniser).observe(q,{childList:true,characterData:true,subtree:true});synchroniser();})();</script>
 </body>
 </html>

@@ -55,3 +55,15 @@ Référence de contexte consultée, décodée et inspectée : Christelle EL JAMA
 - `Images/situation_programmer_alerte_bd.webp` : illustration originale de style BD contemporaine réaliste générée par IA pour le dépôt ; scène fictive explicitement indiquée, licence CC BY-SA 4.0.
 - Collège de Sainte-Luce, page académique https://site.ac-martinique.fr/clg-sainteluce/?page_id=57 (photo du 2 juillet 2015 : https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), consultée comme référence d’architecture, pas de photographie intégrée. Continuité du matériel avec l’ancienne illustration premium, documentée à partir de la photo de Christelle EL JAMALI (2019, CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:Sainte-Luce,_Martinique.jpg.
 - L’ancien visuel `Images/situation_station_alerte_premium.png` reste intact et accessible dans un accordéon de comparaison.
+
+
+### Boucle 11 — Documents techniques en lecture étroite (29/12/2026)
+
+Les versions `_lecture_b11.svg` sont des redessins vectoriels originaux CC0 par Sentinelle du Continuum à partir des documents CC0 du dépôt. Les descriptions accessibles, données et statuts « muet/corrigé » sont conservés ; l’illustration n’est pas une preuve expérimentale. La page conserve les mêmes questions et les anciens SVG restent disponibles.
+
+| Original | Lecture modernisée | Raison |
+|---|---|---|
+| `programme_entrees_sorties_muet.svg` | `Images/programme_entrees_sorties_muet_lecture_b11.svg` | Lire dans l’ordre logique sur écran étroit ; les six cases restent muettes, aucune réponse ajoutée. |
+| `programme_entrees_sorties.svg` | `Images/programme_entrees_sorties_lecture_b11.svg` | Lire dans l’ordre logique sur écran étroit ; la correction conserve les six données exactes et le code. |
+| `plan_de_tests_jeux_essai_muet.svg` | `Images/plan_de_tests_jeux_essai_muet_lecture_b11.svg` | Comparer l’écart au seuil sans confondre les colonnes ; questions de justification restent ouvertes. |
+| `plan_de_tests_jeux_essai.svg` | `Images/plan_de_tests_jeux_essai_lecture_b11.svg` | Comparer l’écart au seuil sans confondre les colonnes ; explication corrective identique. |

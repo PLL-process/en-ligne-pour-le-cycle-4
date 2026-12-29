@@ -41,3 +41,14 @@ de l'objet » ; Canva autorisé « pour des images réalistes et autres ». Règ
 - Référence architecturale de contexte : [site du collège de Sainte-Luce](https://site.ac-martinique.fr/clg-sainteluce/?page_id=57), Académie de Martinique, [photographie d’archive de 2015](https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), téléchargée et inspectée ; inspiration architecturale, aucune réutilisation de la photographie institutionnelle ni prétention de licence libre. Jardin fictif, image générée clairement signalée, pas de relevé des équipements réels.
 - Continuité documentée avec le visuel précédemment validé `4e_C4.1/Images/situation_jardin_connecte_martinique.jpg` ; configuration et personnages fictifs repris, situation de panne.
 - Ancien Canva Brooklyn conservé intact, accessible en volet facultatif. La synthèse reprend le nouveau visuel. Le thème 2 est réancré en Martinique dans les titres de la séquence et du QCM ; les données, questions, réponses, corrections, scripts, voix, films, barèmes et schémas scientifiques restent inchangés.
+
+
+### Boucle 11 — Documents techniques en lecture étroite (29/12/2026)
+
+Les versions `_lecture_b11.svg` sont des redessins vectoriels originaux CC0 par Sentinelle du Continuum à partir des documents CC0 du dépôt. Les descriptions accessibles, données et statuts « muet/corrigé » sont conservés ; l’illustration n’est pas une preuve expérimentale. La page conserve les mêmes questions et les anciens SVG restent disponibles.
+
+| Original | Lecture modernisée | Raison |
+|---|---|---|
+| `jardin_symptomes.svg` | `Images/jardin_symptomes_lecture_b11.svg` | Comparer ce qui est observé et ce qui est affiché avant de poser une hypothèse ; aucun suspect nommé. |
+| `remplacement_capteur.svg` | `Images/remplacement_capteur_lecture_b11.svg` | Reconstituer seul le protocole ; lire chacune sans recevoir l’ordre de réparation. |
+| `choix_procedes_support.svg` | `Images/choix_procedes_support_lecture_b11.svg` | Lire la justification par forme, milieu, délai et matériel ; le verdict reste dans sa ressource existante. |

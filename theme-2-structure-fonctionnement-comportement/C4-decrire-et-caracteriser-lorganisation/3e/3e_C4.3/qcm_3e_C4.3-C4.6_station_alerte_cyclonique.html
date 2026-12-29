@@ -268,6 +268,15 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b11-document-zoom-style">
+#qFigure .b11-doc-viewport{max-width:100%;margin:auto;min-width:0}
+#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:auto;max-height:min(65vh,700px);border:1px solid var(--border,#274a8a);border-radius:8px;overscroll-behavior:contain}
+#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:125%!important;max-width:none!important;margin:0!important;border:0;border-radius:4px}
+#qFigure #b11DocZoom{display:block;min-height:44px;margin:6px auto;white-space:normal}
+#qFigure #b11DocZoom:focus-visible,#qFigure .b11-doc-viewport:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:3px}
+@media (min-width:800px){#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:min(125%,900px)!important}}
+@media print{#qFigure #b11DocZoom{display:none!important}#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:visible;max-height:none;border:0}#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:100%!important;max-width:400px!important}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -392,7 +401,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><figcaption id="qImgCap"></figcaption></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -520,7 +529,7 @@ const QUESTIONS = [
  d:["1023 est la valeur MAXIMALE (on part de 0) : il y a bien 1024 valeurs en tout.","","2048 = 2¹¹ : ce serait un CAN 11 bits.","10 est le nombre de BITS, pas le nombre de valeurs codables."],
  ret:"n bits → 2ⁿ valeurs, numérotées de 0 à 2ⁿ − 1."},
 {c:"C4.4",n:"Valeur maximale",q:"D'après ce document, le baromètre est à sa plus haute pression. Que sort le CAN ?",
- img:{src:"Images/doc_can_barometre.svg",alt:"Le baromètre de la station mesure de 868 hPa (hectopascals) à 1018 hPa. Son CAN, convertisseur analogique-numérique, travaille sur 10 bits : il change la tension du capteur en un nombre entier N. Le document ne dit ni le plus grand N possible, ni ce que vaut un palier."},
+ img:{src:"Images/doc_can_barometre_lecture_b11.svg",alt:"Le baromètre de la station mesure de 868 hPa (hectopascals) à 1018 hPa. Son CAN, convertisseur analogique-numérique, travaille sur 10 bits : il change la tension du capteur en un nombre entier N. Le document ne dit ni le plus grand N possible, ni ce que vaut un palier."},
  o:["1023","1018","100 %","1024"],r:0,
  expl:"La sortie maximale d'un CAN 10 bits est 2¹⁰ − 1 = 1023, car la numérotation commence à 0. Le CAN ignore les unités physiques : il ne connaît que des entiers de 0 à 1023.",
  ex:"Au simulateur de la séquence, curseur à fond → N = 1023, jamais 1024.",
@@ -535,15 +544,15 @@ const QUESTIONS = [
  d:["Tout signal peut être analogique : température, pression, lumière…","C'est l'inverse historiquement, et surtout ce n'est pas une différence de nature.","","Le numérique APPROCHE la réalité ; sa précision dépend du nombre de bits."],
  ret:"Analogique = continu (infinité de valeurs) · Numérique = discret (paliers en nombre limité)."},
 {c:"C4.4",n:"Précision du convertisseur",q:"D'après ce document, quelle est environ la précision d'un palier du CAN, en hPa (hectopascals) ?",
- img:{src:"Images/doc_can_barometre.svg",alt:"Le baromètre de la station mesure de 868 hPa (hectopascals) à 1018 hPa. Son CAN, convertisseur analogique-numérique, travaille sur 10 bits : il change la tension du capteur en un nombre entier N. Le document ne dit ni le plus grand N possible, ni ce que vaut un palier."},
+ img:{src:"Images/doc_can_barometre_lecture_b11.svg",alt:"Le baromètre de la station mesure de 868 hPa (hectopascals) à 1018 hPa. Son CAN, convertisseur analogique-numérique, travaille sur 10 bits : il change la tension du capteur en un nombre entier N. Le document ne dit ni le plus grand N possible, ni ce que vaut un palier."},
  o:["1,5 hPa","0,15 hPa","15 hPa","150 hPa"],r:1,
- expl:"Précision = étendue ÷ (2ⁿ − 1) = 150 ÷ 1023 ≈ 0,15 hPa par palier. Deux pressions plus proches que 0,15 hPa seront confondues — largement suffisant pour détecter la chute de plusieurs dizaines de hPa d'un cyclone.",
- ex:"Passer de 1012 à 967 hPa (chute cyclonique) = environ 300 paliers : le CAN « voit » très bien le phénomène.",
- err:"Diviser par 1024 au lieu de 1023 (erreur minime), ou par le nombre de bits (150 ÷ 10 = 15 : faux !).",
+ expl:"Dans notre modèle linéaire, le pas entre les deux extrémités est (1018 − 868) ÷ (1023 − 0), soit environ 0,147 hPa. C’est la résolution en hPa par intervalle, pas l’exactitude du baromètre. Deux pressions proches peuvent avoir le même code, selon leur position par rapport aux seuils de quantification.",
+ ex:"Une variation de plusieurs dizaines de hPa change de nombreux intervalles dans ce modèle ; l’exactitude de la mesure dépend aussi du capteur et de son étalonnage.",
+ err:"Confondre la résolution avec la précision totale ; ne pas diviser l’étendue par le nombre de bits.",
  d:["Erreur de facteur 10 : 150 ÷ 1023 ne fait pas 1,5.","","15 = 150 ÷ 10 : on ne divise pas par le nombre de bits mais par le nombre d'intervalles (1023).","150 hPa est l'étendue totale, pas la taille d'un palier."],
- ret:"Précision d'un CAN = étendue de mesure ÷ (2ⁿ − 1)."},
+ ret:"Dans le modèle reliant les deux extrémités, résolution = étendue ÷ (nombre de codes − 1). Ce n’est pas l’incertitude de mesure."},
 {c:"C4.4",n:"Calcul de conversion",q:"D'après ce document, le CAN sort N = 512. Quelle est la pression mesurée, en hPa (hectopascals) ?",
- img:{src:"Images/doc_can_barometre.svg",alt:"Le baromètre de la station mesure de 868 hPa (hectopascals) à 1018 hPa. Son CAN, convertisseur analogique-numérique, travaille sur 10 bits : il change la tension du capteur en un nombre entier N. Le document ne dit ni le plus grand N possible, ni ce que vaut un palier."},
+ img:{src:"Images/doc_can_barometre_lecture_b11.svg",alt:"Le baromètre de la station mesure de 868 hPa (hectopascals) à 1018 hPa. Son CAN, convertisseur analogique-numérique, travaille sur 10 bits : il change la tension du capteur en un nombre entier N. Le document ne dit ni le plus grand N possible, ni ce que vaut un palier."},
  o:["≈ 868 hPa","≈ 1018 hPa","≈ 943 hPa","≈ 512 hPa"],r:2,
  expl:"valeur = min + N × (étendue ÷ 1023) = 868 + 512 × 0,1466 ≈ 868 + 75 ≈ 943 hPa. N = 512 est à peu près la moitié de 1023, donc la pression est à mi-chemin de l'étendue : 868 + 75.",
  ex:"Vérification au simulateur de la séquence : curseur sur 943 hPa → N affiche 512.",
@@ -566,7 +575,7 @@ const QUESTIONS = [
  ret:"La formule de conversion s'adapte à chaque CAN : identifier d'abord n (bits), le min et l'étendue."},
 /* ═══ C4.5 — représenter en données (8 q) ═══ */
 {c:"C4.5",n:"Types de données",q:"Dans cet extrait, quel type de donnée convient à la pression, comme 999.7 ?",
- img:{src:"Images/doc_extrait_mesures_station.svg",alt:"Un extrait du fichier de mesures de la station de Sainte-Luce, données simulées, une ligne toutes les huit heures. Le 28/08 00:00 : vent 37 km/h (kilomètres par heure), pression 1011.5 hPa (hectopascals), vigilance verte. Le 28/08 08:00 : vent 38 km/h, pression 1009.9 hPa, vigilance jaune. Le 28/08 16:00 : vent 51 km/h, pression 1004.9 hPa, vigilance orange. Le 29/08 00:00 : vent 71 km/h, pression 999.7 hPa, vigilance orange. Le 29/08 08:00 : vent 95 km/h, pression 989.0 hPa, vigilance rouge. Le 29/08 16:00 : vent 121 km/h, pression 977.7 hPa, vigilance violette."},
+ img:{src:"Images/doc_extrait_mesures_station_lecture_b11.svg",alt:"Un extrait du fichier de mesures de la station de Sainte-Luce, données simulées, une ligne toutes les huit heures. Le 28/08 00:00 : vent 37 km/h (kilomètres par heure), pression 1011.5 hPa (hectopascals), vigilance verte. Le 28/08 08:00 : vent 38 km/h, pression 1009.9 hPa, vigilance jaune. Le 28/08 16:00 : vent 51 km/h, pression 1004.9 hPa, vigilance orange. Le 29/08 00:00 : vent 71 km/h, pression 999.7 hPa, vigilance orange. Le 29/08 08:00 : vent 95 km/h, pression 989.0 hPa, vigilance rouge. Le 29/08 16:00 : vent 121 km/h, pression 977.7 hPa, vigilance violette."},
  o:["Booléen","Nombre entier","Nombre décimal","Texte"],r:2,
  expl:"999.7 comporte une partie décimale : c'est un nombre décimal (type « flottant » en programmation). Un entier perdrait le .7, une précision qui compte en météo.",
  ex:"En Python : pression = 999.7 crée un float ; vent = 132 crée un int.",
@@ -588,13 +597,13 @@ const QUESTIONS = [
  d:["Explicite mais avec des espaces : source d'erreurs dans les outils informatiques.","","Ne décrit rien du tout : que contient « donnees2 » ?","Trop court : dans six mois, personne ne saura ce que « v » désigne."],
  ret:"Descripteur : explicite + unité + sans espace ni accent (ex. vent_kmh, pression_hpa)."},
 {c:"C4.5",n:"Notion d'enregistrement",q:"Dans cet extrait des mesures, que représente UNE LIGNE ?",
- img:{src:"Images/doc_extrait_mesures_station.svg",alt:"Un extrait du fichier de mesures de la station de Sainte-Luce, données simulées, une ligne toutes les huit heures. Le 28/08 00:00 : vent 37 km/h (kilomètres par heure), pression 1011.5 hPa (hectopascals), vigilance verte. Le 28/08 08:00 : vent 38 km/h, pression 1009.9 hPa, vigilance jaune. Le 28/08 16:00 : vent 51 km/h, pression 1004.9 hPa, vigilance orange. Le 29/08 00:00 : vent 71 km/h, pression 999.7 hPa, vigilance orange. Le 29/08 08:00 : vent 95 km/h, pression 989.0 hPa, vigilance rouge. Le 29/08 16:00 : vent 121 km/h, pression 977.7 hPa, vigilance violette."},
+ img:{src:"Images/doc_extrait_mesures_station_lecture_b11.svg",alt:"Un extrait du fichier de mesures de la station de Sainte-Luce, données simulées, une ligne toutes les huit heures. Le 28/08 00:00 : vent 37 km/h (kilomètres par heure), pression 1011.5 hPa (hectopascals), vigilance verte. Le 28/08 08:00 : vent 38 km/h, pression 1009.9 hPa, vigilance jaune. Le 28/08 16:00 : vent 51 km/h, pression 1004.9 hPa, vigilance orange. Le 29/08 00:00 : vent 71 km/h, pression 999.7 hPa, vigilance orange. Le 29/08 08:00 : vent 95 km/h, pression 989.0 hPa, vigilance rouge. Le 29/08 16:00 : vent 121 km/h, pression 977.7 hPa, vigilance violette."},
  o:["Un enregistrement d'un même instant","Le nom des descripteurs de la table","La moyenne des mesures de la journée","Une colonne de données de la table"],r:0,
- expl:"Une ligne = un enregistrement : l'ensemble des valeurs (vent, pression, pluie, vigilance…) mesurées au même instant, identifié par l'horodatage. Les colonnes sont les descripteurs.",
+ expl:"Dans cet extrait, une ligne regroupe exactement une heure, une vitesse du vent, une pression et une vigilance. Ces quatre colonnes sont les informations de chaque enregistrement. L’extrait ne contient pas la pluie : il faudrait consulter une autre colonne ou le fichier complet pour en parler.",
  ex:"« 29/08 08:00 ; vent 95 ; pression 989.0 ; rouge » : un enregistrement complet, celui de 8 h le 29 août.",
  err:"Inverser lignes et colonnes : les descripteurs sont en haut (une fois), les enregistrements s'empilent (un par mesure).",
  d:["","Les descripteurs occupent uniquement la ligne d'en-tête.","La moyenne serait un calcul FAIT SUR plusieurs enregistrements.","Les colonnes sont verticales : une ligne les traverse toutes."],
- ret:"Table structurée = descripteurs en colonnes + enregistrements en lignes, horodatés."},
+ ret:"Une ligne = un enregistrement de la table étudiée. Lire ses descripteurs pour savoir ce qui est renseigné."},
 {c:"C4.5",n:"Puissances de 2",q:"Combien de valeurs différentes peut-on coder avec 3 bits ?",
  o:["8","9","3","6"],r:0,
  expl:"Chaque bit double le nombre de combinaisons : 2 × 2 × 2 = 2³ = 8 valeurs (de 000 à 111). C'est pourquoi 3 bits suffisent pour les 5 niveaux de vigilance.",
@@ -625,7 +634,7 @@ const QUESTIONS = [
  ret:"Toute information (mesure, lieu, état, instant) peut être représentée par une donnée du type adapté."},
 /* ═══ C4.6 — fichiers (8 q) ═══ */
 {c:"C4.6",n:"Format tableau",q:"Cet extrait vient du fichier des 48 h de mesures de la station. Quel format convient le mieux à ce fichier ?",
- img:{src:"Images/doc_extrait_mesures_station.svg",alt:"Un extrait du fichier de mesures de la station de Sainte-Luce, données simulées, une ligne toutes les huit heures. Le 28/08 00:00 : vent 37 km/h (kilomètres par heure), pression 1011.5 hPa (hectopascals), vigilance verte. Le 28/08 08:00 : vent 38 km/h, pression 1009.9 hPa, vigilance jaune. Le 28/08 16:00 : vent 51 km/h, pression 1004.9 hPa, vigilance orange. Le 29/08 00:00 : vent 71 km/h, pression 999.7 hPa, vigilance orange. Le 29/08 08:00 : vent 95 km/h, pression 989.0 hPa, vigilance rouge. Le 29/08 16:00 : vent 121 km/h, pression 977.7 hPa, vigilance violette."},
+ img:{src:"Images/doc_extrait_mesures_station_lecture_b11.svg",alt:"Un extrait du fichier de mesures de la station de Sainte-Luce, données simulées, une ligne toutes les huit heures. Le 28/08 00:00 : vent 37 km/h (kilomètres par heure), pression 1011.5 hPa (hectopascals), vigilance verte. Le 28/08 08:00 : vent 38 km/h, pression 1009.9 hPa, vigilance jaune. Le 28/08 16:00 : vent 51 km/h, pression 1004.9 hPa, vigilance orange. Le 29/08 00:00 : vent 71 km/h, pression 999.7 hPa, vigilance orange. Le 29/08 08:00 : vent 95 km/h, pression 989.0 hPa, vigilance rouge. Le 29/08 16:00 : vent 121 km/h, pression 977.7 hPa, vigilance violette."},
  o:[".png",".csv",".mp3",".pdf"],r:1,
  expl:"Le .csv (Comma/Character Separated Values) est un texte tabulé : chaque ligne un enregistrement, chaque colonne un descripteur. Léger, universel, il s'ouvre dans tous les tableurs et se traite par programme.",
  ex:"Le fichier mesures_station_48h_simulees.csv de la séquence s'ouvre dans LibreOffice Calc, Excel ou en Python.",
@@ -1374,5 +1383,9 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-document-zoom-js">(()=>{'use strict';const f=document.getElementById('qFigure'), img=document.getElementById('qImg'), view=document.getElementById('b11DocViewport'), btn=document.getElementById('b11DocZoom'), q=document.getElementById('qTexte');if(!f||!img||!view||!btn||!q)return;let cle=null;
+function mode(on){view.classList.toggle('b11-doc-agrandi',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Ajuster le document à la page':'Agrandir le document ici';if(on){view.setAttribute('tabindex','0');view.setAttribute('role','region');view.setAttribute('aria-label','Document agrandi, défiler pour le lire');}else{view.removeAttribute('tabindex');view.removeAttribute('role');view.removeAttribute('aria-label');view.scrollTop=0;view.scrollLeft=0;}}
+function synchroniser(){const k=q.textContent+'|'+(img.getAttribute('src')||'');if(k!==cle){cle=k;mode(false);}}
+btn.addEventListener('click',()=>{synchroniser();mode(btn.getAttribute('aria-pressed')!=='true');});new MutationObserver(synchroniser).observe(img,{attributes:true,attributeFilter:['src']});new MutationObserver(synchroniser).observe(q,{childList:true,characterData:true,subtree:true});synchroniser();})();</script>
 </body>
 </html>

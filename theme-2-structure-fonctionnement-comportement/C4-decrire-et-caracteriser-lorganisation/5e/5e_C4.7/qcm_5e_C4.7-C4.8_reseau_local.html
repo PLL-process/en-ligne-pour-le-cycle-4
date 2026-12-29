@@ -273,6 +273,15 @@
 #qOptions .b10-option-etat{display:inline-block;margin-left:auto;padding:2px 6px;border:1px solid currentColor;border-radius:6px;color:inherit;font-weight:700;font-size:.81em;line-height:1.35}
 @media (max-width:480px){#qOptions .option{padding:10px;gap:7px}#qOptions .option>span:nth-child(2){flex:1 1 9rem}}
 </style>
+<style id="b11-document-zoom-style">
+#qFigure .b11-doc-viewport{max-width:100%;margin:auto;min-width:0}
+#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:auto;max-height:min(65vh,700px);border:1px solid var(--border,#274a8a);border-radius:8px;overscroll-behavior:contain}
+#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:125%!important;max-width:none!important;margin:0!important;border:0;border-radius:4px}
+#qFigure #b11DocZoom{display:block;min-height:44px;margin:6px auto;white-space:normal}
+#qFigure #b11DocZoom:focus-visible,#qFigure .b11-doc-viewport:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:3px}
+@media (min-width:800px){#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:min(125%,900px)!important}}
+@media print{#qFigure #b11DocZoom{display:none!important}#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:visible;max-height:none;border:0}#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:100%!important;max-width:400px!important}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -383,7 +392,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><figcaption id="qImgCap"></figcaption></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -569,11 +578,11 @@ const QUESTIONS = [
  ret:"Un doublon d'identification = une livraison qui n'est plus fiable."},
 {c:"C4.8",n:"Lire une adresse IP",q:"Dans l'adresse 192.168.10.30 du portable, que représentent les trois premiers nombres « 192.168.10 » ?",
  o:["le nombre total de terminaux branchés au réseau","le numéro personnel du portable","le mot de passe du WiFi de la salle","la « rue » : la partie commune du réseau"],r:3,
- expl:"L'adresse IP se lit comme une adresse postale : les trois premiers nombres nomment le réseau (la « rue », commune à tous), le dernier identifie l'appareil (le « numéro de maison »).",
+ expl:"Dans le réseau de la salle, le masque est 255.255.255.0 : les trois premiers nombres représentent la partie réseau commune, le dernier identifie un hôte. Ce découpage dépend du masque : il n’est pas toujours trois nombres plus un.",
  ex:"PC0 : 192.168.10.10 · PC1 : 192.168.10.20 · tablette : 192.168.10.40 — même rue, numéros différents.",
- err:"Changer les trois premiers nombres en donnant une adresse : l'appareil « déménage » dans une autre rue et ne reçoit plus rien.",
+ err:"Utiliser la règle des trois premiers nombres pour tous les réseaux, même avec un autre masque.",
  d:["Le nombre de terminaux ne s'écrit nulle part dans l'adresse.","Le numéro personnel est le DERNIER nombre (ici .30).","Le mot de passe WiFi n'a rien à voir avec l'adresse IP.",""],
- ret:"Adresse IP = rue commune (3 premiers nombres) + numéro de maison unique (dernier nombre)."},
+ ret:"Avec le masque 255.255.255.0 de notre salle : partie commune = trois premiers nombres, numéro d’hôte = dernier nombre."},
 {c:"C4.8",n:"Choisir une adresse",q:"PC0 = .10, PC1 = .20, portable = .30, tablette = .40. Quelle adresse donner au smartphone ?",
  o:["192.168.10.20","192.168.10.50","10.0.0.50","la même que la tablette, ils sont amis"],r:1,
  expl:"Il faut rester dans la même « rue » (192.168.10) et prendre un « numéro de maison » encore LIBRE : 50 convient parfaitement.",
@@ -619,11 +628,11 @@ const QUESTIONS = [
  ret:"Subnet Mask : la case qui se remplit seule. On la laisse — rendez-vous en 4e."},
 {c:"C4.8",n:"À quoi sert le ping",q:"Que fait la commande « ping 192.168.10.20 » tapée sur PC0 ?",
  o:["elle éteint PC1 à distance, par le réseau","elle envoie des messages-tests à PC1","elle imprime la page en cours","elle change l'adresse de PC0"],r:1,
- expl:"Le ping est le test de livraison du réseau : PC0 envoie 4 petits messages à l'adresse indiquée et chronomètre les réponses. Réponse reçue = la liaison fonctionne dans les deux sens.",
+ expl:"Dans Packet Tracer, PC0 envoie des messages de test vers l’adresse donnée et attend les réponses. Une réponse prouve cet échange aller-retour dans les conditions de l’essai. Elle ne prouve pas que tous les autres services (impression, Web) fonctionnent.",
  ex:"« Reply from 192.168.10.20 : time<1ms » — PC1 a répondu en moins d'une milliseconde.",
- err:"Croire que le ping « répare » : il ne fait que MESURER. C'est le thermomètre, pas le médicament.",
+ err:"Confondre un test de communication avec une réparation ou une preuve de tous les services.",
  d:["Le ping ne commande rien à distance : il interroge, poliment.","","Aucun lien avec l'impression — même si l'enquête a commencé par une imprimante !","Le ping ne modifie aucune adresse : il les UTILISE."],
- ret:"ping = le test de livraison : messages envoyés, réponses chronométrées."},
+ ret:"Ping : demander une réponse à une adresse. Une réponse valide l’échange testé, pas tout le réseau."},
 {c:"C4.8",n:"Reply from",q:"Après un ping, PC0 affiche « Reply from 192.168.10.20: bytes=32 time<1ms » (millisecondes). Comment l'interpréter ?",
  o:["le message est parti mais on ignore s'il est arrivé","PC1 a répondu : l'aller ET le retour fonctionnent","PC1 refuse la connexion","le réseau est en panne"],r:1,
  expl:"Ici, « Reply from 192.168.10.20 » montre que la demande adressée à PC1 a reçu une réponse. Cet échange a donc fonctionné dans les deux sens, dans les conditions de l’essai. Il ne valide pas tous les services ni tous les appareils.",
@@ -1633,5 +1642,9 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-document-zoom-js">(()=>{'use strict';const f=document.getElementById('qFigure'), img=document.getElementById('qImg'), view=document.getElementById('b11DocViewport'), btn=document.getElementById('b11DocZoom'), q=document.getElementById('qTexte');if(!f||!img||!view||!btn||!q)return;let cle=null;
+function mode(on){view.classList.toggle('b11-doc-agrandi',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Ajuster le document à la page':'Agrandir le document ici';if(on){view.setAttribute('tabindex','0');view.setAttribute('role','region');view.setAttribute('aria-label','Document agrandi, défiler pour le lire');}else{view.removeAttribute('tabindex');view.removeAttribute('role');view.removeAttribute('aria-label');view.scrollTop=0;view.scrollLeft=0;}}
+function synchroniser(){const k=q.textContent+'|'+(img.getAttribute('src')||'');if(k!==cle){cle=k;mode(false);}}
+btn.addEventListener('click',()=>{synchroniser();mode(btn.getAttribute('aria-pressed')!=='true');});new MutationObserver(synchroniser).observe(img,{attributes:true,attributeFilter:['src']});new MutationObserver(synchroniser).observe(q,{childList:true,characterData:true,subtree:true});synchroniser();})();</script>
 </body>
 </html>

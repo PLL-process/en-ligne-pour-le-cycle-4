@@ -270,6 +270,15 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b11-document-zoom-style">
+#qFigure .b11-doc-viewport{max-width:100%;margin:auto;min-width:0}
+#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:auto;max-height:min(65vh,700px);border:1px solid var(--border,#274a8a);border-radius:8px;overscroll-behavior:contain}
+#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:125%!important;max-width:none!important;margin:0!important;border:0;border-radius:4px}
+#qFigure #b11DocZoom{display:block;min-height:44px;margin:6px auto;white-space:normal}
+#qFigure #b11DocZoom:focus-visible,#qFigure .b11-doc-viewport:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:3px}
+@media (min-width:800px){#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:min(125%,900px)!important}}
+@media print{#qFigure #b11DocZoom{display:none!important}#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:visible;max-height:none;border:0}#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:100%!important;max-width:400px!important}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -381,7 +390,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><figcaption id="qImgCap"></figcaption></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -461,7 +470,7 @@ const QUESTIONS = [
  nuance:"« Pourquoi ne pas simplement recycler les anciennes ? » — on le fait déjà, c'est le rôle des adresses privées et de la box. Mais recycler ne crée pas d'adresses : cela repousse le moment où il en manque.",
  ret:"IPv6 : plus longues, donc bien plus nombreuses."},
 {c:"ADR",n:"La partie commune",q:"Dans ce plan, que partagent les adresses IP de tous les appareils ?",
- img:{src:"Images/doc_plan_adressage_serre.svg",alt:"Le plan d'adressage du réseau de la serre. PC-Prof : adresse IP 192.168.20.10, masque 255.255.255.0, passerelle 192.168.20.1. Imprimante : adresse IP 192.168.20.30, masque 255.255.255.0, passerelle 192.168.20.1. Capteur-Serre : adresse IP 192.168.20.50, masque 255.255.255.0, passerelle 192.168.20.1. Serveur-Serre : adresse IP 192.168.20.100, masque 255.255.255.0, passerelle 192.168.20.1. La passerelle 192.168.20.1 est prévue au plan, mais pas encore installée."},
+ img:{src:"Images/doc_plan_adressage_serre_lecture_b11.svg",alt:"Le plan d'adressage du réseau de la serre. PC-Prof : adresse IP 192.168.20.10, masque 255.255.255.0, passerelle 192.168.20.1. Imprimante : adresse IP 192.168.20.30, masque 255.255.255.0, passerelle 192.168.20.1. Capteur-Serre : adresse IP 192.168.20.50, masque 255.255.255.0, passerelle 192.168.20.1. Serveur-Serre : adresse IP 192.168.20.100, masque 255.255.255.0, passerelle 192.168.20.1. La passerelle 192.168.20.1 est prévue au plan, mais pas encore installée."},
  o:["leur dernier nombre","une partie commune","rien du tout","leur adresse MAC"],r:1,
  expl:"L'adresse se lit comme une adresse postale : une partie désigne la « rue » — le réseau — et l'autre le numéro de l'appareil dans cette rue.",
  ex:"192.168.1.20 et 192.168.1.35 : même rue, deux numéros.",
@@ -469,7 +478,7 @@ const QUESTIONS = [
  d:["C'est justement la partie qui les DISTINGUE : relis la fin de chaque adresse, .10, .30, .50, .100.","","Relis le début des adresses : sans partie commune, ils ne seraient pas dans le même réseau.","Le plan ne donne pas d'adresse MAC, et elles sont toutes différentes."],
  ret:"Une IP = la rue (le réseau) + le numéro (l'appareil)."},
 {c:"ADR",n:"Le rôle du masque",q:"Dans ce plan, chaque appareil a le masque 255.255.255.0. À quoi sert-il ?",
- img:{src:"Images/doc_plan_adressage_serre.svg",alt:"Le plan d'adressage du réseau de la serre. PC-Prof : adresse IP 192.168.20.10, masque 255.255.255.0, passerelle 192.168.20.1. Imprimante : adresse IP 192.168.20.30, masque 255.255.255.0, passerelle 192.168.20.1. Capteur-Serre : adresse IP 192.168.20.50, masque 255.255.255.0, passerelle 192.168.20.1. Serveur-Serre : adresse IP 192.168.20.100, masque 255.255.255.0, passerelle 192.168.20.1. La passerelle 192.168.20.1 est prévue au plan, mais pas encore installée."},
+ img:{src:"Images/doc_plan_adressage_serre_lecture_b11.svg",alt:"Le plan d'adressage du réseau de la serre. PC-Prof : adresse IP 192.168.20.10, masque 255.255.255.0, passerelle 192.168.20.1. Imprimante : adresse IP 192.168.20.30, masque 255.255.255.0, passerelle 192.168.20.1. Capteur-Serre : adresse IP 192.168.20.50, masque 255.255.255.0, passerelle 192.168.20.1. Serveur-Serre : adresse IP 192.168.20.100, masque 255.255.255.0, passerelle 192.168.20.1. La passerelle 192.168.20.1 est prévue au plan, mais pas encore installée."},
  o:["à cacher l'adresse aux autres","à dire où s'arrête la partie « réseau »","à chiffrer les données","à choisir le mot de passe du Wi-Fi"],r:1,
  expl:"Le masque trace la frontière : jusqu'ici, c'est le réseau ; au-delà, c'est l'appareil. Sans lui, on ne saurait pas lire l'adresse.",
  ex:"255.255.255.0 : les trois premiers nombres sont la rue.",
@@ -484,7 +493,7 @@ const QUESTIONS = [
  d:["","Un réseau se note avec un préfixe plus court, comme /24.","Le nombre après la barre compte des BITS, pas des appareils.","Elle est parfaitement valide."],
  ret:"Le nombre après la barre compte des bits fixés, pas des machines."},
 {c:"ADR",n:"Le même numéro deux fois",q:"Une tablette reçoit par erreur l'adresse de l'imprimante de ce plan. Les deux peuvent-elles la garder ?",
- img:{src:"Images/doc_plan_adressage_serre.svg",alt:"Le plan d'adressage du réseau de la serre. PC-Prof : adresse IP 192.168.20.10, masque 255.255.255.0, passerelle 192.168.20.1. Imprimante : adresse IP 192.168.20.30, masque 255.255.255.0, passerelle 192.168.20.1. Capteur-Serre : adresse IP 192.168.20.50, masque 255.255.255.0, passerelle 192.168.20.1. Serveur-Serre : adresse IP 192.168.20.100, masque 255.255.255.0, passerelle 192.168.20.1. La passerelle 192.168.20.1 est prévue au plan, mais pas encore installée."},
+ img:{src:"Images/doc_plan_adressage_serre_lecture_b11.svg",alt:"Le plan d'adressage du réseau de la serre. PC-Prof : adresse IP 192.168.20.10, masque 255.255.255.0, passerelle 192.168.20.1. Imprimante : adresse IP 192.168.20.30, masque 255.255.255.0, passerelle 192.168.20.1. Capteur-Serre : adresse IP 192.168.20.50, masque 255.255.255.0, passerelle 192.168.20.1. Serveur-Serre : adresse IP 192.168.20.100, masque 255.255.255.0, passerelle 192.168.20.1. La passerelle 192.168.20.1 est prévue au plan, mais pas encore installée."},
  o:["oui, sans conséquence","non, le réseau ne saurait plus livrer","oui, si leurs marques diffèrent","oui, si l'une est en Wi-Fi"],r:1,
  expl:"L'unicité est la condition même du fonctionnement : deux destinataires identiques, et les messages partent au mauvais endroit ou se perdent.",
  ex:"Deux maisons portant le même numéro dans la même rue.",
@@ -528,13 +537,13 @@ const QUESTIONS = [
  d:["Le DHCP ne change rien au débit : il donne une adresse à chaque poste, sans saisie à la main.","Le DHCP ne protège pas les échanges : il distribue des adresses.","","Sauvegarder les fichiers n'est pas son rôle : il distribue les adresses des postes."],
  ret:"Le DHCP supprime la saisie manuelle — et les fautes de frappe."},
 {c:"ATT",n:"L'adresse fixe",q:"Dans ce plan, chaque appareil a reçu son adresse à la main. Pour quel appareil une adresse FIXE est-elle surtout indispensable ?",
- img:{src:"Images/doc_plan_adressage_serre.svg",alt:"Le plan d'adressage du réseau de la serre. PC-Prof : adresse IP 192.168.20.10, masque 255.255.255.0, passerelle 192.168.20.1. Imprimante : adresse IP 192.168.20.30, masque 255.255.255.0, passerelle 192.168.20.1. Capteur-Serre : adresse IP 192.168.20.50, masque 255.255.255.0, passerelle 192.168.20.1. Serveur-Serre : adresse IP 192.168.20.100, masque 255.255.255.0, passerelle 192.168.20.1. La passerelle 192.168.20.1 est prévue au plan, mais pas encore installée."},
+ img:{src:"Images/doc_plan_adressage_serre_lecture_b11.svg",alt:"Le plan d'adressage du réseau de la serre. PC-Prof : adresse IP 192.168.20.10, masque 255.255.255.0, passerelle 192.168.20.1. Imprimante : adresse IP 192.168.20.30, masque 255.255.255.0, passerelle 192.168.20.1. Capteur-Serre : adresse IP 192.168.20.50, masque 255.255.255.0, passerelle 192.168.20.1. Serveur-Serre : adresse IP 192.168.20.100, masque 255.255.255.0, passerelle 192.168.20.1. La passerelle 192.168.20.1 est prévue au plan, mais pas encore installée."},
  o:["pour une tablette d'élève","pour l'imprimante ou le serveur","pour économiser des adresses","pour aller plus vite"],r:1,
- expl:"Ce que l'on doit joindre par son adresse ne doit pas en changer. Une imprimante qui change d'adresse devient introuvable pour tous les postes.",
- ex:"L'imprimante du CDI garde la même adresse depuis trois ans.",
- err:"Mettre des adresses fixes partout « pour mieux maîtriser » — et fabriquer des conflits.",
+ expl:"Un serveur ou une imprimante doit rester joignable par les utilisateurs. Dans le plan proposé, une adresse stable facilite cet accès. On peut obtenir cette stabilité par une adresse fixe ou une réservation DHCP ; d’autres mécanismes peuvent aussi permettre de retrouver un appareil par son nom.",
+ ex:"Une imprimante configurée par son adresse IP dans plusieurs postes doit conserver une adresse joignable pour cette configuration.",
+ err:"Assimiler adresse stable et seule saisie manuelle.",
  d:["Une tablette change de salle et de réseau : le DHCP lui convient mieux.","","Une adresse fixe n'économise rien : elle réserve.","La vitesse ne dépend pas du mode d'attribution."],
- ret:"Fixe pour ce qu'on appelle ; automatique pour ce qui passe."},
+ ret:"Un service que les clients joignent à une adresse connue doit rester joignable ; adresse fixe ou réservation peuvent l’assurer."},
 {c:"ATT",n:"Le rôle du DNS",q:"À quoi sert le DNS ?",
  o:["à traduire un nom en adresse","à attribuer les adresses","à filtrer les sites interdits","à mesurer le débit"],r:0,
  expl:"Les machines travaillent avec des nombres, les humains avec des noms. Le DNS fait la traduction, à chaque visite.",
@@ -630,13 +639,13 @@ const QUESTIONS = [
  d:["Elle en dit assez pour être protégée par la loi.","Elle désigne un accès partagé, pas un individu.","La version du protocole ne change pas ce raisonnement.",""],
  ret:"Une IP désigne un accès. Recoupée, elle mène à quelqu'un."},
 {c:"PRO",n:"Le bon réflexe en salle",q:"On ajoute un poste à la serre, en adresse fixe. Avant de saisir son adresse, que faut-il faire ?",
- img:{src:"Images/doc_plan_adressage_serre.svg",alt:"Le plan d'adressage du réseau de la serre. PC-Prof : adresse IP 192.168.20.10, masque 255.255.255.0, passerelle 192.168.20.1. Imprimante : adresse IP 192.168.20.30, masque 255.255.255.0, passerelle 192.168.20.1. Capteur-Serre : adresse IP 192.168.20.50, masque 255.255.255.0, passerelle 192.168.20.1. Serveur-Serre : adresse IP 192.168.20.100, masque 255.255.255.0, passerelle 192.168.20.1. La passerelle 192.168.20.1 est prévue au plan, mais pas encore installée."},
+ img:{src:"Images/doc_plan_adressage_serre_lecture_b11.svg",alt:"Le plan d'adressage du réseau de la serre. PC-Prof : adresse IP 192.168.20.10, masque 255.255.255.0, passerelle 192.168.20.1. Imprimante : adresse IP 192.168.20.30, masque 255.255.255.0, passerelle 192.168.20.1. Capteur-Serre : adresse IP 192.168.20.50, masque 255.255.255.0, passerelle 192.168.20.1. Serveur-Serre : adresse IP 192.168.20.100, masque 255.255.255.0, passerelle 192.168.20.1. La passerelle 192.168.20.1 est prévue au plan, mais pas encore installée."},
  o:["couper le Wi-Fi de la salle","vérifier qu'elle est libre","redémarrer la box du collège","prévenir le fabricant du poste"],r:1,
- expl:"Deux dangers : tomber sur une adresse déjà prise, ou sur une adresse que le DHCP prêtera plus tard à quelqu'un d'autre. Le conflit arrive alors des jours après.",
+ expl:"Avant de saisir une adresse fixe, compare le plan, les adresses déjà utilisées, les adresses réservées et la plage DHCP (si installée). Une absence de réponse au ping ne prouve pas qu’une adresse est libre : un appareil peut être éteint.",
  ex:"DHCP de .100 à .200 : les adresses fixes se placent en dehors.",
- err:"Prendre « une adresse qui a l'air libre » sans vérifier la plage réservée.",
+ err:"Déclarer une adresse libre sur la seule absence de réponse au ping.",
  d:["Couper le Wi-Fi n'empêche pas un doublon : il faut vérifier que l'adresse n'est pas déjà dans le plan.","","Redémarrer ne réserve rien.","Le fabricant ne connaît pas ton réseau : c'est le plan qui le connaît."],
- ret:"Une adresse fixe se choisit HORS de la plage du DHCP."},
+ ret:"Vérifier le plan et les réservations ; adresse fixe hors plage dynamique ou explicitement réservée."},
 {c:"PRO",n:"Ce que le conflit produit",q:"Quand deux appareils portent la même adresse, le symptôme le plus fréquent est…",
  o:["une panne franche et immédiate","un message d'erreur clair à l'écran","une perte de fichiers","une connexion par intermittence"],r:3,
  expl:"C'est ce qui rend le conflit difficile à trouver : parfois la réponse arrive au bon appareil, parfois à l'autre. Rien n'est jamais franchement cassé.",
@@ -645,7 +654,7 @@ const QUESTIONS = [
  d:["Une panne franche serait plus facile à diagnostiquer.","Le plus souvent, aucun message clair : les deux appareils se disputent l'adresse, et la connexion va et vient.","Les fichiers ne sont pas touchés : c'est la liaison réseau qui se coupe et revient.",""],
  ret:"Panne intermittente : pense d'abord au doublon."},
 {c:"PRO",n:"Noter ce qu'on fait",q:"Pourquoi tenir à jour par écrit un plan d'adressage comme celui-ci ?",
- img:{src:"Images/doc_plan_adressage_serre.svg",alt:"Le plan d'adressage du réseau de la serre. PC-Prof : adresse IP 192.168.20.10, masque 255.255.255.0, passerelle 192.168.20.1. Imprimante : adresse IP 192.168.20.30, masque 255.255.255.0, passerelle 192.168.20.1. Capteur-Serre : adresse IP 192.168.20.50, masque 255.255.255.0, passerelle 192.168.20.1. Serveur-Serre : adresse IP 192.168.20.100, masque 255.255.255.0, passerelle 192.168.20.1. La passerelle 192.168.20.1 est prévue au plan, mais pas encore installée."},
+ img:{src:"Images/doc_plan_adressage_serre_lecture_b11.svg",alt:"Le plan d'adressage du réseau de la serre. PC-Prof : adresse IP 192.168.20.10, masque 255.255.255.0, passerelle 192.168.20.1. Imprimante : adresse IP 192.168.20.30, masque 255.255.255.0, passerelle 192.168.20.1. Capteur-Serre : adresse IP 192.168.20.50, masque 255.255.255.0, passerelle 192.168.20.1. Serveur-Serre : adresse IP 192.168.20.100, masque 255.255.255.0, passerelle 192.168.20.1. La passerelle 192.168.20.1 est prévue au plan, mais pas encore installée."},
  o:["pour que le suivant sache","c'est une obligation légale","pour accélérer le réseau","pour économiser des adresses"],r:0,
  expl:"Une adresse fixe non écrite est une bombe à retardement : le jour où quelqu'un la réutilise, le conflit apparaît et personne ne sait pourquoi.",
  ex:"Un simple tableau : appareil, adresse, date, personne.",
@@ -1631,5 +1640,9 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-document-zoom-js">(()=>{'use strict';const f=document.getElementById('qFigure'), img=document.getElementById('qImg'), view=document.getElementById('b11DocViewport'), btn=document.getElementById('b11DocZoom'), q=document.getElementById('qTexte');if(!f||!img||!view||!btn||!q)return;let cle=null;
+function mode(on){view.classList.toggle('b11-doc-agrandi',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Ajuster le document à la page':'Agrandir le document ici';if(on){view.setAttribute('tabindex','0');view.setAttribute('role','region');view.setAttribute('aria-label','Document agrandi, défiler pour le lire');}else{view.removeAttribute('tabindex');view.removeAttribute('role');view.removeAttribute('aria-label');view.scrollTop=0;view.scrollLeft=0;}}
+function synchroniser(){const k=q.textContent+'|'+(img.getAttribute('src')||'');if(k!==cle){cle=k;mode(false);}}
+btn.addEventListener('click',()=>{synchroniser();mode(btn.getAttribute('aria-pressed')!=='true');});new MutationObserver(synchroniser).observe(img,{attributes:true,attributeFilter:['src']});new MutationObserver(synchroniser).observe(q,{childList:true,characterData:true,subtree:true});synchroniser();})();</script>
 </body>
 </html>

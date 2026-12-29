@@ -37,3 +37,13 @@ de l'objet » ; Canva autorisé « pour des images réalistes et autres ». Règ
 ## 29/12/2026 — Lecture chronogramme de l'hystérésis
 
 `Images/hysteresis_deux_seuils_lecture.svg` : adaptation CC0 de `Images/hysteresis_deux_seuils.svg`, activité 2. Avant : les deux courbes différaient ; la pompe était dessinée éteinte quand la mesure initiale était sous le seuil et l'état final du panneau droit contredisait le redémarrage sous 35 %. Les barres n'étaient pas déduites des mesures. Après : une même série de 19 mesures illustratives, points visibles et barres calculées à chaque mesure, pendant une plage horaire autorisée. Le seuil unique (<40 %) démarre cinq fois, le programme à hystérésis (<35 %, arrêt >45 %) une fois puis s'arrête une fois. Le texte indique l'étendue totale des variations, 2–4 points, et non leur seule amplitude ; l'affirmation excessive selon laquelle tous les systèmes utilisent l'hystérésis disparaît. Il ne s'agit pas de relevés expérimentaux. La règle est celle du programme de l'activité elle-même et correspond à l'aide 2. L'ancien SVG est conservé à son URL.
+
+
+### Boucle 11 — Documents techniques en lecture étroite (29/12/2026)
+
+Les versions `_lecture_b11.svg` sont des redessins vectoriels originaux CC0 par Sentinelle du Continuum à partir des documents CC0 du dépôt. Les descriptions accessibles, données et statuts « muet/corrigé » sont conservés ; l’illustration n’est pas une preuve expérimentale. La page conserve les mêmes questions et les anciens SVG restent disponibles.
+
+| Original | Lecture modernisée | Raison |
+|---|---|---|
+| `banc_test_scenarios.svg` | `Images/banc_test_scenarios_lecture_b11.svg` | Séparer la préparation du test et la prévision, sans découvrir les résultats avant la manipulation. |
+| `releves_jardin.svg` | `Images/releves_jardin_lecture_b11.svg` | Lire les mêmes courbes et instants (géométrie de données exacte) sans classer les trois scénarios à l’avance. |
