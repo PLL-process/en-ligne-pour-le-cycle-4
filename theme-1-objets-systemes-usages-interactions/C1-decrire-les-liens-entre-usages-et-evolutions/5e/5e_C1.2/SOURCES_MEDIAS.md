@@ -2,7 +2,7 @@
 
 ## Principe (règle d'or n°1)
 
-Aucune image de ce lot ne vient d'une recherche d'images, d'un scan ni d'un site tiers. Les
+Les schémas initiaux ne viennent d'aucune recherche d'images, d'aucun scan ni d'aucun site tiers. Les photographies documentaires ajoutées ensuite sont créditées plus bas. Les
 **quatre SVG** sont des originaux écrits à la main, sous **CC0** (domaine public), avec `<title>`
 et `<desc>` accessibles — un lecteur d'écran restitue l'intégralité du document, pas une étiquette.
 
@@ -208,3 +208,13 @@ La méthode de l'activité CRCN reprend, par lien, des captures de LibreOffice C
 - `Images/situation_velos_xiamen_documentee.jpg`, JPEG 1536 × 1024, SHA256 `dccd461062d6f1e2f96b0ad61f1c38d2fe5d956c674e52d638010583313a8438`, illustration IA originale, collège et personnes fictifs, stationnaires. Référence architecturale de Jimei : [Han Zheng, photographié le 27/01/2023](https://commons.wikimedia.org/wiki/File:Xiamen_Jimei_Middle_School_(53048320438).jpg), CC BY-SA 2.0, original 4032 × 3024 SHA1 `1017513011aa7b8226fc95a543604384c5f1e90e` téléchargé et examiné ; seules les caractéristiques régionales (toits, matériaux, volumes) inspirent la composition, le parking n'est pas un relevé du site.
 - Contexte côtier et climat subtropical humide documentés : [How Can Cities Respond to Flood Disaster Risks under Multi-Scenario Simulation? A Case Study of Xiamen, China (2019)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6406649/). La pente, les quinze vélos et les essais appartiennent au scénario et non à une observation de l'école.
 - Visuel Sainte-Luce et provenance conservés à l'identique, disponibles en volet comparatif. Ni vidéo ni voix ni capture ni photographie réelle réutilisée comme preuve.
+
+## Trois photographies documentaires — passage du modèle à l’objet réel (29 décembre 2026)
+
+Ajout de ressources facultatives à la suite des films 3D. Aucun résultat expérimental déduit des photographies ; aucune localisation scolaire attribuée.
+
+- `Images/frein_patins_documentaire.jpg` — Frein à patins : [Rado Rzeznicki (Bladteth), 2006](https://commons.wikimedia.org/wiki/File:Avidrimbrake.jpg) ; Domaine public ; fichier original, non retouché.
+
+- `Images/frein_disque_documentaire.jpg` — Frein à disque : [Simon A. Eugster (LivingShadow), 5 avril 2014](https://commons.wikimedia.org/wiki/File:Shimano_Disc_Brake.jpg) ; CC BY-SA 3.0 ([licence](https://creativecommons.org/licenses/by-sa/3.0/)) ; copie redimensionnée sans recadrage, 1500 px de large.
+
+- `Images/frein_tambour_documentaire.jpg` — Frein à tambour : [Markus Schweiss, 29 juillet 2005](https://commons.wikimedia.org/wiki/File:Trommelbremse_Fahrrad01.jpg) ; CC BY-SA 3.0 ([licence](https://creativecommons.org/licenses/by-sa/3.0/)) ; fichier original, non retouché.
