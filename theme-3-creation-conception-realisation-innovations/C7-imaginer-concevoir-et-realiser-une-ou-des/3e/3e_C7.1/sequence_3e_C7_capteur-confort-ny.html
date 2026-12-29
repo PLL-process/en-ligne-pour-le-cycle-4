@@ -4015,7 +4015,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <div class="simu">
 <div class="thermo-observation">
 <div class="thermo-module"><strong>Température de la salle</strong><p><span class="tval" id="tval">24&nbsp;°C</span></p></div>
-<div class="thermo-module"><strong>Voyant d’alerte</strong><p><span class="led" id="simLed" role="img" aria-label="LED d'alerte"></span><span id="simEtat" style="font-weight:600">éteinte</span></p></div>
+<div class="thermo-module"><strong>Voyant d’alerte</strong><p><span class="led" id="simLed" role="img" aria-label="LED d'alerte"></span><span id="simEtat" style="font-weight:600">éteinte</span></p><p id="b10-franchissement" role="status" aria-live="polite" style="font-size:.92em;line-height:1.5">Modifie la température pour observer une transition. Aucun essai n’est encore noté.</p></div>
 </div>
 <div class="thermo-curseur">
 <input type="range" id="simT" min="15" max="40" value="24" step="1" aria-label="Température simulée de la salle en degrés Celsius">
@@ -4878,6 +4878,7 @@ document.querySelectorAll(".codebox").forEach(e => { e.innerHTML = pyc(e.textCon
 /* simulateur (FAIRE — règle n°18) : verrou = franchir le seuil dans les deux sens */
 const SEUIL = 28;
 let dernierEtat = null;
+let b10DerniereTemperature = null;
 function majSim(){
   const t = parseInt($("simT").value, 10);
   $("tval").textContent = t + " °C";
@@ -4889,6 +4890,12 @@ function majSim(){
     window.__exp.simDescente = window.__exp.simDescente || !on;
     save();
   }
+  if(b10DerniereTemperature !== null && b10DerniereTemperature !== t){
+    const avant=b10DerniereTemperature;
+    const transition=dernierEtat===on ? "le voyant ne change pas" : on ? "le voyant passe à l’alerte" : "le voyant s’éteint";
+    $("b10-franchissement").textContent=avant+" °C → "+t+" °C : "+transition+". Compare les deux valeurs à "+SEUIL+" °C ; la montée et la descente ne sont pas la même observation.";
+  }
+  b10DerniereTemperature=t;
   dernierEtat = on;
 }
 $("simT").addEventListener("input", majSim);

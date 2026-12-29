@@ -4997,7 +4997,7 @@ function dessine(){
   $("rupt").setAttribute("r", casse ? 5 : 0);
   $("mat").setAttribute("stroke", casse ? "#ff7b88" : (r > .8 ? "#ffd66b" : "#c9d6ef"));
   $("etat").textContent = casse ? (mode === "flex" ? "CASSÉ AU PIED" : "CASSÉ") :
-                          (r > .8 ? "il fatigue…" : "intact");
+                          (r > .8 ? "proche de la rupture simulée" : "intact");
   $("etat").setAttribute("fill", casse ? "#ff7b88" : (r > .8 ? "#ffd66b" : "#81fba1"));
 }
 
@@ -5014,7 +5014,9 @@ $("noterFleche100").addEventListener("click",()=>{
   if(mode!=="flex" || casse || charge!==CHARGE_ESSAI) return;
   const profil=$("prof").value, p=preuves100();
   p[profil]=true;
-  $("msg").textContent="Lecture à 100 N notée. Reporte la flèche en millimètres, puis poursuis vers la rupture.";
+  const fl=charge*cfg().k;
+  $("msg").textContent="Lecture simulée à 100 N notée : "+profil+" ; flèche "+fmt(fl,1)+" mm. Reporte-la dans la colonne de flexion à charge identique. Ce déplacement renseigne sur la rigidité, pas sur la charge de rupture ; poursuis l’essai séparément.";
+
   majLecture100(); save();
 });
 function neuf(txt){ charge = 0; casse = false; $("msg").textContent = txt; dessine(); majLecture100(); save(); }

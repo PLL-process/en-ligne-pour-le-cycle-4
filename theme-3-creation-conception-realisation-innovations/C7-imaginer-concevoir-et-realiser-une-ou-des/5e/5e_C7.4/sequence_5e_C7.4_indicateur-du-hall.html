@@ -3731,6 +3731,18 @@ a[data-v7-outil-ici]:focus-visible{outline:3px solid #1b6297;outline-offset:3px}
 .v8-preuve details p{margin:.5rem 0 0}
 @media print{.v8-preuve details{display:none!important}.v8-preuve{background:white!important;border:1px solid #777;color:#111;break-inside:avoid}}
 </style>
+<style id="b10-diagnostic-style">
+.b10-action{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.b10-action:focus-visible,.b10-mesure button:focus-visible,.b10-mesure input:focus-visible{outline:3px solid #126291;outline-offset:3px}
+.b10-note{margin:.5rem 0;color:#25435b;font-size:.95rem;background:#edf6fb;border:1px solid #aac8da;border-radius:10px;padding:.7rem;line-height:1.55}
+.b10-mesure{margin:.75rem 0;border:1px solid #a9c5d5;border-radius:12px;padding:1rem;background:#f4f9fc;color:#25435b}
+.b10-mesure fieldset{margin:.55rem 0;padding:.6rem;min-width:0;border:1px solid #a9c5d5;border-radius:8px}
+.b10-mesure .b10-paires{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem}
+.b10-mesure input{box-sizing:border-box;width:100%;min-height:44px;font:inherit;border:1px solid #52758a;border-radius:7px;padding:.4rem;background:white;color:#25435b}
+.b10-mesure button{min-height:44px;padding:.6rem .9rem;background:#175775;color:white;border:0;border-radius:8px;font:inherit;cursor:pointer}
+.b10-result{min-height:1.5em;margin:.5rem 0;line-height:1.5}
+@media print{.b10-mesure,.b10-note,.b10-action{display:none!important}}
+.b10-unite{display:block;color:#25435b;background:#edf6fb;border:1px solid #aac8da;border-radius:8px;margin:.4rem 0;padding:.4rem;line-height:1.4;text-align:left}.b10-unite button{min-height:44px;background:#175775;color:white;font:inherit;border:0;border-radius:7px;padding:.4rem .8rem;white-space:normal}.b10-unite button:focus-visible{outline:3px solid #126291;outline-offset:3px}.b10-unite small{display:block;margin:.25rem 0}.b10-unite [role=status]{display:block;min-height:1.4em}@media print{.b10-unite{display:none!important}}</style>
 </head>
 <body>
 
@@ -4224,16 +4236,16 @@ a[data-v7-outil-ici]:focus-visible{outline:3px solid #1b6297;outline-offset:3px}
     <p class="consigne-grille"><button type="button" class="voix-consigne" data-voix="voix/c20f7280fcb" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Pour chaque source, relève ce que la ligne <b>« Énergie réellement disponible »</b> affiche.</p>
   <table class="releve">
     <tr><th>Source</th><th class="num">Ce que le banc affiche</th></tr>
-    <tr><td>Pile 9 V (volts) alcaline</td><td class="num"><input aria-label="Ce que le banc affiche — Pile 9 V (volts) alcaline" type="text" inputmode="decimal" id="rel0" placeholder="… Wh"></td></tr>
-    <tr><td>4 piles AA alcalines</td><td class="num"><input aria-label="Ce que le banc affiche — 4 piles AA alcalines" type="text" inputmode="decimal" id="rel1" placeholder="… Wh"></td></tr>
-    <tr><td>Accu <abbr class="sigle" title="lithium-ion : la famille des accumulateurs rechargeables, celle des téléphones" tabindex="0">Li-ion</abbr> <abbr class="sigle" title="la taille de cet accu : 18 mm de diamètre, 65 mm de long" tabindex="0">18650</abbr> rechargeable</td><td class="num"><input aria-label="Ce que le banc affiche — Accu Li-ion 18650 rechargeable" type="text" inputmode="decimal" id="rel2" placeholder="… Wh"></td></tr>
+    <tr><td>Pile 9 V (volts) alcaline</td><td class="num"><input aria-label="Ce que le banc affiche — Pile 9 V (volts) alcaline" type="text" inputmode="decimal" id="rel0" placeholder="… Wh" aria-describedby="b10-hint-rel0 b10-status-rel0"><span class="b10-unite"><small id="b10-hint-rel0">Unité attendue : Wh. Nombre seul ou avec cette unité.</small><button type="button" class="b10-action" data-b10-nb="rel0">Vérifier cette valeur</button><span id="b10-status-rel0" role="status" aria-live="polite"></span></span></td></tr>
+    <tr><td>4 piles AA alcalines</td><td class="num"><input aria-label="Ce que le banc affiche — 4 piles AA alcalines" type="text" inputmode="decimal" id="rel1" placeholder="… Wh" aria-describedby="b10-hint-rel1 b10-status-rel1"><span class="b10-unite"><small id="b10-hint-rel1">Unité attendue : Wh. Nombre seul ou avec cette unité.</small><button type="button" class="b10-action" data-b10-nb="rel1">Vérifier cette valeur</button><span id="b10-status-rel1" role="status" aria-live="polite"></span></span></td></tr>
+    <tr><td>Accu <abbr class="sigle" title="lithium-ion : la famille des accumulateurs rechargeables, celle des téléphones" tabindex="0">Li-ion</abbr> <abbr class="sigle" title="la taille de cet accu : 18 mm de diamètre, 65 mm de long" tabindex="0">18650</abbr> rechargeable</td><td class="num"><input aria-label="Ce que le banc affiche — Accu Li-ion 18650 rechargeable" type="text" inputmode="decimal" id="rel2" placeholder="… Wh" aria-describedby="b10-hint-rel2 b10-status-rel2"><span class="b10-unite"><small id="b10-hint-rel2">Unité attendue : Wh. Nombre seul ou avec cette unité.</small><button type="button" class="b10-action" data-b10-nb="rel2">Vérifier cette valeur</button><span id="b10-status-rel2" role="status" aria-live="polite"></span></span></td></tr>
     <tr><td>Secteur — adaptateur <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> scellé</td><td class="num"><fieldset class="qcm-groupe" id="rel3" data-melange="1">
   <legend>Secteur — adaptateur USB scellé : ce que le banc affiche</legend>
   <div class="qcm-option"><input type="radio" name="rel3" id="rel3__3" value="0 Wh" data-pourquoi="Le secteur ne se vide pas : tant que la prise est là, l'énergie arrive. Cherche si le secteur se vide, puis donne la réserve."><label for="rel3__3">0 Wh (wattheures)</label></div>
   <div class="qcm-option"><input type="radio" name="rel3" id="rel3__1" value="illimitée"><label for="rel3__1">illimitée</label></div>
   <div class="qcm-option"><input type="radio" name="rel3" id="rel3__2" value="2,8 Wh" data-pourquoi="2,8 Wh, c'est la réserve de la pile 9 V, pas celle du secteur. Repère la source dont la réserve est 2,8 Wh, puis lis celle du secteur."><label for="rel3__2">2,8 Wh (wattheures)</label></div>
 </fieldset></td></tr>
-    <tr><td>Panneau solaire 1 W (watts) crête + accu</td><td class="num"><input aria-label="Ce que le banc affiche — Panneau solaire 1 W (watts) crête + accu" type="text" inputmode="decimal" id="rel4" placeholder="… Wh par jour"></td></tr>
+    <tr><td>Panneau solaire 1 W (watts) crête + accu</td><td class="num"><input aria-label="Ce que le banc affiche — Panneau solaire 1 W (watts) crête + accu" type="text" inputmode="decimal" id="rel4" placeholder="… Wh par jour" aria-describedby="b10-hint-rel4 b10-status-rel4"><span class="b10-unite"><small id="b10-hint-rel4">Unité attendue : Wh/jour. Nombre seul ou avec cette unité.</small><button type="button" class="b10-action" data-b10-nb="rel4">Vérifier cette valeur</button><span id="b10-status-rel4" role="status" aria-live="polite"></span></span></td></tr>
   </table>
     <p style="font-size:.9em;color:var(--warn)">🔒 Passe les cinq sources au banc : on ne recopie pas un relevé qu'on n'a pas fait.</p>
     <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
@@ -4614,8 +4626,18 @@ function sv(id, ok){ const e = $(id); if(!e) return 0;
 function pres(id, min){ const e = $(id); const ok = e.value.trim().length >= (min || 15);
   e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim());
   qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
-function nb(id, attendu, tol){ const e = $(id); const v = parseFloat((e.value||"").replace(",", "."));
-  const ok = !isNaN(v) && Math.abs(v - attendu) <= (tol || 0);
+function b10LireNombre(id, brut){
+  const unite = id==="a2q1" ? "mA|milliamp[eè]res?" : id==="rel4" ? "Wh(?:\\s*(?:/\\s*(?:j|jour)|par\\s+jour))" : "Wh|wattheures?";
+  const joli = String(brut||"").trim(), m = joli.match(new RegExp("^([0-9]+(?:[,.][0-9]+)?)\\s*(?:("+unite+"))?$"));
+  return m ? Number(m[1].replace(",",".")) : NaN;
+}
+function nb(id, attendu, tol){ const e = $(id); const brut=e.value.trim(), v=b10LireNombre(id,brut);
+  const ok=Number.isFinite(v) && Math.abs(v-attendu) <= (tol||0)+1e-10;
+  const z=document.getElementById("b10-status-"+id);
+  if(z){ const u=id==="a2q1"?"mA":id==="rel4"?"Wh par jour":"Wh";
+    z.textContent=!brut?"Saisis d’abord la valeur observée.":!Number.isFinite(v)?"Vérifie le nombre et l’unité demandée ("+u+"). Utilise la virgule ou le point, sans autre texte.":ok?"✓ Valeur cohérente avec ce relevé.":id==="a2q1"?"À revoir : additionne les intensités des éléments demandés, en mA.":"À revoir : identifie la source et relis l’énergie utile sur le banc.";
+    e.setAttribute("aria-invalid",String(!!brut&&!ok));
+  }
   e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim());
   qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
 function lignes(id, n, mini){ const e = $(id);
@@ -5501,5 +5523,6 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b10-unites-script">(function(){const c={"rel0": [2.8, 0.05], "rel1": [12.5, 0.05], "rel2": [9.4, 0.05], "rel4": [3.7, 0.05]};document.querySelectorAll("[data-b10-nb]").forEach(b=>{const i=b.dataset.b10Nb,e=document.getElementById(i);b.addEventListener("click",()=>nb(i,c[i][0],c[i][1]));e.addEventListener("input",()=>{document.getElementById("b10-status-"+i).textContent="";e.removeAttribute("aria-invalid");});});})();</script>
 </body>
 </html>

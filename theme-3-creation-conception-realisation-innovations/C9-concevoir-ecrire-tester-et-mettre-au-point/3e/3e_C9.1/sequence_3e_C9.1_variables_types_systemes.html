@@ -3780,7 +3780,7 @@ body:not(.ms) .b6-relecture[data-b6-relecture="variables"],body.ms .b6-relecture
       </div>
       <p class="py-legende">🎨 Lis le code en couleurs : <span class="py-var">variables</span> · <span class="py-str">"textes"</span> · <span class="py-num">nombres</span> · <span class="py-kw">mots-clés</span> · <span class="py-op">=</span> et opérateurs</p>
       <div>
-        <p class="mem-etat" id="memEtat" role="status">Avant l'exécution : la mémoire est vide. Clique ▶ Étape suivante.</p>
+        <p class="mem-etat" id="memEtat" role="status">Avant l'exécution : la mémoire est vide. Clique ▶ Étape suivante.</p><p class="mem-etat" id="b10-mem-delta" role="status" aria-live="polite">Aucune instruction exécutée.</p>
         <div class="mem-boxes" id="memBoxes"><em style="color:var(--sub)">— la mémoire est vide : lance l'exécution —</em></div>
         <div class="mem-ecran" id="memEcran" role="group" aria-label="Écran du panneau"></div>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
@@ -4897,6 +4897,15 @@ const DIT = [
 ];
 function renderMem(){
   const bx = $("memBoxes");
+  const delta=$("b10-mem-delta");
+  if(step<0)delta.textContent="Aucune instruction exécutée.";
+  else{
+    const avant=step===0?{}:PROG[step-1].boxes, apres=PROG[step].boxes;
+    const changements=Object.keys(apres).filter(k=>avant[k]!==apres[k]);
+    const stables=Object.keys(apres).filter(k=>avant[k]===apres[k]);
+    delta.textContent=(changements.length?changements.map(k=>k+" : "+(avant[k]??"non définie")+" → "+apres[k]).join(" ; "):"Mémoire inchangée")+". "+(stables.length?"Valeurs conservées : "+stables.join(", ")+".":"")+(PROG[step].ecran?" Sortie affichée : "+PROG[step].ecran+".":"");
+  }
+
   document.querySelectorAll("#memCode div").forEach(d => d.classList.toggle("cur", +d.dataset.l === step));
   $("memPrev").disabled = step < 0; $("memNext").disabled = step >= PROG.length - 1;
   $("memEtat").textContent = step < 0 ? "Avant l'exécution : la mémoire est vide. Clique ▶ Étape suivante." : "Étape " + (step + 1) + " sur " + PROG.length + " — " + DIT[step];

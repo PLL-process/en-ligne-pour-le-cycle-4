@@ -4128,7 +4128,8 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
 .b6-print-blank{display:none} #b6-slot-1:not(:empty),#b6-slot-3:not(:empty){background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border-radius:8px;padding:8px} @media(max-width:500px){.b6-panel{padding:9px}.b6-panel > table th,.b6-panel > table td{padding:4px}}
 @media print{.b6-panel{background:white!important;color:#111!important;border:1px solid #777;break-inside:avoid}.b6-panel > button,.b6-interactive{display:none!important}.b6-panel > table select{display:none!important}.b6-panel .b6-print-blank{display:block;min-height:1.6em;border-bottom:1px dotted #777}}
 </style>
-<style data-b8-route-style>.b8-route{margin:.65rem 0;padding:.65rem;border:1px solid #587888;border-radius:12px;background:var(--panel,#0d2347);color:var(--text,#e4eaf5);min-width:0}.b8-button,.b8-link{min-height:44px;padding:.55rem .7rem;border:1px solid #7894a7;border-radius:8px;color:#143942;background:#edf7f7;font:inherit;cursor:pointer;display:inline-flex;align-items:center;margin:.25rem 0}.b8-button:focus-visible,.b8-link:focus-visible{outline:3px solid #d88a35;outline-offset:2px}.b8-slot:not(:empty){padding:.4rem 0;min-width:0}@media screen{body.ms .b8-slot > [data-b8-actual-tool].ms-cache{display:block!important}body.ms #rp-act2:has(>h2:not(.ms-cache))>#b8-rp-act2-route{display:block!important}body.ms #activite-3:has(>h2:not(.ms-cache))>#b8-activite-3-route{display:block!important} }@media print{.b8-button{display:none!important}.b8-route:has(.b8-slot:empty){display:none!important}}</style><style data-b8-transfer-style>.b8-transfer{margin:.5rem 0 .85rem;padding:.65rem;border:1px solid #587888;border-radius:10px;background:#edf7f7;color:#143942;min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}.b8-transfer summary{display:list-item;cursor:pointer;min-height:44px;padding:.5rem 0;box-sizing:border-box;font-weight:700;color:#164b5b}.b8-transfer summary:focus-visible,.b8-tool-link:focus-visible{outline:3px solid #a34a00;outline-offset:2px}.b8-tool-link{display:inline-flex;align-items:center;min-height:44px;margin:.2rem 0;padding:.5rem;border:1px solid #426e7f;border-radius:8px;color:#143942!important;background:#fff!important} @media print{.b8-transfer{display:none!important}}</style></head>
+<style data-b8-route-style>.b8-route{margin:.65rem 0;padding:.65rem;border:1px solid #587888;border-radius:12px;background:var(--panel,#0d2347);color:var(--text,#e4eaf5);min-width:0}.b8-button,.b8-link{min-height:44px;padding:.55rem .7rem;border:1px solid #7894a7;border-radius:8px;color:#143942;background:#edf7f7;font:inherit;cursor:pointer;display:inline-flex;align-items:center;margin:.25rem 0}.b8-button:focus-visible,.b8-link:focus-visible{outline:3px solid #d88a35;outline-offset:2px}.b8-slot:not(:empty){padding:.4rem 0;min-width:0}@media screen{body.ms .b8-slot > [data-b8-actual-tool].ms-cache{display:block!important}body.ms #rp-act2:has(>h2:not(.ms-cache))>#b8-rp-act2-route{display:block!important}body.ms #activite-3:has(>h2:not(.ms-cache))>#b8-activite-3-route{display:block!important} }@media print{.b8-button{display:none!important}.b8-route:has(.b8-slot:empty){display:none!important}}</style><style data-b8-transfer-style>.b8-transfer{margin:.5rem 0 .85rem;padding:.65rem;border:1px solid #587888;border-radius:10px;background:#edf7f7;color:#143942;min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}.b8-transfer summary{display:list-item;cursor:pointer;min-height:44px;padding:.5rem 0;box-sizing:border-box;font-weight:700;color:#164b5b}.b8-transfer summary:focus-visible,.b8-tool-link:focus-visible{outline:3px solid #a34a00;outline-offset:2px}.b8-tool-link{display:inline-flex;align-items:center;min-height:44px;margin:.2rem 0;padding:.5rem;border:1px solid #426e7f;border-radius:8px;color:#143942!important;background:#fff!important} @media print{.b8-transfer{display:none!important}}</style><style>#tab[hidden],#jRet[hidden],#j2[hidden]{display:none!important}</style>
+</head>
 <body>
 
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="lexique_3e_C7.7.html">📖 Lexique</a></nav>
@@ -4429,7 +4430,7 @@ demandé, avec les moyens qu'elle a. Le dessin, lui, avait été fait sans elle.
       <button class="btn" id="evaluer" type="button">🏭 Lancer l'atelier</button>
       <button class="btn" id="reinit" type="button">↺ Remettre le dessin d'origine</button>
     </div>
-    <div class="verdict" id="verdict"><div>Aucun essai. Règle le dessin, puis lance l'atelier.</div></div>
+    <div class="verdict" id="verdict"><div>Aucun essai. Règle le dessin, puis lance l'atelier.</div></div><p id="b10-cotes-etat" role="status" aria-live="polite"></p>
 
   </div>
 </div>
@@ -5229,8 +5230,10 @@ function duree(min){
 function cote(t){
   if(!EDIT) return t.valeur;
   const e = document.getElementById("tr_" + t.cle);
-  const v = parseFloat((e.value || "").replace(",", "."));
-  return isNaN(v) ? t.valeur : v;
+  const brut=(e.value||"").trim();
+  if(!/^\d+(?:[,.]\d+)?$/.test(brut)) return null;
+  const v=Number(brut.replace(",","."));
+  return Number.isFinite(v) ? v : null;
 }
 function quantite(){ return parseInt(document.getElementById("qte").value, 10); }
 
@@ -5276,6 +5279,21 @@ function touchesInutiles(){
 
 function majAtelier(geste){
   const n = quantite();
+  const invalides=EDIT?TRAITS.filter(t=>cote(t)===null):[];
+  TRAITS.forEach(t=>{
+    const f=document.getElementById("tr_"+t.cle);
+    if(f){if(invalides.includes(t))f.setAttribute("aria-invalid","true");else f.removeAttribute("aria-invalid");}
+  });
+  const etat=document.getElementById("b10-cotes-etat");
+  document.getElementById("tab").hidden=invalides.length>0;
+  document.getElementById("jRet").hidden=invalides.length>0;
+  document.getElementById("j2").hidden=invalides.length>0;
+  if(invalides.length){
+    etat.textContent="Essai non évalué : entre un nombre positif ou nul pour "+invalides.map(t=>t.lib).join(" ; ")+". Aucune ancienne cote n’est utilisée à ta place.";
+    TRAITS.forEach(t=>{document.getElementById("li_"+t.cle).classList.remove("ok","ko");document.getElementById("et_"+t.cle).textContent="—";});
+    save();return null;
+  }
+  etat.textContent="";
   /* L'état de chaque trait. Quand le cahier des charges a DÉJÀ retenu un moyen
      — c'est le cas du boîtier, choisi en 3e_C7.3 — la colonne se lit pour lui,
      et pour lui seul : « trois cotes bloquent » n'a de sens que rapporté à une
@@ -5351,6 +5369,9 @@ function ligne(cls, txt){
 
 document.getElementById("evaluer").addEventListener("click", () => {
   const r = majAtelier(true), n = quantite();
+  if(!r)return;
+  ligne("wa","Dessin simulé évalué : "+TRAITS.map(t=>t.lib.replace(/ de [0-9,]+ mm| à [0-9,]+° de la verticale/g,"")+" = "+String(cote(t)).replace(".",",")+" "+t.unite).join(" ; ")+" ; quantité "+n+".");
+
   window.__exp.evalue = true;
   if(!r.length){
     ligne("ko", "Aucun moyen de l'atelier ne sait produire cette forme. Ce n'est pas une panne : "
