@@ -3123,6 +3123,18 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- relief : fin -->
+<style>
+.b6-panel{border:1px solid #85a9bc;border-radius:13px;background:#eff7fb;color:#15394f;padding:14px;margin:12px 0}
+.b6-panel > h3,.b6-panel > p,.b6-panel > details summary,.b6-panel > details p,.b6-panel > table th,.b6-panel > table td,.b6-panel > p code{color:#15394f!important}
+.b6-panel > p{margin:6px 0 10px}.b6-panel > h3{margin:0 0 8px;font-size:1.04rem}
+.b6-panel > button,.b6-panel > .b6-interactive button{border:1px solid #245b79;border-radius:8px;background:#245b79;color:white;padding:8px 12px;font:inherit;cursor:pointer;margin:4px 3px}
+.b6-panel > button:focus-visible,.b6-panel > .b6-interactive button:focus-visible,.b6-panel > table select:focus-visible{outline:3px solid #b65b00;outline-offset:2px}
+.b6-panel > table{width:100%;border-collapse:collapse;table-layout:fixed}.b6-panel > table th,.b6-panel > table td{border:1px solid #a9c1d0;text-align:left;padding:7px;overflow-wrap:anywhere}
+.b6-panel > table th{background:#dcebf3}.b6-panel > table td{background:#fff}.b6-panel > table select{width:100%;min-width:0;background:#fff;color:#15394f;border:1px solid #69899b;border-radius:5px;padding:5px;font:inherit}
+.b6-panel > table select[data-b6-result="wrong"]{border:2px solid #9a3326}.b6-panel > table select[data-b6-result="ok"]{border:2px solid #24664d}
+.b6-print-blank{display:none} #b6-slot-1:not(:empty),#b6-slot-3:not(:empty){background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border-radius:8px;padding:8px} @media(max-width:500px){.b6-panel{padding:9px}.b6-panel > table th,.b6-panel > table td{padding:4px}}
+@media print{.b6-panel{background:white!important;color:#111!important;border:1px solid #777;break-inside:avoid}.b6-panel > button,.b6-interactive{display:none!important}.b6-panel > table select{display:none!important}.b6-panel .b6-print-blank{display:block;min-height:1.6em;border-bottom:1px dotted #777}}
+</style>
 </head>
 <body>
 
@@ -3492,6 +3504,7 @@ body.ms details.epingle{display:none!important}
 </fieldset>
     <fieldset class="qcm-groupe" id="a0q2" data-melange="1">
   <legend><b>2.</b> Quel champ permet à Sainte-Anne de <b>repérer un message perdu</b>&nbsp;?</legend>
+  <p>Un message attendu peut être en retard : repérer une absence ne suffit pas à prouver une perte définitive.</p>
   <div class="qcm-option"><input type="radio" name="a0q2" id="a0q2__1" value="le numéro d&#x27;ordre du message"><label for="a0q2__1">le numéro d'ordre du message</label></div>
   <div class="qcm-option"><input type="radio" name="a0q2" id="a0q2__3" value="l&#x27;unité de la mesure" data-pourquoi="L'unité dit comment lire la valeur, rien de plus. Cherche ce qui permet de voir un trou dans la suite des messages."><label for="a0q2__3">l'unité de la mesure</label></div>
   <div class="qcm-option"><input type="radio" name="a0q2" id="a0q2__2" value="l&#x27;identifiant de la station" data-pourquoi="L'identifiant dit qui parle, pas si un message manque entre deux. Cherche ce qui permet de voir un trou dans la suite des messages."><label for="a0q2__2">l'identifiant de la station</label></div>
@@ -3549,8 +3562,12 @@ body.ms details.epingle{display:none!important}
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> décider ce que deux machines s'échangent. <b>Compétence :</b>
   3e_C7.8. <b>Production attendue :</b> un message valide + 5 réponses.</p></details>
   <p>En 4<sup>e</sup>, le destinataire était un humain devant un écran : il pouvait deviner,
-  s'étonner, appeler. <br>Ici, personne. <a href="#banc">Remonte au banc</a> et compose le message — <b>six champs
+  s'étonner, appeler. <br>Ici, personne. utilise le banc de liaison ci-dessous et compose le message — <b>six champs
   utiles, aucun des deux champs de trop</b>.</p>
+<div class="b6-panel" id="b6-liaison-1"><h3>Le banc de liaison ici, avec ton propre message</h3>
+<p>Déplace le banc existant à côté des questions. Les champs sélectionnés et le journal restent intacts.</p>
+<button type="button" data-b6-move="b6-slot-1" aria-controls="b6-slot-1" aria-expanded="false">Afficher le banc ici</button>
+<div id="b6-slot-1"></div></div>
   <div class="exo">
 
     <fieldset class="qcm-groupe" id="a1q1" data-melange="1">
@@ -3753,7 +3770,7 @@ body.ms details.epingle{display:none!important}
 </section>
 
 <section class="card" id="rp-act3">
-  <h2>🔇 Activité 3 — Et quand l'autre se tait ⏱ ~27 min</h2>
+  <h2>🔇 Activité 3 — Et quand l'autre se tait ⏱ ~27 min</h2><div class="b6-panel" id="b6-liaison-3"><h3>Le même banc, pendant la coupure</h3><p>Rapproche le banc de ces questions sans recommencer l'essai.</p><button type="button" data-b6-move="b6-slot-3" aria-controls="b6-slot-3" aria-expanded="false">Afficher le banc ici</button><div id="b6-slot-3"></div></div>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> décider du comportement en cas de silence. <b>Compétence :</b>
   3e_C7.8. <b>Production attendue :</b> 4 réponses + une phrase.</p></details>
   <p><a href="#hors">Ouvrir le banc simulé</a> : <b>coupe le lien</b>, choisis un comportement, puis envoie des mesures jusqu’à ce que le banc montre la réaction au silence. Essaie ensuite chacun des deux autres comportements et lis le journal. Le scénario étudie une perte de liaison pendant un cyclone, pas un essai d’alerte réelle.</p>
@@ -5016,5 +5033,27 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script>
+(function(){
+ const bank=document.getElementById('outilBanc'); if(!bank)return;
+ let origin=null;
+ const buttons=[...document.querySelectorAll('[data-b6-move]')];
+ function sync(){buttons.forEach(b=>{const open=bank.parentElement===document.getElementById(b.dataset.b6Move);if(b.getAttribute('aria-expanded')!==String(open))b.setAttribute('aria-expanded',String(open));const label=open?'Remettre le banc à sa place':'Afficher le banc ici';if(b.textContent!==label)b.textContent=label;});}
+ buttons.forEach(b=>b.addEventListener('click',()=>{
+  const slot=document.getElementById(b.dataset.b6Move);
+  if(bank.parentElement===slot){
+   if(origin&&origin.parentNode){origin.after(bank);origin.remove();origin=null;}
+  }else{
+   if(origin)origin.remove();
+   origin=document.createComment('place du banc avant déplacement local');bank.before(origin);slot.appendChild(bank);
+  }
+  sync();
+ }));
+ // Le mécanisme historique des onglets conserve priorité et peut replacer le banc.
+ const observer=new MutationObserver(()=>{if(origin&&!buttons.some(b=>bank.parentElement===document.getElementById(b.dataset.b6Move))){origin.remove();origin=null;}sync();});
+ observer.observe(document.getElementById('s1'),{childList:true,subtree:true});observer.observe(document.getElementById('s2'),{childList:true,subtree:true});
+ sync();
+})();
+</script>
 </body>
 </html>
