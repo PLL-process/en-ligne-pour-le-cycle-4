@@ -85,3 +85,9 @@ Dessins originaux, écrits en code dans la page (SVG en ligne, aucun fichier ima
 | Bloc | Ce que montre le dessin | Source |
 |---|---|---|
 | `#ep-dnb-rafale` | une minute de vent après 10 h, le seuil de 90 km/h et les mesures de la station (prolongement de l'exercice 6) | `_generation/essais_predits/ep-dnb-rafale.ep` |
+
+## 29/12/2026 — Portabilité du document de lecture, activité 5
+
+`Images/trace_banc_essai.svg` : couleurs, tailles et graisse du texte existantes rendues explicites pour les moteurs de rendu SVG ne traitant pas les sélecteurs CSS `:not([fill])` de la même façon que Chromium. Export PNG Inkscape avant/après contrôlé : texte noir illisible sur fond sombre → texte contrasté attendu. Les tableaux, valeurs du compteur, textes, positions, types de verdict, dimensions, accessibilité et emplacement restent strictement identiques. Aucune modification du scénario ni de la correction, CC0 inchangé.
+
+Version de lecture trace_banc_essai_lecture_premium.svg : correction ciblée détaillée dans le rapport du 29 décembre ; original trace_banc_essai.svg intact, mêmes droits.

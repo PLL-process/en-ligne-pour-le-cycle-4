@@ -1,0 +1,9 @@
+# 5e C4.1–C4.8 — les quatre essais aux bonnes valeurs
+
+Base `52e71818a25e693c080213c354521ca714ea0a18`, un HTML. URL : https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/sequence_5e_C4.1-C4.8_lampadaire_intelligent.html
+
+Avant : les quatre expériences demandent 80 lux (jour) et 10 lux (nuit), avec et sans passage. Le verrou acceptait néanmoins n'importe quelle valeur de chaque côté de 30 lux : 30 et 29 lux suffisaient. La consigne décrivait abusivement « passage de 5 secondes comme devant un vrai PIR » : le délai est celui du modèle de commande, pas une durée physique du mouvement.
+
+Après : traces séparées aux deux éclairements demandés, avec chacune des deux conditions de détection et l'état attendu réellement calculé. Compteur n/4 visible, sans révéler les réponses ; chargement ne donne aucune preuve. Les anciennes validations de progression n'ont pas été effacées, mais une ancienne trace sans éclairement n'est pas considérée comme preuve pour une nouvelle validation. Le seuil 30, les états veille/pleine puissance et la minuterie fixe de 5 s restent identiques. Explication : un clic simule une détection de mouvement, cinq secondes représentent la temporisation de la commande ; nouveau clic relance le délai. Toutes les valeurs et réponses aux questions d'origine conservées. Pas de modification des autres simulateurs, des vidéos, des voix ou des ressources partagées.
+
+Contrôle : `preuves.txt` montre la fausse preuve avant et les quatre essais après ; seuil à 29/30 intact, affichage 0/4 au chargement, anciens booléens ne suffisent pas, retour veille à 5 s et nouveau passage testé à horloge contrôlée. Source réelle, DOM minimal ; 37/38 scripts identiques, syntaxe Node OK. Aucun rendu Chromium complet (binaire absent), aucun test physique ni GitHub écrit.

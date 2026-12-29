@@ -60,3 +60,12 @@ Pascal a validé le comparatif à 20 h 28 (Martinique). `Images/situation_statio
 Références réellement consultées, vues et utilisées pour l'ancrage territorial, non reproduites :
 - Christelle EL JAMALI, [Sainte-Luce, Martinique](https://commons.wikimedia.org/wiki/File:Sainte-Luce,_Martinique.jpg), 30 juin 2019, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), SHA256 56948efe92023460e118338fab8f258159e035b54f7d7e8eeffe5846c874a76c, relief et maisons uniquement (aucune personne reproduite).
 - IGN BD ORTHO® Pléiades 2025, secteur Sainte-Luce, [jeu de données](https://www.data.gouv.fr/datasets/bd-ortho-r), [cartes IGN](https://cartes.ign.fr/explorer-les-cartes/), licence Etalab 2.0 ; extrait consulté SHA256 0a3dd40660a296afdb8e201a97b0cb1fc52c28b2c202f8cf8e920e2f685b07f5. Décor inspiré, non localisation exacte ni photo d'une panne réelle.
+
+
+## 29/12/2026 — Précision scientifique du document de lecture de la séquence
+
+`Images/doc_materiaux_station_lecture.svg` (Activité 4, document matériaux) : adaptation CC0 de `Images/doc_materiaux_station.svg`. Le document de lecture assimilait absence de rouille de l'aluminium à absence de corrosion (risque en milieu salin) et déclarait que le PVC casse au soleil sans précision de formulation ou de protection. Les aciers bénéficient de la protection du zinc, sans immunité absolue. Nouvelle formulation : corrosion saline possible de l'aluminium, vieillissement UV possible du PVC non protégé, protection UV adaptée de l'ABS ; performances selon nuance et traitement. Les matériaux et leur rôle restent les mêmes, aucun choix n'est ajouté ni révélé. Les trois cartes révisées sont plus hautes pour conserver une taille de texte lisible sans réduction de police.
+
+[Hydro, rapport technique Langenuen, §3.9 corrosion et entretien](https://www.hydro.com/contentassets/14e9b5069c2e471186197a3d5de01033/langenuen-suspension-bridge-aluminium-girder-alternative.pdf) : protection par oxyde et corrosion par piqûres en présence de sels ; [worldsteel, Steel Story](https://worldsteel.org/about-steel/steel-story/) : protection de l'acier par galvanisation ; [Vinyl Institute, production](https://www.vinylinfo.org/production/) : formulations et additifs dont modificateurs UV selon usage.
+
+Le document original généré / partagé avec le QCM reste intact, à son URL historique. L'adaptation est destinée à la séquence ; le QCM sera traité séparément. Aucun générateur commun ni autre média modifié.

@@ -3966,11 +3966,11 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <p><b>Mise en scène&nbsp;:</b> un élève joue <b>R-MQ</b>, le poste-frontière martiniquais. <br>Devant lui, SA table de
   routage — celle, exacte, de notre vrai routeur. <br>Les autres élèves lui apportent des enveloppes. <br>Pour chaque
   enveloppe, le routeur applique la même procédure&nbsp;: <b>lire l'adresse de destination → chercher sa rue dans la
-  table → appliquer la ligne trouvée… ou détruire le paquet s'il n'y a pas de ligne.</b></p>
+  table → appliquer la ligne trouvée… ou écarter le paquet s'il n'existe aucune route compatible, même par défaut.</b> Dans cette maquette, il n'y a pas de route par défaut.</p>
 
   <figure>
-    <img src="Images/table_routage_donnee.svg" alt="Les deux tables de routage réelles données : celle de R-MQ contient la ligne réseau 192.168.30.0 masque 255.255.255.0 via 10.0.0.2, celle de R-NY contient la ligne réseau 192.168.10.0 masque 255.255.255.0 via 10.0.0.1. Chaque table rappelle aussi les réseaux directement connectés du routeur." style="max-width:100%">
-    <figcaption>Les tables DONNÉES — recopiées de nos vrais routeurs (fenêtre Static Routes de Packet Tracer).</figcaption>
+    <img src="Images/table_routage_donnee_lecture.svg" alt="Deux tables données de la simulation Packet Tracer. R-MQ : réseaux directement connectés 192.168.10.0/24 par G0/0 et 10.0.0.0/30 par G0/1 ; route statique 192.168.30.0 masque 255.255.255.0 via 10.0.0.2. R-NY : 192.168.30.0/24 et 10.0.0.0/30 ; route 192.168.10.0 via 10.0.0.1. Pour décider, le routeur compare l'adresse de destination aux préfixes des routes (masque), choisit la route compatible la plus précise, puis transmet au prochain saut ou distribue sur le réseau directement connecté. Sans aucune route compatible, y compris par défaut, il écarte le paquet. Pas de route par défaut dans cette maquette." style="max-width:100%">
+    <figcaption>Les tables DONNÉES — recopiées des routeurs de notre simulation (fenêtre Static Routes de Packet Tracer). Le masque détermine la « rue » : /24 pour les quartiers, /30 pour la liaison. Ici, aucune route par défaut n'est configurée.</figcaption>
   </figure>
 
   <h3>🎲 À toi de jouer le routeur R-MQ — trois enveloppes, puis une ligne effacée</h3>

@@ -4597,10 +4597,10 @@ body.ms details.epingle{display:none!important}
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c49b48fa5d9" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① <b data-relief="c">Déplace</b> le curseur du simulateur pour reproduire les situations demandées.<br>② <b data-relief="c">Lis</b> les valeurs.<br>③ Effectue les calculs.<br>Le baromètre simulé mesure de <b>868 hPa (hectopascals)</b> à <b>1018 hPa</b> et son CAN travaille sur <b>10 bits</b> (0 à 1023).</div>
 
     <div class="exo">
-      <p style="font-size:.85em;color:var(--sub)">⚠️ <b>Modèle simplifié</b>&nbsp;: le capteur est parfaitement régulier et sa mesure ne tremble pas. <br>Un vrai capteur a une incertitude de mesure. Les couleurs de ce simulateur illustrent uniquement des seuils fictifs de pression : elles ne constituent pas une vigilance météorologique officielle. Pour un risque réel, consulte les informations de Météo-France et des autorités.</p>
+      <p style="font-size:.85em;color:var(--sub)">⚠️ <b>Modèle simplifié</b>&nbsp;: le capteur est parfaitement régulier et sa mesure ne tremble pas. <br>Un vrai capteur a une incertitude de mesure. Les couleurs de ce simulateur illustrent uniquement des seuils fictifs de pression liés à l’exercice. Une pression seule ne permet ni de classifier un ouragan ni de conclure à l’absence de danger. Ce classement n’est pas une vigilance météorologique officielle. Pour un risque réel, consulte les informations de Météo-France et des autorités.</p>
       <div class="simu">
         <div>
-          <label for="simPression"><b>🌀 Pression atmosphérique réelle (à toi de la faire varier) :</b></label>
+          <label for="simPression"><b>🌀 Pression simulée (à toi de la faire varier) :</b></label>
           <input type="range" id="simPression" min="868" max="1018" value="1013" step="1" aria-describedby="simVal">
           <p id="simVal" style="text-align:center;font-size:1.05em">Pression simulée : <b id="simP">1013</b> hPa</p>
           <p style="font-size:.85em;color:var(--sub)">Le curseur joue le rôle du monde réel : c'est la grandeur <b>analogique</b> (elle varie continûment).</p>
@@ -4613,12 +4613,12 @@ body.ms details.epingle{display:none!important}
           <div id="simBin" style="color:#c68ef2;font-size:.9em">—</div>
           <div class="etiquette" style="margin-top:8px">DONNÉE RECONSTRUITE</div>
           <div id="simD" style="color:#81fba1;font-size:1.2em">— hPa</div>
-          <div style="margin-top:8px"><span id="simVig" class="vigilance vig-verte">pression normale</span></div>
+          <div style="margin-top:8px"><span id="simVig" class="vigilance vig-verte">classe fictive verte</span></div>
         </div>
       </div>
 
       <h4>a) Lectures au simulateur</h4>
-      <div class="assoc"><label for="a3_l1">Règle la pression sur <b>943 hPa</b> (cœur d'un ouragan). Quelle valeur N sort du CAN ?</label><input type="number" id="a3_l1" data-nombre-attendu="512" data-nombre-marge="1" data-nombre-indice="Règle d’abord la pression demandée, puis relève le nombre entier affiché côté CAN." min="0" max="1023"></div>
+      <div class="assoc"><label for="a3_l1">Règle la pression sur <b>943 hPa</b> (valeur de l’exemple cyclonique fictif). Quelle valeur N sort du CAN ?</label><input type="number" id="a3_l1" data-nombre-attendu="512" data-nombre-marge="1" data-nombre-indice="Règle d’abord la pression demandée, puis relève le nombre entier affiché côté CAN." min="0" max="1023"></div>
       <div class="assoc"><label for="a3_l2">Règle N sur sa valeur <b>maximale</b> (pression au maximum). Que vaut N ?</label><input type="number" id="a3_l2" data-nombre-attendu="1023" data-nombre-indice="Amène la pression au maximum et relève le nombre affiché par le convertisseur." min="0" max="1023"></div>
 
       <h4>b) Calculs (méthode au brouillon, résultat ici)</h4>
@@ -5406,11 +5406,11 @@ function majSimu(){
   $("simBin").textContent = n.toString(2).padStart(10,"0");
   $("simD").textContent = rec.toFixed(1).replace(".",",") + " hPa";
   const vig = $("simVig");
-  let cls="vig-verte", txt="pression normale";
-  if(p<1000){cls="vig-jaune";txt="à surveiller";}
-  if(p<985){cls="vig-orange";txt="dépression marquée";}
-  if(p<975){cls="vig-rouge";txt="danger cyclonique";}
-  if(p<955){cls="vig-violette";txt="ouragan majeur";}
+  let cls="vig-verte", txt="classe fictive verte";
+  if(p<1000){cls="vig-jaune";txt="classe fictive jaune";}
+  if(p<985){cls="vig-orange";txt="classe fictive orange";}
+  if(p<975){cls="vig-rouge";txt="classe fictive rouge";}
+  if(p<955){cls="vig-violette";txt="classe fictive violette";}
   vig.className = "vigilance "+cls; vig.textContent = txt;
 }
 $("simPression").addEventListener("input", majSimu);

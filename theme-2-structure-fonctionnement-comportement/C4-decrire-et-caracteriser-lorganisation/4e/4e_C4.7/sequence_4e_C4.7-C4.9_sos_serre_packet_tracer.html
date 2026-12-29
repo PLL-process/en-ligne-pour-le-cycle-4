@@ -5298,34 +5298,46 @@ document.querySelectorAll(".seance-tab").forEach(tab=>{
 
 /* ══════ La clinique du réseau (activité 4) — verrou expérientiel ══════ */
 window.__exp = window.__exp || {};
-const SIM_POS = { start:[90,80], sw:[385,80], d100:[655,18], d30:[655,96], d50:[655,174] };
+const SIM_POS = { start:[95,102], sw:[385,102], d100:[665,40], d30:[665,118], d50:[665,196] };
 let simBusy=false;
-function simPlace(x,y){ const e=$("simEnv"); e.setAttribute("transform","translate("+(x-17)+" "+(y)+")"); e.style.visibility="visible"; }
+function simPlace(x,y){ const e=$("simEnv"); e.setAttribute("transform","translate("+(x-17)+" "+(y-12)+")"); e.style.visibility="visible"; }
 $("btnSimSend").addEventListener("click", ()=>{
   if(simBusy) return; simBusy=true;
   const dest=$("simDest").value, rue=$("simRue").checked;
+  const controles=[$("simDest"),$("simRue"),$("btnSimSend")];
+  controles.forEach(c=>{ c.disabled=true; });
+  const fin=()=>{ save(false); simBusy=false; controles.forEach(c=>{ c.disabled=false; }); };
   $("simCaptAddr").textContent = rue ? "192.168.21.50 ?!" : ".50";
   const target = dest==="100" ? SIM_POS.d100 : dest==="30" ? SIM_POS.d30 : SIM_POS.d50;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const step2 = ()=>{
-    if(rue && dest==="50"){
-      simPlace((SIM_POS.sw[0]+target[0])/2, (SIM_POS.sw[1]+target[1])/2);
-      $("simMsg").textContent = "⏳ Request timed out — dans la rue 192.168.20, plus PERSONNE ne s'appelle .50 : le capteur s'est déclaré dans un autre quartier.";
-      window.__exp["clinique_rue"] = true;
-    } else {
-      simPlace(target[0]-45, target[1]+14);
-      $("simMsg").textContent = "✔ Reply from 192.168.20." + dest + " — aller-retour réussi : PC-Prof → Switch0 → ." + dest + " et retour.";
-      window.__exp["clinique_ok"] = true;
-    }
-    save(false); simBusy=false;
-  };
-  $("simMsg").textContent = "L'enveloppe du ping part de PC-Prof…";
-  simPlace(SIM_POS.start[0]+50, SIM_POS.start[1]);
+  const pas = matchMedia("(prefers-reduced-motion: reduce)").matches ? 150 : 900;
+  const echec = rue && dest==="50";
+  // Schéma simplifié : les échanges ARP sont condensés ; un ICMP ne part pas vers une MAC inconnue.
+  $("simMsg").textContent = echec ? "PC-Prof cherche l’adresse locale correspondant à 192.168.20.50 (ARP)…" : "L'enveloppe du ping part de PC-Prof…";
+  simPlace(...SIM_POS.start);
   setTimeout(()=>{
-    simPlace(SIM_POS.sw[0], SIM_POS.sw[1]);
-    $("simMsg").textContent = "…elle arrive au commutateur, le carrefour de la serre…";
-    setTimeout(step2, reduced?150:900);
-  }, reduced?150:900);
+    simPlace(...SIM_POS.sw);
+    $("simMsg").textContent = echec ? "…la recherche d’adresse est diffusée sur le réseau local par le switch…" : "…la demande de ping atteint le commutateur…";
+    setTimeout(()=>{
+      if(echec){
+        $("simEnv").style.visibility="hidden";
+        $("simMsg").textContent = "⏳ Request timed out — aucune réponse pour 192.168.20.50 : dans ce modèle sans routeur, le capteur a une adresse d’un autre réseau. L’ICMP n’a pas atteint le destinataire.";
+        window.__exp["clinique_rue"] = true;
+        fin(); return;
+      }
+      simPlace(...target);
+      $("simMsg").textContent = "La demande arrive à ." + dest + " ; l'appareil prépare sa réponse au ping…";
+      setTimeout(()=>{
+        simPlace(...SIM_POS.sw);
+        $("simMsg").textContent = "…la réponse revient par le commutateur, en direction de PC-Prof…";
+        setTimeout(()=>{
+          simPlace(...SIM_POS.start);
+          $("simMsg").textContent = "✔ Reply from 192.168.20." + dest + " — aller-retour réussi : PC-Prof → Switch0 → ." + dest + " et retour.";
+          window.__exp["clinique_ok"] = true;
+          fin();
+        },pas);
+      },pas);
+    },pas);
+  },pas);
 });
 
 /* ══════ Vérifications ══════ */
