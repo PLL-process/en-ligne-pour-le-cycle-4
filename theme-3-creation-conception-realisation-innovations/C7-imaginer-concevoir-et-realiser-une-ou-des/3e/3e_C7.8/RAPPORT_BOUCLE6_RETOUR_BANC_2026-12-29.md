@@ -1,0 +1,3 @@
+# Boucle 6 : retour du banc à la bonne activité
+
+Contrôle Chrome après #1905 : le banc unique est visible à la question A1 (hauteur 1610 px), l'envoi simulé et les champs sélectionnés fonctionnent ; journal et champs se conservent à la question suivante. Retour à A0 : l'ancien moteur maintient l'ancêtre A1 visible car le banc a été déplacé, bien que le titre A1 et ses questions soient masqués. Le correctif distingue maintenant le titre actif du simple ancêtre visible, pour remettre le banc à son emplacement d’origine même lorsque ce dernier maintient artificiellement l’ancêtre affiché. Les autres scripts et données restent exacts. La finition ne crée pas une 31e intervention.

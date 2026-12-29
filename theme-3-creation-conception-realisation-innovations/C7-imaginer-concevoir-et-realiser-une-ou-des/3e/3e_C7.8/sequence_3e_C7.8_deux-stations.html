@@ -5037,8 +5037,8 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 /* Le mode Mission cache les nœuds historiques entre écrans.
    Le même banc, une fois déplacé, reste lisible auprès de l'activité active. */
 @media screen{
- body.ms #rp-act1:not(.ms-cache) > #b6-liaison-1,
- body.ms #rp-act3:not(.ms-cache) > #b6-liaison-3 {display:block!important}
+ body.ms #rp-act1:has(>h2:not(.ms-cache)) > #b6-liaison-1,
+ body.ms #rp-act3:has(>h2:not(.ms-cache)) > #b6-liaison-3 {display:block!important}
  #b6-slot-1 > #outilBanc, #b6-slot-3 > #outilBanc{display:block!important}
 }
 </style>
@@ -5064,7 +5064,8 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
    if(origin&&!slotButton){origin.remove();origin=null;}
    if(origin&&slotButton&&document.body.classList.contains('ms')){
      const activity=slotButton.closest('section.card');
-     if(activity&&activity.classList.contains('ms-cache')&&origin.parentNode){origin.after(bank);origin.remove();origin=null;}
+     const heading=activity&&activity.querySelector(':scope > h2');
+     if(activity&&(activity.classList.contains('ms-cache')||(heading&&heading.classList.contains('ms-cache')))&&origin.parentNode){origin.after(bank);origin.remove();origin=null;}
    }
    sync();
  });
