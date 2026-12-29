@@ -49660,3 +49660,8 @@ passage : `tests_3e_C8.2_sequence.mjs` (49/50, déjà sur `main`) cherchait enco
 
 - Pascal demande à 07 h 29 davantage d’obscurité sous le kiosque/preau. Après #1875 publié et vérifié, retouche locale des ombres du préau de Brooklyn, rue et arrêt éclairés, silhouettes et visages lisibles. L’illustration n’est pas une mesure photométrique. Les deux versions antérieures restent disponibles sous leurs noms intacts dans le volet facultatif. Aucun changement de récit, programme, TP, QCM, voix, films ni compétences.
 - Trois substitutions exactement réversibles, 22 scripts et 218 IDs identiques ; provenance et rapport complétés. Garde puis Pages à vérifier.
+
+### 29/12/2026 : Sentinelle — préau presque noir et lampe du sac (5e C7.5)
+
+- Pascal demande à 07 h 35 de renforcer encore la pénombre puis à 07 h 37 propose un éclairage ponctuel du sac par la lampe d'un téléphone. Après #1876 publiée et vérifiée, retouche finale de la situation fictive à Brooklyn : après les cours, élèves dans un préau presque noir, une seule lampe ponctuelle orientée sur un sac ouvert, rue éclairée. Le problème collectif d’éclairage reste entier ; aucune solution du prototype dévoilée. Il ne s'agit ni d'une mesure photométrique ni d'une consigne d'usage du téléphone en classe.
+- Trois versions précédentes préservées en volet facultatif. 22 scripts et 218 IDs identiques, cinq substitutions réversibles ; aucune modification du programme, TP, QCM, voix, films, compétences ni autre séquence. Sources et rapport, garde puis Pages à vérifier.
