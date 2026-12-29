@@ -140,6 +140,20 @@ table.petit{width:auto}
 <!-- lisibilite-ecran v9 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen{html{scroll-padding-top:64px}}</style>
 <!-- lisibilite-ecran : fin -->
+<style id="v8-preuve-style">
+.v8-preuve{margin:1rem 0;padding:1rem;border:1px solid #a6c5dc;border-left:5px solid #146485;border-radius:14px;background:#edf6fb;color:#12344b;break-inside:avoid;overflow-wrap:anywhere}
+.v8-preuve h3{color:#12344b!important;font-size:1.08rem;line-height:1.35;margin:0 0 .45rem}
+.v8-preuve p,.v8-preuve dd,.v8-preuve dt{color:#25435b!important;line-height:1.46}
+.v8-preuve .v8-type{display:block;color:#175775!important;font-size:.81rem;font-weight:750;letter-spacing:.025em;margin:0 0 .35rem}
+.v8-preuve .v8-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.6rem;margin:.75rem 0}
+.v8-preuve .v8-grille>div{border:1px solid #b5cddf;background:#fff;border-radius:10px;padding:.7rem;min-width:0}
+.v8-preuve dt{font-weight:760;margin:0 0 .25rem}.v8-preuve dd{margin:0;font-size:.95rem}
+.v8-preuve details{background:#e2eef5;border:1px solid #a6c5dc;border-radius:9px;margin:.45rem 0;padding:.6rem .7rem;color:#15394f}
+.v8-preuve summary{cursor:pointer;color:#15394f!important;font-weight:700;line-height:1.35;min-height:44px;box-sizing:border-box;padding:.38rem 0}
+.v8-preuve summary:focus-visible{outline:3px solid #1b6297;outline-offset:3px}
+.v8-preuve details p{margin:.5rem 0 0}
+@media print{.v8-preuve details{display:none!important}.v8-preuve{background:white!important;border:1px solid #777;color:#111;break-inside:avoid}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site">
@@ -203,13 +217,14 @@ table.petit{width:auto}
 <div class="card">
 <h2>Pour aller plus loin, si vous le souhaitez</h2>
 <ul>
-<li><b>Changer M.</b> Dans le Variable Studio, remplacer 89 par 55 (le Fibonacci précédent)&nbsp;: tout le socle se réduit dans le rapport 55/89 ≈ 1/φ. Les longueurs sont multipliées par ≈ 0,618, les volumes par ≈ 0,236.</li>
+<li><b>Changer M.</b> Dans le Variable Studio, remplacer 89 par 55 (le Fibonacci précédent)&nbsp;: les cotes proportionnelles à M se réduisent dans le rapport 55/89 ≈ 1/φ. Les cotes directement saisies restent à contrôler. Pour une homothétie de toutes les dimensions, les volumes seraient multipliés par (55/89)³ ≈ 0,236.</li>
 <li><b>φ² = φ + 1.</b> Le vérifier à la calculatrice, puis dans Onshape (une variable phi2 = #phi^2 − #phi).</li>
 <li><b>La grande diagonale.</b> Mesurer dans Onshape la hauteur du dé dressé et la comparer à a√3.</li>
 <li><b>Un hexagone.</b> Refaire la plinthe à 6 côtés&nbsp;: que devient le côté pour 89 mm sur plats&nbsp;?</li>
 </ul>
 </div>
 
+<aside class="v8-preuve" id="v8-preuve-fiche-maths-tp-4e-socle" aria-labelledby="v8-preuve-fiche-maths-tp-4e-socle-titre"><span class="v8-type">PROPOSITION DE CO-INTERVENTION · facultative</span><h3 id="v8-preuve-fiche-maths-tp-4e-socle-titre">Préparation d’activité : distinguer cotes dérivées et fixes</h3><p>Proposition pour les collègues, hors évaluation du TP. Le modèle contient des formules dépendant de M et des cotes directes.</p><dl class="v8-grille"><div><dt>Longueurs dépendantes de M</dt><dd>Hsocle = M/φ⁴ et Rsocle = Hsocle/φ².</dd></div><div><dt>Cotes directes</dt><dd>Le profil comporte notamment 35 mm et des hauteurs directes de 5 et 3 mm.</dd></div><div><dt>Prédiction</dt><dd>Comparer les deux familles avant et après le changement de M.</dd></div></dl><p><strong>Faire rédiger une prédiction sur les cotes qui varient et celles qui restent fixes, puis observer le modèle.</strong></p><details><summary>Indice (si besoin)</summary><p>Une formule à laquelle M n’appartient pas ne suit pas nécessairement son changement.</p></details><details><summary>Pourquoi cette vérification est utile</summary><p>Seules les longueurs liées à M suivent son coefficient, sous les hypothèses du modèle. La règle des volumes au cube du coefficient s’applique à une véritable homothétie de toutes les dimensions, pas à tout changement partiel de paramètre.</p></details></aside>
 <div class="card">
 <h2>Sources</h2>
 <ul>
