@@ -49650,3 +49650,8 @@ passage : `tests_3e_C8.2_sequence.mjs` (49/50, déjà sur `main`) cherchait enco
 
 - Audit d’ancrage du 29/12 : le titre « Thème 2 · New York » et la scène du jardin de Brooklyn étaient en écart. Règle fixée par Pascal : lieu de l’action T2 Martinique. Le jardin devient celui d’un collège fictif à Sainte-Luce ; référence extérieure du collège (Académie de Martinique, photo 2015) documentée, aucun jardin réel revendiqué. Les trois bacs, trois électrovannes et trois sondes, cuve, pompe, panneau et coffret sont invariants, sans schéma de câblage inventé.
 - Ancien visuel Brooklyn et crédit préservés en volet facultatif. 28 scripts identiques, inversion exacte de la mise à jour et IDs identiques ; aucun exercice, programme, donnée, QCM, synthèse, voix, film ou ressource commune modifié. Rapport et sources, garde et Pages à vérifier.
+
+### 29/12/2026 : Sentinelle — préau de Brooklyn (5e C7.5)
+
+- Audit d’ancrage : ancien contexte tropical, incompatible avec le thème 3 (action à New York). Situation désormais dans un collège fictif de Brooklyn en janvier vers 17 h ; rue éclairée, abri dans la pénombre, manteaux d’hiver, architecture documentée par Ajay Suresh (Adams Street Campus, 23/04/2026, CC BY 4.0). Scène fictive, illustration IA, ancienne image conservée dans un volet facultatif.
+- Le besoin d’éclairage demeure, sans montrer la solution ni changer le matériel. 22 scripts et IDs identiques, deux substitutions réversibles. Aucun exercice, programme, donnée, QCM, synthèse, voix, film ou fichier commun modifié. Sources et rapport localisés ; garde et Pages à vérifier.

@@ -30,3 +30,9 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 ## 27/12/2026 : illustration du préau (Sentinelle du Continuum)
 
 - `Images/situation_preau_noir_premium.png` : illustration originale de fiction, générée par IA (ChatGPT), PNG 1536 × 1024, SHA256 `a36ad903f9a8ff7dc7609875c5d433f5a6a080dc90d7fc0977151026def2b215`. Comparaison avant/après présentée et explicitement validée par Pascal le 27 décembre 2026 à 14 h 11. Trois collégiens fictifs attendent sous le préau non éclairé ; la rue éclairée et l'arrêt de bus se distinguent, sans présenter les composants ni le câblage de la solution. Contexte tropical martiniquais fictif, ni photo du collège ni reconstruction de la façade. Image Canva précédente préservée sous son nom original.
+
+## 29/12/2026 — Préau de Brooklyn, respect de l’ancrage du thème 3
+
+- `Images/situation_preau_brooklyn.jpg` : illustration originale IA (ChatGPT), 1536 × 1024, SHA256 `89a05160dcd1940b752a9a7b4dd69c6f3a6e232b9440f7a39074ba0204a81ef0`. Trois élèves fictifs attendent vers 17 h en janvier sous un abri scolaire non éclairé ; rue éclairée, manteaux, branches hivernales. Le prototype et ses connexions ne sont pas représentés et les réponses ne sont pas dévoilées.
+- Référence architecturale de contexte réellement consultée : [Adams Street Campus, Brooklyn](https://commons.wikimedia.org/wiki/File:NYC_Public_Schools_-_Adams_Street_Campus_(55268460558).jpg), Ajay Suresh, 23/04/2026, CC BY 4.0. Photo source non republiée, scène et préau inventés ; pas de prétention à reproduire le préau réel.
+- Ancien visuel tropical validé (27/12) inchangé et affichable dans le volet facultatif. Aucun changement de programme, matériel, simulateur, QCM, synthèse, film ou voix.
