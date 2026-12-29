@@ -3425,6 +3425,7 @@ body.ms details.epingle{display:none!important}
        JavaScript, il ne bouge pas. -->
   <div class="outil-seance" id="outilBanc" data-seances="s1 s2">
   <p class="outil-titre">🛰️ Le banc de liaison de l'activité 0 — le même, avec ton message</p>
+  <p style="font-size:.9em"><b>Temps simulé :</b> chaque nouvelle mesure fait avancer de 5 minutes. Couper, rétablir ou renvoyer le dernier message n'avance pas l'horloge. La coupure part d'un lien supposé sain ; le banc compte le temps depuis cette coupure. Aucune attente réelle nécessaire.</p>
   <div class="lien" id="banc">
     <div class="lien-schema">
       <div class="boite"><b>Station du Robert</b><span>il mesure et il envoie</span></div>
@@ -3452,7 +3453,7 @@ body.ms details.epingle{display:none!important}
 
 
     <p style="font-size:.9em;color:var(--sub);margin:10px 0 4px">Le message que l'objet envoie :</p>
-    <p style="font-size:.9em">Aperçu de structure avec valeurs d’exemple. Dans le journal, le champ <code>t</code> prend l’heure de la mesure simulée.</p><div class="trame" id="trame">{}</div>
+    <p style="font-size:.9em">Aperçu de structure avec valeurs d’exemple et prochain numéro <code>seq</code>. Dans le journal, le champ <code>t</code> prend l’heure de la mesure simulée.</p><div class="trame" id="trame">{}</div>
     <p class="taille" id="taille">—</p>
 
     <p style="font-size:.9em;color:var(--sub);margin:10px 0 0">Ce que le récepteur peut en faire :</p>
@@ -3460,19 +3461,21 @@ body.ms details.epingle{display:none!important}
 
     <div class="lien-cmd">
       <fieldset class="qcm-groupe" id="hors" data-melange="1">
-  <legend>Quand le lien est coupé, que fait l'objet ?</legend>
+  <legend>Lorsque le silence atteint son seuil de surveillance, que fait l'objet ?</legend>
   <div class="qcm-option"><input type="radio" name="hors" id="hors__1" value="déclenche seule, sans rien signaler"><label for="hors__1">déclenche seule, sans rien signaler</label></div>
   <div class="qcm-option"><input type="radio" name="hors" id="hors__3" value="déclenche seule, et signale qu&#x27;elle est seule"><label for="hors__3">déclenche seule, et signale qu'elle est seule</label></div>
   <div class="qcm-option"><input type="radio" name="hors" id="hors__2" value="ne déclenche jamais sans l&#x27;accord de l&#x27;autre"><label for="hors__2">ne déclenche jamais sans l'accord de l'autre</label></div>
 </fieldset>
     </div>
     <div class="lien-cmd">
-      <button class="btn" id="envoyer" type="button">📨 Envoyer une mesure</button>
+      <button class="btn" id="envoyer" type="button">📨 Envoyer une mesure (+5 min)</button>
+      <button class="btn ghost" id="retransmettre" type="button">🔁 Renvoyer le dernier message</button>
       <button class="btn" id="couper" type="button">✂ Couper le lien</button>
       <a class="btn ghost" href="#a3q1">Revenir aux questions sur la coupure</a>
       <button class="btn" id="vider" type="button">↺ Vider le journal</button>
+      <button class="btn ghost" id="resetBanc" type="button">↺ Recommencer le banc</button>
     </div>
-    <div class="journal" id="journal"><div>Journal vide — compose un message, puis envoie.</div></div>
+    <div class="journal" id="journal" role="log" aria-live="polite" aria-label="Journal de liaison simulé"><div>Journal vide — compose un message, puis envoie.</div></div>
 
   </div>
   </div><!-- /outil-seance -->
@@ -3751,7 +3754,7 @@ body.ms details.epingle{display:none!important}
   <h2>🔇 Activité 3 — Et quand l'autre se tait ⏱ ~27 min</h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> décider du comportement en cas de silence. <b>Compétence :</b>
   3e_C7.8. <b>Production attendue :</b> 4 réponses + une phrase.</p></details>
-  <p><a href="#hors">Ouvrir le banc simulé</a> : <b>coupe le lien</b>, lance une mesure pour chacun des trois comportements, et lis le journal. Le scénario étudie une perte de liaison pendant un cyclone, pas un essai d’alerte réelle.</p>
+  <p><a href="#hors">Ouvrir le banc simulé</a> : <b>coupe le lien</b>, choisis un comportement, puis envoie des mesures jusqu’à ce que le banc montre la réaction au silence. Essaie ensuite chacun des deux autres comportements et lis le journal. Le scénario étudie une perte de liaison pendant un cyclone, pas un essai d’alerte réelle.</p>
   <div class="meta"><p data-suivi-coupure>Essais en coupure : 0/3.</p></div>
   <div class="exo">
 
@@ -4183,9 +4186,12 @@ function lignes(id, n, mini){ const e = $(id);
 /* ── banc de liaison ────────────────────────────────────────────────────── */
 const CHAMPS = [{"cle": "id", "lib": "l'identifiant de la station qui parle", "val": "robert", "requis": true, "piege": false, "pourquoi": ""}, {"cle": "v", "lib": "la vitesse du vent mesurée", "val": 124, "requis": true, "piege": false, "pourquoi": ""}, {"cle": "u", "lib": "l'unité de cette vitesse", "val": "km/h", "requis": true, "piege": false, "pourquoi": ""}, {"cle": "t", "lib": "l'heure de la mesure", "val": "14:07", "requis": true, "piege": false, "pourquoi": ""}, {"cle": "niv", "lib": "le niveau d'alerte que CETTE station a calculé", "val": 2, "requis": true, "piege": false, "pourquoi": ""}, {"cle": "seq", "lib": "le numéro d'ordre du message", "val": 417, "requis": true, "piege": false, "pourquoi": ""}, {"cle": "hist", "lib": "les 2 000 mesures des dernières 24 heures", "val": "…2 000 valeurs…", "requis": false, "piege": true, "pourquoi": "⚠ 2 000 mesures de trop : la décision se prend sur l'instant, et un message d'alerte doit partir vite."}, {"cle": "cle", "lib": "la clé du réseau, « pour que l'autre se connecte »", "val": "Cle-Wifi-Mairie", "requis": false, "piege": true, "pourquoi": "⚠ un secret ne circule JAMAIS dans un message : tout ce qui passe est lisible sur le chemin."}];      /* [{cle, lib, val, requis, piege, pourquoi}] */
 const LECTURES = [{"cles": ["id"], "oui": "savoir LAQUELLE des stations parle", "non": "impossible de savoir laquelle des deux a mesuré"}, {"cles": ["v", "u"], "oui": "lire la vitesse mesurée, avec son unité", "non": "la vitesse manque, ou son unité : le nombre ne veut rien dire"}, {"cles": ["niv"], "oui": "savoir quel niveau l'autre a calculé, sans refaire ses seuils", "non": "il faudrait refaire le calcul de l'autre — et deux réglages différents divergeraient sans le dire"}, {"cles": ["v", "niv"], "oui": "vérifier que le niveau annoncé correspond bien à la mesure", "non": "impossible de contrôler l'autre : on la croit sur parole"}, {"cles": ["t"], "oui": "savoir de quand date l'information", "non": "impossible de savoir si l'information est fraîche"}, {"cles": ["seq"], "oui": "repérer un message perdu, ou reçu deux fois", "non": "un message perdu passe inaperçu, et un doublon compte deux fois"}, {"cles": ["id", "v", "u", "t", "niv", "seq"], "oui": "décider ensemble, et justifier la décision après l'événement", "non": "la décision ne pourra pas être justifiée après coup"}];  /* [{cles:[…], oui, non}] */
-const COMPORTEMENTS = {"déclenche seule, sans rien signaler": {"cls": "wa", "msg": "⚠ ALERTE déclenchée seule — et personne ne sait qu'elle n'était pas corroborée"}, "ne déclenche jamais sans l'accord de l'autre": {"cls": "ko", "msg": "✘ AUCUNE alerte — 124 km/h mesurés, et la sirène reste muette"}, "déclenche seule, et signale qu'elle est seule": {"cls": "ok", "exp": "degrade", "msg": "✔ ALERTE déclenchée, marquée « NON CORROBORÉE — Sainte-Anne muette depuis 15 min »"}}; /* texte → {cls, msg, exp?, file?} */
-let coupe = false, tic = 0, mesures = 0;
-const fileEssais = [];
+const COMPORTEMENTS = {"déclenche seule, sans rien signaler": {"cls": "wa", "msg": "⚠ ALERTE déclenchée seule — et personne ne sait qu'elle n'était pas corroborée"}, "ne déclenche jamais sans l'accord de l'autre": {"cls": "ko", "msg": "✘ AUCUNE alerte — 124 km/h mesurés, et la sirène reste muette"}, "déclenche seule, et signale qu'elle est seule": {"cls": "ok", "exp": "degrade", "msg": "✔ ALERTE déclenchée, marquée « NON CORROBORÉE — Sainte-Anne muette depuis {silence} min »"}}; /* texte → {cls, msg, exp?, file?} */
+// Banc pédagogique à pas discrets : les deux stations émettent normalement toutes les 5 minutes.
+const PERIODE_LIAISON = 5, DELAI_SILENCE = 15, PREMIER_SEQ = 417;
+let coupe = false, tic = 0, depuisCoupure = null, prochainSeq = PREMIER_SEQ;
+let dernierMessage = null, dernierSeqRecu = null;
+const seqRecus = new Set();
 function preuvesCoupure(){
   return window.__exp.coupureObserveeV3 || (window.__exp.coupureObserveeV3 = {modes:{},reprise:0});
 }
@@ -4200,9 +4206,9 @@ function afficherPreuvesCoupure(){
 }
 
 function prisEnCompte(){ return CHAMPS.map((c, i) => document.getElementById("ch" + i).checked); }
-function message(heureMesure){
+function message(heureMesure, numero = prochainSeq){
   const on = prisEnCompte(), o = {};
-  CHAMPS.forEach((c, i) => { if(on[i]) o[c.cle] = c.cle === "t" && heureMesure ? heureMesure : c.val; });
+  CHAMPS.forEach((c, i) => { if(on[i]) o[c.cle] = c.cle === "t" && heureMesure ? heureMesure : c.cle === "seq" ? numero : c.val; });
   return o;
 }
 function majLien(){
@@ -4242,48 +4248,85 @@ function ligne(cls, txt){
   d.className = cls; d.textContent = txt;
   j.appendChild(d); j.scrollTop = j.scrollHeight;
 }
-function horloge(){ tic += 5; const h = 14 + Math.floor(tic / 60), m = tic % 60;
+function horloge(){ const h = (14 + Math.floor(tic / 60)) % 24, m = tic % 60;
   return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0"); }
-function envoyer(){
-  const t = horloge(), msg = JSON.stringify(message(t));
-  if(!coupe){ ligne("ok", t + "  ✔ reçu   " + msg); mesures = 0; save(); return; }
-  window.__exp.horsLigne = true;
-  const mode = document.getElementById("hors").value, c=COMPORTEMENTS[mode];
-  if(!c){
-    ligne("wa", t + "  ⚠ lien coupé, et l'objet ne sait pas quoi faire : choisis un comportement");
-    save(); return;
+function recevoirPaquet(paquet, copie){
+  const n = paquet.seq, instant = horloge(), msg = JSON.stringify(paquet);
+  if(Number.isInteger(n) && seqRecus.has(n)){
+    ligne("wa", instant + "  ↪ doublon " + n + " ignoré : même mesure, pas de nouvel enregistrement");
+    return;
   }
-  if(c.file){ mesures += 1; fileEssais.push({heure:t,msg}); }
-  preuvesCoupure().modes[mode]=true;
-  afficherPreuvesCoupure();
-  ligne(c.cls, t + "  " + c.msg.replace("{n}", mesures));
-  if(c.exp) window.__exp[c.exp] = true;
-  save();
+  if(Number.isInteger(n)){
+    if(dernierSeqRecu !== null && n > dernierSeqRecu + 1){
+      const debut = dernierSeqRecu + 1, fin = n - 1;
+      ligne("wa", instant + "  ⚠ numéro(s) " + (debut === fin ? debut : debut + " à " + fin) + " manquants ou en retard");
+    }
+    seqRecus.add(n);
+    dernierSeqRecu = dernierSeqRecu === null ? n : Math.max(dernierSeqRecu, n);
+  }
+  ligne("ok", instant + "  ✔ reçu   " + msg + (copie && !Number.isInteger(n) ? " — sans seq, impossible de repérer un doublon" : ""));
 }
-document.getElementById("envoyer").addEventListener("click", envoyer);
-document.getElementById("couper").addEventListener("click", () => {
-  coupe = !coupe;
+function envoyer(){
+  tic += PERIODE_LIAISON;
+  const t = horloge(), paquet = message(t, prochainSeq++);
+  dernierMessage = paquet;
+  if(!coupe){
+    recevoirPaquet(paquet, false);
+  }else{
+    window.__exp.horsLigne = true;
+    const silence = tic - depuisCoupure, manque = silence / PERIODE_LIAISON;
+    const constat = t + "  ⚠ message non reçu — " + silence + " min de silence (" + manque + " envoi(s) manqué(s))";
+    const mode = document.getElementById("hors").value, c=COMPORTEMENTS[mode];
+    if(!c){
+      ligne("wa", constat + " ; l'objet ne sait pas quoi faire : choisis un comportement");
+    }else if(silence < DELAI_SILENCE){
+      ligne("wa", constat + " ; surveillance en cours, seuil non atteint");
+    }else{
+      ligne("wa", constat);
+      preuvesCoupure().modes[mode]=true;
+      afficherPreuvesCoupure();
+      ligne(c.cls, t + "  " + c.msg.replace("{silence}", silence));
+      if(c.exp) window.__exp[c.exp] = true;
+    }
+  }
+  majLien(); // aperçu du prochain numéro ; ne crée aucun paquet ni aucune mesure.
+}
+function majEtatCanal(){
   const c = document.getElementById("canal");
   c.classList.toggle("coupe", coupe);
   c.firstChild.textContent = coupe ? "──✂──" : "──▶";
   document.getElementById("canalTxt").textContent = coupe ? "lien coupé" : "lien établi";
   document.getElementById("couper").textContent = coupe ? "🔌 Rétablir le lien" : "✂ Couper le lien";
-  const instant=horloge();
-  ligne(coupe ? "ko" : "ok", instant + (coupe ? "  ✂ lien coupé" : "  🔌 lien rétabli"));
+}
+document.getElementById("envoyer").addEventListener("click", envoyer);
+document.getElementById("retransmettre").addEventListener("click", () => {
+  const instant = horloge();
+  if(!dernierMessage){ ligne("wa", instant + "  Aucun message à renvoyer : envoie d’abord une mesure."); return; }
+  // Même mesure : ni augmentation de seq, ni nouvelle heure de mesure.
+  if(coupe) ligne("wa", instant + "  ↪ retransmission non reçue — lien coupé, pas de nouvelle mesure");
+  else recevoirPaquet(dernierMessage, true);
+  save();
+});
+document.getElementById("couper").addEventListener("click", () => {
+  coupe = !coupe;
+  depuisCoupure = coupe ? tic : null;
+  majEtatCanal();
+  ligne(coupe ? "ko" : "ok", horloge() + (coupe ? "  ✂ lien coupé" : "  🔌 lien rétabli — prochaine mesure attendue"));
   if(coupe) window.__exp.coupe = true;
-  if(!coupe && mesures > 0){
-    ligne("ok", instant + "  ✔ " + mesures + " message(s) en attente envoyé(s) d'un coup");
-    fileEssais.forEach(x=>ligne("ok",instant+"  ✔ reçu — mesure prise à "+x.heure+" : "+x.msg));
-    preuvesCoupure().reprise=Math.max(preuvesCoupure().reprise,fileEssais.length);
-    fileEssais.length=0;
-    afficherPreuvesCoupure();
-    mesures = 0;
-  }
   save();
 });
 document.getElementById("vider").addEventListener("click", () => {
   const j = document.getElementById("journal");
-  j.innerHTML = "<div>Journal vidé.</div>"; j.dataset.vide = ""; save();
+  j.innerHTML = "<div>Journal vidé (état du banc inchangé).</div>"; j.dataset.vide = ""; save();
+});
+document.getElementById("resetBanc").addEventListener("click", () => {
+  // Recommencer l’expérience, pas effacer les réponses ni les preuves d'activités.
+  coupe = false; tic = 0; depuisCoupure = null; prochainSeq = PREMIER_SEQ;
+  dernierMessage = null; dernierSeqRecu = null; seqRecus.clear();
+  majEtatCanal();
+  const j = document.getElementById("journal");
+  j.innerHTML = "<div>Banc recommencé à 14:00 — prochaine mesure 417. Réponses et preuves conservées.</div>"; j.dataset.vide = "";
+  majLien();
 });
 CHAMPS.forEach((c, i) =>
   document.getElementById("ch" + i).addEventListener("change", majLien));
@@ -4313,7 +4356,7 @@ const CHECKS = {
               + pres("a2regle", 90);
        return {score: s, total: 4, exp: true}; },
   3(){
-       if(!preuveCoupureOk()) return {score:0,total:5,exp:false,expMsg:"Pendant la coupure, envoie une mesure dans chacun des trois comportements."};
+       if(!preuveCoupureOk()) return {score:0,total:5,exp:false,expMsg:"Pendant la coupure, avance les mesures jusqu’à la réaction au silence, puis essaie les trois comportements."};
        let s = 0;
        s += sv("a3q1", "aucune alerte, alors que le danger est mesuré : c'est le pire des trois")
               + sv("a3q2", "les fausses alertes reviennent, et personne ne sait que l'alerte n'était pas corroborée")

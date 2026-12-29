@@ -3975,10 +3975,10 @@ body.ms details.epingle{display:none!important}
     <p id="lib-a4tot"><b>1.</b> Le nouveau total de consommation, par jour&nbsp;:</p>
     <input aria-labelledby="lib-a4tot" type="text" inputmode="decimal" id="a4tot" data-nombre-attendu="1.07" data-nombre-marge="0.02" placeholder="… Wh">
     <fieldset class="qcm-groupe" id="a4q2" data-melange="1">
-  <legend><b>2.</b> Avec ce montage, le panneau solaire 1 W (watts) donne 3,2 Wh par jour. Suffit-il ?</legend>
+  <legend><b>2.</b> Avec ce montage, le panneau solaire 1 W (watt) donne en moyenne 3,2 Wh par jour. Le bilan énergétique moyen est-il favorable ?</legend>
   <div class="qcm-option"><input type="radio" name="a4q2" id="a4q2__3" value="suffit tout juste, sans aucune marge" data-pourquoi="Compare la récolte et le nouveau total : la différence n'est pas mince."><label for="a4q2__3">suffit tout juste, sans aucune marge</label></div>
   <div class="qcm-option"><input type="radio" name="a4q2" id="a4q2__2" value="ne suffit toujours pas" data-pourquoi="Compare le nouveau total aux 3,2 Wh récoltés."><label for="a4q2__2">ne suffit toujours pas</label></div>
-  <div class="qcm-option"><input type="radio" name="a4q2" id="a4q2__1" value="suffit largement : il récolte près du triple"><label for="a4q2__1">suffit largement : il récolte près du triple</label></div>
+  <div class="qcm-option"><input type="radio" name="a4q2" id="a4q2__1" value="suffit largement : il récolte près du triple"><label for="a4q2__1">bilan moyen favorable : il récolte près du triple</label></div>
   <div class="qcm-option"><input type="radio" name="a4q2" id="a4q2__4" value="devient inutile : il n&#x27;y a plus rien à alimenter" data-pourquoi="La carte consomme encore : il faut toujours une source. Relis ce que consomme la carte et cherche ce qui alimente le reste."><label for="a4q2__4">devient inutile : il n'y a plus rien à alimenter</label></div>
 </fieldset>
     <p><b>En une phrase :</b> qu'est-ce qui a changé dans le problème&nbsp;?</p>
@@ -3990,15 +3990,15 @@ body.ms details.epingle{display:none!important}
 <!-- questions-394 « a4q2 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a4q2" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
 <ul class="dm-q">
-<li><p>2. Avec ce montage, le panneau solaire 1&nbsp;W (watts) donne 3,2&nbsp;Wh par jour. Suffit-il&nbsp;?</p><p>✅ <b>suffit largement&nbsp;: il récolte près du triple</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La carte ne reste plus allumée&nbsp;: elle dort entre deux mesures. Le besoin tombe à environ un tiers de ce que le panneau récolte.</p></li>
+<li><p>2. Avec ce montage, le panneau solaire 1&nbsp;W (watt) donne en moyenne 3,2&nbsp;Wh par jour. Le bilan énergétique moyen est-il favorable&nbsp;?</p><p>✅ <b>bilan moyen favorable&nbsp;: il récolte près du triple</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La carte ne reste plus allumée&nbsp;: elle dort entre deux mesures. Le besoin tombe à environ un tiers de ce que le panneau récolte.</p></li>
 </ul></section>
 <!-- questions-394 « a4q2 » : fin --><div>
 
       <p><b>1 — 1,07 Wh par jour.</b> Sans la carte, le banc affiche 0,47 Wh ; la carte à faible
       consommation en ajoute 0,60. Total : <b>1,07 Wh</b>, contre 5,87 avant. On a divisé la
       consommation par <b>5,5</b> en changeant <em>une</em> pièce.</p>
-      <p><b>2 — le panneau suffit largement :</b> 3,2 Wh récoltés pour 1,07 consommés, soit
-      près du triple. La source qui perdait toutes les comparaisons devient la meilleure, et
+      <p><b>2 — le bilan moyen du panneau est favorable :</b> 3,2 Wh récoltés pour 1,07 consommés, soit
+      près du triple. Cela ne garantit pas à lui seul l'autonomie réelle. La source qui perdait toutes les comparaisons devient la meilleure, et
       elle ne demande ni tranchée ni pile.</p>
       <p class="retenir" data-relief-cache>📌 <b>On croyait choisir une source ; on a changé le problème.</b>
       Agrandir le panneau, c'était payer pour du gaspillage. Devant un manque d'<b data-relief="n" data-def="Courant × tension × durée, en wattheures (Wh). En anglais : energy.">énergie</b>, le
@@ -4096,7 +4096,7 @@ body.ms details.epingle{display:none!important}
     <br>✘ «&nbsp;Le panneau, parce qu'il est écologique&nbsp;»&nbsp;: c'est déjà un choix, pas un critère écrit avant de comparer.</p>
     <p><b>2. Une réponse possible.</b>
     <br>«&nbsp;Les piles tiennent 12,5 ÷ 1,5, soit environ 8 jours&nbsp;: plus de quarante changements dans l'année.
-    <br>Le panneau récolte environ 1,7 Wh en décembre, pour 1,5 Wh consommés&nbsp;: il suffit même au pire mois.
+    <br>Le panneau récolte en moyenne environ 1,7 Wh par jour en décembre, pour 1,5 Wh consommés&nbsp;: le bilan moyen est favorable même au mois le moins ensoleillé. Il faut vérifier que l'accu couvre les périodes sans production et que la source supporte le courant de pointe.
     <br>Je choisis le panneau et son accumulateur&nbsp;; ce choix impose de le placer au soleil et de nettoyer le panneau.&nbsp;»
     <br><b>Critère</b>&nbsp;: le choix appuyé sur un calcul (autonomie des piles, récolte comparée à la consommation au pire mois), et ce qu'il impose dit.</p>
     <p>✘ «&nbsp;Le panneau&nbsp;: 3,2 Wh, c'est plus que 1,5&nbsp;»&nbsp;: la moyenne de l'année cache l'hiver&nbsp;; c'est décembre qui décide.
@@ -4247,6 +4247,16 @@ function whJour(){
    sélectionnée par défaut est déjà cochée dans `__exp.src`, et le verrou « les cinq
    sources » n'en réclame plus que quatre (règles d'or n°226 et n°265, corrigé le
    31/08/2026 — mesuré par `_outils/controle_verrous.mjs`). */
+/* Comparaison énergétique quotidienne moyenne, pas une simulation de l'accu ni du temps.
+   L'égalité n'offre aucune marge ; le bilan favorable ne prouve pas l'autonomie réelle. */
+function bilanSolaireMoyen(jour, tot){
+  const ecart = jour - tot;
+  const entete = "☀ Récolte moyenne : " + fmt(jour, 1) + " Wh/j ; besoin : " + fmt(tot, 2) + " Wh/j.";
+  if(tot === 0) return {texte:"Rien n'est allumé : il n'y a rien à alimenter.",classe:"verdict"};
+  if(Math.abs(ecart) < 1e-9) return {texte:entete + " Bilan moyen à l'équilibre, sans marge. Autonomie non garantie : vérifier l'accu et les périodes sans soleil.",classe:"verdict limite"};
+  if(ecart > 0) return {texte:entete + " Bilan moyen favorable, marge " + fmt(ecart / tot * 100, 0) + " %. Autonomie non garantie : vérifier l'accu, les périodes sans soleil et le courant de pointe.",classe:"verdict ok"};
+  return {texte:entete + " Déficit moyen : " + fmt(-ecart, 2) + " Wh/j. Cette source ne couvre pas le besoin moyen.",classe:"verdict non"};
+}
 function majBanc(tracer){
   const w = whJour(), tot = w.reduce((s, x) => s + x, 0);
   const on = actifs();
@@ -4276,16 +4286,9 @@ function majBanc(tracer){
     v.className = "verdict ok";
   } else if(s.type === "solaire"){
     $("sUtile").textContent = fmt(s.jour, 1) + " Wh PAR JOUR";
-    if(tot === 0){ v.textContent = "Rien n'est allumé : il n'y a rien à alimenter."; v.className = "verdict"; }
-    else if(s.jour >= tot){
-      v.textContent = "☀ Il récolte " + fmt(s.jour, 1) + " Wh par jour pour " + fmt(tot, 2)
-        + " consommés : il suffit, avec " + fmt((s.jour / tot - 1) * 100, 0) + " % de marge.";
-      v.className = "verdict ok";
-    } else {
-      v.textContent = "☁ Il récolte " + fmt(s.jour, 1) + " Wh par jour pour " + fmt(tot, 2)
-        + " consommés : il NE SUFFIT PAS. Il en manque " + fmt(tot - s.jour, 2) + " Wh chaque jour.";
-      v.className = "verdict non";
-    }
+    const bilan = bilanSolaireMoyen(s.jour, tot);
+    v.textContent = bilan.texte;
+    v.className = bilan.classe;
   } else {
     $("sUtile").textContent = fmt(s.utile, 1) + " Wh";
     if(tot === 0){ v.textContent = "Rien n'est allumé : il n'y a rien à alimenter."; v.className = "verdict"; }

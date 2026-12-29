@@ -97,6 +97,13 @@ await p.uncheck('#ch' + REP.banc.piege);
 await p.click('#couper');
 ok('le canal passe en coupé',
    (await p.getAttribute('#canal', 'class') || '').includes('coupe'));
+// Le banc avance désormais uniquement à chaque nouvelle mesure. Les deux premiers
+// envois perdus ne déclarent pas l'autre station muette.
+await p.selectOption('#hors', REP.banc.coupures[0].choix);
+await p.click('#envoyer');
+ok('à 5 min, surveillance en cours', (await p.textContent('#journal')).includes('5 min de silence') && !(await p.textContent('#journal')).includes('AUCUNE alerte'));
+await p.click('#envoyer');
+ok('à 10 min, surveillance en cours', (await p.textContent('#journal')).includes('10 min de silence') && !(await p.textContent('#journal')).includes('AUCUNE alerte'));
 for (const c of REP.banc.coupures) {
   await p.selectOption('#hors', c.choix);
   for (let k = 0; k < (c.repete || 1); k++) await p.click('#envoyer');

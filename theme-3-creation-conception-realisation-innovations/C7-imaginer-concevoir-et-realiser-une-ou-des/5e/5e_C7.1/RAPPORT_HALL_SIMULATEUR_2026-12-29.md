@@ -1,0 +1,5 @@
+# 5e C7.1 — place du hall (T3, Brooklyn)
+Base 52e71818a25e693c080213c354521ca714ea0a18, blob vérifié sur l'arbre ec6b26c22d0d52ca85932cc98d5d5a7b96e4dc2b.
+Avant : bouton et voyant textuel seuls. Après : casier original SVG, sac visible lorsque la classe du voyant signale l'état rouge ; texte et LED conservés. Si :has() non pris en charge, le casier est masqué et l'état textuel reste disponible. Aucun nouveau capteur/connexion/solution, aucun décor fictif ajouté. Image de situation existante intacte.
+23 scripts à l'octet, 19 Node checks sans erreur, 250 IDs uniques, contrôles inchangés. JS réel extrait : les quatre bascules rouge/verte, l'acquisition de preuve après quatre gestes et les écritures sont exactement identiques avant/après. Aucune modification du scénario, questions/réponses, voix, films, synthèse.
+AVANT_APRES.jpg est une représentation documentaire, avec SVG réellement extrait de la page, PAS une capture d'écran. Chromium indisponible (wrapper sans binaire) : test navigateur/tactile réel restant. Aucune dépendance externe nouvelle.

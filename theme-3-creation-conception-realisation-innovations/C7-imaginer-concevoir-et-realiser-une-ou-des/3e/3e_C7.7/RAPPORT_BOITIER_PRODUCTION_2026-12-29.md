@@ -1,0 +1,14 @@
+# Modernisation T3 — 3e C7.7 Produire le boîtier
+
+- Ancien visuel de situation déjà révisé pour le TP (cf. rapport de continuité du 28/12/2026). Il présente bien le boîtier bleu-gris, ouverture ronde, couvercle orange et défauts d'état de surface/fermeture. Son décor tropical évoque la Martinique ; la mission de conception et de production du thème 3 doit être située à New York.
+- Nouvelle illustration de contexte à Brooklyn avec les mêmes trois personnages des scènes C7.3 et C7.5, reprenant le projet de station destiné à la Martinique. L'original demeure affiché et lisible immédiatement après sous son titre de document d'observation, sans retouche. Ainsi ni géométrie ni défaut de fabrication n'est altéré ou réinventé.
+- Référence documentaire : ajay_suresh, photographie Adams Street Campus, Downtown Brooklyn, 23 avril 2026, https://commons.wikimedia.org/wiki/File:NYC_Public_Schools_-_Adams_Street_Campus_(55268460558).jpg, CC BY 4.0. Photo originale téléchargée et examinée (6646 × 4431 ; SHA256 1a3d31a2c4a0e667a746148b803899fe6346409ab567de9447bf913882418b0a).
+- Nouvelle image 1536 × 1024, WebP 389674 octets. L'ancien fichier est rigoureusement inchangé.
+- Vérification locale : 24/24 scripts et 265/265 ID strictement identiques ; inversion de la transformation HTML restitue exactement le fichier initial. Le bloc figure d'origine est strictement identique. Aucune autre activité, donnée, correction, voix, film, schéma, simulation, ancienne légende ni prototype modifié.
+- Base HTML SHA256 : e39b415e4c4c42f7d2a2030426b6198381a63e8205d4fc8cfae0a8f5c97fa617
+- Ancien visuel (maintenu) SHA256 : 1b3fef0177a01cfc98511d9573751d7ea653dbb5b1f528d17fdba9ffb5251b81
+- Nouveau visuel SHA256 : 3f09d7f87b3ebc319e8f88804d9e7db314ebef788614bab02d1b30079e512aaf
+- Base téléchargée depuis 52e71818a25e693c080213c354521ca714ea0a18, git hash-object correspond au tree pour toutes les ressources de base.
+- Les tests navigateur et la publication GitHub Pages restent à réaliser lors de l'intégration centrale ; pas de prétention à une publication déjà effectuée.
+- Contrôle visuel : architecture de Brooklyn documentée à travers les fenêtres, même continuité des personnages (coupes de cheveux, couleurs de vêtements et lunettes) et même atelier que C7.3/C7.5. Imprimante noire fermée, sans pièce visible et sans tentative de représenter les défauts ; aucun texte, indice, intervention ou téléphone. Les regards convergent sur l'échange, gestes anatomiquement cohérents. Lumière naturelle latérale cohérente, exposition des peaux et surface métallique maîtrisée, reflets sur le vitrage localisés, ombres de contact naturelles.
+- La situation de contexte est distincte du document d'observation exact, immédiatement accessible sans clic supplémentaire ; aucun raccourci technique ne remplace la CAO.

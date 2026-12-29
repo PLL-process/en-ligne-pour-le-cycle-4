@@ -42,8 +42,9 @@ SVG = """
   <title id="svgT">Le crochet du hall vu de côté, et la contrainte dans son bras</title>
   <desc id="svgD">Un mur vertical à gauche. Un bras horizontal de 60 mm part du mur ;
   une charge est suspendue à son extrémité. La couleur du bras montre la contrainte de
-  flexion : elle est maximale contre le mur, nulle au bout. Un texte donne la valeur en
-  mégapascals et indique si le crochet reste élastique ou plie pour toujours.</desc>
+  flexion selon le modèle élastique : elle est maximale contre le mur, nulle au bout.
+  Le texte compare la contrainte calculée aux valeurs tabulées. La forme du crochet reste schématique ;
+  aucune déformation permanente ni rupture réelle n'est calculée.</desc>
   <defs>
     <linearGradient id="gradC" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ff7b88" id="g0"/>
@@ -77,8 +78,11 @@ HTML = """
   <h4>🖥️ Le simulateur fourni par le service technique</h4>
   <p style="font-size:.9em;color:var(--sub);margin:0 0 10px">
     Il calcule la contrainte de flexion dans le bras du crochet, et la compare à la
-    <b>limite élastique</b> du matériau — la valeur au-delà de laquelle le crochet
-    reste tordu même une fois le sac enlevé. Tu ne le programmes pas : tu l'utilises.
+    <b>limite élastique</b> tabulée du matériau — au-delà, le modèle élastique ne permet plus
+    de prévoir l'état réel du crochet. Une déformation permanente ou une rupture peut alors se produire.
+    La contrainte calculée hors de ce domaine est une extrapolation, pas une mesure.
+    La résistance à la rupture tabulée caractérise le matériau ; elle ne permet pas de prédire la rupture de la pièce complète.
+    La forme du crochet est schématique ; la jauge s'arrête à la limite élastique. Tu ne le programmes pas : tu l'utilises.
   </p>
   <div class="atelier">
     <div>__SVG__</div>
@@ -95,10 +99,12 @@ HTML = """
         <button class="btn" id="calculer">▶ Calculer</button>
         <button class="btn" id="ajouter">＋ Reporter dans le tableau</button>
       </div>
-      <p class="lecture">contrainte : <b id="lSigma">—</b> · limite élastique : <b id="lLim">—</b></p>
+      <p class="lecture">contrainte calculée : <b id="lSigma">—</b> · limite élastique tabulée : <b id="lLim">—</b></p>
+      <p class="lecture">résistance à la rupture tabulée : <b id="lRupture">—</b></p>
       <p class="lecture">coefficient de sécurité : <b id="lCoef">—</b> (exigé : __COEF__)</p>
       <div class="jauge" aria-hidden="true"><span id="jSigma"></span><i id="jSeuil" style="left:0"></i></div>
       <p id="lVerdict" style="margin:8px 0 0">—</p>
+      <p id="lEtatModele" role="status" aria-live="polite" style="font-size:.92em;line-height:1.55;color:var(--sub);margin:8px 0 0">Calcule un essai pour connaître le domaine du modèle.</p>
     </div>
   </div>
 
@@ -127,6 +133,23 @@ function courant(){ return MAT.filter(m => m.nom === $("mat").value)[0]; }
  *  de la charge et de la forme du bras. C'est le piège n°1 de la séquence. */
 function contrainte(kg){ return kg * GEO.g * GEO.L / GEO.module; }
 
+/** Compare des seuils tabulés ; ne calcule ni forme déformée, ni plasticité,
+ *  ni rupture de la pièce. Au-delà de la limite, la contrainte n'est qu'une
+ *  extrapolation de la formule de flexion élastique. */
+function domaineModele(m, s){
+  if(s > m.sigma_r) return {etat:"rupture-depassee", court:"Rupture tabulée dépassée",
+    explication:"La contrainte calculée dépasse même la résistance à la rupture tabulée du matériau. Le modèle élastique ne calcule pas la rupture de la pièce ni sa forme réelle ; cette valeur est une extrapolation."};
+  if(s === m.sigma_r) return {etat:"rupture-atteinte", court:"Rupture tabulée atteinte",
+    explication:"La contrainte calculée atteint la résistance à la rupture tabulée du matériau. Le modèle élastique ne calcule pas la rupture de la pièce ni sa forme réelle."};
+  if(s > m.sigma_e) return {etat:"hors-domaine", court:"Hors domaine élastique",
+    explication:"La limite élastique tabulée est dépassée. Une déformation permanente ou une rupture est possible ; le modèle élastique ne prévoit pas l'état réel du crochet."};
+  if(s === m.sigma_e) return {etat:"limite", court:"Limite élastique atteinte",
+    explication:"La limite élastique tabulée est atteinte. Le modèle ne calcule pas une éventuelle déformation permanente ni le retour à la forme initiale."};
+  return m.sigma_e / s >= GEO.coef
+    ? {etat:"marge", court:"Élastique, marge exigée", explication:"La contrainte calculée est sous la limite élastique, avec la marge exigée par le cahier des charges."}
+    : {etat:"sans-marge", court:"Élastique, marge insuffisante", explication:"La contrainte calculée est sous la limite élastique, mais la marge exigée n'est pas atteinte."};
+}
+
 function peindre(m, kg){
   const s = contrainte(kg), k = m.sigma_e / s;
   const part = Math.min(s / m.sigma_e, 1);
@@ -134,13 +157,15 @@ function peindre(m, kg){
   $("jSeuil").style.left = (100 / GEO.coef) + "%";
   $("lSigma").textContent = fr(s, 1) + " MPa";
   $("lLim").textContent = m.sigma_e + " MPa";
+  $("lRupture").textContent = m.sigma_r + " MPa";
   $("lCoef").textContent = fr(k, 1);
   $("svgSigma").textContent = fr(s, 1) + " MPa";
   const ok = k >= GEO.coef;
-  $("svgEtat").textContent = s > m.sigma_e
-    ? "le crochet plie pour toujours"
-    : (ok ? "élastique, avec la marge exigée" : "élastique, mais sans la marge exigée");
-  $("svgEtat").setAttribute("fill", ok ? "#81fba1" : "#ff7b88");
+  const domaine = domaineModele(m, s);
+  $("svgEtat").textContent = domaine.court;
+  $("svgEtat").setAttribute("fill", ok ? "#81fba1" : (s < m.sigma_e ? "#ffd66b" : "#ff7b88"));
+  $("lEtatModele").setAttribute("data-etat", domaine.etat);
+  $("lEtatModele").textContent = domaine.explication;
   $("lVerdict").innerHTML = ok
     ? '<span class="verdict-ok">✔ retenu — ' + fr(k, 1) + ' ≥ ' + GEO.coef + '</span>'
     : '<span class="verdict-non">✘ écarté — ' + fr(k, 1) + ' &lt; ' + GEO.coef + '</span>';
