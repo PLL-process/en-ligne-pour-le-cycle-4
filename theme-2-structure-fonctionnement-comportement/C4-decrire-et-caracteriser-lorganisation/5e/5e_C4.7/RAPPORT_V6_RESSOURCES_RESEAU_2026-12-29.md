@@ -1,0 +1,11 @@
+# Boucle 6 · reseau — document accessible dans la question
+
+## Avant / après / pourquoi
+Avant : le document d'origine est affiché avant les questions, mais le mode question par question ou la consultation sur petit écran peuvent dissocier la ressource et la consigne. Après : volet natif replié par défaut « sous les yeux · ouvrir ici » placé immédiatement après le legend dans les 5 fieldsets concernés (e2_1, e2_2, e2_3, e2_4, e2_5). L'élève reste à sa question, peut déplier et replier le document, et dispose exceptionnellement d'un lien direct vers l'original à agrandir. Aucun retour imposé à l'activité précédente.
+
+Le document original est conservé strictement, utilisé aussi à l'emplacement initial, crédité conformément à l'original. Plan de référence déjà présenté après la conception de ton propre réseau ; consulte-le seulement à cette étape de lecture. Aucune nouvelle annotation pointant une réponse et aucun accès à la correction prématuré ; les données et le contenu du document sont les mêmes. La copie de consultation est masquée à l'impression (le document initial imprimable reste intact).
+
+## Preuves
+- Source originale reseau_salle_techno_packet_tracer.png, SHA-256 4bc8c01367f140137bc7744b16e2b62bde4d77c2a6df8aac79ccb24ccd8c2499, issue du main ec2ce3b241d362feb1b9b7199c549d8608d7bab0. Trois PNG décodés et deux SVG rendus puis inspectés ; pour l'inspection écran Inkscape appliquant partiellement la CSS d'impression, un rendu de contrôle des seuls attributs écran a été examiné. Le SVG publié n'est pas modifié ; aucune image ne prétend être une nouvelle capture de Packet Tracer.
+- Test initial échoue pour les 5 questions, aucun volet local. Après : 5 volets locaux uniques, fermés, premier élément après leur legend, lien exact image, alt non vide, pas d'input/bouton/script supplémentaire. Anciennes balises de réponse, médias, fieldsets et tous les scripts exactement préservés ; pas de doublon d'identifiant. Extrait avant/après disponible dans le comparatif de lot.
+- Aucune modification du QCM, barème, correction, TP, synthèse, film, voix, média original ou exercice. Pas de test navigateur natif ni poste élève réalisé ici ; vérifier le rendu Mission après Pages. Aucun test matériel.
