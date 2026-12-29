@@ -59,3 +59,12 @@ Dessins originaux, écrits en code dans la page (SVG en ligne, aucun fichier ima
 - [Académie de Martinique, site officiel Sainte-Luce](https://site.ac-martinique.fr/clg-sainteluce/?page_id=57), [photo du 02/07/2015](https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), SHA256 `117744d39ac6b043c0e3c39de395b69fd12d74fe020832d752705d682acef131` : référence inspectée à nouveau, volumes, persiennes et couleurs, aucun relevé d’intérieur ou de raccordement.
 - [Aude, New York Public Library, 29/08/2026](https://commons.wikimedia.org/wiki/File:New_York_Public_Library_Schwarzman_Building_on_August_29,_2026.jpg), CC BY-SA 4.0, original SHA256 `b7037e53b36a2924257e6eddcc7bcb27350ef67f8b155a1298b8ea35bb8c086f`, inspecté. Façade à arches/lions, point de départ documentaire, image non reproduite.
 - Illustration précédente conservée et accessible dans un volet facultatif. Aucun changement de capture authentique, film, voix, QCM, exercices, données ou scripts.
+
+
+## 29/12/2026 — Précision scientifique du document de lecture de la séquence
+
+`Images/table_routage_donnee_lecture.svg` (Activité 2, tables données) : adaptation CC0 de `Images/table_routage_donnee.svg`. La procédure visuelle donnait « lire les trois premiers nombres » comme règle générale alors que la table présente en même temps 10.0.0.0/30. En réalité le préfixe et son masque déterminent la correspondance, et la route compatible la plus précise est choisie. Le cas sans route comprend aussi l'absence de route par défaut, ce qui correspond bien à la maquette. Le tableau, adresses, masques, interfaces, commandes, expériences et choix corrigés restent rigoureusement identiques. Les routeurs virtuels sont explicitement nommés simulation.
+
+[RFC 4632, CIDR, §5.1](https://www.rfc-editor.org/rfc/rfc4632.html#section-5.1), préfixe et route compatible la plus précise ; [RFC 1812, Requirements for IP Version 4 Routers](https://www.rfc-editor.org/rfc/rfc1812.html), traitement en l'absence de route y compris par défaut.
+
+Le document original généré / partagé avec le QCM reste intact, à son URL historique. L'adaptation est destinée à la séquence ; le QCM sera traité séparément. Aucun générateur commun ni autre média modifié.

@@ -164,3 +164,14 @@ Blender d'avant et ses deux images (`.png`) ont quitté le site ; ils restent da
 Comparatif avant/après validé par Pascal à 20 h 38 (Martinique). `Images/situation_lampadaire_sainte_luce_premium.png`, PNG 1536 × 1024, SHA256 8a461d7d0d82a70ecabe9ed3315cc0c80c2e2cad7f579cc0b0ed212e92828762. Illustration IA originale de la proposition de parking éclairé, scène fictive : lampadaires solaires, parents fictifs, architecture bleu et crème, végétation. L'intensité différente illustre le contexte déjà décrit, sans révéler le fonctionnement interne des capteurs et de la batterie. Ancien PNG `Images/synthese_lampadaire_solaire.png` conservé à l'identique (blob 08a85035124a07ffacd3b2e06581267c037c544e).
 
 Référence architecturale de contexte : [site officiel du collège de Sainte-Luce](https://site.ac-martinique.fr/clg-sainteluce/?page_id=57), [photographie d'établissement de juillet 2015](https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), SHA256 117744d39ac6b043c0e3c39de395b69fd12d74fe020832d752705d682acef131, consultée et inspectée ; droits de republication de la photo non établis, donc non republiée ni copiée. Inspiration des volumes, couleurs et persiennes seulement. Ni le parking aménagé, ni la présence de personnes ou de luminaires n'attestent une situation réelle actuelle. Aucun élève identifiable.
+
+
+## 29/12/2026 — Précision scientifique du document de lecture
+
+`Images/fontaine_de_la_cour.svg` (Billet de sortie, fontaine à eau) : La pompe du document de réinvestissement n'avait qu'une sortie de liquide : aucune arrivée d'eau n'était représentée, et le jet se terminait à côté de l'ouverture de la gourde. Correction du seul trajet hydraulique : conduite bleue entrant par le bas de la colonne dans la pompe, distincte du câble électrique blanc ; raccordement amont non détaillé, aucune installation réelle ni eau potable garantie par ce schéma ; jet désormais dirigé vers l'ouverture de la gourde. La pompe convertit l'énergie ; le tuyau transmet le mouvement de l'eau comme avant. Aucune nouvelle fonction ni composant de la chaîne d'énergie/information à évaluer, aucun résultat ou barème modifié.
+
+Principe : distinguer entrée et sortie du liquide dans une pompe. Grundfos, documentation de formation technique [Introduction to end suction pumps](https://www.grundfos.com/au/learn/ecademy/all-courses/grundfos-end-suction-pumps/introduction-to-end-suction-pumps). Source de vérification générale, non reproduction d'un type industriel précis ou d'un schéma certifié.
+
+Même fichier SVG original, dessin dérivé du dépôt, licence CC0 conservée ; URL inchangée. Aucun autre média modifié.
+
+Version de lecture fontaine_de_la_cour_lecture_premium.svg : correction ciblée détaillée dans le rapport du 29 décembre ; original fontaine_de_la_cour.svg intact, mêmes droits.

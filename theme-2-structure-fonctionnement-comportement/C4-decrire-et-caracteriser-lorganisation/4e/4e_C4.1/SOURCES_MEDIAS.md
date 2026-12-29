@@ -132,3 +132,14 @@ La méthode Packet Tracer de la page reprend, par lien, des captures de 4e_C4.7 
 
 - Illustration originale IA (ChatGPT), fichier `Images/situation_jardin_connecte_martinique.jpg`, JPEG 1536 × 1024, SHA256 `e06b997b23fb5f6256b67bdd7c1f2cc7f7bf6c0507d131c92701e5427b9745b6`. Trois bacs, trois sondes et trois électrovannes, cuve fermée, une pompe et son tuyau, panneau photovoltaïque, coffret de commande fermé, collecteur sous couvercle ; pas de câblage certifié ni mesure révélée. Deux élèves et leur enseignante fictifs, aucun appareil personnel. Décor inspiré de la [photographie officielle extérieure du collège de Sainte-Luce, 2015](https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), consultée ; aucun jardin réel revendiqué, photographie non republiée. L'original de Brooklyn reste inchangé dans le volet de comparaison facultatif et la référence CC BY 4.0 de CastIronSeasoner est maintenue.
 - Règle de Pascal du 29/12 : action T1 Chine, T2 Martinique, T3 New York. Le titre et la situation déclenchante du T2 sont corrigés ; aucun modèle, mesure, programme, exercice, QCM, synthèse, film, voix ou autre séquence modifié.
+
+
+## 29/12/2026 — Précision scientifique du document de lecture
+
+`Images/abaque_procedes_jardin.svg` (Activité 5, aide de niveau 1) : L'abaque de l'aide 1 affirmait qu'une plaque plate se découpe au laser quelle que soit la quantité et présentait ses zones comme des choix déterministes. Or le procédé dépend aussi de la matière, de l'épaisseur, des capacités machine, de la géométrie exacte et des coûts ; un bord brun n'est qu'un indice possible et non un signe universel. Le dessin conserve ses zones et exemples de quantités, ajoute leurs limites, remplace les formulations absolues par des repères indicatifs. Le matériau et l'épaisseur compatibles sont requis, les coûts comptent et les indices sont à confronter à la pièce. Les deux aides existantes et l'alt sont harmonisés ; les formulations des questions, barèmes, réponses attendues et corrections restent inchangés.
+
+[Trotec, documentation officielle de découpe des métaux](https://www.troteclaser.com/en/resources/faqs/laser-processing-metal) : compatibilité liée notamment au matériau, à l'épaisseur et à la qualité de coupe. [Protolabs, comparaison des coûts injection / impression 3D](https://www.protolabs.com/en-gb/resources/design-tips/comparing-cost-between-injection-moulding-and-3d-printing/) : coûts dépendant notamment de la quantité, du matériau et de la géométrie. Ces sources de fabricants documentent les limites du modèle sans transformer les zones pédagogiques en seuils industriels.
+
+Même fichier SVG original, dessin dérivé du dépôt, licence CC0 conservée ; URL inchangée. Aucun autre média modifié.
+
+Version de lecture abaque_procedes_jardin_lecture_premium.svg : correction ciblée détaillée dans le rapport du 29 décembre ; original abaque_procedes_jardin.svg intact, mêmes droits.

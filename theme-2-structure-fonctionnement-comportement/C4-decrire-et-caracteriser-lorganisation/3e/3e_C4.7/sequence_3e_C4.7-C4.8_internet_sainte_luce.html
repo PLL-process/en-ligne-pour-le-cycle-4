@@ -4685,17 +4685,18 @@ body.ms details.epingle{display:none!important}
 <section class="card" id="rp-act2">
   <h2>📦 Séance 2 — Paquets et routage</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : comment un long message voyage-t-il sans embouteiller le réseau, et qui choisit sa route ?</p>
-    <img class="figure" src="Images/doc_paquets_arrivee.svg" alt="Trois paquets d'un même message arrivent dans cet ordre : le paquet n°3 sur 3, qui porte « SAINTE-LUCE » ; le paquet n°1 sur 3, qui porte « ALERTE » ; le paquet n°2 sur 3, qui porte « ROUGE ». Chaque en-tête porte aussi l'adresse IP de l'expéditeur et celle du destinataire. Le document ne dit pas le message reconstitué." loading="lazy" style="display:block;max-width:min(100%,520px);height:auto;margin:.4rem auto .8rem">
+    <img class="figure" src="Images/doc_paquets_arrivee_lecture.svg" alt="Modèle pédagogique : trois morceaux d'un même message arrivent dans cet ordre : repère 3 sur 3 « SAINTE-LUCE », repère 1 sur 3 « ALERTE », repère 2 sur 3 « ROUGE ». Ces numéros simplifiés ne sont pas un champ de l'en-tête IP ; l'en-tête IP porte les adresses source et destination. Le document ne reconstitue pas le message." loading="lazy" style="display:block;max-width:min(100%,520px);height:auto;margin:.4rem auto .8rem">
 
   <div class="activite" id="act3">
     <header><span class="num">Activité 3</span><h3>Découpe, expédie, réassemble !</h3><span class="duree">⏱ 30 min</span></header>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
-      <div><b>Objectif :</b> comprendre le découpage en paquets numérotés et le réassemblage à l'arrivée.</div>
+      <div><b>Objectif :</b> comprendre le découpage et le réassemblage à l'arrivée, avec les repères numérotés de ce modèle simplifié.</div>
       <div><b>Compétence :</b> 3e_C4.7 (+ prépare C4.8).</div>
       <div><b>Production attendue :</b> un message réassemblé dans le simulateur + 3 questions justifiées.</div>
       <div><b>Ressources :</b> simulateur ci-dessous.</div>
     </div></details>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ce7af851fc1" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Découpe, expédie, réassemble :<br>① <b data-relief="c">Écris</b> un court message d'alerte (au moins 12 caractères).<br>② <b data-relief="c">Clique</b> sur « Découper et expédier » : les paquets arrivent dans le désordre !<br>③ <b data-relief="c">Remets</b>-les dans l'ordre grâce à leur numéro.<br>④ <b data-relief="c">Clique</b> sur « Réassembler ».<br>b) Réponds ensuite aux questions.</div>
+    <p class="meta"><b>Dans ce modèle pédagogique :</b> les numéros n°…/total facilitent le réassemblage. Ils ne constituent pas un champ natif de l'en-tête IP. Celui-ci indique notamment les adresses IP source et destination. Dans les réseaux réels, la couche transport (par exemple TCP) peut assurer la remise en ordre des données.</p>
     <div class="exo">
       <label for="simMsg"><b>Ton message d'alerte :</b></label>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">

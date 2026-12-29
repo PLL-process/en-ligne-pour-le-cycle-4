@@ -4187,8 +4187,8 @@ body.ms .sac-reserve{--sac-bas:84px}
       <div><b>Ressources :</b> le schéma de l'hystérésis (un seuil vs deux seuils).</div>
     </div></details>
     <figure class="figure">
-      <object data="Images/hysteresis_deux_seuils.svg" type="image/svg+xml" aria-label="Comparaison entre un seuil unique à 40 pour cent qui fait battre la pompe et deux seuils à 35 et 45 pour cent qui la stabilisent" style="width:100%"></object>
-      <figcaption>Le remède au battement : DEUX seuils au lieu d'un. La pompe démarre sous 35 %, ne s'arrête qu'au-dessus de 45 % — entre les deux, elle ne change pas d'avis.</figcaption>
+      <object data="Images/hysteresis_deux_seuils_lecture.svg" type="image/svg+xml" aria-label="Deux schémas avec les mêmes mesures simulées. La pompe est initialement arrêtée. À gauche, elle démarre lorsque la mesure est sous 40 %, sinon elle s'arrête. Les variations répétées font alterner les états. À droite, démarrage sous 35 % dans une plage horaire autorisée et arrêt au-dessus de 45 % ; entre les seuils, l'état reste inchangé. Les points indiquent les mesures et la barre violette indique la pompe en marche après chaque mesure. L'écart de 10 points dépasse l'étendue totale des petites oscillations de 2 à 4 points." style="width:100%"></object>
+      <figcaption>Le remède au battement : DEUX seuils au lieu d'un. Mêmes mesures simulées dans les deux dessins, pendant une plage horaire autorisée. La pompe démarre sous 35 %, ne s'arrête qu'au-dessus de 45 % — entre les deux, elle conserve son état.</figcaption>
     </figure>
     <div class="exo">
       <h4>a) D'abord le dessin — l'algorigramme du programme corrigé</h4>
@@ -4555,6 +4555,10 @@ body.ms .sac-reserve{--sac-bas:84px}
     <div class="critere"><b>🎯 Critère de réussite :</b> 4 scénarios joués au banc (4/4), 6/6 réponses, et le tableau scénario→verdict recopié sur une feuille de brouillon.</div>
   </div>
 
+  <details class="aide"><summary>🧩 Atelier complémentaire Scratch 3 — tester le jardin de Sainte-Luce</summary>
+  <p>Une fois les quatre scénarios validés au banc, programme leur logique de commande dans un vrai fichier Scratch 3. Le décor, les variables et l'affichage du moteur sont préparés ; le script de la touche espace reste à compléter.</p>
+  <ol><li>Ouvre Scratch 3 installé ou <a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">l’éditeur en ligne</a> (URL : <a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">https://scratch.mit.edu/projects/editor/</a>).</li><li><a href="Scratch/4e_C6.1_jardin_eleve.sb3" download>Télécharger le projet élève (.sb3)</a>, puis Fichier → Charger depuis ton ordinateur.</li><li>Dans le lutin Pompe, complète le script « quand la touche espace est pressée » : traduis les deux conditions de l'algorigramme que tu viens d'étudier. Le script d'affichage, déjà établi, ne prend aucune décision de commande.</li><li>Drapeau vert pour démarrer à l'arrêt ; règle les curseurs Humidite (%) et Heure (h), puis presse Espace pour jouer une mesure. Teste successivement les 4 scénarios du banc, puis les valeurs exactement égales à 35 %, 45 %, 8 h et 17 h. Pour entrer exactement les valeurs des bornes, appuie sur T et réponds aux deux questions avec des nombres. Saisis 6.5 pour 6 h 30. Appuie ensuite sur Espace.</li><li>Enregistre une copie .sb3 ; joins une trace des états prévus et observés, sans prétendre avoir testé le matériel réel.</li></ol>
+  <p>Ce programme en blocs est indépendant du matériel Grove/Arduino. Le TP réel, les consignes et les validations du parcours restent inchangés.</p></details>
   <div class="activite" id="act4">
     <header><span class="num">Activité 4</span><h3>Réinvestissement — le lampadaire clignote au crépuscule</h3><span class="duree">⏱ 10 min</span></header>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">

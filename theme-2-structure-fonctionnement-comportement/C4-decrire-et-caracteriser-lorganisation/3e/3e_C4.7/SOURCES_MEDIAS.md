@@ -127,3 +127,12 @@ Prises dans la session Claude, sur le vrai logiciel : Filius 2.5.1, paquet Ubunt
 - `Images/situation_station_reseau_sainte_luce_bd.jpg` : création IA originale (ChatGPT), JPEG 1536 × 1024, SHA256 `05ac370e6ca4cf4e34dba66a338783a1ee926301165bac414270b0f75f1067f9`. L’image relie la station à un besoin humain, sans montrer la solution réseau. La station, son emplacement et son raccordement restent fictifs ; cette image n’est pas un plan d’installation.
 - [Académie de Martinique, site officiel Sainte-Luce](https://site.ac-martinique.fr/clg-sainteluce/?page_id=57), [photo du 02/07/2015](https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), SHA256 `117744d39ac6b043c0e3c39de395b69fd12d74fe020832d752705d682acef131` : référence inspectée à nouveau, volumes, persiennes et couleurs, aucun relevé d’intérieur ou de raccordement.
 - Illustration précédente conservée et accessible dans un volet facultatif. Aucun changement de capture authentique, film, voix, QCM, exercices, données ou scripts.
+
+
+## 29/12/2026 — Précision scientifique du document de lecture de la séquence
+
+`Images/doc_paquets_arrivee_lecture.svg` (Séance 2, activité 3) : adaptation CC0 de `Images/doc_paquets_arrivee.svg`. Le tableau assimilait n°1/3, n°2/3 et n°3/3 à des champs de l'en-tête IP. Le protocole IPv4 comporte des adresses source/destination et des champs de fragmentation, mais pas un numéro de paquet sur le total de ce type ; TCP utilise des numéros de séquence d'octets. Les repères fictifs sont conservés à l'identique, la colonne s'appelle maintenant « Repère » et le document indique explicitement la convention du modèle. La note de l'activité qualifie aussi le simulateur sans en changer la logique. Aucun message reconstitué, aucune question ni correction nouvellement révélée.
+
+Normes Internet [RFC 791, IPv4](https://www.rfc-editor.org/rfc/rfc791.html), format de l'en-tête et fragmentation ; [RFC 9293, TCP](https://www.rfc-editor.org/rfc/rfc9293.html), en-tête et numéros de séquence.
+
+Le document original généré / partagé avec le QCM reste intact, à son URL historique. L'adaptation est destinée à la séquence ; le QCM sera traité séparément. Aucun générateur commun ni autre média modifié.

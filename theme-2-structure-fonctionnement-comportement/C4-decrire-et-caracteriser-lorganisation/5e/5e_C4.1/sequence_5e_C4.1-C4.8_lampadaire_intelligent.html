@@ -6203,12 +6203,13 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
           <p id="simJourVal" style="text-align:center">Luminosité ambiante : <b id="simLum">80</b> lux <span id="simJN" style="color:var(--warn)">(jour)</span></p>
           <p style="font-size:.85em;color:var(--sub)">Le lux mesure la lumière reçue par le capteur. Le curseur montre le crépuscule&nbsp;: 0 lux, nuit noire&nbsp;; 100 lux, début de journée.</p>
           <button class="btn small" id="btnPassage" type="button">🚶 Simuler un passage</button>
-          <p style="font-size:.85em;color:var(--sub)">Le passage dure 5 secondes, comme devant un vrai détecteur <abbr class="sigle" title="détecteur infrarouge passif" tabindex="0">PIR</abbr>.</p>
+          <p style="font-size:.85em;color:var(--sub)">Chaque clic simule une détection du mouvement par le <abbr class="sigle" title="détecteur infrarouge passif" tabindex="0">PIR</abbr>. La commande maintient cet état pendant 5 s après la détection ; un autre clic relance le délai. Il ne s’agit pas de la durée réelle du déplacement.</p>
         </div>
         <div class="simu-ecran" aria-live="polite">
           <div class="etiquette">ÉTAT DU LAMPADAIRE</div>
           <div id="simLed" style="font-size:2.6em">⚫</div>
           <div id="simLedTxt" class="etiquette">éteint</div>
+          <div id="simTraces" style="font-size:.8em;margin-top:6px;color:var(--sub)">Expériences tracées : 0/4 (80 ou 10 lux).</div>
         </div>
       </div>
       <fieldset class="qcm-groupe qcm-rangee" id="e3_e1" data-indice="Règle le simulateur sur 80 lux, sans passage, puis regarde la LED : note ce que tu vois, pas ce que tu supposes.">
@@ -7121,7 +7122,7 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
   <p>Un objet nouveau&nbsp;: la fontaine à eau de la cour. Tu approches ta gourde du bec&nbsp;: l'eau coule, et un voyant vert s'allume.
   <br>Seul, sans aide&nbsp;: ce billet dit ce que tu sais faire.</p>
   <p>Ce qu'elle contient&nbsp;: regarde le dessin, ouvert sur l'intérieur de la fontaine.</p>
-  <figure class="situation-photo fig-objet"><img src="Images/fontaine_de_la_cour.svg" width="760" height="680" alt="La fontaine à eau de la cour, ouverte sur son intérieur. Sous le bec, un détecteur de présence ; sur la colonne, un voyant vert. Dans la colonne : une petite carte programmée, un relais, une pompe, et le tuyau qui monte de la pompe jusqu'au bec. L'eau coule du bec dans une gourde. En bas, la fontaine est branchée par un câble à un bloc d'alimentation, lui-même branché à une prise du secteur."></figure>
+  <figure class="situation-photo fig-objet"><img src="Images/fontaine_de_la_cour_lecture_premium.svg" width="760" height="680" alt="La fontaine à eau de la cour, ouverte sur son intérieur. Sous le bec, un détecteur de présence ; sur la colonne, un voyant vert. Dans la colonne : une petite carte programmée, un relais, une pompe, et le tuyau qui monte de la pompe jusqu'au bec. Une conduite d'arrivée d'eau alimente la pompe, son raccordement amont n'est pas détaillé. L'eau coule du bec dans une gourde. En bas, la fontaine est branchée par un câble à un bloc d'alimentation, lui-même branché à une prise du secteur."></figure>
   <p><label for="bs_5e_C4_1_1"><b>1.</b> Écris la chaîne d'information de la fontaine&nbsp;: pour chaque fonction (acquérir, traiter, communiquer), le composant qui la réalise, et ce qu'il fait.</label></p>
   <textarea id="bs_5e_C4_1_1" data-save rows="4"></textarea>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -7575,6 +7576,11 @@ window.__passage = false;
    sinon le verrou de l'activité 3 s'ouvre d'un tiers tout seul, avant que
    personne n'ait touché le curseur (règle d'or n°226, corrigée le 31/08/2026 —
    `window.__exp` valait `{"jour":"eteint"}` dès l'ouverture). */
+const EXPERIENCES_LAMPE = {jour:"eteint", nuit:"veille", "nuit+passage":"fort", "jour+passage":"eteint"};
+function nombreExperiencesLampe(e){
+  const obs = e.experiencesLampeV2 || {};
+  return Object.entries(EXPERIENCES_LAMPE).filter(([cle,etat])=>obs[cle]===etat).length;
+}
 function majLampe(tracer){
   const lum = parseInt($("simJour").value,10);
   const nuit = lum < 30;
@@ -7590,8 +7596,18 @@ function majLampe(tracer){
   if(tracer){                       // trace des expériences RÉELLEMENT observées
     const cle = (nuit?"nuit":"jour") + (window.__passage?"+passage":"");
     window.__exp[cle] = etat;
+    // Les observations demandées sont à 80 lux (jour) et 10 lux (nuit),
+    // pas à n'importe quelle valeur de part et d'autre du seuil.
+    if(lum === 80 || lum === 10){
+      const obs = window.__exp.experiencesLampeV2 || (window.__exp.experiencesLampeV2 = {});
+      obs[cle] = etat;
+    }
     save(false);
   }
+  const n = nombreExperiencesLampe(window.__exp);
+  const trace = $("simTraces");
+  const str = "Expériences tracées : " + n + "/4 (80 ou 10 lux).";
+  if(trace && trace.textContent !== str) trace.textContent = str;
 }
 $("simJour").addEventListener("input", ()=>majLampe(true));
 $("btnPassage").addEventListener("click", ()=>{
@@ -7637,8 +7653,8 @@ const CHECKS = {
                e3_r1:"nuit",e3_r2:"passe",e3_r3:"veille"};
     Object.entries(att).forEach(([id,v])=>{ if($(id).value===v) ok++; });
     const e=window.__exp||{};
-    const expOk = e["jour"]!==undefined && e["nuit"]!==undefined && e["nuit+passage"]!==undefined && e["jour+passage"]!==undefined;
-    return {score:ok,total:11,extra:expOk?"":" Fais VRAIMENT les quatre expériences au simulateur : jour, nuit, nuit + passage, et jour + passage.",valide:ok===11&&expOk};
+    const expOk = nombreExperiencesLampe(e) === 4;
+    return {score:ok,total:11,extra:expOk?"":" Fais VRAIMENT les quatre expériences aux valeurs demandées : 80 lux sans/avec passage, 10 lux sans/avec passage.",valide:ok===11&&expOk};
   },
   9: function(){
     let ok=0;

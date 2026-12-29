@@ -32,3 +32,8 @@ de l'objet » ; Canva autorisé « pour des images réalistes et autres ». Règ
 | Fichier | Ce qu'il montre | Provenance | Droits | Où |
 |---|---|---|---|---|
 | `Images/doc_programme_corrige_jardin.svg` | Les deux lignes du programme corrigé du jardin et le cas « sinon », sans verdict de scénario. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_4e_C6.1.json`, lui-même LU dans la séquence (correction de l'activité 2, « LIGNE 1 », « LIGNE 2 ») par `documents_qcm.py`. | CC0, comme les images du dépôt | QCM, q9, q19, q20, q22 |
+
+
+## 29/12/2026 — Lecture chronogramme de l'hystérésis
+
+`Images/hysteresis_deux_seuils_lecture.svg` : adaptation CC0 de `Images/hysteresis_deux_seuils.svg`, activité 2. Avant : les deux courbes différaient ; la pompe était dessinée éteinte quand la mesure initiale était sous le seuil et l'état final du panneau droit contredisait le redémarrage sous 35 %. Les barres n'étaient pas déduites des mesures. Après : une même série de 19 mesures illustratives, points visibles et barres calculées à chaque mesure, pendant une plage horaire autorisée. Le seuil unique (<40 %) démarre cinq fois, le programme à hystérésis (<35 %, arrêt >45 %) une fois puis s'arrête une fois. Le texte indique l'étendue totale des variations, 2–4 points, et non leur seule amplitude ; l'affirmation excessive selon laquelle tous les systèmes utilisent l'hystérésis disparaît. Il ne s'agit pas de relevés expérimentaux. La règle est celle du programme de l'activité elle-même et correspond à l'aide 2. L'ancien SVG est conservé à son URL.
