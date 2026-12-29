@@ -1,0 +1,11 @@
+# Boucle 6 · lamp-ip — document accessible dans la question
+
+## Avant / après / pourquoi
+Avant : le document d'origine est affiché avant les questions, mais le mode question par question ou la consultation sur petit écran peuvent dissocier la ressource et la consigne. Après : volet natif replié par défaut « sous les yeux · ouvrir ici » placé immédiatement après le legend dans les 5 fieldsets concernés (e10_1, e10_2, e10_4, e10_5, e10_6). L'élève reste à sa question, peut déplier et replier le document, et dispose exceptionnellement d'un lien direct vers l'original à agrandir. Aucun retour imposé à l'activité précédente.
+
+Le document original est conservé strictement, utilisé aussi à l'emplacement initial, crédité conformément à l'original. Capture originale du réseau du collège, avec les noms et adresses IP déjà fournis par la séquence. Aucune nouvelle annotation pointant une réponse et aucun accès à la correction prématuré ; les données et le contenu du document sont les mêmes. La copie de consultation est masquée à l'impression (le document initial imprimable reste intact).
+
+## Preuves
+- Source originale reseau_local_college_5e_packet_tracer.png, SHA-256 2e03299e92770742e125f51605bf7c484cefe259eaa52856becaae23315f3dd2, issue du main ec2ce3b241d362feb1b9b7199c549d8608d7bab0. Trois PNG décodés et deux SVG rendus puis inspectés ; pour l'inspection écran Inkscape appliquant partiellement la CSS d'impression, un rendu de contrôle des seuls attributs écran a été examiné. Le SVG publié n'est pas modifié ; aucune image ne prétend être une nouvelle capture de Packet Tracer.
+- Test initial échoue pour les 5 questions, aucun volet local. Après : 5 volets locaux uniques, fermés, premier élément après leur legend, lien exact image, alt non vide, pas d'input/bouton/script supplémentaire. Anciennes balises de réponse, médias, fieldsets et tous les scripts exactement préservés ; pas de doublon d'identifiant. Extrait avant/après disponible dans le comparatif de lot.
+- Aucune modification du QCM, barème, correction, TP, synthèse, film, voix, média original ou exercice. Pas de test navigateur natif ni poste élève réalisé ici ; vérifier le rendu Mission après Pages. Aucun test matériel.
