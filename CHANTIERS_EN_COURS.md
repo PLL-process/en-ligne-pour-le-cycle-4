@@ -364,3 +364,5 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Sentinelle (29/12, 14 h 43) | Scratch principal T1 | #1898 | plus rien de tenu sur Pékin et Hangzhou | terminé : 2c3aa93f, garde T1 52587546591, Pages52587794875 success,4/4 HTTP exacts, Chrome deux volets ouverts, images chargées et correction repliée. |
 | Sentinelle (29/12, 14 h 43) | Scratch principal T3 station C9.2, deux versions et renvoi palier1 | `sentinelle/theme-3/scratch-principal-station` | 3 HTML, 1 SVG, rapport et journal, SB3 intact | préparé et testé, attendre T2 publié avant fusion. |
+
+| Sentinelle (29/12, 14 h 47) | Finition Scratch T2 contrastes vérifiés après déploiement, titres lampadaire/jardin | `sentinelle/theme-2/scratch-contrastes-principal` | deux HTML CSS local seulement, deux rapports + journal ; aucun script/contenu/SB3 modifié | préparation testée 127 assertions, vérifier Chrome après fusion. |
