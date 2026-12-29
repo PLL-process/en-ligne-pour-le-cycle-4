@@ -49665,3 +49665,8 @@ passage : `tests_3e_C8.2_sequence.mjs` (49/50, déjà sur `main`) cherchait enco
 
 - Pascal demande à 07 h 35 de renforcer encore la pénombre puis à 07 h 37 propose un éclairage ponctuel du sac par la lampe d'un téléphone. Après #1876 publiée et vérifiée, retouche finale de la situation fictive à Brooklyn : après les cours, élèves dans un préau presque noir, une seule lampe ponctuelle orientée sur un sac ouvert, rue éclairée. Le problème collectif d’éclairage reste entier ; aucune solution du prototype dévoilée. Il ne s'agit ni d'une mesure photométrique ni d'une consigne d'usage du téléphone en classe.
 - Trois versions précédentes préservées en volet facultatif. 22 scripts et 218 IDs identiques, cinq substitutions réversibles ; aucune modification du programme, TP, QCM, voix, films, compétences ni autre séquence. Sources et rapport, garde puis Pages à vérifier.
+
+### 29/12/2026 : Sentinelle — ciel nocturne cohérent du préau (5e C7.5)
+
+- Pascal signale à 07 h 45 le ciel trop clair. Après #1877 publiée et vérifiée, retouche du ciel vers le bleu nuit plutôt que bleu vif ; lampadaires et lampe du sac conservés. Situation à Brooklyn début janvier vers 17 h 30 heure locale, après les cours, cohérente avec le crépuscule saisonnier. Illustration fictive, pas de mesure d’éclairement.
+- Quatre versions antérieures conservées au volet facultatif ; quatre substitutions réversibles, 22 scripts et 218 IDs identiques, aucun exercice, réponse, programme, TP, QCM, voix, film ni autre séquence modifié. Sources et rapport, garde puis Pages à vérifier.
