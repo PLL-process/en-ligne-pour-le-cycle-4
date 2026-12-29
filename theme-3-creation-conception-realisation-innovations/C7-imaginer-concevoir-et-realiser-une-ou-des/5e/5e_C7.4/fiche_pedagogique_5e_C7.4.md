@@ -58,7 +58,7 @@ du choix ne se trompe pas. Le REFAIRE ferme la démonstration : le même objet, 
 
 Tout est recalculé par [`energie.py`](energie.py), livré dans le dossier. Le rendement d'un
 régulateur linéaire y vaut V<sub>sortie</sub> ÷ V<sub>entrée</sub> — c'est de la physique, pas
-un réglage : il dissipe la différence en chaleur. Ensoleillement retenu pour la Martinique :
+un réglage : il dissipe la différence en chaleur. Mission à Brooklyn, données comparatives historiques inchangées ; aucune irradiation new-yorkaise n’est affirmée. Ensoleillement retenu pour la Martinique :
 5,3 heures équivalent plein soleil par jour, avec 30 % de pertes de chaîne.
 
 ## 5. Sécurité

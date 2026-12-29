@@ -49726,3 +49726,21 @@ Après le dernier visuel T1 Hangzhou (#1882), respecter l'ordre géographique de
 Tous les anciens médias conservés en comparaison ou dans la synthèse, sources et rapports de chaque séquence. Recettes et scripts préservés (13 HTML, 221 blocs scripts exacts au total d'après comparaison locale à main ; comptage y compris scripts non exécutables), contrôles syntaxiques JavaScript selon rapports, contrôle de 10 nouvelles images y compris T1. Aucun film ni voix, programme, question, barème ou autre thème modifié. Titre/introduction de quelques documents associés corrigés pour cohérence géographique. Garde, Pages et navigateur à vérifier après publication.
 
 Proposition C1 de skill studio visuel scientifique premium transmise à Claude sur relais (brushes/pinceaux, masques, filtres, LUT, ombres physiques, cadrages, raccords, PBR, preuve scientifique) : troisième boucle d'harmonisation avant activation, aucun skill actif remplacé. Relecture indépendante a refusé la version hydraulique fausse et validé la catégorie contextuelle de la version corrigée ; livrable portable. 
+
+
+### 2026-12-29 — Thème 3 : dix modernisations BD documentées à New York et Brooklyn
+
+Troisième lot de dix demandé par Pascal après validation des deux précédents. L'action se déroule à New York/Brooklyn, sans fausser les objets et données du transfert vers la Martinique. Références architecturales et techniques consultées et créditées ; scènes et personnages fictifs. L'objectif pédagogique prime sur le nombre d'images.
+
+- 4e C7.4 énergie jardin : les élèves cherchent la source d'énergie, aucune alimentation prématurément représentée ; sonde et tuyau séparés, pompe immergée non visible.
+- 4e C7.8 jardin publié : même jardin et personnages, alimentation solaire existante, lecture locale, pas de télémétrie déjà résolue.
+- 3e C7.8 deux stations : deux répliques de démonstration à Brooklyn, dossier Robert/Sainte-Anne comme simulation comparative fictive, aucun diagnostic de communication.
+- 3e C9.2–C8.3 station : courrier d'un partenaire pédagogique fictif, station martiniquaise distincte, deux exemplaires du PV, repères scientifiques et références de Martinique conservés. Une illustration mutualisée ; cinq pages et titre QCM harmonisés.
+- 5e C7.3 banc : trois bancs, échecs et lecture, pas de téléphone, cadre Brooklyn ; cadrage retouché pour anatomie, données historiques martiniquaises comme référentiel comparatif, barème inchangé.
+- 5e C7.4 indicateur USB : atelier et hall Brooklyn, état du voyant cohérent, USB lisible, ne dévoile pas le remplacement de la source. Données historiques Martinique 5,3 h et 30 % de pertes explicitement comparatives, correction intacte. Premier décor atelier Sainte-Luce rejeté puis repris.
+- 3e C7.3 boîtier : atelier Brooklyn et station destinée Sainte-Luce ; carte non alimentée, tube conforme aux proportions de référence sans donner matière/solution ; premier tube trop large refusé.
+- 3e C7.5 station à équiper : quatre constituants distincts et non connectés (shield, buzzer, LCD, câble), références techniques réelles, atelier Brooklyn.
+- 3e C8.1 mâts : scène de conception Brooklyn et destination Martinique, rendus Blender géométriquement exacts et modèles source intacts, pas de géométrie inventée par la BD.
+- 3e C7.4 énergie station : tempête fictive à Brooklyn, gyrophare éteint sans halo, données énergétiques historiques de Martinique 5,3 h/30 % et 118/24–72 gardées, aucune réponse dévoilée.
+
+Contrôles pré-intégration : 21 HTML, 334 blocs scripts strictement identiques aux ressources main ; contrôles syntaxiques JavaScript selon rapports ; comparaison avant/après, retouches géographiques/anatomiques/techniques, sources et matériaux. Aucun script, donnée, clé, voix, film, barème, modèle Blender, capture authentique ni ressource d'un autre thème modifiés. Les originaux et légendes comparatives restent accessibles. Garde et déploiement réels à vérifier après fusion.

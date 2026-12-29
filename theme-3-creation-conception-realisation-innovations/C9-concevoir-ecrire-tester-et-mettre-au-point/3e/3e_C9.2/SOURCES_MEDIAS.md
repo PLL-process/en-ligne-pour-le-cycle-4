@@ -237,3 +237,12 @@ l’état du buzzer est indiqué visuellement et en texte, sans diffusion sonore
 Consigne `voix/c1f136e78a2.ogg` et `.mp3` : synthèse Piper, voix
 `fr_FR-siwis-medium` (corpus [SIWIS](https://datashare.ed.ac.uk/handle/10283/2353),
 CC BY 4.0). La prise est produite, à écouter ; la lecture ne démarre que sur demande.
+
+
+## 29/12/2026 — Modernisation BD ancrée à New York (Sentinelle du Continuum)
+
+- `Images/situation_courrier_brooklyn_bd.jpg` : création IA originale (ChatGPT), JPEG 1536 × 1024, SHA256 `c82cc4cb9c716326a7dd4e8a8ebdd28cc7d062caceab1a8e4cfa41d88ea81a03`. Avant : une enveloppe isolée sur un rebord, décor martiniquais peu caractérisé, et une confusion textuelle entre une histoire fictive et un jumelage officiel non établi. Après : l’action principale se déroule dans un atelier fictif de Brooklyn, où les élèves reçoivent le courrier d’un échange fictif avec un collège martiniquais ; la station du partenaire en miniature narrative reste dans une seconde case. Les deux exemplaires demandés sont ceux du procès-verbal de recette ; aucun engagement officiel n’est affirmé. Sandy, le CDC fictif, les documents de vigilance et les références préfectorales sont distincts et conservés.
+- [Jim.henderson, façade PS 196, East Williamsburg, Brooklyn, 28/10/2017](https://commons.wikimedia.org/wiki/File:Bushwick_Av_%26_Meserole_St_PS_196_jeh.jpg), CC BY-SA 4.0, original SHA1 `20f51ba189697715c39b42cb7d2e246a7aefc0e0`.
+- [Académie de Martinique, Sainte-Luce, photo du 02/07/2015](https://site.ac-martinique.fr/clg-sainteluce/?page_id=57), [photo source](https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), SHA256 `117744d39ac6b043c0e3c39de395b69fd12d74fe020832d752705d682acef131`.
+- Photos consultées et inspectées comme références architecturales, non reprises dans l’image comme documents réels. Continuité technique assurée d’après le visuel déjà documenté `situation_station_reseau_sainte_luce.png` (3e_C4.7) ; équipement et emplacement fictifs. L’illustration ne remplace ni schéma, ni protocole, ni photo de preuve.
+- L’original est conservé et accessible dans un volet facultatif. Aucun changement de capture authentique, film, voix, QCM (hors éventuel titre), exercices, données ou scripts.

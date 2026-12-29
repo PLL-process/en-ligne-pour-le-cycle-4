@@ -43,7 +43,7 @@ Les chutes de **pin traité autoclave** ne se poncent pas sans aspiration et ne 
 Toutes les valeurs affichées — masses, coûts, épaisseurs, verdicts — sont calculées par
 `materiaux.py`, livré dans ce dossier. **Aucun nombre n'est recopié à la main dans une page.**
 Ce sont des **ordres de grandeur d'usage pédagogique**, tirés de plages courantes en construction
-et en aménagement : c'est le *classement* qui doit être juste, pas la troisième décimale. Deux
+et en aménagement : c'est le *classement* qui doit être juste, pas la troisième décimale. La mission est située dans un collège fictif de Brooklyn. Les données de calcul conservent le référentiel d’essai historique martiniquais, sans prétendre être des mesures new-yorkaises. Deux
 colonnes sont propres au climat de la Martinique et font le cœur du lot — la **tenue au
 rayonnement solaire** et la **tenue au brouillard salin**. Un tableau générique retiendrait des
 matériaux que ces deux colonnes éliminent.
