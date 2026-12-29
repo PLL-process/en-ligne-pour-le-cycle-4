@@ -49744,3 +49744,8 @@ Troisième lot de dix demandé par Pascal après validation des deux précédent
 - 3e C7.4 énergie station : tempête fictive à Brooklyn, gyrophare éteint sans halo, données énergétiques historiques de Martinique 5,3 h/30 % et 118/24–72 gardées, aucune réponse dévoilée.
 
 Contrôles pré-intégration : 21 HTML, 334 blocs scripts strictement identiques aux ressources main ; contrôles syntaxiques JavaScript selon rapports ; comparaison avant/après, retouches géographiques/anatomiques/techniques, sources et matériaux. Aucun script, donnée, clé, voix, film, barème, modèle Blender, capture authentique ni ressource d'un autre thème modifiés. Les originaux et légendes comparatives restent accessibles. Garde et déploiement réels à vérifier après fusion.
+
+
+### 2026-12-29 — Thème 1 Chengdu P2 : les deux pesées sur le support papier
+
+À la demande de Pascal de poursuivre les séquences avant les synthèses, par thème et à qualité professionnelle constante, audit de 43 rasters secondaires. Le document de gravimétrie imprimable présentait seulement la filtration (air/filtre/pompe) : il ne montrait pas la balance ni la pesée avant/après, pourtant nécessaires pour comprendre la méthode hors écran. Ajout des deux photogrammes exacts du film 3D existant (8,30 s et 34,00 s, 100000 puis 100020 µg, exemple simulé, pas mesure réelle) ; ancien schéma conservé dans le montage, pas de chiffre inventé ni de réponse ajoutée. Original, film, VTT et générateur strictement inchangés. Nouveau JPEG 1440 × 1014, figure accessible, crédits, rapport. 28 scripts identiques, 21 contrôles syntaxiques Node réels, identifiants/valeurs intacts. Impression navigateur à vérifier après déploiement. Aucun autre thème ou voix touchés.
