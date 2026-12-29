@@ -29,3 +29,12 @@ Création originale Fable, CC0. Dessinés par `_outils/document_qcm.py` depuis `
 | `Images/doc_moment_banc_vent.svg` | le moment au pied d'un mât de 2 000 mm, sous le banc et sous le vent, pour chaque profilé | 5, 6, 7 |
 | `Images/doc_verdict_vent.svg` | sous le vent, sur la limite élastique : coefficient et flèche de chaque profilé, avec l'exigence | 15, 27 |
 | `Images/doc_retenus_reglage.svg` | combien de profilés passent, selon la hauteur et la limite | 8, 10 |
+
+## Modernisation de la situation déclenchante — 28/12/2026
+
+| Fichier | Ce qu’il montre | Provenance et droits | Où |
+|---|---|---|---|
+| `Images/situation_deux_mats_vent_premium.png` | Deux profilés ronds, de même hauteur en apparence, sur un toit fictif sous la pluie ; tube creux à gauche, barre pleine à droite. Proportions illustratives, pas de mesure sur l’image. | Illustration originale générée par IA (ChatGPT), 28/12/2026, à partir de références 3D originales et du décor documenté ci-dessous, pour ce dépôt. PNG original conservé. Usage pédagogique autorisé par Pascal. | Situation déclenchante, sans résultat de simulation. |
+| `Images/mats_3d_hauteur.jpg` et `Images/mats_3d_sections.jpg` | Deux rendus de géométrie à l’échelle : tube aluminium Ø50 × 3 mm (Ø intérieur 44 mm) et barre ronde pleine acier Ø20 mm, H = 2 000 mm. Les vues rapprochées ont le même grossissement relatif. Socles illustratifs. | Modélisation originale Sentinelle du Continuum, Blender 4.3.2, 28/12/2026, CC0 ; sources dans `modeles_3d/`, JPEG dérivés des rendus PNG. | Ressource facultative en regard de la situation déclenchante. |
+
+Référence de relief et végétation : Christelle EL JAMALI, 30/06/2019, *Sainte-Luce, Martinique*, [photographie CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Sainte-Luce,_Martinique.jpg), consultée ; non reproduite, ni personne ni littoral repris. Continuité du toit et de l’ambiance : illustration originale de la séquence 3e C8.2, déjà publiée. Les supports ne sont pas un détail de construction homologué. Ni l’illustration ni les rendus statiques n’établissent la résistance des mâts au vent. L’ancien fichier Canva reste intact.
