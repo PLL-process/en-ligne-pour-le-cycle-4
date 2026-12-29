@@ -1819,6 +1819,21 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b9-retrieval-style">
+@media screen{
+.b9-toolbar{margin:12px 0;padding:14px;background:#eff8fb;color:#15394f;border:1px solid #9dbbc8;border-radius:12px}
+.b9-toolbar button,.b9-actions button{background:#14516b;color:#fff;border:2px solid #14516b;border-radius:8px;min-height:44px;padding:.55rem .8rem;font-weight:700;cursor:pointer}
+.b9-toolbar button:focus-visible,.b9-actions button:focus-visible,.b9-actions [contenteditable]:focus-visible{outline:3px solid #965000;outline-offset:3px}
+.b9-toolbar p,.b9-actions p{margin:.5rem 0}.b9-toolbar a{color:#14516b;font-weight:700;min-height:44px;display:inline-flex;align-items:center;margin-right:.65rem}
+.b9-actions{display:none;background:#eef8fc;color:#15394f;border:1px solid #9dbbc8;padding:12px;margin:10px 0;border-radius:10px;overflow-wrap:anywhere;min-width:0}
+body.b9-memory .b9-actions{display:block}
+body.b9-memory .cartes .r{display:none!important}
+body.b9-memory .bloc[data-b9-hidden="true"] > :not(h2):not(.b9-actions){display:none!important}
+.b9-actions [contenteditable]{min-height:70px;white-space:pre-wrap;overflow-wrap:anywhere;border:2px solid #64869a;background:white;color:#15394f;border-radius:7px;padding:8px;margin:.45rem 0}
+.b9-expected[hidden]{display:none!important}.b9-expected{border-left:4px solid #176a56;background:#e8f4ec;padding:9px;color:#164b3d}
+}
+@media print{.b9-toolbar,.b9-actions{display:none!important}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="sequence_3e_C7.5_station-a-equiper.html">← Séquence</a><a href="qcm_3e_C7.5_station-a-equiper.html">🧠 <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr></a><a href="lexique_3e_C7.5.html">📖 Lexique</a></nav>
@@ -1827,7 +1842,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <h1>📌 Synthèse élève — La station qu'il faut équiper</h1>
 <p class="pb">Un carton trop plein, quatre exigences&nbsp;: choisir, assembler, défendre.</p>
 <div class="badges ligne-comp"><span class="badge niveau">Niveau 3e</span> <span title="Programme 2024 — 3e_C7.5 : Choisir les constituants et assembler un prototype." class="badge code">3e_C7.5</span> <span title="Programme 2024 — 3e_C4.3 : Décrire un objet ou système technique en caractérisant sa chaîne d’information." class="badge code">3e_C4.3 (appui)</span></div>
-<div class="toolbar"><button class="btn" onclick="window.print()">🖨 Imprimer (2 pages A4)</button></div>
+<div class="toolbar"><button class="btn" onclick="window.print()">🖨 Imprimer (2 pages A4)</button></div><aside class="b9-toolbar" aria-label="Mode mémoire de la synthèse"><strong>Réviser activement, sans note</strong><p>En mode mémoire, les réponses courtes de la carte et les explications des deux repères ci-dessous se masquent. Retrouve l'idée, teste-la sur un exemple inédit, puis compare. La synthèse complète reste disponible à tout moment.</p><button id="b9-memory-toggle" type="button" aria-pressed="false">Passer en mode mémoire</button><p>Accès direct&nbsp;: <a href="#partie-3">Repère 3</a> <a href="#partie-4">Repère 4</a></p></aside>
 
 <!-- ══ La carte « Ce que je dois retenir » (règle d'or n°316) ══ -->
 <section class="carte" aria-labelledby="carte-titre">
@@ -1898,9 +1913,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </div>
 
 <!-- ══ 3 ══ -->
-<div class="bloc savoir">
+<div class="bloc savoir" data-b9-retrieval="3" data-b9-hidden="false">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
-  <h2 id="partie-3" style="margin-top:0">3. Chaque constituant a-t-il l'une des quatre fonctions&nbsp;?</h2>
+  <h2 id="partie-3" style="margin-top:0">3. Chaque constituant a-t-il l'une des quatre fonctions&nbsp;?</h2><div class="b9-actions" aria-label="Rappel actif facultatif — repère 3"><strong>Cas de transfert · fictif, sans note</strong><p>Une maquette fictive détecte le niveau d’un bac, traite cette information puis affiche un état. Nomme les trois fonctions d’information.</p><p>Réponds oralement, sur papier ou dans la zone ci-dessous. Ton texte n’est ni noté ni enregistré par ce module.</p><div contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mon explication pour le repère 3" tabindex="0"></div><button type="button" data-b9-reveal aria-expanded="false" aria-controls="b9-expected-3">Comparer mon explication</button> <button type="button" data-b9-clear>Effacer mon brouillon</button><div class="b9-expected" id="b9-expected-3" hidden><strong>Repère de comparaison :</strong> Acquérir la mesure, traiter l’information, communiquer l’état. Le capteur, la carte et l’afficheur sont des moyens possibles.<p>Vérifie les termes et l’argument, puis reformule avec tes mots. Ce retour n’est pas une note.</p></div></div>
   <p>Sur l'établi, chaque constituant de la station se range sous une fonction. Presque chacun&nbsp;:</p>
   <div class="chaine cinq">
     <div><b>Acquérir</b>L'anémomètre prend la mesure.</div>
@@ -1916,9 +1931,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </div>
 
 <!-- ══ 4 ══ -->
-<div class="bloc faire">
+<div class="bloc faire" data-b9-retrieval="4" data-b9-hidden="false">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
-  <h2 id="partie-4" style="margin-top:0">4. Que circule entre les constituants de la chaîne d'information&nbsp;?</h2>
+  <h2 id="partie-4" style="margin-top:0">4. Que circule entre les constituants de la chaîne d'information&nbsp;?</h2><div class="b9-actions" aria-label="Rappel actif facultatif — repère 4"><strong>Cas de transfert · fictif, sans note</strong><p>Le câble d’un afficheur véhicule-t-il toujours seulement l’information ? Explique sans proposer de câblage.</p><p>Réponds oralement, sur papier ou dans la zone ci-dessous. Ton texte n’est ni noté ni enregistré par ce module.</p><div contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mon explication pour le repère 4" tabindex="0"></div><button type="button" data-b9-reveal aria-expanded="false" aria-controls="b9-expected-4">Comparer mon explication</button> <button type="button" data-b9-clear>Effacer mon brouillon</button><div class="b9-expected" id="b9-expected-4" hidden><strong>Repère de comparaison :</strong> Non. Selon le matériel, des conducteurs transportent alimentation et signaux. Il faut une documentation pour distinguer les deux ; pas de manipulation électrique demandée.<p>Vérifie les termes et l’argument, puis reformule avec tes mots. Ce retour n’est pas une note.</p></div></div>
   <p>Le programme de la station lit l'anémomètre sur A0 et écrit sur D6. Suis l'information&nbsp;:</p>
   <div class="chaine etapes">
     <div><b>1. L'anémomètre</b>Une <span class="ci">tension</span>, image de la vitesse du vent.</div>
@@ -2515,5 +2530,14 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b9-retrieval-script">
+(function(){
+ const mode=document.getElementById('b9-memory-toggle');if(!mode)return;
+ const blocks=[...document.querySelectorAll('[data-b9-retrieval]')];let active=false;
+ function setBlock(b,hidden){b.dataset.b9Hidden=String(hidden);const q=b.querySelector('[data-b9-reveal]'),e=b.querySelector('.b9-expected');q.setAttribute('aria-expanded',String(!hidden));q.textContent=hidden?'Comparer mon explication':'Masquer à nouveau';e.hidden=hidden;}
+ mode.addEventListener('click',()=>{active=!active;document.body.classList.toggle('b9-memory',active);mode.setAttribute('aria-pressed',String(active));mode.textContent=active?'Quitter le mode mémoire':'Passer en mode mémoire';blocks.forEach(b=>setBlock(b,active));});
+ blocks.forEach(b=>{b.querySelector('[data-b9-reveal]').addEventListener('click',()=>{setBlock(b,b.dataset.b9Hidden!=='true')});b.querySelector('[data-b9-clear]').addEventListener('click',()=>{b.querySelector('[contenteditable]').textContent='';setBlock(b,true);b.querySelector('[contenteditable]').focus()});});
+})();
+</script>
 </body>
 </html>

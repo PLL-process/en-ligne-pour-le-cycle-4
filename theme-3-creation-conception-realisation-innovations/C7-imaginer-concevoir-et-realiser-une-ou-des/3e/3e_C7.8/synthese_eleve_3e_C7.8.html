@@ -1818,6 +1818,21 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b9-retrieval-style">
+@media screen{
+.b9-toolbar{margin:12px 0;padding:14px;background:#eff8fb;color:#15394f;border:1px solid #9dbbc8;border-radius:12px}
+.b9-toolbar button,.b9-actions button{background:#14516b;color:#fff;border:2px solid #14516b;border-radius:8px;min-height:44px;padding:.55rem .8rem;font-weight:700;cursor:pointer}
+.b9-toolbar button:focus-visible,.b9-actions button:focus-visible,.b9-actions [contenteditable]:focus-visible{outline:3px solid #965000;outline-offset:3px}
+.b9-toolbar p,.b9-actions p{margin:.5rem 0}.b9-toolbar a{color:#14516b;font-weight:700;min-height:44px;display:inline-flex;align-items:center;margin-right:.65rem}
+.b9-actions{display:none;background:#eef8fc;color:#15394f;border:1px solid #9dbbc8;padding:12px;margin:10px 0;border-radius:10px;overflow-wrap:anywhere;min-width:0}
+body.b9-memory .b9-actions{display:block}
+body.b9-memory .cartes .r{display:none!important}
+body.b9-memory .bloc[data-b9-hidden="true"] > :not(h2):not(.b9-actions){display:none!important}
+.b9-actions [contenteditable]{min-height:70px;white-space:pre-wrap;overflow-wrap:anywhere;border:2px solid #64869a;background:white;color:#15394f;border-radius:7px;padding:8px;margin:.45rem 0}
+.b9-expected[hidden]{display:none!important}.b9-expected{border-left:4px solid #176a56;background:#e8f4ec;padding:9px;color:#164b3d}
+}
+@media print{.b9-toolbar,.b9-actions{display:none!important}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="sequence_3e_C7.8_deux-stations.html">📘 La séquence</a><a href="lexique_3e_C7.8.html">📖 Lexique</a></nav>
@@ -1826,7 +1841,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <h1>📌 Synthèse élève — Deux stations qui se parlent</h1>
 <p class="pb">Décider ce que deux machines s'échangent, et ce que chacune fait quand l'autre se tait.</p>
 <div class="badges ligne-comp"><span class="badge niveau">Niveau 3e</span> <span title="Programme 2024 — 3e_C7.8 : Interfacer deux objets techniques communicants." class="badge code">3e_C7.8</span> <span title="Programme 2024 — 3e_C8.3 : Proposer un protocole de test pour valider le comportement et les performances d’un objet technique." class="badge code">3e_C8.3 (appui)</span></div>
-<div class="toolbar"><button class="btn" onclick="window.print()">🖨 Imprimer (2 pages A4)</button></div>
+<div class="toolbar"><button class="btn" onclick="window.print()">🖨 Imprimer (2 pages A4)</button></div><aside class="b9-toolbar" aria-label="Mode mémoire de la synthèse"><strong>Réviser activement, sans note</strong><p>En mode mémoire, les réponses courtes de la carte et les explications des deux repères ci-dessous se masquent. Retrouve l'idée, teste-la sur un exemple inédit, puis compare. La synthèse complète reste disponible à tout moment.</p><button id="b9-memory-toggle" type="button" aria-pressed="false">Passer en mode mémoire</button><p>Accès direct&nbsp;: <a href="#partie-4">Repère 4</a> <a href="#partie-6">Repère 6</a></p></aside>
 
 <!-- ══ La carte « Ce que je dois retenir » (règle d'or n°316) ══ -->
 <section class="carte" aria-labelledby="carte-titre">
@@ -1914,9 +1929,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </div>
 
 <!-- ══ 4 ══ -->
-<div class="bloc savoir">
+<div class="bloc savoir" data-b9-retrieval="4" data-b9-hidden="false">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
-  <h2 id="partie-4" style="margin-top:0">4. Quand deux stations sont-elles d'accord&nbsp;?</h2>
+  <h2 id="partie-4" style="margin-top:0">4. Quand deux stations sont-elles d'accord&nbsp;?</h2><div class="b9-actions" aria-label="Rappel actif facultatif — repère 4"><strong>Cas de transfert · fictif, sans note</strong><p>Dans une simulation fictive, il est 14 h 20. Un message date de 14 h 01, l’autre de 14 h 18. Le délai admissible est strictement inférieur à 15 min. Les deux sont-ils récents ?</p><p>Réponds oralement, sur papier ou dans la zone ci-dessous. Ton texte n’est ni noté ni enregistré par ce module.</p><div contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mon explication pour le repère 4" tabindex="0"></div><button type="button" data-b9-reveal aria-expanded="false" aria-controls="b9-expected-4">Comparer mon explication</button> <button type="button" data-b9-clear>Effacer mon brouillon</button><div class="b9-expected" id="b9-expected-4" hidden><strong>Repère de comparaison :</strong> 19 min et 2 min. Seul le second respecte le délai ; on ne peut pas considérer les deux messages comme contemporains.<p>Vérifie les termes et l’argument, puis reformule avec tes mots. Ce retour n’est pas une note.</p></div></div>
   <p>«&nbsp;La sirène ne part que si les deux stations sont d'accord&nbsp;»&nbsp;: une machine a besoin de trois précisions.</p>
   <div class="chaine">
     <div><b>Sur quoi&nbsp;: le <span class="n">niveau</span>, des deux côtés</b>Une fausse alerte isolée ne déclenche plus rien.</div>
@@ -1946,9 +1961,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </div>
 
 <!-- ══ 6 ══ -->
-<div class="bloc savoir">
+<div class="bloc savoir" data-b9-retrieval="6" data-b9-hidden="false">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
-  <h2 id="partie-6" style="margin-top:0">6. Quels essais prouvent que la liaison tient&nbsp;?</h2>
+  <h2 id="partie-6" style="margin-top:0">6. Quels essais prouvent que la liaison tient&nbsp;?</h2><div class="b9-actions" aria-label="Rappel actif facultatif — repère 6"><strong>Cas de transfert · fictif, sans note</strong><p>Une liaison reçoit un message récent une fois. Quels deux autres essais permettent de mieux qualifier sa fiabilité ?</p><p>Réponds oralement, sur papier ou dans la zone ci-dessous. Ton texte n’est ni noté ni enregistré par ce module.</p><div contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mon explication pour le repère 6" tabindex="0"></div><button type="button" data-b9-reveal aria-expanded="false" aria-controls="b9-expected-6">Comparer mon explication</button> <button type="button" data-b9-clear>Effacer mon brouillon</button><div class="b9-expected" id="b9-expected-6" hidden><strong>Repère de comparaison :</strong> Par exemple répéter l’essai dans les mêmes conditions puis simuler une coupure. Un succès isolé ne démontre ni répétabilité ni réaction au silence.<p>Vérifie les termes et l’argument, puis reformule avec tes mots. Ce retour n’est pas une note.</p></div></div>
   <p>Avant la mise en service, tu écris six essais, chacun avec son résultat attendu&nbsp;:</p>
   <div class="chaine six">
     <div class="ok"><b>1. Le cas nominal</b>Les deux annoncent 2&nbsp;: la sirène part. Tout le monde y pense.</div>
@@ -2516,5 +2531,14 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b9-retrieval-script">
+(function(){
+ const mode=document.getElementById('b9-memory-toggle');if(!mode)return;
+ const blocks=[...document.querySelectorAll('[data-b9-retrieval]')];let active=false;
+ function setBlock(b,hidden){b.dataset.b9Hidden=String(hidden);const q=b.querySelector('[data-b9-reveal]'),e=b.querySelector('.b9-expected');q.setAttribute('aria-expanded',String(!hidden));q.textContent=hidden?'Comparer mon explication':'Masquer à nouveau';e.hidden=hidden;}
+ mode.addEventListener('click',()=>{active=!active;document.body.classList.toggle('b9-memory',active);mode.setAttribute('aria-pressed',String(active));mode.textContent=active?'Quitter le mode mémoire':'Passer en mode mémoire';blocks.forEach(b=>setBlock(b,active));});
+ blocks.forEach(b=>{b.querySelector('[data-b9-reveal]').addEventListener('click',()=>{setBlock(b,b.dataset.b9Hidden!=='true')});b.querySelector('[data-b9-clear]').addEventListener('click',()=>{b.querySelector('[contenteditable]').textContent='';setBlock(b,true);b.querySelector('[contenteditable]').focus()});});
+})();
+</script>
 </body>
 </html>
