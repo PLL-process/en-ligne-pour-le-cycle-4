@@ -1,0 +1,4 @@
+# Modernisation 4e C6.2 — arrosage automatique, Sainte-Luce
+Avant : titre et situation New York, illustration Brooklyn. Après : Martinique, jardin fictif documenté, contexte humain et agrandissement du prototype.
+Trois versions : rejet 1 circuit hydraulique cuve-pompe-cuve ; rejet 2 port de pompe ambigu ; V3 deux ports, réservoir→pompe→bac, capteur relié par câble séparé, connexions électriques non représentées. Relecture indépendante : acceptable comme illustration, non schéma de montage. Éclairage et continuité contrôlés. Aucun programme révélé.
+Vérifications : 24/24 scripts strictement identiques, attributs id/name/value/data-check/data-voix identiques ; 17 blocs JavaScript node --check réussis. Ancien PNG préservé. Image 1536×1024, SHA256 35701bb7f448c250cd056e2a3d821c8d6771c2b3c8befa2dbb32f7d02d30c613. Publication et test navigateur à réaliser. Aucun essai physique revendiqué.

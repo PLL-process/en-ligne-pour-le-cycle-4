@@ -49708,3 +49708,21 @@ Contrôles pré-intégration : inspection visuelle des dix compositions (anatomi
 ### 2026-12-29 — Thème 1 : Hangzhou, choix d'un vélo et inspection d'une flotte (4e C3.1–C3.3)
 
 Deuxième lot demandé par Pascal : dix modernisations, ordre des thèmes respecté. Dernière séquence T1 restée au visuel d'origine : remplacement de la scène Canva générique par BD documentaire originale à Hangzhou (West Lake), agents municipaux observant un vélo rouge sans dévoiler les critères de choix ni un résultat. Décor référencé (Payton Chung, 21/01/2011 CC BY 2.0 ; Hermann Luyken, 21/11/2014 CC0), éclairage physique et ombres de contact contrôlés. Ancien document conservé dans volet facultatif. Rapport local, 23 scripts exacts, 18 contrôles syntaxiques Node réussis et identifiants/contrôles historiques inchangés. Aucun film, voix, QCM, barème ni code modifié. Garde et déploiement à contrôler après soumission.
+
+
+### 2026-12-29 — Thème 2 : neuf modernisations BD documentées, Martinique
+
+Après le dernier visuel T1 Hangzhou (#1882), respecter l'ordre géographique demandé par Pascal. Deuxième lot de dix : neuf scènes T2, sources réelles de Sainte-Luce (Académie, photo extérieure 2015), de Fort-de-France (bibliothèque Schœlcher, David Stanley CC BY 2.0, 09/12/2019) et documents comparatifs distincts de New York. Développer une dimension humaine et une véritable situation-problème sans réponse révélée.
+- 3e C4.7 Internet Sainte-Luce : station documentée et adulte en attente d'alerte au domicile, aucun chemin réseau révélé.
+- 3e C4.8 Pont numérique : équipe dans le collège martiniquais, destination New York en vignette distincte, écran orienté vers les élèves après retouche ; aucune fausse capture Packet Tracer ni solution.
+- 4e C4.1 Book Train : bibliothèque Schœlcher, élèves étudient une représentation du système new-yorkais, sans prétendre qu'il est installé à Fort-de-France.
+- 4e C5.1 SOS jardin : géographie corrigée, trois bacs, état du système conformément à l'énoncé, cuve ~3/4, contrôle affiché 78 % et arrosage OK, ne dévoile pas la cause.
+- 5e C5.1 SOS lampadaire : scène nocturne après l'orage, deux lampadaires allumés et troisième en panne, aucune erreur d'heure ni cause affichée.
+- 3e C6.1 programmer alerte : même station et échange avec habitants, gyrophare éteint ; pas de programme révélé.
+- 3e C6.2 auto-test : contexte humain, capteurs, équipement et coffret, aucun diagnostic fourni.
+- 4e C6.1 ajuster programme jardin : nouvel ancrage Sainte-Luce, continuité et TP préservés.
+- 4e C6.2 arrosage : titre et récit New York → Martinique. Deux rendus refusés pour raccord hydraulique impossible/ambigu ; V3 cuve→pompe→bac, sonde distincte, connexions électriques simplifiées/non représentées, renvoi au vrai schéma du TP. Contrôle indépendant.
+
+Tous les anciens médias conservés en comparaison ou dans la synthèse, sources et rapports de chaque séquence. Recettes et scripts préservés (13 HTML, 221 blocs scripts exacts au total d'après comparaison locale à main ; comptage y compris scripts non exécutables), contrôles syntaxiques JavaScript selon rapports, contrôle de 10 nouvelles images y compris T1. Aucun film ni voix, programme, question, barème ou autre thème modifié. Titre/introduction de quelques documents associés corrigés pour cohérence géographique. Garde, Pages et navigateur à vérifier après publication.
+
+Proposition C1 de skill studio visuel scientifique premium transmise à Claude sur relais (brushes/pinceaux, masques, filtres, LUT, ombres physiques, cadrages, raccords, PBR, preuve scientifique) : troisième boucle d'harmonisation avant activation, aucun skill actif remplacé. Relecture indépendante a refusé la version hydraulique fausse et validé la catégorie contextuelle de la version corrigée ; livrable portable. 

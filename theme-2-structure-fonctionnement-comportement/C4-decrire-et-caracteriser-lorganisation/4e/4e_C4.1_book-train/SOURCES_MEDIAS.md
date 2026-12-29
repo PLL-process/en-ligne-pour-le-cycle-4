@@ -145,3 +145,11 @@ Prises dans la session Claude, sur le vrai logiciel : LibreOffice Impress 26.2.7
 | `Images/impress_poignees.png` | **Capture d'écran réelle**, sans retouche | guide Impress, capture 3 | logiciel The Document Foundation, MPL 2.0 |
 | `Images/impress_transition.png` | **Capture d'écran réelle**, sans retouche | guide Impress, capture 4 | logiciel The Document Foundation, MPL 2.0 |
 | `Images/impress_extensions.png` | **Capture d'écran réelle**, sans retouche | guide Impress, capture 5 | logiciel The Document Foundation, MPL 2.0 ; extension Grammalecte 7.5, GPL 3 |
+
+
+## 29/12/2026 — Modernisation documentaire, thème 2 : Martinique
+
+- `Images/situation_book_train_schoelcher_bd.jpg` (1536 × 1024, JPEG, 624735 octets ; SHA256 `7fab9c74d814a87c9127373b2a7dc8b7a7cdfa6e8d8a1ee055be3d94a988b861`) : illustration originale de type BD réaliste (OpenAI). Élèves et bibliothécaire fictifs en étude à Fort-de-France. Aucun transport automatisé montré sur place ; la vue du wagonnet apparaît uniquement comme dessin d’étude à l’écran, un véhicule isolé sur rail.
+- Référence du décor : **David Stanley**, [Bibliothèque Schoelcher (49812039262).jpg](https://commons.wikimedia.org/wiki/File:Biblioth%C3%A8que_Schoelcher_(49812039262).jpg), 09/12/2019, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Photographie originale 1024 × 768 téléchargée et examinée ; SHA-1 7bd0651a5169a56f028799b7c1841891d62e82d1. Façade documentée ; scène intérieure fictive.
+- Source technique : [NYPL Visitor Center](https://visitorcenter.nypl.org/) et reportage [Hyperallergic, septembre 2016](https://hyperallergic.com/at-ny-public-library-books-now-ride-the-rails-from-the-stacks-to-the-reading-room/) ; cliché du chariot consulté uniquement comme référence de forme et couleurs, pas reproduit, ni crédit de licence prétendu. Dessin simplifié et non plan d’ingénierie. Préservation intégrale de la ressource vidéo NYPL et de sa traduction.
+- Ancien Canva conservé intact, accessible dans un volet facultatif. La synthèse reprend le nouveau visuel. Le récit, données, questions, exercices, QCM, schémas scientifiques, voix, films et autres documents sont inchangés.

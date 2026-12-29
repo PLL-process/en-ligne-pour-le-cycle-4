@@ -33,3 +33,11 @@ de l'objet » ; Canva autorisé « pour des images réalistes et autres ». Règ
 | Fichier | Ce qu'il montre | Provenance | Droits | Où |
 |---|---|---|---|---|
 | `Images/doc_clip_a_refaire.svg` | La pièce à refaire, son environnement et les trois procédés de l'atelier — sans les ✔ / ✘ du tableau de choix. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_4e_C5.1.json`, lui-même LU par `documents_qcm.py` dans `Images/choix_procedes_support.svg`. | CC0, comme les images du dépôt | QCM, q22, q25, q29 |
+
+
+## 29/12/2026 — Modernisation documentaire, thème 2 : Martinique
+
+- `Images/situation_jardin_panne_sainte_luce_bd.jpg` (1536 × 1024, JPEG, 595446 octets ; SHA256 `0ab0e93517dcedd6cd6b16da1144ffb379f5ef20e11986bfa149604d655b233c`) : illustration originale de type BD réaliste (OpenAI). Trois bacs, sondes, électrovannes, cuve contenant de l’eau, pompe, panneau photovoltaïque, coffret. Plants flétris, sol sec, mesure affichée 78 %, statut ARROSAGE : OK : faits déjà annoncés dans le scénario. Aucun dysfonctionnement précis, aucune cause, aucune intervention visible.
+- Référence architecturale de contexte : [site du collège de Sainte-Luce](https://site.ac-martinique.fr/clg-sainteluce/?page_id=57), Académie de Martinique, [photographie d’archive de 2015](https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), téléchargée et inspectée ; inspiration architecturale, aucune réutilisation de la photographie institutionnelle ni prétention de licence libre. Jardin fictif, image générée clairement signalée, pas de relevé des équipements réels.
+- Continuité documentée avec le visuel précédemment validé `4e_C4.1/Images/situation_jardin_connecte_martinique.jpg` ; configuration et personnages fictifs repris, situation de panne.
+- Ancien Canva Brooklyn conservé intact, accessible en volet facultatif. La synthèse reprend le nouveau visuel. Le thème 2 est réancré en Martinique dans les titres de la séquence et du QCM ; les données, questions, réponses, corrections, scripts, voix, films, barèmes et schémas scientifiques restent inchangés.
