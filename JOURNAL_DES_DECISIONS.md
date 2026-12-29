@@ -49839,3 +49839,8 @@ Pascal demande le programme réel et modifiable plutôt que les seuls pseudobloc
 ### 2026-12-29 — Scratch 3 principal : station d’alerte cyclonique, thème 3
 
 Après le palier 1 (besoin/algorithme), le palier 2 propose réellement l’exécution du projet Scratch initial à corriger : les deux versions de la séquence utilisent le même fichier, rendu SVG issu du graphe authentique de 36 nœuds, accès dans le parcours principal, correction repliée. Palier 1 renvoi harmonisé ; Vittascience et algorigrammes conservés pour matériel/raisonnement. 39 assertions structurelles T3 ; 18 projets SB3 d’origine intacts, aucun nouveau programme ni pilotage de matériel/alerte réelle. L’audit de 139 supports aboutit à neuf ateliers pertinents en parcours principal ; Python, mBlock, Arduino, Vittascience et Draw.io restent prioritaires quand ils sont l’objet de la compétence. Aucun changement de films, voix, QCM, barèmes ou synthèses. Garde et Pages à vérifier.
+
+
+### 2026-12-29 — Finition Scratch, contrastes lampadaire et jardin (thème 2)
+
+Contrôle Chrome réel : vrai bloc Scratch apparaît désormais en premier, mais titre blanc sur panneau clair et résumé peu lisible, également titre jardin blanc sur clair. Correction CSS locale écran, uniquement dans trois blocs concernés (#lamp-scratch-representation, #jardin-scratch-principal et #jardin-scratch-validation). Contraste calculé 11,19:1 titres, 10,46:1 résumés, liens 6,97–8,10:1, boutons 9,01–12,19:1, focus 5,12–5,95:1. 127 assertions CSS/DOM ; retrait du seul ajout restitue strictement les anciens HTML. Scripts, contenus, impression, IDs, programmes, films, TP et évaluations intacts. Rapport par dossier. Vérification des styles calculés en Chrome après publication.
