@@ -144,6 +144,19 @@
 @media (pointer:coarse){input,textarea,select{font-size:16px!important}}
   /* documents-qcm : un document étroit ne s'étire pas (n°345) */
   .q-figure img[src*="/doc_"]{max-width:400px}
+
+/* B11 — source et version lecture ; contrôles au point de question */
+#b11Original{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.45rem .8rem;margin:.5rem auto;border:1px solid currentColor;border-radius:10px;font:inherit;color:var(--text,#e4eaf5);background:var(--panel2,#173666);cursor:pointer}
+#b11Original[hidden]{display:none!important}
+#b11Original:focus-visible,.b11-trace button:focus-visible,.b11-trace textarea:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:3px}
+#qFigure img.b11-lecture{max-width:min(100%,440px);width:100%;height:auto;object-fit:contain}
+.b11-trace{border:1px solid var(--hl,#61dafb);border-radius:14px;padding:1rem;margin:1rem 0;background:var(--panel,#0d2347);color:var(--text,#e4eaf5)}
+.b11-trace h4{margin:0 0 .45rem;font-size:1.04rem}
+.b11-trace textarea{display:block;width:100%;box-sizing:border-box;min-height:74px;padding:.6rem;font:inherit;color:var(--text,#e4eaf5);background:var(--panel2,#173666);border:1px solid var(--hl,#61dafb);border-radius:10px;resize:vertical;margin:.45rem 0}
+.b11-trace button{min-height:44px;padding:.4rem .8rem}
+.b11-trace .b11-compare[hidden]{display:none!important}
+.b11-trace .b11-compare{padding:.75rem;border-left:3px solid var(--hl,#61dafb);line-height:1.5;margin:.65rem 0}
+@media print{#b11Original,.b11-trace{display:none!important}}
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
 <!-- lisibilite-ecran v9 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
@@ -393,7 +406,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><button id="b11Original" type="button" aria-pressed="false" data-b11-src="Images/doc_moyens_support_lecture_b11.svg" data-b11-original="Images/doc_moyens_support.svg" hidden>Voir le document d’origine</button></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -496,13 +509,13 @@ const QUESTIONS = [
  err:"Corriger après coup, à la lime, ce qu'un trait de dessin réglait avant.",
  d:["élargir la fente donnerait du jeu à la sonde, et c'est exactement ce qu'on veut éviter","un chanfrein adoucit une arête, il ne rend pas les 3 mm de largeur au fond de la fente","allonger la fente déplace les arrondis sans les supprimer : le méplat butera plus loin",""],
  ret:"Un dégagement d'angle rend la longueur droite qu'une fraise avait prise."},
-{c:"4e_C7.7",n:"Le trait de coupe",q:"Une fente dessinée à 3,00 mm est découpée au laser. Quelle largeur obtient-on ?",
+{c:"4e_C7.7",n:"Le trait de coupe",q:"Dans le modèle de cette activité, un laser suit les deux bords d'une fente de 3,00 mm, sans compensation du trait de coupe de 0,20 mm. Quelle largeur obtient-on ?",
  o:["3,00 mm : le laser est le seul moyen parfaitement exact de l'atelier","3,20 mm : le faisceau brûle un trait de coupe de 0,2 mm de large","2,80 mm : la matière fondue reflue et referme légèrement la coupe","3,40 mm : le faisceau brûle 0,2 mm de chaque côté de la ligne tracée"],r:1,
- expl:"Le faisceau a une largeur, appelée trait de coupe ou saignée. Toute ouverture sort élargie d'autant. Ici c'est sans conséquence : la tolérance admise est de 0,3 mm.",
- ex:"Pour obtenir exactement 3,00 mm au laser, il faudrait dessiner 2,80 mm.",
+ expl:"Dans ce modèle sans compensation, le trait de coupe est centré sur chacun des deux bords : on retire 0,10 mm de matière à chaque bord de la fente, soit une ouverture élargie de 0,20 mm. Cet écart théorique reste dans la tolérance annoncée de 0,30 mm, à contrôler sur une pièce réelle.",
+ ex:"Dans ce modèle sans compensation, 2,80 mm donneraient 3,00 mm théoriques. En pratique, mesurer le trait de coupe et appliquer la compensation adaptée.",
  err:"Croire qu'une machine annoncée « précise » rend exactement la cote dessinée.",
  d:["aucun moyen n'est exact : le laser a un trait de coupe, comme la fraise a un rayon","","la matière est vaporisée, pas refoulée : l'ouverture s'élargit, elle ne se referme pas","le trait de coupe fait 0,2 mm au total, réparti de part et d'autre de la ligne"],
- ret:"Le laser brûle un trait de 0,2 mm : toute ouverture sort élargie d'autant."},
+ ret:"Sans compensation, pour deux bords centrés, l'ouverture s'élargit théoriquement de la largeur du trait de coupe ; la mesure réelle reste nécessaire."},
 {c:"4e_C7.7",n:"Aucun moyen ne rend le dessin",q:"Que faut-il retenir du fait que le laser élargit et que la fraiseuse arrondit ?",
  o:["qu'aucun moyen ne rend le dessin : chacun y met son empreinte, toujours","que ces deux machines de l'atelier auraient besoin d'un réglage plus fin","qu'il vaut mieux dessiner des formes simples que ces machines rendront","que seule l'impression 3D reproduit fidèlement le fichier qu'on lui donne"],r:0,
  expl:"Le dessin est ce qu'on a demandé ; la pièce est ce qu'on obtient. L'écart n'est pas une panne : c'est la trace de la façon dont la machine travaille.",
@@ -939,6 +952,58 @@ function montrerEcran(quel){
   $("ecranQuestion").classList.toggle("actif",quel==="q");
   $("ecranResultat").classList.toggle("actif",quel==="r");
 }
+/* B11 — document d’origine intact ; fac-similé de lecture produit à partir du même JSON.
+   L’autocorrection ci-dessous est une restitution facultative après la correction complète, sans note. */
+const b11Info={"source": "Images/doc_moyens_support.svg", "version": "Images/doc_moyens_support_lecture_b11.svg", "prompt": "Compare la découpe laser et la fraiseuse : relève leurs tolérances, puis vérifie la présence du PMMA dans les matières. Le document permet-il de décider seul lequel convient à une série ?", "feedback": "Laser : 0,2 mm ; fraiseuse : 0,05 mm ; le PMMA figure dans les deux listes. Ce n’est qu’une comparaison partielle : angle, perçage, temps et autres conditions restent à contrôler.", "extra": {"n": "Le trait de coupe", "prompt": "Même modèle sans compensation : fente dessinée à 4 mm, trait de 0,3 mm. Calcule la largeur théorique puis indique la mesure nécessaire.", "feedback": "4 + 0,3 = 4,3 mm théoriques. Il faudrait mesurer la fente obtenue sur une éprouvette réelle avant d’ajuster une compensation."}};
+let b11Q=-1,b11Ancien=false;
+const b11Traces=new Map();
+function b11Document(Q,i){
+  const bouton=$("b11Original"), img=$("qImg"), cible=Q.img&&Q.img.src===b11Info.source;
+  if(b11Q!==i){b11Q=i;b11Ancien=false;}
+  bouton.hidden=!cible;
+  img.classList.toggle("b11-lecture",!!cible&&!b11Ancien);
+  if(!cible)return;
+  img.src=b11Ancien?b11Info.source:b11Info.version;
+  bouton.textContent=b11Ancien?"Revenir à la version lecture":"Voir le document d’origine";
+  bouton.setAttribute("aria-pressed",String(b11Ancien));
+  $("qImgCap").textContent=(b11Ancien?"Document d’origine — mêmes données":"Version lecture — mêmes données, agrandissable")+(b11Info.readNote?" · "+b11Info.readNote:"");
+}
+// Hors connexion : si la version de lecture n'a pas encore été mise en cache,
+ // l'image canonique reste immédiatement utilisable, sans changer l'énoncé.
+$("qImg").addEventListener("error",()=>{
+  const i=etat.courante,Q=QUESTIONS[i], img=$("qImg");
+  if(!Q.img||Q.img.src!==b11Info.source||b11Ancien)return;
+  if(img.getAttribute("src")!==b11Info.version)return;
+  b11Ancien=true;b11Document(Q,i);
+  $("qImgCap").textContent="Document d’origine — version lecture indisponible ici";
+});
+$("b11Original").addEventListener("click",()=>{
+  const i=etat.courante,Q=QUESTIONS[i];if(!Q.img||Q.img.src!==b11Info.source)return;
+  b11Ancien=!b11Ancien;b11Document(Q,i);
+});
+function b11RelirePreuve(Q,i,bloc){
+  if(!etat.validees[i])return;
+  const normal=s=>String(s||"").replaceAll("’","'");
+  const extra=b11Info.extra&&normal(Q.n)===normal(b11Info.extra.n);
+  if(!extra&&(!Q.img||Q.img.src!==b11Info.source))return;
+  const mission=extra?b11Info.extra:b11Info;
+  const section=document.createElement("section");section.className="b11-trace";
+  section.setAttribute("aria-labelledby","b11Titre");
+  const titre=document.createElement("h4");titre.id="b11Titre";titre.textContent=extra?"Transfert : éprouve ta conclusion":"Relire une preuve du document";
+  const l=document.createElement("label");l.setAttribute("for","b11Trace");l.textContent=mission.prompt;
+  const info=document.createElement("p");info.textContent="Facultatif, sans note : écris une courte réponse, puis compare. Ton texte reste pendant cette session.";
+  const champ=document.createElement("textarea");champ.id="b11Trace";champ.rows=2;champ.maxLength=500;
+  const mem=b11Traces.get(i)||{texte:"",ouvert:false};champ.value=mem.texte;
+  const btn=document.createElement("button");btn.type="button";btn.className="btn small ghost";
+  btn.textContent="Comparer ma lecture";btn.disabled=!champ.value.trim();btn.setAttribute("aria-expanded",String(mem.ouvert));btn.setAttribute("aria-controls","b11Comparaison");
+  const aide=document.createElement("p");aide.id="b11Comparaison";aide.className="b11-compare";aide.hidden=!mem.ouvert;
+  aide.setAttribute("role","status");if(mem.ouvert)aide.textContent=mission.feedback;
+  champ.addEventListener("input",()=>{mem.texte=champ.value;mem.ouvert=false;b11Traces.set(i,mem);btn.disabled=!champ.value.trim();btn.setAttribute("aria-expanded","false");aide.textContent="";aide.hidden=true;});
+  btn.addEventListener("click",()=>{if(!champ.value.trim())return;mem.texte=champ.value;mem.ouvert=true;b11Traces.set(i,mem);aide.hidden=false;aide.textContent=mission.feedback;btn.setAttribute("aria-expanded","true");});
+  section.append(titre,l,info,champ,btn,aide);
+  bloc.insertBefore(section,$("btnRetenter"));
+}
+
 function rendreQuestion(){
   const i=etat.courante, Q=QUESTIONS[i];
   $("qComp").textContent=COMP_LABELS[Q.c]+"  ·  notion : "+Q.n;
@@ -948,8 +1013,9 @@ function rendreQuestion(){
     let s=$("qBanque"); if(!s){ s=document.createElement("span"); s.id="qBanque"; $("qTot").after(s); }
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
-  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
+  if(Q.img){ $("qFigure").hidden=false; if(Q.img.src!==b11Info.source) $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
+  b11Document(Q,i);
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
   const lettres=["A","B","C","D"];
@@ -1013,6 +1079,7 @@ function rendreCorrection(){
     <div class="bloc-detail retenir"><b>📌 À retenir :</b> ${Q.ret}</div>
     <div class="bloc-detail encoura"><b>💬</b> ${enc}</div>
     <button class="btn small" id="btnRetenter">🔁 Réessayer cette question</button>`;
+  b11RelirePreuve(Q,i,bloc);
   $("btnRetenter").addEventListener("click",()=>{
     etat.validees[i]=false; etat.reponses[i]=null; choixTemp=null; save(); rendreTout();
   });

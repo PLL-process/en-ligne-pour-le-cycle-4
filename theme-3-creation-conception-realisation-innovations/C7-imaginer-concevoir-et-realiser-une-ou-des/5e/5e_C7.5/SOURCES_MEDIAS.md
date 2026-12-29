@@ -48,3 +48,10 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 ## 29/12/2026 — Ciel bleu nuit
 
 - `Images/situation_preau_brooklyn_ciel_nuit.jpg` : retouche IA (ChatGPT), 1536 × 1024, SHA256 `737d7a4ad002ee3b7a7979c3467a1cf5b5d676785d7439f5c2fa6153431529a8`. Ciel désaturé et plus sombre, lampe ponctuelle du sac et éclairages de la rue toujours distincts ; décor et scène fictifs inchangés. Le récit précise début janvier vers 17 h 30, heure locale, cohérente avec les indications astronomiques de début de mois (voir [éphémérides de Brooklyn, janvier 2027](https://daytime.is/sunrise-sunset/Brooklyn/2027-01) et [crépuscule civil](https://sunrisealmanac.com/us/new-york/brooklyn/2027/january/)). Il s'agit d'une illustration narrative, non d'une mesure photométrique. Les quatre images antérieures sont conservées dans le volet facultatif.
+
+
+## Boucle 11 — version de lecture documentaire (29/12/2026)
+
+| Fichier | Origine et transformation | Droits | Usage |
+|---|---|---|---|
+| Images/doc_montage_preau_lecture_b11.svg | Fac-similé original produit par generer_fiches_lecture_b11.py à partir du JSON documents_qcm_5e_C7.5.json et contrôlé contre Images/doc_montage_preau.svg (source CC0 ci-dessus). Mise en page lisible, données et description identiques, aucune illustration générée ni mesure nouvelle. | CC0 | Version lecture dans qcm_5e_C7.5_eclairage-du-preau.html ; bouton pour revenir au document d’origine. |

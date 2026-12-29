@@ -246,3 +246,14 @@ CC BY 4.0). La prise est produite, à écouter ; la lecture ne démarre que sur 
 - [Académie de Martinique, Sainte-Luce, photo du 02/07/2015](https://site.ac-martinique.fr/clg-sainteluce/?page_id=57), [photo source](https://site.ac-martinique.fr/clg-sainteluce/wp-content/uploads/sites/65/2015/08/20150702_080622-1024x768.jpg), SHA256 `117744d39ac6b043c0e3c39de395b69fd12d74fe020832d752705d682acef131`.
 - Photos consultées et inspectées comme références architecturales, non reprises dans l’image comme documents réels. Continuité technique assurée d’après le visuel déjà documenté `situation_station_reseau_sainte_luce.png` (3e_C4.7) ; équipement et emplacement fictifs. L’illustration ne remplace ni schéma, ni protocole, ni photo de preuve.
 - L’original est conservé et accessible dans un volet facultatif. Aucun changement de capture authentique, film, voix, QCM (hors éventuel titre), exercices, données ou scripts.
+
+
+### 29 décembre 2026 — Documents de lecture modernisés, boucle 11
+
+Les versions initiales sont conservées. Les variantes vectorielles de lecture sont originales (CC0), redessinées à partir des informations du schéma pédagogique du dépôt ; elles ne sont ni photographies ni preuves expérimentales. Les tracés et seuils sont des cas du modèle.
+
+- `Images/algorigramme_alerte_lecture_b11.svg` : variante du document `algorigramme_alerte.svg` ; Algorigramme vectoriel redessiné sur fond clair ; couloir de retour unique séparé, questions et sorties alignées, flèches Oui/Non explicites. Légende et exemple hors-flux.
+- `Images/algorigramme_alerte_lecture_lecture_b11.svg` : variante du document `algorigramme_alerte_lecture.svg` ; Algorigramme vectoriel redessiné sur fond clair ; couloir de retour unique séparé, questions et sorties alignées, flèches Oui/Non explicites. Lecture concentrée sans légende supplémentaire.
+- `Images/ihm_acquittement_chronogramme_lecture_b11.svg` : variante du document `ihm_acquittement_chronogramme.svg` ; Chronogramme redessiné sur fond clair ; quatre pistes sur grille commune, appui impulsionnel et niveaux maintenus.
+- `Images/montage_station_grove_lecture_b11.svg` : variante du document `montage_station_grove.svg` ; Carte et sorties redessinées sur fond clair ; ports clairement rattachés au composant, rail séparé vers les quatre voyants, sécurité visible.
+- `Images/protocole_recette_anatomie_lecture_b11.svg` : variante du document `protocole_recette_anatomie.svg` ; Les six cas frontière, trois lignes de recette et exigence chronométrique dans trois blocs ; la 10e observation reste à relever.

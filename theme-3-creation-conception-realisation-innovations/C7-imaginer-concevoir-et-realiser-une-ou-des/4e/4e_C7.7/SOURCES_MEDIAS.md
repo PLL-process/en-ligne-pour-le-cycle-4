@@ -25,3 +25,10 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 |---|---|---|---|---|
 | `Images/doc_moyens_support.svg` | Ce que le support exige, puis, pour les cinq moyens de l'atelier, la tolérance, l'angle interne, le perçage et les matières acceptées. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_4e_C7.7.json`, lui-même calculé par `documents_qcm.py` depuis `moyens.py` (aucun nombre recopié). | CC0, comme les images du dépôt | QCM, q2, q5, q10, q20 |
 | `Images/doc_temps_support.svg` | Le temps de préparation et le temps par pièce de chaque moyen, et les 3 heures de machine disponibles. | Même chaîne : `moyens.py` → `documents_qcm.py` → `document_qcm.py`. | CC0 | QCM, q12, q13, q14 |
+
+
+## Boucle 11 — version de lecture documentaire (29/12/2026)
+
+| Fichier | Origine et transformation | Droits | Usage |
+|---|---|---|---|
+| Images/doc_moyens_support_lecture_b11.svg | Fac-similé original produit par generer_fiches_lecture_b11.py à partir du JSON documents_qcm_4e_C7.7.json et contrôlé contre Images/doc_moyens_support.svg (source CC0 ci-dessus). Mise en page lisible, données et description identiques, aucune illustration générée ni mesure nouvelle. | CC0 | Version lecture dans qcm_4e_C7.7_support-du-capteur.html ; bouton pour revenir au document d’origine. |

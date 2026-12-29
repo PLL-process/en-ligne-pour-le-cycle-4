@@ -28,3 +28,10 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 | `Images/doc_cas_jardin.svg` | Les trois prototypes livrés : ce qu'on observe, et les constituants montés. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_4e_C7.5.json`, lui-même LU dans la séquence par `documents_qcm.py` (l'établi : `const CAS`, `const CONST`). | CC0, comme les images du dépôt | QCM, q6, q8, q10 |
 | `Images/doc_courant_jardin.svg` | Le courant que demande chaque constituant, et ce que fournissent le câble USB et l'alimentation externe. | Même chaîne, lu dans l'établi (`const CONST`, `const BUDGET`). | CC0 | QCM, q7, q11 |
 | `Images/doc_programme_jardin.svg` | Le programme téléversé dans la carte, ligne par ligne. | Même chaîne, lu dans le bloc « programme » de l'établi. | CC0 | QCM, q9, q12, q18 |
+
+
+## Boucle 11 — version de lecture documentaire (29/12/2026)
+
+| Fichier | Origine et transformation | Droits | Usage |
+|---|---|---|---|
+| Images/doc_cas_jardin_lecture_b11.svg | Fac-similé original produit par generer_fiches_lecture_b11.py à partir du JSON documents_qcm_4e_C7.5.json et contrôlé contre Images/doc_cas_jardin.svg (source CC0 ci-dessus). Mise en page lisible, données et description identiques, aucune illustration générée ni mesure nouvelle. | CC0 | Version lecture dans qcm_4e_C7.5_jardin-incomplet.html ; bouton pour revenir au document d’origine. |

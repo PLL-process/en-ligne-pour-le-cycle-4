@@ -84,3 +84,11 @@ séquence (la situation, le planning de l'activité 1a) : aucun nombre n'est rec
 |---|---|---|---|---|
 | `Images/doc_releve_hall.svg` | Les quatre faits relevés par M. Alvarez dans le hall : les élèves, les casiers, les sacs, le hall. | SVG original, engendré par script | CC0 | QCM, question 2 |
 | `Images/doc_planning_equipe.svg` | Le planning de l'équipe : quatre tâches, leur durée, leurs minutes de début et de fin. | SVG original, engendré par script | CC0 | QCM, question 7 |
+
+
+## Boucle 11 — version de lecture documentaire (29/12/2026)
+
+| Fichier | Origine et transformation | Droits | Usage |
+|---|---|---|---|
+| Images/doc_planning_equipe_lecture_b11.svg | Fac-similé original produit par generer_fiches_lecture_b11.py à partir du JSON documents_qcm_5e_C7.1.json et contrôlé contre Images/doc_planning_equipe.svg (source CC0 ci-dessus). Mise en page lisible, données et description identiques, aucune illustration générée ni mesure nouvelle. | CC0 | Version lecture dans qcm_5e_C7_mini-projet.html ; bouton pour revenir au document d’origine. |
+Le JSON actuel fait foi : le planning comprend six tâches A–F suivies du jalon G ; les durées sont en séances, et non en minutes.

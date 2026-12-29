@@ -37,3 +37,10 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 - `Images/situation_carton_etudes_brooklyn.webp` : illustration originale de style BD contemporaine réaliste générée par IA pour le dépôt ; scène fictive explicitement indiquée, licence CC BY-SA 4.0.
 - Photographie de contexte consultée, téléchargée et examinée : ajay_suresh, « NYC Public Schools - Adams Street Campus », 23 avril 2026, https://commons.wikimedia.org/wiki/File:NYC_Public_Schools_-_Adams_Street_Campus_(55268460558).jpg, https://creativecommons.org/licenses/by/4.0/ (6646 × 4431, originale ; utilisée uniquement comme inspiration). Pas de photographie source republiée, ni de personnes réelles identifiables, ni de bâtiment réel présenté comme site effectif. Références techniques Seeed Studio Base Shield V2 https://wiki.seeedstudio.com/Base_Shield_V2/ et buzzer Grove https://files.seeedstudio.com/wiki/Base_Shield_V2/img/Buzzer.png téléchargées et inspectées. Aucun montage ni corrigé, pas de matériel contractuel. Les documents techniques du catalogue et les modèles sont conservés sans changement.
 - L’ancien visuel `Images/situation_carton_documentee.png` reste intact et accessible dans un accordéon de comparaison.
+
+
+## Boucle 11 — version de lecture documentaire (29/12/2026)
+
+| Fichier | Origine et transformation | Droits | Usage |
+|---|---|---|---|
+| Images/doc_catalogue_station_lecture_b11.svg | Fac-similé original produit par generer_fiches_lecture_b11.py à partir du JSON documents_qcm_3e_C7.5.json et contrôlé contre Images/doc_catalogue_station.svg (source CC0 ci-dessus). Mise en page lisible, données et description identiques, aucune illustration générée ni mesure nouvelle. | CC0 | Version lecture dans qcm_3e_C7.5_station-a-equiper.html ; bouton pour revenir au document d’origine. |

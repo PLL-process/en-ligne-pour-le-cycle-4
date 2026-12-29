@@ -108,3 +108,12 @@ Blender d'avant et ses deux images (`.png`) ont quitté le site ; ils restent da
 | Fichier | Ce que c'est | Provenance | Licence |
 |---|---|---|---|
 | `Images/mbot_3d_modele.js` (le modèle, 2,6 Mo, chargé au clic seulement) ; `Images/mbot_3d_affiche.webp` · `mbot_3d_affiche_etroite.webp` (l'image fixe, large et étroite) | Robot à deux roues motrices : capteur à ultrasons, boîtier à écran, carte et batterie, moteurs, tous reliés par leurs fils. Notre dessin : ni la carrosserie du produit, ni son logo. Batterie « 3,7 V, 2 500 mAh » : fiche du fabricant, <https://support.makeblock.com/hc/en-us/articles/12739821665687>, lue le 24/12/2026 | Création originale de ce dépôt : pièces dessinées en code (`_outils/objet3d/objets/mbot/objet.js`), d'après le film `_outils/film_3d/films/mbot/` ; sans marque ni logo ; lumière calculée d'avance (`_outils/objet3d/realiste/`) ; vue three.js 0.187.0 (licence MIT, `_ressources-communes/objet3d/`) | CC0, comme les images du dépôt |
+
+
+### 29 décembre 2026 — Documents de lecture modernisés, boucle 11
+
+Les versions initiales sont conservées. Les variantes vectorielles de lecture sont originales (CC0), redessinées à partir des informations du schéma pédagogique du dépôt ; elles ne sont ni photographies ni preuves expérimentales. Les tracés et seuils sont des cas du modèle.
+
+- `Images/memoire_boites_etiquetees_lecture_b11.svg` : variante du document `memoire_boites_etiquetees.svg` ; Chronologie ligne 2 / ligne 3, programme monospace et état du panneau séparés.
+- `Images/types_python_familles_lecture_b11.svg` : variante du document `types_python_familles.svg` ; Quatre familles en grille 2×2 et comparaison de deux expressions dans une matrice lisible.
+- `Images/ventilation_station_algo_lecture_b11.svg` : variante du document `ventilation_station_algo.svg` ; Algorithme, fonction et jeu d’essais déroulés, cas limite à 100 explicitement non validé sans cahier des charges.

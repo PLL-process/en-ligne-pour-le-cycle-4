@@ -52,3 +52,10 @@ au moins à moitié sur la couche du dessous (56 % à 45°, 0 % à 70°).
 - Source géographique : ajay_suresh, [NYC Public Schools - Adams Street Campus](https://commons.wikimedia.org/wiki/File:NYC_Public_Schools_-_Adams_Street_Campus_(55268460558).jpg), 23 avril 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Photographie originale de 6 646 × 4 431 téléchargée et examinée, inspiration architecturale seulement ; aucune photo source republiée, ni partenariat réel prétendu. SHA256 1a3d31a2c4a0e667a746148b803899fe6346409ab567de9447bf913882418b0a.
 - L'illustration nouvelle est une scène originale de contexte sous CC BY-SA 4.0, les ressources historiques du dépôt restent sous leur licence d'origine. Les personnages fictifs et l'atelier assurent la continuité avec C7.3/C7.5.
 - `Images/situation_impression_ratee_prototype_tp.png`, PNG SHA256 1b3fef0177a01cfc98511d9573751d7ea653dbb5b1f528d17fdba9ffb5251b81, demeure affiché à l'identique (document d'observation), sans retouche, ni recadrage, ni occultation, et sous sa légende d'origine. Même géométrie de TP et mêmes défauts, aucune addition d'indice. Voir RAPPORT_CONTINUITE_PROTOTYPE_2026-12-28.md.
+
+
+## Boucle 11 — version de lecture documentaire (29/12/2026)
+
+| Fichier | Origine et transformation | Droits | Usage |
+|---|---|---|---|
+| Images/doc_dessin_boitier_lecture_b11.svg | Fac-similé original produit par generer_fiches_lecture_b11.py à partir du JSON documents_qcm_3e_C7.7.json et contrôlé contre Images/doc_dessin_boitier.svg (source CC0 ci-dessus). Mise en page lisible, données et description identiques, aucune illustration générée ni mesure nouvelle. | CC0 | Version lecture dans qcm_3e_C7.7_produire-le-boitier.html ; bouton pour revenir au document d’origine. |

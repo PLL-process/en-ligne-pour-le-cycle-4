@@ -30,3 +30,10 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 - Nouvelle création IA : `Images/situation_huit_emplacements_documentee.png`, 1536 × 1024, SHA256 `1093ce7ab2e856bdb26575858e566c6f8b667567979efcc73c34ecf840d36670`. Huit emplacements entiers (2 × 4), pas de bacs construits ni de matériau proposé ; personnages fictifs et terre humide, sans état mesuré.
 - Référence photographique effectivement consultée de nouveau : [CastIronSeasoner, Sunshine Community Garden, Bushwick, juin 2026](https://commons.wikimedia.org/wiki/File:Sunshine_Community_Garden,_Bushwick,_Brooklyn,_June_2026.jpg), CC BY 4.0, utilisée comme inspiration, non republiée ; école et aménagement fictifs. 
 - PNG Canva original conservé à l’octet, SHA256 `9b25fbd8e8996227c61cf3e7421ad582397bbc00d97050c70384d2b82b882b89`. Mandat Pascal : carte blanche images du 27/12 à 20h40.
+
+
+## Boucle 11 — version de lecture documentaire (29/12/2026)
+
+| Fichier | Origine et transformation | Droits | Usage |
+|---|---|---|---|
+| Images/doc_criteres_bac_lecture_b11.svg | Fac-similé original produit par generer_fiches_lecture_b11.py à partir du JSON documents_qcm_4e_C7.3.json et contrôlé contre Images/doc_criteres_bac.svg (source CC0 ci-dessus). Mise en page lisible, données et description identiques, aucune illustration générée ni mesure nouvelle. | CC0 | Version lecture dans qcm_4e_C7.3_bac-du-jardin.html ; bouton pour revenir au document d’origine. |

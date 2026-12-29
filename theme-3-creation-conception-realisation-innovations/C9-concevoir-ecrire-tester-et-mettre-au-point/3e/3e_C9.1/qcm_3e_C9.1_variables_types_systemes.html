@@ -438,7 +438,7 @@
 const QUESTIONS = [
 /* ═══ VAR ═══ */
 {c:"VAR",n:"La boîte étiquetée",q:"En programmation, une variable est le mieux décrite comme :",
- img:{src:"Images/memoire_boites_etiquetees.svg",alt:"La mémoire représentée comme une armoire de boîtes étiquetées : chaque boîte a un nom et un contenu"},
+ img:{src:"Images/memoire_boites_etiquetees_lecture_b11.svg",alt:"Deux instantanés de la mémoire, après la ligne 2 puis après la ligne 3, avec la même étiquette et la valeur de chaque variable."},
  o:["une boîte étiquetée : un nom, une valeur","un nombre qui change tout seul au hasard","une ligne de programme qui se répète","un mot réservé du langage Python"],r:0,
  expl:"La variable, c'est l'association d'une étiquette (son nom) et d'un contenu (sa valeur) rangés dans la mémoire. Le programme lit et remplace ce contenu.",
  ex:"Dans l'atelier, la boîte « minutes » contient 4, puis 3 : même étiquette, contenu remplacé.",
@@ -496,7 +496,7 @@ const QUESTIONS = [
  ret:"La table de suivi est le multimètre du programmeur."},
 /* ═══ TYP ═══ */
 {c:"TYP",n:"Les quatre familles",q:"Associe la bonne famille : <code>3.5</code> est un…",
- img:{src:"Images/types_python_familles.svg",alt:"Les quatre types Python : int, float, str, bool, avec leurs exemples"},
+ img:{src:"Images/types_python_familles_lecture_b11.svg",alt:"Les quatre types Python : int, float, str, bool, avec leurs exemples"},
  o:["str : un texte entre guillemets","int : un nombre entier, sans virgule","float : un nombre à virgule, écrite avec un point","bool : une valeur vraie ou fausse"],r:2,
  expl:"3.5 porte une partie décimale : c'est un float. En Python, la décimale s'écrit avec un POINT — jamais une virgule.",
  ex:"1.8 dans la conversion Fahrenheit→Celsius ; 2.90 le prix du trajet de métro.",
@@ -505,7 +505,7 @@ const QUESTIONS = [
  ret:"int entier · float à virgule-point · str entre guillemets · bool True/False."},
 {c:"TYP",n:"Le piège des guillemets",q:"Que vaut <code>\"3\" + \"4\"</code> ?",
  o:["7 : les chiffres s'additionnent quand même","\"34\" : deux TEXTES se collent bout à bout","une erreur : le + refuse de travailler sur du texte","\"7\" : l'addition est faite, puis rendue en texte"],r:1,
- expl:"Entre guillemets, « 3 » et « 4 » sont des TEXTES. Le + entre deux str COLLE : « 3 » puis « 4 » → « 34 ». C'est la concaténation.",
+ expl:"Entre guillemets, « 3 » et « 4 » sont des TEXTES. Le + entre deux str COLLE : « 3 » puis « 4 » → « 34 ». C'est la concaténation. Contre-épreuve dans l’éditeur : avec a = \"8\" et b = \"2\", a + b donne \"82\" ; int(a) + int(b) donne 10. Prédis, puis inspecte type(a) avant de changer le calcul.",
  ex:"Le panneau de 96 St affichait « 41 min » : le stagiaire avait collé \"4\" + \"1\".",
  
  d:["Les chiffres ENTRE GUILLEMETS ne sont plus des nombres.","","Le + est parfaitement légal entre textes — il change juste de métier.","Python ne calcule pas « en texte » : il colle, ou il calcule."],
@@ -604,7 +604,7 @@ const QUESTIONS = [
  ret:"init à 0 + « c = c + 1 » = compteur. Apprendre à reconnaître les MOTIFS."},
 /* ═══ MAP ═══ */
 {c:"MAP",n:"Pourquoi une fonction",q:"Quel est l'intérêt PRINCIPAL d'écrire <code>def vitesse_ventilation(air, train_arrive):</code> plutôt que du code en vrac ?",
- img:{src:"Images/ventilation_station_algo.svg",alt:"De l'algorithme au programme structuré avec une fonction, puis au banc de tests"},
+ img:{src:"Images/ventilation_station_algo_lecture_b11.svg",alt:"De l'algorithme au programme structuré avec une fonction, puis au banc de tests"},
  o:["les fonctions s'exécutent plus vite que le code en vrac","le programme est plus court à écrire la première fois","Python exige au moins une fonction par fichier","elle se rejoue avec d'autres valeurs, et se teste à part"],r:3,
  expl:"Une fonction est une machine : elle REÇOIT des variables (paramètres), RENVOIE un résultat (return) — appelable mille fois, testable au banc indépendamment du reste du système.",
  ex:"vitesse_ventilation(150, False), (60, True), (40, False), (100, False) : quatre appels, quatre tests.",
@@ -627,7 +627,7 @@ const QUESTIONS = [
 {c:"MAP",n:"Le cas limite",q:"Le besoin dit « à partir de 100, ventiler à fond ». Avec cette fonction, que renvoie le test T4 ?",
  img:{src:"Images/doc_banc_ventilation.svg",alt:"La fonction vitesse_ventilation : si air > 100, elle renvoie 3 ; sinon, si un train arrive, elle renvoie 2 ; sinon, elle renvoie 1. Le banc de quatre tests, écrit avant d'exécuter : T1, heure de pointe polluée : air 150, train_arrive False, attendu 3. T2, un train approche : air 60, train_arrive True, attendu 2. T3, nuit calme : air 40, train_arrive False, attendu 1. T4, le cas limite : air 100, train_arrive False, attendu ?. Le banc ne dit pas ce que la fonction renvoie."},
  o:["3 : air vaut 100, c'est pollué","1 : à 100 pile, air > 100 est faux","2 : la deuxième branche prend le relais","une erreur : 100 n'est ni plus ni moins"],r:1,
- expl:"À 100 pile, air > 100 est faux, et aucun train n'arrive : la fonction tombe dans le « sinon » et renvoie 1. Le besoin attendait 3 : « à partir de 100 » inclut 100, la condition juste est air >= 100.",
+ expl:"À 100 pile, air > 100 est faux, et aucun train n'arrive : la fonction tombe dans le « sinon » et renvoie 1. Le besoin attendait 3 : « à partir de 100 » inclut 100, la condition juste est air >= 100. Ajoute deux voisins au banc : 99 (sans train) renvoie 1 et 101 renvoie 3 si la règle est >= 100. Le résultat à 100 seulement distingue > de >= ; les voisins permettent de contrôler que la correction n’a pas changé la branche ordinaire.",
  ex:"Le test T4 (air = 100) renvoie 1 au lieu de 3 : bug prouvé, corrigé, retesté.",
  d:["C'est ce que le besoin attend ; la fonction, elle, teste air > 100 : relis sa première ligne avec air = 100.","","La deuxième branche demande un train qui arrive : relis train_arrive dans la ligne T4.","Python compare sans erreur : 100 > 100 est simplement faux. Relis la dernière ligne de la fonction."],
  ret:"> ou >= : c'est le CAHIER DES CHARGES qui tranche, et un test frontière qui vérifie."},

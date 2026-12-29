@@ -83,3 +83,10 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 ### Retouche du 27/12/2026, 17 h 15
 
 `Images/situation_salle_chaude_inconfort.png` : version validée par Pascal, illustration IA retouchée sur la base de la V1 et des mêmes références documentaires (crédits ci-dessus). Quatre élèves fictifs qui s'éventent, essuient leur front ou appuient leur tête ; aucun capteur, température, ni solution. Robot décoratif retiré pour recentrer l'attention. PNG 1536 × 1024, SHA256 `259be45faa3faa2cf448102924013f01931aed24675ec735887f806d06aee4c9`. Les deux images précédentes sont conservées.
+
+
+## Boucle 11 — version de lecture documentaire (29/12/2026)
+
+| Fichier | Origine et transformation | Droits | Usage |
+|---|---|---|---|
+| Images/doc_protocole_seuil_lecture_b11.svg | Fac-similé original produit par generer_fiches_lecture_b11.py à partir du JSON documents_qcm_3e_C7.1.json et contrôlé contre Images/doc_protocole_seuil.svg (source CC0 ci-dessus). Mise en page lisible, données et description identiques, aucune illustration générée ni mesure nouvelle. | CC0 | Version lecture dans qcm_3e_C7_capteur-confort-ny.html ; bouton pour revenir au document d’origine. |

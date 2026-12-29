@@ -67,3 +67,11 @@ Les captures de l'Explorateur de fichiers (`geste_vitta_4b`, `4c`, `4e`) sont **
 - Le visuel documentaire remplace la gare comme image principale dans la situation déclenchante : le système réel est enfin visible. L’ancienne photographie de gare de Kidfly182, mutualisée avec 3e, reste intacte et accessible dans le volet facultatif. Aucun fichier 3e modifié.
 - Le compteur, la barrière, les nombres 87/24 et le dysfonctionnement relèvent uniquement du scénario d’apprentissage. Clarification dans la situation déclenchante ; la synthèse continue à employer l’illustration Canva du modèle fictif, identifiée comme telle. Aucun compteur réel, problème de sécurité du manège, ni résultat d'exercice attribué à cette photographie.
 - Tous les dessins et exercices existants, scripts, questions, réponses, barèmes, films et voix sont conservés sans modification. Pas de nouvelle image générée qui risquerait de confondre illustration et document d'observation.
+
+
+### 29 décembre 2026 — Documents de lecture modernisés, boucle 11
+
+Les versions initiales sont conservées. Les variantes vectorielles de lecture sont originales (CC0), redessinées à partir des informations du schéma pédagogique du dépôt ; elles ne sont ni photographies ni preuves expérimentales. Les tracés et seuils sont des cas du modèle.
+
+- `Images/compteur_cyclone_boites_lecture_b11.svg` : variante du document `compteur_cyclone_boites.svg` ; Deux instantanés montrent le remplacement de 24 par 21 et l’invariance de montes.
+- `Images/barriere_cyclone_condition_lecture_b11.svg` : variante du document `barriere_cyclone_condition.svg` ; Chaînes redessinées avec ordre descendant explicite, étiquettes d’énergie lisibles et tableau de trois cas à part.

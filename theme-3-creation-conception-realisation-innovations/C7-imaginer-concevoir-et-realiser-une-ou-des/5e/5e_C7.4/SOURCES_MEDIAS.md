@@ -32,3 +32,10 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 - `Images/situation_indicateur_usb_brooklyn_bd.jpg` (1536 × 1024, JPEG, 479622 octets ; SHA256 `3ac2f9fc481efb1155af6d371202bbcdc3dd86e0d924321fbfc6f7a18f9a4dba`) : illustration originale de type BD réaliste (OpenAI). Dans collège fictif de Brooklyn, deux élèves et le même boîtier à un seul voyant ; atelier (USB continu vers ordinateur allumé, voyant vert) puis hall sans ordinateur (voyant éteint). Aucune alternative énergétique révélée ni schéma de câblage, le capteur interne n’est pas montré, tension du scénario inchangée.
 - Référence architecturale de contexte : **Yitz711**, [Seth Low I.S. 96.jpg](https://commons.wikimedia.org/wiki/File:Seth_Low_I.S._96.jpg), 30/07/2025, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), photographie 3072 × 4096 téléchargée et inspectée. Inspiration du contexte scolaire régional seulement, aucun relevé d’intérieur. Hall et protagonistes fictifs repris du visuel approuvé `5e_C7.1/Images/situation_casiers_hall_premium.png`, matériel inspiré de la version USB validée du 28/12/2026.
 - Ancien visuel martiniquais validé conservé intact dans un volet facultatif. Ancien Canva de synthèse également préservé sous son chemin original. Synthèse harmonisée. Hypothèses énergétiques historiques de Martinique (5,3 h équivalent plein soleil, 30 % pertes) conservées sans les attribuer à Brooklyn ; billet de sortie présenté en transfert martiniquais. Les questions, réponses, barèmes, QCM, chiffres, scripts, voix, films et ressources techniques n’ont pas changé.
+
+
+## Boucle 11 — version de lecture documentaire (29/12/2026)
+
+| Fichier | Origine et transformation | Droits | Usage |
+|---|---|---|---|
+| Images/doc_conso_hall_lecture_b11.svg | Fac-similé original produit par generer_fiches_lecture_b11.py à partir du JSON documents_qcm_5e_C7.4.json et contrôlé contre Images/doc_conso_hall.svg (source CC0 ci-dessus). Mise en page lisible, données et description identiques, aucune illustration générée ni mesure nouvelle. | CC0 | Version lecture dans qcm_5e_C7.4_indicateur-du-hall.html ; bouton pour revenir au document d’origine. |
