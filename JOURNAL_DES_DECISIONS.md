@@ -49670,3 +49670,11 @@ passage : `tests_3e_C8.2_sequence.mjs` (49/50, déjà sur `main`) cherchait enco
 
 - Pascal signale à 07 h 45 le ciel trop clair. Après #1877 publiée et vérifiée, retouche du ciel vers le bleu nuit plutôt que bleu vif ; lampadaires et lampe du sac conservés. Situation à Brooklyn début janvier vers 17 h 30 heure locale, après les cours, cohérente avec le crépuscule saisonnier. Illustration fictive, pas de mesure d’éclairement.
 - Quatre versions antérieures conservées au volet facultatif ; quatre substitutions réversibles, 22 scripts et 218 IDs identiques, aucun exercice, réponse, programme, TP, QCM, voix, film ni autre séquence modifié. Sources et rapport, garde puis Pages à vérifier.
+
+
+### 29/12/2026 : Sentinelle — cohérence du jardin de Brooklyn (4e, thème 3)
+
+- Quatre séquences C7.3, C7.5, C7.7 et C9.1 : action explicitement dans des collèges fictifs de Brooklyn, distincte du jardin de Sainte-Luce du thème 2. Illustrations déjà documentées, validées et conservées sans retouche ; aucune modification des voix ou films.
+- Précisions scientifiques : C9.1 abandon du chiffre fixe de 50 % d'évaporation ; C7.3 contact répété avec l'eau, contrainte marine de 900 m explicitement posée pour le scénario, et explication du QCM alignée ; C7.5 seuil 35 % pédagogique, étalonnage réel ; C7.7 méplat du modèle de 20 mm, pas longueur du module Grove réel. Sources universitaires et constructeur dans le rapport.
+- 102/103 blocs scripts intacts dans les quatre séquences ; seul bloc C7.3 adapté pour le libellé de la grille et sa migration locale ciblée. 87 scripts JS analysés sans erreur de syntaxe, six assertions de migration réussies, Chrome avant 4/4. Garde puis Pages et migration réelle dans Chrome à vérifier ; aucun test matériel revendiqué.
+
