@@ -49703,3 +49703,8 @@ Demande Pascal : traiter dix modernisations sans arrêt, style BD originale ultr
 - 3e C3.1 Shenzhen : local serveurs fictif, 41 °C lisible, élèves côté couloir ; aucune manipulation électrique ni solution dévoilée.
 
 Contrôles pré-intégration : inspection visuelle des dix compositions (anatomie, lumière, géographie, cohérence du matériel, absence d’indice-réponse), comparaison des scripts/identifiants/contrôles et vérifications syntaxiques JavaScript selon les rapports locaux ; conservation des anciens médias. Vérification du déploiement et du navigateur à réaliser après la fusion ; ne pas assimiler ces tests locaux aux résultats de la CI ni à un essai en classe.
+
+
+### 2026-12-29 — Thème 1 : Hangzhou, choix d'un vélo et inspection d'une flotte (4e C3.1–C3.3)
+
+Deuxième lot demandé par Pascal : dix modernisations, ordre des thèmes respecté. Dernière séquence T1 restée au visuel d'origine : remplacement de la scène Canva générique par BD documentaire originale à Hangzhou (West Lake), agents municipaux observant un vélo rouge sans dévoiler les critères de choix ni un résultat. Décor référencé (Payton Chung, 21/01/2011 CC BY 2.0 ; Hermann Luyken, 21/11/2014 CC0), éclairage physique et ombres de contact contrôlés. Ancien document conservé dans volet facultatif. Rapport local, 23 scripts exacts, 18 contrôles syntaxiques Node réussis et identifiants/contrôles historiques inchangés. Aucun film, voix, QCM, barème ni code modifié. Garde et déploiement à contrôler après soumission.
