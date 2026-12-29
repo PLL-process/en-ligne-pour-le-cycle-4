@@ -36,3 +36,7 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 - `Images/situation_preau_brooklyn.jpg` : illustration originale IA (ChatGPT), 1536 × 1024, SHA256 `89a05160dcd1940b752a9a7b4dd69c6f3a6e232b9440f7a39074ba0204a81ef0`. Trois élèves fictifs attendent vers 17 h en janvier sous un abri scolaire non éclairé ; rue éclairée, manteaux, branches hivernales. Le prototype et ses connexions ne sont pas représentés et les réponses ne sont pas dévoilées.
 - Référence architecturale de contexte réellement consultée : [Adams Street Campus, Brooklyn](https://commons.wikimedia.org/wiki/File:NYC_Public_Schools_-_Adams_Street_Campus_(55268460558).jpg), Ajay Suresh, 23/04/2026, CC BY 4.0. Photo source non republiée, scène et préau inventés ; pas de prétention à reproduire le préau réel.
 - Ancien visuel tropical validé (27/12) inchangé et affichable dans le volet facultatif. Aucun changement de programme, matériel, simulateur, QCM, synthèse, film ou voix.
+
+## 29/12/2026 — Retouche de pénombre demandée par Pascal
+
+- `Images/situation_preau_brooklyn_penombre.jpg` : retouche IA de l’illustration de Brooklyn, 1536 × 1024, SHA256 `2c30eee99cc335d1c4bae404ced94e4344c3d91a62bc699fbe7db8c96595c977`. Même décor fictif documenté, personnages, saison et situation ; ombres du préau renforcées, éclairage extérieur visible, aucun luminaire intérieur ajouté. Ce n’est ni une photo ni une mesure en lux. Les versions antérieures sont conservées sans modification et restent accessibles dans le volet facultatif.

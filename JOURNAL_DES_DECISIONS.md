@@ -49655,3 +49655,8 @@ passage : `tests_3e_C8.2_sequence.mjs` (49/50, déjà sur `main`) cherchait enco
 
 - Audit d’ancrage : ancien contexte tropical, incompatible avec le thème 3 (action à New York). Situation désormais dans un collège fictif de Brooklyn en janvier vers 17 h ; rue éclairée, abri dans la pénombre, manteaux d’hiver, architecture documentée par Ajay Suresh (Adams Street Campus, 23/04/2026, CC BY 4.0). Scène fictive, illustration IA, ancienne image conservée dans un volet facultatif.
 - Le besoin d’éclairage demeure, sans montrer la solution ni changer le matériel. 22 scripts et IDs identiques, deux substitutions réversibles. Aucun exercice, programme, donnée, QCM, synthèse, voix, film ou fichier commun modifié. Sources et rapport localisés ; garde et Pages à vérifier.
+
+### 29/12/2026 : Sentinelle — retouche de pénombre du préau (5e C7.5)
+
+- Pascal demande à 07 h 29 davantage d’obscurité sous le kiosque/preau. Après #1875 publié et vérifié, retouche locale des ombres du préau de Brooklyn, rue et arrêt éclairés, silhouettes et visages lisibles. L’illustration n’est pas une mesure photométrique. Les deux versions antérieures restent disponibles sous leurs noms intacts dans le volet facultatif. Aucun changement de récit, programme, TP, QCM, voix, films ni compétences.
+- Trois substitutions exactement réversibles, 22 scripts et 218 IDs identiques ; provenance et rapport complétés. Garde puis Pages à vérifier.
