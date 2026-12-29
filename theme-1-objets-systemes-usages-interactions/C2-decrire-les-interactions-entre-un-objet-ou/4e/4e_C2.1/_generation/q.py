@@ -197,19 +197,18 @@ q("C2.1", "Lire le graphique", "Sur la borne de Hangzhou, l'étape la plus longu
   "La plus longue est « choisir » — et ce n'est pas celle dont on se plaint le plus.",
   img=IMG_DUREES)
 
-q("C2.1", "La queue de la moyenne", "L'étape « déverrouiller » monte à 83 s au maximum pour 29 s de moyenne. Quelle explication les données rendent-elles la plus probable ?",
+q("C2.1", "La queue de la moyenne", "L'étape « déverrouiller » monte à 83 s au maximum pour 29 s de moyenne. Quel autre résultat de ce scénario peut orienter un essai ?",
   ["9 retraits sur 30 ont demandé une reprise",
    "la moyenne de cette étape a été mal calculée",
    "tous les usagers sont lents à cette étape",
    "le chronomètre a été mal utilisé à cette étape"],
-  "Quand une minorité de cas échoue et recommence, la moyenne bouge peu et le maximum explose. "
-  "C'est l'indice d'un problème de fiabilité, à vérifier par des essais.",
+  "<b>Observation.</b> 9 retraits sur 30 ont demandé une reprise, et ces essais sont plus longs dans le dossier simulé.<br><b>À vérifier.</b> Cela oriente un test de fiabilité ; la coïncidence ne démontre pas à elle seule une cause technique.",
   "Vingt-et-un essais sans reprise : 19 s en moyenne. Neuf essais avec reprise : 53 s en moyenne.",
   "Croire qu'une moyenne basse signifie qu'il n'y a pas de problème.",
   ["",
    "La moyenne est exacte : c'est justement parce qu'elle est correctement calculée qu'elle masque les cas extrêmes — c'est sa nature, pas une erreur.",
-   "La lenteur des usagers ne créerait pas cet écart : elle décalerait toute la série, et pas seulement neuf relevés sur trente.",
-   "Une erreur de chronométrage se répartirait au hasard sur les cinq étapes, alors que l'écart se concentre sur une seule et coïncide avec la colonne des reprises."],
+   "Un maximum élevé ne signifie pas que tous les usagers sont lents ; examine la répartition des essais.",
+   "Une erreur de chronométrage est une hypothèse possible, mais aucune preuve de celle-ci n’est fournie dans ce dossier."],
   "Une moyenne cache sa queue.")
 
 q("C2.1", "Ressenti contre mesure", "Le graphique des durées, comparé aux verbatims…",
@@ -367,12 +366,11 @@ q("C2.2", "La qualité informe", "« Pendant une attente, la borne doit afficher
   img=IMG_FAMILLES_Q)
 
 q("C2.2", "L'ergonomie", "« Le retrait doit pouvoir se faire d'une seule main » relève de l'ergonomie et répond à…",
-  ["Deng, qui a une main prise par son enfant",
+  ["Deng, qui indique avoir une main prise",
    "Ma, le livreur, qui veut aller vite",
    "Guo, le touriste, qui ne lit pas les pictogrammes",
    "personne : c'est une idée de concepteur"],
-  "Une exigence d'ergonomie part d'un corps réel dans une situation réelle — pas d'un usager moyen "
-  "qui aurait toujours deux mains libres.",
+  "<b>Le verbatim V11.</b> Deng indique avoir une main prise ; il ne précise pas pourquoi.<br><b>Exigence à tester.</b> Réaliser le retrait d’une seule main, dans les conditions définies par le protocole.",
   "« J'ai une main prise. Tout demande deux mains. » (V11)",
   "Concevoir pour un usager idéal, disponible et sans contrainte.",
   ["",
@@ -402,14 +400,13 @@ q("C2.2", "Formes et fonctions", "« L'écran doit rester lisible sous la pluie 
    "les incidences environnementales",
    "la fiabilité du mécanisme d'ancrage",
    "la sécurité de l'usager au retrait"],
-  "Cette famille demande si la forme donnée à l'objet sert réellement sa fonction — ici, un écran "
-  "sert à être lu, y compris quand il pleut.",
+  "<b>Formes et fonctions.</b> L’écran doit rester lisible, ce qui concerne le service rendu par sa forme.<br><b>Autre domaine possible.</b> Ne pas devoir se pencher touche aussi l’ergonomie. Une exigence peut concerner plusieurs familles.",
   "Un écran plat et bas remplit sa fonction par beau temps seulement.",
   "Juger une forme sans se demander à quoi elle sert.",
   ["",
-   "Ni la matière ni l'énergie ne sont en cause : incliner un écran ou l'abriter ne change pas sa consommation.",
-   "L'écran fonctionne parfaitement sous la pluie : il est illisible, ce qui est un problème de forme et non de panne.",
-   "Un écran illisible est gênant, mais il ne met personne en danger ; la sécurité concerne le risque physique."],
+   "Le critère demandé concerne la lisibilité et la posture ; il ne mesure pas directement la consommation ou la matière.",
+   "Le dossier ne dit pas si l’écran fonctionne parfaitement sous la pluie ; le problème posé concerne sa lisibilité, non le mécanisme d’ancrage.",
+   "Ici le critère est la lisibilité ; aucun résultat de test ne permet de conclure à l’absence de risque."],
   "La forme doit servir la fonction, y compris quand il pleut.",
   img=IMG_FAMILLES_Q)
 
@@ -473,13 +470,12 @@ q("C2.2", "Une exigence sans plainte", "Peut-on écrire une exigence qu'aucun us
    "Inventer un besoin serait écrire une exigence sans raison ; ici la raison existe, elle est simplement portée par d'autres que l'usager immédiat."],
   "Les usagers ne réclament pas ce qui ne les gêne pas.")
 
-q("C2.2", "La plus grosse donnée", "L'étape « choisir » est la plus longue de toutes, et pourtant elle n'appelle aucune exigence urgente. Pourquoi ?",
+q("C2.2", "La plus grosse donnée", "Dans ce scénario, pourquoi l’étape « choisir », la plus longue, n’est-elle pas retenue comme première priorité ?",
   ["parce que les avis sont partagés, sans blocage",
    "parce que 40 secondes, ce n'est pas grand-chose",
    "parce qu'on ne peut rien y changer techniquement",
    "parce que le programme ne s'intéresse pas au temps"],
-  "C'est le résultat le plus contre-intuitif de l'enquête, et le plus utile : la donnée la plus "
-  "grosse n'est pas toujours le problème.",
+  "<b>Mesures et paroles.</b> Le temps moyen est élevé mais les avis sur la liste sont partagés.<br><b>Limite.</b> L’absence de plainte au service client ne prouve pas l’absence de gêne : le choix des priorités reste à confirmer.",
   "Wang s'en plaint, Ma s'en félicite, et le service client ne reçoit rien à ce sujet.",
   "Traiter d'abord ce qui se voit le plus sur le graphique.",
   ["",

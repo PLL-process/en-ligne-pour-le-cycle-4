@@ -269,7 +269,7 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
-</head>
+<style data-b10-plan-style>#b10-plan{margin:1rem 0;padding:.85rem;border:1px solid #477785;border-radius:12px;background:#edf7f7;color:#143942;min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}#b10-plan h3,#b10-plan h4{color:#164b5b;margin:.55rem 0}#b10-plan p{margin:.4rem 0}#b10-plan ul{padding-left:1.15rem}#b10-plan li{margin:.6rem 0;padding:.65rem;background:#fff;border:1px solid #7998a8;border-radius:8px;list-style-position:inside}#b10-plan a{color:#164b5b!important;display:inline-flex;min-height:44px;align-items:center;text-decoration:underline}#b10-plan a:focus-visible{outline:3px solid #a34a00;outline-offset:2px} @media print{#b10-plan{background:#fff;color:#000}}</style></head>
 <body>
 <style id="navharm-css">
 #navharm{position:sticky;top:0;z-index:1200;display:flex;gap:8px;align-items:center;
@@ -416,7 +416,7 @@
     <thead><tr><th>Compétence</th><th>Score</th><th>Maîtrise</th></tr></thead>
     <tbody></tbody>
   </table>
-  <div id="rNotions" style="margin-top:12px;font-size:.92em"></div>
+  <div id="rNotions" style="margin-top:12px;font-size:.92em"></div><section id="b10-plan" hidden aria-labelledby="b10-plan-title"><h3 id="b10-plan-title">🎯 Mon plan de relecture après le bilan</h3><div id="b10-plan-body" role="status" aria-live="polite"></div></section>
   <p id="rEncoura" style="margin-top:12px;font-weight:600;color:var(--warn)"></p>
   <div class="q-actions" style="justify-content:center">
     <button class="btn" id="btnRejouerErreurs">🔁 Réessayer mes erreurs</button>
@@ -1693,5 +1693,36 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
-</body>
+<script data-b10-plan-script>(function(){
+const box=document.getElementById('b10-plan'),body=document.getElementById('b10-plan-body'),native=document.getElementById('rNotions');
+if(!box||!body||!native||typeof QUESTIONS==='undefined'||typeof etat==='undefined'||typeof piege!=='function')return;
+const refs={"anomalie": {"url": "sequence_5e_C1.1-C1.6_chengdu_air.html#rp-act2", "geste": "Refaire le contrôle d’une valeur douteuse : noter le jour, l’heure, l’unité et ce qui la rend suspecte."}, "information": {"url": "sequence_5e_C1.1-C1.6_chengdu_air.html#rp-act4", "geste": "Retracer le passage d’une mesure à une décision, avec ce que chacun fait de la donnée."}, "fonction": {"url": "sequence_5e_C1.1-C1.6_chengdu_air.html#rp-act1", "geste": "Énoncer d’abord le besoin sans nommer le moyen ; comparer ensuite deux principes."}, "original": {"url": "sequence_5e_C1.1-C1.6_chengdu_air.html#rp-act4", "geste": "Expliquer comment conserver l’original, identifier une copie et contrôler les droits de modification."}, "nom": {"url": "sequence_5e_C1.1-C1.6_chengdu_air.html#rp-act3", "geste": "Renommer un fichier dans l’ordre prévu et vérifier qu’il peut être retrouvé."}, "publier": {"url": "sequence_5e_C1.1-C1.6_chengdu_air.html#s5", "geste": "Expliquer ce qu’une publication apporte, puis vérifier ce qu’elle révèle sur une personne."}};
+function node(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function render(){
+ // No new scores. The current native result and the stored, distinct first attempt are read only.
+ const initial=Array.isArray(etat.premiers)&&etat.premiers.length===QUESTIONS.length?etat.premiers:null;if(!initial){box.hidden=true;return}
+ const items={};let noFirst=0,skipped=0,attempted=0;
+ QUESTIONS.forEach((q,i)=>{
+ const p=initial[i],validated=!!etat.validees[i],last=etat.reponses[i];
+ if(p===null||p===undefined){noFirst++;return}
+ if(p===-1)skipped++;else attempted++;
+ const unresolved=validated&&last!==null&&last!==q.r || p!==-1&&p!==q.r&&!(validated&&last===q.r);
+ const repaired=p!==-1&&p!==q.r&&validated&&last===q.r;
+ if(!unresolved&&!repaired)return;
+ const f=piege(i)||'autre',g=items[f]||(items[f]={still:0,corrected:0,notions:[]});
+ if(unresolved)g.still++;if(repaired)g.corrected++;if(!g.notions.includes(q.n))g.notions.push(q.n);
+ });
+ body.replaceChildren();body.append(node('p',attempted+' réponse'+(attempted!==1?'s':'')+' initiale'+(attempted!==1?'s':'')+' choisie'+(attempted!==1?'s':'')+' · '+skipped+' validation'+(skipped!==1?'s':'')+' sans réponse · '+noFirst+' question'+(noFirst!==1?'s':'')+' non observée'+(noFirst!==1?'s':'')+'. Ces deux dernières catégories ne prouvent pas une difficulté précise.'));
+ const keys=Object.keys(items).sort((a,b)=>items[b].still-items[a].still||items[b].corrected-items[a].corrected);
+ if(!keys.length){body.append(node('p','Aucune erreur de raisonnement repérée dans les essais disponibles. Cela ne suffit pas à prouver une maîtrise durable.'));box.hidden=false;return}
+ body.append(node('p','Une réponse correcte après un premier échec est un progrès, pas encore une preuve de restitution sans modèle. Priorité aux erreurs non résolues, puis aux corrections à consolider.'));
+ const list=document.createElement('ul');
+ keys.forEach(f=>{const g=items[f],ref=refs[f],li=document.createElement('li');li.append(node('h4',typeof PIEGES!=='undefined'&&PIEGES[f]?PIEGES[f]:'Notions sans famille de piège établie'));li.append(node('p',g.still+' à reprendre ou à retester · '+g.corrected+' corrigées après le premier essai'));li.append(node('p','Notions : '+g.notions.join(' · ')));
+ if(ref){li.append(node('p','Geste de preuve : '+ref.geste));const a=node('a','Ouvrir cette partie de la séquence réelle (nouvel onglet)');a.href=ref.url;a.target='_blank';a.rel='noopener';li.append(a)}
+ else li.append(node('p','Relis la notion correspondante dans la séquence ; aucun lien précis n’est inventé.'));
+ list.append(li)});
+ body.append(list);box.hidden=false
+}
+new MutationObserver(render).observe(native,{childList:true,subtree:true});render();
+})();</script></body>
 </html>

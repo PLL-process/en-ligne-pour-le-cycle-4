@@ -1861,7 +1861,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <h2 id="partie-1" style="margin-top:0">1. Un chiffre juste suffit-il pour comprendre&nbsp;?</h2>
   <p>À Pékin, «&nbsp;un usager sur cinq abandonne&nbsp;» devant la borne&nbsp;: 8 sur 40, le calcul est juste. Mais par profil&nbsp;:</p>
   <div class="chaine">
-    <div><b>Habitués&nbsp;: <span class="vert">0&nbsp;%</span></b>Aucun abandon sur 14. Ceux qui décident en font souvent partie.</div>
+    <div><b>Habitués&nbsp;: <span class="vert">0&nbsp;%</span></b>Aucun abandon sur 14 dans ce relevé simulé.</div>
     <div><b>Occasionnels, poussettes</b>11&nbsp;% et 25&nbsp;% d'abandons.</div>
     <div><b>Touristes, personnes âgées</b><span class="rouge">43&nbsp;% et 50&nbsp;%</span>&nbsp;: près d'un sur deux renonce.</div>
   </div>
@@ -1915,11 +1915,11 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <p>À Pékin, la borne encaisse, puis ne peut pas imprimer faute de papier&nbsp;: trois fois en 30&nbsp;jours.</p>
   <div class="chaine">
     <div class="ko"><b>Aujourd'hui</b>Encaisser ➜ tester le papier ➜ échouer.<br>L'usager a payé pour rien.</div>
-    <div class="ok"><b>Corrigé</b>Tester le papier ➜ encaisser ➜ imprimer.<br>Le test passe avant l'argent.</div>
+    <div class="ok"><b>Corrigé</b>Tester le papier ➜ encaisser ➜ imprimer.<br>Le test passe avant l'argent. Un autre défaut peut encore empêcher l'impression.</div>
     <div class="ok"><b>La fin en échec</b>Pas de papier&nbsp;: «&nbsp;borne indisponible&nbsp;», alerte à la maintenance, rien d'encaissé.</div>
   </div>
   <p class="retenir">🧠 <b>À retenir</b>&nbsp;: un défaut d'<b>ordre</b> se voit sur l'<b>algorigramme</b>, qui montre les
-  opérations de la borne et ses <b>tests</b>. On ne prend jamais l'argent <b>avant</b> d'être sûr de pouvoir servir.</p>
+  opérations de la borne et ses <b>tests</b>. On vérifie la disponibilité du papier <b>avant</b> d'encaisser. Ce test prévient ce défaut précis, pas tous les incidents d'impression.</p><p data-c2-b10="verification" style="border-inline-start:3px solid currentColor;padding:.5rem .7rem"><b>Preuve à rechercher :</b> rejouer un essai avec papier puis un sans papier ; vérifier que le second ne débite rien. La prise en compte d’autres pannes reste à contrôler.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: «&nbsp;changer le rouleau plus souvent&nbsp;». Le rouleau finira toujours par manquer&nbsp;: c'est l'ordre qu'il faut corriger.</p>
 </div>
 

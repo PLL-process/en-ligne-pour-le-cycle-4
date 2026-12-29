@@ -72,17 +72,16 @@ q(C, "Un chiffre exact et insuffisant", "« Un usager sur cinq abandonne devant 
   "Un chiffre agrégé peut être exact et inutilisable.")
 
 # 21/11/2026 (n°343) : la question se lit seule — le relevé par profil est sous la question (`documents_qcm_3e_C2.1.json`).
-q(C, "Qui abandonne vraiment", "Un usager sur cinq abandonne devant la borne. D'après ce relevé par profil, que cache cette moyenne ?",
+q(C, "Qui abandonne vraiment", "Un usager sur cinq abandonne devant la borne. D'après ce relevé par profil, que cache ce taux global ?",
   ["aucun habitué n'abandonne, mais une personne âgée sur deux",
-   "chaque profil abandonne environ une fois sur cinq, comme la moyenne",
+   "chaque profil abandonne environ une fois sur cinq, comme le taux global",
    "les habitués abandonnent le plus, car ils sont les plus nombreux",
    "les touristes n'abandonnent pas, car ils prennent tout leur temps"],
-  "C'est le résultat qui renverse la lecture : l'objet est parfaitement utilisable — quand on le "
-  "connaît déjà.",
+  "<b>Constat.</b> Dans ce relevé simulé, aucun des 14 habitués n’abandonne, contre 3 personnes âgées sur 6.<br><b>Limite.</b> L’objet semble mieux utilisé par certains profils dans cet échantillon ; ni sa perfection ni la cause des écarts ne sont démontrées.",
   "Habitués 0 % · occasionnels 11 % · poussette 25 % · touristes 43 % · personnes âgées 50 %.",
   "Croire que les 20 % se répartissent au hasard.",
   ["",
-   "Lis profil par profil : 0 sur 14 d'un côté, 3 sur 6 de l'autre. La moyenne ne décrit aucun des deux.",
+   "Compare 0 sur 14 à 3 sur 6 : le taux global ne représente pas chacun des profils.",
    "Ils sont les plus nombreux, oui : 14 usagers. Mais lis leur nombre d'abandons.",
    "Lis leur ligne : 3 touristes sur 7 ont abandonné."],
   "Parmi ces 40 usagers, aucun habitué n'abandonne : l'échec se concentre sur ceux qui découvrent la borne.",
