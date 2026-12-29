@@ -3832,7 +3832,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <label><input type="checkbox" id="org_sirene" aria-label="sirène : coché, l'organe répond correctement ; décoché, il est en panne" checked> sirène</label>
       <label><input type="checkbox" id="org_radio" aria-label="liaison radio : coché, l'organe répond correctement ; décoché, il est en panne" checked> liaison radio</label>
     </div>
-    <p style="font-size:.88em;color:var(--sub);margin:4px 0">Case cochée = l'organe répond. Case décochée = il est en panne.</p>
+    <p style="font-size:.88em;color:var(--sub);margin:4px 0">Case cochée = l'organe répond. Case décochée = il est en panne.</p><label style="display:block;margin:.5rem 0;padding:.6rem;border:1px solid currentColor;border-radius:8px;min-height:44px"><input type="checkbox" id="b10-radio-premiere"> Tester la liaison radio en premier (sinon en dernier).</label><p style="font-size:.88em">Modifie l’ordre seul et garde les mêmes états pour faire un essai comparatif.</p>
     <button class="btn" id="btnBanc">▶ Lancer l'auto-test</button>
     <p style="font-size:.92em;margin:.9rem 0 .35rem"><b>Dernier essai :</b> ce que le programme détecte, ce qu’il prépare, ce que le gardien reçoit dans la simulation.</p>
     <dl id="auto-test-bilan" aria-label="Résultat du dernier essai" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr));gap:.5rem;margin:.5rem 0">
@@ -3840,7 +3840,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <div style="padding:.65rem .75rem;border:1px solid currentColor;border-radius:.65rem"><dt>Message préparé</dt><dd id="autoNbPrepares" style="margin:0;font-size:1.45rem;font-weight:700">—</dd></div>
       <div style="padding:.65rem .75rem;border:1px solid currentColor;border-radius:.65rem"><dt>Message reçu (simulé)</dt><dd id="autoNbRecus" style="margin:0;font-size:1.45rem;font-weight:700">—</dd></div>
     </dl>
-    <div class="journal" id="journalBanc" role="status" aria-live="polite">Le journal de l'auto-test s'affichera ici.</div><p id="b7-auto-etat" role="status" style="font-size:.85em;margin:.4rem 0">Le journal correspond au dernier essai lancé, pas forcément aux cases actuellement cochées.</p>
+    <div class="journal" id="journalBanc" role="status" aria-live="polite">Le journal de l'auto-test s'affichera ici.</div><div id="b10-ordre-traces" role="status" style="white-space:pre-wrap;font-size:.86em;margin:.4rem 0">Lance les deux ordres pour comparer tes relevés.</div><p id="b7-auto-etat" role="status" style="font-size:.85em;margin:.4rem 0">Le journal correspond au dernier essai lancé, pas forcément aux cases actuellement cochées.</p>
     <details class="aide" id="auto-test-comparer-radio">
       <summary>Comparer deux essais avec le même compteur</summary>
       <p><b>Essai A :</b> mets la sirène et le gyrophare en panne. <b>Essai B :</b> rétablis le gyrophare et mets la radio en panne, sans changer l’état de la sirène.</p>
@@ -3865,7 +3865,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   <div class="qcm-option"><input type="radio" name="e4_2" id="e4_2__4" value="aucun, le programme s&#x27;arrête à la première panne"><label for="e4_2__4">aucun, le programme s'arrête à la première panne</label></div>
 </fieldset></div>
     <div class="ligne-exo"><fieldset class="qcm-groupe" id="e4_3" data-melange="1">
-  <legend>On teste la radio <b>en dernier</b> au lieu de la tester en premier. Quelle phrase est vraie&nbsp;?</legend><p data-b7="ordre">Le banc précédent suit un ordre fixe : pour cette hypothèse, raisonne sur les mêmes états des organes et un ordre différent, sans prétendre avoir inversé le banc.</p>
+  <legend>On teste la radio <b>en dernier</b> au lieu de la tester en premier. Quelle phrase est vraie&nbsp;?</legend><p data-b7="ordre">Garde les mêmes organes en panne. Lance le banc une fois radio en premier, une fois radio en dernier, puis compare les journaux et les compteurs.</p>
   <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__3" value="les organes suivants ne sont pas testés"><label for="e4_3__3">les organes suivants ne sont pas testés</label></div>
   <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__4" value="le message part deux fois"><label for="e4_3__4">le message part deux fois</label></div>
   <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__2" value="le compteur repart de zéro"><label for="e4_3__2">le compteur repart de zéro</label></div>
@@ -4302,7 +4302,8 @@ window.__exp = window.__exp || {};
 const ORGANES = [["org_anemo","anémomètre"],["org_gyro","gyrophare"],["org_sirene","sirène"],["org_radio","liaison radio"]];
 $("btnBanc").addEventListener("click", ()=>{
   let defauts = 0; const pannes = []; const lignes = ["7:00 — auto-test quotidien : début", "defauts = 0"];
-  ORGANES.forEach(([id,nom])=>{
+  const ordre=$("b10-radio-premiere").checked?[ORGANES[3],...ORGANES.slice(0,3)]:ORGANES;
+  ordre.forEach(([id,nom])=>{
     const ok = $(id).checked;
     if(!ok){ defauts++; pannes.push(nom); }
     lignes.push("  tester(" + nom + ") → " + (ok ? "vrai" : "FAUX") + "   | defauts = " + defauts);
@@ -5153,18 +5154,18 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
-<style data-b7="mission">@media screen{body.ms #banc-essai:not(.ms-cache):has(.ligne-exo:not(.ms-cache)>#e4_1:not(.ms-cache),.ligne-exo:not(.ms-cache)>#e4_2:not(.ms-cache),.ligne-exo:not(.ms-cache)>#e4_4:not(.ms-cache)) > #b7-auto-banc{display:block!important}}</style><script data-b7="trace">(function(){
+<style data-b7="mission">@media screen{body.ms #banc-essai:not(.ms-cache):has(.ligne-exo:not(.ms-cache)>#e4_1:not(.ms-cache),.ligne-exo:not(.ms-cache)>#e4_2:not(.ms-cache),.ligne-exo:not(.ms-cache)>#e4_3:not(.ms-cache),.ligne-exo:not(.ms-cache)>#e4_4:not(.ms-cache)) > #b7-auto-banc{display:block!important}}</style><script data-b7="trace">(function(){
  const go=document.getElementById("btnBanc"), j=document.getElementById("journalBanc"), ids=["autoNbDefauts","autoNbPrepares","autoNbRecus"], note=document.getElementById("b7-auto-etat");
- const noms=["org_anemo","org_gyro","org_sirene","org_radio"];
+ const noms=["org_anemo","org_gyro","org_sirene","org_radio","b10-radio-premiere"];
  function states(){return noms.map(x=>document.getElementById(x).checked);}
  function actualise(){const t=(window.__exp||{}).b7_auto_trace;
  note.textContent=!t?"Aucun journal conservé. Lance un essai pour obtenir une trace.":
- t.etats.every((v,i)=>v===states()[i])?"Journal du dernier essai : les cases correspondent à cet essai.":"Journal du dernier essai : les cases ont changé depuis. Relance pour obtenir une nouvelle trace.";}
+ (t.etats.length===4?[...t.etats,false]:t.etats).every((v,i)=>v===states()[i])?"Journal du dernier essai : les cases correspondent à cet essai.":"Journal du dernier essai : les cases ont changé depuis. Relance pour obtenir une nouvelle trace.";}
  const last=(window.__exp||{}).b7_auto_trace;
- if(last&&Array.isArray(last.etats)&&last.etats.length===4&&last.etats.every(v=>typeof v==="boolean")&&Array.isArray(last.valeurs)&&last.valeurs.length===3&&typeof last.journal==="string"){
+ if(last&&Array.isArray(last.etats)&&[4,5].includes(last.etats.length)&&last.etats.every(v=>typeof v==="boolean")&&Array.isArray(last.valeurs)&&last.valeurs.length===3&&typeof last.journal==="string"){
  ids.forEach((id,i)=>document.getElementById(id).textContent=String(last.valeurs[i]));j.textContent=last.journal;
  }
- go.addEventListener("click",()=>{window.__exp.b7_auto_trace={etats:states(),valeurs:ids.map(x=>document.getElementById(x).textContent),journal:j.textContent};save(false);actualise();});
+ const compare=document.getElementById("b10-ordre-traces");function compareOrdres(){const a=window.__exp.b10_ordres||{};compare.textContent=[["premier","Radio en premier"],["dernier","Radio en dernier"]].map(([k,l])=>l+" : "+(a[k]?a[k].valeurs[0]+" défaut(s), états "+a[k].etats.slice(0,4).map(v=>v?"OK":"panne").join(" / "):"à observer")).join("\n");if(a.premier&&a.dernier&&a.premier.etats.slice(0,4).join()!==a.dernier.etats.slice(0,4).join())compare.textContent+="\nÉtats différents : refais un essai sans modifier les états pour comparer l’ordre seul.";}go.addEventListener("click",()=>{const rec={etats:states(),valeurs:ids.map(x=>document.getElementById(x).textContent),journal:j.textContent};window.__exp.b7_auto_trace=rec;(window.__exp.b10_ordres||(window.__exp.b10_ordres={}))[rec.etats[4]?"premier":"dernier"]=rec;save(false);actualise();compareOrdres();});compareOrdres();
  noms.forEach(x=>document.getElementById(x).addEventListener("change",actualise));actualise();
 })();</script><style data-b8="accessible">[data-b8-transfer]{box-sizing:border-box;min-width:0;max-width:100%;margin:1rem 0;padding:clamp(.65rem,2vw,1.05rem);border:1px solid #377084;border-radius:14px;color:#172f3f;background:#f1f8fb;box-shadow:0 3px 12px rgba(13,49,73,.09)}[data-b8-transfer] summary{font-weight:750;cursor:pointer;min-height:44px;color:#123b51;line-height:1.45}[data-b8-transfer] p{color:#172f3f;margin:.55em 0;line-height:1.5}[data-b8-transfer] .b8-table{overflow:auto;max-width:100%;margin:.65rem 0;border:1px solid #718a97;border-radius:9px}[data-b8-transfer] table{width:100%;border-collapse:collapse;table-layout:auto;background:#fff;color:#172f3f}[data-b8-transfer] th,[data-b8-transfer] td{padding:.45rem .55rem;border-bottom:1px solid #b2c4cd;text-align:left;overflow-wrap:anywhere;white-space:normal;color:#172f3f}[data-b8-transfer] th{background:#e2eef3;font-weight:700}[data-b8-transfer] [data-b8-stage]{margin:.75rem 0;padding:.6rem;border:1px solid #a3bcc9;border-radius:10px;min-width:0}[data-b8-transfer] [data-b8-stage] h4{margin:0 0 .45rem;font-size:1.03rem;color:#15394f}[data-b8-transfer] .b8-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.45rem}[data-b8-transfer] button{font:inherit;line-height:1.4;min-height:44px;padding:.5rem .7rem;border:1px solid #376479;border-radius:8px;cursor:pointer;background:#fff;color:#18394c;text-align:left;white-space:normal;overflow-wrap:anywhere}[data-b8-transfer] button[aria-pressed=true]{background:#d7eaf3;border:2px solid #135a79;font-weight:750}[data-b8-transfer] button[data-b8-check]{background:#125575;color:#fff;text-align:center}[data-b8-transfer] .b8-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}[data-b8-transfer] :focus-visible,[data-b8-focus]:focus-visible{outline:3px solid #bb6900;outline-offset:3px}[data-b8-transfer] [data-b8-feedback]{border-left:4px solid #377084;padding:.45rem .6rem;background:#fff;min-height:2em;line-height:1.5}[data-b8-transfer] [data-b8-note]{font-size:.87rem}[data-b8-transfer] [hidden]{display:none!important}@media(prefers-reduced-motion:reduce){[data-b8-transfer] *,[data-b8-transfer]{animation:none!important;transition:none!important}}@media print{[data-b8-transfer]{background:#fff!important;color:#000!important;box-shadow:none;border:1px solid #555;break-inside:avoid}[data-b8-transfer] [data-b8-hint],[data-b8-transfer] [data-b8-check],[data-b8-transfer] [data-b8-reset],[data-b8-transfer] [data-b8-feedback]{display:none!important}[data-b8-transfer] button{background:#fff!important;color:#000!important;border:1px solid #888!important}}</style><script data-b8="transfer">(function(){
  const box=document.querySelector('[data-b8-transfer]');if(!box)return;

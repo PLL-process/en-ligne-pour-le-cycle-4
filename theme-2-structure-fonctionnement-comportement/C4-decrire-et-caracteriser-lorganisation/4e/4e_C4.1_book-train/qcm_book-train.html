@@ -268,6 +268,13 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b10-qcm-accessibilite">
+#qOptions .option{min-height:44px;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;flex-wrap:wrap}
+#qOptions .option>span:nth-child(2){min-width:0;flex:1 1 12rem;overflow-wrap:anywhere}
+#qOptions .option:focus-visible{outline:3px solid #61dafb;outline-offset:3px}
+#qOptions .b10-option-etat{display:inline-block;margin-left:auto;padding:2px 6px;border:1px solid currentColor;border-radius:6px;color:inherit;font-weight:700;font-size:.81em;line-height:1.35}
+@media (max-width:480px){#qOptions .option{padding:10px;gap:7px}#qOptions .option>span:nth-child(2){flex:1 1 9rem}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -463,18 +470,18 @@ const QUESTIONS = [
  ret:"Fonction = à quoi ça sert (verbe). Solution = avec quoi on le fait (composant)."},
 {c:"C4.1",n:"Le système boucle",q:"Pourquoi le wagonnet vide repart-il automatiquement vers le sous-sol après la livraison ?",
  o:["pour être nettoyé entre deux livres","pour recharger sa batterie au sous-sol","parce qu'il n'a pas assez de place pour stationner au 3ᵉ étage","pour redevenir disponible pour la commande suivante"],r:3,
- expl:"Un système automatisé revient à son état initial après chaque cycle : c'est ce qui lui permet d'enchaîner les demandes sans intervention. Dans l'algorigramme, cette remise à disposition est la dernière étape avant la FIN.",
+ expl:"Dans le cycle du Book Train étudié, le wagonnet revient à sa position de disponibilité pour répondre à la demande suivante. Une répétition de service peut comporter un état final différent de l’état de départ : tous les automatismes ne bouclent pas de la même façon.",
  ex:"Le distributeur de boissons rend la monnaie puis revient en attente : il est prêt pour le client suivant.",
  err:"Croire que le retour est un mouvement « en trop ». C'est au contraire ce qui rend le système utilisable toute la journée.",
  d:["Aucun nettoyage automatique n'intervient ; le retour est fonctionnel, pas hygiénique.","Le wagonnet est alimenté en permanence par le rail : il n'a pas de batterie à recharger.","Le retour n'est pas une question d'encombrement mais de disponibilité : le système doit pouvoir répondre à la demande suivante.",""],
- ret:"Un système automatisé revient à son état de départ : il boucle, donc il est prêt pour la demande suivante."},
+ ret:"Le Book Train revient en position d’attente pour la commande suivante. La boucle dépend du service étudié."},
 {c:"C4.1",n:"La présence du magasinier",q:"Le Book Train est un système automatisé. Que signifie la présence du magasinier au sous-sol ?",
  o:["que le système est en panne et fonctionne en mode dégradé","qu'il est automatisé, mais pas autonome","que le magasinier surveille les capteurs en permanence","que le système n'est pas vraiment automatisé"],r:1,
- expl:"Automatisé signifie qu'une partie du fonctionnement se fait sans intervention. Autonome signifierait que tout se fait sans personne. Le Book Train automatise le TRAJET ; la recherche du livre en rayonnage reste humaine.",
+ expl:"Le Book Train automatise le trajet ; le magasinier recherche et dépose le livre. Pour la mission complète de livraison, le système dépend donc d’une intervention humaine. L’autonomie se juge toujours dans un périmètre et des conditions donnés.",
  ex:"Un lave-linge est automatisé : il enchaîne seul ses programmes. Mais c'est toi qui charges le linge et qui lances le cycle.",
  err:"Employer « automatisé » et « autonome » comme des synonymes. Le degré d'automatisation est justement une question d'ingénieur : que confie-t-on à la machine ?",
  d:["Le magasinier fait partie du fonctionnement normal, il n'y a aucune panne : la recherche en rayonnage n'a jamais été automatisée.","","Son rôle est de trouver l'ouvrage et de le déposer, pas de surveiller l'électronique.","Le trajet, lui, est entièrement automatique : c'est bien un système automatisé, avec une étape humaine en amont."],
- ret:"Automatisé : une partie se fait seule. Autonome : tout se fait seul. Le Book Train est automatisé, pas autonome."},
+ ret:"Le trajet est automatisé ; la mission complète conserve une intervention humaine. L’autonomie se juge dans le périmètre étudié."},
 {c:"C4.1",n:"Deux métiers, deux moments",q:"Dans le voyage du livre, quel est le rôle du bibliothécaire du 3ᵉ étage, à distinguer de celui du magasinier ?",
  o:["il programme la destination de chaque wagonnet", "il charge le livre dans le wagonnet au départ", "il réceptionne le livre et prévient le lecteur", "il surveille le trajet du wagonnet dans le tunnel"],r:2,
  expl:"Deux personnes différentes encadrent le voyage : le magasinier charge au sous-sol (entrée), le bibliothécaire réceptionne au 3ᵉ étage et prévient le lecteur (sortie utile). Repérer où sont les humains dans un système automatisé fait partie de son analyse.",
@@ -940,8 +947,14 @@ function rendreQuestion(){
       if(k===etat.reponses[i]&&k!==Q.r) b.classList.add("mauvaise");
     } else {
       if((choixTemp!==null?choixTemp:etat.reponses[i])===k) b.classList.add("choisie");
-      b.addEventListener("click",()=>{ choixTemp=k; rendreQuestion(); });
+      b.addEventListener("click",()=>{ choixTemp=k; const avaitFocus=document.activeElement===b; rendreQuestion(); if(avaitFocus && zone.children[k]) zone.children[k].focus({preventScroll:true}); });
     }
+    const choisi=(etat.validees[i]?etat.reponses[i]:(choixTemp!==null?choixTemp:etat.reponses[i]))===k;
+    b.setAttribute("aria-pressed",String(choisi));
+    const lib=lettres[k]+". "+b.lastElementChild.textContent;
+    const marque=b.classList.contains("bonne")?"Bonne réponse":b.classList.contains("mauvaise")?"Ta réponse : incorrecte":choisi?"Choisie":"";
+    b.setAttribute("aria-label",lib+(marque?" — "+marque:""));
+    if(marque){const chip=document.createElement("span");chip.className="b10-option-etat";chip.setAttribute("aria-hidden","true");chip.textContent=marque;b.appendChild(chip);}
     zone.appendChild(b);
   });
   $("btnValider").disabled=etat.validees[i];

@@ -3997,7 +3997,7 @@ body.ms details.epingle{display:none!important}
       </div>
       <div id="simReleves" style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace;font-size:.9em;background:#08132c;border-radius:10px;padding:10px 14px;margin:10px 0;min-height:2em" aria-live="polite">Relevés : (aucune mesure)</div>
       <fieldset class="qcm-groupe" id="simDiag" data-melange="1">
-  <legend>Mon diagnostic : quel élément est défectueux ?</legend>
+  <legend>Mon diagnostic : quel élément est défectueux ?</legend><figure data-b10="diagnostic" style="margin:.45rem 0"><img class="figure" src="Images/chaine_sirene_points_test.svg" alt="Chaîne de la sirène et points T1 à T4 ; aucune mesure ni panne indiquée." style="max-width:100%;height:auto"><figcaption>Points de test du modèle. Repère tes mesures dans le tableau personnel. <a href="Images/chaine_sirene_points_test.svg" target="_blank" rel="noopener">Agrandir le schéma</a>.</figcaption></figure>
   <div class="qcm-option"><input type="radio" name="simDiag" id="simDiag__5" value="la sirène"><label for="simDiag__5">la sirène</label></div>
   <div class="qcm-option"><input type="radio" name="simDiag" id="simDiag__3" value="le microcontrôleur"><label for="simDiag__3">le microcontrôleur</label></div>
   <div class="qcm-option"><input type="radio" name="simDiag" id="simDiag__1" value="la batterie"><label for="simDiag__1">la batterie</label></div>
@@ -4512,6 +4512,10 @@ document.querySelectorAll("[data-mesure]").forEach(b=>{
       return;
     }
     const suivant=SIM_PROTOCOL[s.panne].find(t=>!Object.prototype.hasOwnProperty.call(s.releves,t));
+    if(!suivant && !Object.prototype.hasOwnProperty.call(s.releves,point)){
+      afficheVerdict("Le premier écart est déjà localisé dans ce modèle. Relis tes relevés et formule ton diagnostic avant toute autre mesure.");
+      return;
+    }
     if(suivant && point!==suivant && !Object.prototype.hasOwnProperty.call(s.releves,point)){
       afficheVerdict("Commence par la prochaine mesure du protocole : "+suivant+".");
       return;

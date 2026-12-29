@@ -268,6 +268,13 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="b10-qcm-accessibilite">
+#qOptions .option{min-height:44px;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;flex-wrap:wrap}
+#qOptions .option>span:nth-child(2){min-width:0;flex:1 1 12rem;overflow-wrap:anywhere}
+#qOptions .option:focus-visible{outline:3px solid #61dafb;outline-offset:3px}
+#qOptions .b10-option-etat{display:inline-block;margin-left:auto;padding:2px 6px;border:1px solid currentColor;border-radius:6px;color:inherit;font-weight:700;font-size:.81em;line-height:1.35}
+@media (max-width:480px){#qOptions .option{padding:10px;gap:7px}#qOptions .option>span:nth-child(2){flex:1 1 9rem}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -649,11 +656,11 @@ const QUESTIONS = [
  ret:"Un paramètre est réversible : noter l'ancienne valeur, essayer, revenir si besoin."},
 {c:"C6.3",n:"Transfert arrosage",q:"Sur l'arrosage (SI humidité < SEUIL_SEC : arroser), le jardinier veut arroser PLUS SOUVENT. Il doit…",
  o:["diminuer SEUIL_SEC de quelques points","débrancher le capteur d'humidité","augmenter SEUIL_SEC de quelques points","arroser à la main, sans programme"],r:2,
- expl:"Même logique que le seuil de nuit : seuil plus haut = condition vraie plus souvent = action plus fréquente. Le raisonnement se transfère d'un objet à l'autre.",
- ex:"SEUIL_SEC 40 → 55 : un sol à 50 % d'humidité déclenche désormais l'arrosage.",
- err:"Inverser le sens du seuil (encore lui !).",
- d:["Diminuer = arroser MOINS souvent.","Sans capteur, l'arrosage devient aveugle.","","L'automatisme perdrait tout son intérêt."],
- ret:"Seuil ⬆ = condition satisfaite plus souvent = action plus fréquente — sur tous les objets à seuil."}
+ expl:"Pour la condition donnée « humidité < SEUIL_SEC », augmenter le seuil élargit l’ensemble des humidités qui satisfont le test, toutes choses égales par ailleurs. Avec d’autres opérateurs, une hystérésis, des horaires ou l’évolution réelle du sol, l’effet sur le nombre d’arrosages peut être différent.",
+ ex:"À 50 % d’humidité, le test 50 < 40 est faux et 50 < 55 est vrai. Le programme simplifié autorise alors l’arrosage pour cette mesure.",
+ err:"Appliquer une règle de sens du seuil sans lire l’opérateur de comparaison ni les autres conditions.",
+ d:["Teste une même valeur d’humidité avant et après une diminution du seuil, en gardant l’opérateur <.", "Enlever une entrée ne constitue pas un réglage du seuil.", "", "L’énoncé demande de modifier le comportement du programme, pas de supprimer l’automatisme."],
+ ret:"Pour X < seuil, augmenter le seuil rend le test vrai pour davantage de valeurs de X. Pour X > seuil, l’effet est inverse ; les conditions réelles restent à tester."}
 ];
 
 </script>
@@ -937,8 +944,14 @@ function rendreQuestion(){
       if(k===etat.reponses[i]&&k!==Q.r) b.classList.add("mauvaise");
     } else {
       if((choixTemp!==null?choixTemp:etat.reponses[i])===k) b.classList.add("choisie");
-      b.addEventListener("click",()=>{ choixTemp=k; rendreQuestion(); });
+      b.addEventListener("click",()=>{ choixTemp=k; const avaitFocus=document.activeElement===b; rendreQuestion(); if(avaitFocus && zone.children[k]) zone.children[k].focus({preventScroll:true}); });
     }
+    const choisi=(etat.validees[i]?etat.reponses[i]:(choixTemp!==null?choixTemp:etat.reponses[i]))===k;
+    b.setAttribute("aria-pressed",String(choisi));
+    const lib=lettres[k]+". "+b.lastElementChild.textContent;
+    const marque=b.classList.contains("bonne")?"Bonne réponse":b.classList.contains("mauvaise")?"Ta réponse : incorrecte":choisi?"Choisie":"";
+    b.setAttribute("aria-label",lib+(marque?" — "+marque:""));
+    if(marque){const chip=document.createElement("span");chip.className="b10-option-etat";chip.setAttribute("aria-hidden","true");chip.textContent=marque;b.appendChild(chip);}
     zone.appendChild(b);
   });
   $("btnValider").disabled=etat.validees[i];

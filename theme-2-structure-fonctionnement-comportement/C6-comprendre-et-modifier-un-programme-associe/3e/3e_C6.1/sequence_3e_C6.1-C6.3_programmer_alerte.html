@@ -5823,13 +5823,13 @@ function construireBanc5(){
 }
 function ecartOuConforme(x){ return x.conforme ? x.v + " km/h · " + decrireObs(x.obs) + " · conforme au cahier des charges ✔" : "Écart : " + ecart(x.v, x.att, x.obs); }
 function tableBanc5(res){
-  const t = $("banc5Table"); t.innerHTML = "";
+  const t = $("banc5Table"); t.innerHTML = ""; t.setAttribute("role","region"); t.setAttribute("tabindex","0"); t.setAttribute("aria-label","Table des essais : prévision, attendu et obtenu, défilable au clavier");
   const tab = document.createElement("table");
-  tab.innerHTML = "<caption class=\"sr-only\">Les essais de ta version</caption><tr><th>Vent (km/h)</th><th>Ta prévision</th><th>Obtenu avec ta version</th><th>Conforme au cahier des charges&nbsp;?</th><th>Chemin</th></tr>";
+  tab.innerHTML = "<caption class=\"sr-only\">Les essais de ta version</caption><tr><th scope=\"col\">Vent (km/h)</th><th scope=\"col\">Ta prévision</th><th scope=\"col\">Attendu (cahier des charges)</th><th scope=\"col\">Obtenu avec ta version</th><th scope=\"col\">Conforme au cahier des charges&nbsp;?</th><th scope=\"col\">Chemin</th></tr>";
   res.forEach(x => {
     const tr = document.createElement("tr");
     const prevId = PREVISION_DE[x.v], prev = prevId ? ($(prevId).value || "—") : "—";
-    [[String(x.v) + " km/h", "Vent"], [prev, "Ta prévision"], [decrireObs(x.obs), "Obtenu avec ta version"]].forEach(c => { const td = document.createElement("td"); td.textContent = c[0]; td.dataset.label = c[1]; tr.appendChild(td); });
+    [[String(x.v) + " km/h", "Vent"], [prev, "Ta prévision"], [x.att.niveau+" · sirène "+(x.att.sirene?"active":"arrêtée")+" · gyrophare "+(x.att.gyro?"actif":"arrêté")+" · 1 message attendu", "Attendu (cahier des charges)"], [decrireObs(x.obs), "Obtenu avec ta version"]].forEach(c => { const td = document.createElement("td"); td.textContent = c[0]; td.dataset.label = c[1]; tr.appendChild(td); });
     const td = document.createElement("td"); td.className = x.conforme ? "juste" : "faux"; td.dataset.label = "Conforme"; td.textContent = x.conforme ? "✔ oui" : "✘ non — " + ecart(x.v, x.att, x.obs).replace(/^[^·]*· /, ""); tr.appendChild(td);
     const tc = document.createElement("td"); const b = document.createElement("button"); b.type = "button"; b.className = "btn small ghost"; b.textContent = "🔎 " + x.v;
     b.setAttribute("aria-label", "Voir le chemin suivi par ta version à " + x.v + " km/h");
@@ -6727,5 +6727,5 @@ document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click
  reset.addEventListener('click',clear);
  });
 })();</script>
-</body>
+<style data-b10="ergonomie">#banc5Table:focus-visible{outline:3px solid #ffb454;outline-offset:3px}#banc5Table{max-width:100%;overflow-x:auto}</style></body>
 </html>

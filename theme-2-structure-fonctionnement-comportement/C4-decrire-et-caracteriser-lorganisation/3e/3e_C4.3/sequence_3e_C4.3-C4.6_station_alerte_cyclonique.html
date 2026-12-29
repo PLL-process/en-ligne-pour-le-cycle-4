@@ -4598,7 +4598,7 @@ body.ms details.epingle{display:none!important}
 
     <div class="exo">
       <p style="font-size:.85em;color:var(--sub)">⚠️ <b>Modèle simplifié</b>&nbsp;: le capteur est parfaitement régulier et sa mesure ne tremble pas. <br>Un vrai capteur a une incertitude de mesure. Les couleurs de ce simulateur illustrent uniquement des seuils fictifs de pression liés à l’exercice. Une pression seule ne permet ni de classifier un ouragan ni de conclure à l’absence de danger. Ce classement n’est pas une vigilance météorologique officielle. Pour un risque réel, consulte les informations de Météo-France et des autorités.</p>
-      <div class="simu">
+      <div class="simu" id="b10-can-banc">
         <div>
           <label for="simPression"><b>🌀 Pression simulée (à toi de la faire varier) :</b></label>
           <input type="range" id="simPression" min="868" max="1018" value="1013" step="1" aria-describedby="simVal" aria-valuetext="1013 hectopascals">
@@ -4606,14 +4606,14 @@ body.ms details.epingle{display:none!important}
           <p style="font-size:.85em;color:var(--sub)">Le curseur joue le rôle du monde réel : c'est la grandeur <b>analogique</b> (elle varie continûment).</p>
         </div>
         <div class="simu-ecran" aria-live="polite">
-          <div class="etiquette">TENSION DU CAPTEUR</div>
+          <div class="etiquette">TENSION ANALOGIQUE DU CAPTEUR</div>
           <div id="simU" style="color:#61dafb;font-size:1.2em">— V</div>
           <div class="etiquette" style="margin-top:8px">SORTIE DU CAN (10 bits)</div>
           <div class="grand" id="simN">—</div>
           <div id="simBin" style="color:#c68ef2;font-size:.9em">—</div>
-          <div class="etiquette" style="margin-top:8px">DONNÉE RECONSTRUITE</div>
+          <div class="etiquette" style="margin-top:8px">DONNÉE RECONSTRUITE À PARTIR DU CODE</div>
           <div id="simD" style="color:#81fba1;font-size:1.2em">— hPa</div>
-          <div style="margin-top:8px"><span id="simVig" class="vigilance vig-verte">classe fictive verte</span></div>
+          <div style="margin-top:8px"><span id="simVig" class="vigilance vig-verte">classe fictive verte</span></div><p style="font-size:.88em">Le pas de quantification décrit le modèle ; il ne donne pas l’incertitude de mesure du capteur réel.</p><button type="button" class="btn small" id="b10-can-relever" style="min-height:44px">Relever ces valeurs</button><input type="hidden" id="b10-can-trace" value=""><div id="b10-can-journal" role="status" style="text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86em">Aucun relevé personnel.</div>
         </div>
       </div>
 
@@ -4634,7 +4634,7 @@ body.ms details.epingle{display:none!important}
 <script id="v5-code-res-script">(function(){const d=document.getElementById("v5-code-res");if(!d)return;const b=Array.from(d.querySelectorAll("button[data-v5-state]")),p=Array.from(d.querySelectorAll("[data-v5-panel]"));const messages=["Code 3 : entrée 2,8.", "Code 3 : entrée 3,2.", "Code 4 : entrée 3,8.", "Code 7 : entrée 7."];function show(i){p.forEach((v,k)=>v.hidden=k!==i);b.forEach((v,k)=>{v.setAttribute("aria-pressed",String(k===i));v.style.background=k===i?"#195f8c":"#e4edf4";v.style.color=k===i?"#fff":"#183a52";v.style.border="2px solid #195f8c";});d.querySelector("[data-v5-status]").textContent=messages[i];}b.forEach((v,k)=>v.addEventListener("click",()=>show(k)));show(0);})();</script>
 <h4>b) Calculs (méthode au brouillon, résultat ici)</h4>
       <div class="assoc"><label for="a3_c1">Combien de paliers différents un CAN 10 bits peut-il distinguer ?</label><input type="number" id="a3_c1" data-nombre-attendu="1024" data-nombre-indice="Compte les codes possibles sur dix bits, en incluant le code zéro."></div>
-      <div class="assoc"><label for="a3_c2">Quelle est la précision du baromètre, en hPa par palier ? (étendue ÷ N maximal, ta lecture a ; 2 décimales)</label><input type="text" inputmode="decimal" data-nombre-decimal id="a3_c2" data-nombre-attendu="0.15" data-nombre-unite="hPa par palier" data-nombre-marge="0" data-nombre-indice="Divise l’étendue de pression par le numéro maximal affiché par le CAN."></div>
+      <div class="assoc"><label for="a3_c2">Quel est le pas de quantification du modèle du CAN, en hPa par palier ? (étendue ÷ N maximal, ta lecture a ; 2 décimales)</label><input type="text" inputmode="decimal" data-nombre-decimal id="a3_c2" data-nombre-attendu="0.15" data-nombre-unite="hPa par palier" data-nombre-marge="0" data-nombre-indice="Divise l’étendue de pression par le numéro maximal affiché par le CAN."></div>
       <div class="assoc"><label for="a3_c3">Le CAN affiche N = 700. Quelle pression en hPa ? <br>Calcule 868 + 700 × 150 ÷ 1023 en une seule fois, sans arrondir avant la fin. Puis arrondis à l'entier.</label><input type="number" id="a3_c3" data-nombre-attendu="971" data-nombre-unite="hPa" data-nombre-marge="0" data-nombre-indice="Ajoute au minimum de pression la variation qui correspond au code demandé, puis arrondis."></div>
 
       <h4>c) Explication</h4>
@@ -4659,7 +4659,7 @@ body.ms details.epingle{display:none!important}
       <div class="feedback" id="fb3" role="status"></div>
     </div>
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Pour a) : place le curseur exactement sur la valeur demandée et lis l'écran du simulateur — la réponse s'affiche, il faut juste savoir <em>où</em> regarder. <br>Pour b) : 10 bits → 2 multiplié par lui-même 10 fois.</p></details>
-    <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>2¹⁰ = 1024 paliers (numérotés 0 à 1023). <br>Précision = étendue ÷ 1023 = 150 ÷ 1023. <br>Pour N = 700 : pression = 868 + 700 × (150 ÷ 1023) ≈ 868 + 103 = 971 hPa. <br>Contrôle : pour N = 512, la même formule redonne 943 hPa, ta lecture a).</p></details>
+    <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>2¹⁰ = 1024 paliers (numérotés 0 à 1023). <br>Pas de quantification = étendue ÷ 1023 = 150 ÷ 1023. <br>Pour N = 700 : pression = 868 + 700 × (150 ÷ 1023) ≈ 868 + 103 = 971 hPa. <br>Contrôle : pour N = 512, la même formule redonne 943 hPa, ta lecture a).</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
 <!-- demonstration-394 « demo-can-pression » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-can-pression" aria-label="La réponse démontrée : Du nombre N à la pression, sans arrondir trop tôt">
@@ -4680,11 +4680,11 @@ body.ms details.epingle{display:none!important}
 </section>
 <!-- demonstration-394 « demo-can-pression » : fin -->
       <p><b>a)</b> à 943 hPa le CAN sort <b>N = 512</b> (à ±1 près, arrondi) ; au maximum (1018 hPa) : <b>N = 1023</b>, jamais 1024 — on compte depuis 0.</p>
-      <p><b>b)</b> 2¹⁰ = <b>1024 paliers</b> · précision = 150 ÷ 1023 ≈ <b>0,15 hPa</b> par palier · N = 700 → 868 + 700 × 0,1466 ≈ <b>971 hPa</b> (970,6 arrondi). Avec 0,15 au lieu de 0,1466, on trouve 973 : arrondir trop tôt fausse le résultat. Contrôle : N = 512 redonne bien 943 hPa, la lecture du a).</p>
+      <p><b>b)</b> 2¹⁰ = <b>1024 paliers</b> · pas de quantification = 150 ÷ 1023 ≈ <b>0,15 hPa</b> par palier · N = 700 → 868 + 700 × 0,1466 ≈ <b>971 hPa</b> (970,6 arrondi). Avec 0,15 au lieu de 0,1466, on trouve 973 : arrondir trop tôt fausse le résultat. Contrôle : N = 512 redonne bien 943 hPa, la lecture du a).</p>
       <p><b>Méthode générale :</b> valeur = minimum + N × (étendue ÷ 1023). C'est une simple proportionnalité : N va de 0 à 1023 pendant que la pression va de 868 à 1018 hPa.</p>
       <p><b>c) Explication attendue :</b> la grandeur réelle est <b>continue</b> (une infinité de valeurs possibles) alors que le CAN ne dispose que de 1024 <b>paliers</b> : entre deux paliers, il choisit le plus proche. <br>La donnée est donc une approximation. Ici, le pas du modèle vaut environ 0,15 hPa ; cela ne garantit pas la précision réelle du capteur ni la détection d’un cyclone par la pression seule.</p>
       <p><b>Exemple :</b> une pression réelle de 943,07 hPa et une autre de 943,12 hPa donneront le même N : la différence est plus petite qu'un palier.</p>
-      <p><b>Limite :</b> plus on veut de précision, plus il faut de bits (12, 16…) — mais les fichiers deviennent plus lourds et le convertisseur plus cher : c'est un choix d'ingénieur.</p>
+      <p><b>Limite :</b> plus de bits (12, 16…) réduisent le pas de quantification à étendue identique, sans garantir l’exactitude du capteur — les données peuvent être plus lourdes et le convertisseur plus cher : c'est un choix d'ingénieur.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> répondre 1023 paliers au lieu de 1024 (on oublie le palier 0) ; répondre N = 1024 au maximum ; diviser par 1024 au lieu de 1023 dans la formule (il y a 1023 <em>intervalles</em> entre 1024 paliers).</div>
     <div class="retenir" data-relief-cache><b>📌 À retenir :</b> le <b data-relief="n" data-def="Le convertisseur analogique → numérique : il change une tension continue en un nombre entier. Sur n bits, il compte 2ⁿ paliers.">CAN</b> (Convertisseur Analogique → Numérique) <b data-relief="n" data-def="Relever la valeur d&#x27;un signal à intervalles réguliers." data-terme="échantillonner">échantillonne</b> une tension continue et produit un nombre entier sur n bits : 2ⁿ paliers. Formule : <b>valeur = min + N × (étendue ÷ (2ⁿ − 1))</b>. En anglais : ADC, <i>Analog to Digital Converter</i>.</div>
@@ -5302,7 +5302,7 @@ body.ms details.epingle{display:none!important}
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence scientifique. <br>Recopie-les et complète chaque «&nbsp;____&nbsp;».</p>
   <ul>
-    <li>Je sais maintenant calculer la précision d&#x27;un capteur à partir de ____.</li>
+    <li>Je sais maintenant calculer le pas de quantification du CAN à partir de ____.</li>
     <li>Je sais maintenant lire un relevé horaire et y repérer ____.</li>
     <li>Je sais maintenant expliquer pourquoi une mesure numérique est ____.</li>
   </ul>
@@ -5410,7 +5410,7 @@ const PMIN=868, PMAX=1018, ETENDUE=PMAX-PMIN;
 function majSimu(){
   const p = parseInt($("simPression").value,10);
   const n = Math.round((p-PMIN)/ETENDUE*1023);
-  const u = (n/1023*5);
+  const u = ((p-PMIN)/ETENDUE*5); // tension analogique avant quantification
   const rec = PMIN + n*(ETENDUE/1023);
   $("simP").textContent = p;
   $("simU").textContent = u.toFixed(2).replace(".",",") + " V";
@@ -5633,7 +5633,7 @@ majEssentiel(); majSimu(); majProgress(); majHyp();
 /* ══════ Règle d'or n°30 — tableau de bord des tâches (libellés écrits à la main) ══════ */
 const TACHES = {
   "s1": {titre:"Séance 1 — Décoder la station", taches:[{n:1, libelle:"Classer les huit organes dans les chaînes d'information et d'énergie"}, {n:2, libelle:"Construire la chaîne d'information de la station"}]},
-  "s2": {titre:"Séance 2 — Du signal au nombre", taches:[{n:3, libelle:"Calculer la précision d'un CAN et convertir une mesure"}]},
+  "s2": {titre:"Séance 2 — Du signal au nombre", taches:[{n:3, libelle:"Calculer le pas de quantification d'un CAN et convertir une mesure"}]},
   "s3": {titre:"Séance 3 — Typer et nommer les données", taches:[{n:4, libelle:"Typer, nommer et coder les données de la station"}]},
   "s4": {titre:"Séance 4 — Enquêter dans les données", taches:[{n:5, libelle:"Choisir le bon format de fichier pour chaque information"}, {n:6, libelle:"Dépouiller le relevé de la nuit du cyclone"}]},
   "s5": {titre:"Séance 5 — Réinvestir et conclure", taches:[{n:7, libelle:"Analyser la bouée houlographe de Sainte-Anne"}]}
@@ -6630,5 +6630,7 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
  reset.addEventListener('click',clear);
  });
 })();(function(){const p=document.getElementById("simPression");if(!p)return;function lire(){p.setAttribute("aria-valuetext",p.value+" hectopascals");}p.addEventListener("input",lire);lire();})();</script>
-</body>
+<style data-b10="ergonomie">@media screen{body.ms #act3:not(.ms-cache):has(.assoc:not(.ms-cache)>#a3_l1:not(.ms-cache),.assoc:not(.ms-cache)>#a3_l2:not(.ms-cache)) .exo:not(.ms-cache)>#b10-can-banc{display:grid!important}}</style><script data-b10="trace">(function(){const h=document.getElementById("b10-can-trace"),j=document.getElementById("b10-can-journal"),b=document.getElementById("b10-can-relever");function traces(){try{const a=JSON.parse(h.value||"[]");return Array.isArray(a)?a.filter(x=>x&&typeof x.p==="string"&&typeof x.n==="string"&&typeof x.u==="string"&&typeof x.re==="string"&&typeof x.bits==="string"):[];}catch(e){return []}}
+function render(){const a=traces();j.textContent=a.length?a.map(x=>x.p+" hPa · tension "+x.u+" · N = "+x.n+" ("+x.bits+") · reconstruite "+x.re).join("\n"):"Aucun relevé personnel.";}
+b.addEventListener("click",()=>{const v=id=>document.getElementById(id).textContent;const x={p:v("simP"),u:v("simU"),n:v("simN"),re:v("simD"),bits:v("simBin")};if(!/^\d+$/.test(x.n))return;let a=traces().filter(y=>y.p!==x.p);a.push(x);h.value=JSON.stringify(a.slice(-4));save(false);render();});render();})();</script></body>
 </html>

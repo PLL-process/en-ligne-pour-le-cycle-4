@@ -4901,7 +4901,7 @@ body.ms details.epingle{display:none!important}
           <div class="etiquette">AUTONOMIE SIMULÉE</div>
           <div id="simAuto" style="font-size:2.2em;font-weight:800">80 h</div>
           <div id="simVerdict" class="etiquette">✅ La station tient les 72 h dans le modèle</div>
-          <p id="simPreuve" role="status" style="font-size:.85em;margin:.5em 0 0"></p>
+          <p id="simPreuve" role="status" style="font-size:.85em;margin:.5em 0 0"></p><dl id="b10-energie-preuves" aria-label="Mes essais d’autonomie conservés" style="text-align:left;font-size:.88em;margin:.65rem 0"><dt>Essai insuffisant à 6 W</dt><dd id="b10-energie-echec" style="margin:0 0 .4rem">À observer.</dd><dt>Essai de la solution à 6 W</dt><dd id="b10-energie-solution" style="margin:0">À observer.</dd></dl>
         </div>
       </div>
     </div>
@@ -5660,6 +5660,11 @@ function majSim(tracer){
   $("simPreuve").textContent = (conso!==6 ? "Exploration hors comparatif. " : "") +
     (e.comparatif6W_echec ? "Échec relevé : "+e.comparatif6W_echec.cap+" Ah à 6 W. " : "1. Essaie une batterie insuffisante à 6 W. ") +
     (e.comparatif6W_solution ? "Solution relevée : 40 Ah à 6 W." : "2. Puis teste 40 Ah à 6 W.");
+  function lirePreuve(x){return x&&Number.isFinite(x.cap)&&Number.isFinite(x.heures) ? x.cap+" Ah · "+(x.cap*12)+" Wh nominaux · "+Number(x.heures.toFixed(1)).toLocaleString("fr-FR")+" h idéales" : "À observer.";}
+  $("b10-energie-echec").textContent=lirePreuve(e.comparatif6W_echec);
+  $("b10-energie-solution").textContent=lirePreuve(e.comparatif6W_solution);
+  $("simCap").setAttribute("aria-valuetext",cap+" ampères-heures");
+  $("simConso").setAttribute("aria-valuetext",conso+" watts");
   if(tracer) save(false);
 }
 $("simCap").addEventListener("input", ()=>majSim(true));

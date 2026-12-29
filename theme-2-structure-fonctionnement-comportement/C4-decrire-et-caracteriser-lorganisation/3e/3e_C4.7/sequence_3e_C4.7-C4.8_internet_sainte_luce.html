@@ -5399,6 +5399,7 @@ function majReseau(){
     const coupe = window.__coupees.includes(l.dataset.l);
     l.setAttribute("stroke", coupe ? "#ff7b88" : "#274a8a");
     l.setAttribute("stroke-dasharray", coupe ? "6 6" : "none");
+    l.setAttribute("aria-pressed", String(coupe));
   });
 }
 document.querySelectorAll("#liens line").forEach(l=>{
@@ -5422,12 +5423,12 @@ document.querySelectorAll("[data-coupe-lien]").forEach(b=>{
 });
 function noterPreuveRoute(c){
   const preuve = window.__preuveRoute || (window.__preuveRoute={});
-  if (!window.__coupees.length && c) preuve.reference = c.slice();
+  if (!window.__coupees.length && c) { preuve.reference = c.slice(); preuve.referenceLiaisons=[]; }
   if (preuve.reference) {
-    if (!c) { preuve.absence = true; window.__isoleVu = true; }
+    if (!c) { preuve.absence = true; preuve.absenceLiaisons=window.__coupees.slice(); window.__isoleVu = true; }
     else if (preuve.reference.slice(1).some((r,i)=>lienCoupe(preuve.reference[i],r)) &&
              c.join("|")!==preuve.reference.join("|")) {
-      preuve.detour = c.slice();
+      preuve.detour = c.slice(); preuve.detourLiaisons=window.__coupees.slice();
       window.__rerouteVu = true;
     }
   }
@@ -5435,9 +5436,10 @@ function noterPreuveRoute(c){
 }
 function dessinerPreuvesRoute(){
   const e=window.__preuveRoute || {};
-  $("traceRouteReference").textContent=e.reference ? e.reference.join(" → ") : "À observer.";
-  $("traceRouteDetour").textContent=e.detour ? e.detour.join(" → ") : "À observer.";
-  $("traceRouteAbsence").textContent=e.absence ? "Aucune livraison : R1 et R5 ne sont plus reliés." : "À observer.";
+  const coupe=a=>Array.isArray(a) ? " · liaisons coupées : "+(a.length?a.join(", "):"aucune") : " · configuration ancienne non consignée";
+  $("traceRouteReference").textContent=e.reference ? e.reference.join(" → ")+coupe(e.referenceLiaisons) : "À observer.";
+  $("traceRouteDetour").textContent=e.detour ? e.detour.join(" → ")+coupe(e.detourLiaisons) : "À observer.";
+  $("traceRouteAbsence").textContent=e.absence ? "Aucune livraison : R1 et R5 ne sont plus reliés."+coupe(e.absenceLiaisons) : "À observer.";
 }
 $("btnEnvoyer").addEventListener("click", ()=>{
   const c = chemin();

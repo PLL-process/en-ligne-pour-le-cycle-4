@@ -4545,7 +4545,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="qcm-option"><input type="radio" name="e5_1" id="e5_1__2" value="PC-MQ → Switch-MQ → R-MQ → Switch-NY → R-NY → Serveur-NY"><label for="e5_1__2">PC-MQ → Switch-MQ → R-MQ → Switch-NY → R-NY → Serveur-NY</label></div>
 </fieldset></div>
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e5_2" data-melange="1">
-  <legend>Entre 0.002 (R-MQ) et 0.003 (R-NY), que s'est-il passé EXACTEMENT dans R-MQ&nbsp;?</legend><figure data-b7="evenements" style="margin:.45rem 0"><img class="capture-pt" src="Images/pt_event_list_retour_packet_tracer.png" width="1086" height="512" loading="lazy" alt="Liste d'événements réelle filtrée sur ICMP, indiquant temps, appareil précédent et appareil courant." style="width:100%;height:auto"><figcaption>Event List de la session réelle, horodatage en secondes · Cisco Packet Tracer 8.2, © Cisco Systems, Inc. <a href="Images/pt_event_list_retour_packet_tracer.png" target="_blank" rel="noopener">Agrandir</a>.</figcaption></figure>
+  <legend>Entre 0.002 (R-MQ) et 0.003 (R-NY), que s'est-il passé EXACTEMENT dans R-MQ&nbsp;?</legend><figure data-b10="depart" style="margin:.45rem 0"><img class="capture-pt" src="Images/pt_simulation_rmq_packet_tracer.png" width="1440" height="812" loading="lazy" alt="Capture réelle Packet Tracer en mode Simulation : le paquet se trouve à R-MQ pendant son trajet aller." style="width:100%;height:auto"><figcaption>Instant du trajet aller dans le logiciel, sans interprétation · Cisco Packet Tracer 8.2, © Cisco Systems, Inc. <a href="Images/pt_simulation_rmq_packet_tracer.png" target="_blank" rel="noopener">Agrandir cette capture</a>.</figcaption></figure><figure data-b7="evenements" style="margin:.45rem 0"><img class="capture-pt" src="Images/pt_event_list_retour_packet_tracer.png" width="1086" height="512" loading="lazy" alt="Liste d'événements réelle filtrée sur ICMP, indiquant temps, appareil précédent et appareil courant." style="width:100%;height:auto"><figcaption>Event List de la session réelle, horodatage en secondes · Cisco Packet Tracer 8.2, © Cisco Systems, Inc. <a href="Images/pt_event_list_retour_packet_tracer.png" target="_blank" rel="noopener">Agrandir</a>.</figcaption></figure>
   <div class="qcm-option"><input type="radio" name="e5_2" id="e5_2__4" value="il a attendu une autorisation de New York"><label for="e5_2__4">il a attendu une autorisation de New York</label></div>
   <div class="qcm-option"><input type="radio" name="e5_2" id="e5_2__2" value="il a recopié le message pour tous les appareils"><label for="e5_2__2">il a recopié le message pour tous les appareils</label></div>
   <div class="qcm-option"><input type="radio" name="e5_2" id="e5_2__1" value="il a lu sa table et transmis sur la rue-pont"><label for="e5_2__1">il a lu sa table et transmis sur la rue-pont</label></div>
@@ -4598,7 +4598,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
       <label style="font-size:.9em"><input type="checkbox" id="simSansRoute"> effacer la route « 192.168.30.0 via 10.0.0.2 » de R-MQ</label>
       <button class="btn small" id="btnSimSend" type="button">📨 Envoyer le message PC-MQ → Serveur-NY</button>
     </div>
-    <p id="simMsg" role="status" aria-live="polite" style="text-align:center;min-height:1.4em;font-size:.92em;color:var(--warn)"></p><div id="b7-frontiere-trace" role="status" style="white-space:pre-wrap;padding:.5rem;border:1px solid currentColor;border-radius:8px">Effectue les deux essais pour garder tes observations.</div>
+    <p id="b10-frontiere-config" role="status" style="margin:.35rem 0;font-size:.9em">Configuration à essayer : avec la route de R-MQ.</p><p id="simMsg" role="status" aria-live="polite" style="text-align:center;min-height:1.4em;font-size:.92em;color:var(--warn)"></p><div id="b7-frontiere-trace" role="status" style="white-space:pre-wrap;padding:.5rem;border:1px solid currentColor;border-radius:8px">Effectue les deux essais pour garder tes observations.</div>
   </div>
 
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e5_4" data-melange="1">
@@ -6404,5 +6404,5 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
  reset.addEventListener('click',clear);
  });
 })();</script>
-</body>
+<script data-b10="trace">(function(){const c=document.getElementById("simSansRoute"),t=document.getElementById("b10-frontiere-config");function sync(){t.textContent="Configuration choisie pour le prochain envoi : "+(c.checked?"sans la route de R-MQ.":"avec la route de R-MQ.")+" Le relevé du dernier essai reste inchangé tant que tu ne relances pas.";}c.addEventListener("change",sync);sync();})();</script></body>
 </html>
