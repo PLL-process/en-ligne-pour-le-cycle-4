@@ -1,0 +1,9 @@
+# Priorité au programme Scratch réel — T1
+
+Mandat Pascal 29/12 : Scratch réel, modifiable et exécutable au point d’apprentissage. 3e Pékin et 4e Hangzhou : 27 + 39 nœuds bloc parcourus exactement.
+
+Avant : atelier facultatif dans details.approfondissement, caché en mode essentiel. Après : atelier principal ouvert par défaut, code source de départ directement visible (SVG de blocs produit avec Scratchblocks à partir de project.json, **ce n’est pas une capture de l’éditeur**), lien vers le SVG agrandi, téléchargement réel du .sb3, consignes de prédiction et tests conservées. Programme volontairement erroné, correction repliée après essais. Algorigrammes, TP, QCM, barèmes, voix et films conservés. Aucun nouveau projet ni condition de note.
+
+Contrôles : exports exacts du graphe, aucun opcode inconnu ; rendus Inkscape relus visuellement sur les trois programmes, 75 assertions structure/hachages/sources sur les cinq pages (T1 36, T3 39) : anciens scripts, inputs, select, textarea, vidéos/audios/iframes/objets strictement identiques, anciens panneaux échouent au critère de visibilité, nouveaux passent, projets élève/corrigé existants et correction fermée, deux aides intactes. Les 18 .sb3 de l'inventaire ont été décodés et contrôlés CRC et project.json. Aucun programme modifié, les tests d’exécution Scratch VM précédemment réalisés restent valables ; pas de nouvelle exécution native Scratch/Chrome ici.
+
+Audit général : lecture 139 pages actuelles hors synthèses, QCM, lexiques et archives ; neuf ateliers existants. Python jardin/arrosage, confort et hall reste réel et exécutable ; DNB reste un exercice de traduction/lecture, pas un programme arbitrairement remplacé. Vittascience et Arduino sont conservés. T2 C6 traité par autre agent ; Book Train à promouvoir séparément après lecture pédagogique. Les deux approches sont complémentaires, pas substitution de Scratch à une compétence matérielle.
