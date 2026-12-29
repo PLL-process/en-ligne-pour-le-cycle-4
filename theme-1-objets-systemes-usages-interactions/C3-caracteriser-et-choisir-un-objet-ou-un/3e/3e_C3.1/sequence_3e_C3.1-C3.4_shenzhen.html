@@ -3516,6 +3516,7 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
 </script>
 <!-- relief : fin -->
 <style id="c3-question-sources-local">@media screen{details.c3-question-source{background:#f2f8fb!important;color:#16374a!important;border:1px solid #6d99b0;border-radius:10px;padding:.45rem .65rem;margin:.5rem 0}details.c3-question-source summary{background:#e4eff5!important;color:#16374a!important;padding:.45rem .35rem;cursor:pointer;min-height:44px;font-weight:650}details.c3-question-source :is(p,caption,figcaption){color:#16374a!important}details.c3-question-source :is(summary,a,[tabindex]):focus-visible{outline:3px solid #a34a00!important;outline-offset:3px}details.c3-question-source a{color:#075481!important;text-decoration:underline}details.c3-question-source .c3source-scroll{overflow:auto;max-width:100%;margin:.5rem 0}details.c3-question-source table{border-collapse:collapse;min-width:100%;font-size:.9em;color:#16374a!important;background:#fff!important}details.c3-question-source :is(th,td){padding:.45rem .55rem;border:1px solid #90aebc;background:#fff!important;color:#16374a!important;text-align:left}details.c3-question-source thead th{background:#dcebf3!important;white-space:normal}details.c3-question-source caption{text-align:left;font-weight:bold}details.c3-question-source figure{margin:.5rem 0;background:#fff!important;padding:.4rem;border-radius:8px;overflow:auto}details.c3-question-source figure img{display:block;width:100%;height:auto;min-width:360px;background:#fff}details.c3-question-source .c3src-note{font-size:.87em;margin:.45rem 0}}@media print{details.c3-question-source{display:none!important}}</style>
+<style id="b7-releve-local">#releve-spatial-classe{margin:.65rem 0;max-width:100%;box-sizing:border-box;background:#eff7fb!important;border:1px solid #90b4c6;border-radius:12px;padding:.65rem;color:#102b3f!important}#releve-spatial-classe summary{min-height:44px;color:#15394f!important;cursor:pointer;font-weight:650}#releve-spatial-classe p{color:#102b3f!important}#releve-spatial-classe summary:focus-visible{outline:3px solid #a34a00;outline-offset:3px}#releve-spatial-classe [data-thermal-map] p{color:#102b3f!important}#releve-spatial-classe [data-thermal-time]{min-height:44px}#releve-spatial-classe [data-thermal-time]:focus-visible{outline:3px solid #a34a00;outline-offset:3px}#releve-spatial-classe table{width:100%;table-layout:fixed}#releve-spatial-classe :is(th,td){overflow-wrap:anywhere}@media print{#releve-spatial-classe{display:block!important;background:#fff!important}#releve-spatial-classe [data-thermal-map]{display:none!important}#releve-spatial-classe:not([open])>*:not(summary){display:block}#releve-spatial-classe:not([open])>table{display:table}}</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -4232,7 +4233,9 @@ négociable.</span></td></tr></tbody></table></div></div><fieldset class="qcm-gr
   <p>Avant le local des serveurs, essaie ton protocole dans <b>ta salle de classe</b>.
   <br>Relève la température en <b>trois points</b>&nbsp;: près de la porte, au milieu de la salle, en hauteur près d’une armoire, seulement si le point est accessible <b>sans monter ni grimper</b> ; sinon choisis un autre point accessible et note sa hauteur.
   <br>Recommence <b>dix minutes plus tard</b>, aux mêmes endroits. Note aussi la température dehors.</p>
-  <details class="aide" id="releve-spatial-classe"><summary>🌡️ Pas de thermomètre&nbsp;? Explore un relevé simulé</summary>
+  <div class="assoc">
+    <label for="a3_essai">Écris tes relevés, ou reprends le jeu de données simulé. Dis où il fait le plus chaud, et de combien. <br>Puis dis ce que tu changerais dans ton protocole.</label>
+  <details class="releve-local" id="releve-spatial-classe" open><summary>🌡️ Pas de thermomètre&nbsp;? Explore un relevé simulé</summary>
     <p>Données simulées&nbsp;: exemple fictif d’une autre classe, un matin. Elles ne proviennent pas d’une mesure réelle.</p>
     <div data-thermal-map style="border:1px solid #90b4c6;border-radius:16px;padding:12px;background:#f2f8fb;color:#102b3f;margin:12px 0;max-width:100%;box-sizing:border-box">
       <p style="margin:0 0 8px;font-weight:700;color:#123955">Carte des relevés · salle de classe fictive de Shenzhen</p>
@@ -4259,7 +4262,7 @@ négociable.</span></td></tr></tbody></table></div></div><fieldset class="qcm-gr
       <p style="margin:8px 0 0;font-size:.9em">Pour interpréter les différences, compare les mêmes points aux mêmes heures ; la cause d'une variation ne peut pas être déduite des seules températures.</p>
       <noscript><p>Le changement d’heure nécessite JavaScript. Le tableau ci-dessous contient les deux relevés complets.</p></noscript>
     </div>
-    <script id="thermo-releve-script">(function(){'use strict';var panel=document.querySelector('[data-thermal-map]');if(!panel)return;var data=[['22,5 °C','23,1 °C','24,0 °C','19,0 °C'],['22,8 °C','23,6 °C','24,7 °C','19,0 °C']];var times=['10 h 00','10 h 10'];var btns=Array.from(panel.querySelectorAll('[data-thermal-time]'));var values=Array.from(panel.querySelectorAll('[data-temp-value]'));var live=panel.querySelector('[data-thermal-status]');function show(i){if(i!==0&&i!==1)return;values.forEach(function(el,k){el.textContent=data[i][k];});btns.forEach(function(el,k){el.setAttribute('aria-pressed',String(i===k));el.style.background=i===k?'#125a77':'#e5f1f7';el.style.color=i===k?'#fff':'#173e54';el.style.border='2px solid #125a77';el.style.fontWeight=i===k?'700':'500';});live.textContent=times[i]+' · Porte : '+data[i][0]+' ; milieu : '+data[i][1]+' ; haut de l’armoire : '+data[i][2]+' ; dehors : '+data[i][3]+'.';}btns.forEach(function(el,k){el.addEventListener('click',function(){show(k);});});show(0);})();</script>
+    <script id="thermo-releve-script">(function(){'use strict';var panel=document.querySelector('[data-thermal-map]');if(!panel)return;var data=[['22,5 °C','23,1 °C','24,0 °C','19,0 °C'],['22,8 °C','23,6 °C','24,7 °C','19,0 °C']];var times=['10 h 00','10 h 10'];var btns=Array.from(panel.querySelectorAll('[data-thermal-time]'));var values=Array.from(panel.querySelectorAll('[data-temp-value]'));var live=panel.querySelector('[data-thermal-status]');function show(i){if(i!==0&&i!==1)return;panel.dataset.releveMoment=String(i);values.forEach(function(el,k){el.textContent=data[i][k];});btns.forEach(function(el,k){el.setAttribute('aria-pressed',String(i===k));el.style.background=i===k?'#125a77':'#e5f1f7';el.style.color=i===k?'#fff':'#173e54';el.style.border='2px solid #125a77';el.style.fontWeight=i===k?'700':'500';});live.textContent=times[i]+' · Porte : '+data[i][0]+' ; milieu : '+data[i][1]+' ; haut de l’armoire : '+data[i][2]+' ; dehors : '+data[i][3]+'.';}btns.forEach(function(el,k){el.addEventListener('click',function(){show(k);document.dispatchEvent(new Event("releve-spatial-change"));});});document.addEventListener("releve-spatial-restore",function(e){show(e.detail);});show(0);})();</script>
 
     <table>
       <tr><th>Où</th><th>10 h 00</th><th>10 h 10</th></tr>
@@ -4269,8 +4272,7 @@ négociable.</span></td></tr></tbody></table></div></div><fieldset class="qcm-gr
       <tr><td>Dehors</td><td>19,0 °C</td><td>19,0 °C</td></tr>
     </table>
   </details>
-  <div class="assoc">
-    <label for="a3_essai">Écris tes relevés, ou reprends le jeu de données simulé. Dis où il fait le plus chaud, et de combien. <br>Puis dis ce que tu changerais dans ton protocole.</label>
+
     <textarea id="a3_essai" style="min-height:110px" aria-label="Tes relevés dans la salle de classe, et ce que tu changerais dans ton protocole"></textarea>
   </div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -4896,6 +4898,8 @@ window.__exp = window.__exp || {};
 /* ══════ Sauvegarde locale ══════ */
 function collect(){
   const o={inputs:{}, valid:window.__valid, exp:window.__exp};
+  const therm=document.querySelector("[data-thermal-map]");
+  if(therm) o.releveMoment=Number(therm.dataset.releveMoment)===1?1:0;
   document.querySelectorAll("textarea,fieldset.qcm-groupe").forEach(e=>{ if(e.id) o.inputs[e.id]=val(e.id); });
   // les cases « Avant de commencer » (règle n°304) : cochée ou non, rien d'autre
   document.querySelectorAll(".rappel-spiralaire input[type=checkbox],.note-autocontrole input[type=checkbox]").forEach(e=>{ if(e.id) o.inputs[e.id]=e.checked; });
@@ -4913,9 +4917,11 @@ function restore(){
     else e.value=v;
   });
   window.__valid=o.valid||{}; window.__exp=o.exp||{};
+  document.dispatchEvent(new CustomEvent("releve-spatial-restore",{detail:o.releveMoment===1?1:0}));
 }
 document.addEventListener("change", ev=>{ if(/INPUT|TEXTAREA/.test(ev.target.tagName)) save(); });
 document.addEventListener("input", ev=>{ if(ev.target.tagName==="TEXTAREA") save(); });
+document.addEventListener("releve-spatial-change", save);
 
 $("btnPrint").addEventListener("click", ()=>window.print());
 $("btnReset").addEventListener("click", ()=>{
