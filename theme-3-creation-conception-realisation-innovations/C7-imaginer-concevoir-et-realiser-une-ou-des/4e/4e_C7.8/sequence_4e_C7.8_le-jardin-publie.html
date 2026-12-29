@@ -3180,7 +3180,7 @@ body.ms details.epingle{display:none!important}
   <p class="retenir">📌 <b>Un objet branché n'est pas un objet qui communique.</b><br>Ce qui reste à
   décider est de son côté à lui : <em>ce qu'il envoie, quand, à qui — et ce qu'il fait quand plus
   personne n'écoute.</em></p>
-  <p class="filet">Un mot à garder en tête : un nombre sans unité n'est pas une grandeur — le destinataire ne devine pas.</p>
+  <p class="filet">Un mot à garder en tête : un nombre isolé ne suffit pas à identifier la grandeur et son unité — le destinataire ne devine pas.</p>
 </section>
 
 <section class="card">
@@ -3228,8 +3228,8 @@ body.ms details.epingle{display:none!important}
   <h2>⚠️ Avant de faire parler un objet — ce qui ne sort pas du collège</h2>
   <div class="declencheur">
     <ul>
-      <li>Un objet connecté envoie ce qu'on lui a dit d'envoyer, et rien d'autre.
-        Tout ce qui part est lisible par qui se trouve sur le chemin.</li>
+      <li>Le programme choisit les données de télémesure à envoyer ; les protocoles réseau ajoutent aussi leurs propres informations.
+        Un message non chiffré peut être lu par un intermédiaire capable de l’intercepter. Même chiffré, il ne doit contenir que les données utiles.</li>
       <li><b>Aucune donnée personnelle</b> dans une mesure : ni prénom, ni classe, ni photo.
         Une mesure d'humidité n'a besoin de nommer personne.</li>
       <li><strong data-relief="v">Aucun mot de passe</strong>, aucune clé Wi-Fi dans un message. Jamais, sous aucun
@@ -3261,7 +3261,7 @@ body.ms details.epingle{display:none!important}
   <p class="billet-intro">Une question par ligne du bloc « Avant de commencer ». <br>Elles ne sont pas notées et ne comptent pas dans ta progression : elles te disent quoi relire avant de te lancer. <br>« Je ne sais pas encore » est une réponse utile.</p>
   <fieldset class="qcm-groupe" id="be_1" data-melange="1">
       <legend>Dans un réseau local, que fait le <b>commutateur</b> ?</legend>
-      <div class="qcm-option"><input type="radio" name="be_1" id="be_1__3" value="alimente en électricité les ordinateurs reliés" data-pourquoi="Le commutateur ne fournit pas d'énergie aux ordinateurs : chacun a son alimentation. Lui s'occupe des messages."><label for="be_1__3">alimente en électricité les ordinateurs reliés</label></div>
+      <div class="qcm-option"><input type="radio" name="be_1" id="be_1__3" value="alimente en électricité les ordinateurs reliés" data-pourquoi="Dans ce réseau, les ordinateurs ont leur propre alimentation. Le rôle étudié du commutateur est d’acheminer les trames ; certains modèles peuvent aussi alimenter des appareils compatibles PoE."><label for="be_1__3">alimente en électricité les ordinateurs reliés</label></div>
       <div class="qcm-option"><input type="radio" name="be_1" id="be_1__1" value="affiche les messages qui circulent sur le réseau" data-pourquoi="Le commutateur n'a pas d'écran pour lire les messages : il les fait passer, vers le bon appareil."><label for="be_1__1">affiche les messages qui circulent sur le réseau</label></div>
       <div class="qcm-option"><input type="radio" name="be_1" id="be_1__2" value="redistribue chaque message vers le bon appareil"><label for="be_1__2">redistribue chaque message vers le bon appareil</label></div>
       <div class="qcm-option"><input type="radio" name="be_1" id="be_1__4" value="je ne sais pas encore"><label for="be_1__4">je ne sais pas encore</label></div>
@@ -3288,8 +3288,8 @@ body.ms details.epingle{display:none!important}
   <ol class="corr-billet">
     <li><b>Dans un réseau local, que fait le <b>commutateur</b> ?</b>
     <br>✅ <b>redistribue chaque message vers le bon appareil</b>
-    <br>Pourquoi&nbsp;: Il sait quel appareil est branché sur chaque prise. Il lit l'adresse du message et l'envoie sur la bonne prise seulement.
-    <br>✘ «&nbsp;alimente en électricité les ordinateurs reliés&nbsp;»&nbsp;: Le commutateur ne fournit pas d'énergie aux ordinateurs : chacun a son alimentation. Lui s'occupe des messages.
+    <br>Pourquoi&nbsp;: Le commutateur Ethernet utilise les adresses MAC apprises. Quand la destination est connue, il dirige la trame vers le port correspondant ; certaines trames sont diffusées sur plusieurs ports.
+    <br>✘ «&nbsp;alimente en électricité les ordinateurs reliés&nbsp;»&nbsp;: Dans ce réseau, les ordinateurs ont leur propre alimentation. Le rôle étudié du commutateur est d’acheminer les trames ; certains modèles peuvent aussi alimenter des appareils compatibles PoE.
     <br>✘ «&nbsp;affiche les messages qui circulent sur le réseau&nbsp;»&nbsp;: Le commutateur n'a pas d'écran pour lire les messages : il les fait passer, vers le bon appareil.</li>
     <li><b>Deux appareils d'un même réseau ont la même adresse IP. Que se passe-t-il ?</b>
     <br>✅ <b>le réseau ne sait plus à qui envoyer</b>
@@ -3475,8 +3475,8 @@ body.ms details.epingle{display:none!important}
       <p><b>2 — on ne sait plus qui parle.</b> Sur le réseau du collège il y a la serre, le
       jardin, l'imprimante et trente ordinateurs. Un message sans expéditeur est un mot anonyme
       glissé sous une porte.</p>
-      <p><b>3 — 38 ne veut rien dire.</b><br>C'est la même règle qu'en mesure : <b>un nombre sans
-      unité n'est pas une grandeur.</b><br>Le récepteur ne devine pas, et il ne doit pas deviner :
+      <p><b>3 — 38 ne veut rien dire.</b><br>C'est la même règle qu'en mesure : <b>un nombre isolé ne précise pas
+      la grandeur mesurée ni son unité.</b><br>Le récepteur ne devine pas, et il ne doit pas deviner :
       le jour où quelqu'un changera le capteur, la « devinette » deviendra fausse sans prévenir.</p>
       <p class="retenir" data-relief-cache>📌 Un <b data-relief="n" data-def="Ce que l&#x27;objet envoie, champ par champ.">message</b> <strong data-relief="v">n'a pas</strong> à être long. Il a à être <b>suffisant</b> : celui
       qui le reçoit doit pouvoir en faire quelque chose sans rien deviner.</p>
@@ -3753,13 +3753,13 @@ body.ms details.epingle{display:none!important}
   4e_C7.8. <b>Production attendue :</b> 4 associations.</p></details>
   <div class="exo">
     <p class="consigne-grille"><button type="button" class="voix-consigne" data-voix="voix/c1767b74e81" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b data-relief="c">Associe</b> chaque chose qu'on serait tenté d'ajouter au message à la raison de ne pas le faire.</p>
-    <div class="qcm-cles"><p class="qcm-cles-titre">Les réponses possibles — choisis une lettre pour chaque ligne&nbsp;; <b>une réponse ne sert à aucune ligne</b>&nbsp;:</p><ol><li><b>A</b>Celle-là s'envoie : c'est exactement ce dont le destinataire a besoin.</li><li><b>B</b>Elle s'envoie, mais seulement une fois par jour, à minuit.</li><li><b>C</b>De l'énergie et de la place dépensées pour des valeurs dont personne n'a l'usage.</li><li><b>D</b>Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin.</li><li><b>E</b>Une donnée personnelle, et des milliers de fois le poids d'une mesure, pour rien.</li></ol></div>
+    <div class="qcm-cles"><p class="qcm-cles-titre">Les réponses possibles — choisis une lettre pour chaque ligne&nbsp;; <b>une réponse ne sert à aucune ligne</b>&nbsp;:</p><ol><li><b>A</b>Celle-là s'envoie : c'est exactement ce dont le destinataire a besoin.</li><li><b>B</b>Elle s'envoie, mais seulement une fois par jour, à minuit.</li><li><b>C</b>De l'énergie et de la place dépensées pour des valeurs dont personne n'a l'usage.</li><li><b>D</b>Un mot de passe Wi-Fi ne doit pas figurer dans cette télémesure, même si la liaison est chiffrée.</li><li><b>E</b>Une donnée personnelle, et des milliers de fois le poids d'une mesure, pour rien.</li></ol></div>
 <fieldset class="qcm-groupe qcm-grille" id="a4a0" data-indice="Ce qui passe dans un message peut être lu par d'autres sur le chemin.">
   <legend><b>Le mot de passe du réseau Wi-Fi du collège</b></legend>
   <div class="qcm-option"><input type="radio" name="a4a0" id="a4a0__1" value="Celle-là s'envoie : c'est exactement ce dont le destinataire a besoin." aria-label="A — Celle-là s'envoie : c'est exactement ce dont le destinataire a besoin."><label for="a4a0__1" title="Celle-là s'envoie : c'est exactement ce dont le destinataire a besoin.">A</label></div>
   <div class="qcm-option"><input type="radio" name="a4a0" id="a4a0__2" value="Elle s'envoie, mais seulement une fois par jour, à minuit." aria-label="B — Elle s'envoie, mais seulement une fois par jour, à minuit."><label for="a4a0__2" title="Elle s'envoie, mais seulement une fois par jour, à minuit.">B</label></div>
   <div class="qcm-option"><input type="radio" name="a4a0" id="a4a0__3" value="De l'énergie et de la place dépensées pour des valeurs dont personne n'a l'usage." aria-label="C — De l'énergie et de la place dépensées pour des valeurs dont personne n'a l'usage."><label for="a4a0__3" title="De l'énergie et de la place dépensées pour des valeurs dont personne n'a l'usage.">C</label></div>
-  <div class="qcm-option"><input type="radio" name="a4a0" id="a4a0__4" value="Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin." aria-label="D — Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin."><label for="a4a0__4" title="Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin.">D</label></div>
+  <div class="qcm-option"><input type="radio" name="a4a0" id="a4a0__4" value="Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin." aria-label="D — Un mot de passe Wi-Fi ne doit pas figurer dans cette télémesure, même si la liaison est chiffrée."><label for="a4a0__4" title="Un mot de passe Wi-Fi ne doit pas figurer dans cette télémesure, même si la liaison est chiffrée.">D</label></div>
   <div class="qcm-option"><input type="radio" name="a4a0" id="a4a0__5" value="Une donnée personnelle, et des milliers de fois le poids d'une mesure, pour rien." aria-label="E — Une donnée personnelle, et des milliers de fois le poids d'une mesure, pour rien."><label for="a4a0__5" title="Une donnée personnelle, et des milliers de fois le poids d'une mesure, pour rien.">E</label></div>
 </fieldset>
     <fieldset class="qcm-groupe qcm-grille" id="a4a1" data-indice="Pense à qui on voit sur la photo, et à son poids.">
@@ -3767,7 +3767,7 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="a4a1" id="a4a1__1" value="Celle-là s'envoie : c'est exactement ce dont le destinataire a besoin." aria-label="A — Celle-là s'envoie : c'est exactement ce dont le destinataire a besoin."><label for="a4a1__1" title="Celle-là s'envoie : c'est exactement ce dont le destinataire a besoin.">A</label></div>
   <div class="qcm-option"><input type="radio" name="a4a1" id="a4a1__2" value="Elle s'envoie, mais seulement une fois par jour, à minuit." aria-label="B — Elle s'envoie, mais seulement une fois par jour, à minuit."><label for="a4a1__2" title="Elle s'envoie, mais seulement une fois par jour, à minuit.">B</label></div>
   <div class="qcm-option"><input type="radio" name="a4a1" id="a4a1__3" value="De l'énergie et de la place dépensées pour des valeurs dont personne n'a l'usage." aria-label="C — De l'énergie et de la place dépensées pour des valeurs dont personne n'a l'usage."><label for="a4a1__3" title="De l'énergie et de la place dépensées pour des valeurs dont personne n'a l'usage.">C</label></div>
-  <div class="qcm-option"><input type="radio" name="a4a1" id="a4a1__4" value="Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin." aria-label="D — Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin."><label for="a4a1__4" title="Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin.">D</label></div>
+  <div class="qcm-option"><input type="radio" name="a4a1" id="a4a1__4" value="Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin." aria-label="D — Un mot de passe Wi-Fi ne doit pas figurer dans cette télémesure, même si la liaison est chiffrée."><label for="a4a1__4" title="Un mot de passe Wi-Fi ne doit pas figurer dans cette télémesure, même si la liaison est chiffrée.">D</label></div>
   <div class="qcm-option"><input type="radio" name="a4a1" id="a4a1__5" value="Une donnée personnelle, et des milliers de fois le poids d'une mesure, pour rien." aria-label="E — Une donnée personnelle, et des milliers de fois le poids d'une mesure, pour rien."><label for="a4a1__5" title="Une donnée personnelle, et des milliers de fois le poids d'une mesure, pour rien.">E</label></div>
 </fieldset>
     <fieldset class="qcm-groupe qcm-grille" id="a4a2" data-indice="Qui, au bout du message, se servirait de ces valeurs ?">
@@ -3775,7 +3775,7 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="a4a2" id="a4a2__1" value="Celle-là s'envoie : c'est exactement ce dont le destinataire a besoin." aria-label="A — Celle-là s'envoie : c'est exactement ce dont le destinataire a besoin."><label for="a4a2__1" title="Celle-là s'envoie : c'est exactement ce dont le destinataire a besoin.">A</label></div>
   <div class="qcm-option"><input type="radio" name="a4a2" id="a4a2__2" value="Elle s'envoie, mais seulement une fois par jour, à minuit." aria-label="B — Elle s'envoie, mais seulement une fois par jour, à minuit."><label for="a4a2__2" title="Elle s'envoie, mais seulement une fois par jour, à minuit.">B</label></div>
   <div class="qcm-option"><input type="radio" name="a4a2" id="a4a2__3" value="De l'énergie et de la place dépensées pour des valeurs dont personne n'a l'usage." aria-label="C — De l'énergie et de la place dépensées pour des valeurs dont personne n'a l'usage."><label for="a4a2__3" title="De l'énergie et de la place dépensées pour des valeurs dont personne n'a l'usage.">C</label></div>
-  <div class="qcm-option"><input type="radio" name="a4a2" id="a4a2__4" value="Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin." aria-label="D — Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin."><label for="a4a2__4" title="Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin.">D</label></div>
+  <div class="qcm-option"><input type="radio" name="a4a2" id="a4a2__4" value="Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin." aria-label="D — Un mot de passe Wi-Fi ne doit pas figurer dans cette télémesure, même si la liaison est chiffrée."><label for="a4a2__4" title="Un mot de passe Wi-Fi ne doit pas figurer dans cette télémesure, même si la liaison est chiffrée.">D</label></div>
   <div class="qcm-option"><input type="radio" name="a4a2" id="a4a2__5" value="Une donnée personnelle, et des milliers de fois le poids d'une mesure, pour rien." aria-label="E — Une donnée personnelle, et des milliers de fois le poids d'une mesure, pour rien."><label for="a4a2__5" title="Une donnée personnelle, et des milliers de fois le poids d'une mesure, pour rien.">E</label></div>
 </fieldset>
     <fieldset class="qcm-groupe qcm-grille" id="a4a3" data-indice="C'est ce que le jardin est là pour dire.">
@@ -3783,13 +3783,13 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="a4a3" id="a4a3__1" value="Celle-là s'envoie : c'est exactement ce dont le destinataire a besoin." aria-label="A — Celle-là s'envoie : c'est exactement ce dont le destinataire a besoin."><label for="a4a3__1" title="Celle-là s'envoie : c'est exactement ce dont le destinataire a besoin.">A</label></div>
   <div class="qcm-option"><input type="radio" name="a4a3" id="a4a3__2" value="Elle s'envoie, mais seulement une fois par jour, à minuit." aria-label="B — Elle s'envoie, mais seulement une fois par jour, à minuit."><label for="a4a3__2" title="Elle s'envoie, mais seulement une fois par jour, à minuit.">B</label></div>
   <div class="qcm-option"><input type="radio" name="a4a3" id="a4a3__3" value="De l'énergie et de la place dépensées pour des valeurs dont personne n'a l'usage." aria-label="C — De l'énergie et de la place dépensées pour des valeurs dont personne n'a l'usage."><label for="a4a3__3" title="De l'énergie et de la place dépensées pour des valeurs dont personne n'a l'usage.">C</label></div>
-  <div class="qcm-option"><input type="radio" name="a4a3" id="a4a3__4" value="Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin." aria-label="D — Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin."><label for="a4a3__4" title="Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin.">D</label></div>
+  <div class="qcm-option"><input type="radio" name="a4a3" id="a4a3__4" value="Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin." aria-label="D — Un mot de passe Wi-Fi ne doit pas figurer dans cette télémesure, même si la liaison est chiffrée."><label for="a4a3__4" title="Un mot de passe Wi-Fi ne doit pas figurer dans cette télémesure, même si la liaison est chiffrée.">D</label></div>
   <div class="qcm-option"><input type="radio" name="a4a3" id="a4a3__5" value="Une donnée personnelle, et des milliers de fois le poids d'une mesure, pour rien." aria-label="E — Une donnée personnelle, et des milliers de fois le poids d'une mesure, pour rien."><label for="a4a3__5" title="Une donnée personnelle, et des milliers de fois le poids d'une mesure, pour rien.">E</label></div>
 </fieldset>
     <button class="btn check" data-check="4" type="button">✅ Vérifier l'activité 4</button>
     <div class="feedback" id="fb4"></div>
     <details class="correction"><summary>📖 Correction</summary><div>
-      <p><b>Le mot de passe du réseau Wi-Fi du collège</b> — Un secret ne circule jamais dans un message : tout ce qui passe est lisible sur le chemin.</p>
+      <p><b>Le mot de passe du réseau Wi-Fi du collège</b> — Un mot de passe Wi-Fi ne doit pas figurer dans cette télémesure, même si la liaison est chiffrée.</p><figure id="v6-telemetrie-confidentielle" class="v6-repere" style="margin:1rem 0;padding:1rem;border:1px solid #a8c6df;border-left:5px solid #146485;border-radius:14px;background:#edf6fb;color:#12344b;break-inside:avoid"><figcaption style="font-weight:750;color:#12344b;font-size:1.04rem;margin-bottom:.7rem">Télémesure : codage n’est pas confidentialité</figcaption><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11.2rem),1fr));gap:.65rem"><div style="background:#fff;border:1px solid #b2cadd;border-radius:10px;padding:.7rem;min-width:0;color:#12344b"><small style="font-weight:750;display:block;color:#175775">ENCODAGE</small><strong style="font-size:1.13rem;display:block;color:#12344b;line-height:1.25;margin:.22rem 0">JSON</strong><span style="display:block;color:#25435b;font-size:.95rem;line-height:1.45">Organise les champs pour que le destinataire les interprète.</span></div><div style="background:#fff;border:1px solid #b2cadd;border-radius:10px;padding:.7rem;min-width:0;color:#12344b"><small style="font-weight:750;display:block;color:#175775">CHIFFREMENT</small><strong style="font-size:1.13rem;display:block;color:#12344b;line-height:1.25;margin:.22rem 0">Contenu protégé</strong><span style="display:block;color:#25435b;font-size:.95rem;line-height:1.45">Rend le contenu illisible pour qui ne possède pas les moyens de le déchiffrer.</span></div><div style="background:#fff;border:1px solid #b2cadd;border-radius:10px;padding:.7rem;min-width:0;color:#12344b"><small style="font-weight:750;display:block;color:#175775">MINIMISATION</small><strong style="font-size:1.13rem;display:block;color:#12344b;line-height:1.25;margin:.22rem 0">Données nécessaires</strong><span style="display:block;color:#25435b;font-size:.95rem;line-height:1.45">Même avec une liaison chiffrée, exclure tout mot de passe Wi-Fi de la mesure.</span></div></div><p style="font-size:.92rem;margin:.7rem 0 0;color:#25435b;line-height:1.45">La simulation est hors ligne : elle ne met en place aucun chiffrement réseau réel.</p></figure>
       <p><b>La photo de la classe qui a monté le jardin</b> — Une donnée personnelle, et des milliers de fois le poids d'une mesure, pour rien.</p>
       <p><b>Les 127 variables internes de la carte</b> — De l'énergie et de la place dépensées pour des valeurs dont personne n'a l'usage.</p>
       <p><b>L'humidité mesurée, avec son unité et son heure</b> — Celle-là s'envoie : c'est exactement ce dont le destinataire a besoin.</p>
@@ -3835,7 +3835,7 @@ body.ms details.epingle{display:none!important}
     <li><b>Identifiant</b> — inutile tant qu'il n'y a qu'un objet, indispensable au deuxième.
       On l'écrit dès le premier, parce qu'ajouter un champ après coup oblige à changer les deux
       côtés.</li>
-    <li><b>Unité</b> — un nombre sans unité n'est pas une grandeur. Le récepteur ne devine pas,
+    <li><b>Unité</b> — un nombre isolé ne suffit pas à identifier la grandeur et son unité. Le récepteur ne devine pas,
       et il ne doit pas deviner.</li>
     <li><b>Horodatage</b> — l'heure de la <em>mesure</em>, pas celle de la réception. Dès qu'il y
       a une file d'attente, les deux diffèrent.</li>

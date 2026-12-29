@@ -3736,6 +3736,18 @@ body.ms .re-bac-mode .re-bac-fondu{bottom:calc(84px + env(safe-area-inset-bottom
 })();
 </script>
 <!-- relief : fin -->
+<style>
+.b6-panel{border:1px solid #85a9bc;border-radius:13px;background:#eff7fb;color:#15394f;padding:14px;margin:12px 0}
+.b6-panel > h3,.b6-panel > p,.b6-panel > details summary,.b6-panel > details p,.b6-panel > table th,.b6-panel > table td,.b6-panel > p code{color:#15394f!important}
+.b6-panel > p{margin:6px 0 10px}.b6-panel > h3{margin:0 0 8px;font-size:1.04rem}
+.b6-panel > button,.b6-panel > .b6-interactive button{border:1px solid #245b79;border-radius:8px;background:#245b79;color:white;padding:8px 12px;font:inherit;cursor:pointer;margin:4px 3px}
+.b6-panel > button:focus-visible,.b6-panel > .b6-interactive button:focus-visible,.b6-panel > table select:focus-visible{outline:3px solid #b65b00;outline-offset:2px}
+.b6-panel > table{width:100%;border-collapse:collapse;table-layout:fixed}.b6-panel > table th,.b6-panel > table td{border:1px solid #a9c1d0;text-align:left;padding:7px;overflow-wrap:anywhere}
+.b6-panel > table th{background:#dcebf3}.b6-panel > table td{background:#fff}.b6-panel > table select{width:100%;min-width:0;background:#fff;color:#15394f;border:1px solid #69899b;border-radius:5px;padding:5px;font:inherit}
+.b6-panel > table select[data-b6-result="wrong"]{border:2px solid #9a3326}.b6-panel > table select[data-b6-result="ok"]{border:2px solid #24664d}
+.b6-print-blank{display:none} #b6-slot-1:not(:empty),#b6-slot-3:not(:empty){background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border-radius:8px;padding:8px} @media(max-width:500px){.b6-panel{padding:9px}.b6-panel > table th,.b6-panel > table td{padding:4px}}
+@media print{.b6-panel{background:white!important;color:#111!important;border:1px solid #777;break-inside:avoid}.b6-panel > button,.b6-interactive{display:none!important}.b6-panel > table select{display:none!important}.b6-panel .b6-print-blank{display:block;min-height:1.6em;border-bottom:1px dotted #777}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="qcm_3e_C7_capteur-confort-ny.html">🧠 QCM</a><a href="lexique_3e_C7.1.html">📖 Lexique</a></nav>
@@ -4075,7 +4087,24 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <section class="card" id="rp-act1">
 <h2>🧪 Activité 2 — Valider par des tests (C8) + <abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 1.3 Traiter des données <span class="chrono">⏱ ~25 min</span></h2>
 <div class="exo">
-<p>Protocole minimal — <em>trace CRCN 1.3 Traiter des données</em>. <br>Pour chaque scénario, PRÉDIS le comportement attendu, puis VÉRIFIE-le au simulateur de l'activité 0 (règle le curseur sur la valeur du scénario) et note ce que tu observes.</p>
+<p>Protocole minimal — <em>trace CRCN 1.3 Traiter des données</em>. <br>Pour chaque scénario, PRÉDIS le comportement attendu, puis VÉRIFIE-le au simulateur ci-dessous et note ce que tu observes.</p><div class="b6-panel" id="b6-thermo">
+<h3>Le simulateur de l'activité 0, à côté du tableau</h3>
+<p>Pour chaque ligne, fais ta prédiction puis clique sur sa température. Le bouton règle le <em>même</em> simulateur : reporte ce que son voyant indique.</p>
+<div class="b6-interactive"><button type="button" data-b6-temp="22" aria-label="Tester 22 degrés Celsius">22 °C</button><button type="button" data-b6-temp="28" aria-label="Tester 28 degrés Celsius">28 °C</button><button type="button" data-b6-temp="32" aria-label="Tester 32 degrés Celsius">32 °C</button><button type="button" data-b6-temp="24" aria-label="Tester 24 degrés Celsius">24 °C</button></div>
+<p role="status" aria-live="polite" id="b6-thermo-result">Choisis un scénario après avoir prédit son résultat.</p>
+<p><strong>Limite :</strong> ce banc valide le comportement du modèle pour les cas essayés ; il ne valide pas à lui seul un vrai capteur, sa précision ou son montage.</p>
+</div>
+<script>
+(function(){
+const p=document.getElementById('b6-thermo'),out=document.getElementById('b6-thermo-result');
+p.querySelectorAll('[data-b6-temp]').forEach(b=>b.addEventListener('click',()=>{
+ const source=document.getElementById('simT'),state=document.getElementById('simEtat');
+ if(!source||!state){out.textContent='Le simulateur original est indisponible.';return;}
+ source.value=b.dataset.b6Temp;source.dispatchEvent(new Event('input',{bubbles:true}));
+ out.textContent=source.value+' °C — voyant : '+state.textContent;
+}));
+})();
+</script>
 <table class="refs">
 <tr><th>Scénario</th><th>T (°C)</th><th>Ta prédiction</th><th>Observé au simulateur</th></tr>
 <tr><td>Salle fraîche</td><td>22</td><td><fieldset class="qcm-groupe" id="a2p1">
@@ -4137,7 +4166,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <li><p>Retour au frais — Essai 4 — observé</p><p>✅ <b>LED éteinte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'essai prouve que l'alerte s'arrête toute seule. Sans lui, on ne saurait pas si elle reste coincée.</p></li>
 </ul></section>
 <!-- questions-394 « a2p1 » : fin --><div>
-<p>22&nbsp;°C → OFF&nbsp;; <br>28&nbsp;°C → OFF&nbsp;: la règle est «&nbsp;strictement supérieur à 28&nbsp;», donc à 28 exactement, pas d'alerte — c'est le scénario FRONTIÈRE, le plus précieux du banc&nbsp;; <br>32&nbsp;°C → ON&nbsp;; <br>24&nbsp;°C → OFF. <br>Comportement conforme au besoin → décision <b>Validée</b>. <br>Tester = scénarios + attendu + observé, et TOUJOURS un cas frontière.</p></div></details>
+<p>22&nbsp;°C → OFF&nbsp;; <br>28&nbsp;°C → OFF&nbsp;: la règle est «&nbsp;strictement supérieur à 28&nbsp;», donc à 28 exactement, pas d'alerte — c'est le scénario FRONTIÈRE, le plus précieux du banc&nbsp;; <br>32&nbsp;°C → ON&nbsp;; <br>24&nbsp;°C → OFF. <br>Comportement du modèle conforme au besoin pour ces quatre cas → décision <b>Validée pour la simulation</b>. Un essai réel distinct reste nécessaire pour valider le capteur et son montage. <br>Tester = scénarios + attendu + observé, et TOUJOURS un cas frontière.</p></div></details>
 <div class="retenir" data-relief-cache><strong>À retenir&nbsp;:</strong> sans <b data-relief="n" data-def="Ce qu&#x27;on doit voir, écrit avant. En anglais : expected result.">résultat attendu</b> écrit AVANT le test, on ne valide rien. Le <b data-relief="n" data-def="L&#x27;essai fait à la valeur exacte du seuil. En anglais : edge case.">cas frontière</b> (T = seuil) est le plus important.</div>
 </div>
 </section>

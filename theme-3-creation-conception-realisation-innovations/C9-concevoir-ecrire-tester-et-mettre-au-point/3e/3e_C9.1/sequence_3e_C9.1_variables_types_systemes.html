@@ -3377,6 +3377,18 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- relief : fin -->
+<style>
+.b6-panel{border:1px solid #85a9bc;border-radius:13px;background:#eff7fb;color:#15394f;padding:14px;margin:12px 0}
+.b6-panel > h3,.b6-panel > p,.b6-panel > details summary,.b6-panel > details p,.b6-panel > table th,.b6-panel > table td,.b6-panel > p code{color:#15394f!important}
+.b6-panel > p{margin:6px 0 10px}.b6-panel > h3{margin:0 0 8px;font-size:1.04rem}
+.b6-panel > button,.b6-panel > .b6-interactive button{border:1px solid #245b79;border-radius:8px;background:#245b79;color:white;padding:8px 12px;font:inherit;cursor:pointer;margin:4px 3px}
+.b6-panel > button:focus-visible,.b6-panel > .b6-interactive button:focus-visible,.b6-panel > table select:focus-visible{outline:3px solid #b65b00;outline-offset:2px}
+.b6-panel > table{width:100%;border-collapse:collapse;table-layout:fixed}.b6-panel > table th,.b6-panel > table td{border:1px solid #a9c1d0;text-align:left;padding:7px;overflow-wrap:anywhere}
+.b6-panel > table th{background:#dcebf3}.b6-panel > table td{background:#fff}.b6-panel > table select{width:100%;min-width:0;background:#fff;color:#15394f;border:1px solid #69899b;border-radius:5px;padding:5px;font:inherit}
+.b6-panel > table select[data-b6-result="wrong"]{border:2px solid #9a3326}.b6-panel > table select[data-b6-result="ok"]{border:2px solid #24664d}
+.b6-print-blank{display:none} #b6-slot-1:not(:empty),#b6-slot-3:not(:empty){background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border-radius:8px;padding:8px} @media(max-width:500px){.b6-panel{padding:9px}.b6-panel > table th,.b6-panel > table td{padding:4px}}
+@media print{.b6-panel{background:white!important;color:#111!important;border:1px solid #777;break-inside:avoid}.b6-panel > button,.b6-interactive{display:none!important}.b6-panel > table select{display:none!important}.b6-panel .b6-print-blank{display:block;min-height:1.6em;border-bottom:1px dotted #777}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -3855,6 +3867,31 @@ body.ms details.epingle{display:none!important}
 3  passages = passages + groupe
 4  groupe = groupe - 1
 5  passages = passages + groupe</pre>
+<section class="b6-panel" id="b6-trace">
+<h3>Ma table de suivi — après chaque instruction</h3>
+<p>Renseigne chaque case avant de répondre aux cinq questions. « Non définie » signifie que la variable n'a pas encore reçu de valeur.</p>
+<table><thead><tr><th scope="col">Ligne</th><th scope="col">passages</th><th scope="col">groupe</th></tr></thead><tbody><tr><th scope="row">1</th><td><select id="b6_trace_1_passages" aria-label="Après la ligne 1 : passages"><option value="">Choisir…</option><option value="nd">Non définie</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span class="b6-print-blank" aria-hidden="true"></span></td><td><select id="b6_trace_1_groupe" aria-label="Après la ligne 1 : groupe"><option value="">Choisir…</option><option value="nd">Non définie</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span class="b6-print-blank" aria-hidden="true"></span></td></tr><tr><th scope="row">2</th><td><select id="b6_trace_2_passages" aria-label="Après la ligne 2 : passages"><option value="">Choisir…</option><option value="nd">Non définie</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span class="b6-print-blank" aria-hidden="true"></span></td><td><select id="b6_trace_2_groupe" aria-label="Après la ligne 2 : groupe"><option value="">Choisir…</option><option value="nd">Non définie</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span class="b6-print-blank" aria-hidden="true"></span></td></tr><tr><th scope="row">3</th><td><select id="b6_trace_3_passages" aria-label="Après la ligne 3 : passages"><option value="">Choisir…</option><option value="nd">Non définie</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span class="b6-print-blank" aria-hidden="true"></span></td><td><select id="b6_trace_3_groupe" aria-label="Après la ligne 3 : groupe"><option value="">Choisir…</option><option value="nd">Non définie</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span class="b6-print-blank" aria-hidden="true"></span></td></tr><tr><th scope="row">4</th><td><select id="b6_trace_4_passages" aria-label="Après la ligne 4 : passages"><option value="">Choisir…</option><option value="nd">Non définie</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span class="b6-print-blank" aria-hidden="true"></span></td><td><select id="b6_trace_4_groupe" aria-label="Après la ligne 4 : groupe"><option value="">Choisir…</option><option value="nd">Non définie</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span class="b6-print-blank" aria-hidden="true"></span></td></tr><tr><th scope="row">5</th><td><select id="b6_trace_5_passages" aria-label="Après la ligne 5 : passages"><option value="">Choisir…</option><option value="nd">Non définie</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span class="b6-print-blank" aria-hidden="true"></span></td><td><select id="b6_trace_5_groupe" aria-label="Après la ligne 5 : groupe"><option value="">Choisir…</option><option value="nd">Non définie</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span class="b6-print-blank" aria-hidden="true"></span></td></tr></tbody></table>
+<button type="button" id="b6-trace-check">Vérifier ma table</button>
+<p id="b6-trace-status" role="status" aria-live="polite">Aucune vérification.</p>
+<details><summary>Indice 1</summary><p>Une affectation change la variable située à gauche du signe égal. Les autres variables gardent leur valeur.</p></details>
+<details><summary>Indice 2</summary><p>Sur la ligne suivante, utilise les valeurs de la ligne précédente pour calculer l'expression à droite. Puis recopie la variable qui ne change pas.</p></details>
+</section>
+<script>
+(function(){
+const keys=['passages','groupe'], attendu=[['0','nd'],['0','3'],['3','3'],['3','2'],['5','2']];
+const cases=attendu.flatMap((r,i)=>r.map((v,j)=>({el:document.getElementById('b6_trace_'+(i+1)+'_'+keys[j]),v,row:i+1,key:keys[j]})));
+const status=document.getElementById('b6-trace-status');
+function clean(){cases.forEach(c=>{c.el.removeAttribute('data-b6-result');c.el.removeAttribute('aria-invalid')});status.textContent='Table modifiée : vérifie-la à nouveau.'}
+cases.forEach(c=>c.el.addEventListener('change',clean));
+document.getElementById('b6-trace-check').addEventListener('click',function(){
+ let good=0,missing=0,first=null;
+ for(const c of cases){const v=c.el.value;if(!v){missing++;c.el.removeAttribute('data-b6-result');c.el.removeAttribute('aria-invalid');}
+ else if(v===c.v){good++;c.el.setAttribute('data-b6-result','ok');c.el.removeAttribute('aria-invalid');}
+ else{c.el.setAttribute('data-b6-result','wrong');c.el.setAttribute('aria-invalid','true');if(!first)first=c;}}
+ status.textContent=good===10?'10/10 : table exacte. Passe aux cinq questions.':good+'/10 cases exactes. '+(missing?missing+' case(s) à compléter. ':'')+(first?'Reprends la ligne '+first.row+', colonne '+first.key+' : quelle est la valeur juste avant cette instruction ?':'');
+});
+})();
+</script>
     <div class="exo">
       <fieldset class="qcm-groupe" id="a2q1" data-melange="1">
   <legend>Que vaut <code>passages</code> après la ligne 3 ?</legend>
