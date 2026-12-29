@@ -3212,7 +3212,7 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- relief : fin -->
-</head>
+<style data-b8-route-style>.b8-route{margin:.65rem 0;padding:.65rem;border:1px solid #587888;border-radius:12px;background:var(--panel,#0d2347);color:var(--text,#e4eaf5);min-width:0}.b8-button,.b8-link{min-height:44px;padding:.55rem .7rem;border:1px solid #7894a7;border-radius:8px;color:#143942;background:#edf7f7;font:inherit;cursor:pointer;display:inline-flex;align-items:center;margin:.25rem 0}.b8-button:focus-visible,.b8-link:focus-visible{outline:3px solid #d88a35;outline-offset:2px}.b8-slot:not(:empty){padding:.4rem 0;min-width:0}@media screen{body.ms .b8-slot > [data-b8-actual-tool].ms-cache{display:block!important}body.ms #rp-act5:has(>h2:not(.ms-cache))>#b8-rp-act5-route{display:block!important}body.ms #rp-act6:has(>h2:not(.ms-cache))>#b8-rp-act6-route{display:block!important} }@media print{.b8-button{display:none!important}.b8-route:has(.b8-slot:empty){display:none!important}}</style><style data-b8-transfer-style>.b8-transfer{margin:.5rem 0 .85rem;padding:.65rem;border:1px solid #587888;border-radius:10px;background:#edf7f7;color:#143942;min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}.b8-transfer summary{display:list-item;cursor:pointer;min-height:44px;padding:.5rem 0;box-sizing:border-box;font-weight:700;color:#164b5b}.b8-transfer summary:focus-visible,.b8-tool-link:focus-visible{outline:3px solid #a34a00;outline-offset:2px}.b8-tool-link{display:inline-flex;align-items:center;min-height:44px;margin:.2rem 0;padding:.5rem;border:1px solid #426e7f;border-radius:8px;color:#143942!important;background:#fff!important} @media print{.b8-transfer{display:none!important}}</style></head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -3296,7 +3296,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
   <a class="seance-tab" href="sequence_3e_C9.2-C8.3_station_4_recette.html" data-page="4">Page 4<br><small>Protocole et recette · séances 7 et 8</small><span class="done" id="done-p4"></span></a>
 </nav>
 <div id="tachesBandeau" aria-live="polite" aria-label="Tâches de la séance en cours"></div>
-<section class="card" id="bancCard" aria-labelledby="banc-titre">
+<section class="card" id="bancCard" aria-labelledby="banc-titre" data-b8-actual-tool>
   <h2 id="banc-titre">🌀 Le banc d'essai de la station (version 🅱 — toujours disponible)</h2>
   <p class="activite-en-ligne">🌐 <b>Vittascience demande une connexion Internet.</b> Sans elle, le banc ci-dessous suffit&nbsp;: c'est la même station.</p>
   <p class="vs-ouvrir">Tu préfères ton programme en blocs&nbsp;? Ouvre <a class="btn vs-lien" href="https://fr.vittascience.com/arduino/" target="_blank" rel="noopener">▶ Vittascience (Arduino, bascule BLOCS)</a> dans un nouvel onglet.</p>
@@ -3364,7 +3364,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
 </section>
 
 <section class="card" id="rp-act5">
-  <h2>🖐 Séance 5 — L'humain dans la boucle : acquitter l'alarme</h2>
+  <h2>🖐 Séance 5 — L'humain dans la boucle : acquitter l'alarme</h2><div class="b8-route" id="b8-rp-act5-route"><p><b>Le vrai banc de la station</b> · Après ta prévision, rapproche le banc pour observer ta manipulation, sans réinitialiser.</p><button type="button" class="b8-button" data-b8-move="b8-rp-act5-slot" aria-controls="b8-rp-act5-slot" aria-expanded="false">Afficher ici</button><div class="b8-slot" id="b8-rp-act5-slot"></div></div>
   <p style="color:var(--hl);font-weight:600">Question directrice : comment le programme se souvient-il que l'agent a répondu — et comment sait-il l'oublier au bon moment ?</p>
 
   <div class="activite" id="act4">
@@ -3499,7 +3499,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
 </section>
 
 <section class="card" id="rp-act6">
-  <h2>🔧 Séance 6 — Sous le capot : lire le C++ et diagnostiquer une panne</h2>
+  <h2>🔧 Séance 6 — Sous le capot : lire le C++ et diagnostiquer une panne</h2><div class="b8-route" id="b8-rp-act6-route"><p><b>Le vrai banc de la station</b> · Reprends le banc pour tester ton diagnostic sur le même état.</p><button type="button" class="b8-button" data-b8-move="b8-rp-act6-slot" aria-controls="b8-rp-act6-slot" aria-expanded="false">Afficher ici</button><div class="b8-slot" id="b8-rp-act6-slot"></div></div>
   <p style="color:var(--hl);font-weight:600">Question directrice : qu'exécute vraiment la carte, et comment la trace du moniteur série aide-t-elle à trouver une panne ?</p>
 
   <div class="activite" id="act5">
@@ -3588,7 +3588,7 @@ vent(km/h)=186  niveau=3</pre>
   <div class="qcm-option"><input type="radio" name="a5_q5" id="a5_q5__4" value="le CAN ne sait pas compter au-delà de 100, donc toute vitesse plus forte se lit comme une veille" data-pourquoi="Le CAN lit jusqu'à 1023 : la vitesse affichée dépasse déjà 100. Relis les valeurs du moniteur série, puis cherche la ligne du programme qui les calcule."><label for="a5_q5__4">le CAN ne sait pas compter au-delà de 100, donc toute vitesse plus forte se lit comme une veille</label></div>
 </fieldset></div>
       <label for="a5_exp" style="display:block;margin-top:10px"><b>Justifie :</b> pourquoi la panne ne peut PAS venir du capteur ni de la conversion ? Appuie-toi sur la trace.</label>
-      <textarea id="a5_exp" placeholder="La trace montre que…"></textarea>
+      <details class="b8-transfer" data-b8-transfer="diagnostic"><summary>🔎 Changer un élément à la fois · geste de raisonnement facultatif</summary><p>Dans le labo de New York, une balise fictive ne réagit plus après réinitialisation. On veut distinguer un défaut d’entrée d’un défaut d’affichage. Avant de tester, décris une observation qui aiderait à séparer les deux hypothèses.</p><details><summary>Indice pour vérifier ta démarche (sans réponse)</summary><p>Observe successivement ce qui est reçu et ce qui est produit ; ne modifie pas plusieurs éléments à la fois. Le banc de la page est une simulation.</p></details></details><textarea id="a5_exp" placeholder="La trace montre que…"></textarea>
 <details class="etayage">
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence scientifique. <br>Recopie-les et complète chaque «&nbsp;____&nbsp;».</p>
@@ -5785,5 +5785,5 @@ window.addEventListener("load", () => requestAnimationFrame(() => {
   });
 }));
 </script>
-</body>
+<script data-b8-route-script>(function(){const nodes=["bancCard"].map(id=>document.getElementById(id));if(nodes.some(n=>!n))return;const buttons=[...document.querySelectorAll('[data-b8-move]')];let markers=[],active=null;const where=b=>document.getElementById(b.dataset.b8Move);function sync(){buttons.forEach(b=>{const open=active===b&&nodes.every(n=>n.parentElement===where(b));if(b.getAttribute('aria-expanded')!==String(open))b.setAttribute('aria-expanded',String(open));const label=open?'Remettre à sa place':'Afficher ici';if(b.textContent!==label)b.textContent=label;});}function clear(){markers.forEach(m=>m.remove());markers=[];active=null;}function restore(){nodes.forEach((n,i)=>{if(markers[i]&&markers[i].parentNode&&n.parentElement===where(active))markers[i].after(n)});clear();sync();}buttons.forEach(b=>b.addEventListener('click',()=>{if(active===b){restore();return;}if(!active){markers=nodes.map(n=>{const m=document.createComment('place originale de l’outil');n.before(m);return m;});}active=b;const slot=where(b);nodes.forEach(n=>slot.appendChild(n));sync();}));function check(){if(!active)return;if(nodes.some(n=>n.parentElement!==where(active))){clear();sync();return;}const zone=active.closest('.b8-route').parentElement,heading=zone.querySelector(':scope > h2,:scope > header'),panel=zone.closest('.seance-panel');if((panel&&!panel.classList.contains('active'))||(document.body.classList.contains('ms')&&(zone.classList.contains('ms-cache')||(heading&&heading.classList.contains('ms-cache'))))){restore();}}const observer=new MutationObserver(check);observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});window.addEventListener('beforeprint',()=>{if(active)restore()});sync();})();</script></body>
 </html>

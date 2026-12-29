@@ -3132,10 +3132,10 @@ body.ms details.epingle{display:none!important}
 .b6-panel > table{width:100%;border-collapse:collapse;table-layout:fixed}.b6-panel > table th,.b6-panel > table td{border:1px solid #a9c1d0;text-align:left;padding:7px;overflow-wrap:anywhere}
 .b6-panel > table th{background:#dcebf3}.b6-panel > table td{background:#fff}.b6-panel > table select{width:100%;min-width:0;background:#fff;color:#15394f;border:1px solid #69899b;border-radius:5px;padding:5px;font:inherit}
 .b6-panel > table select[data-b6-result="wrong"]{border:2px solid #9a3326}.b6-panel > table select[data-b6-result="ok"]{border:2px solid #24664d}
-.b6-print-blank{display:none} #b6-slot-1:not(:empty),#b6-slot-3:not(:empty){background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border-radius:8px;padding:8px} @media(max-width:500px){.b6-panel{padding:9px}.b6-panel > table th,.b6-panel > table td{padding:4px}}
+.b6-print-blank{display:none} #b6-slot-1:not(:empty),#b6-slot-2:not(:empty),#b6-slot-3:not(:empty){background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border-radius:8px;padding:8px} @media(max-width:500px){.b6-panel{padding:9px}.b6-panel > table th,.b6-panel > table td{padding:4px}}
 @media print{.b6-panel{background:white!important;color:#111!important;border:1px solid #777;break-inside:avoid}.b6-panel > button,.b6-interactive{display:none!important}.b6-panel > table select{display:none!important}.b6-panel .b6-print-blank{display:block;min-height:1.6em;border-bottom:1px dotted #777}}
 </style>
-</head>
+<style data-b8-transfer-style>.b8-transfer{margin:.5rem 0 .85rem;padding:.65rem;border:1px solid #587888;border-radius:10px;background:#edf7f7;color:#143942;min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}.b8-transfer summary{display:list-item;cursor:pointer;min-height:44px;padding:.5rem 0;box-sizing:border-box;font-weight:700;color:#164b5b}.b8-transfer summary:focus-visible,.b8-tool-link:focus-visible{outline:3px solid #a34a00;outline-offset:2px}.b8-tool-link{display:inline-flex;align-items:center;min-height:44px;margin:.2rem 0;padding:.5rem;border:1px solid #426e7f;border-radius:8px;color:#143942!important;background:#fff!important} @media print{.b8-transfer{display:none!important}}</style></head>
 <body>
 
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="lexique_3e_C7.8.html">📖 Lexique</a></nav>
@@ -3690,7 +3690,7 @@ body.ms details.epingle{display:none!important}
 
 
 <section class="card" id="rp-act2">
-  <h2>🤝 Activité 2 — Écrire la règle d'accord ⏱ ~25 min</h2>
+  <h2>🤝 Activité 2 — Écrire la règle d'accord ⏱ ~25 min</h2><div class="b6-panel" id="b6-liaison-2"><h3>Le même banc, pendant la règle d’accord</h3><p>Avant d’écrire ta règle, rapproche le vrai banc. Le message et la configuration en cours restent inchangés.</p><button type="button" data-b6-move="b6-slot-2" aria-controls="b6-slot-2" aria-expanded="false">Afficher le banc ici</button><div id="b6-slot-2"></div></div>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> transformer « les deux sont d'accord » en une règle qu'une
   machine peut appliquer. <b>Compétence :</b> 3e_C7.8. <b>Production attendue :</b> 3 réponses
   + une règle rédigée.</p></details>
@@ -3731,7 +3731,7 @@ body.ms details.epingle{display:none!important}
     <p><b>Écris ta règle en une phrase complète</b>, telle qu'un programme pourrait l'appliquer :
     dis <em>sur quoi</em> l'accord porte, <em>quelle fraîcheur</em> tu exiges, et <em>ce qui se
     passe</em> quand la règle est vérifiée.</p>
-    <textarea aria-label="La sirène part si …, à condition que …, et alors …" id="a2regle" rows="3" placeholder="La sirène part si …, à condition que …, et alors …"></textarea>
+    <details class="b8-transfer" data-b8-transfer="fraicheur"><summary>🔎 Recevoir n’est pas valider · geste de raisonnement facultatif</summary><p>Cas fictif : deux stations d’essai new-yorkaises fournissent un même message mais l’un des horodatages est absent. Tu veux réutiliser cette règle sur la station pédagogique de Sainte-Luce. Que dois-tu relever pour pouvoir juger si les deux mesures sont comparables ?</p><details><summary>Indice pour vérifier ta démarche (sans réponse)</summary><p>Distingue la réception du message, sa date et la validité pour la décision. Ce test n’est pas une preuve de fiabilité d’une station réelle.</p></details></details><textarea aria-label="La sirène part si …, à condition que …, et alors …" id="a2regle" rows="3" placeholder="La sirène part si …, à condition que …, et alors …"></textarea>
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est le même : ces phrases donnent le départ, pas la réponse.</p><ul><li>« La sirène part si les deux stations annoncent …, à condition que leurs messages datent de moins de … minutes, et alors …. »</li><li>« L'accord porte sur … (le niveau / la vitesse / …) ; la fraîcheur exigée est … ; quand la règle est vérifiée, la station … »</li></ul></details>
     <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
     <div class="feedback" id="fb2"></div>
@@ -5038,8 +5038,9 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
    Le même banc, une fois déplacé, reste lisible auprès de l'activité active. */
 @media screen{
  body.ms #rp-act1:has(>h2:not(.ms-cache)) > #b6-liaison-1,
+ body.ms #rp-act2:has(>h2:not(.ms-cache)) > #b6-liaison-2,
  body.ms #rp-act3:has(>h2:not(.ms-cache)) > #b6-liaison-3 {display:block!important}
- #b6-slot-1 > #outilBanc, #b6-slot-3 > #outilBanc{display:block!important}
+ #b6-slot-1 > #outilBanc, #b6-slot-2 > #outilBanc, #b6-slot-3 > #outilBanc{display:block!important}
 }
 </style>
 <script>
@@ -5053,8 +5054,7 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
   if(bank.parentElement===slot){
    if(origin&&origin.parentNode){origin.after(bank);origin.remove();origin=null;}
   }else{
-   if(origin)origin.remove();
-   origin=document.createComment('place du banc avant déplacement local');bank.before(origin);slot.appendChild(bank);
+   if(!origin){origin=document.createComment('place du banc avant déplacement local');bank.before(origin);}slot.appendChild(bank);
   }
   sync();
  }));

@@ -3242,6 +3242,20 @@ a[data-v7-outil-ici]:focus-visible{outline:3px solid #1b6297;outline-offset:3px}
 @media screen {body.ms .v7-pied-outil:not([hidden]),body.ms .v7-pied-outil:not([hidden]) > #outilBanc,body.ms .v7-pied-outil:not([hidden]) > #etabli{display:block!important}body.ms .v7-pied-outil[hidden]{display:none!important}}
 @media print {.v7-outil-note{display:none!important}}
 </style>
+<style id="v8-preuve-style">
+.v8-preuve{margin:1rem 0;padding:1rem;border:1px solid #a6c5dc;border-left:5px solid #146485;border-radius:14px;background:#edf6fb;color:#12344b;break-inside:avoid;overflow-wrap:anywhere}
+.v8-preuve h3{color:#12344b!important;font-size:1.08rem;line-height:1.35;margin:0 0 .45rem}
+.v8-preuve p,.v8-preuve dd,.v8-preuve dt{color:#25435b!important;line-height:1.46}
+.v8-preuve .v8-type{display:block;color:#175775!important;font-size:.81rem;font-weight:750;letter-spacing:.025em;margin:0 0 .35rem}
+.v8-preuve .v8-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.6rem;margin:.75rem 0}
+.v8-preuve .v8-grille>div{border:1px solid #b5cddf;background:#fff;border-radius:10px;padding:.7rem;min-width:0}
+.v8-preuve dt{font-weight:760;margin:0 0 .25rem}.v8-preuve dd{margin:0;font-size:.95rem}
+.v8-preuve details{background:#e2eef5;border:1px solid #a6c5dc;border-radius:9px;margin:.45rem 0;padding:.6rem .7rem;color:#15394f}
+.v8-preuve summary{cursor:pointer;color:#15394f!important;font-weight:700;line-height:1.35;min-height:44px;box-sizing:border-box;padding:.38rem 0}
+.v8-preuve summary:focus-visible{outline:3px solid #1b6297;outline-offset:3px}
+.v8-preuve details p{margin:.5rem 0 0}
+@media print{.v8-preuve details{display:none!important}.v8-preuve{background:white!important;border:1px solid #777;color:#111;break-inside:avoid}}
+</style>
 </head>
 <body>
 
@@ -3943,6 +3957,7 @@ cette pièce — et pas pour la raison qu'on croit. <br>Les deux qui restent la 
       sur deux jauges séparées, parce qu'on les confond tout le temps.</li>
   </ul>
 
+<aside class="v8-preuve" id="v8-preuve-4e_c7-7" aria-labelledby="v8-preuve-4e_c7-7-titre"><span class="v8-type">ENTRAÎNEMENT FACULTATIF · 1 minute · sans note</span><h3 id="v8-preuve-4e_c7-7-titre">La mesure dépasse-t-elle sûrement la tolérance ?</h3><p>Exemple théorique séparé de la fabrication étudiée : une fente de 12,0 ± 0,3 mm, soit 11,7 à 12,3 mm.</p><dl class="v8-grille"><div><dt>Mesure A</dt><dd>11,9 mm ; incertitude supposée ± 0,2 mm.</dd></div><div><dt>Mesure B</dt><dd>12,2 mm ; incertitude supposée ± 0,2 mm.</dd></div><div><dt>Plage admise</dt><dd>De 11,7 à 12,3 mm, bornes incluses.</dd></div></dl><p><strong>Quelle mesure permet d’affirmer la conformité dans cette convention ? Laquelle exige une mesure plus précise ?</strong></p><details><summary>Indice (si besoin)</summary><p>Pour chaque mesure, construis sa plage possible : valeur − 0,2 à valeur + 0,2.</p></details><details><summary>Comparer mon raisonnement</summary><p>A : 11,7 à 12,1, toute la plage est admise. B : 12,0 à 12,4, la plage déborde. B n’est pas forcément non conforme : l’incertitude empêche de conclure avec la même assurance.</p></details></aside>
 </section>
 
 <section class="card" id="billetSortie">

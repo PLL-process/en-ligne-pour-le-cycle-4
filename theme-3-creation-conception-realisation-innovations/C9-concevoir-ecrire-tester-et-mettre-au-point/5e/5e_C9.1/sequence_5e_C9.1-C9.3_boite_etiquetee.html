@@ -3205,6 +3205,20 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- relief : fin -->
+<style id="v8-preuve-style">
+.v8-preuve{margin:1rem 0;padding:1rem;border:1px solid #a6c5dc;border-left:5px solid #146485;border-radius:14px;background:#edf6fb;color:#12344b;break-inside:avoid;overflow-wrap:anywhere}
+.v8-preuve h3{color:#12344b!important;font-size:1.08rem;line-height:1.35;margin:0 0 .45rem}
+.v8-preuve p,.v8-preuve dd,.v8-preuve dt{color:#25435b!important;line-height:1.46}
+.v8-preuve .v8-type{display:block;color:#175775!important;font-size:.81rem;font-weight:750;letter-spacing:.025em;margin:0 0 .35rem}
+.v8-preuve .v8-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.6rem;margin:.75rem 0}
+.v8-preuve .v8-grille>div{border:1px solid #b5cddf;background:#fff;border-radius:10px;padding:.7rem;min-width:0}
+.v8-preuve dt{font-weight:760;margin:0 0 .25rem}.v8-preuve dd{margin:0;font-size:.95rem}
+.v8-preuve details{background:#e2eef5;border:1px solid #a6c5dc;border-radius:9px;margin:.45rem 0;padding:.6rem .7rem;color:#15394f}
+.v8-preuve summary{cursor:pointer;color:#15394f!important;font-weight:700;line-height:1.35;min-height:44px;box-sizing:border-box;padding:.38rem 0}
+.v8-preuve summary:focus-visible{outline:3px solid #1b6297;outline-offset:3px}
+.v8-preuve details p{margin:.5rem 0 0}
+@media print{.v8-preuve details{display:none!important}.v8-preuve{background:white!important;border:1px solid #777;color:#111;break-inside:avoid}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -4186,6 +4200,7 @@ annee = 2026
   <textarea id="bilanFlou" data-flou data-save rows="2" style="width:100%" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
   <details class="etayage"><summary>🪜 Version étayée — une phrase à compléter</summary>
   <ul><li>Je ne sais pas encore ____ ; je le reprends à la séance ____ , ou dans le QCM, mode «&nbsp;Uniquement mes erreurs&nbsp;».</li></ul></details>
+<aside class="v8-preuve" id="v8-preuve-5e_c9-1" aria-labelledby="v8-preuve-5e_c9-1-titre"><span class="v8-type">ENTRAÎNEMENT FACULTATIF · 1 minute · sans note</span><h3 id="v8-preuve-5e_c9-1-titre">Même résultat final, histoires différentes</h3><p>Exemple nouveau : un compteur de prêts d’un club de lecture de Brooklyn. Ce n’est pas le compteur du défi de la séquence.</p><dl class="v8-grille"><div><dt>Journal A</dt><dd>Départ : 3. Puis +1 prêt, puis −1 retour.</dd></div><div><dt>Journal B</dt><dd>Départ : 3. Aucune opération.</dd></div><div><dt>Bilan affiché</dt><dd>3 prêts dans les deux cas.</dd></div></dl><p><strong>Quel journal prouve que le programme a traité les deux événements ? Pourquoi le résultat final seul ne suffit-il pas ?</strong></p><details><summary>Indice (si besoin)</summary><p>Compare les étapes et non seulement la dernière valeur.</p></details><details><summary>Comparer mon raisonnement</summary><p>A contient effectivement les deux mises à jour ; B n’en contient aucune. La même valeur finale ne prouve pas l’exécution du même scénario. Un journal de test permet de retrouver les événements.</p></details></aside>
 </section>
 
 <section class="card" id="entrainement">

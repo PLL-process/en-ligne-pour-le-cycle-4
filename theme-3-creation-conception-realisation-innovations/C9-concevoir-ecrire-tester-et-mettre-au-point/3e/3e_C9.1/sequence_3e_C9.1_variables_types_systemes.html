@@ -3400,7 +3400,7 @@ body.ms details.epingle{display:none!important}
 body:not(.ms) .b6-relecture[data-b6-relecture="variables"],body.ms .b6-relecture[data-b6-relecture="variables"]:not(.ms-dessin-seul){display:none!important}
 @media print{.b6-relecture{display:none!important}}
 </style>
-</head>
+<style data-b8-demo-style>@media screen{body.ms #act5:has(.exo:not(.ms-cache)>fieldset#a5q1:not(.ms-cache):not(.ms-origine))>#b8-demo-bench.ms-cache,body.ms #act5:has(.exo:not(.ms-cache)>fieldset#a5q2:not(.ms-cache):not(.ms-origine))>#b8-demo-bench.ms-cache,body.ms #act5:has(.exo:not(.ms-cache)>fieldset#a5q3:not(.ms-cache):not(.ms-origine))>#b8-demo-bench.ms-cache{display:block!important} #b8-demo-bench{overflow-x:auto;max-width:100%;min-width:0}}</style><style data-b8-transfer-style>.b8-transfer{margin:.5rem 0 .85rem;padding:.65rem;border:1px solid #587888;border-radius:10px;background:#edf7f7;color:#143942;min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}.b8-transfer summary{display:list-item;cursor:pointer;min-height:44px;padding:.5rem 0;box-sizing:border-box;font-weight:700;color:#164b5b}.b8-transfer summary:focus-visible,.b8-tool-link:focus-visible{outline:3px solid #a34a00;outline-offset:2px}.b8-tool-link{display:inline-flex;align-items:center;min-height:44px;margin:.2rem 0;padding:.5rem;border:1px solid #426e7f;border-radius:8px;color:#143942!important;background:#fff!important} @media print{.b8-transfer{display:none!important}}</style></head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -4585,7 +4585,7 @@ print(message, minutes, "min |", temperature_c, "C")
 </fieldset>
 </div>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c400c5b77bb" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>② Le banc de démonstration :</b> <b data-relief="c">clique</b> les 4 boutons ▶. <br>Il exécute la fonction du document 3, avec <code>air &gt; 100</code> — pas encore la tienne : elle passe au banc à l'étape ④.</div>
-    <div class="bench">
+    <div class="bench" id="b8-demo-bench">
       <table aria-label="Banc de démonstration : la fonction du document 3, avec air &gt; 100">
         <tr><th>Test</th><th>air</th><th>train_arrive</th><th>Attendu (besoin)</th><th>Obtenu</th><td></td></tr>
         <tr><td>T1 — heure de pointe polluée</td><td data-l="air">150</td><td data-l="train_arrive">False</td><td data-l="attendu">3</td><td class="res" id="bt1" data-l="obtenu">—</td><td><button class="btn ghost bench-run" data-t="1" type="button" aria-label="Exécuter le test T1 du banc de démonstration">▶ T1</button></td></tr>
@@ -4618,7 +4618,7 @@ print(message, minutes, "min |", temperature_c, "C")
   <div class="qcm-option"><input type="radio" name="a5q3" id="a5q3__4" value="changer aussi les autres return" data-pourquoi="Les tests T1, T2 et T3 passaient déjà : les autres return répondent bien au besoin. Relis les tests T1, T2 et T3 et vérifie s'ils passaient déjà."><label for="a5q3__4">changer aussi les autres return</label></div>
   <div class="qcm-option"><input type="radio" name="a5q3" id="a5q3__1" value="rien : la correction est évidente" data-pourquoi="Une correction peut casser ailleurs : comment le saurais-tu sans preuve ? Relance tous les tests après la correction et compare les résultats."><label for="a5q3__1">rien : la correction est évidente</label></div>
 </fieldset>
-<fieldset class="qcm-groupe qcm-rangee" id="a5q4" data-melange="1">
+<details class="b8-transfer" data-b8-transfer="test-fonction"><summary>🔎 Un test qui distingue deux programmes · geste de raisonnement facultatif</summary><p>Cas fictif : le programme d’un distributeur à Brooklyn se comporte pareil sur trois cas déjà testés. Un second programme diffère uniquement quand le stock est exactement nul. Propose un quatrième test AVANT d’exécuter ton programme de ventilation.</p><details><summary>Indice pour vérifier ta démarche (sans réponse)</summary><p>Un bon jeu de tests cherche d’abord une valeur qui distingue les deux hypothèses ; il ne suffit pas d’accumuler des cas similaires.</p></details></details><p class="b8-route-direct"><a class="b8-tool-link" href="#vs3">Revenir à MON éditeur Python</a> <a class="b8-tool-link" href="#bancEleve">Mon banc de tests (après prédiction)</a> · Les deux outils de cette page sont ceux où ta fonction a été saisie.</p><fieldset class="qcm-groupe qcm-rangee" id="a5q4" data-melange="1">
   <legend>Air à 150 ET un train qui arrive : deux conditions vraies. Que doit renvoyer la fonction ?</legend>
   <div class="qcm-option"><input type="radio" name="a5q4" id="a5q4__1" value="2" data-pourquoi="Le train arrive, mais l'air est pollué aussi : relis le besoin, quelle condition passe en premier ?"><label for="a5q4__1">2</label></div>
   <div class="qcm-option"><input type="radio" name="a5q4" id="a5q4__2" value="5" data-pourquoi="Une fonction renvoie une seule valeur : return arrête la fonction, il n'additionne pas deux vitesses. Relis la fonction et repère ce que fait return dès qu'il est atteint."><label for="a5q4__2">5</label></div>
