@@ -4935,6 +4935,21 @@ document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click
   if(onglet){ onglet.click(); }
 }));
 
+/* Structure contrôlable d’un protocole libre : aucun contrôle par mots-clés
+   ne démontre à lui seul la qualité scientifique ou la faisabilité du protocole. */
+const structureProtocole = t => {
+  const b=t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const lignes=b.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const etapes=lignes.length===5 && lignes.every((x,i)=>new RegExp("^"+(i+1)+"\\s*[.)\\-:]\\s*\\S").test(x));
+  const grandeur=/temperature/.test(b) && /°\s*c\b|degres?\s+celsius/.test(b);
+  const appareil=/thermometre|capteur|sonde|enregistreur|station/.test(b);
+  const points=/points?\s+de\s+mesure|(?:\d+|deux|trois|quatre|cinq|plusieurs)\s+points?\b|endroits?|positions?|emplacements?|haut|bas|centre|coin|proche|loin|niveau|entree|plafond/.test(b);
+  const moments=/moment|heure|matin|midi|soir|minute|jour|pic|releve/.test(b) &&
+                /\b(?:\d+|deux|trois|quatre|cinq|plusieurs)\s+(?:releves?|mesures?|fois)\b/.test(b);
+  const constantes=/constant|meme (heure|position|endroit|place|condition)|porte (fermee|close)|sans changer|identique/.test(b);
+  return {etapes,grandeur,appareil,points,moments,constantes,complet:etapes && grandeur && appareil && points && moments && constantes};
+};
+
 /* ══════ Vérificateurs ══════ */
 const CHECKS = {
   0: function(){
@@ -4990,24 +5005,17 @@ const CHECKS = {
                a3_5:"que la solution doit faire gagner au moins 9 °C au pic",
                a3_6:"ne dit rien du pic d'été"};
     let ok=0; Object.entries(att).forEach(([id,v])=>{ if(val(id)===v) ok++; });
-    /* un protocole se juge à ce qu'il contient, pas à sa longueur : cinq étapes DISTINCTES
-       (1 à 5, chacune une fois), une grandeur avec son unité, l'appareil, et les conditions à
-       maintenir constantes (audit du 08/09, point A02 — avant, quatre chiffres suffisaient) */
     const t = val("a3_prot").trim();
-    const b = t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    const numeros = new Set((b.match(/(?:^|\s)([1-5])\s?[.)\-:]/gm)||[]).map(x=>x.trim()[0]));
-    const etapes = numeros.size >= 5;
-    const unite = /°c|degre/.test(b);
-    const appareil = /thermometre|capteur|sonde|enregistreur|station/.test(b);
-    const constantes = /constant|meme (heure|position|endroit|place)|porte (fermee|close)|sans changer|identique/.test(b);
-    const complet = t.length >= 120 && etapes && unite && appareil && constantes;
+    const r = structureProtocole(t);
     let manque = "";
-    if(!etapes) manque = " Ton protocole doit compter CINQ étapes numérotées de 1 à 5, chacune sur sa ligne.";
-    else if(!unite) manque = " Écris la grandeur mesurée AVEC son unité (°C).";
-    else if(!appareil) manque = " Nomme l'appareil de mesure (thermomètre, capteur, sonde…).";
-    else if(!constantes) manque = " Il manque les conditions à maintenir CONSTANTES d'une mesure à l'autre (position du capteur, porte, machines allumées).";
-    else if(t.length < 120) manque = " Développe un peu chaque étape : un protocole doit pouvoir être suivi par quelqu'un d'autre.";
-    return {score:ok,total:6,valide: ok>=5 && complet, extra: manque};
+    if(!r.etapes) manque += " Écris cinq étapes distinctes, numérotées de 1 à 5 dans l’ordre, chacune sur sa ligne.";
+    if(!r.grandeur) manque += " Nomme la grandeur (température) et son unité (°C ou degrés Celsius).";
+    if(!r.appareil) manque += " Nomme l’appareil de mesure (thermomètre, capteur, sonde…).";
+    if(!r.points) manque += " Précise les points ou positions de mesure.";
+    if(!r.moments) manque += " Précise les moments et le nombre de relevés.";
+    if(!r.constantes) manque += " Indique les conditions à maintenir constantes.";
+    manque += r.complet ? " La structure et les repères de méthode sont présents. Relis les cinq étapes avec le corrigé : la faisabilité et la rigueur du protocole restent à évaluer avec ton professeur." : " Reprends chaque étape avec les critères de la consigne.";
+    return {score:ok,total:6,valide:ok>=5 && r.complet,extra:manque,relecture:true};
   },
   4: function(){
     const att={a4_1:"une seule, S3 le climatiseur",
@@ -5039,7 +5047,8 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
     const n=btn.dataset.check, r=CHECKS[n](), fb=$("fb"+n), ratio=r.score/r.total;
     let msg = r.score + " / " + r.total + (n==="0" ? " réponses justes." : " points validés.");
     // Le billet d'entrée n'est ni noté ni commenté comme une activité : il oriente (règle n°26).
-    if(n==="0"){ fb.className="feedback show" + (r.valide ? " ok" : ""); }
+    if(r.relecture){ fb.className="feedback show" + (r.valide ? " ok" : " mixte"); msg=r.score+" / "+r.total+" réponses à choix justes."; }
+    else if(n==="0"){ fb.className="feedback show" + (r.valide ? " ok" : ""); }
     else if(r.valide){ fb.className="feedback show ok"; msg += " " + ENC_OK[r.score%3] + " Ouvre la correction : elle explique aussi les réponses fausses."; }
     else if(ratio>=0.5){ fb.className="feedback show mixte"; msg += " " + ENC_MI[r.score%3]; }
     else { fb.className="feedback show err"; msg += " " + ENC_KO[r.score%3] + " Ouvre l'aide de niveau 2, puis reprends."; }

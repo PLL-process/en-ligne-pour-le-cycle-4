@@ -102,3 +102,7 @@ Blender d'avant et ses deux images (`.png`) ont quitté le site ; ils restent da
 - `Images/situation_borne_pekin_documentee.jpg` — illustration originale ChatGPT IA, 1536 × 1024, SHA256 `b944b85b0f62c32338784c92360b49d827ca9fe487921147bce643b25995fb68`. Scène fictive, personnages anonymes, composition inspirée d’une vraie borne du métro de Pékin ; l’image ne constitue pas un relevé des événements. Éclairage artificiel cohérent, écran et fentes lisibles, aucune cause d’abandon révélée.
 - `Images/reference_borne_dongdan_pekin_2018.jpg` — photographie réelle intégrale, [FLASHPACKER TRAVELGUIDE, 29/07/2018, Dongdan](https://commons.wikimedia.org/wiki/File:China_Peking_Ticketautomat_Metro_(44042314760).jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), 4032 × 3024, SHA1 `1340f892fc71ce169c68fee5634de4eea2cc853d`, identique à la source Commons. Attribution visible dans la page.
 - Visuel Canva initial conservé. Introduction, données simulées, films, voix, modèle 3D, exercices et scripts inchangés.
+
+## Compatibilité des documents SVG — 29 décembre 2026
+
+- Images/six_modes_de_representation_portable.svg : copie de compatibilité inter-moteurs de Images/six_modes_de_representation.svg. Attributs explicites de couleur et taille des textes et, le cas échéant, rayon SVG2 ; intitulés, valeurs, coordonnées et ordre des objets inchangés. Ancien SVG conservé, licence et crédits originaux inchangés. Exports Inkscape vérifiés avant/après.
