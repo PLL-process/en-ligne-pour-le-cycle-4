@@ -235,3 +235,9 @@ Dessins originaux, écrits en code dans la page (aucun fichier image), par l'éc
 | Bloc | Ce que montre le dessin | Source |
 |---|---|---|
 | `#ep-chengdu-tri` | trois relevés de poussières imaginés pour l'essai, dans un petit tableau dont les cellules se déplacent au tri | `_generation/essais_predits/ep-chengdu-tri.ep` |
+
+
+## 29/12/2026 — P2, planche de pesée pour impression (Sentinelle du Continuum)
+
+- `Images/trois-principes_p2_pesee_3d_impression_complete.jpg` : JPEG 1440 × 1014, SHA256 `e85e2abd2f3120270ab32e80ca70383650a815e7430df09b943d0a3fedc4856f`. Montage du rendu Blender original `trois-principes_p2_pesee_3d_impression.jpg` (28/11/2026, CC0) recadré et de deux photogrammes exacts du film original `Films/poussiere_pesee_fonctionnement.mp4`, 8,30 s (100 000 µg), 34,00 s (100 020 µg). Crop commun (38, 294, 951, 844) en pixels 1200×844, uniquement redimensionné, pas de retouche des valeurs ni de génération d'image. Les légendes « avant », « après 24 h » et le numéro 4 identifient la balance. Ces valeurs sont illustratives, pas un relevé réel.
+- Film, sous-titres, voix, fichier générateur Blender `generer.py` et image de la planche précédente conservés octet pour octet ; aucun nouveau contenu filmé ni changement aux questions.
