@@ -1,0 +1,20 @@
+quand @greenFlag est cliqué
+mettre [Humidite \(%\) v] à (40)
+mettre [Heure \(h\) v] à (7)
+mettre [Pompe \(0/1\) v] à (0)
+répéter indéfiniment
+  si <(Pompe \(0/1\) :: variables) = (1)> alors
+    basculer sur le costume [en_marche v]
+  sinon
+    basculer sur le costume [arretee v]
+  fin
+  attendre (0.1) secondes
+fin
+
+quand la touche [t v] est pressée
+demander [Humidité du sol \(%\) : saisis une valeur de 0 à 100.] et attendre
+mettre [Humidite \(%\) v] à (réponse)
+demander [Heure \(h\), de 0 à 23. Pour 6 h 30, saisis 6.5.] et attendre
+mettre [Heure \(h\) v] à (réponse)
+
+quand la touche [espace v] est pressée
