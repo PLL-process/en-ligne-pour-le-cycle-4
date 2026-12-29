@@ -3753,6 +3753,41 @@ body.ms details.epingle{display:none!important}
       à vérifier.</p>
     </div></details>
   </div>
+  <details id="patere-sollicitations" class="aide" style="margin:1rem 0">
+    <summary>🔬 Loupe d’ingénieur — une éprouvette n’est pas une patère</summary>
+    <div style="background:#f4f8fc;color:#16344c;border:1px solid #86a8c0;border-radius:14px;padding:12px">
+      <p style="margin:0 0 8px"><b>Atelier fictif de Brooklyn.</b> Imagine que tu présentes au gestionnaire la portée exacte du résultat du laboratoire. Compare trois façons de solliciter une pièce.</p>
+      <div role="group" aria-label="Choisir un schéma" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+        <button type="button" class="btn small" data-sollicitation="traction" aria-pressed="false">Traction</button>
+        <button type="button" class="btn small" data-sollicitation="flexion" aria-pressed="false">Flexion</button>
+        <button type="button" class="btn small" data-sollicitation="fixation" aria-pressed="false">Fixation</button>
+      </div>
+      <div data-schema="traction">
+        <svg viewBox="0 0 360 170" role="img" aria-labelledby="patere-loupe-t1 patere-loupe-d1" style="max-width:580px;width:100%;height:auto;display:block;margin:auto;background:#fff;border-radius:12px">
+          <title id="patere-loupe-t1">Une éprouvette tirée dans son axe</title><desc id="patere-loupe-d1">Un rectangle horizontal tenu aux deux bouts avec deux flèches opposées et horizontales.</desc>
+          <rect x="10" y="10" width="340" height="150" rx="10" fill="#eef4f7"/><rect x="95" y="72" width="170" height="28" rx="4" fill="#8eb9d1" stroke="#2d5872" stroke-width="2"/><rect x="75" y="59" width="24" height="54" rx="3" fill="#647e91"/><rect x="261" y="59" width="24" height="54" rx="3" fill="#647e91"/>
+          <g fill="none" stroke="#b14d2c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M74 86H28m10-9L28 86l10 9M286 86h46m-10-9l10 9-10 9"/></g><g font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#18384e"><text x="180" y="40" text-anchor="middle">Éprouvette</text><text x="180" y="137" text-anchor="middle">Efforts dans son axe</text></g>
+        </svg><p><b>Ce qui est essayé :</b> la tenue de l’éprouvette en traction, dans les conditions du protocole.</p>
+      </div>
+      <div data-schema="flexion">
+        <svg viewBox="0 0 360 170" role="img" aria-labelledby="patere-loupe-t2 patere-loupe-d2" style="max-width:580px;width:100%;height:auto;display:block;margin:auto;background:#fff;border-radius:12px">
+          <title id="patere-loupe-t2">Une pièce de forme différente soumise à un effort transversal</title><desc id="patere-loupe-d2">Un bras horizontal fixé à gauche à une paroi et une flèche vers le bas près de son extrémité.</desc>
+          <rect x="10" y="10" width="340" height="150" rx="10" fill="#eef4f7"/><rect x="45" y="34" width="28" height="111" fill="#8399a6"/><path d="M73 80H302V98H73Z" fill="#8eb9d1" stroke="#2d5872" stroke-width="2"/>
+          <path d="M278 40v34m-9-10l9 10 9-10" fill="none" stroke="#b14d2c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#18384e"><text x="178" y="34" text-anchor="middle">Bras de la patère</text><text x="178" y="132" text-anchor="middle">Effort transversal</text></g>
+        </svg><p><b>Ce qui change :</b> le bras de la patère peut fléchir. Sa forme, ses dimensions et la position de l’effort comptent. Le seul essai de traction ne valide pas cette situation.</p>
+      </div>
+      <div data-schema="fixation">
+        <svg viewBox="0 0 360 170" role="img" aria-labelledby="patere-loupe-t3 patere-loupe-d3" style="max-width:580px;width:100%;height:auto;display:block;margin:auto;background:#fff;border-radius:12px">
+          <title id="patere-loupe-t3">Interface entre la paroi et la patère</title><desc id="patere-loupe-d3">Une paroi grise à gauche, un bras horizontal bleu à droite, avec une zone violette marquant leur liaison. Une flèche vers le bas représente le même type d’effort transversal.</desc>
+          <rect x="10" y="10" width="340" height="150" rx="10" fill="#eef4f7"/><rect x="45" y="34" width="28" height="111" fill="#8399a6"/><path d="M73 80H302V98H73Z" fill="#8eb9d1" stroke="#2d5872" stroke-width="2"/><rect x="67" y="62" width="21" height="54" rx="3" fill="#895c9b" stroke="#5d3c71" stroke-width="2"/><path d="M278 40v34m-9-10l9 10 9-10" fill="none" stroke="#b14d2c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M85 62l22-22h61" fill="none" stroke="#5d3c71" stroke-width="2"/><g font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#18384e"><text x="112" y="32">Liaison</text><text x="178" y="132" text-anchor="middle">La liaison fait partie du système</text></g>
+        </svg><p><b>Ce qu’il reste à valider :</b> la tenue de la liaison et de son support. Même si la pièce résiste, la fixation peut céder. Il faut une vérification adaptée du système complet.</p>
+      </div>
+      <p data-sollicitation-status aria-live="polite" style="font-weight:600;margin:.5rem 0"></p>
+      <p style="font-size:.92em;margin:8px 0 0"><b>À retenir :</b> schémas de principe sans échelle et sans valeur de charge : ni charge admissible ni essai réel. Seul un protocole adapté peut valider l’usage. Ne manipule aucune patère installée et ne reproduis pas d’essai de rupture. </p>
+      <noscript><p>Les trois représentations restent lisibles sans JavaScript.</p></noscript>
+    </div>
+  </details>
+  <script id="patere-sollicitations-js">(function(){'use strict';var lab=document.querySelector('#patere-sollicitations');if(!lab)return;var bs=Array.from(lab.querySelectorAll('[data-sollicitation]')), panels=Array.from(lab.querySelectorAll('[data-schema]')), status=lab.querySelector('[data-sollicitation-status]');function choose(key){var selected=bs.find(function(b){return b.getAttribute('data-sollicitation')===key;});if(!selected)return;panels.forEach(function(p){if(p.getAttribute('data-schema')===key)p.removeAttribute('hidden');else p.setAttribute('hidden','');});bs.forEach(function(b){var active=b===selected;b.setAttribute('aria-pressed',String(active));b.style.background=active?'#175775':'#e5f1f7';b.style.color=active?'#fff':'#173e54';b.style.border='2px solid #175775';});status.textContent='Comparaison sélectionnée : '+selected.textContent.trim()+'.';}bs.forEach(function(b){b.addEventListener('click',function(){choose(b.getAttribute('data-sollicitation'));});});choose('traction');})();</script>
 </section>
 
 <section class="card">
