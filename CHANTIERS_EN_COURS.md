@@ -368,3 +368,5 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 | Sentinelle (29/12, 14 h 47) | Finition Scratch T2 contrastes vérifiés après déploiement, titres lampadaire/jardin | `sentinelle/theme-2/scratch-contrastes-principal` | deux HTML CSS local seulement, deux rapports + journal ; aucun script/contenu/SB3 modifié | préparation testée 127 assertions, vérifier Chrome après fusion. |
 
 | Sentinelle (29/12, 14 h 50) | Scratch principal T2 et T3, sept ateliers | #1899, #1900 | plus rien de tenu sur ces lots | terminé : 057f48ae et 0ddc490c, gardes conformes T2/T3, Pages52588633572/52589241593 success, 9/9 puis4/4 HTTP exacts ; Chrome six ateliers T2 et station T3 visibles, code chargé, correction repliée. Contraste de deux titres à terminer #1901. |
+
+| Sentinelle (29/12, 14 h 53) | Finition contrastes Scratch T2 | #1901 | plus rien de tenu sur lampadaire et jardin | terminé : ec2ce3b2, garde T2 52589516306 et Pages52589808073 success,2/2 HTTP exacts, Chrome vrai bloc premier, ancien pseudo masqué, titres rgb(21,57,79) sur rgb(239,247,251), summaries lisibles. 9/9 ateliers et audit139 supports livrés. |
