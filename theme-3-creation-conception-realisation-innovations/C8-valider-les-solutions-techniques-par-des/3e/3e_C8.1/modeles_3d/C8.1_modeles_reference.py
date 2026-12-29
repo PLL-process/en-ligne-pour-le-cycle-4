@@ -41,6 +41,7 @@ scene.render.image_settings.file_format='PNG';scene.view_settings.view_transform
 bpy.context.view_layer.update()
 for o,diam in [(tube,.05),(bar,.02)]:
  assert abs(o.dimensions.x-diam)<1e-6 and abs(o.dimensions.y-diam)<1e-6 and abs(o.dimensions.z-2)<1e-6,(o.name,o.dimensions[:])
+scene.render.filepath='//C8.1_reference_pleine_hauteur.png'
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'C8.1_reference_geometrie.blend'))
 bpy.ops.render.render(write_still=True)
 # Close up of the two ends from above, translated horizontally only for the close view.
