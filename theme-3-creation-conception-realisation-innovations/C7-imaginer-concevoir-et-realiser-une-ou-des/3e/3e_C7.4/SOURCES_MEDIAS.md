@@ -33,3 +33,10 @@ Le fichier Canva historique reste présent, inchangé. Le nouveau cadrage montre
 |---|---|---|---|---|
 | `Images/doc_conso_station.svg` | Les cinq composants de la station un jour d'alerte : courant, durée, énergie ; le total de la journée. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_3e_C7.4.json`, lui-même calculé par `documents_qcm.py` depuis `energie.py` (aucun nombre recopié). | CC0, comme les images du dépôt | QCM, q2, q3, q18 |
 | `Images/doc_sources_station.svg` | Les sources : énergie stockée, rendement et énergie utile d'une pile 9 V, de 4 piles AA et d'un accu 18650 ; la récolte moyenne du panneau en Martinique. | Même chaîne : `energie.py` → `documents_qcm.py` → `document_qcm.py`. | CC0 | QCM, q4, q5, q8, q26 |
+
+
+## Boucle 11 — version de lecture documentaire (29/12/2026)
+
+| Fichier | Origine et transformation | Droits | Usage |
+|---|---|---|---|
+| Images/doc_conso_station_lecture_b11.svg | Fac-similé original produit par generer_fiches_lecture_b11.py à partir du JSON documents_qcm_3e_C7.4.json et contrôlé contre Images/doc_conso_station.svg (source CC0 ci-dessus). Mise en page lisible, données et description identiques, aucune illustration générée ni mesure nouvelle. | CC0 | Version lecture dans qcm_3e_C7.4_energie-de-la-station.html ; bouton pour revenir au document d’origine. |

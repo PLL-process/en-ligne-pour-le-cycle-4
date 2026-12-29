@@ -37,3 +37,10 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 - `Images/situation_cour_bancs_brooklyn_bd.jpg` (1536 × 1024, JPEG, 666558 octets ; SHA256 `2c9c72b08a7a7aa7cdaa4185ee629db8f58d65bed982d01fce83717ebeb8fda1`) : illustration originale de type BD réaliste (OpenAI), collège et personnages fictifs à Brooklyn. Trois bancs occupés, lecture, conversation, échecs, deux élèves cherchent une place ; aucun téléphone ni résultat de choix des matériaux.
 - Référence du décor : **Tdorante10**, [P.S. 249 Caton School Playground td (2019-01-27) 02.jpg](https://commons.wikimedia.org/wiki/File:P.S._249_Caton_School_Playground_td_(2019-01-27)_02.jpg), 27/01/2019, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Photographie originale 5472 × 3648 téléchargée et inspectée ; inspiration architecturale de contexte, non reproduction de la photographie ni relevé du site.
 - Ancien visuel martiniquais validé conservé intact dans un volet facultatif. Ancienne image Canva de synthèse également conservée sous son chemin original. La synthèse reprend la nouvelle scène. Les données historiques martiniquaises du banc et du cahier des charges restent inchangées et sont explicitement distinguées de Brooklyn. Le seuil 55 °C est présenté comme seuil pédagogique de prudence, sans universalisme sur la brûlure. Les QCM, corrections, barèmes, chiffres, scripts, voix, films et autres documents techniques sont inchangés.
+
+
+## Boucle 11 — version de lecture documentaire (29/12/2026)
+
+| Fichier | Origine et transformation | Droits | Usage |
+|---|---|---|---|
+| Images/doc_prix_banc_lecture_b11.svg | Fac-similé original produit par generer_fiches_lecture_b11.py à partir du JSON documents_qcm_5e_C7.3.json et contrôlé contre Images/doc_prix_banc.svg (source CC0 ci-dessus). Mise en page lisible, données et description identiques, aucune illustration générée ni mesure nouvelle. | CC0 | Version lecture dans qcm_5e_C7.3_banc-de-la-cour.html ; bouton pour revenir au document d’origine. |

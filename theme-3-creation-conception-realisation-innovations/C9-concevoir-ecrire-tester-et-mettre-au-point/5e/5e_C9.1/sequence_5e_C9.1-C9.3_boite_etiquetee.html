@@ -3219,6 +3219,7 @@ body.ms details.epingle{display:none!important}
 .v8-preuve details p{margin:.5rem 0 0}
 @media print{.v8-preuve details{display:none!important}.v8-preuve{background:white!important;border:1px solid #777;color:#111;break-inside:avoid}}
 </style>
+<style>@media print{[data-b11-contre-exemple]{display:none!important}}</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -3486,7 +3487,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Ressources :</b> le document 1 + le simulateur.</div>
     </div></details>
     <figure>
-      <object class="figure" data="Images/compteur_cyclone_boites.svg" type="image/svg+xml" aria-label="Le compteur du Cyclone : le programme, les boîtes de la mémoire, le panneau" style="width:100%"></object>
+      <object class="figure" data="Images/compteur_cyclone_boites_lecture_b11.svg" type="image/svg+xml" aria-label="Le compteur du Cyclone : le programme, les boîtes de la mémoire, le panneau" style="width:100%"></object>
       <figcaption>Document 1 — Le programme, la mémoire (des boîtes étiquetées), le panneau.</figcaption>
     </figure>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c65bd4d04bb" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button><b>Consigne :</b><br>① <b data-relief="c">Clique</b> sur <b>« ▶ Étape suivante »</b> pour exécuter le programme du compteur LIGNE PAR LIGNE.<br>② <b data-relief="c">Regarde</b> les boîtes se remplir et changer.<br>③ Déroule les 4 étapes (c'est ton badge 🔓).<br>④ <b data-relief="c">Réponds</b>.</div>
@@ -3548,7 +3549,7 @@ body.ms details.epingle{display:none!important}
       Python des maths, et la clé de tout l'atelier.</p>
       <p><b>Erreur classique :</b> croire que la boîte « se souvient » des anciennes valeurs. Non :
       pour garder une trace, il faudrait la recopier AVANT dans une autre boîte.</p>
-    </details>
+    <div data-b11-contre-exemple="1" style="border-top:2px solid currentColor;padding:.75em 0;margin-top:.8em"><p><strong>Après la correction · Distinguer mémoire et affichage</strong></p><p>Après places = 7, on exécute print(places) puis print(places), sans affectation. Que prédis-tu ?</p><details class="b11-lecture" style="margin:.45em 0"><summary style="cursor:pointer;padding:.65em 0;min-height:44px">7 puis rien : la boîte a été vidée.</summary><p role="status">print lit et affiche, sans retirer le contenu de la variable.</p></details><details class="b11-lecture" style="margin:.45em 0"><summary style="cursor:pointer;padding:.65em 0;min-height:44px">7 puis 7 : la boîte contient encore 7.</summary><p role="status">Oui. Les deux lectures sont identiques ; seule une affectation changerait le contenu.</p></details><p><small>Cas fictif, non noté : compare le raisonnement, puis referme.</small></p></div></details>
     <div class="retenir" data-relief-cache><b>🧠 À retenir :</b> une <b data-relief="n" data-def="Une boîte dans la mémoire de l&#x27;ordinateur : elle porte un nom (son étiquette) et contient une valeur, qui peut changer pendant le programme. Ici, la boîte places contient 24, puis 21.">variable</b> = une boîte avec une <b data-relief="n" data-def="Une petite fiche posée sur un objet pour dire ce qu&#x27;il contient. Ici, l&#x27;étiquette d&#x27;une boîte, c&#x27;est le nom de la variable : places, montes, descendus.">ÉTIQUETTE</b> (son nom) et UNE valeur. Le signe <code>=</code> RANGE (et remplace).</div>
     <p class="critere"><b>🎯 Critère de réussite :</b> je peux dire ce que contient chaque boîte après chaque ligne.</p>
   </div>
@@ -3944,7 +3945,7 @@ print("Places libres :", places)</pre>
 </fieldset>
 </div>
     <figure>
-      <object class="figure" data="Images/barriere_cyclone_condition.svg" type="image/svg+xml" aria-label="La barrière du Cyclone commandée par la variable places : en haut, la chaîne d'information — ACQUÉRIR, le compteur des montées et des descentes ; TRAITER, le programme et sa variable places, SI places est plus grand que 0, OUVRIR, SINON, FERMER ; COMMUNIQUER, le panneau COMPLET. L'ordre descend de TRAITER et arrive sur DISTRIBUER. En bas, la chaîne d'énergie — ALIMENTER, DISTRIBUER (la commande du moteur), CONVERTIR (le moteur), TRANSMETTRE (le réducteur), puis la barrière s'ouvre ou se ferme. À droite, le banc de trois tests : 10, 32 et 0 places, le cas limite" style="width:100%"></object>
+      <object class="figure" data="Images/barriere_cyclone_condition_lecture_b11.svg" type="image/svg+xml" aria-label="La barrière du Cyclone commandée par la variable places : en haut, la chaîne d'information — ACQUÉRIR, le compteur des montées et des descentes ; TRAITER, le programme et sa variable places, SI places est plus grand que 0, OUVRIR, SINON, FERMER ; COMMUNIQUER, le panneau COMPLET. L'ordre descend de TRAITER et arrive sur DISTRIBUER. En bas, la chaîne d'énergie — ALIMENTER, DISTRIBUER (la commande du moteur), CONVERTIR (le moteur), TRANSMETTRE (le réducteur), puis la barrière s'ouvre ou se ferme. À droite, le banc de trois tests : 10, 32 et 0 places, le cas limite" style="width:100%"></object>
       <figcaption>Document 2 — Ta variable commande la barrière : l'information en haut, l'énergie en bas, l'ordre qui descend.</figcaption>
     </figure>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c998eaec12d" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne — partie ② RÉGLER LA BARRIÈRE :</b> la barrière obéit à la règle

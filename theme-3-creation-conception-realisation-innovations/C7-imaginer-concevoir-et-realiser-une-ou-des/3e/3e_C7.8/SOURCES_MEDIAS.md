@@ -27,3 +27,10 @@ de l'objet » ; Canva autorisé « pour des images réalistes et autres ». Règ
 - [Kidfly182, Lower Manhattan depuis Brooklyn Bridge Park, 23/06/2025](https://commons.wikimedia.org/wiki/File:Lower_Manhattan_Skyline_June_2025_024.jpg), CC BY 4.0, original SHA1 `f2b7f46b474cb8ba3e631410cd1aabd2710ee359`.
 - Photos consultées et inspectées comme références architecturales, non reprises dans l’image comme documents réels. Continuité technique assurée d’après le visuel déjà documenté `situation_station_reseau_sainte_luce.png` (3e_C4.7) ; équipement et emplacement fictifs. L’illustration ne remplace ni schéma, ni protocole, ni photo de preuve.
 - L’original est conservé et accessible dans un volet facultatif. Aucun changement de capture authentique, film, voix, QCM (hors éventuel titre), exercices, données ou scripts.
+
+
+## Boucle 11 — version de lecture documentaire (29/12/2026)
+
+| Fichier | Origine et transformation | Droits | Usage |
+|---|---|---|---|
+| Images/doc_essais_station_lecture_b11.svg | Fac-similé original produit par generer_fiches_lecture_b11.py à partir du JSON documents_qcm_3e_C7.8.json et contrôlé contre Images/doc_essais_station.svg (source CC0 ci-dessus). Mise en page lisible, données et description identiques, aucune illustration générée ni mesure nouvelle. | CC0 | Version lecture dans qcm_3e_C7.8_deux-stations.html ; bouton pour revenir au document d’origine. |

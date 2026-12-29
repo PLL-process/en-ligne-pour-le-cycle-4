@@ -144,6 +144,19 @@
 @media (pointer:coarse){input,textarea,select{font-size:16px!important}}
   /* documents-qcm : un document étroit ne s'étire pas (n°345) */
   .q-figure img[src*="/doc_"]{max-width:400px}
+
+/* B11 — source et version lecture ; contrôles au point de question */
+#b11Original{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.45rem .8rem;margin:.5rem auto;border:1px solid currentColor;border-radius:10px;font:inherit;color:var(--text,#e4eaf5);background:var(--panel2,#173666);cursor:pointer}
+#b11Original[hidden]{display:none!important}
+#b11Original:focus-visible,.b11-trace button:focus-visible,.b11-trace textarea:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:3px}
+#qFigure img.b11-lecture{max-width:min(100%,440px);width:100%;height:auto;object-fit:contain}
+.b11-trace{border:1px solid var(--hl,#61dafb);border-radius:14px;padding:1rem;margin:1rem 0;background:var(--panel,#0d2347);color:var(--text,#e4eaf5)}
+.b11-trace h4{margin:0 0 .45rem;font-size:1.04rem}
+.b11-trace textarea{display:block;width:100%;box-sizing:border-box;min-height:74px;padding:.6rem;font:inherit;color:var(--text,#e4eaf5);background:var(--panel2,#173666);border:1px solid var(--hl,#61dafb);border-radius:10px;resize:vertical;margin:.45rem 0}
+.b11-trace button{min-height:44px;padding:.4rem .8rem}
+.b11-trace .b11-compare[hidden]{display:none!important}
+.b11-trace .b11-compare{padding:.75rem;border-left:3px solid var(--hl,#61dafb);line-height:1.5;margin:.65rem 0}
+@media print{#b11Original,.b11-trace{display:none!important}}
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
 <!-- lisibilite-ecran v9 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
@@ -380,7 +393,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><button id="b11Original" type="button" aria-pressed="false" data-b11-src="Images/doc_conso_station_lecture_b11.svg" data-b11-original="Images/doc_conso_station.svg" hidden>Voir le document d’origine</button></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -478,10 +491,10 @@ const QUESTIONS = [
  ret:"Une marge, c'est l'écart rapporté au besoin — en pourcentage."},
 {c:"3e_C7.4",n:"Tout juste n'est pas assez",q:"Une marge de 3,8 % sur une réserve d'énergie est…",
  o:["confortable : 18,8 dépasse bien 18,12","trop faible : le vieillissement la mange","excessive : c'est du gaspillage","sans importance : une batterie ne vieillit pas"],r:1,
- expl:"Un accu perd environ 20 % de sa capacité après quelques centaines de cycles, et la consommation réelle dépasse toujours un peu la consommation calculée.",
+ expl:"La capacité utile d'un accu peut diminuer avec son vieillissement, son usage et la température. La consommation réelle peut aussi s'écarter de celle du modèle. Ici, une marge de 3,8 % ne suffit pas à garantir l'autonomie demandée.",
  ex:"Même raisonnement qu'une patère dont le bois casse à 41 kg quand on en exige 40, ou qu'un mât recalé pour 1,1 mm de flèche.",
  err:"Se contenter d'un dépassement arithmétique. Le calcul porte sur un accu neuf, dans des conditions parfaites.",
- d:["Le dépassement est arithmétique ; il ne survit pas au premier vieillissement.","","Une réserve n'est jamais un gaspillage si le service doit être garanti.","Un accu vieillit à chaque cycle, et plus vite encore à la chaleur."],
+ d:["Le dépassement est arithmétique ; une faible perte de capacité peut suffire à l'annuler.","","Une réserve raisonnable peut être nécessaire au service attendu ; son dimensionnement doit rester justifié.","La capacité d'un accu peut se dégrader avec le temps, les cycles et les conditions thermiques."],
  ret:"Tout juste n'est pas assez : la marge protège de ce qu'on n'a pas mesuré."},
 {c:"3e_C7.4",n:"Ce que perd un accu en vieillissant",q:"Après quelques centaines de cycles, un accu Li-ion (lithium-ion)…",
  o:["a perdu environ 20 % de sa capacité","délivre exactement la même énergie","a gagné en capacité grâce au rodage","ne fonctionne plus du tout"],r:0,
@@ -901,6 +914,58 @@ function montrerEcran(quel){
   $("ecranQuestion").classList.toggle("actif",quel==="q");
   $("ecranResultat").classList.toggle("actif",quel==="r");
 }
+/* B11 — document d’origine intact ; fac-similé de lecture produit à partir du même JSON.
+   L’autocorrection ci-dessous est une restitution facultative après la correction complète, sans note. */
+const b11Info={"source": "Images/doc_conso_station.svg", "version": "Images/doc_conso_station_lecture_b11.svg", "prompt": "Relève l’énergie de la carte UNO et de la DEL : quelle grandeur est comparable ? Pourquoi ne pas comparer leur courant en mA ?", "feedback": "5,40 Wh et 0,10 Wh sur le jour d’alerte. L’énergie en Wh tient compte de la durée ; les mA sont le courant. Pour calculer les Wh, convertir I(mA) en I(A) en divisant par 1 000, puis multiplier par U(V) et la durée en heures.", "extra": {"n": "Tout juste n’est pas assez", "prompt": "Cas hypothétique : réserve initiale 18,8 Wh et besoin de 18,12 Wh. Une perte de 1 Wh suffit-elle à invalider la marge ? Calcule la nouvelle réserve.", "feedback": "18,8 − 1 = 17,8 Wh : c’est inférieur à 18,12 Wh. Ici la marge disparaît. Il s’agit d’un cas hypothétique, pas d’une mesure de vieillissement."}};
+let b11Q=-1,b11Ancien=false;
+const b11Traces=new Map();
+function b11Document(Q,i){
+  const bouton=$("b11Original"), img=$("qImg"), cible=Q.img&&Q.img.src===b11Info.source;
+  if(b11Q!==i){b11Q=i;b11Ancien=false;}
+  bouton.hidden=!cible;
+  img.classList.toggle("b11-lecture",!!cible&&!b11Ancien);
+  if(!cible)return;
+  img.src=b11Ancien?b11Info.source:b11Info.version;
+  bouton.textContent=b11Ancien?"Revenir à la version lecture":"Voir le document d’origine";
+  bouton.setAttribute("aria-pressed",String(b11Ancien));
+  $("qImgCap").textContent=(b11Ancien?"Document d’origine — mêmes données":"Version lecture — mêmes données, agrandissable")+(b11Info.readNote?" · "+b11Info.readNote:"");
+}
+// Hors connexion : si la version de lecture n'a pas encore été mise en cache,
+ // l'image canonique reste immédiatement utilisable, sans changer l'énoncé.
+$("qImg").addEventListener("error",()=>{
+  const i=etat.courante,Q=QUESTIONS[i], img=$("qImg");
+  if(!Q.img||Q.img.src!==b11Info.source||b11Ancien)return;
+  if(img.getAttribute("src")!==b11Info.version)return;
+  b11Ancien=true;b11Document(Q,i);
+  $("qImgCap").textContent="Document d’origine — version lecture indisponible ici";
+});
+$("b11Original").addEventListener("click",()=>{
+  const i=etat.courante,Q=QUESTIONS[i];if(!Q.img||Q.img.src!==b11Info.source)return;
+  b11Ancien=!b11Ancien;b11Document(Q,i);
+});
+function b11RelirePreuve(Q,i,bloc){
+  if(!etat.validees[i])return;
+  const normal=s=>String(s||"").replaceAll("’","'");
+  const extra=b11Info.extra&&normal(Q.n)===normal(b11Info.extra.n);
+  if(!extra&&(!Q.img||Q.img.src!==b11Info.source))return;
+  const mission=extra?b11Info.extra:b11Info;
+  const section=document.createElement("section");section.className="b11-trace";
+  section.setAttribute("aria-labelledby","b11Titre");
+  const titre=document.createElement("h4");titre.id="b11Titre";titre.textContent=extra?"Transfert : éprouve ta conclusion":"Relire une preuve du document";
+  const l=document.createElement("label");l.setAttribute("for","b11Trace");l.textContent=mission.prompt;
+  const info=document.createElement("p");info.textContent="Facultatif, sans note : écris une courte réponse, puis compare. Ton texte reste pendant cette session.";
+  const champ=document.createElement("textarea");champ.id="b11Trace";champ.rows=2;champ.maxLength=500;
+  const mem=b11Traces.get(i)||{texte:"",ouvert:false};champ.value=mem.texte;
+  const btn=document.createElement("button");btn.type="button";btn.className="btn small ghost";
+  btn.textContent="Comparer ma lecture";btn.disabled=!champ.value.trim();btn.setAttribute("aria-expanded",String(mem.ouvert));btn.setAttribute("aria-controls","b11Comparaison");
+  const aide=document.createElement("p");aide.id="b11Comparaison";aide.className="b11-compare";aide.hidden=!mem.ouvert;
+  aide.setAttribute("role","status");if(mem.ouvert)aide.textContent=mission.feedback;
+  champ.addEventListener("input",()=>{mem.texte=champ.value;mem.ouvert=false;b11Traces.set(i,mem);btn.disabled=!champ.value.trim();btn.setAttribute("aria-expanded","false");aide.textContent="";aide.hidden=true;});
+  btn.addEventListener("click",()=>{if(!champ.value.trim())return;mem.texte=champ.value;mem.ouvert=true;b11Traces.set(i,mem);aide.hidden=false;aide.textContent=mission.feedback;btn.setAttribute("aria-expanded","true");});
+  section.append(titre,l,info,champ,btn,aide);
+  bloc.insertBefore(section,$("btnRetenter"));
+}
+
 function rendreQuestion(){
   const i=etat.courante, Q=QUESTIONS[i];
   $("qComp").textContent=COMP_LABELS[Q.c]+"  ·  notion : "+Q.n;
@@ -910,8 +975,9 @@ function rendreQuestion(){
     let s=$("qBanque"); if(!s){ s=document.createElement("span"); s.id="qBanque"; $("qTot").after(s); }
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
-  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
+  if(Q.img){ $("qFigure").hidden=false; if(Q.img.src!==b11Info.source) $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
+  b11Document(Q,i);
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
   const lettres=["A","B","C","D"];
@@ -975,6 +1041,7 @@ function rendreCorrection(){
     <div class="bloc-detail retenir"><b>📌 À retenir :</b> ${Q.ret}</div>
     <div class="bloc-detail encoura"><b>💬</b> ${enc}</div>
     <button class="btn small" id="btnRetenter">🔁 Réessayer cette question</button>`;
+  b11RelirePreuve(Q,i,bloc);
   $("btnRetenter").addEventListener("click",()=>{
     etat.validees[i]=false; etat.reponses[i]=null; choixTemp=null; save(); rendreTout();
   });
