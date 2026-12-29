@@ -1,4 +1,4 @@
-# 5e_C1.2 — « Sainte-Luce : quel frein pour les vélos du collège ? »
+# 5e_C1.2 — « Xiamen : quel frein pour les vélos du collège ? »
 
 **Lot complet** — séquence + QCM 30 questions + 2 synthèses + fiche + matrice + 2 jeux de données +
 2 corrigés graphiques CC0 + suite de 50 tests (et un banc de 33 pour l'ouverture repliée). Auteur :
@@ -13,7 +13,7 @@ séance 4 d'exercices.
 
 ## Ce que le lot enseigne
 
-Le collège de Sainte-Luce doit équiper quinze vélos de prêt. Trois systèmes de freinage — patins,
+Un collège fictif de Xiamen doit équiper quinze vélos de prêt (cas initial de Sainte-Luce transposé à conditions d’essai identiques). Trois systèmes de freinage — patins,
 disque, tambour — remplissent la **même fonction**. Il y a une descente, il pleut souvent, et la mer
 est à quelques centaines de mètres.
 
@@ -21,7 +21,7 @@ est à quelques centaines de mètres.
 |---|---|---|
 | 1 | **Une fonction, trois principes** — avec un vélo dans les mains | 40 min |
 | 2 | **Comparer avec des chiffres** — six critères, et ce qu'ils ne disent pas | 40 min + 10 min d’échauffement |
-| 3 | **Choisir pour Sainte-Luce** — un principe, deux chiffres, une perte assumée | 40 min |
+| 3 | **Choisir pour Xiamen** — un principe, deux chiffres, une perte assumée | 40 min |
 | 4 | **Conseiller** — le vélo-cargo de Léa : deux principes dans un diagramme FAST (exercice de l'atelier FAST 5e), puis la grande descente, chargée, à conseiller avec des chiffres ; Bonus, bilan et QCM | 15 + 25 + 10 min |
 
 185 min annoncés pour 220 disponibles (4 séances de 55 min), billet d'entrée et bilan compris
@@ -57,9 +57,9 @@ font pas la même chose :
 | | Ce qu'on y compare | L'objet |
 |---|---|---|
 | **Chengdu** | trois principes **de mesure** des poussières, dans une séquence de six codes sur le parcours d'une donnée | rien à toucher |
-| **Sainte-Luce** | trois principes **mécaniques**, avec un jeu de mesures à exploiter, en contexte martiniquais | **un vélo** |
+| **Xiamen (cas initial Sainte-Luce)** | trois principes **mécaniques**, avec un jeu de mesures à exploiter, en contexte martiniquais | **un vélo** |
 
-Si vous ne faites qu'une seule des deux, **Sainte-Luce est la plus complète sur ce code**. Chengdu
+Si vous ne faites qu'une seule des deux, **la séquence de freinage est la plus complète sur ce code**. Chengdu
 vaut pour la cohérence d'ensemble du C1.
 
 ## Données

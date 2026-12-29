@@ -49678,3 +49678,11 @@ passage : `tests_3e_C8.2_sequence.mjs` (49/50, déjà sur `main`) cherchait enco
 - Précisions scientifiques : C9.1 abandon du chiffre fixe de 50 % d'évaporation ; C7.3 contact répété avec l'eau, contrainte marine de 900 m explicitement posée pour le scénario, et explication du QCM alignée ; C7.5 seuil 35 % pédagogique, étalonnage réel ; C7.7 méplat du modèle de 20 mm, pas longueur du module Grove réel. Sources universitaires et constructeur dans le rapport.
 - 102/103 blocs scripts intacts dans les quatre séquences ; seul bloc C7.3 adapté pour le libellé de la grille et sa migration locale ciblée. 87 scripts JS analysés sans erreur de syntaxe, six assertions de migration réussies, Chrome avant 4/4. Garde puis Pages et migration réelle dans Chrome à vérifier ; aucun test matériel revendiqué.
 
+
+
+### 29/12/2026 : Sentinelle — thème 1, freinage des vélos à Xiamen (5e C1.2)
+
+- Ordre demandé par Pascal : thème 1 Chine avant thème 2 Martinique, puis thème 3 New York. La situation des quinze vélos est transposée dans un collège fictif de Xiamen, Fujian, à conditions d'essai simulées identiques au cas historique Sainte-Luce. Illustration IA de la pente mouillée et des élèves casqués à l'arrêt ; référence architecturale Jimei (Han Zheng, 27/01/2023, CC BY-SA 2.0) lue, photo réellement contrôlée, ancien visuel intact dans un volet comparatif. Ni photographie actuelle ni relevé réel revendiqué.
+- Récit et synthèses/fiche alignés sur Xiamen ; QCM conserve questions/réponses et données historiques comme transfert explicite Sainte-Luce ; CRCN Shenzhen → Sainte-Luce inchangé. URL, sauvegardes, fichiers de mesures, films, voix, captures et méthodes précédentes préservés.
+- 25/26 scripts séquence strictement identiques ; seul titre du papier facultatif ajusté. Scripts QCM/synthèses identiques, 29 contrôles syntaxe Node réussis. Rapport et sources, garde/Pages/Chrome à contrôler.
+

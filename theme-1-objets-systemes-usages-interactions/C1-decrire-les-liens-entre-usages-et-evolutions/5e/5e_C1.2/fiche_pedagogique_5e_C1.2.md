@@ -1,4 +1,4 @@
-# Fiche pédagogique — 5e_C1.2 « Sainte-Luce : quel frein pour les vélos du collège ? »
+# Fiche pédagogique — 5e_C1.2 « Xiamen : quel frein pour les vélos du collège ? »
 
 **Niveau** 5e · **Thème 1** · **Durée** 4 séances de 55 min (185 min annoncés pour 220 : séance 1 5 + 40,
 séance 2 50, séance 3 40, séance 4 15 + 25 + 10)
@@ -9,6 +9,8 @@ mais **pas nécessaire** en séance 2
 > (Bonus → Bilan → QCM) y passe ; la séance 3 garde l'activité 3 seule (40 min). La séance 4
 > accueille l'exercice de l'atelier FAST de 5e « Deux principes pour une même fonction » (activité 4)
 > et une activité écrite pour la séquence, « Léa dans la grande descente » (activité 5).
+
+> **29/12/2026 — Ancrage thème 1 :** scénario fictif à Xiamen, transposé du cas Sainte-Luce à conditions d’essai simulées identiques. L’activité CRCN Shenzhen → Sainte-Luce, les données, illustrations techniques, QCM et liens historiques restent adaptés au transfert : aucun relevé n’est attribué à un site réel.
 
 ## Où ce lot se situe sur la chaîne d'analyse (règle n°64)
 
@@ -47,7 +49,7 @@ contexte**, et assumer ce qu'on perd.
 | Billet | Trois mots à ne pas confondre — **sans note** | 5 min | aiguillage seul |
 | 1 | **Une fonction, trois principes** | 40 min | un relevé d'observation en trois lignes + 5 appariements |
 | 2 | **Comparer avec des chiffres** | 40 min + 10 min d’échauffement | six critères, meilleur et moins bon, **et ce que le tableau ne dit pas** |
-| 3 | **Choisir pour Sainte-Luce** | 40 min | un principe, **deux raisons chiffrées**, et **une perte assumée** |
+| 3 | **Choisir pour Xiamen** | 40 min | un principe, **deux raisons chiffrées**, et **une perte assumée** |
 | 4 | **Conseiller** — act. 4 : le vélo-cargo de Léa, deux principes dans un FAST (exercice de l'atelier FAST 5e) | 15 min | cinq propriétés rangées, un choix, une phrase (vérifié par l'exercice, clé `rep_fast_5e_e3`) |
 | 4 | act. 5 : **Léa dans la grande descente** — conseiller avec des chiffres | 25 min | un frein, **deux chiffres**, **une perte**, et ce qui distingue Léa du collège |
 | Bilan | (séance 4) Retour sur l'hypothèse, métacognition, auto-positionnement | 10 min | — |
@@ -134,9 +136,9 @@ plutôt que de le sauter.
 ## Deux routes vers ce code
 
 Le lot **Chengdu** (5e_C1.1) couvre aussi C1.2, par son activité 1 : trois principes **de mesure**
-des poussières, sans objet à toucher, dans une séquence de six codes. **Sainte-Luce** compare des
-principes **mécaniques**, sur un objet qu'on manipule, en contexte martiniquais. Si vous ne faites
-qu'une seule des deux, Sainte-Luce est la plus complète sur ce code.
+des poussières, sans objet à toucher, dans une séquence de six codes. **Xiamen (cas initial Sainte-Luce)** compare des
+principes **mécaniques**, sur un objet qu'on manipule, dans un scénario chinois, avec transfert martiniquais. Si vous ne faites
+qu'une seule des deux, la séquence de freinage est la plus complète sur ce code.
 
 ## Ce que ce lot ne fait pas (règle n°47)
 
