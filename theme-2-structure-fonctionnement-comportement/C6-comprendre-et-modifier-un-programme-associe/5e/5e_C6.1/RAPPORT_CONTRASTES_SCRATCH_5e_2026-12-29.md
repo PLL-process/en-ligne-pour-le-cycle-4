@@ -1,0 +1,7 @@
+# 5e — Contraste du bloc Scratch
+
+Constat Chrome transmis par le pilote après publication : titre blanc sur panneau clair (fond #eff7fb), et pour le lampadaire, résumé de volet sombre sur fond sombre. Correction uniquement dans les IDs lamp-scratch-representation via feuille CSS écran localisée. Panneau sur fond clair stable quel que soit le thème du site ; encre sombre des titres et textes, volets et résumés fond clair/encre sombre, liens soulignés distincts, boutons bleus foncés avec texte blanc et contour de focus visible. Pas de modification de contenu, IDs, ordre, programme Scratch, liens, scripts, questions, évaluations, voix, film, TP ou styles partagés. Impression non modifiée.
+
+Contrôle des ratios WCAG (luminance relative sRGB pour couleurs effectivement déclarées) : voir `contrastes.json` local. 4,5:1 minimum pour texte de taille normale, 3:1 pour indicateur non textuel. Ce calcul ne remplace pas le contrôle navigateur des styles calculés sur la version déployée.
+
+Ratios : titre/texte sur panneau 11.19:1, texte sur volet blanc 12.14:1, texte sur résumé 10.46:1, lien sur panneau 7.47:1, lien sur volet blanc 8.1:1, lien sur résumé 6.97:1, bouton 9.01:1, bouton survol/focus 12.19:1, focus sur panneau 5.48:1, focus sur volet blanc 5.95:1, focus sur résumé 5.12:1. Ancien titre blanc sur panneau clair : 1.08:1. 127 assertions CSS/DOM conjointes sur les deux fichiers ; retrait de l’unique bloc CSS ajouté restitue exactement le HTML précédent. Les selectors sont tous préfixés par les IDs autorisés.
