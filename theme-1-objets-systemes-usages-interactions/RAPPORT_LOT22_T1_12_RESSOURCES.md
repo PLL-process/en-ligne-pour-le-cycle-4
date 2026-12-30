@@ -1,0 +1,15 @@
+# Lot 22 — T1 : douze nouvelles ressources ciblées (candidats)
+Audit sur main a23f32cae2ff37ced64c02afcb9651add99cdd5a ; 9 laboratoires indépendants et 3 schémas de synthèse originaux. Les contenus déjà modernisés ne sont pas repris pour atteindre artificiellement vingt. Tous les ajouts sont facultatifs, les exercices originaux, médias et voix demeurent. Les données utilisées dans les laboratoires sont fictives et ne remplacent pas une mesure expérimentale. Les 11 pages parentes retrouvent intégralement les octets originaux en supprimant seulement les insertions. Tests des agents : C1 153 contrôles, C2 139, C3 67, synthèses 53 textes contrôlés géométriquement. Tests navigateur web réels et déploiement non réalisés à ce stade. Validation Pascal préalable à toute publication.
+
+- Hangzhou · Un relevé vide change le total : `theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/5e/5e_C1.3/sequence_C1.3-C1.4_SI_gestion_donnees.html` · a2_vide
+- Pékin · Deux moyennes, deux périmètres : `theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/3e/3e_C1.1/sequence_3e_C1.1-C1.4_tsinghua_feux.html` · a3_3
+- Shanghai · Observer une chaîne de préparation : `theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/3e/3e_C1.5/sequence-numerique-societe-economie-environnement-sante.html` · q15_logistique
+- Deux séries, une même échelle : `theme-1-objets-systemes-usages-interactions/C2-decrire-les-interactions-entre-un-objet-ou/4e/4e_C2.1/sequence_4e_C2_hangzhou_borne.html` · a2_graph
+- La preuve derrière la phrase : `theme-1-objets-systemes-usages-interactions/C2-decrire-les-interactions-entre-un-objet-ou/3e/3e_C2.1/sequence_3e_C2_pekin_borne.html` · a4_prod
+- 3e · Shenzhen — Cartographier sans déplacer le temps : `theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/3e/3e_C3.1/sequence_3e_C3.1-C3.4_shenzhen.html` · a3_2
+- 3e · Shenzhen — Mesurer un écart par rapport à une référence : `theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/3e/3e_C3.1/sequence_3e_C3.1-C3.4_shenzhen.html` · a2_1
+- 4e · Hangzhou — Une preuve avant une décision : `theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/4e/4e_C3.1/sequence_4e_C3.1-C3.3_hangzhou.html` · a2_6
+- 5e · Shanghai — Lire rayon et diamètre sur un plan : `theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/5e/5e_C3.1/sequence_5e_C3.1-C3.4_shanghai.html` · a3_6
+- extension-format : `theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/5e/5e_C1.3/synthese_eleve_5e_C1.3-C1.4.html` · partie-3
+- traces-navigateur : `theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/4e/4e_C1.4/synthese_eleve_4e_C1.4.html` · partie-3
+- instruments-unites : `theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/4e/4e_C3.1/Synthèses/synthese_eleve_4e_C3.1-C3.3.html` · partie-3
