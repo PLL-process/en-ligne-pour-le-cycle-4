@@ -4898,7 +4898,7 @@ function majSim(){
   if(b10DerniereTemperature !== null && b10DerniereTemperature !== t){
     const avant=b10DerniereTemperature;
     const transition=dernierEtat===on ? "le voyant ne change pas" : on ? "le voyant passe à l’alerte" : "le voyant s’éteint";
-    $("b10-franchissement").textContent=avant+" °C → "+t+" °C : "+transition+". Compare les deux valeurs à "+SEUIL+" °C ; la montée et la descente ne sont pas la même observation.";
+    $("b10-franchissement").textContent=avant+" °C → "+t+" °C : "+transition+". Repère entre quelles valeurs le voyant change ; avance ensuite degré par degré.";
   }
   b10DerniereTemperature=t;
   dernierEtat = on;
