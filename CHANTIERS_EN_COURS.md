@@ -440,3 +440,6 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 
 | Sentinelle (30/12, 15 h 24) | Lot 21 · T2 Martinique, 20 nouvelles modernisations (8 BD, 2 documents réels, 10 outils) | `sentinelle/theme-2/lot21-20-nouveautes` | Réservé : 15 pages parentes, 20 nouvelles ressources, 1 rapport. | Pascal valide explicitement le lot complet après tests à 15 h 24. Carnets avant/après remis, 36 objets et bases exactes à 8943e18e, inverses et contenus historiques vérifiés, QCM 30 objets identiques hors ajout de propriété image Q28. Aucun film, voix, PRONOTE ni socle commun touché. |
+
+
+| Sentinelle (30/12, 16 h 40) | Correctifs de fiabilité T2 : QCM jardin 4e et TP algorigrammes domotique | `sentinelle/theme-2/lot21-fiabilite-final` | Réservé : ces deux pages uniquement. | Pascal approuve explicitement les deux correctifs et les 20 nouveautés T3 à 16h40. Correction du nom accessible d’image et accès au mini-labo Phase 0. Contrôles locaux exacts, contrôles réels après déploiement. Aucun film, voix, PRONOTE ni socle commun. |
