@@ -5183,7 +5183,81 @@ body.ms details.epingle{display:none!important}
       <div><b>Ressources :</b> P = U × I (puissance) · U = R × I (loi d'Ohm) · la station consomme 6 W sous 12 V (volts) · le câble mesure R = 0,4 Ω.</div>
     </div></details>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ccf21e456bc" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Calcule le courant absorbé par la station.<br>b) Calcule la tension « perdue » dans le câble grâce à la loi d'Ohm.<br>c) Choisis le fusible qui protège sans gêner.</div>
-    <div class="exo">
+    <details class="ressource-pres-question lot20-ohm" id="lot20-ohm" data-lot20-tool="ohm">
+ <summary>🔬 Comprendre U = R × I — mini-banc virtuel, autre exemple (facultatif)</summary>
+ <style>
+ #lot20-ohm{border:1px solid #7893a8;border-radius:13px;padding:.6rem .9rem;background:rgba(34,123,161,.08);margin:1rem 0;overflow-wrap:anywhere}
+ #lot20-ohm summary{font-weight:750;min-height:44px;align-content:center}
+ #lot20-ohm .ohm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem;margin:.75rem 0}
+ #lot20-ohm .ohm-card{border:1px solid #7893a8;padding:.75rem;border-radius:10px;min-width:0}
+ #lot20-ohm button{min-height:44px;padding:.45rem .8rem;border-radius:8px;font:inherit;font-weight:650;cursor:pointer;background:#176681;color:white;border:2px solid #176681;margin:.2rem .2rem .2rem 0}
+ #lot20-ohm button[aria-pressed=true]{background:#faf0cb;color:#172939;border-color:#bf8b16}
+ #lot20-ohm button:focus-visible{outline:3px solid #e6a32d;outline-offset:3px}
+ #lot20-ohm .ohm-mesure{font-size:clamp(1.25rem,3vw,1.8rem);font-weight:820;margin:.45rem 0}
+ #lot20-ohm svg{width:100%;max-width:560px;height:auto;display:block;margin:auto;font-family:system-ui,sans-serif}
+ #lot20-ohm .ohm-etat{border-left:4px solid #278998;padding:.5rem .75rem;margin:.45rem 0;font-weight:650}
+ @media print{#lot20-ohm button{display:none!important}}
+ </style>
+ <p>Ne reprends pas les données de l’exercice de la station. Ici, on observe uniquement la proportionnalité dans un <strong>modèle mathématique d'un conducteur ohmique idéal</strong>. Aucun branchement réel, aucun choix de protection électrique.</p>
+ <div class="ohm-grid">
+  <div class="ohm-card" role="group" aria-label="Résistance du conducteur"><strong>Résistance R (Ω)</strong><p><button type="button" data-ohm="r" data-v="1" aria-pressed="true">1 Ω</button><button type="button" data-ohm="r" data-v="2" aria-pressed="false">2 Ω</button><button type="button" data-ohm="r" data-v="3" aria-pressed="false">3 Ω</button></p></div>
+  <div class="ohm-card" role="group" aria-label="Courant imposé du modèle"><strong>Courant I (mA)</strong><p><button type="button" data-ohm="i" data-v="100" aria-pressed="true">100 mA</button><button type="button" data-ohm="i" data-v="300" aria-pressed="false">300 mA</button><button type="button" data-ohm="i" data-v="600" aria-pressed="false">600 mA</button></p></div>
+ </div>
+ <svg viewBox="0 0 360 158" role="img" aria-labelledby="lot20-ohm-svg-title lot20-ohm-svg-desc">
+ <title id="lot20-ohm-svg-title">Chute de tension calculée sur le conducteur</title><desc id="lot20-ohm-svg-desc">Schéma de principe d'un conducteur résistif avec une barre de tension calculée sur une échelle zéro à deux volts. Pas de montage réel.</desc>
+ <rect x="4" y="4" width="352" height="150" rx="14" fill="#122842"/>
+ <path d="M25 51H114M246 51H335" stroke="#90d5db" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <rect x="114" y="27" width="132" height="48" rx="8" fill="#3b536b" stroke="#fff1bc" stroke-width="2"/>
+ <text x="180" y="46" font-size="12" font-weight="700" fill="#fff" text-anchor="middle" id="lot20-ohm-label">1 Ω · 100 mA</text>
+ <text x="180" y="64" font-size="11" fill="#d2e8f4" text-anchor="middle">Conducteur idéal</text>
+ <rect x="27" y="96" width="306" height="14" rx="7" fill="#47637a"/>
+ <rect x="27" y="96" width="0" height="14" rx="7" fill="#ffd46a" id="lot20-ohm-bar"/>
+ <g fill="#e1f3fc" font-size="12"><text x="27" y="129">0 V</text><text x="333" y="129" text-anchor="end">2 V</text><text x="180" y="145" text-anchor="middle" font-size="10">Échelle fixe · tension théorique</text></g>
+ </svg>
+ <p class="ohm-mesure" id="lot20-ohm-result" aria-live="polite">Choisis les paramètres.</p>
+ <p>Avant de modifier une valeur, prédis l'effet sur la tension. Garde les autres paramètres identiques.</p>
+ <div><button id="lot20-ohm-capture" type="button">Enregistrer un essai</button><button id="lot20-ohm-clear" type="button">Recommencer les essais</button></div>
+ <p id="lot20-ohm-status" class="ohm-etat" role="status" aria-live="polite">Aucun essai enregistré.</p>
+ <p id="lot20-ohm-samples" style="white-space:pre-line">—</p>
+ <p id="lot20-ohm-compare" role="status" aria-live="polite">Enregistre deux essais pour les comparer.</p>
+ <p><small>Valeurs calculées, non mesurées. Pour le bonus, tu dois encore effectuer tes propres calculs avec ses données.</small></p>
+</details>
+<script id="lot20-ohm-script">
+(function(){
+ const root=document.getElementById('lot20-ohm');if(!root)return;
+ const q=id=>root.querySelector('#lot20-ohm-'+id),buttons=[...root.querySelectorAll('[data-ohm]')],fmt=x=>x.toFixed(2).replace('.',',');
+ let r=1,i=100,essais=[];
+ function tension(){return r*i/1000;}
+ function afficher(){
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.ohm==='r'?r:i)===Number(b.dataset.v))));
+   q('result').textContent='Tension calculée : '+fmt(tension())+' V';
+   q('bar').setAttribute('width',String(306*tension()/2));
+   q('label').textContent=r+' Ω · '+i+' mA';
+ }
+ function bilan(){
+   q('samples').textContent=essais.map((e,j)=>String.fromCharCode(65+j)+' — R : '+e.r+' Ω ; I : '+e.i+' mA ; U : '+fmt(e.u)+' V').join('\n')||'—';
+   q('status').textContent=essais.length===0?'Aucun essai enregistré.':essais.length===1?'Essai A enregistré. Change un seul paramètre.':'Deux essais enregistrés.';
+   const c=q('compare');
+   if(essais.length<2){c.textContent='Enregistre deux essais pour les comparer.';return;}
+   const [a,b]=essais, changeR=a.r!==b.r,changeI=a.i!==b.i;
+   if(!changeR&&!changeI)c.textContent='Essais identiques : aucune variable n’a changé. Recommence pour tester un effet.';
+   else if(changeR&&changeI)c.textContent='Deux paramètres ont changé. Impossible d’attribuer l’effet à un seul. Recommence.';
+   else c.textContent='Un seul paramètre a changé : comparaison exploitable. Décris le lien entre '+(changeR?'R':'I')+' et U observé.';
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>{
+   const v=Number(b.dataset.v);
+   if(b.dataset.ohm==='r'&&[1,2,3].includes(v))r=v;
+   if(b.dataset.ohm==='i'&&[100,300,600].includes(v))i=v;
+   afficher();
+ }));
+ q('capture').addEventListener('click',()=>{
+   if(essais.length>=2)essais=[];
+   essais.push({r,i,u:tension()});bilan();
+ });
+ q('clear').addEventListener('click',()=>{essais=[];bilan();});afficher();bilan();
+})();
+</script>
+<div class="exo">
       <div class="assoc"><label for="b6_1">a) Courant absorbé : I = P ÷ U = 6 W ÷ 12 V = … A</label><input type="number" id="b6_1" min="0" max="10" step="0.1" inputmode="decimal"></div>
       <div class="assoc"><label for="b6_2">b) Chute de tension dans le câble : U = R × I = 0,4 Ω × (ton courant du a) = … V</label><input type="number" id="b6_2" min="0" max="5" step="0.1" inputmode="decimal"></div>
       <fieldset class="qcm-groupe" id="b6_3" data-melange="1">

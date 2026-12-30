@@ -1820,6 +1820,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </tr></thead>
 <tbody></tbody>
 </table>
+<p id="lot20-tri-status" role="status" aria-live="polite" style="padding:.65rem .8rem;border-left:4px solid #228a94;background:rgba(34,138,148,.1);border-radius:8px;font-weight:650">Ordre initial des relevés. Utilise les boutons ⇅ pour trier les données.</p>
 </div>
 <label for="q1a">1. Pour saisir un relevé oublié de 20 h dans le tableur, sur quoi cliques-tu d'abord ?</label>
 <select id="q1a"><option value="">— choisis —</option><option>La barre de formule</option><option value="ok">La cellule vide où la donnée doit apparaître</option><option>Le bouton « Trier »</option><option>La référence de la colonne</option></select>
@@ -1980,22 +1981,56 @@ function rendre(lignes){
     l.forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); }); tb.appendChild(tr); }
 }
 let affichage = DONNEES.slice(); let sens = [1,1,1];
+const COLONNES = ["Heure","Humidité","Pompe"];
+function triAppliquer(col, direction){
+  affichage.sort((a,b)=> (typeof a[col]==="number" ? a[col]-b[col] : String(a[col]).localeCompare(String(b[col]))) * direction);
+  sens[col] = -direction;
+}
+function triIndiquer(col,direction){
+  document.querySelectorAll("#tbl thead th").forEach((th,i)=>{
+    if(i===col) th.setAttribute("aria-sort",direction===1?"ascending":"descending"); else th.removeAttribute("aria-sort");
+  });
+  const info=document.getElementById("lot20-tri-status");
+  if(info) info.textContent="Tri affiché : "+COLONNES[col]+" — "+(direction===1?"croissant ↑":"décroissant ↓")+".";
+}
+function preuveHumidite(){
+  return etat.tris.some(t=>t&&t.colonne==="Humidité"&&t.sens==="croissant");
+}
 function trier(col){
-  affichage.sort((a,b)=> (typeof a[col]==="number" ? a[col]-b[col] : String(a[col]).localeCompare(String(b[col]))) * sens[col]);
-  etat.tris.push({colonne:["Heure","Humidité","Pompe"][col], sens: sens[col]===1?"croissant":"décroissant", quand:new Date().toLocaleTimeString()});
-  sens[col] *= -1; rendre(affichage); sauver();
+  if(!Number.isInteger(col)||col<0||col>2) return;
+  const direction=sens[col];
+  if(etat.preuveTriAvantVerification===undefined && etat.scores[1]&&!preuveHumidite()) etat.preuveTriAvantVerification=false;
+  triAppliquer(col,direction);
+  etat.tris.push({colonne:COLONNES[col], sens: direction===1?"croissant":"décroissant", quand:new Date().toLocaleTimeString()});
+  rendre(affichage);triIndiquer(col,direction);sauver();
 }
 const ATELIERS = {1:["q1a","q1b","q1c"], 2:["q2a","q2b","q2c"], 3:["q3a","q3b","q3c","q3d","q3e"]};
 function verifier(n){
   const ids = ATELIERS[n]; let bons = 0;
   for (const id of ids){ const s = document.getElementById(id); etat.reponses[id] = s.options[s.selectedIndex]?.text || ""; if (s.value === "ok") bons++; }
-  etat.scores[n] = bons + "/" + ids.length;
   const r = document.getElementById("r" + n);
-  if (n===1 && !etat.tris.length){ r.textContent = "🔎 Utilise d'abord VRAIMENT le bouton de tri de la colonne Humidité — l'atelier trace tes manipulations !"; r.className = "retour ko"; return; }
+  if (n===1 && !preuveHumidite()){
+    etat.preuveTriAvantVerification=false; sauver();
+    r.textContent="🔎 Trie vraiment la colonne Humidité en ordre croissant ↑, puis vérifie.";
+    r.className="retour ko";
+    return;
+  }
+  etat.scores[n] = bons + "/" + ids.length;
+  if(n===1)etat.preuveTriAvantVerification=true;
   r.textContent = bons === ids.length ? "✔ Atelier réussi (" + etat.scores[n] + ") — compétence observable, trace enregistrée." : "✘ " + etat.scores[n] + " — corrige puis re-vérifie (aide : relis le cartouche CRCN).";
   r.className = "retour " + (bons === ids.length ? "ok" : "ko");
   sauver();
   const cor = document.getElementById("cor" + n); if (cor) cor.open = true;   /* n°336 : vérifié, la correction s'ouvre */
+}
+function scorePourTrace(n){
+  if(n===1&&!preuveHumidite())return "non validé (tri croissant requis)";
+  if(n===1&&etat.preuveTriAvantVerification===false)return "à revérifier après le tri";
+  if(!etat.scores[n])return "—";
+  if(!ATELIERS[n].every(id=>{
+    const f=document.getElementById(id);
+    return f && f.options[f.selectedIndex]?.text===etat.reponses[id] && f.value;
+  }))return "à revérifier (réponses modifiées)";
+  return etat.scores[n];
 }
 function genererTrace(){
   const nom = document.getElementById("nom").value.trim() || "(non renseigné)";
@@ -2004,17 +2039,23 @@ function genererTrace(){
   l.push("TRACE PIX — Atelier « Les données du jardin connecté » (4e)");
   l.push("Élève : " + nom + " · Généré le " + new Date().toLocaleString());
   l.push("");
-  l.push("CRCN 1.3 Traiter des données (niv. 2-3) — score " + (etat.scores[1]||"—"));
+  l.push("CRCN 1.3 Traiter des données (niv. 2-3) — score " + scorePourTrace(1));
   l.push("  Tris réellement effectués : " + (etat.tris.map(t=>t.colonne+" ("+t.sens+")").join(", ") || "aucun"));
-  l.push("CRCN 3.4 Programmer (niv. 3) — score " + (etat.scores[2]||"—"));
+  l.push("CRCN 3.4 Programmer (niv. 3) — score " + scorePourTrace(2));
   l.push("  Algorithme complété : SI humidité " + (etat.reponses.q2a||"…") + " ALORS " + (etat.reponses.q2b||"…") + " / SINON " + (etat.reponses.q2c||"…"));
-  l.push("CRCN 5.1 Résoudre des problèmes techniques (niv. 3) — score " + (etat.scores[3]||"—"));
+  l.push("CRCN 5.1 Résoudre des problèmes techniques (niv. 3) — score " + scorePourTrace(3));
   l.push("  Démarche : 1) " + (etat.reponses.q3a||"…") + " 2) " + (etat.reponses.q3b||"…") + " 3) " + (etat.reponses.q3c||"…") + " 4) " + (etat.reponses.q3d||"…"));
   l.push("  Diagnostic final : " + (etat.reponses.q3e||"…"));
   document.getElementById("sortie").value = l.join("\n");
 }
 function sauver(){ try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} }
-rendre(DONNEES);
+let dernierTri=null;
+for(const t of etat.tris){
+  const c=t?COLONNES.indexOf(t.colonne):-1, direction=t?.sens==="croissant"?1:t?.sens==="décroissant"?-1:0;
+  if(c!==-1&&direction){triAppliquer(c,direction);dernierTri=[c,direction];}
+}
+rendre(affichage);
+if(dernierTri)triIndiquer(...dernierTri);
 if (etat.nom) document.getElementById("nom").value = etat.nom;
 for (const [id, txt] of Object.entries(etat.reponses)){ const s = document.getElementById(id); if (s) for (const o of s.options) if (o.text === txt) s.value = o.value || o.text; }
 </script>

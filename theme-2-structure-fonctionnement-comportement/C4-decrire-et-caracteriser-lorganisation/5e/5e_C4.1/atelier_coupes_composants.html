@@ -1760,7 +1760,53 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <section class="cartouche" aria-labelledby="preuve">
   <h2 id="preuve">Vérifie ce que tu as compris</h2>
   <p>Sur une feuille de brouillon, dessine une LED de côté. Indique les deux pattes, la puce et l’enveloppe. Entoure ce que tu pourrais identifier sur le composant fermé.</p>
-  <details><summary>Comparer avec les critères de réussite</summary><p>Les deux pattes et l’enveloppe se voient sur le composant fermé. La puce est à l’intérieur, reliée aux deux pattes. Sur le croquis, elle ne doit pas être dessinée dans une patte ni confondue avec toute l’enveloppe.</p></details>
+  <details class="lot20-carnet" id="lot20-carnet-coupe">
+<summary>📝 Mon carnet d'observation numérique (facultatif, après le croquis)</summary>
+<style>
+#lot20-carnet-coupe{border:1px solid #7695a7;border-radius:14px;padding:.7rem 1rem;margin:1rem 0;background:rgba(87,145,167,.09);overflow-wrap:anywhere}
+#lot20-carnet-coupe summary{font-weight:750;cursor:pointer;min-height:44px;align-content:center}
+#lot20-carnet-coupe .carnet-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin:1rem 0}
+#lot20-carnet-coupe .carnet-case{border:1px solid #7894a7;border-radius:12px;padding:.8rem;min-width:0}
+#lot20-carnet-coupe .carnet-case strong{display:block;color:inherit;font-size:1.04em;margin-bottom:.3rem}
+#lot20-carnet-coupe textarea{width:100%;margin:.5rem 0;padding:.6rem;box-sizing:border-box;font:inherit;line-height:1.5;border:1px solid #7894a7;border-radius:8px;background:Canvas;color:CanvasText;resize:vertical}
+#lot20-carnet-coupe button{min-height:44px;font:inherit;font-weight:700;border-radius:9px;padding:.55rem .8rem;cursor:pointer;border:1px solid #25677e;background:#176681;color:white;margin:.25rem .4rem .25rem 0}
+#lot20-carnet-coupe button:focus-visible,#lot20-carnet-coupe textarea:focus-visible{outline:3px solid #e6a32d;outline-offset:3px}
+#lot20-carnet-coupe #lot20-coupe-retour{border-left:4px solid #278998;padding:.5rem .7rem;min-height:1.6em}
+@media print{#lot20-carnet-coupe button{display:none!important}}
+</style>
+<p>Observe à nouveau le composant n°1 sur la <a href="#vue-composants-3d-volet">planche 3D</a>. Distingue <b>ce que tu vois</b> de <b>ce que tu ne peux pas affirmer</b>. Tu peux utiliser ce carnet après ton dessin sur papier.</p>
+<div class="carnet-grille">
+ <div class="carnet-case"><label for="lot20-coupe-exterieur"><strong>1 · Composant fermé</strong>Qu'as-tu réellement repéré à l'extérieur ?</label><textarea id="lot20-coupe-exterieur" rows="3" maxlength="400" placeholder="J’observe…"></textarea></div>
+ <div class="carnet-case"><label for="lot20-coupe-interieur"><strong>2 · En coupe</strong>Quel détail nouveau devient visible ?</label><textarea id="lot20-coupe-interieur" rows="3" maxlength="400" placeholder="En ouvrant la coupe, j’observe…"></textarea></div>
+</div>
+<label for="lot20-coupe-limite"><strong>3 · Limite de l'observation (facultatif)</strong> Quelle information la maquette ne permet-elle pas de déterminer à elle seule ?</label>
+<textarea id="lot20-coupe-limite" rows="2" maxlength="400" placeholder="Je ne peux pas affirmer…"></textarea>
+<div><button id="lot20-coupe-generer" type="button">Préparer ma trace</button><button id="lot20-coupe-reset" type="button">Effacer ce carnet</button></div>
+<p id="lot20-coupe-retour" role="status" aria-live="polite">Aucune trace préparée.</p>
+<label for="lot20-coupe-trace"><strong>Trace à copier dans le cahier</strong></label>
+<textarea id="lot20-coupe-trace" rows="6" readonly placeholder="Elle apparaîtra ici après tes observations."></textarea>
+<p><small>Ce carnet n’est ni noté ni enregistré. Une observation écrite est déclarative : elle ne prouve pas automatiquement que la coupe a été manipulée. Le professeur peut confronter la trace au croquis et à la planche.</small></p>
+</details>
+<script id="lot20-coupe-script">
+(function(){
+ const root=document.getElementById('lot20-carnet-coupe');
+ if(!root)return;
+ const q=id=>root.querySelector('#lot20-coupe-'+id), ext=q('exterieur'),int=q('interieur'),lim=q('limite'),out=q('trace'),ret=q('retour');
+ const nettoyer=v=>v.trim().replace(/\s+/g,' ');
+ const effacerTrace=()=>{out.value='';ret.textContent='Trace à actualiser après une modification.';};
+ [ext,int,lim].forEach(e=>e.addEventListener('input',effacerTrace));
+ q('generer').addEventListener('click',()=>{
+   const a=nettoyer(ext.value),b=nettoyer(int.value),c=nettoyer(lim.value);
+   out.value='';
+   if(!a||!b){ret.textContent='Renseigne les deux observations avant de préparer ta trace.';return;}
+   if(a.toLowerCase()===b.toLowerCase()){ret.textContent='Décris deux observations distinctes : ce que tu vois avant, puis ce que la coupe révèle.';return;}
+   out.value=['Carnet d’observation — Composant n°1 (5e_C4.1)','Extérieur : '+a,'Coupe : '+b,c?'Limite : '+c:'Limite : non renseignée','Trace déclarative, à confronter à la planche et au croquis.'].join('\n');
+   ret.textContent='Trace prête à copier ou à montrer au professeur. Elle ne constitue pas une validation automatique.';
+ });
+ q('reset').addEventListener('click',()=>{[ext,int,lim,out].forEach(e=>e.value='');ret.textContent='Carnet effacé.';ext.focus();});
+})();
+</script>
+<details><summary>Comparer avec les critères de réussite</summary><p>Les deux pattes et l’enveloppe se voient sur le composant fermé. La puce est à l’intérieur, reliée aux deux pattes. Sur le croquis, elle ne doit pas être dessinée dans une patte ni confondue avec toute l’enveloppe.</p></details>
 </section>
 <p>Pour aller plus loin : <a data-hors-ligne="source" href="https://www.vishay.com/docs/20144/ffconst.pdf">fabrication d’une résistance à couche (Vishay)</a> et <a data-hors-ligne="source" href="https://learn.sparkfun.com/tutorials/photocell-hookup-guide/photocell-overview">comportement d’une photorésistance (SparkFun)</a>. Ces références ne sont pas nécessaires pour manipuler la planche.</p>
 <p><a href="sequence_5e_C4.1-C4.8_lampadaire_intelligent.html#vue-lampadaire-3d-volet">Retour au lampadaire solaire</a></p>
