@@ -3383,26 +3383,20 @@ body.ms details.epingle{display:none!important}
   <span id="retour-banc-patere" hidden></span>
   <div class="banc" id="banc-patere-unique">
     <div>
-      <svg viewBox="0 0 200 260" role="img" aria-labelledby="bancTitre bancDesc">
-        <title id="bancTitre">Banc d'essai de traction</title>
-        <desc id="bancDesc">Une éprouvette est tenue entre deux mors. Une charge suspendue en bas
-        l'étire. Quand la charge dépasse la résistance du matériau, l'éprouvette casse en deux.</desc>
-        <rect x="0" y="0" width="200" height="260" fill="#081b3a"/>
-        <rect x="55" y="14" width="90" height="16" fill="#274a8a"/>
-        <text x="100" y="10" fill="#9bbefc" font-size="9" text-anchor="middle">mors fixe</text>
-        <rect x="88" y="30" width="24" height="14" fill="#61dafb"/>
-        <g id="epr">
-          <rect id="eprHaut" x="94" y="44" width="12" height="70" fill="#c9d6ef"/>
-          <rect id="eprBas" x="94" y="114" width="12" height="70" fill="#c9d6ef"/>
-        </g>
-        <rect id="mors2" x="88" y="184" width="24" height="14" fill="#61dafb"/>
-        <g id="charge">
-          <line x1="100" y1="198" x2="100" y2="212" stroke="#9bbefc" stroke-width="2"/>
-          <rect x="72" y="212" width="56" height="30" rx="4" fill="#1d4e89" stroke="#61dafb"/>
-          <text id="chargeTxt" x="100" y="232" fill="#fff" font-size="13" text-anchor="middle">0 kg</text>
-        </g>
-        <text id="etat" x="100" y="256" fill="#81fba1" font-size="11" text-anchor="middle">intacte</text>
-      </svg>
+      <svg viewBox="-12 -8 312 320" data-banc-premium="2027" role="img" aria-labelledby="bancTitre bancDesc" xmlns="http://www.w3.org/2000/svg">
+<title id="bancTitre">Banc d'essai de traction : mors et éprouvette</title><desc id="bancDesc">Schéma de simulation. Une éprouvette de section identique est tenue entre un mors fixe et un mors mobile. Une masse suspendue la sollicite vers le bas. Après la rupture, les deux fragments se séparent et le mors mobile descend. Aucun essai lourd réel.</desc>
+<defs><linearGradient id="trFond" x2="0" y2="1"><stop stop-color="#25394e"/><stop offset="1" stop-color="#0b1725"/></linearGradient><linearGradient id="trMetal"><stop stop-color="#496173"/><stop offset=".32" stop-color="#dbe5ed"/><stop offset=".58" stop-color="#91a8ba"/><stop offset="1" stop-color="#344b5c"/></linearGradient><linearGradient id="trPiece"><stop stop-color="#8299af"/><stop offset=".48" stop-color="#e6eef4"/><stop offset="1" stop-color="#8ba1b7"/></linearGradient><linearGradient id="trMass" x2="0" y2="1"><stop stop-color="#567189"/><stop offset="1" stop-color="#21374c"/></linearGradient></defs>
+<rect x="-12" y="-8" width="312" height="320" rx="12" fill="url(#trFond)"/>
+<g id="railTraction"><rect x="18" y="14" width="10" height="257" rx="3" fill="url(#trMetal)"/><rect x="172" y="14" width="10" height="257" rx="3" fill="url(#trMetal)"/><rect x="12" y="271" width="176" height="6" rx="3" fill="url(#trMetal)"/><rect x="18" y="14" width="164" height="16" rx="3" fill="url(#trMetal)"/><circle cx="23" cy="22" r="2" fill="#0c2538"/><circle cx="177" cy="22" r="2" fill="#0c2538"/></g>
+<g><rect x="88" y="30" width="24" height="14" rx="2" fill="url(#trMetal)" stroke="#d2e9fa"/><path d="M91 34h18M91 39h18" stroke="#62778a" stroke-width="1"/></g>
+<g id="epr"><rect id="eprHaut" x="94" y="44" width="12" height="70" fill="url(#trPiece)" stroke="#c6def2" stroke-width=".5"/><rect id="eprBas" x="94" y="114" width="12" height="70" fill="url(#trPiece)" stroke="#c6def2" stroke-width=".5"/></g>
+<rect id="mors2" x="88" y="184" width="24" height="14" rx="2" fill="url(#trMetal)" stroke="#d2e9fa"/>
+<g id="charge"><line x1="100" y1="198" x2="100" y2="212" stroke="#c4dbec" stroke-width="3"/><rect x="72" y="212" width="56" height="30" rx="5" fill="url(#trMass)" stroke="#89c5ee"/><path d="M77 216h46" stroke="#c7e2f5" opacity=".65"/><text id="chargeTxt" x="100" y="232" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">0 kg</text></g>
+<text x="194" y="25" fill="#ddf3ff" font-size="12" font-weight="700">Mors fixe</text><path d="M184 30h-66" stroke="#96bedb" stroke-width="1"/>
+<text x="194" y="81" fill="#ddf3ff" font-size="12" font-weight="700">Éprouvette</text><text x="194" y="96" fill="#a9c5d9" font-size="10">section 2 × 5 mm</text><path d="M190 87H112" stroke="#96bedb" stroke-width="1"/>
+<path d="M148 183v46" stroke="#ffce72" stroke-width="3"/><path d="M142 221l6 10 6-10" fill="none" stroke="#ffce72" stroke-width="3"/><text x="194" y="190" fill="#ffce72" font-size="12" font-weight="700">Poids</text><text x="194" y="205" fill="#eacfa4" font-size="10">effort vers le bas</text><text x="194" y="241" fill="#bed5e7" font-size="10">Mors mobile</text><text x="194" y="255" fill="#bed5e7" font-size="10">et masse suspendue</text>
+<rect x="8" y="281" width="284" height="23" rx="6" fill="#13283c" stroke="#557794"/><text id="etat" x="150" y="297" fill="#81fba1" font-size="12" font-weight="700" text-anchor="middle">intacte</text>
+</svg>
     </div>
     <div>
       <div class="banc-cmd">

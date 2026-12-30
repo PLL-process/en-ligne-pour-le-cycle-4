@@ -3356,38 +3356,19 @@ avant de casser quoi que ce soit.</p>
     <figcaption><strong>Le bras utilisé dans le simulateur.</strong> 60 mm de longueur, 25 mm de largeur, 12 mm d’épaisseur. Le bloc gris représente le mur ; la couleur bleue repère le bras, sans désigner un matériau. <br><i>Modèle géométrique 3D, sans charge ni déformation calculée. L’image du hall illustre la situation, pas la géométrie exacte.</i></figcaption>
   </figure>
   <div class="atelier">
-    <div><svg viewBox="0 0 300 210" role="img" aria-labelledby="svgT svgD">
-  <title id="svgT">Le crochet du hall vu de côté, et la contrainte dans son bras</title>
-  <desc id="svgD">Un mur vertical à gauche. Un bras horizontal de 60 mm part du mur ;
-  une charge est suspendue à son extrémité. La couleur du bras montre la contrainte de
-  flexion selon le modèle élastique : elle est maximale contre le mur, nulle au bout.
-  Le texte compare la contrainte calculée aux valeurs tabulées. La forme du crochet reste schématique ;
-  aucune déformation permanente ni rupture réelle n'est calculée.</desc>
-  <defs>
-    <linearGradient id="gradC" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ff7b88" id="g0"/>
-      <stop offset="55%" stop-color="#ffd66b" id="g1"/>
-      <stop offset="100%" stop-color="#3aa76d" id="g2"/>
-    </linearGradient>
-    <pattern id="mur" width="16" height="16" patternUnits="userSpaceOnUse">
-      <rect width="16" height="16" fill="#12305e"/>
-      <path d="M0 8h16M8 0v8M0 16h16" stroke="#274a8a" stroke-width="1.4"/>
-    </pattern>
-  </defs>
-  <rect x="0" y="0" width="60" height="210" fill="url(#mur)"/>
-  <line x1="60" y1="0" x2="60" y2="210" stroke="#61dafb" stroke-width="2"/>
-  <g id="bras">
-    <rect id="brasRect" x="60" y="72" width="180" height="26" rx="4" fill="url(#gradC)"/>
-    <rect x="60" y="72" width="180" height="26" rx="4" fill="none" stroke="#0a1b3d" stroke-width="1.5"/>
-  </g>
-  <path id="crochet" d="M240 98 q22 0 22 26 q0 20 -20 20" fill="none" stroke="#9bbefc" stroke-width="9" stroke-linecap="round"/>
-  <g id="sac">
-    <path d="M228 150 l30 0 l7 40 l-44 0 z" fill="#2966b1" stroke="#81aaff" stroke-width="2"/>
-    <path d="M236 150 q7 -14 14 0" fill="none" stroke="#81aaff" stroke-width="3"/>
-  </g>
-  <text x="68" y="60" fill="#9bbefc" font-size="12">contrainte maximale contre le mur</text>
-  <text x="70" y="120" fill="#ff7b88" font-size="13" id="svgSigma">— MPa</text>
-  <text x="150" y="205" text-anchor="middle" fill="#e4eaf5" font-size="13" id="svgEtat">règle le simulateur</text>
+    <div><svg viewBox="0 0 360 270" data-banc-premium="2027" role="img" aria-labelledby="svgT svgD" xmlns="http://www.w3.org/2000/svg">
+<title id="svgT">Patère du hall : contrainte de flexion et effort du sac</title>
+<desc id="svgD">Schéma illustré du modèle élastique. Le mur et le bras restent fixes ; la masse suspendue exerce un effort vertical. La carte indique la contrainte maximale près du mur et sa diminution vers le bout. Aucune déformation permanente ni rupture réelle n'est calculée ; seules des valeurs tabulées sont comparées.</desc>
+<defs><linearGradient id="gradC"><stop id="g0" offset="0%" stop-color="#fb7185"/><stop id="g1" offset="55%" stop-color="#fbbf24"/><stop id="g2" offset="100%" stop-color="#48d6a5"/></linearGradient><linearGradient id="patFond" x2="0" y2="1"><stop stop-color="#16283c"/><stop offset="1" stop-color="#081423"/></linearGradient><linearGradient id="patMetal" x2="0" y2="1"><stop stop-color="#e6edf2"/><stop offset=".45" stop-color="#849bac"/><stop offset="1" stop-color="#40566c"/></linearGradient><pattern id="mur" width="32" height="24" patternUnits="userSpaceOnUse"><rect width="32" height="24" fill="#33485c"/><path d="M0 12h32M16 0v12M0 12v12" fill="none" stroke="#1b2c3c" stroke-width="1"/></pattern></defs>
+<rect width="360" height="270" rx="14" fill="url(#patFond)"/>
+<text x="16" y="24" fill="#f3f8ff" font-size="13" font-weight="700">1 · CHARGE ET FLEXION</text>
+<rect x="14" y="39" width="57" height="170" rx="3" fill="url(#mur)" stroke="#8194a7"/><rect x="62" y="57" width="9" height="64" rx="3" fill="url(#patMetal)"/><circle cx="66.5" cy="65" r="2" fill="#122535"/><circle cx="66.5" cy="113" r="2" fill="#122535"/>
+<g id="bras"><rect id="brasRect" x="71" y="72" width="180" height="26" rx="3" fill="url(#gradC)" stroke="#dce8f0" stroke-width="1.2"/><path d="M74 76H248" stroke="#fff" opacity=".58"/><path d="M74 94H248" stroke="#111827" opacity=".65"/></g>
+<path id="crochet" d="M251 98 q22 0 22 26 q0 20 -20 20" fill="none" stroke="url(#patMetal)" stroke-width="9" stroke-linecap="round"/>
+<g id="sac"><path d="M239 153q0-12 9-12h9q9 0 9 12" fill="none" stroke="#b3d4ea" stroke-width="3"/><path d="M238 153h30l8 40h-44z" fill="#28536d" stroke="#86c3da" stroke-width="1.6"/><path d="M237 176h34M241 153l-3 36M265 153l5 36" stroke="#8abbd0" fill="none"/></g>
+<g id="effortPatere"><path d="M295 143v47" stroke="#ffce72" stroke-width="3"/><path d="M289 181l6 10 6-10" fill="none" stroke="#ffce72" stroke-width="3"/><text x="307" y="155" fill="#ffce72" font-size="10">Poids</text><text x="307" y="168" fill="#ffce72" font-size="10">du sac</text></g>
+<g id="carteContrainte"><text x="79" y="49" fill="#ffc2ce" font-size="10" font-weight="700">MAX. AU MUR</text><path d="M84 55v13" stroke="#fb7185" stroke-width="1.8"/><text x="245" y="49" fill="#95eccd" font-size="10" font-weight="700" text-anchor="end">MIN. AU BOUT</text><path d="M245 55v13" stroke="#48d6a5" stroke-width="1.8"/><text x="82" y="121" fill="#c5d6e5" font-size="10">Contrainte maximale calculée</text><text id="svgSigma" x="82" y="143" fill="#ffb5c3" font-size="19" font-weight="700">— MPa</text><text x="82" y="166" fill="#bfcedb" font-size="10">Répartition qualitative</text><text x="82" y="180" fill="#bfcedb" font-size="10">géométrie non déformée</text></g>
+<rect x="14" y="221" width="332" height="35" rx="7" fill="#0b1c2b" stroke="#57718a"/><text id="svgEtat" x="180" y="243" text-anchor="middle" fill="#e4eaf5" font-size="12" font-weight="700">règle le simulateur</text>
 </svg></div>
     <div>
       <div class="cmd">
