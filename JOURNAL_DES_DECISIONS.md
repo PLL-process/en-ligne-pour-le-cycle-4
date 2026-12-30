@@ -49985,3 +49985,7 @@ L'activité 0 divulguait 28 °C dès le premier déplacement (Chrome réel : 24 
 
 - Thème 3 : QCM 3e C8.1 Q5, comparer le moment du banc au seul scénario de vent modélisé (150 km/h), sans prétendre une absence de charge réelle ; 5e C8.2 Q29, expliciter transfert Brooklyn → Martinique et préciser la corrosion possible de l’aluminium. 60 questions extraites, 58 identiques ; mêmes indices, distracteurs, codes et clés. Aucun autre changement de contenu, données, résultats, voix ni films. Voir `theme-3-creation-conception-realisation-innovations/RAPPORT_PRECISION_QCM_C8_2026-12-30.md`.
 - Loupe dynamique : audit transversal en lecture seule et proposition locale non active. 74 QCM à examiner, dont 64 avec plusieurs descriptions distinctes ; synchroniser le nom accessible avec l'alt courant avant publication coordonnée.
+
+### 30/12/2026 — contrôle voisin 5e C8.1 (Sentinelle)
+
+- Q23, Q24 et Q26 de la patère : distinguer oxydation protectrice et absence de corrosion, relier la tenue à la corrosion à l’exigence seulement après vérification, situer le hall couvert à Brooklyn et vérifier les températures réelles avant transfert. 30 questions contrôlées : 27 identiques, ordre, bonnes réponses, codes et clé de sauvegarde conservés. Aucun film, voix, résultat ou donnée du modèle modifié. Voir rapport ciblé du dossier 5e C8.1.
