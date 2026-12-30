@@ -50033,3 +50033,8 @@ Deux synthèses élèves 4e (C4.1–C4.9 et C6.1–C6.3, jardin connecté) utili
 ### 30/12/2026 — Boucle 14 · T1 · 30 images de lecture modernisées
 
 Chengdu (22) et Shanghai (8) : les véritables captures Calc sont présentées avec détails agrandis, clips explicites, légendes et contexte intégral. 30 sources PNG inchangées, 78 zones rendues et comparées à leurs pixels, deux HTML réversibles octet pour octet ; scripts, contrôles, questions, films, voix et freinage non touchés. [Rapport](theme-1-objets-systemes-usages-interactions/RAPPORT_BOUCLE14_T1.md). Ce lot est strictement visuel ; pas de nouvelles activités.
+
+
+### 30/12/2026 — Boucle 14 · T2 · 30 images de guides modernisées
+
+8 captures Filius, 17 Packet Tracer, 5 draw.io : détails utiles agrandis, repères intégrés à la bonne géométrie, transcriptions fidèles des petites lignes et originaux exacts accessibles. Marges de titres corrigées en QA ; rendus 360 px inspectés. Cinq HTML contrôlés par inversion octet pour octet, scripts, IDs, contrôles et exercices inchangés. [Rapport](theme-2-structure-fonctionnement-comportement/RAPPORT_BOUCLE14_T2.md). Aucune innovation de support, modification de film, voix ou QCM.
