@@ -50023,3 +50023,8 @@ Contrôle Chrome 3e C8.1 Q15 : nom générique de loupe hérité du document pr�
 ### 30/12/2026 — T1 · modernisation ciblée des seules animations déficientes
 
 5e C1.2, freinage patins/disque/tambour : l’indicateur de frottement s’activait avant le contact effectif des formes. Synchronisation de l’état visible et du texte avec la géométrie calculée, relâchement sans résidu, mouvements réduits immédiats. 48 assertions Node, 11 SVG identiques, avant confirmé dans Chrome. [Rapport](theme-1-objets-systemes-usages-interactions/RAPPORT_PRIORITE_ANIMATION_FREINS_2026-12-30.md). Aucune géométrie, question, clé, voix ni film validé modifié. Pas de quota.
+
+
+### 30/12/2026 — T2 · modernisation ciblée des seules images déficientes
+
+Deux synthèses élèves 4e (C4.1–C4.9 et C6.1–C6.3, jardin connecté) utilisaient encore le décor de Brooklyn alors que la séquence se déroule en Martinique. Réutilisation des deux visuels Sainte-Luce déjà validés et documentés, légendes/crédits cohérents ; originaux conservés et comparateurs du cours inchangés. 13 scripts, 35 IDs et 12 contrôles exacts ; aucune question, voix ou film modifié. Audit de 596 SVG + 12 rasters anciens visualisés : pas de retouche de pure forme. [Rapport](theme-2-structure-fonctionnement-comportement/RAPPORT_PRIORITE_VISUELS_SYNTHESSES_2026-12-30.md).
