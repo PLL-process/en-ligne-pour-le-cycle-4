@@ -446,3 +446,6 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 
 | Sentinelle (30/12, 16 h 42) | Lot 21 · T3 New York, 20 nouvelles ressources (10 BD, 9 outils, 1 photo réelle) | `sentinelle/theme-3/lot21-20-nouveautes` | Réservé : 17 parents + 20 assets + rapport. | Pascal valide explicitement à 16h40. Carnets avant/après remis, inverses exacts, contrôles modèle/DOM ; après garde verte : contrôle HTTP et Chrome. Aucun film, voix, PRONOTE ni socle commun. |
+
+
+| Sentinelle (30/12, 16 h 48) | Lot 21 · T2 Martinique, 20 nouveautés et deux correctifs de fiabilité terminés | #1964, #1965 | Réservations libérées. | Pascal valide les deux correctifs à 16h40. #1965 fusion e59eae75cdf72f17ab1193fad68dfe54a99ed641, garde 52836075673 et Pages 52836305567 success ; 2 blobs exacts, 7461 autres intacts, 2/2 HTTP exacts. Chrome réel : Q1→28→29→28, libellé actualisé, nettoyé sans image, photo 1200 px, zoom 900 px ; TP phase0 4 écrans au lieu de 2, arrivée #mPara visible, mini-labo ouvert et hypothèse testée, mémoire 5→2 et trajet détecteur→carte, phase1 minuterie accessible. 20 nouveautés T2 désormais fonctionnelles aux points de question testés. Aucun film, voix, PRONOTE, socle commun, note, réponse ou média historique modifié. |
