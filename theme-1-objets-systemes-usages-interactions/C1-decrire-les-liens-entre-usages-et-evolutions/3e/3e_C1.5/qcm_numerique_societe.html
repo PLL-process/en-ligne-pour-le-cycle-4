@@ -379,7 +379,7 @@
     <span style="font-size:.82em;color:var(--sub)">Question <b id="qNum">1</b> / <b id="qTot">30</b></span>
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
-  <p class="q-texte" id="qTexte">—</p>
+  <p class="q-texte" id="qTexte">—</p><details id="b12-preuve" hidden style="margin:10px 0;padding:12px;border:1px solid var(--border,#789);border-radius:10px"><summary>🔎 Préparer ma preuve (facultatif, sans note)</summary><label for="b12-note"><span id="b12-prompt"></span></label><textarea id="b12-note" maxlength="240" rows="2" style="width:100%;margin-top:7px" placeholder="Mon repère / ma preuve…"></textarea><small>Ce brouillon ne change ni la note ni la réponse.</small></details>
   <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><details id="b11-doc-transcript" hidden style="margin:.55rem auto;max-width:42rem;text-align:left;border:1px solid #809caf;border-radius:8px;padding:.65rem;background:#edf5fa;color:#14364a"><summary style="min-height:44px;font-weight:700;cursor:pointer">Lire le document sous forme de texte</summary><p>Lire séparément une valeur, le territoire, la date et la source ; une donnée simulée reste un exemple, pas un chiffre national.</p><p id="b11-doc-text" style="white-space:normal;overflow-wrap:anywhere"></p><p><a id="b11-doc-orig" target="_blank" rel="noopener" style="color:#075985;text-decoration:underline">Comparer avec le document original (nouvel onglet)</a></p></details></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
@@ -926,6 +926,13 @@ function rendreQuestion(){
     let s=$("qBanque"); if(!s){ s=document.createElement("span"); s.id="qBanque"; $("qTot").after(s); }
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
+  const b12box=$("b12-preuve"),b12note=$("b12-note"),b12active=Q.n==="La valeur économique des données";
+  b12box.hidden=!b12active;
+  if(b12active){ $("b12-prompt").textContent="Relie une information de la fiche à son usage économique, sans inventer un montant."; }
+  if(b12box.dataset.n!==Q.n){b12box.open=false;b12box.dataset.n=Q.n;}
+  const b12tr=$("b12-transfert");
+  if(b12tr){const v=b12active&&!!etat.validees[i];b12tr.hidden=!v;if(!v){b12tr.open=false;const d=b12tr.querySelector("details");if(d)d.open=false;}}
+
   if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";

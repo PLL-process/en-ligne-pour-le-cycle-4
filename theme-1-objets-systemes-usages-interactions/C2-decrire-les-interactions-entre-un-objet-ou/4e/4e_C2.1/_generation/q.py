@@ -24,19 +24,19 @@ IMG_EXIG = {
 # 21/11/2026 (n°343, n°345) : les six familles et la question que chacune pose, sans les exemples de la borne —
 # le document à lire pour classer une exigence (`documents_qcm_4e_C2.1.json`, dessiné par `_outils/document_qcm.py`).
 IMG_FAMILLES_Q = {
-    "src": "Images/doc_six_familles_questions.svg",
+    "src": "Images/doc_six_familles_questions_b12.svg",
     "alt": "Six fiches, une par famille d'exigences, avec la question que chacune pose. Sécurité : quelqu'un peut-il se blesser ou être mis en danger ? Incidences environnementales : que coûte l'objet en matière et en énergie, sur sa durée de vie ? Formes et fonctions : la forme sert-elle ce que l'objet doit faire ? Ergonomie : le corps et les gestes sont-ils respectés ? Qualité : l'objet fait-il toujours ce qu'il annonce ? Fiabilité : combien de fois sur cent l'objet échoue-t-il ?",
 }
 # 21/11/2026 (n°345) : le schéma du parcours, dessiné pour le téléphone — les cinq étapes et ce que fait l'usager à
 # chacune (les libellés de `donnees_parcours_borne_hangzhou_simulees.csv`). La planche IMG_TRAJET, large de 900 unités,
 # ne se lit pas à 390 px.
 IMG_PARCOURS = {
-    "src": "Images/doc_parcours_cinq_etapes.svg",
+    "src": "Images/doc_parcours_cinq_etapes_b12.svg",
     "alt": "Cinq fiches, dans l'ordre du parcours. 1. Arriver : s'approcher de la borne et lire l'écran. 2. Identifier : présenter sa carte ou son téléphone. 3. Choisir : parcourir la liste des vélos disponibles. 4. Déverrouiller : attendre le déverrouillage du point d'ancrage. 5. Partir : sortir le vélo de son ancrage.",
 }
 # 21/12/2026 : le corrigé du graphique conclut à la place de l'élève ; ce document ne donne que les durées (n°345).
 IMG_DUREES = {
-    "src": "Images/doc_durees_par_etape.svg",
+    "src": "Images/doc_durees_par_etape_b12.svg",
     "alt": "Les durées des cinq étapes du retrait, sur 30 retraits simulés. Durée moyenne : arriver 8 s, identifier 14 s, choisir 40 s, déverrouiller 29 s, partir 13 s. Durée la plus longue : arriver 14 s, identifier 27 s, choisir 62 s, déverrouiller 83 s, partir 23 s.",
 }
 
@@ -66,7 +66,7 @@ q("C2.1", "De la parole à l'étape",
    "arriver",
    "choisir",
    "déverrouiller"],
-  "« Poser sa carte », c'est se faire reconnaître par la borne : l'étape « identifier ». Ranger chaque parole à son étape est le premier pas du langage naturel vers le schéma : on sait ensuite à quel endroit du parcours la borne gêne.",
+  "« Poser sa carte », c'est se faire reconnaître par la borne : l'étape « identifier ». Ranger chaque parole à son étape est le premier pas du langage naturel vers le schéma : on sait ensuite à quel endroit du parcours la borne gêne. Un mot isolé ne suffit pas : repère le geste décrit. Une seule parole ne mesure pas non plus la fréquence du problème.",
   "« J'ai attendu, et rien ne venait » se range à « déverrouiller » ; « la liste est trop longue », à « choisir ».",
   "Ranger la parole à l'étape dont elle reprend un mot (« écran »), au lieu de chercher ce que l'usager est en train de faire.",
   ["",

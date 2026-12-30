@@ -381,7 +381,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><p><a id="b12-original" hidden target="_blank" rel="noopener">Ouvrir le document d’origine</a></p></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -441,13 +441,13 @@ const QUESTIONS = [
 /* ═══ C2.1 ═══ */
 {c:"C2.1",n:"Un chiffre exact et insuffisant",q:"« Un usager sur cinq abandonne devant la borne. » Ce chiffre est…",
  o:["faux : les observations disent tout autre chose","exact, et pourtant insuffisant pour décider","suffisant : on sait déjà ce qu'il faut corriger","inutilisable : quarante usagers, c'est trop peu"],r:1,
- expl:"Un chiffre agrégé additionne des situations très différentes. Il est vrai, et il ne désigne personne — donc il n'oriente aucune décision.",
+ expl:"Un chiffre agrégé additionne des situations très différentes. Il est vrai, et il ne désigne personne — donc il n’indique pas de correction précise. Il justifie de compléter le diagnostic, mais ne permet pas de choisir le correctif : il faut comparer les profils et les étapes, sans oublier leurs effectifs.",
  ex:"8 abandons sur 40 : le calcul est juste. Ce qu'il cache, c'est qui sont ces huit.",
  err:"Prendre un chiffre global pour un diagnostic.",
  d:["Le calcul est parfaitement exact : 8 abandons sur 40 font bien un cinquième. Le problème n'est pas l'arithmétique, c'est ce que l'addition efface.","","Savoir que 20 % échouent ne dit ni où, ni pour qui, ni pourquoi : on ne peut rien corriger avec cette seule phrase.","Quarante observations suffisent largement à faire apparaître un écart de 0 % à 50 % entre profils ; ce n'est pas la taille de l'échantillon qui pose problème."],
  ret:"Un chiffre agrégé peut être exact et inutilisable."},
 {c:"C2.1",n:"Qui abandonne vraiment",q:"Un usager sur cinq abandonne devant la borne. D'après ce relevé par profil, que cache ce taux global ?",
- img:{src:"Images/doc_abandons_par_profil.svg",alt:"Tableau de cinq profils d'usagers, avec le nombre d'usagers observés et le nombre d'abandons. Habitués : 14 usagers, 0 abandon. Occasionnels : 9 usagers, 1 abandon. Avec poussette : 4 usagers, 1 abandon. Touristes : 7 usagers, 3 abandons. Personnes âgées : 6 usagers, 3 abandons."},
+ img:{src:"Images/doc_abandons_par_profil_b12.svg",alt:"Tableau de cinq profils d'usagers, avec le nombre d'usagers observés et le nombre d'abandons. Habitués : 14 usagers, 0 abandon. Occasionnels : 9 usagers, 1 abandon. Avec poussette : 4 usagers, 1 abandon. Touristes : 7 usagers, 3 abandons. Personnes âgées : 6 usagers, 3 abandons."},
  o:["les habitués abandonnent le plus, car ils sont les plus nombreux","chaque profil abandonne environ une fois sur cinq, comme le taux global","aucun habitué n'abandonne, mais une personne âgée sur deux","les touristes n'abandonnent pas, car ils prennent tout leur temps"],r:2,
  expl:"<b>Constat.</b> Dans ce relevé simulé, aucun des 14 habitués n’abandonne, contre 3 personnes âgées sur 6.<br><b>Limite.</b> L’objet semble mieux utilisé par certains profils dans cet échantillon ; ni sa perfection ni la cause des écarts ne sont démontrées.",
  ex:"Habitués 0 % · occasionnels 11 % · poussette 25 % · touristes 43 % · personnes âgées 50 %.",
@@ -469,7 +469,7 @@ const QUESTIONS = [
  d:["C'est l'inverse : seule l'observation des usagers a fait apparaître un problème qu'aucun contrôle technique n'aurait détecté.","Les trois incidents sont réels mais rares ; même sans eux, la moitié des personnes âgées abandonneraient. Le service technique n'a pas tort sur les faits.","Un objet sans panne qui fait échouer la moitié de ses usagers pose un problème considérable — simplement, ce n'est pas un problème de panne.",""],
  ret:"Fonctionner et rendre service ne sont pas la même chose."},
 {c:"C2.1",n:"L'étape qui concentre les abandons",q:"D'après ce relevé, à quelle étape se produit la moitié des abandons ?",
- img:{src:"Images/doc_abandons_par_etape.svg",alt:"Cinq barres, une par étape de l'achat, avec le nombre d'abandons. Approcher la borne : 0. Choisir la langue : 1. Choisir le titre : 4. Payer : 2. Récupérer le titre : 1."},
+ img:{src:"Images/doc_abandons_par_etape_b12.svg",alt:"Cinq barres, une par étape de l'achat, avec le nombre d'abandons. Approcher la borne : 0. Choisir la langue : 1. Choisir le titre : 4. Payer : 2. Récupérer le titre : 1."},
  o:["choisir le titre","approcher la borne","récupérer le titre","choisir la langue"],r:0,
  expl:"Quatre des huit abandons s'y produisent : c'est là que l'usager doit comprendre une offre qu'on ne lui a pas expliquée.",
  ex:"Mme Liu : « trop de boutons, et ils changent de place selon l'écran ».",
@@ -519,7 +519,7 @@ const QUESTIONS = [
  d:["La logique interne avec ses tests est l'affaire de l'algorigramme ; le parcours reste du côté de ce que fait la personne.","","Comparer des quantités est le rôle du graphique ; le parcours ne porte aucun chiffre par lui-même.","Le ressenti case par case est la carte d'empathie ; le parcours nomme des étapes, pas des émotions."],
  ret:"Parcours utilisateur : les étapes, dans l'ordre où on les vit."},
 {c:"C2.1",n:"Le tableau comparatif",q:"Ce tableau comparatif porte sur une borne de tickets. À la différence d'un graphique ou d'un storyboard, il permet…",
- img:{src:"Images/doc_quatre_idees.svg",alt:"Un tableau : quatre idées pour la borne, en lignes ; le coût, l'effet et le délai, en colonnes. Boutons fixes : coût faible, effet fort, délai court. Plan en images : coût moyen, effet fort, délai moyen. Test du papier : coût faible, effet nul, délai court. Bornes neuves : coût élevé, effet inconnu, délai long."},
+ img:{src:"Images/doc_quatre_idees_b12.svg",alt:"Un tableau : quatre idées pour la borne, en lignes ; le coût, l'effet et le délai, en colonnes. Boutons fixes : coût faible, effet fort, délai court. Plan en images : coût moyen, effet fort, délai moyen. Test du papier : coût faible, effet nul, délai court. Bornes neuves : coût élevé, effet inconnu, délai long."},
  o:["de montrer un ressenti, étape par étape","d'arbitrer entre plusieurs pistes, sur des critères","de représenter un ordre d'opérations précis","d'être compris en moins de trois secondes"],r:1,
  expl:"Arbitrer suppose de tenir plusieurs options et plusieurs critères en même temps : seule une grille le permet.",
  ex:"Quatre pistes × trois critères : coût, effet, délai.",
@@ -924,6 +924,7 @@ function rendreQuestion(){
     let s=$("qBanque"); if(!s){ s=document.createElement("span"); s.id="qBanque"; $("qTot").after(s); }
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
+  const b12Lien=$("b12-original"); const b12Src=Q.img&&Q.img.src; b12Lien.hidden=!(b12Src&&b12Src.endsWith("_b12.svg")); if(!b12Lien.hidden)b12Lien.href=b12Src.replace("_b12.svg",".svg");else b12Lien.removeAttribute("href");
   if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";

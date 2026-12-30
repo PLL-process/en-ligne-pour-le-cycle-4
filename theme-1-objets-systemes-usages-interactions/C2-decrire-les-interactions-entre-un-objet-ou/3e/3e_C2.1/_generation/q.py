@@ -22,18 +22,18 @@ IMG_C3 = {
     "alt": "Extrait du parcours de l’usagère : la borne encaisse, puis vérifie si le rouleau peut imprimer. Oui mène au titre délivré ; non au titre non délivré.",
 }
 IMG_PROFILS = {
-    "src": "Images/doc_abandons_par_profil.svg",
+    "src": "Images/doc_abandons_par_profil_b12.svg",
     "alt": "Tableau de cinq profils d'usagers, avec le nombre d'usagers observés et le nombre d'abandons. "
            "Habitués : 14 usagers, 0 abandon. Occasionnels : 9 usagers, 1 abandon. Avec poussette : 4 usagers, "
            "1 abandon. Touristes : 7 usagers, 3 abandons. Personnes âgées : 6 usagers, 3 abandons.",
 }
 IMG_ETAPES = {
-    "src": "Images/doc_abandons_par_etape.svg",
+    "src": "Images/doc_abandons_par_etape_b12.svg",
     "alt": "Cinq barres, une par étape de l'achat, avec le nombre d'abandons. Approcher la borne : 0. "
            "Choisir la langue : 1. Choisir le titre : 4. Payer : 2. Récupérer le titre : 1.",
 }
 IMG_C3B = {
-    "src": "Images/doc_quatre_idees.svg",
+    "src": "Images/doc_quatre_idees_b12.svg",
     "alt": "Un tableau : quatre idées pour la borne, en lignes ; le coût, l'effet et le délai, en colonnes. Boutons fixes : coût faible, effet fort, délai court. Plan en images : coût moyen, effet fort, délai moyen. Test du papier : coût faible, effet nul, délai court. Bornes neuves : coût élevé, effet inconnu, délai long.",
 }
 
@@ -61,8 +61,7 @@ q(C, "Un chiffre exact et insuffisant", "« Un usager sur cinq abandonne devant 
    "faux : les observations disent tout autre chose",
    "suffisant : on sait déjà ce qu'il faut corriger",
    "inutilisable : quarante usagers, c'est trop peu"],
-  "Un chiffre agrégé additionne des situations très différentes. Il est vrai, et il ne désigne "
-  "personne — donc il n'oriente aucune décision.",
+  'Un chiffre agrégé additionne des situations très différentes. Il est vrai, et il ne désigne personne — donc il n’indique pas de correction précise. Il justifie de compléter le diagnostic, mais ne permet pas de choisir le correctif : il faut comparer les profils et les étapes, sans oublier leurs effectifs.',
   "8 abandons sur 40 : le calcul est juste. Ce qu'il cache, c'est qui sont ces huit.",
   "Prendre un chiffre global pour un diagnostic.",
   ["",

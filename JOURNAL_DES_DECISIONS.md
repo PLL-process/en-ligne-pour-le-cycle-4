@@ -49965,3 +49965,8 @@ Mandat Pascal 18 h 46 et complément 18 h 49. Images techniques et documentaires
 ### 29/12/2026 — T3 · Capteur de confort 3e : observer avant de connaître le seuil
 
 L'activité 0 divulguait 28 °C dès le premier déplacement (Chrome réel : 24 → 25 °C). Le message de transition n'indique plus le seuil : l'élève le recherche lui-même. Dans le QCM « Trouver le seuil », le modèle thermique de même règle stricte et même plage 15–40 °C est manipulable au point de la question, sans effet sur les réponses, la note ou la sauvegarde. Les 30 questions et les clés d'origine sont intactes. Tests ciblés RED puis GREEN, 26 valeurs et 7 transitions, syntaxe JavaScript OK. Voir le rapport local. L'anomalie antérieure de couverture C8.1/C8.3 est confirmée par le BO et déjà documentée dans le générateur d'audit ; sa résolution doit être synchronisée avec la matrice, les autres compétences, les synthèses et les sources générées, hors de ce correctif fonctionnel.
+
+
+### 29/12/2026 — Boucle 12, thème 1 (Chine) : documents de lecture et innovations
+
+30 documents visuels versionnés avec originaux conservés, 30 supports distincts et 40 innovations au total, dont 10 supplémentaires. Comparaisons avant/après et contrôles locaux dans [theme-1-objets-systemes-usages-interactions/RAPPORT_BOUCLE12_VISUELS_ET_DIDACTIQUE_2026-12-29.md](theme-1-objets-systemes-usages-interactions/RAPPORT_BOUCLE12_VISUELS_ET_DIDACTIQUE_2026-12-29.md). Pas de modification des voix, films validés, résultats PRONOTE ou du référentiel commun. Pas de test hors connexion ni de validation matérielle revendiqué. La séquence 3e_C7.1 confort reste exclue de ce chantier (coordination transversale en attente).

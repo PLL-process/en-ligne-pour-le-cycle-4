@@ -269,7 +269,8 @@
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
-<style data-b10-plan-style>#b10-plan{margin:1rem 0;padding:.85rem;border:1px solid #477785;border-radius:12px;background:#edf7f7;color:#143942;min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}#b10-plan h3,#b10-plan h4{color:#164b5b;margin:.55rem 0}#b10-plan p{margin:.4rem 0}#b10-plan ul{padding-left:1.15rem}#b10-plan li{margin:.6rem 0;padding:.65rem;background:#fff;border:1px solid #7998a8;border-radius:8px;list-style-position:inside}#b10-plan a{color:#164b5b!important;display:inline-flex;min-height:44px;align-items:center;text-decoration:underline}#b10-plan a:focus-visible{outline:3px solid #a34a00;outline-offset:2px} @media print{#b10-plan{background:#fff;color:#000}}</style></head>
+<style data-b10-plan-style>#b10-plan{margin:1rem 0;padding:.85rem;border:1px solid #477785;border-radius:12px;background:#edf7f7;color:#143942;min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}#b10-plan h3,#b10-plan h4{color:#164b5b;margin:.55rem 0}#b10-plan p{margin:.4rem 0}#b10-plan ul{padding-left:1.15rem}#b10-plan li{margin:.6rem 0;padding:.65rem;background:#fff;border:1px solid #7998a8;border-radius:8px;list-style-position:inside}#b10-plan a{color:#164b5b!important;display:inline-flex;min-height:44px;align-items:center;text-decoration:underline}#b10-plan a:focus-visible{outline:3px solid #a34a00;outline-offset:2px} @media print{#b10-plan{background:#fff;color:#000}}</style><style>.q-figure img[src*="_lecture_b12.svg"]{max-width:440px}</style>
+</head>
 <body>
 <style id="navharm-css">
 #navharm{position:sticky;top:0;z-index:1200;display:flex;gap:8px;align-items:center;
@@ -384,8 +385,8 @@
     <span style="font-size:.82em;color:var(--sub)">Question <b id="qNum">1</b> / <b id="qTot">30</b></span>
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
-  <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <p class="q-texte" id="qTexte">—</p><details id="b12-preuve" hidden style="margin:10px 0;padding:12px;border:1px solid var(--border,#789);border-radius:10px"><summary>🔎 Préparer ma preuve (facultatif, sans note)</summary><label for="b12-note"><span id="b12-prompt"></span></label><textarea id="b12-note" maxlength="240" rows="2" style="width:100%;margin-top:7px" placeholder="Mon repère / ma preuve…"></textarea><small>Ce brouillon ne change ni la note ni la réponse.</small></details><details id="b12-transfert" hidden style="margin:10px 0;padding:12px;border:1px solid var(--border,#789);border-radius:10px"><summary>🔁 Nouvelle situation (après validation)</summary><p>Deux relevés : 12 et 18 ; une troisième mesure manque. Quelle moyenne des valeurs observées, et quelle réserve ?</p><details><summary>Comparer après avoir répondu mentalement</summary><p>(12 + 18) / 2 = 15, sur deux observations ; la troisième donnée manque. Cela ne prouve pas sa valeur.</p></details></details>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><a id="b12-original" hidden style="margin:5px" target="_blank" rel="noopener">Voir le document d’origine</a></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -941,8 +942,16 @@ function rendreQuestion(){
     let s=$("qBanque"); if(!s){ s=document.createElement("span"); s.id="qBanque"; $("qTot").after(s); }
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
-  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
+  const b12box=$("b12-preuve"),b12note=$("b12-note"),b12active=Q.n==="La donnée manquante";
+  b12box.hidden=!b12active;
+  if(b12active){ $("b12-prompt").textContent="Distingue ce qui est indiqué dans le fichier de ce qu’il faudrait supposer."; }
+  if(b12box.dataset.n!==Q.n){b12box.open=false;b12box.dataset.n=Q.n;}
+  const b12tr=$("b12-transfert");
+  if(b12tr){const v=b12active&&!!etat.validees[i];b12tr.hidden=!v;if(!v){b12tr.open=false;const d=b12tr.querySelector("details");if(d)d.open=false;}}
+
+  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=({"Images/doc_chaine_du_capteur.svg": "Images/doc_chaine_du_capteur_lecture_b12.svg"})[Q.img.src]||Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
+  const b12orig=$("b12-original");const b12maps={"Images/doc_chaine_du_capteur.svg": "Images/doc_chaine_du_capteur_lecture_b12.svg"};b12orig.hidden=!(Q.img&&b12maps[Q.img.src]);if(Q.img&&b12maps[Q.img.src])b12orig.href=Q.img.src; else b12orig.removeAttribute("href");
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
   const lettres=["A","B","C","D"];
@@ -1724,5 +1733,5 @@ function render(){
  body.append(list);box.hidden=false
 }
 new MutationObserver(render).observe(native,{childList:true,subtree:true});render();
-})();</script></body>
+})();</script><script data-b12-fallback>document.getElementById("qImg").addEventListener("error",function(){const a=document.getElementById("b12-original");if(!a.hidden&&a.getAttribute("href")&&this.getAttribute("src")!==a.getAttribute("href")){this.src=a.getAttribute("href");document.getElementById("qImgCap").textContent="Document d’origine — version lecture indisponible.";}});</script></body>
 </html>

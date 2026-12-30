@@ -235,3 +235,10 @@ Versions dérivées CC0 1.0, Sentinelle du Continuum ; auteurs et documents d’
 |---|---|---|
 | `Images/protocole_freinage_portable_b11.svg` | `Images/protocole_freinage_portable.svg` | Cote à deux extrémités, lignes d’attache et conditions présentées séparément. Identifier une distance de freinage et les variables contrôlées sans fournir de résultat. |
 | `Images/trois_solutions_shanghai_portable_b11.svg` | `Images/trois_solutions_shanghai_portable.svg` | Matrice avec une rangée par caractéristique, valeurs et unités homogènes, sans couleur de classement. Comparer les mêmes grandeurs entre les trois véhicules sans révéler un choix. |
+
+
+## Boucle 12 — versions lecture et impression (SVG)
+
+Originals et attribution conservés ; versions dérivées des documents pédagogiques du dépôt, mêmes données, titres et descriptions.
+- `doc_cahier_des_charges_centre.svg` → `doc_cahier_des_charges_centre_b12.svg` : Distinguer l'exigence formulée de sa valeur attendue sans remplir le cahier à la place de l'élève. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
+- `doc_mesures_trois_vehicules.svg` → `doc_mesures_trois_vehicules_b12.svg` : Lire les mesures homologues des véhicules sans code couleur de classement. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
