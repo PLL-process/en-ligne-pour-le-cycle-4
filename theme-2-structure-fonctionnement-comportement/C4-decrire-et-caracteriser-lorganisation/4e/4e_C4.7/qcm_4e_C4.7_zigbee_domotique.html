@@ -390,7 +390,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><figcaption id="qImgCap"></figcaption><a id="b12ImageOriginal" hidden target="_blank" rel="noopener" style="margin:.35rem auto;line-height:44px">Ouvrir le document d’origine</a></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -491,10 +491,10 @@ const QUESTIONS = [
  d:["Trop court : Zigbee porte à plusieurs dizaines de mètres. Même le NFC s'arrête à quelques centimètres.","","Zigbee ne porte pas aussi loin : 10 à 100 m par appareil.","Une onde radio s'affaiblit avec la distance et les murs : aucune portée n'est illimitée."],
  ret:"Chaque saut est court ; le maillage rend le réseau long."},
 {c:"ZIG",n:"Ce qu'apporte le maillage",q:"Le maillage Zigbee apporte surtout…",
- img:{src:"Images/reseau_zigbee_maillage.svg",alt:"Sept objets numérotés reliés entre eux par des liaisons en pointillés, et une passerelle sur le côté : plusieurs chemins différents mènent à chaque objet, et la légende dit que chaque objet branché relaie ceux qui sont trop loin de la passerelle."},
+ img:{src:"Images/reseau_zigbee_maillage_lecture_b12.svg",alt:"Sept objets numérotés reliés entre eux par des liaisons en pointillés, et une passerelle sur le côté : plusieurs chemins différents mènent à chaque objet, et les appareils jouant le rôle de routeur relaient, et un chemin de secours doit subsister."},
  o:["un très haut débit","une adresse IP publique","un chiffrement plus fort","une redondance des chemins"],r:3,
- expl:"Si un relais tombe ou si un mur gêne, le message prend un autre chemin. Le réseau continue de fonctionner avec un nœud en moins.",
- ex:"On débranche une ampoule relais : les capteurs derrière répondent toujours.",
+ expl:"Le maillage permet une autre route si les nœuds capables de relayer et leurs liaisons forment encore un chemin. Les appareils configurés comme routeurs relaient ; un nœud final alimenté par batterie ne le fait généralement pas. Un relais supprimé peut isoler une branche si aucun chemin de secours n’existe.",
+ ex:"On débranche une ampoule relais : les capteurs restent joignables si un autre chemin existe.",
  err:"Attendre du maillage un gain de vitesse.",
  d:["Le débit reste faible, maillage ou non.","Zigbee ne distribue pas d'adresses IP.","Le chiffrement ne dépend pas de la topologie.",""],
  ret:"Maillage = plusieurs chemins possibles, donc de la robustesse."},
@@ -608,9 +608,9 @@ const QUESTIONS = [
  d:["","Ils partagent le même principe physique.","Le RFID n'a rien à voir avec le Wi-Fi.","Ils ne rendent pas le même service."],
  ret:"NFC : du RFID de très près, qui parle dans les deux sens."},
 {c:"COM",n:"L'étiquette sans pile",q:"Comment une étiquette RFID passive fonctionne-t-elle sans pile ?",
- img:{src:"Images/reseau_rfid_portique.svg",alt:"Un article qui porte une puce passe entre les deux montants d'un portique de sortie. La légende dit : la puce n'a pas de pile, elle répond pourtant dans le portique."},
+ img:{src:"Images/reseau_rfid_portique_lecture_b12.svg",alt:"Un article qui porte une puce passe entre les deux montants d'un portique de sortie. La légende dit : la puce n'a pas de pile, elle répond pourtant dans le portique."},
  o:["elle contient une micro-pile invisible","le lecteur lui fournit l'énergie","elle se recharge à la lumière","elle n'a besoin d'aucune énergie"],r:1,
- expl:"Le lecteur émet un champ qui induit un courant dans l'antenne de l'étiquette. Ce courant suffit à alimenter la puce le temps de répondre.",
+ expl:"Le lecteur émet un champ qui induit un courant dans l'antenne de l'étiquette. Ce courant suffit à alimenter la puce le temps de répondre. La variante illustrée est passive : le champ du lecteur lui fournit l’énergie nécessaire à la réponse. Il existe aussi des étiquettes RFID actives avec pile.",
  ex:"Un badge d'accès, resté deux ans dans une poche, fonctionne toujours.",
  err:"Croire qu'un objet sans pile n'a pas besoin d'énergie.",
  d:["Une étiquette passive n'en contient aucune.","","Certaines étiquettes existent avec une cellule, mais ce n'est pas le principe.","Toute électronique a besoin d'énergie : la question est d'où elle vient."],
@@ -938,6 +938,7 @@ function rendreQuestion(){
   $("qTexte").textContent=Q.q;
   if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
+  const b12Originals={"Images/reseau_zigbee_maillage_lecture_b12.svg": "Images/reseau_zigbee_maillage.svg", "Images/reseau_rfid_portique_lecture_b12.svg": "Images/reseau_rfid_portique.svg"}; const b12Link=$("b12ImageOriginal"); const b12Src=Q.img&&b12Originals[Q.img.src]; b12Link.hidden=!b12Src; if(b12Src)b12Link.href=b12Src; else b12Link.removeAttribute("href");
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
   const lettres=["A","B","C","D"];

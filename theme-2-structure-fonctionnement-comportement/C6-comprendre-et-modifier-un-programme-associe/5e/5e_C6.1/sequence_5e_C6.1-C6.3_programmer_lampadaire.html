@@ -4582,9 +4582,9 @@ body.ms .b7-proximite.b7-actif.simu{display:grid!important}
 <!-- questions-394 « ag1 » : fin -->
         <p><b>L'algorigramme complet</b>&nbsp;: celui que tu recopies sur une feuille de brouillon.</p>
         <figure class="schema-corrige" style="margin:.4rem auto .8rem;max-width:620px;text-align:center">
-          <img class="figure" src="Images/algorigramme_lampadaire_corrige.svg" alt="Algorigramme du lampadaire : Début ; parallélogramme mesurer la luminosité ; losange luminosité inférieure à 30 lux ; si non, parallélogramme éteindre ; si oui, losange passage détecté ; si oui, parallélogramme pleine puissance 5 s ; si non, parallélogramme veille à 30 % ; puis la boucle remonte à la mesure, sans ovale Fin." loading="lazy" style="max-width:100%;height:auto">
+          <img class="figure" src="Images/algorigramme_lampadaire_corrige_papier_b12.svg" alt="Algorigramme du lampadaire : Début ; parallélogramme mesurer la luminosité ; losange luminosité inférieure à 30 lux ; si non, parallélogramme éteindre ; si oui, losange passage détecté ; si oui, parallélogramme pleine puissance 5 s ; si non, parallélogramme veille à 30 % ; puis la boucle remonte à la mesure, sans ovale Fin." loading="lazy" style="max-width:100%;height:auto">
           <figcaption style="font-size:.9em">Le lampadaire en algorigramme&nbsp;: une entrée (la mesure), deux décisions, trois sorties (les ordres à la lampe), et la boucle qui remonte.</figcaption>
-          <p class="agrandir" style="margin:.2rem 0 0;font-size:.9em"><a href="Images/algorigramme_lampadaire_corrige.svg" target="_blank" rel="noopener">🔍 Ouvrir le schéma en grand</a></p>
+          <p class="agrandir" style="margin:.2rem 0 0;font-size:.9em"><a href="Images/algorigramme_lampadaire_corrige_papier_b12.svg" target="_blank" rel="noopener">🔍 Ouvrir le schéma en grand</a></p>
         </figure>
         <p><b>Mesurer</b> → ▱ parallélogramme&nbsp;: ce qui ENTRE dans le programme, la valeur du capteur. <br><b>SI luminosité &lt; 30 lux</b> → ◇ losange&nbsp;: une décision a toujours DEUX sorties (OUI/NON) — jamais une seule. <br><b>Allumer la veille</b> → ▱ parallélogramme&nbsp;: ce qui SORT du programme, l'ordre donné à la lampe. Éteindre et la pleine puissance aussi. <br><b>Et le rectangle ▭&nbsp;?</b> C'est ce que la carte fait en elle-même&nbsp;: calculer, compter, attendre. Ici, il n'y en a pas. <br><b>Le lien avec la chaîne d'information&nbsp;:</b> acquérir = une entrée&nbsp;; communiquer = une sortie. <br><b>Recommencer</b> → ↺ la flèche qui remonte&nbsp;: un lampadaire ne s'arrête jamais, son algorigramme n'a pas d'ellipse FIN — c'est la boucle qui surveille en continu. <br>Le programme par blocs de l'activité 1 et cet algorigramme disent LA MÊME CHOSE en deux langages.</p>
       </details>
@@ -4599,7 +4599,7 @@ body.ms .b7-proximite.b7-actif.simu{display:grid!important}
 <!-- ══════ SÉANCE 3 ══════ -->
 <div class="seance-panel" id="s3" role="tabpanel">
 <section class="card">
-  <h2>🎛 Séance 3 — Régler les paramètres et évaluer les effets (5e_C6.3)</h2>
+  <h2>🎛 Séance 3 — Régler les paramètres et évaluer les effets (5e_C6.3)</h2><details class="b12-preuve" style="border:1px solid #6c8fb2;border-radius:12px;padding:10px 14px;margin:12px 0"><summary style="cursor:pointer;font-weight:650">🧭 Comparer deux réglages</summary><ol><li>Note la valeur de départ et le résultat observé.</li><li>Change un seul paramètre autorisé.</li><li>Rejoue le même scénario et compare ; restaure la valeur d’origine si nécessaire.</li></ol><small>Outil de préparation : aucune note, aucune réponse attendue affichée.</small></details>
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
   <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. <b data-relief="c">Réponds</b> de mémoire, sans revenir en arrière.<br>2. <b data-relief="c">Clique</b> sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
@@ -4677,7 +4677,7 @@ body.ms .b7-proximite.b7-actif.simu{display:grid!important}
 
     </section>
     <figure class="figure">
-      <object data="Images/parametres_et_effets.svg" type="image/svg+xml" aria-label="Effets de la modification des paramètres seuil et durée" style="width:100%"></object>
+      <object data="Images/parametres_et_effets_papier_b12.svg" type="image/svg+xml" aria-label="Effets de la modification des paramètres seuil et durée" style="width:100%"></object>
       <figcaption>Chaque paramètre est un compromis : service rendu contre énergie consommée.</figcaption>
     </figure>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2ef6017ed9" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Au simulateur, observe D'ABORD le comportement avec les réglages d'origine (seuil 30 lux), à 45 lux de luminosité.<br>b) MISSION MAIRIE : le soir nuageux, la luminosité vaut 45 lux et le parking doit déjà être éclairé — règle SEUIL_NUIT pour y parvenir et vérifie avec la luminosité à 45 lux. Pour le gardien, règle aussi DURÉE à 10 s, puis simule un passage.<br>c) Réponds aux prédictions.</div>
@@ -6031,5 +6031,12 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
  reset();
 })();
 </script>
-</body>
+<!-- Boucle 12 : lecture agrandie et accès à la planche d’origine, au point de question. -->
+<script>
+(()=>{const originals={"algorigramme_lampadaire_corrige_papier_b12.svg": "algorigramme_lampadaire_corrige.svg", "parametres_et_effets_papier_b12.svg": "parametres_et_effets.svg"};const d=document.createElement('dialog');d.className='b12-dialog';d.setAttribute('aria-label','Agrandir le document');d.style.cssText='max-width:94vw;width:min(900px,94vw);max-height:92vh;padding:14px;border:1px solid #6c8fb2;border-radius:12px;background:#f8fafc;color:#17233b';d.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px"><button type="button" class="b12-switch">Voir l’origine</button><button type="button" class="b12-zoom" aria-pressed="false">Zoom ×1,5</button><button type="button" class="b12-close">Fermer</button></div><div style="overflow:auto;max-height:75vh;background:white"><img alt="" style="width:100%;height:auto;max-width:none;display:block"></div>';document.body.appendChild(d);const img=d.querySelector('img'),sw=d.querySelector('.b12-switch'),z=d.querySelector('.b12-zoom');let version='',origin='',retour=null;sw.onclick=()=>{img.src=img.getAttribute('src')===version?origin:version;sw.textContent=img.getAttribute('src')===version?'Voir l’origine':'Voir la version lecture';};z.onclick=()=>{let on=z.getAttribute('aria-pressed')!=='true';z.setAttribute('aria-pressed',String(on));img.style.width=on?'150%':'100%';};d.querySelector('.b12-close').onclick=()=>d.close();d.addEventListener('close',()=>{if(retour&&retour.isConnected)retour.focus();});const raf=()=>{document.querySelectorAll('img[src],object[data]').forEach(e=>{
+if(d.contains(e))return;let a=e.getAttribute(e.tagName==='IMG'?'src':'data')||'', n=a.split('/').pop();let link=e.nextElementSibling;
+if(!Object.prototype.hasOwnProperty.call(originals,n)){if(link&&link.classList.contains('b12-original'))link.remove();return;}
+if(!link||!link.classList.contains('b12-original')){link=document.createElement('button');link.type='button';link.className='b12-original';link.textContent='Agrandir / comparer à l’origine';link.style.cssText='display:block;font-size:.8rem;margin:.25rem auto;text-align:center;min-height:44px';e.after(link);}
+link.onclick=()=>{version=a;origin=a.replace(n,originals[n]);img.src=version;img.alt=e.getAttribute('alt')||e.getAttribute('aria-label')||'Document technique';sw.textContent='Voir l’origine';z.setAttribute('aria-pressed','false');img.style.width='100%';retour=link;if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');};});};raf();new MutationObserver(raf).observe(document.body,{subtree:true,attributes:true,attributeFilter:['src','data']});})();
+</script></body>
 </html>

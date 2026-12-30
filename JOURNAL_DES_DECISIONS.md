@@ -49970,3 +49970,8 @@ L'activité 0 divulguait 28 °C dès le premier déplacement (Chrome réel : 24 
 ### 29/12/2026 — Boucle 12, thème 1 (Chine) : documents de lecture et innovations
 
 30 documents visuels versionnés avec originaux conservés, 30 supports distincts et 40 innovations au total, dont 10 supplémentaires. Comparaisons avant/après et contrôles locaux dans [theme-1-objets-systemes-usages-interactions/RAPPORT_BOUCLE12_VISUELS_ET_DIDACTIQUE_2026-12-29.md](theme-1-objets-systemes-usages-interactions/RAPPORT_BOUCLE12_VISUELS_ET_DIDACTIQUE_2026-12-29.md). Pas de modification des voix, films validés, résultats PRONOTE ou du référentiel commun. Pas de test hors connexion ni de validation matérielle revendiqué. La séquence 3e_C7.1 confort reste exclue de ce chantier (coordination transversale en attente).
+
+
+### 29/12/2026 — Boucle 12, thème 2 (Martinique) : documents de lecture et innovations
+
+30 documents visuels versionnés avec originaux conservés, 30 supports distincts et 40 innovations au total, dont 10 supplémentaires. Comparaisons avant/après et contrôles locaux dans [theme-2-structure-fonctionnement-comportement/RAPPORT_BOUCLE12_VISUELS_ET_DIDACTIQUE_2026-12-29.md](theme-2-structure-fonctionnement-comportement/RAPPORT_BOUCLE12_VISUELS_ET_DIDACTIQUE_2026-12-29.md). Pas de modification des voix, films validés, résultats PRONOTE ou du référentiel commun. Pas de test hors connexion ni de validation matérielle revendiqué. La séquence 3e_C7.1 confort reste exclue de ce chantier (coordination transversale en attente).

@@ -469,7 +469,7 @@ const QUESTIONS = [
  d:["La parité du nombre n'a aucun effet : 41 % ou 39 % battrait tout autant.","","Une pompe moins puissante battrait aussi — elle claquerait juste moins fort.","La vitesse d'exécution n'y change rien : plus le programme est rapide, plus il bat vite."],
  ret:"Seuil unique + mesure qui vibre = commande qui bat. La cause est dans la règle."},
 {c:"C6.1",n:"Le remède en image",q:"Sur le schéma, la pompe du jardin est en marche et l'humidité monte à 40 %. Que fait la pompe ?",
- img:{src:"Images/doc_deux_seuils_jardin.svg",alt:"Une courbe de l'humidité du sol et les deux seuils du programme modifié : démarrage sous 35 %, arrêt au-dessus de 45 %. L'humidité part de 33 %, où la pompe a démarré, et monte jusqu'à un point marqué à 40 %. Le document ne dit pas ce que fait la pompe à ce moment-là."},
+ img:{src:"Images/doc_deux_seuils_jardin_papier_b12.svg",alt:"Une courbe de l'humidité du sol et les deux seuils du programme modifié : démarrage sous 35 %, arrêt au-dessus de 45 %. L'humidité part de 33 %, où la pompe a démarré, et monte jusqu'à un point marqué à 40 %. Le document ne dit pas ce que fait la pompe à ce moment-là."},
  o:["elle garde l'état qu'elle avait","elle se met à clignoter lentement","elle s'arrête obligatoirement, par sécurité","elle choisit selon la météo annoncée"],r:0,
  expl:"L'hystérésis crée une « zone calme » entre les deux seuils : les petites oscillations observées autour de 40 % ne franchissent pas les seuils de décision et ne font donc pas battre la pompe dans cet exemple.",
  ex:"Pompe allumée à 34 % ; la mesure monte à 38, 41, 44… elle reste allumée ; à 45,1 % : arrêt franc.",
@@ -498,7 +498,7 @@ const QUESTIONS = [
  d:["L'esthétique du code n'arrose rien : seul le comportement compte.","L'arrêt a bien une condition : humidité > 45 % — elle suffit.","Le programme teste l'heure autant de fois que nécessaire, à chaque tour de boucle.",""],
  ret:"Plage horaire = un ET sur le démarrage. L'arrêt reste à l'humidité : un arrosage commencé peut finir."},
 {c:"C6.1",n:"Sécheresse à midi",q:"Avec ce programme corrigé, le sol est à 30 % à 13 h, pompe éteinte. Que se passe-t-il ?",
- img:{src:"Images/doc_programme_corrige_jardin.svg",alt:"Le programme corrigé du jardin, relu à chaque mesure. Ligne 1 : SI humidité < 35 % ET (heure < 8 h OU heure > 17 h) ALORS pompe ON. Ligne 2 : SI humidité > 45 % ALORS pompe OFF. SINON : la pompe garde l'état qu'elle avait. Le document ne dit pas ce que fait la pompe dans un cas donné."},
+ img:{src:"Images/doc_programme_corrige_jardin_papier_b12.svg",alt:"Le programme corrigé du jardin, relu à chaque mesure. Ligne 1 : SI humidité < 35 % ET (heure < 8 h OU heure > 17 h) ALORS pompe ON. Ligne 2 : SI humidité > 45 % ALORS pompe OFF. SINON : la pompe garde l'état qu'elle avait. Le document ne dit pas ce que fait la pompe dans un cas donné."},
  o:["le capteur s'éteint pour économiser la pile","arrosage immédiat : 30 %, c'est une vraie urgence","le programme envoie une alerte à la mairie","pas de départ à 13 h ; après 17 h, il faut revérifier l’humidité"],r:3,
  expl:"De 8 h à 17 h inclus, le programme interdit un nouveau départ. À la première mesure après 17 h, il n’arrose que si l’humidité est encore sous 35 %.",
  ex:"À 17 h 01, humidité toujours < 35 % et heure redevenue valide : la pompe démarre — l'eau de la citerne va aux racines, pas au soleil.",
@@ -570,7 +570,7 @@ const QUESTIONS = [
  d:["","L'agrément est un bonus ; la fonction de la simulation est la sécurité de l'essai.","La distance n'est pas l'argument : même un jardin à deux mètres mérite la simulation d'abord.","La simulation n'est pas une commodité de confort : c'est une étape de MÉTHODE, où qu'on soit."],
  ret:"La simulation est le terrain d'essai où les erreurs sont gratuites."},
 {c:"C6.3",n:"Le scénario de l'hystérésis",q:"Avec ce programme, le scénario « 38 % à 6 h 30, pompe DÉJÀ allumée » teste spécifiquement…",
- img:{src:"Images/doc_programme_corrige_jardin.svg",alt:"Le programme corrigé du jardin, relu à chaque mesure. Ligne 1 : SI humidité < 35 % ET (heure < 8 h OU heure > 17 h) ALORS pompe ON. Ligne 2 : SI humidité > 45 % ALORS pompe OFF. SINON : la pompe garde l'état qu'elle avait. Le document ne dit pas ce que fait la pompe dans un cas donné."},
+ img:{src:"Images/doc_programme_corrige_jardin_papier_b12.svg",alt:"Le programme corrigé du jardin, relu à chaque mesure. Ligne 1 : SI humidité < 35 % ET (heure < 8 h OU heure > 17 h) ALORS pompe ON. Ligne 2 : SI humidité > 45 % ALORS pompe OFF. SINON : la pompe garde l'état qu'elle avait. Le document ne dit pas ce que fait la pompe dans un cas donné."},
  o:["la couleur d'affichage de l'écran","le démarrage de la pompe en sol sec","la plage horaire d'interdiction d'arroser l'après-midi","l'hystérésis : garder l'état entre 35 et 45 %"],r:3,
  expl:"38 % est le cœur de la zone calme : le nouveau programme doit y conserver l'état (pompe allumée reste allumée). C'est LE point où l'ancien programme battait — donc LE scénario qui prouve la guérison.",
  ex:"Verdict attendu : RESTE ALLUMÉE. Si la pompe s'arrêtait à 38 %, l'hystérésis serait mal codée.",
@@ -578,7 +578,7 @@ const QUESTIONS = [
  d:["Aucune ligne du programme ne parle d'écran : relis les trois cases, elles ne commandent que la pompe.","Le démarrage se teste pompe ÉTEINTE et sol sous 35 % : ici, 38 % n'est pas sous 35 %. Relis la ligne 1.","La plage horaire retient les départs aux heures chaudes : 6 h 30 est avant 8 h, heure autorisée. Relis la ligne 1.",""],
  ret:"Le scénario de l'hystérésis vise la zone ENTRE les seuils, pompe dans chaque état."},
 {c:"C6.3",n:"Le scénario de 13 h",q:"Avec ce programme, le scénario « 33 % à 13 h, pompe éteinte » vérifie que…",
- img:{src:"Images/doc_programme_corrige_jardin.svg",alt:"Le programme corrigé du jardin, relu à chaque mesure. Ligne 1 : SI humidité < 35 % ET (heure < 8 h OU heure > 17 h) ALORS pompe ON. Ligne 2 : SI humidité > 45 % ALORS pompe OFF. SINON : la pompe garde l'état qu'elle avait. Le document ne dit pas ce que fait la pompe dans un cas donné."},
+ img:{src:"Images/doc_programme_corrige_jardin_papier_b12.svg",alt:"Le programme corrigé du jardin, relu à chaque mesure. Ligne 1 : SI humidité < 35 % ET (heure < 8 h OU heure > 17 h) ALORS pompe ON. Ligne 2 : SI humidité > 45 % ALORS pompe OFF. SINON : la pompe garde l'état qu'elle avait. Le document ne dit pas ce que fait la pompe dans un cas donné."},
  o:["que le capteur fonctionne bien à midi","que la pompe démarre dès que le sol est sec","que la plage horaire retient l'arrosage","que le programme connaît bien la date"],r:2,
  expl:"C'est le test de la règle ajoutée : 33 % réclamerait un arrosage… que 13 h doit interdire. Si la pompe démarrait, la condition horaire serait absente ou mal placée.",
  ex:"Verdict attendu : elle reste éteinte. À 17 h pile, le départ reste interdit ; à 18 h, il est possible si la mesure reste sous 35 %. Ce scénario vérifie le cas de 13 h, pas toutes les heures.",
@@ -593,7 +593,7 @@ const QUESTIONS = [
  d:["On choisit les scénarios selon les comportements à vérifier, et non pour occuper le temps.", "", "Les volontaires ne déterminent pas les cas de test.", "Cherche quels comportements resteraient non testés si on retire trois scénarios."],
  ret:"Chaque comportement visé mérite des tests adaptés. Un nombre égal au nombre de règles n’assure pas une couverture complète."},
 {c:"C6.3",n:"Verdict du scénario 3",q:"Avec ce programme, scénario « 46 % à 7 h, pompe allumée » : que fait la pompe ?",
- img:{src:"Images/doc_programme_corrige_jardin.svg",alt:"Le programme corrigé du jardin, relu à chaque mesure. Ligne 1 : SI humidité < 35 % ET (heure < 8 h OU heure > 17 h) ALORS pompe ON. Ligne 2 : SI humidité > 45 % ALORS pompe OFF. SINON : la pompe garde l'état qu'elle avait. Le document ne dit pas ce que fait la pompe dans un cas donné."},
+ img:{src:"Images/doc_programme_corrige_jardin_papier_b12.svg",alt:"Le programme corrigé du jardin, relu à chaque mesure. Ligne 1 : SI humidité < 35 % ET (heure < 8 h OU heure > 17 h) ALORS pompe ON. Ligne 2 : SI humidité > 45 % ALORS pompe OFF. SINON : la pompe garde l'état qu'elle avait. Le document ne dit pas ce que fait la pompe dans un cas donné."},
  o:["la pompe continue à tourner jusqu'à 8 h","la pompe s'arrête : 46 % dépasse le seuil","la pompe accélère pour finir plus vite","la pompe attend 17 h pour s'arrêter"],r:1,
  expl:"L'arrêt n'écoute que l'humidité : 46 > 45 → OFF, immédiatement. Ni l'heure ni l'état précédent n'ont voix au chapitre au-dessus du seuil haut.",
  ex:"Si la pompe continuait, le banc révélerait une condition d'arrêt mal codée — à corriger AVANT le réel.",
@@ -616,7 +616,7 @@ const QUESTIONS = [
  ret:"Non-régression = les acquis d'hier survivent aux nouveautés d'aujourd'hui."},
 {c:"C6.3",n:"Un scénario échoue",q:"Au banc, le scénario 3 échoue : la pompe ne s'arrête pas à 46 %. Que fait-on ?",
  o:["on supprime le scénario 3 : il est trop sévère","on passe au réel : 3 sur 4, c'est déjà bien","on corrige, puis on rejoue tous les scénarios","on met en cause le simulateur, mal réglé"],r:2,
- expl:"Un échec au banc est une VICTOIRE de la méthode : l'erreur est attrapée gratuitement. On corrige, puis on rejoue TOUT (la correction a pu déplacer le problème) — et seulement alors, le réel.",
+ expl:"Un échec au banc est une VICTOIRE de la méthode : l'erreur est attrapée gratuitement. On corrige, puis on rejoue TOUT (la correction a pu déplacer le problème) — et seulement alors, le réel. Pour la trace, conserve l’humidité, l’état de la pompe avant l’essai, l’attendu et l’observé. L’hystérésis rend l’état précédent indispensable.",
  ex:"Seuil d'arrêt tapé « 65 » au lieu de « 45 » : deux caractères corrigés, quatre scénarios rejoués, zéro tomate en danger.",
  err:"Négocier avec les tests (« 3/4, ça passe ») : un scénario échoué = une règle fausse = un système qui déraillera.",
  d:["Supprimer le test ne répare pas la règle : cela supprime juste le messager.","3/4 signifie qu'UNE règle est fausse — et c'est peut-être celle qui inondera le jardin.","","Le simulateur applique le programme tel qu'il est écrit : le message désagréable est exact."],
@@ -637,7 +637,7 @@ const QUESTIONS = [
  ret:"La validation finale se lit dans les relevés réels : anomalies disparues, normal préservé."},
 {c:"C6.3",n:"Le retour arrière",q:"Malgré tout, le programme corrigé se comporte mal en réel. Grâce à l'étape 1 de la méthode, on peut…",
  o:["recharger la sauvegarde d'origine","racheter une carte électronique neuve","réécrire le programme entier de mémoire","laisser le jardin fonctionner sans programme"],r:0,
- expl:"C'est le « retour arrière » (rollback) : la sauvegarde faite AVANT la modification redevient le programme actif. Le système retrouve son état connu, et l'équipe enquête sans pression.",
+ expl:"C'est le « retour arrière » (rollback) : la sauvegarde faite AVANT la modification redevient le programme actif. Le système retrouve son état connu, et l'équipe enquête sans pression. Après restauration, vérifie au banc que le programme sauvegardé est bien chargé et retrouve les comportements de référence. Une copie de secours ne prouve pas à elle seule une restauration réussie.",
  ex:"Recharger l'ancien programme, relire les scénarios, trouver l'écart simulé/réel (un délai de pompe ?), corriger, re-valider.",
  err:"Improviser une correction en urgence SUR le système en difficulté : on empile les erreurs. Le rollback d'abord, l'analyse ensuite.",
  d:["","La carte n'a rien : c'est le programme qui déraille — et il se remplace en une minute.","La mémoire humaine reconstituerait un programme APPROXIMATIF : la sauvegarde est exacte.","Sans programme, plus d'arrosage du tout : le rollback existe justement pour éviter ce vide."],
@@ -1639,5 +1639,12 @@ if(id==='btnValider'||id==='btnVoirCorr'||id==='btnIndice2') requestAnimationFra
 if(id==='btnRetenter') requestAnimationFrame(function(){const o=d.getElementById('qOptions');if(focus&&o&&o.querySelector('button:not([disabled])'))vers(d.getElementById('qTexte'));});
 },true);
 })();</script>
-</body>
+<!-- Boucle 12 : lecture agrandie et accès à la planche d’origine, au point de question. -->
+<script>
+(()=>{const originals={"doc_deux_seuils_jardin_papier_b12.svg": "doc_deux_seuils_jardin.svg", "doc_programme_corrige_jardin_papier_b12.svg": "doc_programme_corrige_jardin.svg"};const d=document.createElement('dialog');d.className='b12-dialog';d.setAttribute('aria-label','Agrandir le document');d.style.cssText='max-width:94vw;width:min(900px,94vw);max-height:92vh;padding:14px;border:1px solid #6c8fb2;border-radius:12px;background:#f8fafc;color:#17233b';d.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px"><button type="button" class="b12-switch">Voir l’origine</button><button type="button" class="b12-zoom" aria-pressed="false">Zoom ×1,5</button><button type="button" class="b12-close">Fermer</button></div><div style="overflow:auto;max-height:75vh;background:white"><img alt="" style="width:100%;height:auto;max-width:none;display:block"></div>';document.body.appendChild(d);const img=d.querySelector('img'),sw=d.querySelector('.b12-switch'),z=d.querySelector('.b12-zoom');let version='',origin='',retour=null;sw.onclick=()=>{img.src=img.getAttribute('src')===version?origin:version;sw.textContent=img.getAttribute('src')===version?'Voir l’origine':'Voir la version lecture';};z.onclick=()=>{let on=z.getAttribute('aria-pressed')!=='true';z.setAttribute('aria-pressed',String(on));img.style.width=on?'150%':'100%';};d.querySelector('.b12-close').onclick=()=>d.close();d.addEventListener('close',()=>{if(retour&&retour.isConnected)retour.focus();});const raf=()=>{document.querySelectorAll('img[src],object[data]').forEach(e=>{
+if(d.contains(e))return;let a=e.getAttribute(e.tagName==='IMG'?'src':'data')||'', n=a.split('/').pop();let link=e.nextElementSibling;
+if(!Object.prototype.hasOwnProperty.call(originals,n)){if(link&&link.classList.contains('b12-original'))link.remove();return;}
+if(!link||!link.classList.contains('b12-original')){link=document.createElement('button');link.type='button';link.className='b12-original';link.textContent='Agrandir / comparer à l’origine';link.style.cssText='display:block;font-size:.8rem;margin:.25rem auto;text-align:center;min-height:44px';e.after(link);}
+link.onclick=()=>{version=a;origin=a.replace(n,originals[n]);img.src=version;img.alt=e.getAttribute('alt')||e.getAttribute('aria-label')||'Document technique';sw.textContent='Voir l’origine';z.setAttribute('aria-pressed','false');img.style.width='100%';retour=link;if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');};});};raf();new MutationObserver(raf).observe(document.body,{subtree:true,attributes:true,attributeFilter:['src','data']});})();
+</script></body>
 </html>

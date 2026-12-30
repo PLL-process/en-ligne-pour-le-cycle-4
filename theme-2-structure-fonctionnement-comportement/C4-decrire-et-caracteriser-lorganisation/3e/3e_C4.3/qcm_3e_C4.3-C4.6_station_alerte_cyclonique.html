@@ -650,7 +650,7 @@ const QUESTIONS = [
  ret:"Chaque nature d'information a ses formats : tableau .csv · image .png/.svg · son .mp3 · message structuré .json · document .pdf."},
 {c:"C4.6",n:"Transmission = copie",q:"La station vient de transmettre son fichier de mesures au serveur. Où se trouve le fichier maintenant ?",
  o:["Uniquement sur le serveur","Uniquement sur la station","Sur la station ET sur le serveur","Nulle part : il a été consommé pendant le transfert"],r:2,
- expl:"Transmettre un fichier, c'est en envoyer une COPIE : l'original reste sur la station (carte mémoire) et une copie existe désormais sur le serveur. C'est fondamentalement différent d'un déplacement d'objet physique.",
+ expl:"Transmettre un fichier, c'est en envoyer une COPIE : l'original reste sur la station (carte mémoire) et une copie existe désormais sur le serveur. C'est fondamentalement différent d'un déplacement d'objet physique. Dans ce scénario le fichier de départ est conservé. Un outil qui déplace un fichier ou efface la source après transfert peut au contraire ne laisser qu’une copie ; le protocole de stockage doit le préciser.",
  ex:"Quand tu envoies une photo par messagerie, elle reste dans ta galerie.",
  err:"Imaginer la donnée comme un objet matériel qui « part » : l'information se duplique sans s'user.",
  d:["L'original n'est pas effacé par l'envoi.","La copie est bien arrivée sur le serveur.","","Un transfert réseau ne détruit pas les données transmises."],

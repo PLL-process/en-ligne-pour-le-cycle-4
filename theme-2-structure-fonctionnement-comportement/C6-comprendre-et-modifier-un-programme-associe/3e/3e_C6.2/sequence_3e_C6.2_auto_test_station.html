@@ -3142,7 +3142,7 @@ body.ms details.epingle{display:none!important}
   <span class="badge duree">3 séances de 55 min</span>
 </div>
 <section class="card trois-lignes" id="trois-lignes">
-  <h2>🎯 Avant de commencer&nbsp;: trois choses à lire</h2>
+  <h2>🎯 Avant de commencer&nbsp;: trois choses à lire</h2><details class="b12-preuve" style="border:1px solid #6c8fb2;border-radius:12px;padding:10px 14px;margin:12px 0"><summary style="cursor:pointer;font-weight:650">🧭 Une preuve par exécution</summary><ol><li>Avant de lancer, écris les organes que tu supposes défaillants.</li><li>Observe le compteur et le message final ; relève leur concordance.</li><li>Conserve le scénario et le verdict, sans dire que tout le système réel est garanti.</li></ol><small>Outil de préparation : aucune note, aucune réponse attendue affichée.</small></details>
   <ul class="trois-lignes-liste">
     <li><b>📚 Ce que tu vas apprendre</b>
     <br>Écrire l'algorithme d'un <b>auto-test</b>&nbsp;: un programme qui vérifie que la machine marche.
@@ -3607,7 +3607,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <br><b>⑥ FIN</b> <em>(ovale)</em>.</p>
       <figure class="figure-correction" style="margin:14px 0">
         <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Algorigramme, à faire défiler sur un petit écran">
-        <img src="Images/algorigramme_auto_test.svg" width="440" height="974" loading="lazy" style="display:block;max-width:none;width:440px;height:auto;margin:0 auto"
+        <img src="Images/algorigramme_auto_test_papier_b12.svg" width="440" height="974" loading="lazy" style="display:block;max-width:none;width:440px;height:auto;margin:0 auto"
              alt="Algorigramme de l'auto-test : DÉBUT à 7 h ; rectangle defauts ← 0, une seule fois, avant la boucle ; organe suivant de la liste ; losange « l'organe répond-il correctement ? », non : defauts ← defauts + 1 ; losange « reste-t-il un organe ? », oui : retour à l'organe suivant ; non : losange « defauts = 0 ? », oui : envoyer « station opérationnelle », non : envoyer « défaut sur N organe(s) » ; FIN."></div>
         <figcaption>Le même auto-test, dessiné. Ici, le dernier losange demande «&nbsp;defauts = 0&nbsp;?&nbsp;»&nbsp;: les deux branches sont échangées.</figcaption>
       </figure>
@@ -5179,5 +5179,12 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
  reset.addEventListener('click',clear);
  });
 })();</script>
-</body>
+<!-- Boucle 12 : lecture agrandie et accès à la planche d’origine, au point de question. -->
+<script>
+(()=>{const originals={"algorigramme_auto_test_papier_b12.svg": "algorigramme_auto_test.svg"};const d=document.createElement('dialog');d.className='b12-dialog';d.setAttribute('aria-label','Agrandir le document');d.style.cssText='max-width:94vw;width:min(900px,94vw);max-height:92vh;padding:14px;border:1px solid #6c8fb2;border-radius:12px;background:#f8fafc;color:#17233b';d.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px"><button type="button" class="b12-switch">Voir l’origine</button><button type="button" class="b12-zoom" aria-pressed="false">Zoom ×1,5</button><button type="button" class="b12-close">Fermer</button></div><div style="overflow:auto;max-height:75vh;background:white"><img alt="" style="width:100%;height:auto;max-width:none;display:block"></div>';document.body.appendChild(d);const img=d.querySelector('img'),sw=d.querySelector('.b12-switch'),z=d.querySelector('.b12-zoom');let version='',origin='',retour=null;sw.onclick=()=>{img.src=img.getAttribute('src')===version?origin:version;sw.textContent=img.getAttribute('src')===version?'Voir l’origine':'Voir la version lecture';};z.onclick=()=>{let on=z.getAttribute('aria-pressed')!=='true';z.setAttribute('aria-pressed',String(on));img.style.width=on?'150%':'100%';};d.querySelector('.b12-close').onclick=()=>d.close();d.addEventListener('close',()=>{if(retour&&retour.isConnected)retour.focus();});const raf=()=>{document.querySelectorAll('img[src],object[data]').forEach(e=>{
+if(d.contains(e))return;let a=e.getAttribute(e.tagName==='IMG'?'src':'data')||'', n=a.split('/').pop();let link=e.nextElementSibling;
+if(!Object.prototype.hasOwnProperty.call(originals,n)){if(link&&link.classList.contains('b12-original'))link.remove();return;}
+if(!link||!link.classList.contains('b12-original')){link=document.createElement('button');link.type='button';link.className='b12-original';link.textContent='Agrandir / comparer à l’origine';link.style.cssText='display:block;font-size:.8rem;margin:.25rem auto;text-align:center;min-height:44px';e.after(link);}
+link.onclick=()=>{version=a;origin=a.replace(n,originals[n]);img.src=version;img.alt=e.getAttribute('alt')||e.getAttribute('aria-label')||'Document technique';sw.textContent='Voir l’origine';z.setAttribute('aria-pressed','false');img.style.width='100%';retour=link;if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');};});};raf();new MutationObserver(raf).observe(document.body,{subtree:true,attributes:true,attributeFilter:['src','data']});})();
+</script></body>
 </html>

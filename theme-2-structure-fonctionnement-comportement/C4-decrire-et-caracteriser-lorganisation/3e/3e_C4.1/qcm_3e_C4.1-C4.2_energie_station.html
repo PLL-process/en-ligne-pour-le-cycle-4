@@ -387,7 +387,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><figcaption id="qImgCap"></figcaption><a id="b12ImageOriginal" hidden target="_blank" rel="noopener" style="margin:.35rem auto;line-height:44px">Ouvrir le document d’origine</a></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -581,9 +581,9 @@ const QUESTIONS = [
  d:["Pas impossible : les concepteurs le font tous les jours.","","Les insectes sont justement à exclure !","L'esthétique n'impose ni l'un ni l'autre."],
  ret:"Les contraintes se croisent : la bonne solution satisfait PLUSIEURS exigences à la fois."},
 {c:"C4.2",n:"Forme et procédé",q:"D'après ces quatre pièces, comment choisit-on le procédé de mise en forme ?",
- img:{src:"Images/doc_pieces_et_procedes.svg",alt:"Quatre pièces de la station et leur fabrication. Mât : long tube ; en série ; gris ; laminage + soudure. Coffret : forme complexe ; en série ; gris ; moulage par injection. Support du panneau : longue barre ; en série ; gris ; extrusion. Carénage : forme sur mesure ; un seul ; gris ; impression 3D. Le document ne dit pas ce qui a fait choisir le procédé."},
+ img:{src:"Images/doc_pieces_et_procedes_lecture_b12.svg",alt:"Quatre pièces de la station et leur fabrication. Mât : long tube ; en série ; gris ; laminage + soudure. Coffret : forme complexe ; en série ; gris ; moulage par injection. Support du panneau : longue barre ; en série ; gris ; extrusion. Carénage : forme sur mesure ; un seul ; gris ; impression 3D. Le document ne dit pas ce qui a fait choisir le procédé."},
  o:["le procédé se choisit au hasard","on prend toujours la 3D : c'est moderne","la forme et la taille de série le guident","le procédé dépend de la couleur voulue"],r:2,
- expl:"Profilé long = extrusion ; forme complexe en grande série = injection (le moule s'amortit) ; pièce unique = impression 3D (pas de moule). Les quatre pièces sont grises : la couleur n'y est pour rien.",
+ expl:"Profilé long = extrusion ; forme complexe en grande série = injection (le moule s'amortit) ; pièce unique = impression 3D (pas de moule). Les quatre pièces sont grises : la couleur n'y est pour rien. Un même procédé peut produire plusieurs matériaux compatibles ; le choix industriel dépend aussi de la faisabilité et du coût. Ici, les indices à croiser restent la forme et la série.",
  ex:"Support de panneau = profilé → extrusion. Carénage unique → impression 3D.",
  err:"Choisir un procédé « à la mode » sans regarder forme et série.",
  d:["Le hasard coûte très cher en production.","L'impression 3D est lente et chère en série.","","La couleur vient après, pas le procédé."],
@@ -929,6 +929,7 @@ function rendreQuestion(){
   $("qTexte").textContent=Q.q;
   if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
+  const b12Originals={"Images/doc_pieces_et_procedes_lecture_b12.svg": "Images/doc_pieces_et_procedes.svg"}; const b12Link=$("b12ImageOriginal"); const b12Src=Q.img&&b12Originals[Q.img.src]; b12Link.hidden=!b12Src; if(b12Src)b12Link.href=b12Src; else b12Link.removeAttribute("href");
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
   const lettres=["A","B","C","D"];

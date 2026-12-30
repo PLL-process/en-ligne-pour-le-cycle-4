@@ -474,7 +474,7 @@ const QUESTIONS = [
  d:["C'est l'inverse : beaucoup de lumière = jour.","Aucune horloge dans ce programme !","Le passage déclenche la pleine puissance, pas la « nuit ».",""],
  ret:"nuit = (luminosité < seuil) — le programme décide avec la lumière, pas l'heure."},
 {c:"C6.1",n:"Deux entrées capteurs",q:"Dans cet algorithme, quelles sont les DEUX données utilisées qui viennent de capteurs ?",
- img:{src:"Images/doc_algorithme_lampadaire.svg",alt:"L'algorithme du lampadaire, en six étapes : 1. Mesurer la luminosité ambiante. 2. Si la luminosité est inférieure au seuil de nuit (30 lux), considérer qu'il fait nuit. 3. Si nuit ET passage détecté : pleine puissance pendant 5 secondes. 4. Sinon, s'il fait nuit : mettre en veille à 30 %. 5. Sinon : éteindre la lampe. 6. Recommencer sans fin. Le document ne dit pas quelles données viennent des capteurs."},
+ img:{src:"Images/doc_algorithme_lampadaire_papier_b12.svg",alt:"L'algorithme du lampadaire, en six étapes : 1. Mesurer la luminosité ambiante. 2. Si la luminosité est inférieure au seuil de nuit (30 lux), considérer qu'il fait nuit. 3. Si nuit ET passage détecté : pleine puissance pendant 5 secondes. 4. Sinon, s'il fait nuit : mettre en veille à 30 %. 5. Sinon : éteindre la lampe. 6. Recommencer sans fin. Le document ne dit pas quelles données viennent des capteurs."},
  o:["le seuil de nuit et la durée","l'état de la lampe et le voyant","la tension et le courant mesurés par la carte","la luminosité et le passage détecté"],r:3,
  expl:"Deux capteurs alimentent le programme : le capteur de luminosité et le détecteur de mouvement (PIR). Les paramètres viennent de l'humain, les sorties du programme.",
  ex:"C'est la partie ACQUÉRIR de la chaîne d'information vue dans la séquence lampadaire.",
@@ -482,7 +482,7 @@ const QUESTIONS = [
  d:["Seuil et durée sont des réglages humains.","Ce sont les sorties du programme.","Le programme de 5e ne mesure ni tension ni courant.",""],
  ret:"Entrées capteurs du lampadaire : luminosité + passage."},
 {c:"C6.1",n:"Trois états",q:"D'après cet algorithme, combien d'états différents la lampe peut-elle prendre, et lesquels ?",
- img:{src:"Images/doc_algorithme_lampadaire.svg",alt:"L'algorithme du lampadaire, en six étapes : 1. Mesurer la luminosité ambiante. 2. Si la luminosité est inférieure au seuil de nuit (30 lux), considérer qu'il fait nuit. 3. Si nuit ET passage détecté : pleine puissance pendant 5 secondes. 4. Sinon, s'il fait nuit : mettre en veille à 30 %. 5. Sinon : éteindre la lampe. 6. Recommencer sans fin. Le document ne dit pas quelles données viennent des capteurs."},
+ img:{src:"Images/doc_algorithme_lampadaire_papier_b12.svg",alt:"L'algorithme du lampadaire, en six étapes : 1. Mesurer la luminosité ambiante. 2. Si la luminosité est inférieure au seuil de nuit (30 lux), considérer qu'il fait nuit. 3. Si nuit ET passage détecté : pleine puissance pendant 5 secondes. 4. Sinon, s'il fait nuit : mettre en veille à 30 %. 5. Sinon : éteindre la lampe. 6. Recommencer sans fin. Le document ne dit pas quelles données viennent des capteurs."},
  o:["3 : éteinte, veille, pleine puissance","2 : allumée, ou bien éteinte","4 : dont un mode disco coloré","1 : toujours en veille, de jour comme de nuit"],r:0,
  expl:"Le programme produit trois sorties possibles : éteindre (jour), veille (nuit calme), pleine puissance (nuit + passage). Trois branches de décision = trois états.",
  ex:"Tu les as observés au simulateur de la séquence précédente.",
@@ -540,7 +540,7 @@ const QUESTIONS = [
  d:["","Ça, c'est OU — le lampadaire s'allumerait en plein jour au moindre passant !","Elle s'applique chaque nuit fréquentée.","Heureusement que non : bonjour la batterie."],
  ret:"ET = les deux conditions vraies simultanément."},
 {c:"C6.2",n:"Le mot SINON",q:"Dans cet algorithme, à quoi sert l'étape 5, « Sinon : éteindre la lampe » ?",
- img:{src:"Images/doc_algorithme_lampadaire.svg",alt:"L'algorithme du lampadaire, en six étapes : 1. Mesurer la luminosité ambiante. 2. Si la luminosité est inférieure au seuil de nuit (30 lux), considérer qu'il fait nuit. 3. Si nuit ET passage détecté : pleine puissance pendant 5 secondes. 4. Sinon, s'il fait nuit : mettre en veille à 30 %. 5. Sinon : éteindre la lampe. 6. Recommencer sans fin. Le document ne dit pas quelles données viennent des capteurs."},
+ img:{src:"Images/doc_algorithme_lampadaire_papier_b12.svg",alt:"L'algorithme du lampadaire, en six étapes : 1. Mesurer la luminosité ambiante. 2. Si la luminosité est inférieure au seuil de nuit (30 lux), considérer qu'il fait nuit. 3. Si nuit ET passage détecté : pleine puissance pendant 5 secondes. 4. Sinon, s'il fait nuit : mettre en veille à 30 %. 5. Sinon : éteindre la lampe. 6. Recommencer sans fin. Le document ne dit pas quelles données viennent des capteurs."},
  o:["à éteindre la lampe pendant la nuit","à faire une pause dans le programme","à rien du tout : on pourrait le supprimer","à couvrir tous les cas restants"],r:3,
  expl:"SINON attrape tout ce que les SI n'ont pas capturé : ici, le jour. Sans lui, la lampe garderait son dernier état au lever du soleil — allumée en plein jour !",
  ex:"Un bon algorithme ne laisse aucun cas sans réponse.",
@@ -548,7 +548,7 @@ const QUESTIONS = [
  d:["La nuit, ce sont les SI précédents qui décident.","Aucune pause : une décision.","Supprime-le et la lampe restera allumée au matin.",""],
  ret:"SINON = le filet qui couvre tous les cas restants."},
 {c:"C6.2",n:"Ordre des cas",q:"Dans cet algorithme, pourquoi l'étape 3 (« nuit ET passage ») vient-elle AVANT l'étape 4 (« nuit » seule) ?",
- img:{src:"Images/doc_algorithme_lampadaire.svg",alt:"L'algorithme du lampadaire, en six étapes : 1. Mesurer la luminosité ambiante. 2. Si la luminosité est inférieure au seuil de nuit (30 lux), considérer qu'il fait nuit. 3. Si nuit ET passage détecté : pleine puissance pendant 5 secondes. 4. Sinon, s'il fait nuit : mettre en veille à 30 %. 5. Sinon : éteindre la lampe. 6. Recommencer sans fin. Le document ne dit pas quelles données viennent des capteurs."},
+ img:{src:"Images/doc_algorithme_lampadaire_papier_b12.svg",alt:"L'algorithme du lampadaire, en six étapes : 1. Mesurer la luminosité ambiante. 2. Si la luminosité est inférieure au seuil de nuit (30 lux), considérer qu'il fait nuit. 3. Si nuit ET passage détecté : pleine puissance pendant 5 secondes. 4. Sinon, s'il fait nuit : mettre en veille à 30 %. 5. Sinon : éteindre la lampe. 6. Recommencer sans fin. Le document ne dit pas quelles données viennent des capteurs."},
  o:["par ordre alphabétique des conditions","parce que c'est plus joli à relire","le cas le plus précis en premier","l'ordre n'a aucune importance ici"],r:2,
  expl:"Les conditions se testent dans l'ordre : si « nuit » passait en premier, chaque nuit déclencherait la veille et le cas « passage » ne serait jamais atteint. Du plus spécifique au plus général.",
  ex:"Même logique qu'en 3e avec les seuils d'alerte : du plus fort au plus faible.",
@@ -592,7 +592,7 @@ const QUESTIONS = [
  ret:"Un seul mot logique (ET/OU) peut transformer tout le comportement."},
 /* ═══ C6.3 — modifier les paramètres, évaluer les effets (10 q) ═══ */
 {c:"C6.3",n:"Modifier un paramètre",q:"Modifier un paramètre du programme (ex. : SEUIL_NUIT 30 → 45 lux), c'est…",
- img:{src:"Images/parametres_et_effets.svg",alt:"Effets de la modification des paramètres seuil et durée"},
+ img:{src:"Images/parametres_et_effets_papier_b12.svg",alt:"Effets de la modification des paramètres seuil et durée"},
  o:["réécrire entièrement le programme","changer une valeur de réglage","casser le programme du lampadaire","changer le matériel du lampadaire"],r:1,
  expl:"Le paramètre est un « bouton » : on tourne, le comportement change, la structure (les blocs, la logique) reste intacte. C'est la modification la plus sûre qui soit.",
  ex:"La mission mairie : passer le seuil au-dessus de 45 lux sans toucher à rien d'autre.",
@@ -650,7 +650,7 @@ const QUESTIONS = [
  ret:"Un réglage se juge à son effet sur le SERVICE rendu."},
 {c:"C6.3",n:"Retour arrière",q:"Le nouveau réglage déplaît finalement aux riverains. Que fait-on ?",
  o:["on jette le lampadaire et on recommence tout à zéro","on réécrit entièrement le programme","on débranche le capteur de luminosité","on remet le paramètre à sa valeur d'avant"],r:3,
- expl:"Un paramètre se change dans les deux sens : l'essai raté se corrige en 10 secondes. C'est pourquoi on privilégie le réglage de paramètre à la réécriture quand c'est possible.",
+ expl:"Ne présume pas la durée nécessaire à la restauration : note la valeur d’origine, restaure-la puis rejoue un cas de référence sur le simulateur. La réponse attendue vaut pour la maquette, non pour une installation publique.",
  ex:"Note l'ancienne valeur AVANT de modifier — le retour est alors immédiat.",
  err:"Dramatiser un réglage : rien d'irréversible ici.",
  d:["Jeter pour un réglage ?! L'inverse de « SOS station ».","La structure n'a jamais été le problème.","Sans capteur, plus de lampadaire intelligent du tout.",""],
@@ -1647,5 +1647,12 @@ if(id==='btnValider'||id==='btnVoirCorr'||id==='btnIndice2') requestAnimationFra
 if(id==='btnRetenter') requestAnimationFrame(function(){const o=d.getElementById('qOptions');if(focus&&o&&o.querySelector('button:not([disabled])'))vers(d.getElementById('qTexte'));});
 },true);
 })();</script>
-</body>
+<!-- Boucle 12 : lecture agrandie et accès à la planche d’origine, au point de question. -->
+<script>
+(()=>{const originals={"doc_algorithme_lampadaire_papier_b12.svg": "doc_algorithme_lampadaire.svg", "parametres_et_effets_papier_b12.svg": "parametres_et_effets.svg"};const d=document.createElement('dialog');d.className='b12-dialog';d.setAttribute('aria-label','Agrandir le document');d.style.cssText='max-width:94vw;width:min(900px,94vw);max-height:92vh;padding:14px;border:1px solid #6c8fb2;border-radius:12px;background:#f8fafc;color:#17233b';d.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px"><button type="button" class="b12-switch">Voir l’origine</button><button type="button" class="b12-zoom" aria-pressed="false">Zoom ×1,5</button><button type="button" class="b12-close">Fermer</button></div><div style="overflow:auto;max-height:75vh;background:white"><img alt="" style="width:100%;height:auto;max-width:none;display:block"></div>';document.body.appendChild(d);const img=d.querySelector('img'),sw=d.querySelector('.b12-switch'),z=d.querySelector('.b12-zoom');let version='',origin='',retour=null;sw.onclick=()=>{img.src=img.getAttribute('src')===version?origin:version;sw.textContent=img.getAttribute('src')===version?'Voir l’origine':'Voir la version lecture';};z.onclick=()=>{let on=z.getAttribute('aria-pressed')!=='true';z.setAttribute('aria-pressed',String(on));img.style.width=on?'150%':'100%';};d.querySelector('.b12-close').onclick=()=>d.close();d.addEventListener('close',()=>{if(retour&&retour.isConnected)retour.focus();});const raf=()=>{document.querySelectorAll('img[src],object[data]').forEach(e=>{
+if(d.contains(e))return;let a=e.getAttribute(e.tagName==='IMG'?'src':'data')||'', n=a.split('/').pop();let link=e.nextElementSibling;
+if(!Object.prototype.hasOwnProperty.call(originals,n)){if(link&&link.classList.contains('b12-original'))link.remove();return;}
+if(!link||!link.classList.contains('b12-original')){link=document.createElement('button');link.type='button';link.className='b12-original';link.textContent='Agrandir / comparer à l’origine';link.style.cssText='display:block;font-size:.8rem;margin:.25rem auto;text-align:center;min-height:44px';e.after(link);}
+link.onclick=()=>{version=a;origin=a.replace(n,originals[n]);img.src=version;img.alt=e.getAttribute('alt')||e.getAttribute('aria-label')||'Document technique';sw.textContent='Voir l’origine';z.setAttribute('aria-pressed','false');img.style.width='100%';retour=link;if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');};});};raf();new MutationObserver(raf).observe(document.body,{subtree:true,attributes:true,attributeFilter:['src','data']});})();
+</script></body>
 </html>
