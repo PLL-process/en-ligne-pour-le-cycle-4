@@ -50008,3 +50008,8 @@ L'activité 0 divulguait 28 °C dès le premier déplacement (Chrome réel : 24 
 ### 30/12/2026 — Boucle 13, thème 3 (New York) : documents de lecture et innovations
 
 30 documents visuels versionnés avec originaux conservés, 30 supports distincts et 40 innovations au total, dont 10 supplémentaires. Comparaisons avant/après et contrôles locaux dans [theme-3-creation-conception-realisation-innovations/RAPPORT_BOUCLE13_VISUELS_ET_DIDACTIQUE_2026-12-30.md](theme-3-creation-conception-realisation-innovations/RAPPORT_BOUCLE13_VISUELS_ET_DIDACTIQUE_2026-12-30.md). Pas de modification des voix, films validés, résultats PRONOTE ou du référentiel commun. Pas de test hors connexion ni de validation matérielle revendiqué. La séquence 3e_C7.1 confort reste exclue de ce chantier (coordination transversale en attente).
+
+
+### 30/12/2026 — Boucle 13, détail QCM accessible (hors quota)
+
+Contrôle Chrome 3e C8.1 Q15 : nom générique de loupe hérité du document précédent, malgré les SVG corrects. Le nouveau cadre local conserve le défilement et le lien vectoriel : désactiver son armement redondant avec l’opt-out natif sur 24 QCM. La loupe compacte et sa correction transversale restent en coordination, aucune modification active commune. [Rapport](theme-3-creation-conception-realisation-innovations/RAPPORT_ACCESSIBILITE_BOUCLE13_DETAIL_2026-12-30.md).
