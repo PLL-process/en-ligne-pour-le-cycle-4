@@ -1920,6 +1920,16 @@ def page(niv):
     d = HAUT.index(ANCRE_ONGLETS_DEB)
     f = HAUT.index(ANCRE_ONGLETS_FIN, d)
     haut = HAUT[:d] + barre_onglets(niv) + HAUT[f:]
+    # BD de situation (lot 20) : ancrage Brooklyn propre au niveau, source pérenne.
+    bd_situation = {
+        '5e': '  <figure id="b20-planification-bd" style="max-width:760px;margin:14px auto">\n    <img src="Images/planification_hall_brooklyn_bd_5e.jpg" width="1536" height="1024" alt="Dans le hall fictif d’une école de Brooklyn, trois élèves et leur enseignante examinent un indicateur de rangement et un support non assemblé. Le matériel reste séparé sur la table." loading="lazy" decoding="async">\n    <figcaption>Le groupe a préparé l’indicateur de rangement du hall, mais son support n’est pas encore prêt à être posé. <em>Scène fictive, BD générée avec IA ; décor inspiré de Brooklyn. Elle ne représente ni une photographie, ni un prototype de référence.</em> <a href="Images/planification_hall_brooklyn_bd_5e.jpg" target="_blank" rel="noopener">Agrandir l’illustration</a>.</figcaption>\n  </figure>\n',
+        '4e': '  <figure id="b20-planification-bd" style="max-width:760px;margin:14px auto">\n    <img src="Images/planification_jardin_brooklyn_bd_4e.jpg" width="1536" height="1024" alt="Trois élèves et leur enseignante examinent une petite sonde, un coffret et un support encore séparés, à une table sèche dans le jardin fictif d’une école de Brooklyn." loading="lazy" decoding="async">\n    <figcaption>Le groupe examine le matériel du jardin ; le support et le coffret ne sont pas encore assemblés. <em>Scène fictive, BD générée avec IA ; décor inspiré de Brooklyn. Elle ne représente ni une photographie, ni un prototype de référence.</em> <a href="Images/planification_jardin_brooklyn_bd_4e.jpg" target="_blank" rel="noopener">Agrandir l’illustration</a>.</figcaption>\n  </figure>\n',
+        '3e': '  <figure id="b20-planification-bd" style="max-width:760px;margin:14px auto">\n    <img src="Images/planification_confort_brooklyn_bd_3e.jpg" width="1536" height="1024" alt="Trois élèves et leur enseignante examinent un capteur de confort à afficheur éteint et un support séparé, dans une salle de technologie fictive de Brooklyn." loading="lazy" decoding="async">\n    <figcaption>Le groupe échange autour du capteur de confort, encore séparé de son support. <em>Scène fictive, BD générée avec IA ; décor inspiré de Brooklyn. Elle ne représente ni une photographie, ni un prototype de référence.</em> <a href="Images/planification_confort_brooklyn_bd_3e.jpg" target="_blank" rel="noopener">Agrandir l’illustration</a>.</figcaption>\n  </figure>\n',
+    }
+    ancre_bd = "  <h3>&#10067; La question de l'atelier</h3>"
+    if haut.count(ancre_bd) != 1:
+        raise SystemExit("Ancre unique de la situation BD absente dans le parcours %s." % niv)
+    haut = haut.replace(ancre_bd, bd_situation[niv] + ancre_bd, 1)
     haut = RAPPEL[niv] + haut          # le rappel ouvre la page (règle n°87)
 
     taches = {k: v for k, v in TACHES_TOUTES.items() if k in ("pm", "gp", n["panel"])}
