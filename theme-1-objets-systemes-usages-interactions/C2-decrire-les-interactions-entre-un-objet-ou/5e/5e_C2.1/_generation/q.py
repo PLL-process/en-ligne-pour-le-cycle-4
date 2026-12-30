@@ -82,8 +82,7 @@ q("C2.1", "À qui ou sur quoi", "Dans la bête à cornes de la station de vélos
    "« À qui rend-il service ? » : c'est lui que la station accueille chaque jour",
    "« Dans quel but ? » : la station existe pour ranger les vélos",
    "aucune : le vélo est une des pièces de la station"],
-  "La case « à qui ? » nomme la personne que l'objet aide : l'usager. La case « sur quoi ? » nomme "
-  "ce que l'objet déplace, touche ou transforme : pour la station, c'est le vélo.",
+  "La case « à qui ? » nomme la personne que l'objet aide : l'usager. La case « sur quoi ? » nomme ce que l'objet déplace, touche ou transforme : pour la station, c'est le vélo. Pour t’autocontrôler, relis les deux questions au-dessus des ellipses : l’une désigne le bénéficiaire du service, l’autre ce qui est concerné par l’action de l’objet.",
   "Pour le vélo-cargo de Léa : à qui ? Léa ; sur quoi ? ses enfants et ses courses, qu'il transporte.",
   "Mettre dans « à qui ? » ce que l'objet accueille ou transporte.",
   ["",
@@ -443,7 +442,7 @@ q("C2.2", "Retrouver l'interacteur", "La borne est inclinée vers le bas plutôt
    "l'usager, qui voit nettement mieux l'écran",
    "l'agent de maintenance, qui ouvre plus facilement",
    "l'esthétique : la borne est plus jolie ainsi"],
-  "Derrière chaque choix, on peut nommer l'interacteur visé. Ici, la pluie, un élément de l'environnement — et c'est précisément l'interacteur qui a été mal anticipé dans le relevé de panne.",
+  "Derrière chaque choix, on peut nommer l'interacteur visé. Ici, la pluie, un élément de l'environnement — et c'est précisément l'interacteur qui a été mal anticipé dans le relevé de panne. L’inclinaison est ici un choix destiné à l’écoulement. Pour vérifier son effet réel, il faudrait comparer les deux formes dans les mêmes conditions d’arrosage simulé, sans prétendre certifier la station.",
   "Bornes bloquées par la pluie : l'inclinaison existait, elle était insuffisante.",
   "Chercher un humain derrière chaque choix.",
   ["",

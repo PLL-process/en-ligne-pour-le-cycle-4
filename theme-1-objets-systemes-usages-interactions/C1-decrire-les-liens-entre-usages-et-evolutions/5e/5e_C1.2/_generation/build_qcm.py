@@ -195,6 +195,20 @@ def construire(gabarit: str, sortie: str) -> None:
     sys.path.insert(0, str(_B10Path(__file__).resolve().parents[3] / "_generation"))
     from poser_plan_relecture import poser_plan_relecture
     s = poser_plan_relecture(s, "qcm_5e_C1.2_freinage.html")
+    # B13, version de lecture locale : la banque conserve son chemin d’origine.
+    if "id=\"b13-docorigine\"" not in s:
+        _b13_figure = re.search(r'<figure[^>]*id="qFigure".*?</figure>', s, re.S)
+        if _b13_figure is None:
+            raise SystemExit("Figure B13 introuvable")
+        s = s[:_b13_figure.end()-len("</figure>")] + '<p id="b13-docorigine" hidden><a id="b13-lienorigine" target="_blank" rel="noopener">Ouvrir le document d’origine</a></p>' + s[_b13_figure.end()-len("</figure>"):]
+        _b13_assign = re.search(r'\$\("qImg"\)\.src=[^;]+;', s)
+        if _b13_assign is None:
+            raise SystemExit("Source figure B13 introuvable")
+        s = s[:_b13_assign.end()] + '\n    const b13Doc={"Images/doc_tableau_freins.svg": "Images/doc_tableau_freins_lecture_b13.svg", "Images/doc_trois_freins.svg": "Images/doc_trois_freins_lecture_b13.svg"}[Q.img.src];if(b13Doc) $("qImg").src=b13Doc;' + s[_b13_assign.end():]
+        _b13_anchor = 'if(Q.img){ $("qFigure").hidden=false;'
+        if s.count(_b13_anchor) != 1:
+            raise SystemExit("Accès source figure B13 introuvable")
+        s = s.replace(_b13_anchor, 'const b13Orig=$("b13-docorigine"),b13Lien=$("b13-lienorigine");const b13Src=Q.img&&Q.img.src;const b13Map={"Images/doc_tableau_freins.svg": "Images/doc_tableau_freins_lecture_b13.svg", "Images/doc_trois_freins.svg": "Images/doc_trois_freins_lecture_b13.svg"};b13Orig.hidden=!(b13Src&&b13Map[b13Src]);if(!b13Orig.hidden)b13Lien.href=b13Src;else b13Lien.removeAttribute("href");\n  ' + _b13_anchor, 1)
     open(sortie, "w", encoding="utf-8").write(s)
     print("QCM écrit : %s (%d questions, %d illustrées)"
           % (sortie, len(banque.Q), sum(1 for x in banque.Q if "img" in x)))

@@ -80,3 +80,12 @@ Originals et attribution conservés ; versions dérivées des documents pédagog
 - `doc_cases_vides.svg` → `doc_cases_vides_b12.svg` : Garder les cases manquantes distinctes des zéros ; toutes les valeurs originales sont conservées. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
 - `doc_releves_journee_juin.svg` → `doc_releves_journee_juin_b12.svg` : Lire le relevé par ligne et comparer les mêmes points et heures. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
 - `doc_cout_deux_solutions.svg` → `doc_cout_deux_solutions_b12.svg` : Comparer les deux coûts dans la même unité sans sélectionner la solution. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
+
+
+## Boucle 13 — documents pédagogiques vectoriels
+
+Originaux inchangés, mêmes données et attributions. Les variantes de lecture sont intégrées à la ressource et la source d’origine demeure consultable.
+
+- `doc_deux_listes.svg` → `doc_deux_listes_lecture_b13.svg` : Fiches agrandies, texte 23 % plus grand et espacement vertical 26 % plus ample ; séparateurs neutres, contrastes et impression sans suggérer de réponse.
+- `doc_trois_baisses.svg` → `doc_trois_baisses_lecture_b13.svg` : Fiches agrandies, texte 23 % plus grand et espacement vertical 26 % plus ample ; séparateurs neutres, contrastes et impression sans suggérer de réponse.
+- `doc_trois_solutions_actives.svg` → `doc_trois_solutions_actives_lecture_b13.svg` : Fiches agrandies, texte 23 % plus grand et espacement vertical 26 % plus ample ; séparateurs neutres, contrastes et impression sans suggérer de réponse.

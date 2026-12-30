@@ -61,3 +61,12 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 - Décor régional documenté par [Han Zheng, Xiamen Jimei Middle School, 27 janvier 2023](https://commons.wikimedia.org/wiki/File:Xiamen_Jimei_Middle_School_(53048320438).jpg), CC BY-SA 2.0, fichier original SHA1 `1017513011aa7b8226fc95a543604384c5f1e90e`. Photo examinée ; seuls matériaux/volumes/architecture régionale inspirent la composition, aucun relevé d’intérieur.
 - Droit à l’image : [CNIL](https://www.cnil.fr/fr/partage-de-photos-et-videos-de-votre-enfant-sur-les-reseaux-sociaux-quels-sont-les-risques), cadre français. [Éduscol : 3018](https://eduscol.education.gouv.fr/5028/lutter-contre-le-harcelement-entre-eleves), service national français.
 - Les deux illustrations antérieures sont conservées ; la première reste en synthèse élève, la seconde en comparaison facultative. Exercices, scripts, questions, évaluations et voix inchangés.
+
+
+## Boucle 13 — documents pédagogiques vectoriels
+
+Originaux inchangés, mêmes données et attributions. Les variantes de lecture sont intégrées à la ressource et la source d’origine demeure consultable.
+
+- `doc_fiche_image_colibri.svg` → `doc_fiche_image_colibri_lecture_b13.svg` : Fiches agrandies, texte 23 % plus grand et espacement vertical 26 % plus ample ; séparateurs neutres, contrastes et impression sans suggérer de réponse.
+- `doc_proprietes_photo.svg` → `doc_proprietes_photo_lecture_b13.svg` : Fiches agrandies, texte 23 % plus grand et espacement vertical 26 % plus ample ; séparateurs neutres, contrastes et impression sans suggérer de réponse.
+- `doc_publication_mael.svg` → `doc_publication_mael_lecture_b13.svg` : Fiches agrandies, texte 23 % plus grand et espacement vertical 26 % plus ample ; séparateurs neutres, contrastes et impression sans suggérer de réponse.

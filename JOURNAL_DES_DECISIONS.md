@@ -49993,3 +49993,8 @@ L'activité 0 divulguait 28 °C dès le premier déplacement (Chrome réel : 24 
 ### 30/12/2026 — clarification du repère graphique et du projet Scratch 5e C6.1 (Sentinelle)
 
 - A1 : le pseudo-programme graphique historique n’est plus annoncé comme le vrai Scratch. Projet de départ et blocs authentiques dans un volet facultatif au point de question, branches nocturnes à compléter et correction séparée. « nuit » : résultat intermédiaire booléen du repère, sans variable dédiée dans le vrai projet ; rappel en correction A1, QCM et synthèses. Huit réponses A1 et trente questions QCM intactes, programmes/sources/voix/films et données conservés. Rapport `RAPPORT_REPERE_ET_SCRATCH_A1_2026-12-30.md` dans 5e C6.1.
+
+
+### 30/12/2026 — Boucle 13, thème 1 (Chine) : documents de lecture et innovations
+
+30 documents visuels versionnés avec originaux conservés, 30 supports distincts et 40 innovations au total, dont 10 supplémentaires. Comparaisons avant/après et contrôles locaux dans [theme-1-objets-systemes-usages-interactions/RAPPORT_BOUCLE13_VISUELS_ET_DIDACTIQUE_2026-12-30.md](theme-1-objets-systemes-usages-interactions/RAPPORT_BOUCLE13_VISUELS_ET_DIDACTIQUE_2026-12-30.md). Pas de modification des voix, films validés, résultats PRONOTE ou du référentiel commun. Pas de test hors connexion ni de validation matérielle revendiqué. La séquence 3e_C7.1 confort reste exclue de ce chantier (coordination transversale en attente).

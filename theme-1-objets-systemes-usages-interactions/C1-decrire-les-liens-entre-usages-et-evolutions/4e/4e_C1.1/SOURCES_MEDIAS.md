@@ -82,3 +82,11 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
   de comparaison avec une situation fictive de détection précoce ; fichier original inchangé.
 - Raison : l'élève peut distinguer un phénomène réellement observé, son ampleur et la nécessité
   d'une détection précoce, sans que la photographie seule fournisse une solution technique.
+
+
+## Boucle 13 — documents pédagogiques vectoriels
+
+Originaux inchangés, mêmes données et attributions. Les variantes de lecture sont intégrées à la ressource et la source d’origine demeure consultable.
+
+- `corrige_du_nombre_a_l_exigence.svg` → `corrige_du_nombre_a_l_exigence_lecture_b13.svg` : Édition de lecture claire et imprimable avec textes, traits et symboles explicites hors CSS embarqué. Les positions, données, relations et encodages sémantiques d’origine restent intacts.
+- `corrige_equivalences_et_perimetres.svg` → `corrige_equivalences_et_perimetres_lecture_b13.svg` : Édition de lecture claire et imprimable avec textes, traits et symboles explicites hors CSS embarqué. Les positions, données, relations et encodages sémantiques d’origine restent intacts.

@@ -125,3 +125,12 @@ Originals et attribution conservés ; versions dérivées des documents pédagog
 - `doc_abandons_par_profil.svg` → `doc_abandons_par_profil_b12.svg` : Aligner profils, effectifs et abandons sur lignes alternées sans calculer les taux. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
 - `doc_abandons_par_etape.svg` → `doc_abandons_par_etape_b12.svg` : Faire partir les barres de la même origine ; zéro n'a plus de longueur fictive. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
 - `doc_quatre_idees.svg` → `doc_quatre_idees_b12.svg` : Comparer coût/effet/délai sans couleur signalant un gagnant. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
+
+
+## Boucle 13 — documents pédagogiques vectoriels
+
+Originaux inchangés, mêmes données et attributions. Les variantes de lecture sont intégrées à la ressource et la source d’origine demeure consultable.
+
+- `doc_trois_personnes.svg` → `doc_trois_personnes_lecture_b13.svg` : Fiches agrandies, texte 23 % plus grand et espacement vertical 26 % plus ample ; séparateurs neutres, contrastes et impression sans suggérer de réponse.
+- `corrige_trois_autres_modes.svg` → `corrige_trois_autres_modes_lecture_b13.svg` : Édition de lecture claire et imprimable avec textes, traits et symboles explicites hors CSS embarqué. Les positions, données, relations et encodages sémantiques d’origine restent intacts.
+- `corrige_trois_representations.svg` → `corrige_trois_representations_lecture_b13.svg` : Édition de lecture claire et imprimable avec textes, traits et symboles explicites hors CSS embarqué. Les positions, données, relations et encodages sémantiques d’origine restent intacts.

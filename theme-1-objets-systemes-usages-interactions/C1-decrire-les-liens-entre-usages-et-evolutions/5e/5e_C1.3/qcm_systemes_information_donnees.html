@@ -382,7 +382,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p><details id="b12-preuve" hidden style="margin:10px 0;padding:12px;border:1px solid var(--border,#789);border-radius:10px"><summary>🔎 Préparer ma preuve (facultatif, sans note)</summary><label for="b12-note"><span id="b12-prompt"></span></label><textarea id="b12-note" maxlength="240" rows="2" style="width:100%;margin-top:7px" placeholder="Mon repère / ma preuve…"></textarea><small>Ce brouillon ne change ni la note ni la réponse.</small></details>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><details id="b11-doc-transcript" hidden style="margin:.55rem auto;max-width:42rem;text-align:left;border:1px solid #809caf;border-radius:8px;padding:.65rem;background:#edf5fa;color:#14364a"><summary style="min-height:44px;font-weight:700;cursor:pointer">Lire le document sous forme de texte</summary><p>Repère l’identifiant ou le fichier, puis lis la ligne ou le chemin complet. Ne tire pas de résultat d’une seule colonne si la règle en demande deux.</p><p id="b11-doc-text" style="white-space:normal;overflow-wrap:anywhere"></p><p><a id="b11-doc-orig" target="_blank" rel="noopener" style="color:#075985;text-decoration:underline">Comparer avec le document original (nouvel onglet)</a></p></details></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><details id="b11-doc-transcript" hidden style="margin:.55rem auto;max-width:42rem;text-align:left;border:1px solid #809caf;border-radius:8px;padding:.65rem;background:#edf5fa;color:#14364a"><summary style="min-height:44px;font-weight:700;cursor:pointer">Lire le document sous forme de texte</summary><p>Repère l’identifiant ou le fichier, puis lis la ligne ou le chemin complet. Ne tire pas de résultat d’une seule colonne si la règle en demande deux.</p><p id="b11-doc-text" style="white-space:normal;overflow-wrap:anywhere"></p><p><a id="b11-doc-orig" target="_blank" rel="noopener" style="color:#075985;text-decoration:underline">Comparer avec le document original (nouvel onglet)</a></p></details><p id="b13-docorigine" hidden><a id="b13-lienorigine" target="_blank" rel="noopener">Ouvrir le document d’origine</a></p></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -472,7 +472,7 @@ const QUESTIONS = [
  ret:"Réseau = transmettre ; serveur = traiter ; base = stocker."},
 {c:"C1.3",n:"Le rôle d'une base de données",q:"Quel est le rôle d’une base de données ?",
  o:["transporter les données entre les stations","calculer les moyennes des relevés","stocker des données pour les retrouver","afficher les données sur un écran"],r:2,
- expl:"Une base de données conserve et organise des informations selon une structure.",
+ expl:"Une base de données conserve et organise des informations selon une structure. Pour retrouver un relevé de vélo, il faut conserver son identifiant et ses valeurs associés dans une organisation connue. Le réseau transporte ; il ne remplace pas ce rangement.",
  ex:"Retrouver les locations du vélo V-104.",
  err:"Confondre base de données et simple dossier sans structure.",
  d:["Transporter, c'est le rôle du réseau. Cherche ce qui garde les données.","Calculer est un traitement. Une base de données garde les données pour qu'on puisse les traiter ensuite.","","Afficher vient après : il faut d'abord avoir gardé les données quelque part."],
@@ -626,7 +626,7 @@ const QUESTIONS = [
 {c:"C1.4",n:"Le sens d'un tri décroissant",q:"On trie ce tableau par incidents, en ordre décroissant. Quel vélo arrive en tête ?",
  img:{src:"Images/doc_tri_incidents_velos_premium_b11.svg",alt:"Tableau de cinq vélos, données simulées. V-101 : 0 incident, autonomie 82 %. V-112 : 2 incidents, 28 %. V-108 : 3 incidents, 52 %. V-104 : 4 incidents, 47 %. V-106 : 2 incidents, 63 %."},
  o:["le vélo V-101","le vélo V-112","le vélo V-104","le vélo V-108"],r:2,
- expl:"Un tri décroissant range du plus grand au plus petit. Dans la colonne des incidents, le plus grand nombre est 4 : V-104 passe en tête, et chaque ligne entière se déplace avec lui.",
+ expl:"Un tri décroissant range du plus grand au plus petit. Dans la colonne des incidents, le plus grand nombre est 4 : V-104 passe en tête, et chaque ligne entière se déplace avec lui. Après le tri, contrôle par exemple que l’autonomie associée à V-104 reste bien celle de sa ligne de départ. Le classement n’autorise pas à réattribuer des valeurs.",
  ex:"Après le tri : V-104 (4), V-108 (3), V-112 et V-106 (2), V-101 (0).",
  err:"Trier dans le mauvais sens, ou regarder une autre colonne que celle qu'on trie.",
  d:["V-101 a 0 incident : il arriverait en tête d'un tri croissant. Décroissant, c'est du plus grand au plus petit.","V-112 a l'autonomie la plus basse, mais le tri porte sur les incidents. Relis l'en-tête de la colonne triée.","","V-108 a 3 incidents : un autre vélo en a davantage. Compare toute la colonne des incidents."],
@@ -964,7 +964,9 @@ function rendreQuestion(){
   const b12tr=$("b12-transfert");
   if(b12tr){const v=b12active&&!!etat.validees[i];b12tr.hidden=!v;if(!v){b12tr.open=false;const d=b12tr.querySelector("details");if(d)d.open=false;}}
 
-  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
+  const b13Orig=$("b13-docorigine"),b13Lien=$("b13-lienorigine");const b13Src=Q.img&&Q.img.src;const b13Map={"Images/schema_systeme_information_velos.svg": "Images/schema_systeme_information_velos_lecture_b13.svg"};b13Orig.hidden=!(b13Src&&b13Map[b13Src]);if(!b13Orig.hidden)b13Lien.href=b13Src;else b13Lien.removeAttribute("href");
+  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src;
+    const b13Doc={"Images/schema_systeme_information_velos.svg": "Images/schema_systeme_information_velos_lecture_b13.svg"}[Q.img.src];if(b13Doc) $("qImg").src=b13Doc; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";

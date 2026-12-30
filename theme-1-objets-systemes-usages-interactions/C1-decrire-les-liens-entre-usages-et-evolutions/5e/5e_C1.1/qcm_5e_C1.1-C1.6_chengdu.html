@@ -386,7 +386,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p><details id="b12-preuve" hidden style="margin:10px 0;padding:12px;border:1px solid var(--border,#789);border-radius:10px"><summary>🔎 Préparer ma preuve (facultatif, sans note)</summary><label for="b12-note"><span id="b12-prompt"></span></label><textarea id="b12-note" maxlength="240" rows="2" style="width:100%;margin-top:7px" placeholder="Mon repère / ma preuve…"></textarea><small>Ce brouillon ne change ni la note ni la réponse.</small></details><details id="b12-transfert" hidden style="margin:10px 0;padding:12px;border:1px solid var(--border,#789);border-radius:10px"><summary>🔁 Nouvelle situation (après validation)</summary><p>Deux relevés : 12 et 18 ; une troisième mesure manque. Quelle moyenne des valeurs observées, et quelle réserve ?</p><details><summary>Comparer après avoir répondu mentalement</summary><p>(12 + 18) / 2 = 15, sur deux observations ; la troisième donnée manque. Cela ne prouve pas sa valeur.</p></details></details>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><a id="b12-original" hidden style="margin:5px" target="_blank" rel="noopener">Voir le document d’origine</a></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><a id="b12-original" hidden style="margin:5px" target="_blank" rel="noopener">Voir le document d’origine</a><p id="b13-docorigine" hidden><a id="b13-lienorigine" target="_blank" rel="noopener">Ouvrir le document d’origine</a></p></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -476,7 +476,7 @@ const QUESTIONS = [
  ret:"On nettoie AVANT de calculer. Sinon on calcule juste sur des données fausses."},
 {c:"C1.1",n:"Écarter n'est pas effacer",q:"Le fichier porte deux valeurs fausses : −4,2 et 251 µg/m³ (microgrammes par mètre cube). Qu'en fait-on ?",
  o:["on garde le fichier tel quel et on ne calcule rien","on les efface définitivement pour ne plus les voir","on les corrige en devinant la valeur attendue","on les écarte du calcul, en gardant une note"],r:3,
- expl:"Le fichier d'origine est une trace : il dit ce que le capteur a réellement produit. On travaille sur une copie, on y écarte les valeurs défectueuses, et on note l'écart et sa raison. N'importe qui peut alors refaire le chemin et vérifier.",
+ expl:"Le fichier d'origine est une trace : il dit ce que le capteur a réellement produit. On travaille sur une copie, on y écarte les valeurs défectueuses, et on note l'écart et sa raison. N'importe qui peut alors refaire le chemin et vérifier. Pour contrôler ton nettoyage, note le nombre de valeurs d’origine et de valeurs conservées, ainsi que le motif de chaque écart. Cela permet à un autre groupe de refaire le calcul.",
  ex:"Un relevé de notes raturé sans explication devient invérifiable ; annoté « copie non rendue, absence justifiée », il reste vérifiable des années après.",
  err:"L'erreur classique est de confondre « données propres » et « données jolies ». Des données propres sont des données dont on peut expliquer chaque écart.",
  d:["Ne rien calculer laisse la question du départ sans réponse, alors que 82 relevés sur 90 ne posent aucun problème.","Effacer supprime la preuve que le capteur a mal fonctionné : personne ne pourra plus vérifier le nettoyage, ni s'apercevoir que la panne se répète.","Deviner produit un chiffre que personne n'a mesuré, et qui sera ensuite traité comme s'il l'avait été : c'est le contraire du travail sur données.",""],
@@ -570,7 +570,7 @@ const QUESTIONS = [
  ret:"Un nom dit CE QUE C'EST, jamais ce qu'on en pense."},
 {c:"C1.4",n:"La date qui met de l'ordre",q:"Pourquoi écrire les dates sous la forme 2026-04-02 plutôt que 02-04-2026 ?",
  o:["parce que les ordinateurs refusent l'autre format","parce que c'est la façon anglaise de noter les dates","parce que c'est plus court à taper","pour que le tri par nom suive l'ordre des dates"],r:3,
- expl:"En commençant par l'unité la plus grande, on obtient une propriété précieuse : ranger les noms par ordre alphabétique range les fichiers par ordre de date. Aucun logiciel particulier n'est nécessaire.",
+ expl:"En commençant par l'unité la plus grande, on obtient une propriété précieuse : ranger les noms par ordre alphabétique range les fichiers par ordre de date. Aucun logiciel particulier n'est nécessaire. Pour que le tri par nom fonctionne, le groupe doit employer le même format de date pour tous les fichiers, avec les mois et jours sur deux chiffres.",
  ex:"Trié alphabétiquement, 2025-12-31 vient avant 2026-01-01 ; avec 31-12-2025 et 01-01-2026, le tri place janvier avant décembre.",
  err:"L'erreur classique est de croire que c'est une convention arbitraire. C'est un choix qui produit un effet mécanique et vérifiable.",
  d:["Les ordinateurs acceptent n'importe quel format dans un nom de fichier ; c'est le résultat du tri qui change, pas l'autorisation.","Les Anglais écrivent jour-mois-année, et les Américains mois-jour-année : ce n'est pas l'ordre d'ici, et ces deux ordres ne trient pas correctement.","Les deux écritures comptent exactement le même nombre de caractères : la longueur n'est pas l'argument.",""],
@@ -949,7 +949,9 @@ function rendreQuestion(){
   const b12tr=$("b12-transfert");
   if(b12tr){const v=b12active&&!!etat.validees[i];b12tr.hidden=!v;if(!v){b12tr.open=false;const d=b12tr.querySelector("details");if(d)d.open=false;}}
 
-  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=({"Images/doc_chaine_du_capteur.svg": "Images/doc_chaine_du_capteur_lecture_b12.svg"})[Q.img.src]||Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
+  const b13Orig=$("b13-docorigine"),b13Lien=$("b13-lienorigine");const b13Src=Q.img&&Q.img.src;const b13Map={"Images/doc_dossier_du_professeur.svg": "Images/doc_dossier_du_professeur_lecture_b13.svg", "Images/doc_trois_appareils.svg": "Images/doc_trois_appareils_lecture_b13.svg", "Images/doc_trois_publications.svg": "Images/doc_trois_publications_lecture_b13.svg"};b13Orig.hidden=!(b13Src&&b13Map[b13Src]);if(!b13Orig.hidden)b13Lien.href=b13Src;else b13Lien.removeAttribute("href");
+  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=({"Images/doc_chaine_du_capteur.svg": "Images/doc_chaine_du_capteur_lecture_b12.svg"})[Q.img.src]||Q.img.src;
+    const b13Doc={"Images/doc_dossier_du_professeur.svg": "Images/doc_dossier_du_professeur_lecture_b13.svg", "Images/doc_trois_appareils.svg": "Images/doc_trois_appareils_lecture_b13.svg", "Images/doc_trois_publications.svg": "Images/doc_trois_publications_lecture_b13.svg"}[Q.img.src];if(b13Doc) $("qImg").src=b13Doc; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   const b12orig=$("b12-original");const b12maps={"Images/doc_chaine_du_capteur.svg": "Images/doc_chaine_du_capteur_lecture_b12.svg"};b12orig.hidden=!(Q.img&&b12maps[Q.img.src]);if(Q.img&&b12maps[Q.img.src])b12orig.href=Q.img.src; else b12orig.removeAttribute("href");
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";

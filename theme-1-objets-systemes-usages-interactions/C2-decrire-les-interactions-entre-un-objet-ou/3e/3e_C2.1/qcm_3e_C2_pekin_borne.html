@@ -381,7 +381,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><p><a id="b12-original" hidden target="_blank" rel="noopener">Ouvrir le document d’origine</a></p></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><p><a id="b12-original" hidden target="_blank" rel="noopener">Ouvrir le document d’origine</a></p><p id="b13-docorigine" hidden><a id="b13-lienorigine" target="_blank" rel="noopener">Ouvrir le document d’origine</a></p></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -585,7 +585,7 @@ const QUESTIONS = [
  ret:"On justifie un mode par son angle mort, pas par son point fort."},
 {c:"C2.1",n:"Une justification faible",q:"« J'ai choisi le graphique parce que c'est plus visuel. » Cette justification est faible parce qu'elle…",
  o:["est fausse : un graphique n'est pas visuel","vaudrait pour n'importe quel destinataire","est beaucoup trop courte pour convaincre","emploie un mot d'anglais mal traduit"],r:1,
- expl:"Le test d'une justification : si elle marche pour les trois destinataires, elle n'en justifie aucun.",
+ expl:"Le test d'une justification : si elle marche pour les trois destinataires, elle n'en justifie aucun. Un bon argument précise le besoin du destinataire et ce qu’il pourra décider grâce à la représentation. Cite aussi ce qu’elle ne permet pas de savoir.",
  ex:"Un storyboard aussi est visuel. Et une carte d'empathie. Et un parcours utilisateur.",
  err:"Se contenter d'une raison vraie mais non discriminante.",
  d:["Un graphique est bel et bien visuel : l'affirmation est exacte, et c'est justement pour cela qu'elle ne prouve rien.","","La longueur n'est pas en cause : une justification d'une ligne peut être excellente si elle désigne son destinataire.","Aucun mot d'anglais n'y figure, et cela ne serait pas un défaut."],
@@ -643,7 +643,7 @@ const QUESTIONS = [
  ret:"On supprime la situation, on ne répare pas ses conséquences."},
 {c:"C2.1",n:"La fin en échec",q:"Quand le papier manque, la borne doit…",
  o:["se déclarer indisponible et alerter la maintenance","continuer, et prévenir seulement si l'impression échoue","demander à l'usager s'il veut tenter quand même","ne rien faire de particulier"],r:0,
- expl:"Une machine qui se sait incapable de servir doit le dire et prévenir. Sans cette branche, elle attend le client suivant pour échouer à nouveau.",
+ expl:"Une machine qui se sait incapable de servir doit le dire et prévenir. Sans cette branche, elle attend le client suivant pour échouer à nouveau. Le test du parcours doit couvrir les deux cas, papier présent et papier absent, dans le scénario simulé. Une réussite ne vérifie pas la branche d’échec.",
  ex:"Trois échecs en trente jours : c'est le nombre de fois où personne n'a été prévenu.",
  err:"Laisser la branche « non » d'un test sans destination.",
  d:["","C'est exactement le comportement actuel, celui qui produit la panne : prévenir après coup ne rend pas le titre.","Reporter la décision sur l'usager lui demande d'arbitrer un risque qu'il ne peut pas évaluer, avec son propre argent.","Ne rien faire garantit que l'incident se reproduira au client suivant, et à tous les autres."],
@@ -925,7 +925,9 @@ function rendreQuestion(){
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
   const b12Lien=$("b12-original"); const b12Src=Q.img&&Q.img.src; b12Lien.hidden=!(b12Src&&b12Src.endsWith("_b12.svg")); if(!b12Lien.hidden)b12Lien.href=b12Src.replace("_b12.svg",".svg");else b12Lien.removeAttribute("href");
-  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
+  const b13Orig=$("b13-docorigine"),b13Lien=$("b13-lienorigine");const b13Src=Q.img&&Q.img.src;const b13Map={"Images/doc_trois_personnes.svg": "Images/doc_trois_personnes_lecture_b13.svg"};b13Orig.hidden=!(b13Src&&b13Map[b13Src]);if(!b13Orig.hidden)b13Lien.href=b13Src;else b13Lien.removeAttribute("href");
+  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src;
+    const b13Doc={"Images/doc_trois_personnes.svg": "Images/doc_trois_personnes_lecture_b13.svg"}[Q.img.src];if(b13Doc) $("qImg").src=b13Doc; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";

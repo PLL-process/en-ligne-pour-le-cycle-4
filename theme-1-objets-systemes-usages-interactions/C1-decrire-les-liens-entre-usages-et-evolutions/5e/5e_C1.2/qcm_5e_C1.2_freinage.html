@@ -381,7 +381,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p><details id="b12-preuve" hidden style="margin:10px 0;padding:12px;border:1px solid var(--border,#789);border-radius:10px"><summary>🔎 Préparer ma preuve (facultatif, sans note)</summary><label for="b12-note"><span id="b12-prompt"></span></label><textarea id="b12-note" maxlength="240" rows="2" style="width:100%;margin-top:7px" placeholder="Mon repère / ma preuve…"></textarea><small>Ce brouillon ne change ni la note ni la réponse.</small></details><details id="b12-transfert" hidden style="margin:10px 0;padding:12px;border:1px solid var(--border,#789);border-radius:10px"><summary>🔁 Nouvelle situation (après validation)</summary><p>Un casque protège la tête ; une sangle maintient le casque. Laquelle des deux phrases vise le composant ?</p><details><summary>Comparer après avoir répondu mentalement</summary><p>Maintenir le casque concerne la fonction technique de la sangle ; protéger la tête décrit le service.</p></details></details>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><p id="b13-docorigine" hidden><a id="b13-lienorigine" target="_blank" rel="noopener">Ouvrir le document d’origine</a></p></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -495,7 +495,7 @@ const QUESTIONS = [
 {c:"C1.2",n:"Ce qui se touche",q:"Sur un frein à patins, les deux pièces qui frottent l'une contre l'autre sont…",
  img:{src:"Images/trois-freins_patins_3d.jpg",alt:"Le frein à patins en 3D : la roue entière dans sa fourche, et dans un rond le frein vu de près. Cinq pièces portent un numéro, de 1 à 5, sans leur nom."},
  o:["le patin de frein et le pneu","le patin et la jante de la roue","le câble de frein et le levier","le patin de frein et le moyeu"],r:1,
- expl:"Un frottement se fait toujours à DEUX. Le patin est la pièce qui serre ; la jante est la pièce qui est serrée. Nommer l'une sans l'autre revient à décrire une main qui applaudit toute seule.",
+ expl:"Un frottement se fait toujours à DEUX. Le patin est la pièce qui serre ; la jante est la pièce qui est serrée. Nommer l'une sans l'autre revient à décrire une main qui applaudit toute seule. Dans une description technique, nomme les deux surfaces en contact et ce qui change quand la commande est relâchée ; ne conclus pas sur le réglage réel à partir d’un dessin seul.",
  ex:"Après quelques freinages, c'est la JANTE qui est tiède : c'est bien là que l'énergie s'est transformée en chaleur.",
  err:"Ne nommer que la pièce mobile — le patin — et croire qu'on a décrit le frottement.",
  d:["Le pneu n'est pas touché par le patin : s'il l'était, il s'userait en quelques freinages et le freinage serait très mauvais.","","Le câble et le levier transmettent l'effort de la main, mais ils ne frottent pas l'un contre l'autre : ils tirent.","Le moyeu est au centre de la roue ; c'est là que frotte un frein à disque ou à tambour, pas un frein à patins."],
@@ -567,7 +567,7 @@ const QUESTIONS = [
 {c:"C1.2",n:"Une note n'est pas une mesure",q:"Le critère « réparabilité 5/5 » est…",
  img:{src:"Images/doc_tableau_freins.svg",alt:"Document : Tableau de trois freins sur six critères, données simulées. Patins : arrêt sec 5,8 m, arrêt pluie 8,9 m, masse 320 g, entretien 18 € par an, réparabilité 5 sur 5, corrosion 2 sur 5. Disque : 5,4 m, 6,4 m, 510 g, 34 €, 4 sur 5, 4 sur 5. Tambour : 6,1 m, 6,9 m, 760 g, 27 €, 3 sur 5, 5 sur 5."},
  o:["le nombre de pièces détachées disponibles","une mesure physique, sûre comme une distance","sans la moindre valeur : ce n'est pas une mesure","une appréciation chiffrée : un jugement résumé"],r:3,
- expl:"Toutes les colonnes d'un tableau n'ont pas la même solidité. 6,4 m se mesure avec un décamètre et se refait ; 4/5 résulte de l'avis de quelqu'un. On garde ces notes — elles sont utiles — mais on sait qu'elles se discutent, et on demande qui les a attribuées.",
+ expl:"Toutes les colonnes d'un tableau n'ont pas la même solidité. 6,4 m se mesure avec un décamètre et se refait ; 4/5 résulte de l'avis de quelqu'un. On garde ces notes — elles sont utiles — mais on sait qu'elles se discutent, et on demande qui les a attribuées. Une note de réparabilité et une masse en grammes n’ont pas la même unité ni le même mode d’obtention ; ne les additionne pas directement.",
  ex:"Deux techniciens peuvent noter la même réparabilité 3/5 et 4/5 ; aucun des deux ne mesurera 6,4 m au lieu de 8,9.",
  err:"Traiter toutes les colonnes comme également sûres parce qu'elles contiennent toutes des chiffres.",
  d:["Ce serait une donnée intéressante, mais différente : on peut avoir beaucoup de pièces disponibles pour un objet difficile à démonter.","Une note résume un jugement : deux personnes peuvent l'attribuer différemment, ce qui n'arrive pas avec une distance mesurée.","Elle a beaucoup de valeur, à condition de savoir ce qu'elle est : la réparabilité compte énormément dans un collège.",""],
@@ -930,7 +930,9 @@ function rendreQuestion(){
   const b12tr=$("b12-transfert");
   if(b12tr){const v=b12active&&!!etat.validees[i];b12tr.hidden=!v;if(!v){b12tr.open=false;const d=b12tr.querySelector("details");if(d)d.open=false;}}
 
-  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
+  const b13Orig=$("b13-docorigine"),b13Lien=$("b13-lienorigine");const b13Src=Q.img&&Q.img.src;const b13Map={"Images/doc_tableau_freins.svg": "Images/doc_tableau_freins_lecture_b13.svg", "Images/doc_trois_freins.svg": "Images/doc_trois_freins_lecture_b13.svg"};b13Orig.hidden=!(b13Src&&b13Map[b13Src]);if(!b13Orig.hidden)b13Lien.href=b13Src;else b13Lien.removeAttribute("href");
+  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src;
+    const b13Doc={"Images/doc_tableau_freins.svg": "Images/doc_tableau_freins_lecture_b13.svg", "Images/doc_trois_freins.svg": "Images/doc_trois_freins_lecture_b13.svg"}[Q.img.src];if(b13Doc) $("qImg").src=b13Doc; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";

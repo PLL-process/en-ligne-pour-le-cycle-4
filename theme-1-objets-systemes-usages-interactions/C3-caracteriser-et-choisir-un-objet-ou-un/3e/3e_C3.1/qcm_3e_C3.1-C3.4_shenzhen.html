@@ -381,7 +381,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><p><a id="b12-original" hidden target="_blank" rel="noopener">Ouvrir le document d’origine</a></p></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><p><a id="b12-original" hidden target="_blank" rel="noopener">Ouvrir le document d’origine</a></p><p id="b13-docorigine" hidden><a id="b13-lienorigine" target="_blank" rel="noopener">Ouvrir le document d’origine</a></p></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -524,7 +524,7 @@ const QUESTIONS = [
  ret:"Une case vide n'est pas toujours une donnée manquante."},
 {c:"C3.3",n:"Pondérer",q:"Pondérer des critères, c'est…",
  o:["décider lesquels comptent le plus, et l'assumer","faire la moyenne de tous les critères","supprimer les critères gênants","classer les critères par ordre alphabétique"],r:0,
- expl:"Une pondération est un choix humain. Elle est honnête quand elle est annoncée avant le calcul et justifiée par le besoin.",
+ expl:"Une pondération est un choix humain. Elle est honnête quand elle est annoncée avant le calcul et justifiée par le besoin. La pondération doit être définie avant le classement et justifiée par le besoin ; elle ne permet pas de faire disparaître une exigence éliminatoire.",
  ex:"Si le local doit tenir des pics, la performance pèse plus que le confort sonore.",
  err:"Choisir les poids après coup pour obtenir le classement souhaité.",
  d:["","C'est une pondération particulière — égale — qui doit aussi se justifier.","Ce serait truquer l'évaluation.","Sans effet sur le résultat."],
@@ -627,7 +627,7 @@ const QUESTIONS = [
 {c:"C3.2",n:"Additionner les effets",q:"Ces trois solutions réunies : 2,5 + 4 + 5 = 11,5 °C. Peut-on promettre que le local perdra 11,5 °C ?",
  img:{src:"Images/doc_trois_baisses.svg",alt:"Quatre fiches. À combler : gagner 9 degrés au moment le plus chaud. Ventilation naturelle, seule : baisse mesurée de 2,5 degrés. Extracteur d'air, seul : baisse mesurée de 4 degrés. Réduire le nombre de machines, seule : baisse mesurée de 5 degrés."},
  o:["oui : 11,5 dépasse les 9 °C à combler","oui : chaque baisse a été mesurée à part","non : c'est un ordre de grandeur, à vérifier","non : additionner des baisses est interdit"],r:2,
- expl:"Les effets se recouvrent partiellement : la somme dit quoi essayer, pas ce qu'on obtiendra. Avant de promettre une baisse, on vérifie la combinaison en place.",
+ expl:"Les effets se recouvrent partiellement : la somme dit quoi essayer, pas ce qu'on obtiendra. Avant de promettre une baisse, on vérifie la combinaison en place. La somme calculée n’est qu’une hypothèse : les solutions agissent dans le même local, et leur effet commun doit être observé dans des conditions comparables.",
  ex:"C'est la même prudence que pour un bilan carbone : un ordre de grandeur.",
  err:"Annoncer une valeur exacte issue d'une simple addition.",
  d:["Le total dépasse 9 °C sur le papier. Mais les effets se recouvrent : rien ne dit qu'ils s'ajoutent en entier.","Mesurées à part, justement : rien ne dit ce qu'elles donnent ensemble, dans le même local.","","Le calcul est utile : il dit quoi essayer. Il faut seulement dire ce qu'il vaut."],
@@ -926,7 +926,9 @@ function rendreQuestion(){
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
   const b12Lien=$("b12-original"); const b12Src=Q.img&&Q.img.src; b12Lien.hidden=!(b12Src&&b12Src.endsWith("_b12.svg")); if(!b12Lien.hidden)b12Lien.href=b12Src.replace("_b12.svg",".svg");else b12Lien.removeAttribute("href");
-  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
+  const b13Orig=$("b13-docorigine"),b13Lien=$("b13-lienorigine");const b13Src=Q.img&&Q.img.src;const b13Map={"Images/doc_deux_listes.svg": "Images/doc_deux_listes_lecture_b13.svg", "Images/doc_trois_baisses.svg": "Images/doc_trois_baisses_lecture_b13.svg", "Images/doc_trois_solutions_actives.svg": "Images/doc_trois_solutions_actives_lecture_b13.svg"};b13Orig.hidden=!(b13Src&&b13Map[b13Src]);if(!b13Orig.hidden)b13Lien.href=b13Src;else b13Lien.removeAttribute("href");
+  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src;
+    const b13Doc={"Images/doc_deux_listes.svg": "Images/doc_deux_listes_lecture_b13.svg", "Images/doc_trois_baisses.svg": "Images/doc_trois_baisses_lecture_b13.svg", "Images/doc_trois_solutions_actives.svg": "Images/doc_trois_solutions_actives_lecture_b13.svg"}[Q.img.src];if(b13Doc) $("qImg").src=b13Doc; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";

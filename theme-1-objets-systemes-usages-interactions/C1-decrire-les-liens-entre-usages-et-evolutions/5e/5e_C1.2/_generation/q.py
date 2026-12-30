@@ -196,8 +196,7 @@ q(C, "Ce qui se touche", "Sur un frein à patins, les deux pièces qui frottent 
    "le patin de frein et le pneu",
    "le câble de frein et le levier",
    "le patin de frein et le moyeu"],
-  "Un frottement se fait toujours à DEUX. Le patin est la pièce qui serre ; la jante est la pièce "
-  "qui est serrée. Nommer l'une sans l'autre revient à décrire une main qui applaudit toute seule.",
+  "Un frottement se fait toujours à DEUX. Le patin est la pièce qui serre ; la jante est la pièce qui est serrée. Nommer l'une sans l'autre revient à décrire une main qui applaudit toute seule. Dans une description technique, nomme les deux surfaces en contact et ce qui change quand la commande est relâchée ; ne conclus pas sur le réglage réel à partir d’un dessin seul.",
   "Après quelques freinages, c'est la JANTE qui est tiède : c'est bien là que l'énergie s'est "
   "transformée en chaleur.",
   "Ne nommer que la pièce mobile — le patin — et croire qu'on a décrit le frottement.",
@@ -368,9 +367,7 @@ q(C, "Une note n'est pas une mesure", "Le critère « réparabilité 5/5 » est�
    "une mesure physique, sûre comme une distance",
    "sans la moindre valeur : ce n'est pas une mesure",
    "le nombre de pièces détachées disponibles"],
-  "Toutes les colonnes d'un tableau n'ont pas la même solidité. 6,4 m se mesure avec un décamètre "
-  "et se refait ; 4/5 résulte de l'avis de quelqu'un. On garde ces notes — elles sont utiles — "
-  "mais on sait qu'elles se discutent, et on demande qui les a attribuées.",
+  "Toutes les colonnes d'un tableau n'ont pas la même solidité. 6,4 m se mesure avec un décamètre et se refait ; 4/5 résulte de l'avis de quelqu'un. On garde ces notes — elles sont utiles — mais on sait qu'elles se discutent, et on demande qui les a attribuées. Une note de réparabilité et une masse en grammes n’ont pas la même unité ni le même mode d’obtention ; ne les additionne pas directement.",
   "Deux techniciens peuvent noter la même réparabilité 3/5 et 4/5 ; aucun des deux ne mesurera "
   "6,4 m au lieu de 8,9.",
   "Traiter toutes les colonnes comme également sûres parce qu'elles contiennent toutes des "

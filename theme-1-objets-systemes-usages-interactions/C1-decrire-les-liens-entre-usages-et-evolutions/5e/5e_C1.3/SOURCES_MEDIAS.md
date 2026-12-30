@@ -95,3 +95,11 @@ Les versions ci-dessous sont des adaptations vectorielles originales CC0 des doc
 | `Images/doc_regle_priorite_v112_premium_b11.svg` | `Images/doc_regle_priorite_v112.svg` | Règle séparée graphiquement des observations ; OU reste typographiquement lisible, aucun critère n’est mis en vert. |
 | `Images/doc_tri_incidents_velos_premium_b11.svg` | `Images/doc_tri_incidents_velos.svg` | Tableau aligné, rangées alternées et colonnes distinctes ; ordre de départ volontairement inchangé pour laisser faire le tri. |
 | `Images/doc_trois_fichiers_velos_premium_b11.svg` | `Images/doc_trois_fichiers_velos.svg` | Nom complet en première ligne et description d’usage en deuxième avec séparation stable, sans imposer de dossier. |
+
+
+## Boucle 13 — documents pédagogiques vectoriels
+
+Originaux inchangés, mêmes données et attributions. Les variantes de lecture sont intégrées à la ressource et la source d’origine demeure consultable.
+
+- `arborescence_donnees_velos.svg` → `arborescence_donnees_velos_lecture_b13.svg` : Arbre vertical avec ligne de branche commune et niveaux alignés : les quatre dossiers et leurs rôles deviennent lisibles sur un écran étroit.
+- `schema_systeme_information_velos.svg` → `schema_systeme_information_velos_lecture_b13.svg` : Deux parcours et six blocs sur 540 px au lieu de 960 : les six relations fléchées restent identiques, la lecture est verticale.

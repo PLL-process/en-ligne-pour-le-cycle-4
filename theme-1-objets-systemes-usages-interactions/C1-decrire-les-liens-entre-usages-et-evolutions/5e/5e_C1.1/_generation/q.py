@@ -170,9 +170,7 @@ q("C1.1", "Écarter n'est pas effacer",
    "on les efface définitivement pour ne plus les voir",
    "on les corrige en devinant la valeur attendue",
    "on garde le fichier tel quel et on ne calcule rien"],
-  "Le fichier d'origine est une trace : il dit ce que le capteur a réellement produit. "
-  "On travaille sur une copie, on y écarte les valeurs défectueuses, et on note l'écart "
-  "et sa raison. N'importe qui peut alors refaire le chemin et vérifier.",
+  "Le fichier d'origine est une trace : il dit ce que le capteur a réellement produit. On travaille sur une copie, on y écarte les valeurs défectueuses, et on note l'écart et sa raison. N'importe qui peut alors refaire le chemin et vérifier. Pour contrôler ton nettoyage, note le nombre de valeurs d’origine et de valeurs conservées, ainsi que le motif de chaque écart. Cela permet à un autre groupe de refaire le calcul.",
   "Un relevé de notes raturé sans explication devient invérifiable ; annoté « copie non "
   "rendue, absence justifiée », il reste vérifiable des années après.",
   "L'erreur classique est de confondre « données propres » et « données jolies ». Des "
@@ -446,9 +444,7 @@ q("C1.4", "La date qui met de l'ordre",
    "parce que c'est la façon anglaise de noter les dates",
    "parce que c'est plus court à taper",
    "parce que les ordinateurs refusent l'autre format"],
-  "En commençant par l'unité la plus grande, on obtient une propriété précieuse : ranger "
-  "les noms par ordre alphabétique range les fichiers par ordre de date. Aucun logiciel "
-  "particulier n'est nécessaire.",
+  "En commençant par l'unité la plus grande, on obtient une propriété précieuse : ranger les noms par ordre alphabétique range les fichiers par ordre de date. Aucun logiciel particulier n'est nécessaire. Pour que le tri par nom fonctionne, le groupe doit employer le même format de date pour tous les fichiers, avec les mois et jours sur deux chiffres.",
   "Trié alphabétiquement, 2025-12-31 vient avant 2026-01-01 ; avec 31-12-2025 et "
   "01-01-2026, le tri place janvier avant décembre.",
   "L'erreur classique est de croire que c'est une convention arbitraire. C'est un choix "

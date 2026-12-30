@@ -128,3 +128,11 @@ Originals et attribution conservés ; versions dérivées des documents pédagog
 - `doc_parcours_cinq_etapes.svg` → `doc_parcours_cinq_etapes_b12.svg` : Distinguer le numéro de l'étape et les mots de l'action sans changer leur ordre. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
 - `doc_durees_par_etape.svg` → `doc_durees_par_etape_b12.svg` : Reconnaître les deux séries de durées avec légende et marqueurs originaux. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
 - `doc_six_familles_questions.svg` → `doc_six_familles_questions_b12.svg` : Séparer les six familles et leurs caractéristiques sans fournir de classement. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
+
+
+## Boucle 13 — documents pédagogiques vectoriels
+
+Originaux inchangés, mêmes données et attributions. Les variantes de lecture sont intégrées à la ressource et la source d’origine demeure consultable.
+
+- `corrige_algorigramme_deverrouiller.svg` → `corrige_algorigramme_deverrouiller_lecture_b13.svg` : Édition de lecture claire et imprimable avec textes, traits et symboles explicites hors CSS embarqué. Les positions, données, relations et encodages sémantiques d’origine restent intacts. Le mot « reprise » est remis à l’horizontale, à gauche du trajet de retour.
+- `corrige_temps_par_etape.svg` → `corrige_temps_par_etape_lecture_b13.svg` : Édition de lecture claire et imprimable avec textes, traits et symboles explicites hors CSS embarqué. Les positions, données, relations et encodages sémantiques d’origine restent intacts.
