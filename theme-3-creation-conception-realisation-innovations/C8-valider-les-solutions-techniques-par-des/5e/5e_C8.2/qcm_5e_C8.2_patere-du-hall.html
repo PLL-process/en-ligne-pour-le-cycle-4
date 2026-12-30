@@ -282,6 +282,22 @@
 .b10-result{min-height:1.5em;margin:.5rem 0;line-height:1.5}
 @media print{.b10-mesure,.b10-note,.b10-action{display:none!important}}
 </style>
+<style id="b13Style">
+.b13-lecture{margin:.5rem 0;border:1px solid #8da6b8;border-radius:12px;padding:.6rem;max-width:100%;overflow-wrap:anywhere}
+.b13-lecture summary{cursor:pointer;min-height:44px;display:list-item;padding:.45rem;line-height:1.4;font-weight:650}
+.b13-lecture .b13-defile{max-height:min(55vh,640px);overflow:auto;border:1px solid #8da6b8;border-radius:8px;background:#fff;overscroll-behavior:contain}.b13-defile:focus-visible{outline:2px solid currentColor;outline-offset:3px}.b13-lecture img{width:100%;max-width:760px;height:auto;display:block;margin:auto;background:#fff;border-radius:8px}
+.b13-lecture a{display:inline-block;min-height:44px;padding:.5rem .3rem;line-height:1.4}
+.b13-calib{margin:.5rem 0;border:1px solid #8da6b8;border-radius:12px;padding:.55rem .65rem}
+.b13-calib summary{cursor:pointer;min-height:44px;line-height:1.4;padding:.45rem;font-weight:650}
+.b13-calib .b13-choices{display:flex;flex-wrap:wrap;gap:.45rem}
+.b13-calib button,.b13-transfer button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.b13-calib button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:2px;font-weight:700}
+.b13-transfer{margin:.65rem 0;padding:.65rem;border:1px dashed #7697b1;border-radius:10px}
+.b13-transfer .b13-choices{display:grid;gap:.35rem}
+.b13-calib p,.b13-transfer p{margin:.35rem 0;line-height:1.45}
+.b13-calib[hidden],.b13-lecture[hidden],.b13-transfer[hidden]{display:none!important}
+@media print{.b13-calib,.b13-lecture,.b13-transfer{display:none!important}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -393,14 +409,23 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure><div id="b12Lecture" hidden style="margin:.5rem 0 1rem;padding:.7rem;border:1px solid #7595a2;border-radius:12px">
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure><details class="b13-lecture" id="b13Lecture" hidden><summary>Ouvrir la lecture détaillée du même document</summary>
+ <p id="b13Legende">Document complémentaire, mêmes données. Le document compact reste accessible au-dessus.</p>
+ <div class="b13-defile" role="region" aria-label="Document détaillé, défilement local" tabindex="0"><img id="b13Image" alt="" loading="lazy" decoding="async"></div>
+ <a id="b13Lien" target="_blank" rel="noopener">Ouvrir le détail vectoriel dans un nouvel onglet</a>
+ <a id="b13Source" target="_blank" rel="noopener">Ouvrir le document source</a>
+</details><div id="b12Lecture" hidden style="margin:.5rem 0 1rem;padding:.7rem;border:1px solid #7595a2;border-radius:12px">
  <button type="button" class="btn ghost" id="b12Original" aria-pressed="false" style="min-height:44px">Voir le document d’origine</button>
  <details id="b12Transcription" style="margin:.5rem 0"><summary style="cursor:pointer">Lire le document en texte</summary><div id="b12Texte"></div></details>
  <label for="b12Preuve"><b>Mon repère de lecture (facultatif, non noté)</b> : Note ce qui est réellement mesuré et ce que cet essai ne permet pas de conclure.</label>
  <textarea id="b12Preuve" rows="2" style="width:100%;font:inherit;min-height:44px" maxlength="300" placeholder="Une ligne, une valeur, une unité ou un repère…" ></textarea><details id="b12Auto" style="margin:.6rem 0"><summary style="cursor:pointer">Auto-contrôle de méthode après mon choix</summary><p><strong>Délimiter l’essai</strong> : Un résultat de traction ne certifie pas toutes les sollicitations possibles. Indique la limite de portée de ton essai.</p><p><small>Ce rappel de méthode ne révèle aucune réponse et ne change pas ton score.</small></p></details>
  <small>Ce brouillon reste pendant la navigation de cette session ; il n’influence ni ta réponse ni ta note.</small>
 </div>
-  <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
+  <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div><details class="b13-calib" id="b13Calib"><summary>Mon estimation (facultative, sans note)</summary>
+ <p id="b13Avant">Avant de valider, choisis si tu te sens capable d’expliquer ton choix.</p>
+ <div class="b13-choices" id="b13Choix"><button type="button" class="btn ghost" data-b13-niveau="0" aria-pressed="false">Je devine</button><button type="button" class="btn ghost" data-b13-niveau="1" aria-pressed="false">J’hésite</button><button type="button" class="btn ghost" data-b13-niveau="2" aria-pressed="false">Je peux expliquer</button></div>
+ <p id="b13Bilan" aria-live="polite"></p><small>Ce repère personnel reste en mémoire pendant la consultation ; il ne modifie ni les réponses ni le score.</small>
+</details>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
     <button class="btn ghost" id="btnPrec">← Précédente</button>
@@ -949,6 +974,62 @@ function b12Montre(Q,i){
 $("b12Original").addEventListener("click",()=>{if(!b12Courante)return;b12Ancien=!b12Ancien;b12AppliqueImage();});
 $("b12Preuve").addEventListener("input",()=>{if(b12Cle!==null)b12Notes.set(b12Cle,$("b12Preuve").value);});
 $("qImg").addEventListener("error",()=>{if(b12Courante&&!b12Ancien){b12Ancien=true;b12AppliqueImage();}});
+/* Boucle 13 : estimation de confiance séparée de la banque, lecture détaillée facultative, transfert hors score. */
+const b13Docs={"Images/doc_angles_morts.svg": {"src": "Images/doc_angles_morts_lecture_b13.svg", "original": "Images/doc_angles_morts.svg", "alt": "Ce que l'essai de traction ne voit pas — lecture détaillée du même document", "note": "Référence documentaire de transfert en Martinique, telle qu’identifiée dans le QCM ; pas un décor new-yorkais. Les données historiques restent identiques."}}, b13Contexte="le résultat d’essai et ce qu’il ne démontre pas", b13Transfert=null;
+const b13Etats=new Map(), b13Vues=new Map();let b13Courante=-1;
+function b13Etat(i){if(!b13Etats.has(i))b13Etats.set(i,{niveau:null,valide:false,transfert:null});return b13Etats.get(i);}
+function b13Actualise(Q,i){
+ const e=b13Etat(i), valide=!!etat.validees[i], rep=etat.reponses[i], a=document.getElementById("b13Calib");
+ if(!valide&&e.valide){e.niveau=null;e.transfert=null;}
+ e.valide=valide;if(b13Courante!==i){if(b13Courante>=0)b13Vues.set(b13Courante,a.open);a.open=!!b13Vues.get(i);}
+ b13Courante=i;
+ document.getElementById("b13Avant").hidden=valide;
+ for(const b of document.querySelectorAll("[data-b13-niveau]")){
+  b.disabled=valide;b.setAttribute("aria-pressed",String(e.niveau!==null&&Number(b.dataset.b13Niveau)===e.niveau));
+ }
+ let bilan="";
+ if(valide&&rep!==null&&rep!==undefined&&e.niveau!==null){
+  if(rep===Q.r)bilan=e.niveau===2?"Ton estimation correspond au résultat.":"La réponse est correcte, même si tu hésitais. Reconstitue ton raisonnement.";
+  else bilan=e.niveau===2?"Ton estimation était élevée. Reviens à la correction et cherche ce que tu avais mal relié.":"Ton doute peut t’aider à cibler ce que tu dois revoir.";
+  bilan+=" Après la correction, retrouve "+b13Contexte+".";
+ }
+ document.getElementById("b13Bilan").textContent=bilan;
+ const d=document.getElementById("b13Lecture");
+ if(d){
+  const k=Q.img&&Q.img.src, m=k&&b13Docs[k];
+  d.hidden=!m;if(!m){d.open=false;document.getElementById("b13Image").removeAttribute("src");}
+  else{
+   const img=document.getElementById("b13Image");img.alt=m.alt;
+   // Lazy load only after opening; no large supplementary graphic by default.
+   if(d.dataset.question!==String(i)){d.open=false;d.dataset.question=String(i);img.removeAttribute("src");}
+   img.dataset.src=m.src;
+   if(d.open&&img.getAttribute("src")!==m.src)img.src=m.src;
+   document.getElementById("b13Lien").href=m.src;document.getElementById("b13Source").href=m.original;
+   document.getElementById("b13Legende").textContent=m.note||"Même document, lecture détaillée. Le document compact reste accessible au-dessus.";
+  }
+ }
+ const tr=document.getElementById("b13Transfert");
+ if(tr){
+  // Never unlock before the native full correction (including wrong-response progressive hints).
+  const correction=document.getElementById("corrBloc"), complete=correction&&Array.from(correction.querySelectorAll(".bloc-detail")).some(x=>/^Bonne réponse\s*:/.test(x.textContent.trim()));
+  const actif=!!b13Transfert&&i===b13Transfert.i&&valide&&complete;
+  tr.hidden=!actif;if(!actif){tr.open=false;return;}
+  document.getElementById("b13Question").textContent=b13Transfert.q;
+  const zone=document.getElementById("b13Options");zone.replaceChildren();
+  b13Transfert.o.forEach((v,k)=>{
+   const b=document.createElement("button");b.type="button";b.className="btn ghost";b.textContent=v;
+   b.setAttribute("aria-pressed",String(e.transfert===k));b.addEventListener("click",()=>{e.transfert=k;Array.from(zone.children).forEach((el,j)=>el.setAttribute("aria-pressed",String(j===k)));document.getElementById("b13Retour").textContent=(k===b13Transfert.r?"✓ Exact. ":"À revoir. ")+b13Transfert.f;});zone.appendChild(b);
+  });
+  document.getElementById("b13Retour").textContent=e.transfert===null?"":(e.transfert===b13Transfert.r?"✓ Exact. ":"À revoir. ")+b13Transfert.f;
+ }
+}
+for(const b of document.querySelectorAll("[data-b13-niveau]"))b.addEventListener("click",()=>{
+ const i=etat.courante;if(etat.validees[i])return;
+ const e=b13Etat(i), n=Number(b.dataset.b13Niveau);e.niveau=e.niveau===n?null:n;b13Actualise(QUESTIONS[i],i);
+});
+const b13Detail=document.getElementById("b13Lecture");
+if(b13Detail)b13Detail.addEventListener("toggle",()=>{const img=document.getElementById("b13Image");if(b13Detail.open&&!b13Detail.hidden&&img.dataset.src)img.src=img.dataset.src;});
+
 function rendreQuestion(){
   const i=etat.courante, Q=QUESTIONS[i];
   $("qComp").textContent=COMP_LABELS[Q.c]+"  ·  notion : "+Q.n;
@@ -979,6 +1060,7 @@ function rendreQuestion(){
   });
   $("btnValider").disabled=etat.validees[i];
   rendreCorrection();
+  b13Actualise(Q,i);
 }
 const ENC_OK=["Très bien : tu as correctement identifié la notion clé !","Excellente réponse — la démarche est maîtrisée.","Bravo ! Cette notion est solide, continue ainsi."];
 const ENC_KO=["Ce n'est pas encore acquis, mais l'explication ci-dessous va t'aider — relis-la puis réessaie.","Bonne tentative : vérifie le raisonnement expliqué ci-dessous, puis retente ta chance.","Relis la notion, observe l'exemple, puis essaie une nouvelle fois : c'est comme ça qu'on progresse."];
