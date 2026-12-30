@@ -7446,6 +7446,12 @@ body.ms .b7-proximite.b7-actif.simu{display:grid!important}
 </details><details class="sc-lab" data-sc-expert><summary>Ciel de nuit · éclairer sans gêner <span class="sc-duree">facultatif · environ 10 min</span></summary><section id="sc-night" aria-labelledby="sc-night-title">
 <h3 id="sc-night-title">Ciel de nuit · Éclairer seulement là où c’est utile</h3>
 <p>Le sentier doit être éclairé, sans envoyer de lumière vers le ciel ni vers la plage.<br>1. Compare deux orientations, à puissance égale.<br>2. Règle ensuite ce que fait la lampe quand personne ne passe.</p>
+<div class="sc-night-lab-v3" style="margin:.9rem 0">
+<p><strong>Laboratoire interactif · Suis Maya sur le sentier.</strong> Fais-la traverser, observe la détection et compare les deux essais. Le bouton Pause ou le curseur permettent de reprendre chaque étape.</p>
+<p style="margin:.4rem 0"><a href="labo_ciel_nuit_maya.html" target="_blank" rel="noopener">Ouvrir le laboratoire en plein écran</a> (version autonome, utilisable hors connexion si téléchargée).</p>
+<iframe id="sc-night-maya" src="labo_ciel_nuit_maya.html" loading="lazy" title="Ciel de nuit : laboratoire de Maya, capteur de présence et orientation du lampadaire" style="display:block;width:100%;height:900px;border:1px solid var(--border);border-radius:12px;background:#08111f" onload="try{const contenu=this.contentDocument&amp;&amp;this.contentDocument.querySelector('main');if(contenu){const ajuster=()=>{this.style.height=Math.ceil(contenu.getBoundingClientRect().height+8)+'px'};ajuster();if(window.ResizeObserver){const obs=new ResizeObserver(ajuster);obs.observe(contenu)}}}catch(e){}"></iframe>
+</div>
+<details><summary>Schéma simplifié · autre manière d'observer le même modèle</summary>
 <div class="sc-grid">
 <label>La lampe est tournée <select id="sc-angle" data-interface="reglage"><option value="0">vers le sol, avec un cache</option><option value="1">vers le parking</option><option value="2">vers la plage</option></select></label>
 <label>Puissance de la lampe, en watts (W) <select id="sc-watt" data-interface="reglage"><option>12</option><option selected>24</option><option>36</option></select></label>
@@ -7459,6 +7465,7 @@ body.ms .b7-proximite.b7-actif.simu{display:grid!important}
 </svg>
 <output id="sc-night-result" aria-live="polite"></output>
 <p><small>Ces nombres sont inventés pour comparer : ce ne sont pas de vraies mesures. La puissance en watts ne permet pas, seule, de conclure à la sécurité d’un sentier ; il faudrait mesurer l’éclairement en lux et examiner sa répartition.</small></p>
+</details>
 <details><summary>Pourquoi protéger la plage&nbsp;?</summary><p>Les tortues marines viennent pondre sur les plages de Martinique, la nuit.<br>La lumière des lampadaires fait partie de ce qui les menace.<br>Au Carbet, l’association Asso-Mer teste avec la commune une réduction de l’éclairage public pour les protéger. <a href="https://ofb.gouv.fr/sites/ofb-gouv-fr/files/2026-05/ofb_missionnature_a4_web_planches-1_0.pdf#page=16">Source : Office français de la biodiversité (en ligne)</a>.</p>
 <figure style="margin:.9rem auto .5rem;max-width:760px;min-width:0">
   <img src="Images/situation_carbet_ciel_nuit_bd.png" width="1536" height="1024" loading="lazy" decoding="async" data-loupe="non" style="display:block;width:100%;height:auto;border-radius:8px" alt="À la nuit tombée, deux collégiens et un technicien échangent sur le chemin du bord de mer ; la plage grise, la montagne et les lumières lointaines apparaissent en arrière-plan.">
