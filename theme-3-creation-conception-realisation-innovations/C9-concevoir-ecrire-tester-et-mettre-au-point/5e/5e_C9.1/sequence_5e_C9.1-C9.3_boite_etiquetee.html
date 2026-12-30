@@ -4007,6 +4007,21 @@ print("Places libres :", places)</pre>
     <text class="bs-mot" x="310" y="78" text-anchor="end">EN ATTENTE</text>
   </svg>
   <p class="bs-etat" id="bsEtat" role="status" aria-live="polite">La barrière attend ton programme.</p>
+  <section class="bs-carnet" aria-labelledby="bsCarnetTitre" style="margin-top:16px;padding:12px;border:1px solid #71869b;border-radius:12px;max-width:100%;overflow-x:auto">
+    <h3 id="bsCarnetTitre" style="margin:0 0 6px;font-size:1.04em">🔬 Carnet des quatre essais du programme</h3>
+    <p style="font-size:.92em">Observe chaque ordre obtenu. Les cases 1 et 0 sont côte à côte : c’est la frontière à vérifier. Une modification du code efface cette trace, car les anciens essais ne valent plus.</p>
+    <table id="bsCarnet" style="border-collapse:collapse;table-layout:fixed;width:100%;font-size:.9em" aria-describedby="bsCarnetEtat">
+      <thead><tr><th scope="col" style="width:18%;text-align:left">Places</th><th scope="col">Ordre attendu</th><th scope="col">Ordre obtenu</th><th scope="col">Constat</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">10</th><td>OUVERTE</td><td id="bsObt10">—</td><td id="bsCst10">À tester</td></tr>
+        <tr><th scope="row">32</th><td>OUVERTE</td><td id="bsObt32">—</td><td id="bsCst32">À tester</td></tr>
+        <tr><th scope="row">1</th><td>OUVERTE</td><td id="bsObt1">—</td><td id="bsCst1">À tester</td></tr>
+        <tr><th scope="row">0</th><td>FERMÉE</td><td id="bsObt0">—</td><td id="bsCst0">À tester</td></tr>
+      </tbody>
+    </table>
+    <p id="bsCarnetEtat" role="status" aria-live="polite" style="margin:8px 0 0;font-weight:650">0 / 4 essais exécutés pour ce programme.</p>
+    <style>#bsCarnet td,#bsCarnet th{border:1px solid #71869b;padding:7px;vertical-align:top;overflow-wrap:anywhere}#bsCarnet tr:nth-last-child(-n+2){border-left:3px solid #a87b21}@media(max-width:480px){#bsCarnet td,#bsCarnet th{padding:4px;font-size:.88em}}@media print{#bsCarnet td,#bsCarnet th{color:#000!important;background:#fff!important}}</style>
+  </section>
 </div>
       <details class="etayage">
         <summary>🪜 Version étayée — un squelette à compléter</summary>
@@ -4364,6 +4379,35 @@ function sv(id, ok){ const e = $(id); if(!e) return false; const good = e.value 
    Le cas à une place distingue strictement > 0 de > 1. */
 const CAS_BARR = [[10,"OUVERTE"],[32,"OUVERTE"],[1,"OUVERTE"],[0,"FERMÉE"]];
 const jugeBarr = {code:null, ok:false, message:""};
+/* Carnet de preuve — sorties exécutées, jamais des valeurs prédites. */
+const barrTrace = {code:null, rows:new Map(), busy:false};
+function videBarr(code){
+  barrTrace.code=code; barrTrace.rows.clear();
+  for(const [n] of CAS_BARR){
+    const ob=$("bsObt"+n),c=$("bsCst"+n);if(ob)ob.textContent="—";if(c)c.textContent="À tester";
+  }
+  const b=$("bsCarnetEtat");if(b)b.textContent="0 / 4 essais exécutés pour ce programme.";
+}
+function traceBarr(code,n,r){
+  if($("progBarr").value!==code)return;
+  if(barrTrace.code!==code)videBarr(code);
+  const attendu=CAS_BARR.find(x=>x[0]===n)[1];
+  const lignes=ordresBarr(r&&r.sortie);
+  let obtenu="—",constat="Non établi",ok=false,execute=false;
+  if(r && !(r.erreur&&r.erreur.type==="Panne")){
+    execute=true;
+    if(r.erreur){obtenu="Erreur";constat="À corriger";}
+    else if(r.arret){obtenu="Interrompu";constat="À corriger";}
+    else if(lignes.length!==1){obtenu=lignes.length===0?"Aucun ordre":lignes.length+" lignes";constat="Format incorrect";}
+    else if(!["OUVERTE","FERMÉE"].includes(lignes[0])){obtenu="Ordre inconnu";constat="Format incorrect";}
+    else{obtenu=lignes[0];ok=obtenu===attendu;constat=ok?"Conforme":"Écart";}
+  }
+  barrTrace.rows.set(n,{execution:execute,ok});
+  const ob=$("bsObt"+n),co=$("bsCst"+n);
+  if(ob)ob.textContent=obtenu;if(co)co.textContent=constat;
+  const nb=[...barrTrace.rows.values()].filter(x=>x.execution).length, bon=[...barrTrace.rows.values()].filter(x=>x.ok).length;
+  const b=$("bsCarnetEtat");if(b)b.textContent=nb+" / 4 essais exécutés pour ce programme · "+bon+" conforme(s)."+(nb===4&&bon===4?" Les quatre sorties demandées ont été observées.":"");
+}
 function avecPlaces(code,n){
   const l=code.split("\n"), i=l.findIndex(x=>/^\s*places\s*=(?!=)/.test(x));
   if(i>=0){ l[i]=l[i].replace(/^(\s*places\s*=).*$/,"$1 "+n); return l.join("\n"); }
@@ -4372,26 +4416,38 @@ function avecPlaces(code,n){
 function ordresBarr(sortie){
   return String(sortie||"").split(/\r?\n/).map(x=>x.trim().normalize("NFC").toUpperCase())
     .map(x=>x==="FERMEE"?"FERMÉE":x)
-    .filter(x=>x==="OUVERTE"||x==="FERMÉE");
+    .filter(x=>x.length>0); // Les lignes parasites comptent : une seule ligne non vide est autorisée.
 }
 async function jugerBarr(){
   const code=$("progBarr").value||"";
   if(jugeBarr.code===code) return jugeBarr.ok;
   const moteur=window.EditeurPython;
   if(!moteur || typeof moteur.executer!=="function") return null;
-  let message="";
+  if(barrTrace.busy)return null;
+  let message="", indisponible=false;
+  barrTrace.busy=true;
+  const commandes=Array.from(document.querySelectorAll("#barriereSim .bs-n"));
+  commandes.forEach(b=>b.disabled=true);
   try{
+    if(barrTrace.code!==code)videBarr(code);
     for(const [n,attendu] of CAS_BARR){
       const r=await moteur.executer(avecPlaces(code,n));
-      if(!r || (r.erreur && r.erreur.type==="Panne")) return null;
+      if($("progBarr").value!==code)return null;
+      traceBarr(code,n,r);
+      if(!r || (r.erreur && r.erreur.type==="Panne")){indisponible=true;continue;}
       const ordres=ordresBarr(r.sortie);
-      if(r.erreur || r.arret){ message="À "+n+" place(s), le programme n’est pas allé au bout. Lis la console de l’éditeur."; break; }
-      if(ordres.length!==1){ message="À "+n+" place(s) : une seule ligne d’ordre attendue ; "+ordres.length+" reconnue(s)."; break; }
-      if(ordres[0]!==attendu){ message="À "+n+" place(s) : "+attendu+" attendu, "+ordres[0]+" obtenu."; break; }
+      // Continuer les quatre essais : un écart ne masque plus les suivants.
+      if(!message){
+        if(r.erreur || r.arret)message="À "+n+" place(s), le programme n’est pas allé au bout. Lis la console de l’éditeur.";
+        else if(ordres.length!==1 || !["OUVERTE","FERMÉE"].includes(ordres[0]))message="À "+n+" place(s) : une seule ligne donnant un ordre reconnu est attendue.";
+        else if(ordres[0]!==attendu)message="À "+n+" place(s) : "+attendu+" attendu, "+ordres[0]+" obtenu.";
+      }
     }
-  }catch(e){ return null; }
-  jugeBarr.code=code; jugeBarr.ok=!message; jugeBarr.message=message;
-  return jugeBarr.ok;
+    if(indisponible)return null;
+    jugeBarr.code=code;jugeBarr.ok=!message;jugeBarr.message=message;
+    return jugeBarr.ok;
+  }catch(e){return null;}
+  finally{barrTrace.busy=false;commandes.forEach(b=>b.disabled=false);}
 }
 function progBarrOk(){ return jugeBarr.code===$("progBarr").value ? jugeBarr.ok : null; }
 /* ══ La barrière simulée (audit du 10/12/2026, A29 — 5e_C9.3 « commander un OST ») ══
@@ -4405,25 +4461,29 @@ function progBarrOk(){ return jugeBarr.code===$("progBarr").value ? jugeBarr.ok 
   function sansCondition(code){ return !/\S/.test(code.replace(/^\s*places\s*=(?!=).*$/m, "").replace(/^\s*#.*$/gm, "")); }
   boutons.forEach(b => b.addEventListener("click", () => {
     const n = +b.dataset.n, code = zone.value || "";
+    if(barrTrace.busy)return;
     if(!window.EditeurPython){ poser("repos", null, "EN ATTENTE", "Le moteur Python de la page n'est pas chargé : la barrière ne peut pas exécuter ton programme. Ce n'est pas une erreur de ta part : recharge la page."); return; }
     if(sansCondition(code)){ poser("panne", n, "PAS D'ORDRE", "Ton programme ne contient pas encore de condition : la barrière ne reçoit aucun ordre."); return; }
+    barrTrace.busy=true;
     poser("attente", n, "…", "Ton programme s'exécute avec places = " + n + "…");
     boutons.forEach(x => { x.disabled = true; });
-    const fin = () => boutons.forEach(x => { x.disabled = false; });
+    const fin = () => {barrTrace.busy=false;boutons.forEach(x=>{x.disabled=false;});};
     window.EditeurPython.executer(avecPlaces(code, n)).then(r => {
       fin();
       if(zone.value !== code){ poser("repos", null, "EN ATTENTE", "Ton programme a changé pendant l'essai : choisis de nouveau un nombre de places."); return; }
+      traceBarr(code,n,r);
+      if(!r){poser("repos",n,"EN ATTENTE","Le moteur Python n’a pas rendu de résultat. Aucun verdict n’est établi.");return;}
       const ordres = ordresBarr(r.sortie);
       if(r.erreur && r.erreur.type === "Panne"){ poser("repos", n, "EN ATTENTE", "Le moteur n’a pas pu exécuter ton programme. Aucun verdict n’est établi : réessaie."); return; }
       if(r.erreur) poser("panne", n, "PAS D'ORDRE", "Avec places = " + n + ", ton programme s'arrête sur une erreur : la barrière ne reçoit aucun ordre. Exécute-le dans l'éditeur pour lire le message.");
       else if(r.arret) poser("panne", n, "PAS D'ORDRE", "Avec places = " + n + ", ton programme ne s'arrête pas : la barrière attend toujours son ordre.");
-      else if(ordres.length > 1) poser("panne", n, "PLUSIEURS ORDRES", "Avec places = " + n + ", le programme produit plusieurs lignes d’ordre. Il en faut une seule : la barrière ne bouge pas.");
+      else if(ordres.length > 1) poser("panne", n, "PLUSIEURS LIGNES", "Avec places = " + n + ", le programme affiche plusieurs lignes. Une seule ligne non vide est autorisée : la barrière ne bouge pas.");
       else if(ordres[0] === "OUVERTE") poser("ouverte", n, "OUVERTE", "Avec places = " + n + ", ton programme affiche OUVERTE : la barrière se lève. Est-ce ce que demande la règle ?");
       else if(ordres[0] === "FERMÉE") poser("fermee", n, "FERMÉE", "Avec places = " + n + ", ton programme affiche FERMÉE : la barrière se baisse. Est-ce ce que demande la règle ?");
       else poser("panne", n, "PAS D'ORDRE", "Avec places = " + n + ", la barrière ne reconnaît aucune ligne d’ordre. Affiche OUVERTE ou FERMÉE seul sur une ligne.");
     }, () => { fin(); poser("repos", null, "EN ATTENTE", "Le moteur Python de la page n'a pas répondu : la barrière n'a pas pu exécuter ton programme. Ce n'est pas une erreur de ta part : réessaie."); });
   }));
-  zone.addEventListener("input", () => { if(sim.dataset.etat !== "repos") poser("repos", null, "EN ATTENTE", "Ton programme a changé : l'essai précédent ne vaut plus. Choisis un nombre de places pour le rejouer."); });
+  zone.addEventListener("input", () => { videBarr(zone.value);jugeBarr.code=null;if(sim.dataset.etat !== "repos") poser("repos", null, "EN ATTENTE", "Ton programme a changé : l'essai précédent ne vaut plus. Choisis un nombre de places pour le rejouer."); });
 })();
 const CHECKS = {
   1(){ let s = 0;
