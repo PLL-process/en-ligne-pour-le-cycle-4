@@ -443,3 +443,6 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 
 | Sentinelle (30/12, 16 h 40) | Correctifs de fiabilité T2 : QCM jardin 4e et TP algorigrammes domotique | `sentinelle/theme-2/lot21-fiabilite-final` | Réservé : ces deux pages uniquement. | Pascal approuve explicitement les deux correctifs et les 20 nouveautés T3 à 16h40. Correction du nom accessible d’image et accès au mini-labo Phase 0. Contrôles locaux exacts, contrôles réels après déploiement. Aucun film, voix, PRONOTE ni socle commun. |
+
+
+| Sentinelle (30/12, 16 h 42) | Lot 21 · T3 New York, 20 nouvelles ressources (10 BD, 9 outils, 1 photo réelle) | `sentinelle/theme-3/lot21-20-nouveautes` | Réservé : 17 parents + 20 assets + rapport. | Pascal valide explicitement à 16h40. Carnets avant/après remis, inverses exacts, contrôles modèle/DOM ; après garde verte : contrôle HTTP et Chrome. Aucun film, voix, PRONOTE ni socle commun. |
