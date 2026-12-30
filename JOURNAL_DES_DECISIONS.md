@@ -50038,3 +50038,8 @@ Chengdu (22) et Shanghai (8) : les véritables captures Calc sont présentées a
 ### 30/12/2026 — Boucle 14 · T2 · 30 images de guides modernisées
 
 8 captures Filius, 17 Packet Tracer, 5 draw.io : détails utiles agrandis, repères intégrés à la bonne géométrie, transcriptions fidèles des petites lignes et originaux exacts accessibles. Marges de titres corrigées en QA ; rendus 360 px inspectés. Cinq HTML contrôlés par inversion octet pour octet, scripts, IDs, contrôles et exercices inchangés. [Rapport](theme-2-structure-fonctionnement-comportement/RAPPORT_BOUCLE14_T2.md). Aucune innovation de support, modification de film, voix ou QCM.
+
+
+### 30/12/2026 — Boucle 14 · T3 · 30 images de guides modernisées
+
+10 gestes Onshape CAO 5e, 10 CAO 4e et 10 Vittascience Arduino 3e : compositions à partir des captures authentiques, détails agrandis jusqu'à ×4,87 avec repère de contexte. 30 archives PNG exactes aux blobs historiques, 40 références vérifiées sur quatre supports, cinq candidats à coordonnées d'overlay écartés. Aucun HTML, source génératrice, programme, question, film ou voix modifié. [Rapport](theme-3-creation-conception-realisation-innovations/RAPPORT_BOUCLE14_T3.md). B14 : 90 images distinctes, aucun support ou animation nouveau.
