@@ -1,0 +1,5 @@
+# Thème 1 · Shenzhen — laboratoire des pondérations (3e C3.3)
+
+30 décembre 2026. Avant : activité 2b, colonne score au tableur et justification des poids. Après : volet facultatif autonome au même endroit, avec ouverture plein écran. Cas indépendant de trois boîtes de rangement fictives (notes /10), aucune donnée ni réponse du local serveur. Une pondération entière 0–100 %, l’autre complémentaire ; hypothèse avant calcul ; égalités explicites et mémorisation de deux essais, comparaison refusée si poids identiques. Les exigences F0 ne sont pas compensables par un score, le laboratoire ne dispense pas de la vraie grille au tableur.
+
+Tests : 820 assertions Node (101 pondérations et cas limites, quatre entrées invalides), 19 contrôles DOM simulés (invalidation, hypothèse, capture, ex æquo et réinitialisation), syntaxe JavaScript OK. Aucune mesure réelle. L'insertion inversée retrouve exactement l'HTML d'origine ; scripts, styles, contrôles, questions, médias, films et voix préservés. Vérification navigateur et déploiement après fusion.
