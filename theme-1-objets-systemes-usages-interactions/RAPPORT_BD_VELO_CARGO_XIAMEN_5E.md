@@ -1,0 +1,6 @@
+# Atelier 5e C2.1 – Vélo-cargo : BD d’observation
+30 décembre 2026 — modernisation d’un visuel non encore traité dans les boucles récentes. Image initiale velo_cargo_la_scene.svg, historique : création 24 octobre 2026 (7009a07e4b), sans modification depuis ; la scène inline correspond au dessin initial. Exercice 1, diagramme des interacteurs extérieurs.
+- Avant : dessin schématique de Léa, deux enfants, sac de courses, pente, pluie et téléphone de guidage.
+- Après : BD réaliste à Xiamen, mêmes indices, géométrie narrative et visibilités. Cas fictif, pas une photographie ni une preuve de mécanique. Référence d’ambiance documentée : [piste cyclable de Xiamen](https://commons.wikimedia.org/wiki/File:Xiamen-cycle_lane.jpg), Popolon, 09/05/2012, CC BY-SA 3.0 ; illustration originale, non reproduction de la photographie.
+- L’ancien SVG et l’exercice de repérage A/B/C restent intacts ; aucun indice de réponse ajouté sous forme de flèche ou étiquette. Agrandissement par lien direct sur l’image. Alternative textuelle et cas épinglé conservés.
+- Contrôles : inversion complète à l’octet près, scripts, styles, IDs, champs, boutons, SVG, audio et vidéo inchangés. Validation visuelle de l’image, pluie, luminosité, roues, deux enfants, deux mains et pieds.
