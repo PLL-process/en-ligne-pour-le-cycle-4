@@ -434,3 +434,6 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 
 | Sentinelle (30/12, 15 h 01) | Lot 21 · T1 Chine, 20 nouvelles modernisations (8 BD,12 outils) | `sentinelle/theme-1/lot21-20-nouveautes` | Réservé : 10 pages parentes et 20 nouvelles ressources, rapport. | Comparatifs remis ; 2 414 contrôles modèles/DOM simulés verts, inverses exacts et contrôles historiques préservés. Pascal « Parfait continue » après carnet et demande de validation du lot. Aucun film, voix, PRONOTE ni socle commun touché. |
+
+
+| Sentinelle (30/12, 15 h 10) | Lot 21 · T1 Chine, 20 nouvelles modernisations publiées | #1963 | Réservation libérée | Fusion 8943e18ef418a85e8ead628d7fd581101c274b48, garde 52819398938 et Pages 52819711411 success ; 31 blobs exacts, 7411 autres intacts, 30/30 HTTP exacts. Chrome réel : 8/8 BD 1536×1024 décodées et visibles ; 12/12 outils au point de question, interaction et changement d’état confirmé : comparaison, impression 9 feuilles, restauration, archives, autorisations, représentation 34s, verbatims N1, exigence 5/10, bilan chaleur 11 unités, périmètre cycle de vie, masses, cadence 4 relevés max 23°C, tous modèles fictifs. 2 414 assertions et DOM simulés locaux verts ; aucun test matériel/terminal mobile/hors connexion revendiqué. Origines, questions, voix et films intacts. Carnets avant/après remis à Pascal. |
