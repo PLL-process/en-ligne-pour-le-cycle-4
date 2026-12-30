@@ -1,0 +1,9 @@
+# 5e C6.1 — distinguer le repère du programme Scratch 3
+
+## Avant → après
+- A1 : la figure `programme_blocs_lampadaire.svg` était présentée comme « Le vrai programme ». Or le dessin historique introduit `nuit = vrai/faux` tandis que le vrai Scratch teste directement la comparaison de la luminosité au seuil. Le repère reste exact pour la lecture simplifiée, mais n'est pas le script exécutable. L'A2 le précisait déjà. L'A1 le dit désormais clairement.
+- Au point de classement des données, un volet facultatif permet de consulter les blocs **du vrai projet de départ**, télécharger le `.sb3` et ouvrir Scratch 3 / Scratch Desktop. Ce projet a deux branches nocturnes volontairement vides ; aucune nouvelle divulgation de la correction. Le dessin historique reste visible comme document de travail.
+- Dans la correction A1 et les deux synthèses : expliquer « nuit » comme résultat intermédiaire booléen dans le repère, et non comme mesure du capteur ou commande de l'actionneur. Les six données à classer, huit questions et trois états conservent leurs réponses. QCM : alt Q1 corrigé et rappel Q4 précisé, toutes les questions/options/réponses/codes inchangés.
+
+## Vérification
+46 sources au SHA Git de lecture ; les deux SB3 ont passé le contrôle CRC ZIP. `project.json` : 36 blocs/menus de départ et 38 corrigés, comparaison stricte `<`, absence de variable « nuit » dans le projet réel, départ avec branches nocturnes vides. Les valeurs 30 lux et 5 secondes, la veille de 30 %, les projets originaux et leurs représentations réelles restent inchangés. Contrôle de tous les contrôles nom/id/valeur, des IDs et références audio, scripts des séquences/synthèses identiques ; extraction Node des 30 questions et indices inchangés. Aucune exécution physique, aucun test hors réseau revendiqué. Aucun film, voix, note, résultat ni PRONOTE modifié.

@@ -49989,3 +49989,7 @@ L'activité 0 divulguait 28 °C dès le premier déplacement (Chrome réel : 24 
 ### 30/12/2026 — contrôle voisin 5e C8.1 (Sentinelle)
 
 - Q23, Q24 et Q26 de la patère : distinguer oxydation protectrice et absence de corrosion, relier la tenue à la corrosion à l’exigence seulement après vérification, situer le hall couvert à Brooklyn et vérifier les températures réelles avant transfert. 30 questions contrôlées : 27 identiques, ordre, bonnes réponses, codes et clé de sauvegarde conservés. Aucun film, voix, résultat ou donnée du modèle modifié. Voir rapport ciblé du dossier 5e C8.1.
+
+### 30/12/2026 — clarification du repère graphique et du projet Scratch 5e C6.1 (Sentinelle)
+
+- A1 : le pseudo-programme graphique historique n’est plus annoncé comme le vrai Scratch. Projet de départ et blocs authentiques dans un volet facultatif au point de question, branches nocturnes à compléter et correction séparée. « nuit » : résultat intermédiaire booléen du repère, sans variable dédiée dans le vrai projet ; rappel en correction A1, QCM et synthèses. Huit réponses A1 et trente questions QCM intactes, programmes/sources/voix/films et données conservés. Rapport `RAPPORT_REPERE_ET_SCRATCH_A1_2026-12-30.md` dans 5e C6.1.
