@@ -425,3 +425,6 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 
 | Sentinelle (30/12, 14 h 43) | Thème 1 : nouvelle BD au point d’observation 3e C2.1 Pékin, activité 1 | `sentinelle/theme-1/pekin-observation-act1` | Réservé : uniquement ajout d’une illustration et rapport thématique, sans toucher les autres médias, exercices, films ou voix. | Nouveau passage sans image : scène fictive documentée, aucune donnée ou réponse du CSV révélée. Prototype séparé de pondération Shenzhen en relecture, non intégré. |
+
+
+| Sentinelle (30/12, 14 h 47) | Suite approuvée par Pascal : laboratoire de pondération 3e C3.3 Shenzhen, activité 2b | `sentinelle/theme-1/labo-ponderation-shenzhen` | Réservé : page, un module autonome et rapport ; uniquement ajout facultatif au point de question. | Prototype remis avant validation ; 820 assertions de calcul et 19 contrôles DOM simulés verts. BD #1960 fusionnée 9cee52c3, garde verte ; déploiement et affichage à vérifier avant clôture. |
