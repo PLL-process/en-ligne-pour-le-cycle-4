@@ -241,3 +241,14 @@ Dessins originaux, écrits en code dans la page (aucun fichier image), par l'éc
 
 - `Images/trois-principes_p2_pesee_3d_impression_complete.jpg` : JPEG 1440 × 1014, SHA256 `e85e2abd2f3120270ab32e80ca70383650a815e7430df09b943d0a3fedc4856f`. Montage du rendu Blender original `trois-principes_p2_pesee_3d_impression.jpg` (28/11/2026, CC0) recadré et de deux photogrammes exacts du film original `Films/poussiere_pesee_fonctionnement.mp4`, 8,30 s (100 000 µg), 34,00 s (100 020 µg). Crop commun (38, 294, 951, 844) en pixels 1200×844, uniquement redimensionné, pas de retouche des valeurs ni de génération d'image. Les légendes « avant », « après 24 h » et le numéro 4 identifient la balance. Ces valeurs sont illustratives, pas un relevé réel.
 - Film, sous-titres, voix, fichier générateur Blender `generer.py` et image de la planche précédente conservés octet pour octet ; aucun nouveau contenu filmé ni changement aux questions.
+
+
+## Boucle 13 — documents pédagogiques vectoriels
+
+Originaux inchangés, mêmes données et attributions. Les variantes de lecture sont intégrées à la ressource et la source d’origine demeure consultable.
+
+- `doc_dossier_du_professeur.svg` → `doc_dossier_du_professeur_lecture_b13.svg` : Fiches agrandies, texte 23 % plus grand et espacement vertical 26 % plus ample ; séparateurs neutres, contrastes et impression sans suggérer de réponse.
+- `doc_trois_appareils.svg` → `doc_trois_appareils_lecture_b13.svg` : Fiches agrandies, texte 23 % plus grand et espacement vertical 26 % plus ample ; séparateurs neutres, contrastes et impression sans suggérer de réponse.
+- `doc_trois_publications.svg` → `doc_trois_publications_lecture_b13.svg` : Fiches agrandies, texte 23 % plus grand et espacement vertical 26 % plus ample ; séparateurs neutres, contrastes et impression sans suggérer de réponse.
+- `corrige_arborescence.svg` → `corrige_arborescence_lecture_b13.svg` : Édition de lecture claire et imprimable avec textes, traits et symboles explicites hors CSS embarqué. Les positions, données, relations et encodages sémantiques d’origine restent intacts.
+- `corrige_systeme_information.svg` → `corrige_systeme_information_lecture_b13.svg` : Édition de lecture claire et imprimable avec textes, traits et symboles explicites hors CSS embarqué. Les positions, données, relations et encodages sémantiques d’origine restent intacts.

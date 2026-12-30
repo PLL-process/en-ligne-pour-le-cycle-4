@@ -380,7 +380,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><p><a id="b12-original" hidden target="_blank" rel="noopener">Ouvrir le document d’origine</a></p></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><p><a id="b12-original" hidden target="_blank" rel="noopener">Ouvrir le document d’origine</a></p><p id="b13-docorigine" hidden><a id="b13-lienorigine" target="_blank" rel="noopener">Ouvrir le document d’origine</a></p></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -515,7 +515,7 @@ const QUESTIONS = [
 /* ═══ C3.2 ═══ */
 {c:"C3.2",n:"Rapporter au service",q:"Un bilan carbone de fabrication ne suffit pas à comparer deux objets parce qu'il…",
  o:["ne concerne que les grandes usines","est toujours faux, en toutes circonstances","ignore la durée de vie et l'usage réel","dépend surtout de la couleur de l'objet"],r:2,
- expl:"Un objet qui émet peu mais sert peu peut être moins bon qu'un objet qui émet plus et sert longtemps.",
+ expl:"Un objet qui émet peu mais sert peu peut être moins bon qu'un objet qui émet plus et sert longtemps. Compare les deux bilans sur un service défini, par exemple la même distance parcourue, et sur les mêmes étapes du cycle de vie. Si une étape manque, signale-le.",
  ex:"58 kg éq. amortis sur 21 000 km, ou 96 kg sur 28 800 km : il faut diviser pour comparer.",
  err:"Comparer des émissions sans les rapporter au service rendu.",
  d:["Il englobe l'extraction et le transport des matières.","Il est approximatif, pas faux.","","La teinte n'entre dans aucun calcul d'empreinte : c'est un choix esthétique."],
@@ -639,7 +639,7 @@ const QUESTIONS = [
  ret:"Définir la grandeur, puis seulement mesurer."},
 {c:"C3.3",n:"Conditions identiques",q:"Pour que des mesures soient comparables entre flottes, il faut…",
  o:["le même jour uniquement","le même opérateur uniquement","les mêmes conditions et le même appareil pour toutes","rien de particulier : une mesure reste une mesure, partout"],r:2,
- expl:"Changer d'appareil ou de conditions entre deux essais, c'est comparer les essais et non les objets.",
+ expl:"Changer d'appareil ou de conditions entre deux essais, c'est comparer les essais et non les objets. Consigne les conditions réellement utilisées ; si elles ont changé, indique-le avant de comparer et ne présente pas le résultat comme un essai maîtrisé.",
  ex:"Chronométrer une réparation avec un téléphone puis l'autre avec une horloge murale fausse la comparaison.",
  err:"Changer d'instrument en cours de campagne de mesures.",
  d:["La date n'est pas le facteur déterminant.","Utile, mais insuffisant si les conditions changent.","","C'est justement la source d'erreur la plus fréquente."],
@@ -924,7 +924,9 @@ function rendreQuestion(){
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
   const b12Lien=$("b12-original"); const b12Src=Q.img&&Q.img.src; b12Lien.hidden=!(b12Src&&b12Src.endsWith("_b12.svg")); if(!b12Lien.hidden)b12Lien.href=b12Src.replace("_b12.svg",".svg");else b12Lien.removeAttribute("href");
-  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
+  const b13Orig=$("b13-docorigine"),b13Lien=$("b13-lienorigine");const b13Src=Q.img&&Q.img.src;const b13Map={"Images/doc_co2_flotte_acier_recycle.svg": "Images/doc_co2_flotte_acier_recycle_lecture_b13.svg", "Images/doc_fiche_flotte_aluminium.svg": "Images/doc_fiche_flotte_aluminium_lecture_b13.svg", "Images/doc_fiche_flotte_composite.svg": "Images/doc_fiche_flotte_composite_lecture_b13.svg"};b13Orig.hidden=!(b13Src&&b13Map[b13Src]);if(!b13Orig.hidden)b13Lien.href=b13Src;else b13Lien.removeAttribute("href");
+  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src;
+    const b13Doc={"Images/doc_co2_flotte_acier_recycle.svg": "Images/doc_co2_flotte_acier_recycle_lecture_b13.svg", "Images/doc_fiche_flotte_aluminium.svg": "Images/doc_fiche_flotte_aluminium_lecture_b13.svg", "Images/doc_fiche_flotte_composite.svg": "Images/doc_fiche_flotte_composite_lecture_b13.svg"}[Q.img.src];if(b13Doc) $("qImg").src=b13Doc; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";

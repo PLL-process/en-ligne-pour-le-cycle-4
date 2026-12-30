@@ -101,3 +101,11 @@ Pour les redessiner : `python3 _outils/document_qcm.py documents_qcm_3e_C1.1.jso
 ## 29/12/2026 — photographie documentaire, situation déclenchante
 
 - `Images/situation_drone_forest_service_2023.jpg` : Lisa Cox / USDA Forest Service, 24 juin 2023, forêt nationale d'Inyo, Californie, brûlage dirigé Antelope. [Fiche Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fire_(20230624-FS-LC-022).jpg), [publication d'origine Flickr](https://www.flickr.com/photos/usforestservice/53302438533), domaine public aux États-Unis, [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/) confirmé par FlickreviewR 2 le 3 mars 2026. Image source 3155 × 1974, SHA256 bb1ca26d3507157fcd3c089ddf107da814deb0443163d19106e2c7b32fb83b0d. Dérivé local 1500 × 939, redimensionnement seulement, SHA256 dedf239620a1e0b9fc9079dbf616db4a227b85ade2bfd5766acb49c7dedff683. La photographie n'est pas celle des données françaises ni de Tsinghua. L'original Canva reste intact et disponible dans la comparaison facultative et la synthèse.
+
+
+## Boucle 13 — documents pédagogiques vectoriels
+
+Originaux inchangés, mêmes données et attributions. Les variantes de lecture sont intégrées à la ressource et la source d’origine demeure consultable.
+
+- `corrige_de_la_decouverte_a_l_usage.svg` → `corrige_de_la_decouverte_a_l_usage_lecture_b13.svg` : Édition de lecture claire et imprimable avec textes, traits et symboles explicites hors CSS embarqué. Les positions, données, relations et encodages sémantiques d’origine restent intacts.
+- `corrige_trois_regimes_de_surveillance.svg` → `corrige_trois_regimes_de_surveillance_lecture_b13.svg` : Édition de lecture claire et imprimable avec textes, traits et symboles explicites hors CSS embarqué. Les positions, données, relations et encodages sémantiques d’origine restent intacts.

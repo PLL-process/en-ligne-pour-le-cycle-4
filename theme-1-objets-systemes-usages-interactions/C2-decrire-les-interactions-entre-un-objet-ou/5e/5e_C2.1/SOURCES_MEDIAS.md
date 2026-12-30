@@ -126,3 +126,10 @@ Versions dérivées CC0 1.0, Sentinelle du Continuum ; auteurs et documents d’
 Originals et attribution conservés ; versions dérivées des documents pédagogiques du dépôt, mêmes données, titres et descriptions.
 - `doc_emprunt_messages.svg` → `doc_emprunt_messages_b12.svg` : Lire les messages successifs comme des écrans d'une même transaction. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
 - `doc_releve_devant_la_station.svg` → `doc_releve_devant_la_station_b12.svg` : Repérer les valeurs d'observation sans confondre colonne et unité. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
+
+
+## Boucle 13 — documents pédagogiques vectoriels
+
+Originaux inchangés, mêmes données et attributions. Les variantes de lecture sont intégrées à la ressource et la source d’origine demeure consultable.
+
+- `bete_a_cornes_de_la_station.svg` → `bete_a_cornes_de_la_station_lecture_b13.svg` : Les trois questions sont pleinement lisibles sur 540 px ; deux ellipses et rectangle restent vides, la corne et la flèche sont conservées.

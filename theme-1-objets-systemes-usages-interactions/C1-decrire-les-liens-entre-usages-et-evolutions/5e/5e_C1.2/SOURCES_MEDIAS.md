@@ -218,3 +218,13 @@ Ajout de ressources facultatives à la suite des films 3D. Aucun résultat expé
 - `Images/frein_disque_documentaire.jpg` — Frein à disque : [Simon A. Eugster (LivingShadow), 5 avril 2014](https://commons.wikimedia.org/wiki/File:Shimano_Disc_Brake.jpg) ; CC BY-SA 3.0 ([licence](https://creativecommons.org/licenses/by-sa/3.0/)) ; copie redimensionnée sans recadrage, 1500 px de large.
 
 - `Images/frein_tambour_documentaire.jpg` — Frein à tambour : [Markus Schweiss, 29 juillet 2005](https://commons.wikimedia.org/wiki/File:Trommelbremse_Fahrrad01.jpg) ; CC BY-SA 3.0 ([licence](https://creativecommons.org/licenses/by-sa/3.0/)) ; fichier original, non retouché.
+
+
+## Boucle 13 — documents pédagogiques vectoriels
+
+Originaux inchangés, mêmes données et attributions. Les variantes de lecture sont intégrées à la ressource et la source d’origine demeure consultable.
+
+- `doc_tableau_freins.svg` → `doc_tableau_freins_lecture_b13.svg` : Fiches agrandies, texte 23 % plus grand et espacement vertical 26 % plus ample ; séparateurs neutres, contrastes et impression sans suggérer de réponse.
+- `doc_trois_freins.svg` → `doc_trois_freins_lecture_b13.svg` : Fiches agrandies, texte 23 % plus grand et espacement vertical 26 % plus ample ; séparateurs neutres, contrastes et impression sans suggérer de réponse.
+- `corrige_le_critere_qui_tranche.svg` → `corrige_le_critere_qui_tranche_lecture_b13.svg` : Édition de lecture claire et imprimable avec textes, traits et symboles explicites hors CSS embarqué. Les positions, données, relations et encodages sémantiques d’origine restent intacts.
+- `corrige_trois_principes_de_freinage.svg` → `corrige_trois_principes_de_freinage_lecture_b13.svg` : Édition de lecture claire et imprimable avec textes, traits et symboles explicites hors CSS embarqué. Les positions, données, relations et encodages sémantiques d’origine restent intacts.

@@ -75,3 +75,12 @@ Versions dérivées CC0 1.0, Sentinelle du Continuum ; auteurs et documents d’
 Originals et attribution conservés ; versions dérivées des documents pédagogiques du dépôt, mêmes données, titres et descriptions.
 - `doc_co2_fabrication_et_par_km.svg` → `doc_co2_fabrication_et_par_km_b12.svg` : Distinguer les deux unités de CO₂ sans mélanger fabrication et usage. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
 - `doc_phrases_du_maire.svg` → `doc_phrases_du_maire_b12.svg` : Identifier les verbatims du maire comme données à traduire, pas comme seuils déjà fixés. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
+
+
+## Boucle 13 — documents pédagogiques vectoriels
+
+Originaux inchangés, mêmes données et attributions. Les variantes de lecture sont intégrées à la ressource et la source d’origine demeure consultable.
+
+- `doc_co2_flotte_acier_recycle.svg` → `doc_co2_flotte_acier_recycle_lecture_b13.svg` : Fiches agrandies, texte 23 % plus grand et espacement vertical 26 % plus ample ; séparateurs neutres, contrastes et impression sans suggérer de réponse.
+- `doc_fiche_flotte_aluminium.svg` → `doc_fiche_flotte_aluminium_lecture_b13.svg` : Fiches agrandies, texte 23 % plus grand et espacement vertical 26 % plus ample ; séparateurs neutres, contrastes et impression sans suggérer de réponse.
+- `doc_fiche_flotte_composite.svg` → `doc_fiche_flotte_composite_lecture_b13.svg` : Fiches agrandies, texte 23 % plus grand et espacement vertical 26 % plus ample ; séparateurs neutres, contrastes et impression sans suggérer de réponse.

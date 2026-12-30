@@ -381,7 +381,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p><details id="b12-preuve" hidden style="margin:10px 0;padding:12px;border:1px solid var(--border,#789);border-radius:10px"><summary>🔎 Préparer ma preuve (facultatif, sans note)</summary><label for="b12-note"><span id="b12-prompt"></span></label><textarea id="b12-note" maxlength="240" rows="2" style="width:100%;margin-top:7px" placeholder="Mon repère / ma preuve…"></textarea><small>Ce brouillon ne change ni la note ni la réponse.</small></details><details id="b12-transfert" hidden style="margin:10px 0;padding:12px;border:1px solid var(--border,#789);border-radius:10px"><summary>🔁 Nouvelle situation (après validation)</summary><p>Un journal montre le compte « Club » à 12 h. Deux personnes avaient accès. Est-ce une preuve d’identité ?</p><details><summary>Comparer après avoir répondu mentalement</summary><p>Non. Le journal attribue une action au compte, pas avec certitude à une personne.</p></details></details>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><p id="b13-docorigine" hidden><a id="b13-lienorigine" target="_blank" rel="noopener">Ouvrir le document d’origine</a></p></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -455,7 +455,7 @@ const QUESTIONS = [
  ret:"Être responsable suppose qu'on puisse établir qui a agi."},
 {c:"5e_C1.5",n:"Le départ d'un membre",q:"Un élève quitte le club en cours d'année. Que se passe-t-il pour son accès ?",
  o:["il garde l'accès tant que personne ne change le mot de passe","son accès s'interrompt dès qu'il n'est plus inscrit au club","le réseau social le retire automatiquement du compte","il perd l'accès s'il n'utilise pas le compte pendant un mois"],r:0,
- expl:"Un mot de passe ne s'oublie pas quand on quitte un club. Rien ne se retire tout seul.",
+ expl:"Un mot de passe ne s'oublie pas quand on quitte un club. Rien ne se retire tout seul. Dans un club fictif, vérifie aussi quels droits restent actifs : retirer un nom de la liste des membres ne prouve pas que le compte a perdu ses autorisations.",
  ex:"Un compte par membre, avec des rôles, se retire en un geste — un mot de passe commun, non.",
  err:"Croire qu'un accès disparaît avec l'appartenance au groupe.",
  d:["","l'inscription au club et l'accès au compte sont deux choses sans lien technique.","aucun réseau social ne connaît la composition du club de robotique.","l'inactivité ne retire aucun droit : le mot de passe fonctionne toujours."],
@@ -651,7 +651,7 @@ const QUESTIONS = [
  ret:"Ne pas accuser sans preuve : privilégier des comptes individuels et des traces."},
 {c:"5e_C1.6",n:"Ce qui reste après suppression",q:"Le club supprime la publication. Qu'est-ce qui peut subsister ?",
  o:["seulement une trace chez l'hébergeur, invisible du public","rien : la suppression retire le contenu partout où il était","les copies déjà faites par d'autres, que personne ne contrôle","rien, à condition de supprimer dans les vingt-quatre heures"],r:2,
- expl:"Supprimer agit sur son propre espace. Les captures, les partages et les copies faites entre-temps échappent à celui qui publie.",
+ expl:"Supprimer agit sur son propre espace. Les captures, les partages et les copies faites entre-temps échappent à celui qui publie. Dans un cas réel, signale un partage problématique à un adulte de confiance et utilise le dispositif de signalement adapté, sans repartager le contenu pour le montrer.",
  ex:"C'est pourquoi la question se pose AVANT de publier, et pas après.",
  err:"Compter sur la suppression comme sur un retour en arrière.",
  d:["les copies publiques faites par d'autres sont bien visibles.","aucune suppression n'atteint les copies faites par d'autres.","","aucun délai ne garantit qu'aucune copie n'a été faite."],
@@ -934,7 +934,9 @@ function rendreQuestion(){
   const b12tr=$("b12-transfert");
   if(b12tr){const v=b12active&&!!etat.validees[i];b12tr.hidden=!v;if(!v){b12tr.open=false;const d=b12tr.querySelector("details");if(d)d.open=false;}}
 
-  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
+  const b13Orig=$("b13-docorigine"),b13Lien=$("b13-lienorigine");const b13Src=Q.img&&Q.img.src;const b13Map={"Images/doc_fiche_image_colibri.svg": "Images/doc_fiche_image_colibri_lecture_b13.svg", "Images/doc_proprietes_photo.svg": "Images/doc_proprietes_photo_lecture_b13.svg", "Images/doc_publication_mael.svg": "Images/doc_publication_mael_lecture_b13.svg"};b13Orig.hidden=!(b13Src&&b13Map[b13Src]);if(!b13Orig.hidden)b13Lien.href=b13Src;else b13Lien.removeAttribute("href");
+  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src;
+    const b13Doc={"Images/doc_fiche_image_colibri.svg": "Images/doc_fiche_image_colibri_lecture_b13.svg", "Images/doc_proprietes_photo.svg": "Images/doc_proprietes_photo_lecture_b13.svg", "Images/doc_publication_mael.svg": "Images/doc_publication_mael_lecture_b13.svg"}[Q.img.src];if(b13Doc) $("qImg").src=b13Doc; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
