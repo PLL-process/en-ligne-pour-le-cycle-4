@@ -394,7 +394,13 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure><div id="b12Lecture" hidden style="margin:.5rem 0 1rem;padding:.7rem;border:1px solid #7595a2;border-radius:12px">
+ <button type="button" class="btn ghost" id="b12Original" aria-pressed="false" style="min-height:44px">Voir le document d’origine</button>
+ <details id="b12Transcription" style="margin:.5rem 0"><summary style="cursor:pointer">Lire le document en texte</summary><div id="b12Texte"></div></details>
+ <label for="b12Preuve"><b>Mon repère de lecture (facultatif, non noté)</b> : Distingue la condition d’essai, l’attendu et l’observation ; note la ligne qui sert de preuve.</label>
+ <textarea id="b12Preuve" rows="2" style="width:100%;font:inherit;min-height:44px" maxlength="300" placeholder="Une ligne, une valeur, une unité ou un repère…" ></textarea><details id="b12Auto" style="margin:.6rem 0"><summary style="cursor:pointer">Auto-contrôle de méthode après mon choix</summary><p><strong>Relire un protocole</strong> : Un résultat observé seul ne dit pas s’il est conforme. Vérifie que tu as un attendu observable, écrit avant.</p><p><small>Ce rappel de méthode ne révèle aucune réponse et ne change pas ton score.</small></p></details>
+ <small>Ce brouillon reste pendant la navigation de cette session ; il n’influence ni ta réponse ni ta note.</small>
+</div>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -946,6 +952,30 @@ function montrerEcran(quel){
   $("ecranQuestion").classList.toggle("actif",quel==="q");
   $("ecranResultat").classList.toggle("actif",quel==="r");
 }
+/* Boucle 12 : ressources originales, lecture et preuve volontaire, sans modifier la banque. */
+const b12Docs={"Images/doc_protocole_console.svg": {"src": "Images/doc_protocole_console_lecture_b12.svg", "text": ["Le protocole de l'essai d'une console", "Extrait. La console porte une", "jardinière ; elle doit tenir 33 kg.", "La pièce", "3 consoles de 15 mm d'épaisseur,", "imprimées comme celles du toit.", "La charge", "Des sacs de sable de 5,5 kg, deux par", "palier : 11 kg, 22 kg, puis 33 kg.", "On laisse 33 kg posés 5 minutes.", "La mesure", "Une règle graduée, debout près du bout", "de la console : une lecture avant de", "charger, une à chaque palier, une fois", "les sacs retirés.", "Le critère, écrit avant l'essai", "…………………………………………", "kg : kilogramme · mm : millimètre."]}, "Images/doc_quatre_essais.svg": {"src": "Images/doc_quatre_essais_lecture_b12.svg", "text": ["Les quatre essais du support", "Le support du capteur, pour les", "jardinières d'un toit de New York.", "L'attendu est écrit avant l'essai.", "Secousses (10 s) : il bouge de", "Attendu", "moins de 1 cm", "Observé", "0,5 cm", "Pluie (30 s) : gouttes à l'intérieur", "Attendu", "0 goutte", "Observé", "0 goutte", "LED à 3 m, en plein soleil", "Attendu", "visible", "Observé", "visible", "Gel (−8 °C) : l'attache est", "Attendu", "intacte", "Observé", "fissurée", "s : seconde · cm : centimètre · m : mètre · °C :", "degré Celsius · LED : petite lampe qui s'allume (en", "anglais, light-emitting diode)."]}};
+const b12Notes=new Map();let b12Courante=null,b12Ancien=false,b12Cle=null;
+function b12AppliqueImage(){
+ const f=b12Courante;if(!f)return;
+ const img=$("qImg");img.src=b12Ancien?f.original:f.doc.src;
+ img.style.width=b12Ancien?"":"min(100%, 500px)";
+ $("b12Original").textContent=b12Ancien?"Revenir à la version lecture":"Voir le document d’origine";
+ $("b12Original").setAttribute("aria-pressed",String(b12Ancien));
+}
+function b12Montre(Q,i){
+ const doc=Q.img&&b12Docs[Q.img.src];
+ $("b12Lecture").hidden=!doc; $("b12Auto").hidden=!(doc&&etat.validees[i]);
+ if(!doc){b12Courante=null;b12Cle=null;$("qImg").style.width="";return;}
+ if(b12Cle!==i){b12Ancien=false;$("b12Transcription").open=false;}
+ b12Cle=i;b12Courante={doc,original:Q.img.src};
+ $("b12Preuve").value=b12Notes.get(i)||"";
+ const zone=$("b12Texte");zone.replaceChildren();
+ let ul=document.createElement("ul");doc.text.forEach(t=>{let li=document.createElement("li");li.textContent=t;ul.append(li)});zone.append(ul);
+ b12AppliqueImage();
+}
+$("b12Original").addEventListener("click",()=>{if(!b12Courante)return;b12Ancien=!b12Ancien;b12AppliqueImage();});
+$("b12Preuve").addEventListener("input",()=>{if(b12Cle!==null)b12Notes.set(b12Cle,$("b12Preuve").value);});
+$("qImg").addEventListener("error",()=>{if(b12Courante&&!b12Ancien){b12Ancien=true;b12AppliqueImage();}});
 function rendreQuestion(){
   const i=etat.courante, Q=QUESTIONS[i];
   $("qComp").textContent=COMP_LABELS[Q.c]+"  ·  notion : "+Q.n;
@@ -957,6 +987,7 @@ function rendreQuestion(){
   $("qTexte").textContent=Q.q;
   if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
+  b12Montre(Q,i);
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
   const lettres=["A","B","C","D"];

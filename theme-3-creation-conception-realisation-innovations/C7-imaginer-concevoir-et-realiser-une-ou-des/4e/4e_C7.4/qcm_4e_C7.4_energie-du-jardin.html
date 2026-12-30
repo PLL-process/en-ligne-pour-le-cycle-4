@@ -408,8 +408,9 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><button id="b11Original" type="button" aria-pressed="false" data-b11-src="Images/doc_conso_jardin_lecture_b11.svg" data-b11-original="Images/doc_conso_jardin.svg" hidden>Voir le document d’origine</button></figure>
-  <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><button id="b11Original" type="button" aria-pressed="false" data-b11-src="Images/doc_conso_jardin_lecture_b11.svg" data-b11-original="Images/doc_conso_jardin.svg" hidden>Voir le document d’origine</button><button id="b12Original" type="button" aria-pressed="false" hidden style="min-height:44px;padding:8px 12px">Voir le document d’origine</button></figure>
+  <details id="b12Methode" hidden style="margin:12px 0;padding:12px;border:1px solid #7d98b2;border-radius:12px"><summary style="cursor:pointer;min-height:44px">🧭 Construire ma justification (facultatif)</summary><p id="b12Guide"></p><label for="b12Trace">Mon repère de démarche (non noté)</label><textarea id="b12Trace" rows="2" maxlength="400" style="display:block;width:100%;margin:6px 0"></textarea><p id="b12Critere" style="font-size:.9em"></p><small>Brouillon conservé pendant cette session, sans envoyer de données.</small></details>
+<div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
     <button class="btn ghost" id="btnPrec">← Précédente</button>
@@ -989,6 +990,34 @@ function b11RelirePreuve(Q,i,bloc){
   bloc.insertBefore(section,$("btnRetenter"));
 }
 
+
+/* B12 : une démarche de lecture avant réponse, aucune correction dévoilée. */
+const b12Repere={"n": "Comparer ou préférer", "guide": "Imagine deux sources qui rendent le même service ; note deux grandeurs à comparer et leurs unités éventuelles.", "critere": "Ne mélange pas énergie stockée et puissance disponible."};
+const b12Docs={"Images/doc_sources_jardin.svg": "Images/doc_sources_jardin_lecture_b12.svg"};
+let b12Texte="", b12Original=false, b12Question=-1;
+function b12Actualise(Q,i){
+ const panel=$("b12Methode"),champ=$("b12Trace");
+ const cible=Q.n===b12Repere.n;
+ panel.hidden=!cible;
+ if(cible){ $("b12Guide").textContent=b12Repere.guide; $("b12Critere").textContent=b12Repere.critere; champ.value=b12Texte; }
+ else panel.open=false;
+ const bouton=$("b12Original"),img=$("qImg");
+ if(!bouton)return;
+ const ancien=Q.img&&Q.img.src, version=ancien&&b12Docs[ancien];
+ bouton.hidden=!version;
+ if(b12Question!==i){b12Question=i;b12Original=false;}
+ if(!version){img.style.removeProperty("width");img.style.removeProperty("max-width");return;}
+ img.src=b12Original?ancien:version; img.style.width="min(100%, 560px)";img.style.maxWidth="100%";
+ bouton.textContent=b12Original?"Revenir au document lecture":"Voir le document d’origine";
+ bouton.setAttribute("aria-pressed",String(b12Original));
+ $("qImgCap").textContent=(b12Original?"Document d’origine — mêmes données":"Document lecture — mêmes données, agrandissable")+(ancien==="Images/doc_sources_hall.svg"?" · La valeur solaire est une référence documentaire Martinique ; ne pas l’attribuer à New York.":"");
+}
+$("b12Trace").addEventListener("input",e=>{b12Texte=e.target.value;});
+if($("b12Original")){
+ $("b12Original").addEventListener("click",()=>{b12Original=!b12Original;b12Actualise(QUESTIONS[etat.courante],etat.courante);});
+ $("qImg").addEventListener("error",()=>{const Q=QUESTIONS[etat.courante],src=Q.img&&Q.img.src;if(src&&b12Docs[src]&&!b12Original&&$("qImg").getAttribute("src")===b12Docs[src]){b12Original=true;b12Actualise(Q,etat.courante);}});
+}
+
 function rendreQuestion(){
   const i=etat.courante, Q=QUESTIONS[i];
   $("qComp").textContent=COMP_LABELS[Q.c]+"  ·  notion : "+Q.n;
@@ -1004,6 +1033,7 @@ function rendreQuestion(){
   if(Q.img){ $("qFigure").hidden=false; if(Q.img.src!==b11Info.source) $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   b11Document(Q,i);
+  b12Actualise(Q,i);
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
   const lettres=["A","B","C","D"];

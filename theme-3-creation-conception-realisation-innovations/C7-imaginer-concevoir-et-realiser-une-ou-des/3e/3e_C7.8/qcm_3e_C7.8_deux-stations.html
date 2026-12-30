@@ -393,8 +393,9 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><button id="b11Original" type="button" aria-pressed="false" data-b11-src="Images/doc_essais_station_lecture_b11.svg" data-b11-original="Images/doc_essais_station.svg" hidden>Voir le document d’origine</button></figure>
-  <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><button id="b11Original" type="button" aria-pressed="false" data-b11-src="Images/doc_essais_station_lecture_b11.svg" data-b11-original="Images/doc_essais_station.svg" hidden>Voir le document d’origine</button><button id="b12Original" type="button" aria-pressed="false" hidden style="min-height:44px;padding:8px 12px">Voir le document d’origine</button></figure>
+  <details id="b12Methode" hidden style="margin:12px 0;padding:12px;border:1px solid #7d98b2;border-radius:12px"><summary style="cursor:pointer;min-height:44px">🧭 Construire ma justification (facultatif)</summary><p id="b12Guide"></p><label for="b12Trace">Mon repère de démarche (non noté)</label><textarea id="b12Trace" rows="2" maxlength="400" style="display:block;width:100%;margin:6px 0"></textarea><p id="b12Critere" style="font-size:.9em"></p><small>Brouillon conservé pendant cette session, sans envoyer de données.</small></details>
+<div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
     <button class="btn ghost" id="btnPrec">← Précédente</button>
@@ -500,7 +501,7 @@ const QUESTIONS = [
  img:{src:"Images/doc_message_station.svg",alt:"Les 8 champs qu'un message d'une station d'alerte pourrait porter, chacun avec une valeur d'exemple et ce qu'il dit. id, exemple robert : l'identifiant de la station qui parle. v, exemple 124 : la vitesse du vent mesurée. u, exemple km/h : l'unité de cette vitesse. t, exemple 14:07 : l'heure de la mesure. niv, exemple 2 : le niveau d'alerte que CETTE station a calculé. seq, exemple 417 : le numéro d'ordre du message. hist, exemple …2 000 valeurs… : les 2 000 mesures des dernières 24 heures. cle, exemple Cle-Wifi-Mairie : la clé du réseau, « pour que l'autre se connecte »."},
  o:["utile seulement en cas de désaccord","indispensable pour justifier la décision d'alerte","inutile : la décision se prend sur l'instant","obligatoire dans tout système d'alerte"],r:2,
  expl:"Une alerte doit partir vite et léger. L'historique a sa place — dans un enregistrement envoyé une fois par jour, pas collé à chaque message.",
- ex:"Un message d'alerte de 64 caractères passe là où un message de 40 000 n'arrive jamais.",
+ ex:"Dans le cas simulé, le message de 64 caractères passe tandis que le message de 40 000 échoue. Ce constat dépend de la liaison et de ses conditions d’essai.",
  err:"Confondre la donnée qui décide et la donnée qui documente. Elles ne voyagent pas au même rythme.",
  d:["Même en cas de désaccord, on regarde la mesure du moment, pas mille anciennes.","La décision se justifie par les messages échangés, qu'on conserve de part et d'autre.","","Aucun système d'alerte réel ne transporte son historique dans chaque alerte."],
  ret:"La donnée qui décide et la donnée qui documente ne voyagent pas au même rythme."},
@@ -967,6 +968,34 @@ function b11RelirePreuve(Q,i,bloc){
   bloc.insertBefore(section,$("btnRetenter"));
 }
 
+
+/* B12 : une démarche de lecture avant réponse, aucune correction dévoilée. */
+const b12Repere={"n": "Deux objets, personne pour arbitrer", "guide": "Observe un message fictif de deux machines : note ce que le récepteur doit pouvoir interpréter sans intervention humaine.", "critere": "La transmission seule ne prouve pas une interprétation correcte."};
+const b12Docs={"Images/doc_message_station.svg": "Images/doc_message_station_lecture_b12.svg"};
+let b12Texte="", b12Original=false, b12Question=-1;
+function b12Actualise(Q,i){
+ const panel=$("b12Methode"),champ=$("b12Trace");
+ const cible=Q.n===b12Repere.n;
+ panel.hidden=!cible;
+ if(cible){ $("b12Guide").textContent=b12Repere.guide; $("b12Critere").textContent=b12Repere.critere; champ.value=b12Texte; }
+ else panel.open=false;
+ const bouton=$("b12Original"),img=$("qImg");
+ if(!bouton)return;
+ const ancien=Q.img&&Q.img.src, version=ancien&&b12Docs[ancien];
+ bouton.hidden=!version;
+ if(b12Question!==i){b12Question=i;b12Original=false;}
+ if(!version){img.style.removeProperty("width");img.style.removeProperty("max-width");return;}
+ img.src=b12Original?ancien:version; img.style.width="min(100%, 560px)";img.style.maxWidth="100%";
+ bouton.textContent=b12Original?"Revenir au document lecture":"Voir le document d’origine";
+ bouton.setAttribute("aria-pressed",String(b12Original));
+ $("qImgCap").textContent=(b12Original?"Document d’origine — mêmes données":"Document lecture — mêmes données, agrandissable")+(ancien==="Images/doc_sources_hall.svg"?" · La valeur solaire est une référence documentaire Martinique ; ne pas l’attribuer à New York.":"");
+}
+$("b12Trace").addEventListener("input",e=>{b12Texte=e.target.value;});
+if($("b12Original")){
+ $("b12Original").addEventListener("click",()=>{b12Original=!b12Original;b12Actualise(QUESTIONS[etat.courante],etat.courante);});
+ $("qImg").addEventListener("error",()=>{const Q=QUESTIONS[etat.courante],src=Q.img&&Q.img.src;if(src&&b12Docs[src]&&!b12Original&&$("qImg").getAttribute("src")===b12Docs[src]){b12Original=true;b12Actualise(Q,etat.courante);}});
+}
+
 function rendreQuestion(){
   const i=etat.courante, Q=QUESTIONS[i];
   $("qComp").textContent=COMP_LABELS[Q.c]+"  ·  notion : "+Q.n;
@@ -979,6 +1008,7 @@ function rendreQuestion(){
   if(Q.img){ $("qFigure").hidden=false; if(Q.img.src!==b11Info.source) $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   b11Document(Q,i);
+  b12Actualise(Q,i);
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
   const lettres=["A","B","C","D"];

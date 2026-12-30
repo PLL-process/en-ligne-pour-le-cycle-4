@@ -398,7 +398,13 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure><div id="b12Lecture" hidden style="margin:.5rem 0 1rem;padding:.7rem;border:1px solid #7595a2;border-radius:12px">
+ <button type="button" class="btn ghost" id="b12Original" aria-pressed="false" style="min-height:44px">Voir le document d’origine</button>
+ <details id="b12Transcription" style="margin:.5rem 0"><summary style="cursor:pointer">Lire le document en texte</summary><div id="b12Texte"></div></details>
+ <label for="b12Preuve"><b>Mon repère de lecture (facultatif, non noté)</b> : Relève la condition d’entrée observée et le résultat attendu sur une même ligne.</label>
+ <textarea id="b12Preuve" rows="2" style="width:100%;font:inherit;min-height:44px" maxlength="300" placeholder="Une ligne, une valeur, une unité ou un repère…" ></textarea>
+ <small>Ce brouillon reste pendant la navigation de cette session ; il n’influence ni ta réponse ni ta note.</small>
+</div>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -979,6 +985,30 @@ function montrerEcran(quel){
   $("ecranQuestion").classList.toggle("actif",quel==="q");
   $("ecranResultat").classList.toggle("actif",quel==="r");
 }
+/* Boucle 12 : ressources originales, lecture et preuve volontaire, sans modifier la banque. */
+const b12Docs={"Images/doc_regle_essais_arrosage.svg": {"src": "Images/doc_regle_essais_arrosage_lecture_b12.svg", "text": ["La règle et ses six essais", "La règle d'arrosage du jardin, avec sa", "plage horaire, et le tableau d'essais", "écrit avant de lancer le programme.", "La règle", "SEUIL = 40", "lire humidité → H", "lire heure → heure", "SI H < SEUIL", "ET heure >= 6", "ET heure <= 10 ALORS", "allumer pompe", "SINON", "éteindre pompe", "FIN SI", "Essai", "H", "heure", "1", "25", "8 h", "2", "55", "8 h", "3", "25", "23 h", "4", "39", "7 h", "5", "40", "7 h", "6", "250", "8 h", "Ce que vise chaque essai", "1 : Sol sec, le matin.", "2 : Sol humide, le matin.", "3 : Sol sec, mais la NUIT.", "4 : Frontière — juste sous le seuil.", "5 : Frontière — sur le seuil pile.", "6 : Hors plage — valeur injectée.", "H : l'humidité du sol, en % (pour cent) · h : heure ·", "Le document ne dit pas ce que fait la pompe :", "c'est la question."]}};
+const b12Notes=new Map();let b12Courante=null,b12Ancien=false,b12Cle=null;
+function b12AppliqueImage(){
+ const f=b12Courante;if(!f)return;
+ const img=$("qImg");img.src=b12Ancien?f.original:f.doc.src;
+ img.style.width=b12Ancien?"":"min(100%, 500px)";
+ $("b12Original").textContent=b12Ancien?"Revenir à la version lecture":"Voir le document d’origine";
+ $("b12Original").setAttribute("aria-pressed",String(b12Ancien));
+}
+function b12Montre(Q,i){
+ const doc=Q.img&&b12Docs[Q.img.src];
+ $("b12Lecture").hidden=!doc;
+ if(!doc){b12Courante=null;b12Cle=null;$("qImg").style.width="";return;}
+ if(b12Cle!==i){b12Ancien=false;$("b12Transcription").open=false;}
+ b12Cle=i;b12Courante={doc,original:Q.img.src};
+ $("b12Preuve").value=b12Notes.get(i)||"";
+ const zone=$("b12Texte");zone.replaceChildren();
+ let ul=document.createElement("ul");doc.text.forEach(t=>{let li=document.createElement("li");li.textContent=t;ul.append(li)});zone.append(ul);
+ b12AppliqueImage();
+}
+$("b12Original").addEventListener("click",()=>{if(!b12Courante)return;b12Ancien=!b12Ancien;b12AppliqueImage();});
+$("b12Preuve").addEventListener("input",()=>{if(b12Cle!==null)b12Notes.set(b12Cle,$("b12Preuve").value);});
+$("qImg").addEventListener("error",()=>{if(b12Courante&&!b12Ancien){b12Ancien=true;b12AppliqueImage();}});
 function rendreQuestion(){
   const i=etat.courante, Q=QUESTIONS[i];
   $("qComp").textContent=COMP_LABELS[Q.c]+"  ·  notion : "+Q.n;
@@ -993,6 +1023,7 @@ function rendreQuestion(){
   if(window.CodeColore) $("qTexte").querySelectorAll("div.py,pre.py").forEach(e=>{ window.CodeColore.colorer(e,"python"); window.CodeColore.legende(e,"python"); });
   if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); $("qImg").alt=""; }
+  b12Montre(Q,i);
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
   const lettres=["A","B","C","D"];
