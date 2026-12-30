@@ -481,7 +481,7 @@ const QUESTIONS = [
  d:["Ce serait le comportement de ifs INDÉPENDANTS, pas de elif.","Le programme continue après la structure (message, commandes).","Une structure if / elif s'exécute une seule fois, de haut en bas : elle ne revient pas au début.",""],
  ret:"if/elif = un seul chemin : le premier test vrai gagne, les autres sont ignorés."},
 {c:"C6.1",n:"Ordre des tests",q:"Dans l'algorigramme de la version 2, pourquoi teste-t-on vent > 118 AVANT vent > 90 et vent > 60 ?",
- img:{src:"Images/algorigramme_alerte_graduee.svg",alt:"Algorigramme de la version 2 testant les seuils du plus fort au plus faible : plus de 118, puis plus de 90, puis plus de 60"},
+ img:{src:"Images/algorigramme_alerte_graduee_papier_b12.svg",alt:"Algorigramme de la version 2 testant les seuils du plus fort au plus faible : plus de 118, puis plus de 90, puis plus de 60"},
  o:["pour que le programme aille plus vite","parce que Python lit les tests de bas en haut","sinon un ouragan serait classé orange","l'ordre des tests n'a aucune importance"],r:2,
  expl:"130 dépasse TOUS les seuils. Si on testait > 60 en premier, la branche orange capterait l'ouragan et les autres tests seraient ignorés. On teste donc du plus fort au plus faible.",
  ex:"L'algorigramme montre cet ordre : ouragan → rouge → orange.",
@@ -568,7 +568,7 @@ const QUESTIONS = [
  d:["La position change le comportement : relis à quel bloc appartient une ligne collée au bord.","Python ne devine pas : selon l'endroit, il exécute autre chose ou signale une erreur.","","La vitesse n'a rien à voir : relis à quel bloc appartient la ligne."],
  ret:"En Python, l'indentation fait partie du langage : elle délimite les blocs. Désindenter change le comportement, ou casse la structure, selon l'endroit."},
 {c:"C6.3",n:"Lire l'algorigramme",q:"D'après l'algorigramme de l'alerte graduée, en vigilance ROUGE, quels actionneurs sont actifs ?",
- img:{src:"Images/algorigramme_alerte_graduee.svg",alt:"Algorigramme de la version 2. Si vent plus de 118 : violette, sirène active, gyrophare actif. Sinon, si vent plus de 90 : rouge, sirène active, gyrophare arrêté. Sinon, si vent plus de 60 : orange, gyrophare actif, sirène arrêtée. Sinon : verte, aucun actionneur."},
+ img:{src:"Images/algorigramme_alerte_graduee_papier_b12.svg",alt:"Algorigramme de la version 2. Si vent plus de 118 : violette, sirène active, gyrophare actif. Sinon, si vent plus de 90 : rouge, sirène active, gyrophare arrêté. Sinon, si vent plus de 60 : orange, gyrophare actif, sirène arrêtée. Sinon : verte, aucun actionneur."},
  o:["le gyrophare seul s'allume","la sirène seule, gyrophare éteint","les deux ensemble, comme prévu","aucun des deux ne se déclenche"],r:1,
  expl:"L'algorigramme est la SPÉCIFICATION : violette = les deux, rouge = sirène seule, orange = gyrophare seul. Le code doit s'y conformer — pas l'inverse.",
  ex:"C'est pour cela que l'activité 4 interdit gyrophare_actif = True dans la branche rouge.",
@@ -600,14 +600,14 @@ const QUESTIONS = [
  ret:"Un échec de test aux frontières oriente vers l'opérateur de comparaison."},
 {c:"C6.3",n:"Non-régression",q:"Ta v2 (gyrophare) passe ses nouveaux tests. Pourquoi rejouer AUSSI les anciens tests de la sirène ?",
  o:["pour vérifier la non-régression","pour vérifier que le gyrophare clignote","parce que les anciens tests ont pu changer","c'est totalement inutile de les rejouer"],r:0,
- expl:"Tester la non-régression = re-vérifier l'existant après chaque modification. En ajoutant le gyrophare, une erreur d'indentation aurait pu déplacer une ligne de la sirène. Attention : certains anciens attendus changent VOLONTAIREMENT (à 55 km/h, la version 1 d'origine envoyait orange, la version 2 envoie verte) ; d'autres doivent rester (à 118 km/h, rouge et sirène active). On rejoue les anciens essais avec le nouveau cahier des charges.",
+ expl:"Tester la non-régression = re-vérifier l'existant après chaque modification. En ajoutant le gyrophare, une erreur d'indentation aurait pu déplacer une ligne de la sirène. Attention : certains anciens attendus changent VOLONTAIREMENT (à 55 km/h, la version 1 d'origine envoyait orange, la version 2 envoie verte) ; d'autres doivent rester (à 118 km/h, rouge et sirène active). On rejoue les anciens essais avec le nouveau cahier des charges. Trace de recette : pour chaque ancien cas, noter la règle qui doit rester ou changer, puis le résultat de la version modifiée. Une modification attendue ne doit pas être jugée avec une ancienne exigence.",
  ex:"Les pros rejouent TOUTE leur batterie de tests à chaque version — souvent automatiquement.",
  err:"Ne tester que la nouveauté : les régressions sont les bugs les plus fréquents en entreprise.",
  d:["","Les nouveaux tests vérifient déjà le gyrophare : les anciens vérifient que la sirène marche encore.","Les anciens tests n'ont pas changé : c'est le programme qui a changé, et il a pu casser la sirène.","C'est au contraire la moitié de la validation."],
  ret:"Après toute modification : tester le NOUVEAU et re-tester l'ANCIEN (non-régression)."},
 {c:"C6.3",n:"Un seul échec",q:"Sur tes 5 jeux d'essai, 4 passent et 1 échoue. Verdict sur la version ?",
  o:["acceptée : quatre sur cinq, c'est bien","refusée : un seul échec suffit","acceptée, si l'on cache le test raté","on supprime du plan le test qui échoue"],r:1,
- expl:"Un test n'est pas un contrôle noté : un échec = un comportement faux qui frappera en situation réelle — précisément à 118 km/h, au pire moment. Et cinq succès sur cinq ne prouvent pas tout : ils montrent que ces cinq cas respectent le cahier des charges. C'est pour cela qu'on choisit les cas aux frontières.",
+ expl:"Un seul échec suffit à refuser la conformité à ce jeu de tests ; il ne permet pas de prédire une panne réelle certaine. Conserve le cas en échec, corrige puis rejoue les essais.",
  ex:"Une confusion entre > et >= peut rester invisible loin du seuil. À 118 km/h exactement, le scénario de la maquette révèle l’erreur.",
  err:"Raisonner en pourcentage : 80 % de tests OK = 100 % de programme refusé.",
  d:["Les 4/5 ne consolent pas les habitants mal alertés.","","Cacher un échec, c'est mentir au système ET aux gens.","Supprimer le test ne supprime pas le bug !"],
@@ -1637,5 +1637,12 @@ if(id==='btnValider'||id==='btnVoirCorr'||id==='btnIndice2') requestAnimationFra
 if(id==='btnRetenter') requestAnimationFrame(function(){const o=d.getElementById('qOptions');if(focus&&o&&o.querySelector('button:not([disabled])'))vers(d.getElementById('qTexte'));});
 },true);
 })();</script>
-</body>
+<!-- Boucle 12 : lecture agrandie et accès à la planche d’origine, au point de question. -->
+<script>
+(()=>{const originals={"algorigramme_alerte_graduee_papier_b12.svg": "algorigramme_alerte_graduee.svg"};const d=document.createElement('dialog');d.className='b12-dialog';d.setAttribute('aria-label','Agrandir le document');d.style.cssText='max-width:94vw;width:min(900px,94vw);max-height:92vh;padding:14px;border:1px solid #6c8fb2;border-radius:12px;background:#f8fafc;color:#17233b';d.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px"><button type="button" class="b12-switch">Voir l’origine</button><button type="button" class="b12-zoom" aria-pressed="false">Zoom ×1,5</button><button type="button" class="b12-close">Fermer</button></div><div style="overflow:auto;max-height:75vh;background:white"><img alt="" style="width:100%;height:auto;max-width:none;display:block"></div>';document.body.appendChild(d);const img=d.querySelector('img'),sw=d.querySelector('.b12-switch'),z=d.querySelector('.b12-zoom');let version='',origin='',retour=null;sw.onclick=()=>{img.src=img.getAttribute('src')===version?origin:version;sw.textContent=img.getAttribute('src')===version?'Voir l’origine':'Voir la version lecture';};z.onclick=()=>{let on=z.getAttribute('aria-pressed')!=='true';z.setAttribute('aria-pressed',String(on));img.style.width=on?'150%':'100%';};d.querySelector('.b12-close').onclick=()=>d.close();d.addEventListener('close',()=>{if(retour&&retour.isConnected)retour.focus();});const raf=()=>{document.querySelectorAll('img[src],object[data]').forEach(e=>{
+if(d.contains(e))return;let a=e.getAttribute(e.tagName==='IMG'?'src':'data')||'', n=a.split('/').pop();let link=e.nextElementSibling;
+if(!Object.prototype.hasOwnProperty.call(originals,n)){if(link&&link.classList.contains('b12-original'))link.remove();return;}
+if(!link||!link.classList.contains('b12-original')){link=document.createElement('button');link.type='button';link.className='b12-original';link.textContent='Agrandir / comparer à l’origine';link.style.cssText='display:block;font-size:.8rem;margin:.25rem auto;text-align:center;min-height:44px';e.after(link);}
+link.onclick=()=>{version=a;origin=a.replace(n,originals[n]);img.src=version;img.alt=e.getAttribute('alt')||e.getAttribute('aria-label')||'Document technique';sw.textContent='Voir l’origine';z.setAttribute('aria-pressed','false');img.style.width='100%';retour=link;if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');};});};raf();new MutationObserver(raf).observe(document.body,{subtree:true,attributes:true,attributeFilter:['src','data']});})();
+</script></body>
 </html>

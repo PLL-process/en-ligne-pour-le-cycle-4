@@ -513,7 +513,7 @@ const QUESTIONS = [
  ret:"Pour ce convertisseur 10 bits : 0 à 1023, soit 1024 valeurs."},
 /* ═══ PRG ═══ */
 {c:"PRG",n:"Le mot qui teste",q:"Dans ce programme, que fait la ligne <code>if (lumiere &lt; seuil)</code> ?",
- img:{src:"Images/doc_programme_eclairage.svg",alt:"Le programme de l'éclairage automatique, ligne par ligne : int seuil = 400; / const int LED = 13; / void setup() { / pinMode(LED, OUTPUT); / } / void loop() { / int lumiere = analogRead(A0); / if (lumiere < seuil) { / digitalWrite(LED, HIGH); / } else { / digitalWrite(LED, LOW); / } / }. Le document ne dit pas ce que fait chaque instruction."},
+ img:{src:"Images/doc_programme_eclairage_papier_b12.svg",alt:"Le programme de l'éclairage automatique, ligne par ligne : int seuil = 400; / const int LED = 13; / void setup() { / pinMode(LED, OUTPUT); / } / void loop() { / int lumiere = analogRead(A0); / if (lumiere < seuil) { / digitalWrite(LED, HIGH); / } else { / digitalWrite(LED, LOW); / } / }. Le document ne dit pas ce que fait chaque instruction."},
  o:["elle répète une action","elle vérifie une condition","elle mesure la luminosité","elle allume toutes les broches"],r:1,
  expl:"<code>if</code> pose une question à laquelle on ne peut répondre que par vrai ou faux, et n'exécute la suite que si la réponse est vraie.",
  ex:"<code>if (lumiere &lt; seuil)</code> : est-ce que la mesure est sous le seuil ?",
@@ -521,7 +521,7 @@ const QUESTIONS = [
  d:["Ce qui recommence, c'est <code>loop()</code> : relis la ligne du <code>if</code>, elle pose une question.","","La mesure est faite la ligne d'avant, par <code>analogRead(A0)</code> : le <code>if</code> compare une valeur déjà lue.","Ce sont les lignes <code>digitalWrite</code> qui commandent la LED : relis le <code>if</code>, il n'allume rien."],
  ret:"<code>if</code> pose une question, il n'agit pas."},
 {c:"PRG",n:"L'autre chemin",q:"Dans ce programme, à quoi sert <code>else</code> ?",
- img:{src:"Images/doc_programme_eclairage.svg",alt:"Le programme de l'éclairage automatique, ligne par ligne : int seuil = 400; / const int LED = 13; / void setup() { / pinMode(LED, OUTPUT); / } / void loop() { / int lumiere = analogRead(A0); / if (lumiere < seuil) { / digitalWrite(LED, HIGH); / } else { / digitalWrite(LED, LOW); / } / }. Le document ne dit pas ce que fait chaque instruction."},
+ img:{src:"Images/doc_programme_eclairage_papier_b12.svg",alt:"Le programme de l'éclairage automatique, ligne par ligne : int seuil = 400; / const int LED = 13; / void setup() { / pinMode(LED, OUTPUT); / } / void loop() { / int lumiere = analogRead(A0); / if (lumiere < seuil) { / digitalWrite(LED, HIGH); / } else { / digitalWrite(LED, LOW); / } / }. Le document ne dit pas ce que fait chaque instruction."},
  o:["à répéter le test une seconde fois de suite","à agir quand la condition est fausse","à arrêter le programme en cours","à corriger une erreur de frappe"],r:1,
  expl:"<code>else</code> couvre tous les cas que <code>if</code> a laissés de côté. Avec les deux, aucune situation ne reste sans réponse.",
  ex:"S'il fait sombre, on allume ; SINON, on éteint. Rien n'est oublié.",
@@ -529,7 +529,7 @@ const QUESTIONS = [
  d:["Relis le <code>else</code> : il ne refait aucun test, il prend le cas où le test était faux.","","Relis la fin du programme : rien ne l'arrête, <code>loop()</code> recommence.","Relis la ligne sous le <code>else</code> : elle éteint la LED, elle ne corrige aucune faute."],
  ret:"<code>if</code> … <code>else</code> : les deux chemins, et aucun cas oublié."},
 {c:"PRG",n:"Ce qui tourne en rond",q:"Dans ce programme, quelle partie s'exécute en continu ?",
- img:{src:"Images/doc_programme_eclairage.svg",alt:"Le programme de l'éclairage automatique, ligne par ligne : int seuil = 400; / const int LED = 13; / void setup() { / pinMode(LED, OUTPUT); / } / void loop() { / int lumiere = analogRead(A0); / if (lumiere < seuil) { / digitalWrite(LED, HIGH); / } else { / digitalWrite(LED, LOW); / } / }. Le document ne dit pas ce que fait chaque instruction."},
+ img:{src:"Images/doc_programme_eclairage_papier_b12.svg",alt:"Le programme de l'éclairage automatique, ligne par ligne : int seuil = 400; / const int LED = 13; / void setup() { / pinMode(LED, OUTPUT); / } / void loop() { / int lumiere = analogRead(A0); / if (lumiere < seuil) { / digitalWrite(LED, HIGH); / } else { / digitalWrite(LED, LOW); / } / }. Le document ne dit pas ce que fait chaque instruction."},
  o:["<code>loop()</code>","<code>setup()</code>","<code>stop()</code>","<code>function()</code>"],r:0,
  expl:"<code>loop</code> est repris indéfiniment, des milliers de fois par seconde. C'est ce qui permet au système de réagir sans qu'on lui demande rien.",
  ex:"Mesurer, comparer, décider — et recommencer, sans fin.",
@@ -537,7 +537,7 @@ const QUESTIONS = [
  d:["","Relis <code>setup()</code> : il ne contient qu'un réglage de départ, fait une fois à l'allumage.","Relis le programme : aucune partie ne s'appelle <code>stop()</code>.","Relis le programme : aucune partie ne s'appelle <code>function()</code>."],
  ret:"<code>setup</code> : une fois. <code>loop</code> : sans arrêt."},
 {c:"PRG",n:"Ce qui ne passe qu'une fois",q:"Dans ce programme, que contient <code>setup()</code> ?",
- img:{src:"Images/doc_programme_eclairage.svg",alt:"Le programme de l'éclairage automatique, ligne par ligne : int seuil = 400; / const int LED = 13; / void setup() { / pinMode(LED, OUTPUT); / } / void loop() { / int lumiere = analogRead(A0); / if (lumiere < seuil) { / digitalWrite(LED, HIGH); / } else { / digitalWrite(LED, LOW); / } / }. Le document ne dit pas ce que fait chaque instruction."},
+ img:{src:"Images/doc_programme_eclairage_papier_b12.svg",alt:"Le programme de l'éclairage automatique, ligne par ligne : int seuil = 400; / const int LED = 13; / void setup() { / pinMode(LED, OUTPUT); / } / void loop() { / int lumiere = analogRead(A0); / if (lumiere < seuil) { / digitalWrite(LED, HIGH); / } else { / digitalWrite(LED, LOW); / } / }. Le document ne dit pas ce que fait chaque instruction."},
  o:["la mesure de la LDR","ce qu'il faut préparer une seule fois","la décision d'allumer","le calcul du seuil à chaque tour de boucle"],r:1,
  expl:"<code>setup</code> sert aux réglages de départ : indiquer quelles broches sont des sorties, ouvrir la liaison série. Ce qui doit se répéter n'a rien à y faire.",
  ex:"<code>pinMode(LED, OUTPUT);</code> — on le dit une fois, la carte s'en souvient.",
@@ -567,7 +567,7 @@ const QUESTIONS = [
  nuance:"« Alors il n'y a pas de bonne valeur ? » — il n'y en a pas UNE, mais il y en a des mauvaises : toutes celles qu'on ne peut pas justifier. Un seuil se mesure, ou s'assume par écrit.",
  ret:"Tout chiffre d'un programme dit d'où il vient : un texte, une mesure, ou une décision assumée."},
 {c:"PRG",n:"Quand le réglage dérape",q:"Dans ce programme, on remplace 400 par 1000 : un seuil beaucoup trop haut. Que se passe-t-il ?",
- img:{src:"Images/doc_programme_eclairage.svg",alt:"Le programme de l'éclairage automatique, ligne par ligne : int seuil = 400; / const int LED = 13; / void setup() { / pinMode(LED, OUTPUT); / } / void loop() { / int lumiere = analogRead(A0); / if (lumiere < seuil) { / digitalWrite(LED, HIGH); / } else { / digitalWrite(LED, LOW); / } / }. Le document ne dit pas ce que fait chaque instruction."},
+ img:{src:"Images/doc_programme_eclairage_papier_b12.svg",alt:"Le programme de l'éclairage automatique, ligne par ligne : int seuil = 400; / const int LED = 13; / void setup() { / pinMode(LED, OUTPUT); / } / void loop() { / int lumiere = analogRead(A0); / if (lumiere < seuil) { / digitalWrite(LED, HIGH); / } else { / digitalWrite(LED, LOW); / } / }. Le document ne dit pas ce que fait chaque instruction."},
  o:["la lampe ne s'allume jamais","la lampe reste allumée même en plein jour","la carte chauffe","le programme s'arrête sur une erreur de seuil"],r:1,
  expl:"Un seuil très haut est franchi tout le temps : la mesure est presque toujours en dessous, donc la condition est presque toujours vraie.",
  ex:"Seuil à 1000 : même à midi, la mesure reste sous 1000. La lampe ne s'éteint plus.",
@@ -575,7 +575,7 @@ const QUESTIONS = [
  d:["Relis le <code>if</code> : avec 1000, la mesure est presque toujours plus petite. Une lampe qui ne s'allume jamais vient d'un seuil trop BAS.","","Relis le programme : changer un nombre ne change pas le courant de la LED, qui est minuscule.","Relis le programme : 1000 est un nombre comme un autre, il n'y a aucune erreur, il fait ce qu'on a écrit."],
  ret:"Seuil trop haut → toujours allumé. Trop bas → jamais allumé."},
 {c:"PRG",n:"L'ordre à la LED",q:"Dans ce programme, quelle instruction allume la LED ?",
- img:{src:"Images/doc_programme_eclairage.svg",alt:"Le programme de l'éclairage automatique, ligne par ligne : int seuil = 400; / const int LED = 13; / void setup() { / pinMode(LED, OUTPUT); / } / void loop() { / int lumiere = analogRead(A0); / if (lumiere < seuil) { / digitalWrite(LED, HIGH); / } else { / digitalWrite(LED, LOW); / } / }. Le document ne dit pas ce que fait chaque instruction."},
+ img:{src:"Images/doc_programme_eclairage_papier_b12.svg",alt:"Le programme de l'éclairage automatique, ligne par ligne : int seuil = 400; / const int LED = 13; / void setup() { / pinMode(LED, OUTPUT); / } / void loop() { / int lumiere = analogRead(A0); / if (lumiere < seuil) { / digitalWrite(LED, HIGH); / } else { / digitalWrite(LED, LOW); / } / }. Le document ne dit pas ce que fait chaque instruction."},
  o:["<code>analogRead(LED)</code>","<code>pinMode(LED, HIGH)</code>","<code>Serial.print(LED)</code>","<code>digitalWrite(LED, HIGH)</code>"],r:3,
  expl:"<code>digitalWrite</code> impose un état à une broche de sortie : HIGH pour allumer, LOW pour éteindre.",
  ex:"<code>digitalWrite(LED, HIGH);</code> dans la branche « il fait sombre ».",
@@ -1644,5 +1644,12 @@ if(id==='btnValider'||id==='btnVoirCorr'||id==='btnIndice2') requestAnimationFra
 if(id==='btnRetenter') requestAnimationFrame(function(){const o=d.getElementById('qOptions');if(focus&&o&&o.querySelector('button:not([disabled])'))vers(d.getElementById('qTexte'));});
 },true);
 })();</script>
-</body>
+<!-- Boucle 12 : lecture agrandie et accès à la planche d’origine, au point de question. -->
+<script>
+(()=>{const originals={"doc_programme_eclairage_papier_b12.svg": "doc_programme_eclairage.svg"};const d=document.createElement('dialog');d.className='b12-dialog';d.setAttribute('aria-label','Agrandir le document');d.style.cssText='max-width:94vw;width:min(900px,94vw);max-height:92vh;padding:14px;border:1px solid #6c8fb2;border-radius:12px;background:#f8fafc;color:#17233b';d.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px"><button type="button" class="b12-switch">Voir l’origine</button><button type="button" class="b12-zoom" aria-pressed="false">Zoom ×1,5</button><button type="button" class="b12-close">Fermer</button></div><div style="overflow:auto;max-height:75vh;background:white"><img alt="" style="width:100%;height:auto;max-width:none;display:block"></div>';document.body.appendChild(d);const img=d.querySelector('img'),sw=d.querySelector('.b12-switch'),z=d.querySelector('.b12-zoom');let version='',origin='',retour=null;sw.onclick=()=>{img.src=img.getAttribute('src')===version?origin:version;sw.textContent=img.getAttribute('src')===version?'Voir l’origine':'Voir la version lecture';};z.onclick=()=>{let on=z.getAttribute('aria-pressed')!=='true';z.setAttribute('aria-pressed',String(on));img.style.width=on?'150%':'100%';};d.querySelector('.b12-close').onclick=()=>d.close();d.addEventListener('close',()=>{if(retour&&retour.isConnected)retour.focus();});const raf=()=>{document.querySelectorAll('img[src],object[data]').forEach(e=>{
+if(d.contains(e))return;let a=e.getAttribute(e.tagName==='IMG'?'src':'data')||'', n=a.split('/').pop();let link=e.nextElementSibling;
+if(!Object.prototype.hasOwnProperty.call(originals,n)){if(link&&link.classList.contains('b12-original'))link.remove();return;}
+if(!link||!link.classList.contains('b12-original')){link=document.createElement('button');link.type='button';link.className='b12-original';link.textContent='Agrandir / comparer à l’origine';link.style.cssText='display:block;font-size:.8rem;margin:.25rem auto;text-align:center;min-height:44px';e.after(link);}
+link.onclick=()=>{version=a;origin=a.replace(n,originals[n]);img.src=version;img.alt=e.getAttribute('alt')||e.getAttribute('aria-label')||'Document technique';sw.textContent='Voir l’origine';z.setAttribute('aria-pressed','false');img.style.width='100%';retour=link;if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');};});};raf();new MutationObserver(raf).observe(document.body,{subtree:true,attributes:true,attributeFilter:['src','data']});})();
+</script></body>
 </html>

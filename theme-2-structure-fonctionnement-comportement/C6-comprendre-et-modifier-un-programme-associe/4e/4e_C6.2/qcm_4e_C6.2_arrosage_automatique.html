@@ -540,7 +540,7 @@ const QUESTIONS = [
  d:["Avec >, la pompe démarrerait quand la terre est DÉJÀ humide : on noierait la plante.","","Avec =, la pompe ne démarrerait qu'à la valeur exacte du seuil, soit presque jamais.","Avec ≠, la pompe tournerait tout le temps sauf à une seule valeur."],
  ret:"On arrose quand l'humidité est INFÉRIEURE au seuil."},
 {c:"C6.2",n:"Le comportement au-dessus du seuil",q:"Avec ce programme, le capteur mesure 45 %. Que fait le programme ?",
- img:{src:"Images/doc_programme_arrosage.svg",alt:"Le programme Python de l'arrosage, ligne par ligne : seuil = 30 / while True: / humidite = lire_capteur_pourcent(A0) / if humidite < seuil: / demarrer_pompe() / else: / arreter_pompe() / attendre(1). Le document ne dit pas ce que fait la pompe pour une mesure donnée."},
+ img:{src:"Images/doc_programme_arrosage_papier_b12.svg",alt:"Le programme Python de l'arrosage, ligne par ligne : seuil = 30 / while True: / humidite = lire_capteur_pourcent(A0) / if humidite < seuil: / demarrer_pompe() / else: / arreter_pompe() / attendre(1). Le document ne dit pas ce que fait la pompe pour une mesure donnée."},
  o:["active la pompe","coupe la pompe","redémarre la carte","efface la valeur du seuil"],r:1,
  expl:"C'est l'autre branche de la condition. Un programme complet dit ce qu'il fait dans les DEUX cas ; sans le SINON, la pompe resterait dans son dernier état.",
  ex:"Au banc de tests de l'activité 6, c'est précisément ce cas qu'on vérifie en deuxième.",
@@ -555,7 +555,7 @@ const QUESTIONS = [
  d:["Une boucle RÉPÈTE ; ici on ne répète pas, on choisit entre deux chemins.","","Une variable STOCKE une valeur ; elle ne décide de rien.","Un commentaire est ignoré par la machine : il s'adresse aux humains."],
  ret:"Instruction conditionnelle : la machine choisit selon que la condition est vraie ou fausse."},
 {c:"C6.2",n:"Ce qu'est un seuil",q:"Dans ce programme, « seuil » est…",
- img:{src:"Images/doc_programme_arrosage.svg",alt:"Le programme Python de l'arrosage, ligne par ligne : seuil = 30 / while True: / humidite = lire_capteur_pourcent(A0) / if humidite < seuil: / demarrer_pompe() / else: / arreter_pompe() / attendre(1). Le document ne dit pas ce que fait la pompe pour une mesure donnée."},
+ img:{src:"Images/doc_programme_arrosage_papier_b12.svg",alt:"Le programme Python de l'arrosage, ligne par ligne : seuil = 30 / while True: / humidite = lire_capteur_pourcent(A0) / if humidite < seuil: / demarrer_pompe() / else: / arreter_pompe() / attendre(1). Le document ne dit pas ce que fait la pompe pour une mesure donnée."},
  o:["l'actionneur qui déclenche la pompe","le capteur qui mesure l'humidité","une variable qu'on peut régler","une marque de pompe pour le jardinage"],r:2,
  expl:"C'est le bouton dans le code : une valeur qu'on change SANS réécrire le programme. Régler un paramètre, c'est adapter le comportement sans toucher à la logique.",
  ex:"À l'activité 6, tu règles ce seuil avec un curseur et tu observes ce que ça change — la logique, elle, ne bouge pas.",
@@ -577,7 +577,7 @@ const QUESTIONS = [
  d:["Un réglage ne modifie pas le programme : c'est précisément l'intérêt d'un paramètre.","Assécher est le risque du seuil trop BAS : on arrose trop tard.","L'écran affiche ce qu'on lui donne, quel que soit le seuil.",""],
  ret:"Seuil plus haut → davantage de valeurs peuvent déclencher ; le gaspillage réel se mesure."},
 {c:"C6.2",n:"Relire la mesure sans arrêt",q:"Dans ce programme, qu'est-ce qui fait relire la mesure régulièrement ?",
- img:{src:"Images/doc_programme_arrosage.svg",alt:"Le programme Python de l'arrosage, ligne par ligne : seuil = 30 / while True: / humidite = lire_capteur_pourcent(A0) / if humidite < seuil: / demarrer_pompe() / else: / arreter_pompe() / attendre(1). Le document ne dit pas ce que fait la pompe pour une mesure donnée."},
+ img:{src:"Images/doc_programme_arrosage_papier_b12.svg",alt:"Le programme Python de l'arrosage, ligne par ligne : seuil = 30 / while True: / humidite = lire_capteur_pourcent(A0) / if humidite < seuil: / demarrer_pompe() / else: / arreter_pompe() / attendre(1). Le document ne dit pas ce que fait la pompe pour une mesure donnée."},
  o:["une deuxième carte programmable","un fichier de mesures déjà prises","une boucle qui répète la lecture","un second capteur d'humidité"],r:2,
  expl:"Sans boucle, le programme mesurerait une fois, déciderait une fois, puis s'arrêterait. La boucle est ce qui rend un objet technique SURVEILLANT.",
  ex:"C'est ce qui distingue un système automatique d'un simple bouton.",
@@ -592,7 +592,7 @@ const QUESTIONS = [
  d:["Techniquement, le programme s'exécute très bien sans prédiction : c'est un choix pédagogique, pas une contrainte de la machine.","","Elle est demandée à tous, précisément parce qu'elle est le cœur de l'activité.","C'est bien la comparaison prédit/observé qui compte, pas la prédiction seule."],
  ret:"Prédire → exécuter → comparer. C'est l'écart qui enseigne, pas le résultat."},
 {c:"C6.2",n:"Le cas frontière",q:"Sur ce banc de tests, pourquoi le test T3 met-il l'humidité à 30 %, pile sur le seuil ?",
- img:{src:"Images/doc_banc_tests_arrosage.svg",alt:"Le banc de tests de l'arrosage : T1 — sol sec, humidité 10 %, seuil 30 %, attendu : POMPE EN MARCHE ; T2 — sol humide, humidité 80 %, seuil 30 %, attendu : pompe à l'arrêt ; T3 — FRONTIÈRE, humidité 30 %, seuil 30 %, attendu : pompe à l'arrêt. Le document ne dit pas ce que le programme a obtenu."},
+ img:{src:"Images/doc_banc_tests_arrosage_papier_b12.svg",alt:"Le banc de tests de l'arrosage : T1 — sol sec, humidité 10 %, seuil 30 %, attendu : POMPE EN MARCHE ; T2 — sol humide, humidité 80 %, seuil 30 %, attendu : pompe à l'arrêt ; T3 — FRONTIÈRE, humidité 30 %, seuil 30 %, attendu : pompe à l'arrêt. Le document ne dit pas ce que le programme a obtenu."},
  o:["Parce que la pompe consomme moins de courant à cette humidité-là","Parce que 30 est un nombre rond, plus rapide à saisir au clavier","Parce que le capteur d'humidité est plus précis autour de cette valeur","Parce que c'est là que « < » et « ≤ » cessent de donner le même résultat"],r:3,
  expl:"La valeur limite est le seul endroit où deux écritures presque identiques se séparent. Un programme peut réussir tous les autres tests et se tromper exactement là.",
  ex:"Même logique qu'une limite de vitesse : rouler à 50 exactement, est-ce dépasser ?",
@@ -600,9 +600,9 @@ const QUESTIONS = [
  d:["La pompe consomme selon qu'elle tourne ou non : relis la ligne T3, ce qui compte est l'humidité égale au seuil.","La commodité de saisie n'a rien à voir : relis la ligne T3, c'est la LIMITE qui est testée.","La précision du capteur ne dépend pas du seuil choisi : relis la ligne T3, humidité et seuil sont égaux.",""],
  ret:"Un banc de tests sans cas frontière ne prouve pas grand-chose."},
 {c:"C6.2",n:"Ce que prouve un test au vert",q:"Ces trois tests passent au vert. Qu'as-tu prouvé ?",
- img:{src:"Images/doc_banc_tests_arrosage.svg",alt:"Le banc de tests de l'arrosage : T1 — sol sec, humidité 10 %, seuil 30 %, attendu : POMPE EN MARCHE ; T2 — sol humide, humidité 80 %, seuil 30 %, attendu : pompe à l'arrêt ; T3 — FRONTIÈRE, humidité 30 %, seuil 30 %, attendu : pompe à l'arrêt. Le document ne dit pas ce que le programme a obtenu."},
+ img:{src:"Images/doc_banc_tests_arrosage_papier_b12.svg",alt:"Le banc de tests de l'arrosage : T1 — sol sec, humidité 10 %, seuil 30 %, attendu : POMPE EN MARCHE ; T2 — sol humide, humidité 80 %, seuil 30 %, attendu : pompe à l'arrêt ; T3 — FRONTIÈRE, humidité 30 %, seuil 30 %, attendu : pompe à l'arrêt. Le document ne dit pas ce que le programme a obtenu."},
  o:["Que le capteur d'humidité est en bon état de marche","Que le programme est correct dans toutes les situations","Que le programme se comporte comme prévu dans ces trois cas","Que le seuil choisi est le meilleur pour cette plante"],r:2,
- expl:"Un test montre la présence d'un comportement, jamais l'absence de tous les défauts. Trois cas au vert, c'est trois cas au vert — précieux, et limité.",
+ expl:"Un test montre la présence d'un comportement, jamais l'absence de tous les défauts. Trois cas au vert, c'est trois cas au vert — précieux, et limité. Ajoute une ligne au carnet : entrée, valeur attendue, valeur observée, conclusion. Une ligne réussie atteste ce cas, pas toutes les valeurs possibles.",
  ex:"C'est pour cela qu'on choisit les cas : un sec, un humide, un à la frontière.",
  err:"Passer de « mes tests passent » à « mon programme est juste ».",
  d:["Le banc donne lui-même les humidités : relis la colonne « Humidité », aucun capteur réel n'est mesuré.","Relis le tableau : trois lignes, trois cas. Aucun jeu de tests fini ne couvre toutes les situations.","","Relis la colonne « Seuil » : 30 % y est fixé, le banc ne le compare à aucun autre réglage."],
@@ -636,7 +636,7 @@ const QUESTIONS = [
  d:["","Aucune pompe n'est reliée à l'éditeur : rien ne bouge dans le jardin.","L'éditeur n'envoie rien à personne ; c'est toi qui rends ton travail.","L'éditeur exécute réellement : c'est même tout son intérêt ici."],
  ret:"Une exécution simulée montre le résultat du code dans le cas testé. Elle ne valide ni tous les cas, ni le montage physique."},
 {c:"C6.2",n:"Lire l'ordre des instructions",q:"Dans ce programme, pourquoi la ligne « humidite = lire_capteur_pourcent(A0) » vient-elle AVANT le if ?",
- img:{src:"Images/doc_programme_arrosage.svg",alt:"Le programme Python de l'arrosage, ligne par ligne : seuil = 30 / while True: / humidite = lire_capteur_pourcent(A0) / if humidite < seuil: / demarrer_pompe() / else: / arreter_pompe() / attendre(1). Le document ne dit pas ce que fait la pompe pour une mesure donnée."},
+ img:{src:"Images/doc_programme_arrosage_papier_b12.svg",alt:"Le programme Python de l'arrosage, ligne par ligne : seuil = 30 / while True: / humidite = lire_capteur_pourcent(A0) / if humidite < seuil: / demarrer_pompe() / else: / arreter_pompe() / attendre(1). Le document ne dit pas ce que fait la pompe pour une mesure donnée."},
  o:["Parce que le capteur est câblé avant le relais dans le boîtier","Parce qu'on ne peut pas comparer une valeur pas encore lue","Parce que les instructions se rangent par ordre alphabétique","Parce que la comparaison s'exécute plus lentement que la lecture"],r:1,
  expl:"Un programme s'exécute dans l'ordre. Comparer avant de lire, c'est décider sur une valeur vide — l'erreur classique quand on remet des blocs en ordre au hasard.",
  ex:"C'est l'activité 3 : les cinq lignes ne sont pas interchangeables.",
@@ -1653,5 +1653,12 @@ if(id==='btnValider'||id==='btnVoirCorr'||id==='btnIndice2') requestAnimationFra
 if(id==='btnRetenter') requestAnimationFrame(function(){const o=d.getElementById('qOptions');if(focus&&o&&o.querySelector('button:not([disabled])'))vers(d.getElementById('qTexte'));});
 },true);
 })();</script>
-</body>
+<!-- Boucle 12 : lecture agrandie et accès à la planche d’origine, au point de question. -->
+<script>
+(()=>{const originals={"doc_banc_tests_arrosage_papier_b12.svg": "doc_banc_tests_arrosage.svg", "doc_programme_arrosage_papier_b12.svg": "doc_programme_arrosage.svg"};const d=document.createElement('dialog');d.className='b12-dialog';d.setAttribute('aria-label','Agrandir le document');d.style.cssText='max-width:94vw;width:min(900px,94vw);max-height:92vh;padding:14px;border:1px solid #6c8fb2;border-radius:12px;background:#f8fafc;color:#17233b';d.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px"><button type="button" class="b12-switch">Voir l’origine</button><button type="button" class="b12-zoom" aria-pressed="false">Zoom ×1,5</button><button type="button" class="b12-close">Fermer</button></div><div style="overflow:auto;max-height:75vh;background:white"><img alt="" style="width:100%;height:auto;max-width:none;display:block"></div>';document.body.appendChild(d);const img=d.querySelector('img'),sw=d.querySelector('.b12-switch'),z=d.querySelector('.b12-zoom');let version='',origin='',retour=null;sw.onclick=()=>{img.src=img.getAttribute('src')===version?origin:version;sw.textContent=img.getAttribute('src')===version?'Voir l’origine':'Voir la version lecture';};z.onclick=()=>{let on=z.getAttribute('aria-pressed')!=='true';z.setAttribute('aria-pressed',String(on));img.style.width=on?'150%':'100%';};d.querySelector('.b12-close').onclick=()=>d.close();d.addEventListener('close',()=>{if(retour&&retour.isConnected)retour.focus();});const raf=()=>{document.querySelectorAll('img[src],object[data]').forEach(e=>{
+if(d.contains(e))return;let a=e.getAttribute(e.tagName==='IMG'?'src':'data')||'', n=a.split('/').pop();let link=e.nextElementSibling;
+if(!Object.prototype.hasOwnProperty.call(originals,n)){if(link&&link.classList.contains('b12-original'))link.remove();return;}
+if(!link||!link.classList.contains('b12-original')){link=document.createElement('button');link.type='button';link.className='b12-original';link.textContent='Agrandir / comparer à l’origine';link.style.cssText='display:block;font-size:.8rem;margin:.25rem auto;text-align:center;min-height:44px';e.after(link);}
+link.onclick=()=>{version=a;origin=a.replace(n,originals[n]);img.src=version;img.alt=e.getAttribute('alt')||e.getAttribute('aria-label')||'Document technique';sw.textContent='Voir l’origine';z.setAttribute('aria-pressed','false');img.style.width='100%';retour=link;if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');};});};raf();new MutationObserver(raf).observe(document.body,{subtree:true,attributes:true,attributeFilter:['src','data']});})();
+</script></body>
 </html>

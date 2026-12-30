@@ -3952,7 +3952,7 @@ elif vent_kmh &gt; 50:
     <tr><td>plus de 60, jusqu'à 90 inclus</td><td>« Vigilance orange »</td><td>arrêtée</td><td>actif</td></tr>
     <tr><td>60 ou moins</td><td>« Vigilance verte »</td><td>arrêtée</td><td>arrêté</td></tr>
   </table>
-  <object class="figure" data="Images/algorigramme_alerte_graduee.svg" type="image/svg+xml" aria-label="Algorigramme de la version 2 : trois tests successifs sur le vent, plus de 118, plus de 90, plus de 60, avec sirène et gyrophare selon le niveau ; sinon verte, aucun actionneur">L'algorigramme de la version 2 (SVG)</object>
+  <object class="figure" data="Images/algorigramme_alerte_graduee_papier_b12.svg" type="image/svg+xml" aria-label="Algorigramme de la version 2 : trois tests successifs sur le vent, plus de 118, plus de 90, plus de 60, avec sirène et gyrophare selon le niveau ; sinon verte, aucun actionneur">L'algorigramme de la version 2 (SVG)</object>
   <p style="font-size:.9em;color:var(--sub)"><b>Lire les formes&nbsp;:</b> dans un <b>rectangle</b>, le programme retient sa décision dans ses variables (vigilance, sirène, gyrophare)&nbsp;: rien ne sonne encore. <br>Dans un <b>parallélogramme</b>, il lit un capteur, envoie le message ou commande la sirène et le gyrophare.</p>
 
   <div class="activite" id="act3">
@@ -4124,7 +4124,7 @@ message = "Vigilance " + vigilance</pre>
   <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
 </section>
 <section class="card">
-  <h2>🧪 Séance 3 — Prouver que ça marche : le plan de tests</h2>
+  <h2>🧪 Séance 3 — Prouver que ça marche : le plan de tests</h2><details class="b12-preuve" style="border:1px solid #6c8fb2;border-radius:12px;padding:10px 14px;margin:12px 0"><summary style="cursor:pointer;font-weight:650">🧭 Vérification d’une version</summary><ol><li>Identifie la règle modifiée et la version du programme.</li><li>Prédis le résultat au seuil, immédiatement en dessous puis au-dessus.</li><li>Rejoue aussi un cas qui ne devait pas changer et compare les traces.</li></ol><small>Outil de préparation : aucune note, aucune réponse attendue affichée.</small></details>
   <p style="color:var(--hl);font-weight:600">Question directrice : comment être SÛR que la v2 fait ce qu'on attend — et n'a rien cassé ?</p>
   <div class="activite cote-a-cote" id="act5">
     <header><span class="num">Activité 5</span><h3>Prévoir, exécuter, comparer : le plan de tests</h3><span class="duree">⏱ 25 min</span></header>
@@ -6727,5 +6727,12 @@ document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click
  reset.addEventListener('click',clear);
  });
 })();</script>
-<style data-b10="ergonomie">#banc5Table:focus-visible{outline:3px solid #ffb454;outline-offset:3px}#banc5Table{max-width:100%;overflow-x:auto}</style></body>
+<style data-b10="ergonomie">#banc5Table:focus-visible{outline:3px solid #ffb454;outline-offset:3px}#banc5Table{max-width:100%;overflow-x:auto}</style><!-- Boucle 12 : lecture agrandie et accès à la planche d’origine, au point de question. -->
+<script>
+(()=>{const originals={"algorigramme_alerte_graduee_papier_b12.svg": "algorigramme_alerte_graduee.svg"};const d=document.createElement('dialog');d.className='b12-dialog';d.setAttribute('aria-label','Agrandir le document');d.style.cssText='max-width:94vw;width:min(900px,94vw);max-height:92vh;padding:14px;border:1px solid #6c8fb2;border-radius:12px;background:#f8fafc;color:#17233b';d.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px"><button type="button" class="b12-switch">Voir l’origine</button><button type="button" class="b12-zoom" aria-pressed="false">Zoom ×1,5</button><button type="button" class="b12-close">Fermer</button></div><div style="overflow:auto;max-height:75vh;background:white"><img alt="" style="width:100%;height:auto;max-width:none;display:block"></div>';document.body.appendChild(d);const img=d.querySelector('img'),sw=d.querySelector('.b12-switch'),z=d.querySelector('.b12-zoom');let version='',origin='',retour=null;sw.onclick=()=>{img.src=img.getAttribute('src')===version?origin:version;sw.textContent=img.getAttribute('src')===version?'Voir l’origine':'Voir la version lecture';};z.onclick=()=>{let on=z.getAttribute('aria-pressed')!=='true';z.setAttribute('aria-pressed',String(on));img.style.width=on?'150%':'100%';};d.querySelector('.b12-close').onclick=()=>d.close();d.addEventListener('close',()=>{if(retour&&retour.isConnected)retour.focus();});const raf=()=>{document.querySelectorAll('img[src],object[data]').forEach(e=>{
+if(d.contains(e))return;let a=e.getAttribute(e.tagName==='IMG'?'src':'data')||'', n=a.split('/').pop();let link=e.nextElementSibling;
+if(!Object.prototype.hasOwnProperty.call(originals,n)){if(link&&link.classList.contains('b12-original'))link.remove();return;}
+if(!link||!link.classList.contains('b12-original')){link=document.createElement('button');link.type='button';link.className='b12-original';link.textContent='Agrandir / comparer à l’origine';link.style.cssText='display:block;font-size:.8rem;margin:.25rem auto;text-align:center;min-height:44px';e.after(link);}
+link.onclick=()=>{version=a;origin=a.replace(n,originals[n]);img.src=version;img.alt=e.getAttribute('alt')||e.getAttribute('aria-label')||'Document technique';sw.textContent='Voir l’origine';z.setAttribute('aria-pressed','false');img.style.width='100%';retour=link;if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');};});};raf();new MutationObserver(raf).observe(document.body,{subtree:true,attributes:true,attributeFilter:['src','data']});})();
+</script></body>
 </html>

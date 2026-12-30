@@ -628,7 +628,7 @@ const QUESTIONS = [
  ret:"Les normes ouvertes (protocoles) rendent compatibles des équipements de tous fabricants et de tous pays."},
 {c:"C4.8",n:"Chemin le plus court ?",q:"Le routage choisit-il toujours le chemin GÉOGRAPHIQUEMENT le plus court ?",
  o:["oui, toujours la ligne droite la plus courte","non : il optimise selon les routes disponibles","oui, grâce au GPS embarqué des paquets","non : il choisit sa route au hasard"],r:1,
- expl:"Le « meilleur » chemin réseau dépend des liaisons existantes, de leur débit et de leur charge — pas de la géographie. Un détour rapide vaut mieux qu'un raccourci saturé.",
+ expl:"Le meilleur chemin dépend des routes, métriques et politiques de routage. Le débit ou la charge ne sont pas automatiquement mesurés par tous les protocoles ; un détour peut être préférable, selon les règles.",
  ex:"Un mail Martinique → Guadeloupe peut transiter par un point d'échange distant si c'est la route la plus efficace disponible.",
  err:"Raisonner en kilomètres : le réseau raisonne en liaisons, capacités et règles.",
  d:["La « ligne droite » n'existe pas s'il n'y a pas de câble direct.","","Les paquets n'ont pas de GPS : les tables de routage guident chaque saut.","Le choix suit des règles précises, jamais le hasard."],

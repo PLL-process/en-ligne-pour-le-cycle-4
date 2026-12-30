@@ -400,7 +400,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><figcaption id="qImgCap"></figcaption><a id="b12ImageOriginal" hidden target="_blank" rel="noopener" style="margin:.35rem auto;line-height:44px">Ouvrir le document d’origine</a></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -619,9 +619,9 @@ const QUESTIONS = [
  d:["","La batterie ne tiendrait pas, et quel gaspillage !","Un parking tout noir n'est pas rassurant.","Aucun clignotement prévu (et ce serait désagréable)."],
  ret:"La règle du lampadaire a TROIS états : éteint (jour) · veille (nuit calme) · plein (nuit + passage)."},
 {c:"C4.5",n:"Info commande énergie",q:"Que représente la flèche verte qui va de la chaîne d'information vers la chaîne d'énergie ?",
- img:{src:"Images/chaines_lampadaire_fleche_verte.svg",alt:"En haut, la chaîne d'information : capteurs, carte électronique, sortie de commande. En bas, la chaîne d'énergie : panneau solaire, régulateur de charge, interrupteur commandé, bloc de LED. Une flèche verte en pointillés, marquée d'un point d'interrogation, va de la sortie de commande à l'interrupteur commandé."},
+ img:{src:"Images/chaines_lampadaire_fleche_verte_lecture_b12.svg",alt:"En haut, la chaîne d'information : capteurs, carte électronique, sortie de commande. En bas, la chaîne d'énergie : panneau solaire, régulateur de charge, interrupteur commandé, bloc de LED. Une flèche verte en pointillés, marquée d'un point d'interrogation, va de la sortie de commande à l'interrupteur commandé."},
  o:["Un câble d'alimentation électrique","De la lumière envoyée vers la LED","L'ordre : l'information commande","Une information qui remonte du capteur"],r:2,
- expl:"Les deux chaînes coopèrent : l'énergie fait fonctionner, l'information décide. L'ordre calculé par la carte ouvre ou ferme le « robinet » d'énergie (l'interrupteur commandé).",
+ expl:"Les deux chaînes coopèrent : l'énergie fait fonctionner, l'information décide. L'ordre calculé par la carte ouvre ou ferme le « robinet » d'énergie (l'interrupteur commandé). La flèche de commande ne représente pas l’énergie qui alimente les LED : elle relie la décision de la carte au dispositif qui autorise ou coupe la puissance.",
  ex:"Nuit + passage → ordre « 100 % » → l'interrupteur commandé laisse passer l'énergie vers les LED.",
  err:"Croire que les deux chaînes s'ignorent.",
  d:["Ce n'est pas de l'énergie qui circule là : c'est un ORDRE.","La lumière sort des LED, pas de la carte.","","Ce qui vient du capteur entre dans la chaîne d'information ; cette flèche en sort, vers la chaîne d'énergie : c'est un ordre."],
@@ -702,7 +702,7 @@ const QUESTIONS = [
  ret:"Une adresse unique pour chaque terminal = condition pour livrer les messages au bon appareil."},
 {c:"C4.8",n:"Le conflit d'adresses",q:"On donne par erreur la même adresse IP à deux tablettes. Conséquence ?",
  o:["Conflit : le réseau ne sait plus à qui livrer","Chaque tablette reçoit la moitié des messages","La seconde tablette remplace l'imprimante du CDI","Le professeur reçoit tous les messages"],r:0,
- expl:"Une adresse en double rend la livraison ambiguë : c'est comme deux maisons avec la même adresse. Souvent, l'appareil affiche une alerte « conflit d'adresses ».",
+ expl:"Une adresse en double rend la livraison ambiguë : c'est comme deux maisons avec la même adresse. Souvent, l'appareil affiche une alerte « conflit d'adresses ». Le comportement observé peut être intermittent : les deux appareils ne cessent pas forcément de communiquer exactement au même instant. Dans ce réseau, il faut une adresse unique pour chacun.",
  ex:"Le jeu du courrier de l'activité 6 : le facteur renonce ou se trompe.",
  err:"Croire qu'un doublon « passe inaperçu » : il casse la communication.",
  d:["","Le réseau ne partage pas : avec deux appareils à la même adresse, il ne sait plus à qui livrer.","L'imprimante a sa propre adresse : elle garde son rôle.","Aucun message ne part vers le professeur : le réseau livre à l'adresse demandée, et ici elle désigne deux appareils."],
@@ -1008,6 +1008,7 @@ function rendreQuestion(){
   $("qTexte").textContent=Q.q;
   if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"+(Q.img.credit?" · "+Q.img.credit:""); }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
+  const b12Originals={"Images/chaines_lampadaire_fleche_verte_lecture_b12.svg": "Images/chaines_lampadaire_fleche_verte.svg"}; const b12Link=$("b12ImageOriginal"); const b12Src=Q.img&&b12Originals[Q.img.src]; b12Link.hidden=!b12Src; if(b12Src)b12Link.href=b12Src; else b12Link.removeAttribute("href");
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
   const lettres=["A","B","C","D"];
