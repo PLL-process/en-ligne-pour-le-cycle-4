@@ -407,8 +407,9 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><button id="b11Original" type="button" aria-pressed="false" data-b11-src="Images/doc_prix_banc_lecture_b11.svg" data-b11-original="Images/doc_prix_banc.svg" hidden>Voir le document d’origine</button></figure>
-  <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><button id="b11Original" type="button" aria-pressed="false" data-b11-src="Images/doc_prix_banc_lecture_b11.svg" data-b11-original="Images/doc_prix_banc.svg" hidden>Voir le document d’origine</button><button id="b12Original" type="button" aria-pressed="false" hidden style="min-height:44px;padding:8px 12px">Voir le document d’origine</button></figure>
+  <details id="b12Methode" hidden style="margin:12px 0;padding:12px;border:1px solid #7d98b2;border-radius:12px"><summary style="cursor:pointer;min-height:44px">🧭 Construire ma justification (facultatif)</summary><p id="b12Guide"></p><label for="b12Trace">Mon repère de démarche (non noté)</label><textarea id="b12Trace" rows="2" maxlength="400" style="display:block;width:100%;margin:6px 0"></textarea><p id="b12Critere" style="font-size:.9em"></p><small>Brouillon conservé pendant cette session, sans envoyer de données.</small></details>
+<div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
     <button class="btn ghost" id="btnPrec">← Précédente</button>
@@ -527,11 +528,11 @@ const QUESTIONS = [
 {c:"5e_C7.3",n:"Retirer une exigence",q:"Avec ce tableau, on retire l'exigence « au plus 55 °C (degrés Celsius) ». Que se passe-t-il ?",
  img:{src:"Images/doc_criteres_banc.svg",alt:"Le cahier des charges de l'assise du banc de la cour : résistance d'au moins 25 mégapascals, au moins 8 ans au soleil, au moins 3 sur 5 au sel, au plus 55 degrés au soleil, au plus 35 kilogrammes. Puis les six matériaux. Le pin non traité : résistance 40 mégapascals, 2 ans au soleil, 2 sur 5 au sel, 42 degrés au soleil, 11,6 kilogrammes. Le pin traité autoclave : résistance 38 mégapascals, 8 ans au soleil, 3 sur 5 au sel, 43 degrés au soleil, 12,3 kilogrammes. Le teck : résistance 75 mégapascals, 15 ans au soleil, 5 sur 5 au sel, 44 degrés au soleil, 14,6 kilogrammes. Le PVC : résistance 45 mégapascals, 8 ans au soleil, 5 sur 5 au sel, 58 degrés au soleil, 31,4 kilogrammes. L'acier galvanisé : résistance 235 mégapascals, 25 ans au soleil, 3 sur 5 au sel, 68 degrés au soleil, 175,8 kilogrammes. Le béton : résistance 5 mégapascals, 30 ans au soleil, 4 sur 5 au sel, 61 degrés au soleil, 53,8 kilogrammes."},
  o:["rien ne change : le PVC reste écarté par une autre exigence du tableau","le béton entre aussi : ses 61 °C ne comptent plus, et il passe le reste","l'acier galvanisé entre : seuls ses 68 °C le tenaient hors des retenus","un seul matériau de plus entre : le PVC, qui ne manquait que ce seuil-là"],r:3,
- expl:"Retirer une exigence, c'est toujours faire entrer quelqu'un. C'est pour cela que c'est tentant — et c'est pour cela qu'il faut se demander ce que l'exigence protégeait.",
+ expl:"Retirer une exigence peut faire entrer de nouveaux candidats si cette exigence était effectivement éliminatoire. C'est pour cela que c'est tentant — et c'est pour cela qu'il faut se demander ce que l'exigence protégeait.",
  ex:"Sans le seuil de 55 °C, les retenus passent de deux à trois : le pin traité, le teck et le PVC.",
  err:"Retirer une exigence gênante sans se demander ce qu'elle empêchait d'arriver.",
  d:["relis la ligne du PVC : 45 MPa, 8 ans, 5 / 5 et 31,4 kg passent tous ; seuls ses 58 °C le retenaient","relis la ligne du béton : 5 MPa, sous les 25 exigés, et 53,8 kg, au-dessus des 35 kg","relis la masse de l'acier : 175,8 kg, cinq fois les 35 kg exigés",""],
- ret:"Retirer une exigence fait toujours entrer quelqu'un. La question est ce qu'elle protégeait."},
+ ret:"Retirer une exigence peut faire entrer un candidat écarté par elle. La question est ce qu'elle protégeait."},
 {c:"5e_C7.3",n:"Une entrée qui ne fait rien baisser",q:"Retirer « température au soleil » fait entrer le PVC. D'après ce tableau, le collège économise-t-il ?",
  img:{src:"Images/doc_prix_banc.svg",alt:"Pour chacun des six matériaux, le prix au kilogramme, la masse de l'assise et son prix. Le pin non traité : 2,20 euros le kilogramme, 11,6 kilogrammes, 25,63 euros l'assise. Le pin traité autoclave : 3,80 euros le kilogramme, 12,3 kilogrammes, 46,82 euros l'assise. Le teck : 14,00 euros le kilogramme, 14,6 kilogrammes, 203,84 euros l'assise. Le PVC : 3,50 euros le kilogramme, 31,4 kilogrammes, 109,76 euros l'assise. L'acier galvanisé : 1,90 euros le kilogramme, 175,8 kilogrammes, 334,10 euros l'assise. Le béton : 0,35 euros le kilogramme, 53,8 kilogrammes, 18,82 euros l'assise."},
  o:["non : le pin traité, déjà retenu, coûte 46,82 € — le PVC n'apporte rien","oui : cent euros de moins que le teck, sur quatre bancs, cela compte","oui, à condition de poser les bancs à l'ombre des arbres de la cour","non : le PVC entre exactement au même prix que le pin traité retenu"],r:0,
@@ -1005,6 +1006,34 @@ function b11RelirePreuve(Q,i,bloc){
   bloc.insertBefore(section,$("btnRetenter"));
 }
 
+
+/* B12 : une démarche de lecture avant réponse, aucune correction dévoilée. */
+const b12Repere={"n": "Bon ou mauvais matériau", "guide": "Imagine deux usages différents d’un banc. Note un critère qui pourrait changer entre les deux situations.", "critere": "Un choix se justifie par des exigences précises."};
+const b12Docs={"Images/doc_criteres_banc.svg": "Images/doc_criteres_banc_lecture_b12.svg"};
+let b12Texte="", b12Original=false, b12Question=-1;
+function b12Actualise(Q,i){
+ const panel=$("b12Methode"),champ=$("b12Trace");
+ const cible=Q.n===b12Repere.n;
+ panel.hidden=!cible;
+ if(cible){ $("b12Guide").textContent=b12Repere.guide; $("b12Critere").textContent=b12Repere.critere; champ.value=b12Texte; }
+ else panel.open=false;
+ const bouton=$("b12Original"),img=$("qImg");
+ if(!bouton)return;
+ const ancien=Q.img&&Q.img.src, version=ancien&&b12Docs[ancien];
+ bouton.hidden=!version;
+ if(b12Question!==i){b12Question=i;b12Original=false;}
+ if(!version){img.style.removeProperty("width");img.style.removeProperty("max-width");return;}
+ img.src=b12Original?ancien:version; img.style.width="min(100%, 560px)";img.style.maxWidth="100%";
+ bouton.textContent=b12Original?"Revenir au document lecture":"Voir le document d’origine";
+ bouton.setAttribute("aria-pressed",String(b12Original));
+ $("qImgCap").textContent=(b12Original?"Document d’origine — mêmes données":"Document lecture — mêmes données, agrandissable")+(ancien==="Images/doc_sources_hall.svg"?" · La valeur solaire est une référence documentaire Martinique ; ne pas l’attribuer à New York.":"");
+}
+$("b12Trace").addEventListener("input",e=>{b12Texte=e.target.value;});
+if($("b12Original")){
+ $("b12Original").addEventListener("click",()=>{b12Original=!b12Original;b12Actualise(QUESTIONS[etat.courante],etat.courante);});
+ $("qImg").addEventListener("error",()=>{const Q=QUESTIONS[etat.courante],src=Q.img&&Q.img.src;if(src&&b12Docs[src]&&!b12Original&&$("qImg").getAttribute("src")===b12Docs[src]){b12Original=true;b12Actualise(Q,etat.courante);}});
+}
+
 function rendreQuestion(){
   const i=etat.courante, Q=QUESTIONS[i];
   $("qComp").textContent=COMP_LABELS[Q.c]+"  ·  notion : "+Q.n;
@@ -1017,6 +1046,7 @@ function rendreQuestion(){
   if(Q.img){ $("qFigure").hidden=false; if(Q.img.src!==b11Info.source) $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   b11Document(Q,i);
+  b12Actualise(Q,i);
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
   const lettres=["A","B","C","D"];

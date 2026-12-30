@@ -382,7 +382,13 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure><div id="b12Lecture" hidden style="margin:.5rem 0 1rem;padding:.7rem;border:1px solid #7595a2;border-radius:12px">
+ <button type="button" class="btn ghost" id="b12Original" aria-pressed="false" style="min-height:44px">Voir le document d’origine</button>
+ <details id="b12Transcription" style="margin:.5rem 0"><summary style="cursor:pointer">Lire le document en texte</summary><div id="b12Texte"></div></details>
+ <label for="b12Preuve"><b>Mon repère de lecture (facultatif, non noté)</b> : Note le profilé, la sollicitation et l’unité avant de comparer deux nombres.</label>
+ <textarea id="b12Preuve" rows="2" style="width:100%;font:inherit;min-height:44px" maxlength="300" placeholder="Une ligne, une valeur, une unité ou un repère…" ></textarea><details id="b12Auto" style="margin:.6rem 0"><summary style="cursor:pointer">Auto-contrôle de méthode après mon choix</summary><p><strong>Isoler la sollicitation</strong> : Une traction et une flexion ne testent pas la même sollicitation. Identifie laquelle correspond au besoin dans ton raisonnement.</p><p><small>Ce rappel de méthode ne révèle aucune réponse et ne change pas ton score.</small></p></details>
+ <small>Ce brouillon reste pendant la navigation de cette session ; il n’influence ni ta réponse ni ta note.</small>
+</div>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -903,6 +909,30 @@ function montrerEcran(quel){
   $("ecranQuestion").classList.toggle("actif",quel==="q");
   $("ecranResultat").classList.toggle("actif",quel==="r");
 }
+/* Boucle 12 : ressources originales, lecture et preuve volontaire, sans modifier la banque. */
+const b12Docs={"Images/doc_releve_flexion.svg": {"src": "Images/doc_releve_flexion_lecture_b12.svg", "text": ["Le relevé du banc, en flexion", "Mât de 2 000 mm encastré au pied, poussé en tête.", "Exigé : rupture ≥ 300 N, flèche ≤ 40 mm sous 100 N.", "Profilé", "Rupture", "Flèche", "Tube alu Ø50", "467 N", "31,0 mm", "Barre acier Ø20", "157 N", "161,7 mm", "Tube PVC Ø50", "128 N", "723,8 mm", "Poutre bois 40×40", "213 N", "113,6 mm", "Tube acier Ø33,7", "367 N", "41,1 mm", "N : newton · mm : millimètre · flèche : de combien la", "tête du mât se déplace, sous 100 N. Ø : diamètre,", "en millimètres · alu : aluminium · PVC : plastique", "rigide · tube acier : galvanisé contre la rouille."]}, "Images/doc_traction_flexion.svg": {"src": "Images/doc_traction_flexion_lecture_b12.svg", "text": ["Deux essais, les cinq mêmes mâts", "La charge de rupture de chaque", "profilé : tiré dans son axe (traction),", "puis poussé en tête (flexion).", "Profilé", "Traction", "Flexion", "Tube alu Ø50", "84,2 kN", "467 N", "Barre acier Ø20", "125,7 kN", "157 N", "Tube PVC Ø50", "23,0 kN", "128 N", "Poutre bois 40×40", "64,0 kN", "213 N", "Tube acier Ø33,7", "101,6 kN", "367 N", "N : newton · kN : kilonewton, 1 000 N · Ø : diamètre,", "en millimètres · alu : aluminium · PVC : plastique", "rigide · tube acier : galvanisé contre la rouille."]}};
+const b12Notes=new Map();let b12Courante=null,b12Ancien=false,b12Cle=null;
+function b12AppliqueImage(){
+ const f=b12Courante;if(!f)return;
+ const img=$("qImg");img.src=b12Ancien?f.original:f.doc.src;
+ img.style.width=b12Ancien?"":"min(100%, 500px)";
+ $("b12Original").textContent=b12Ancien?"Revenir à la version lecture":"Voir le document d’origine";
+ $("b12Original").setAttribute("aria-pressed",String(b12Ancien));
+}
+function b12Montre(Q,i){
+ const doc=Q.img&&b12Docs[Q.img.src];
+ $("b12Lecture").hidden=!doc; $("b12Auto").hidden=!(doc&&etat.validees[i]);
+ if(!doc){b12Courante=null;b12Cle=null;$("qImg").style.width="";return;}
+ if(b12Cle!==i){b12Ancien=false;$("b12Transcription").open=false;}
+ b12Cle=i;b12Courante={doc,original:Q.img.src};
+ $("b12Preuve").value=b12Notes.get(i)||"";
+ const zone=$("b12Texte");zone.replaceChildren();
+ let ul=document.createElement("ul");doc.text.forEach(t=>{let li=document.createElement("li");li.textContent=t;ul.append(li)});zone.append(ul);
+ b12AppliqueImage();
+}
+$("b12Original").addEventListener("click",()=>{if(!b12Courante)return;b12Ancien=!b12Ancien;b12AppliqueImage();});
+$("b12Preuve").addEventListener("input",()=>{if(b12Cle!==null)b12Notes.set(b12Cle,$("b12Preuve").value);});
+$("qImg").addEventListener("error",()=>{if(b12Courante&&!b12Ancien){b12Ancien=true;b12AppliqueImage();}});
 function rendreQuestion(){
   const i=etat.courante, Q=QUESTIONS[i];
   $("qComp").textContent=COMP_LABELS[Q.c]+"  ·  notion : "+Q.n;
@@ -917,6 +947,7 @@ function rendreQuestion(){
   if(window.CodeColore) $("qTexte").querySelectorAll("div.py,pre.py").forEach(e=>{ window.CodeColore.colorer(e,"python"); window.CodeColore.legende(e,"python"); });
   if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
+  b12Montre(Q,i);
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
   const lettres=["A","B","C","D"];

@@ -408,8 +408,9 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><button id="b11Original" type="button" aria-pressed="false" data-b11-src="Images/doc_montage_preau_lecture_b11.svg" data-b11-original="Images/doc_montage_preau.svg" hidden>Voir le document d’origine</button></figure>
-  <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><button id="b11Original" type="button" aria-pressed="false" data-b11-src="Images/doc_montage_preau_lecture_b11.svg" data-b11-original="Images/doc_montage_preau.svg" hidden>Voir le document d’origine</button><button id="b12Original" type="button" aria-pressed="false" hidden style="min-height:44px;padding:8px 12px">Voir le document d’origine</button></figure>
+  <details id="b12Methode" hidden style="margin:12px 0;padding:12px;border:1px solid #7d98b2;border-radius:12px"><summary style="cursor:pointer;min-height:44px">🧭 Construire ma justification (facultatif)</summary><p id="b12Guide"></p><label for="b12Trace">Mon repère de démarche (non noté)</label><textarea id="b12Trace" rows="2" maxlength="400" style="display:block;width:100%;margin:6px 0"></textarea><p id="b12Critere" style="font-size:.9em"></p><small>Brouillon conservé pendant cette session, sans envoyer de données.</small></details>
+<div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
     <button class="btn ghost" id="btnPrec">← Précédente</button>
@@ -540,14 +541,14 @@ const QUESTIONS = [
  err:"Attendre un message d'erreur d'un montage électronique : il n'y en a pas.",
  d:["aucun clignotement n'est prévu : ce comportement devrait être programmé pour exister.","une carte Arduino n'affiche aucun message : elle n'a ni écran ni système de diagnostic.","aucun programme ne cherche un capteur ailleurs : il lit l'adresse qu'on lui a écrite.",""],
  ret:"Le branchement et le programme doivent dire la même chose : personne ne le vérifie à ta place."},
-{c:"5e_C7.5",n:"Retirer le capteur",q:"On retire le capteur de lumière d'un montage qui fonctionnait. D'après ce programme, que se passe-t-il ?",
+{c:"5e_C7.5",n:"Retirer le capteur",q:"Dans le modèle de ce montage, l’entrée A0 prend une valeur fixe lorsque le capteur est retiré. D’après le programme, que se passe-t-il alors ?",
  img:{src:"Images/doc_programme_preau.svg",alt:"Le programme téléversé dans la carte, ligne par ligne : lumiere ← Lire le port A0 ; SI lumiere < 300 ALORS ; Allumer la DEL sur D5 ; SINON ; Éteindre la DEL sur D5."},
  o:["la carte décide toujours la même chose, quoi qu'il arrive dehors","la carte s'arrête net et la DEL s'éteint définitivement","la DEL se met à clignoter pour signaler l'absence de mesure","le montage continue de fonctionner exactement comme avant, sans capteur"],r:0,
- expl:"Sans mesure, l'entrée A0 rend une valeur qui ne dépend plus du monde. Le programme continue de tourner et prend toujours la même décision.",
+ expl:"Sans capteur opérationnel, la lecture A0 peut être fixe dans ce modèle ou indéterminée sur une entrée réelle flottante. Le programme tourne encore, mais sa décision n’est plus fondée sur une mesure fiable.",
  ex:"La DEL peut rester allumée en plein jour, ou éteinte en pleine nuit : elle n'a plus de raison de changer.",
- err:"Croire qu'un capteur absent provoque un arrêt : il provoque une décision figée, ce qui est plus difficile à voir.",
+ err:"Dans le modèle, un capteur absent ne provoque pas un arrêt. Sur une carte réelle, l’entrée peut être flottante : il faut contrôler la mesure.",
  d:["","la carte continue de tourner : rien dans le programme ne l'arrête si une valeur manque.","aucun clignotement n'est prévu : il faudrait l'avoir programmé.","il ne réagit plus à la lumière : c'est justement ce que le capteur apportait."],
- ret:"Sans acquérir, la décision existe encore — elle est simplement toujours la même."},
+ ret:"Sans acquisition fiable, le programme peut décider, mais il ne suit plus de façon fiable l’environnement."},
 {c:"5e_C7.5",n:"Retirer l'actionneur",q:"On retire le module DEL. D'après ce programme, que devient la décision prise par la carte ?",
  img:{src:"Images/doc_programme_preau.svg",alt:"Le programme téléversé dans la carte, ligne par ligne : lumiere ← Lire le port A0 ; SI lumiere < 300 ALORS ; Allumer la DEL sur D5 ; SINON ; Éteindre la DEL sur D5."},
  o:["elle est prise correctement et ne produit plus aucun effet","elle n'est plus prise du tout, car le programme s'arrête net","elle est envoyée au capteur, qui l'exécute à la place","elle est mise en mémoire jusqu'au remontage de la DEL"],r:0,
@@ -1006,6 +1007,34 @@ function b11RelirePreuve(Q,i,bloc){
   bloc.insertBefore(section,$("btnRetenter"));
 }
 
+
+/* B12 : une démarche de lecture avant réponse, aucune correction dévoilée. */
+const b12Repere={"n": "Les quatre fonctions d'un prototype", "guide": "Prends un exemple de système de la classe. Note les échanges avec son environnement : ce qui entre, ce qui est traité, ce qui sort et ce qui l’alimente.", "critere": "Ne décris pas le composant seul : cherche son rôle dans le système."};
+const b12Docs={"Images/doc_programme_preau.svg": "Images/doc_programme_preau_lecture_b12.svg"};
+let b12Texte="", b12Original=false, b12Question=-1;
+function b12Actualise(Q,i){
+ const panel=$("b12Methode"),champ=$("b12Trace");
+ const cible=Q.n===b12Repere.n;
+ panel.hidden=!cible;
+ if(cible){ $("b12Guide").textContent=b12Repere.guide; $("b12Critere").textContent=b12Repere.critere; champ.value=b12Texte; }
+ else panel.open=false;
+ const bouton=$("b12Original"),img=$("qImg");
+ if(!bouton)return;
+ const ancien=Q.img&&Q.img.src, version=ancien&&b12Docs[ancien];
+ bouton.hidden=!version;
+ if(b12Question!==i){b12Question=i;b12Original=false;}
+ if(!version){img.style.removeProperty("width");img.style.removeProperty("max-width");return;}
+ img.src=b12Original?ancien:version; img.style.width="min(100%, 560px)";img.style.maxWidth="100%";
+ bouton.textContent=b12Original?"Revenir au document lecture":"Voir le document d’origine";
+ bouton.setAttribute("aria-pressed",String(b12Original));
+ $("qImgCap").textContent=(b12Original?"Document d’origine — mêmes données":"Document lecture — mêmes données, agrandissable")+(ancien==="Images/doc_sources_hall.svg"?" · La valeur solaire est une référence documentaire Martinique ; ne pas l’attribuer à New York.":"");
+}
+$("b12Trace").addEventListener("input",e=>{b12Texte=e.target.value;});
+if($("b12Original")){
+ $("b12Original").addEventListener("click",()=>{b12Original=!b12Original;b12Actualise(QUESTIONS[etat.courante],etat.courante);});
+ $("qImg").addEventListener("error",()=>{const Q=QUESTIONS[etat.courante],src=Q.img&&Q.img.src;if(src&&b12Docs[src]&&!b12Original&&$("qImg").getAttribute("src")===b12Docs[src]){b12Original=true;b12Actualise(Q,etat.courante);}});
+}
+
 function rendreQuestion(){
   const i=etat.courante, Q=QUESTIONS[i];
   $("qComp").textContent=COMP_LABELS[Q.c]+"  ·  notion : "+Q.n;
@@ -1018,6 +1047,7 @@ function rendreQuestion(){
   if(Q.img){ $("qFigure").hidden=false; if(Q.img.src!==b11Info.source) $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   b11Document(Q,i);
+  b12Actualise(Q,i);
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
   const lettres=["A","B","C","D"];
