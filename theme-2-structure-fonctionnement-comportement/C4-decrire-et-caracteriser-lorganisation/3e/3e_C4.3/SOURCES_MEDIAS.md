@@ -7,7 +7,8 @@ de Google Images ou d'un site tiers. Aucun hotlinking.
 | Fichier | Type | Source / auteur | Licence | Alt/legende | Poids |
 |---|---|---|---|---|---|
 | `Images/station_alerte_annotee.svg` | SVG original | Création Fable (agent Thème 2) pour ce projet | CC0 (domaine public) | Schéma annoté de la station : capteurs, boîtier, antenne, sirène | ~6 Ko |
-| `Images/chaine_information_station.svg` | SVG original | Création Fable pour ce projet | CC0 | Chaîne d'information Acquérir→Traiter→Communiquer avec natures de signaux | ~6 Ko |
+| `Images/chaine_information_station.svg` | SVG original, redessiné | Création Fable, correction Sentinelle du Continuum et Pascal (30/12/2026) | CC0 | Liaisons orthogonales ; signal analogique en sortie capteurs ; CAN et données numériques dans Traiter ; message en sortie Communiquer | SVG |
+| `Images/chaine_information_station_details_b13.svg` | SVG original, version verticale complète | Même contenu, redessiné pour lecture rapprochée | CC0 | Sans découpe ; lecture de haut en bas, mêmes données et fonctions | SVG |
 | `Images/signal_analogique_vers_donnee.svg` | SVG original | Création Fable pour ce projet | CC0 | Conversion analogique→numérique (CAN 10 bits) avec formule | ~6 Ko |
 | `Images/types_et_codage_donnees.svg` | SVG original | Création Fable pour ce projet | CC0 | Types de données de la station + codage binaire de la vigilance | ~7 Ko |
 | `Images/types_et_codage_donnees_muet.svg` | SVG original | Création Fable pour ce projet | CC0 | Types de données de la station + codage binaire de la vigilance | version **muette** de `types_et_codage_donnees.svg` (types et descripteurs en « ? »), affichée avec les questions de l'activité 4 — règle d'or n°331, 15/11/2026 ; la version complète est dans la correction |
