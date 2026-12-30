@@ -1741,7 +1741,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <a href="#partie-4"><span class="q">🧰 4. Comment construire le pont dans le logiciel&nbsp;?</span>
       <span class="r">Un câble croisé, des prises allumées, et une route dans chaque sens.</span></a>
     <a href="#partie-5"><span class="q">🧾 5. Comment prouver le voyage&nbsp;?</span>
-      <span class="r">Le ping répond, le TTL compte les routeurs, le tracert montre le chemin.</span></a>
+      <span class="r">Le ping mesure un aller-retour ; le TTL restant dépend des sauts traversés.</span></a>
     <a href="#partie-6"><span class="q">📜 6. Pourquoi un protocole de routage est-il nécessaire&nbsp;?</span>
       <span class="r">Sans table, aucun message ne passe. Internet est trop grand pour des tables écrites à la main.</span></a>
   </div>
@@ -1825,8 +1825,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><b><code>tracert</code></b>192.168.10.1 ➜ 10.0.0.2 ➜ 192.168.30.10&nbsp;: trois sauts, sans les commutateurs.</div>
     <div><b>La simulation</b>Saut par saut, de 0,000 à 0,010 seconde. Verdict&nbsp;: <i>Successful</i>.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: le <b>ping</b> prouve l'aller-retour. Le <b>tracert</b> montre le chemin,
-  routeur par routeur&nbsp;; le <b>TTL</b> compte les frontières franchies.</p>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: un <b>ping</b> réussi atteste cet aller-retour. <b>tracert</b> observe les sauts qui répondent ; le <b>TTL</b> diminue à chaque routeur.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: conclure à une panne après les deux premiers échecs du ping. Au premier voyage,
   chaque appareil cherche encore ses voisins&nbsp;: on relance d'abord.</p>
 </div>

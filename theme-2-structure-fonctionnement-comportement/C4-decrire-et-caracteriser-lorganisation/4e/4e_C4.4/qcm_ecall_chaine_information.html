@@ -387,7 +387,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><details id="b13DocReading" hidden class="b13-lecture" style="margin:.4rem 0 .45rem;border:1px solid #87a7ba;border-radius:10px;padding:0 .6rem;color:inherit;max-width:100%;min-width:0;box-sizing:border-box;text-align:left"><summary style="min-height:44px;display:list-item;padding:.55rem .1rem;cursor:pointer;font-weight:650;line-height:1.35;overflow-wrap:anywhere">Lire les deux détails ici (facultatif)</summary><p style="font-size:.875rem;line-height:1.4;margin:.25rem 0 .65rem">Le document intégral reste juste au-dessus. Défile dans le cadre si nécessaire ; les zones appartiennent au même dessin.</p><div role="region" aria-label="Document agrandi, cadre défilable" tabindex="0" style="max-height:min(62vh,640px);overflow:auto;overscroll-behavior:contain;border:1px solid #a4bfcd;border-radius:8px;background:#edf4f8;max-width:100%;min-width:0;box-sizing:border-box"><img id="b13DocImg" data-loupe="non" loading="lazy" alt="" style="max-width:none;height:auto;display:block;margin:0"></div><p style="margin:.5rem 0;font-size:.85rem"><a id="b13DocLink" target="_blank" rel="noopener">Ouvrir les détails dans un onglet</a></p></details><figcaption id="qImgCap"></figcaption></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -929,6 +929,17 @@ function rendreQuestion(){
   $("qTexte").textContent=Q.q;
   if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
+  /* B13 lecture locale facultative : début */
+
+  {
+    const b13Map={"Images/chaine_information_ecall.svg": ["Images/chaine_information_ecall_details_b13.svg", 920]};
+    const b13Details=$("b13DocReading"), b13Image=$("b13DocImg"), b13Link=$("b13DocLink");
+    const b13Entry=Q.img&&Object.prototype.hasOwnProperty.call(b13Map,Q.img.src)?b13Map[Q.img.src]:null;
+    b13Details.open=false; b13Details.hidden=!b13Entry;
+    if(b13Entry){ b13Image.src=b13Entry[0]; b13Image.alt="Lecture rapprochée du même document : "+(Q.img.alt||""); b13Image.style.width=b13Entry[1]+"px"; b13Image.style.minWidth=b13Entry[1]+"px"; b13Image.style.maxWidth="none"; b13Link.href=b13Entry[0]; }
+    else { b13Image.removeAttribute("src"); b13Image.alt=""; b13Link.removeAttribute("href"); }
+  }
+  /* B13 lecture locale facultative : fin */
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
   const lettres=["A","B","C","D"];

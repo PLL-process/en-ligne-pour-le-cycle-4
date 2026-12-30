@@ -1779,10 +1779,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   </div>
   <p>L'aller-retour jusqu'à Paris dure au moins 69 millisecondes (Lyon&nbsp;: 4, Sydney&nbsp;: 170)&nbsp;: plus c'est loin, plus c'est long.</p>
   <p class="retenir">🧠 <b>À retenir</b>&nbsp;: <b>Internet</b> est le <b>réseau des réseaux</b>&nbsp;: des milliers de réseaux
-  reliés par des routeurs, sans propriétaire unique. Un message traverse une <b>succession de réseaux</b>&nbsp;; le temps
-  de son aller-retour s'appelle la <b>latence</b>.</p>
-  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire que tout passe par satellite. Environ 99&nbsp;% du trafic entre
-  continents passe par des câbles sous-marins.</p>
+  reliés par des routeurs, sans propriétaire unique. Un message traverse une <b>succession de réseaux</b>&nbsp;; le ping mesure le délai de son aller-retour, une mesure de <b>latence</b>.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire que tout passe par satellite. Pour le trajet étudié, la fibre du câble sous-marin est le moyen représenté.</p>
 </div>
 
 <!-- ══ 3 ══ -->
@@ -1843,8 +1841,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div class="ok"><b>✔ R3-R5 coupée</b>Par exemple R1 ➜ R3 ➜ R4 ➜ R5&nbsp;: plus long, mais l'alerte arrive.</div>
     <div class="ko"><b>✘ R5 isolé</b>R3-R5 et R4-R5 coupées&nbsp;: livraison impossible.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: Internet est <b>maillé</b>, et ses tables se mettent à jour
-  <b>automatiquement</b>&nbsp;: une route coupée est contournée. Un réseau <b>physiquement isolé</b>, lui, reste injoignable.</p>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: Internet est <b>maillé</b>, et ses routes peuvent être mises à jour&nbsp;: une route coupée n'est contournée que si une autre route utilisable existe. Un réseau <b>physiquement isolé</b>, lui, reste injoignable.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire que le protocole traverse une coupure totale. Il ne crée pas de câble&nbsp;:
   il utilise ceux qui existent.</p>
 </div>
@@ -1864,7 +1861,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><dt>opérateur <span class="en">— network operator</span></dt><dd>l'entreprise dont le réseau achemine les messages.</dd></div>
     <div><dt>câble sous-marin <span class="en">— submarine cable</span></dt><dd>une fibre posée au fond de la mer, entre les continents.</dd></div>
     <div><dt>point d'atterrissage <span class="en">— landing point</span></dt><dd>l'endroit où le câble sort de la mer.</dd></div>
-    <div><dt>latence <span class="en">— latency</span></dt><dd>le temps d'un aller-retour, en millisecondes.</dd>
+    <div><dt>latence <span class="en">— latency</span></dt><dd>le délai de transmission ; le ping mesure l’aller-retour.</dd>
     <dt>débit <span class="en">— data rate</span></dt><dd>la quantité de données qui passe chaque seconde.</dd>
     <dt>octet <span class="en">— byte</span></dt><dd>une petite quantité de données&nbsp;: une photo en compte des millions.</dd></div>
     <div><dt>paquet <span class="en">— packet</span></dt><dd>un bloc de données muni d’un en-tête, transmis sur le réseau.</dd></div>
