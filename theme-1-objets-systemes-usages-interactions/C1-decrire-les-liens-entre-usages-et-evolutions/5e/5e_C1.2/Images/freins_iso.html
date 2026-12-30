@@ -139,9 +139,11 @@ body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:va
 .fr-machoire{fill:none;stroke:var(--anatomy-strong);stroke-width:4.2;stroke-linecap:round}
 .fr-garniture{fill:none;stroke:var(--anatomy-muted);stroke-width:2.4;stroke-linecap:round}
 .fr-came circle{fill:var(--anatomy-card);stroke:var(--anatomy-strong);stroke-width:1.6}
-[data-part="piste"]{opacity:0;transition:opacity .45s cubic-bezier(.2,0,0,1)}
-.fr-serre [data-part="piste"]{opacity:1}
-.fr-serre [data-part="cable"] .iso-line,.fr-serre [data-part="gaine"] .iso-line{stroke:var(--anatomy-strong)}
+[data-part="piste"]{opacity:0}
+.fr-contact [data-part="piste"]{opacity:1}
+.fr-transmission [data-part="cable"] .iso-line,.fr-transmission [data-part="gaine"] .iso-line{stroke:var(--anatomy-strong)}
+/* Le signal visuel de frottement est strictement synchronisé avec le contact géométrique.
+   Pas de fondu résiduel au relâchement. */
 .fr-pin circle{fill:var(--anatomy-strong);stroke:var(--anatomy-card);stroke-width:1.4}
 .fr-pin text{fill:var(--anatomy-card);font:700 11.5px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
 .fr-legende{margin:10px 0 0;padding:0 0 0 1.6em}
@@ -2431,7 +2433,8 @@ function camePts(t) {
   const a = (40 - 18 * t) * Math.PI / 180;
   return [CAME, [CAME[0] + 62 * Math.sin(a + 0.5), CAME[1] + 1, CAME[2] + 62 * Math.cos(a + 0.5)]];
 }
-// le levier d'abord ; les pièces qui frottent arrivent quand le levier a fait 60 % de sa course (elles touchent, puis s'arrêtent)
+// Le levier d'abord : les pièces commencent à se rapprocher à 40 % de la course,
+ // et atteignent la piste seulement à la fin de la course.
 const contact = (t) => Math.min(1, Math.max(0, (t - 0.4) / 0.6));
 const ECART = { patins: 2, disque: 0.6, tambour: 1 };
 function peindre() {
@@ -2446,26 +2449,38 @@ function peindre() {
     if (loupe.contains(g)) g.setAttribute("transform", "translate(" + (-cote * e * +g.getAttribute("data-k") * (g.dataset.part === "machoire" ? -1 : 1)).toFixed(2) + " 0)");
     else g.setAttribute("transform", translateAlong(PM, [0, -cote * e, 0]));
   });
+  // Le surlignage est une conséquence de la géométrie affichée, pas de la commande.
+  stage.classList.toggle("fr-contact", c === 1);
+  stage.classList.toggle("fr-transmission", t > 0);
 }
 function dire() {
-  const f = FREINS[frein];
-  sortie.textContent = f.nom + (serre ? " · levier serré · ça frotte à " + f.contact + " de l'axe" : " · levier relâché · écart " + f.ecart);
+  const f = FREINS[frein], c = contact(t);
+  const etat = c === 1 ? "contact · frottement à " + f.contact + " de l'axe"
+    : t === 0 ? (serre ? "levier en mouvement · écart " + f.ecart : "levier relâché · écart " + f.ecart)
+    : serre ? (c === 0 ? "levier en mouvement · écart " + f.ecart : "rapprochement · pas encore de contact")
+    : "relâchement · pas de contact";
+  const texte = f.nom + " · " + etat;
+  if (sortie.textContent !== texte) sortie.textContent = texte;
 }
 function tic(now) {
   const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60; last = now;
   // serrer : la main pousse (τ = 0,12 s) ; relâcher : le ressort ramène, un peu plus vite (τ = 0,09 s) ; métal rigide, sans rebond
   t = calme.matches ? cible : t + (cible - t) * (1 - Math.exp(-dt / (cible > t ? 0.12 : 0.09)));
   if (Math.abs(cible - t) < 0.002) t = cible;
-  peindre();
+  peindre(); dire();
   frame = t !== cible ? requestAnimationFrame(tic) : 0;
 }
 function serrer(oui) {
   serre = oui; cible = oui ? 1 : 0;
-  stage.classList.toggle("fr-serre", oui);
+  // Répondre immédiatement en mode mouvements réduits, même pendant une transition.
+  if (calme.matches) {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0; last = 0; t = cible; peindre();
+  }
   bouton.setAttribute("aria-pressed", String(oui));
   bouton.textContent = oui ? "✋ Relâcher le levier" : "✊ Serrer le levier";
   dire();
-  if (!frame) { last = 0; frame = requestAnimationFrame(tic); }
+  if (!frame && t !== cible) { last = 0; frame = requestAnimationFrame(tic); }
 }
 function choisir(f) {
   if (!FREINS[f] || f === frein) return;
