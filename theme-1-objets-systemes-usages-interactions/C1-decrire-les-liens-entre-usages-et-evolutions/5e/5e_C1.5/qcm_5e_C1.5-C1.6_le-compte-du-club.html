@@ -380,7 +380,7 @@
     <span style="font-size:.82em;color:var(--sub)">Question <b id="qNum">1</b> / <b id="qTot">30</b></span>
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
-  <p class="q-texte" id="qTexte">—</p>
+  <p class="q-texte" id="qTexte">—</p><details id="b12-preuve" hidden style="margin:10px 0;padding:12px;border:1px solid var(--border,#789);border-radius:10px"><summary>🔎 Préparer ma preuve (facultatif, sans note)</summary><label for="b12-note"><span id="b12-prompt"></span></label><textarea id="b12-note" maxlength="240" rows="2" style="width:100%;margin-top:7px" placeholder="Mon repère / ma preuve…"></textarea><small>Ce brouillon ne change ni la note ni la réponse.</small></details><details id="b12-transfert" hidden style="margin:10px 0;padding:12px;border:1px solid var(--border,#789);border-radius:10px"><summary>🔁 Nouvelle situation (après validation)</summary><p>Un journal montre le compte « Club » à 12 h. Deux personnes avaient accès. Est-ce une preuve d’identité ?</p><details><summary>Comparer après avoir répondu mentalement</summary><p>Non. Le journal attribue une action au compte, pas avec certitude à une personne.</p></details></details>
   <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
@@ -927,6 +927,13 @@ function rendreQuestion(){
     let s=$("qBanque"); if(!s){ s=document.createElement("span"); s.id="qBanque"; $("qTot").after(s); }
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
+  const b12box=$("b12-preuve"),b12note=$("b12-note"),b12active=Q.n==="Ce que le compte partagé ne distingue pas";
+  b12box.hidden=!b12active;
+  if(b12active){ $("b12-prompt").textContent="Distingue ce qui figure dans la trace commune de ce que tu ne peux pas établir."; }
+  if(b12box.dataset.n!==Q.n){b12box.open=false;b12box.dataset.n=Q.n;}
+  const b12tr=$("b12-transfert");
+  if(b12tr){const v=b12active&&!!etat.validees[i];b12tr.hidden=!v;if(!v){b12tr.open=false;const d=b12tr.querySelector("details");if(d)d.open=false;}}
+
   if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";

@@ -120,3 +120,11 @@ Versions dérivées CC0 1.0, Sentinelle du Continuum ; auteurs et documents d’
 |---|---|---|
 | `Images/du_verbatim_a_l_algorigramme_b11.svg` | `Images/du_verbatim_a_l_algorigramme.svg` | Styles des textes, flèches et couleurs incorporés en attributs explicites. Distinguer ce que montre chaque représentation et ce qu'elle ne dit pas, même hors navigateur. |
 | `Images/six_familles_d_exigences_b11.svg` | `Images/six_familles_d_exigences.svg` | En-têtes, familles, corps et traits des lignes inscrits directement dans les objets. Lire la famille, sa question et le cas de Hangzhou sans se tromper de ligne. |
+
+
+## Boucle 12 — versions lecture et impression (SVG)
+
+Originals et attribution conservés ; versions dérivées des documents pédagogiques du dépôt, mêmes données, titres et descriptions.
+- `doc_parcours_cinq_etapes.svg` → `doc_parcours_cinq_etapes_b12.svg` : Distinguer le numéro de l'étape et les mots de l'action sans changer leur ordre. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
+- `doc_durees_par_etape.svg` → `doc_durees_par_etape_b12.svg` : Reconnaître les deux séries de durées avec légende et marqueurs originaux. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
+- `doc_six_familles_questions.svg` → `doc_six_familles_questions_b12.svg` : Séparer les six familles et leurs caractéristiques sans fournir de classement. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.

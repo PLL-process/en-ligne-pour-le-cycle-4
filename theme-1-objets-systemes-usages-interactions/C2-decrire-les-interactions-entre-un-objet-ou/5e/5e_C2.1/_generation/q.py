@@ -28,9 +28,9 @@ Le 04/11/2026 au soir, les mots de référence de la bête à cornes (« ce sont
 # 21/12/2026 : la carte des interacteurs et le tableau « lire un choix » donnaient la réponse avant qu'on la cherche
 # (les titres des familles, « la pluie »). Deux documents neutres les remplacent, dessinés par `_outils/document_qcm.py`
 # à partir de `documents_qcm_5e_C2.1.json` : ils donnent les faits, jamais le verdict (n°345).
-IMG_EMPRUNT = {"src": "Images/doc_emprunt_messages.svg",
+IMG_EMPRUNT = {"src": "Images/doc_emprunt_messages_b12.svg",
                "alt": "Quatre fiches : deux essais pour emprunter le vélo n° 12. Essai 1. Le téléphone envoie l'identifiant de l'abonnement : 4F7-208. Le serveur de la ville répond : autorisé. La borne déverrouille le vélo. Essai 2, même téléphone, même vélo. Le téléphone envoie la demande sans identifiant. Le serveur de la ville répond : refusé. Le vélo reste verrouillé."}
-IMG_RELEVE = {"src": "Images/doc_releve_devant_la_station.svg",
+IMG_RELEVE = {"src": "Images/doc_releve_devant_la_station_b12.svg",
               "alt": "Quatre fiches, un relevé fait devant la station. L'agent de maintenance ouvre le boîtier et sort un vélo bloqué. La pluie mouille l'écran-lecteur de la borne. Le trottoir porte la station, qui y est vissée. Les vélos ont un cadre bleu ; la borne les verrouille et les libère."}
 
 Q = []
@@ -67,8 +67,7 @@ q("C2.1", "Les trois questions de la bête à cornes", "La bête à cornes expri
    "comment fonctionne-t-il ? de quoi est-il fait ? combien coûte-t-il ?",
    "qui l'a fabriqué ? où le vend-on ? à quoi ressemble-t-il ?",
    "à qui rend-il service ? comment marche-t-il ? que coûte-t-il ?"],
-  "La bête à cornes regarde l'objet de l'EXTÉRIEUR : la personne qu'il aide, ce qu'il change, "
-  "et la raison pour laquelle il existe. Elle ne dit rien de ce qu'il y a dedans.",
+  "La bête à cornes regarde l'objet de l'EXTÉRIEUR : la personne qu'il aide, ce qu'il change, et la raison pour laquelle il existe. Elle ne dit rien de ce qu'il y a dedans. La solution technique peut changer tout en répondant au même besoin : le service ne se confond donc pas avec le mécanisme.",
   "Pour la station : à qui ? l'usager ; sur quoi ? le vélo ; dans quel but ? permettre à l'usager "
   "de prendre un vélo et de le rendre en ville.",
   "Mêler aux trois questions une question sur la matière, le prix ou le fonctionnement de l'objet.",

@@ -185,6 +185,13 @@ def construire(gabarit: str, sortie: str) -> None:
     s = intituler_codes.poser_texte(s)   # chaque étiquette de code dit sa compétence au survol
     s = _poser_aides(s, sortie)   # les aides et les pièges du lot (n°339) : sans cela, régénérer les effacerait
     s = LISIBILITE.poser_page(s, sortie)   # la lisibilité à l'écran, en dernier (n°283)
+    # B12 : accès à la figure originale depuis la question, après génération.
+    s = s.replace('</figcaption></figure>', '</figcaption><p><a id="b12-original" hidden target="_blank" rel="noopener">Ouvrir le document d’origine</a></p></figure>', 1)
+    if 'id="b12-original"' not in s:
+        raise SystemExit("Figure originale B12 absente")
+    s = s.replace('if(Q.img){ $("qFigure").hidden=false;', 'const b12Lien=$("b12-original"); const b12Src=Q.img&&Q.img.src; b12Lien.hidden=!(b12Src&&b12Src.endsWith("_b12.svg")); if(!b12Lien.hidden)b12Lien.href=b12Src.replace("_b12.svg",".svg");else b12Lien.removeAttribute("href");\n  if(Q.img){ $("qFigure").hidden=false;',1)
+    if 'const b12Lien=' not in s:
+        raise SystemExit("Câblage figure B12 absent")
     open(sortie, "w", encoding="utf-8").write(s)
     print("QCM écrit : %s (%d questions, %d illustrées)"
           % (sortie, len(banque.Q), sum(1 for x in banque.Q if "img" in x)))

@@ -72,3 +72,11 @@ Versions dérivées CC0 1.0, Sentinelle du Continuum ; auteurs et documents d’
 | Version | Original préservé | Gain et contrôle |
 |---|---|---|
 | `Images/familles_de_solutions_b11.svg` | `Images/familles_de_solutions.svg` | Restaurer les trois ensembles et leur égalité de présentation, y compris les exemples. La formulation sur les solutions passives distingue l’énergie dédiée à l’usage (pas un bilan de fabrication nul). Explorer trois familles sans sélectionner une solution à la place de l’élève. |
+
+
+## Boucle 12 — versions lecture et impression (SVG)
+
+Originals et attribution conservés ; versions dérivées des documents pédagogiques du dépôt, mêmes données, titres et descriptions.
+- `doc_cases_vides.svg` → `doc_cases_vides_b12.svg` : Garder les cases manquantes distinctes des zéros ; toutes les valeurs originales sont conservées. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
+- `doc_releves_journee_juin.svg` → `doc_releves_journee_juin_b12.svg` : Lire le relevé par ligne et comparer les mêmes points et heures. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
+- `doc_cout_deux_solutions.svg` → `doc_cout_deux_solutions_b12.svg` : Comparer les deux coûts dans la même unité sans sélectionner la solution. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.

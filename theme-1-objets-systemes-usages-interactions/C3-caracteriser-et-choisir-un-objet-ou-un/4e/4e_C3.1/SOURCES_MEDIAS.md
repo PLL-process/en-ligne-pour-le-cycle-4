@@ -68,3 +68,10 @@ Versions dérivées CC0 1.0, Sentinelle du Continuum ; auteurs et documents d’
 |---|---|---|
 | `Images/appareils_de_mesure_b11.svg` | `Images/appareils_de_mesure.svg` | Attributs explicites pour les valeurs et règles, conservant chaque association d’origine. Choisir un appareil d’après la grandeur et lire l’unité sans confusion de ligne. |
 | `Images/du_besoin_aux_caracteristiques_b11.svg` | `Images/du_besoin_aux_caracteristiques.svg` | Trois colonnes et flèches avec texte explicite et contraste vérifié, sans chiffres ajoutés. Suivre le chemin parole → grandeur / unité / seuil à renseigner, sans seuil fourni. |
+
+
+## Boucle 12 — versions lecture et impression (SVG)
+
+Originals et attribution conservés ; versions dérivées des documents pédagogiques du dépôt, mêmes données, titres et descriptions.
+- `doc_co2_fabrication_et_par_km.svg` → `doc_co2_fabrication_et_par_km_b12.svg` : Distinguer les deux unités de CO₂ sans mélanger fabrication et usage. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
+- `doc_phrases_du_maire.svg` → `doc_phrases_du_maire_b12.svg` : Identifier les verbatims du maire comme données à traduire, pas comme seuils déjà fixés. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.

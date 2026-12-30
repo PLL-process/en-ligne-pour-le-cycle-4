@@ -119,3 +119,10 @@ Versions dérivées CC0 1.0, Sentinelle du Continuum ; auteurs et documents d’
 | `Images/lire_un_choix_de_conception_b11.svg` | `Images/lire_un_choix_de_conception.svg` | Rendre les quatre colonnes et les rangées lisibles, avec la distinction visuelle d’origine matérialisée. Comparer forme, raison, interacteur et domaine sans perdre la relation dans la même ligne. |
 | `Images/shenzhen_sainte_luce_b11.svg` | `Images/shenzhen_sainte_luce.svg` | Restaurer les intitulés, les trois lignes et les repères de transfert sans changer le scénario. L’adaptation à la pluie est maintenant une hypothèse à vérifier, pas une certitude. Relire la comparaison de la station simulée et du transfert martiniquais, dans la correction seule. |
 | `Images/station_A_station_B_portable_b11.svg` | `Images/station_A_station_B_portable.svg` | Conserver la géométrie à la même échelle ; projection de la cote et repère du trottoir commun, légendes alignées. Comparer deux solutions à partir de la même référence de hauteur, sans classement. |
+
+
+## Boucle 12 — versions lecture et impression (SVG)
+
+Originals et attribution conservés ; versions dérivées des documents pédagogiques du dépôt, mêmes données, titres et descriptions.
+- `doc_emprunt_messages.svg` → `doc_emprunt_messages_b12.svg` : Lire les messages successifs comme des écrans d'une même transaction. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
+- `doc_releve_devant_la_station.svg` → `doc_releve_devant_la_station_b12.svg` : Repérer les valeurs d'observation sans confondre colonne et unité. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.

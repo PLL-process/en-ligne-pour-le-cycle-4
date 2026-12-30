@@ -117,3 +117,11 @@ Versions dérivées CC0 1.0, Sentinelle du Continuum ; auteurs et documents d’
 | `Images/trois_destinataires_b11.svg` | `Images/trois_destinataires.svg` | Restaurer les textes clairs et les tailles exactes dans chaque carte ; export indépendant du moteur. Les trois destinataires restent comparables sans perdre les contraintes de temps ni de vocabulaire. |
 | `Images/algorigramme_borne_avant_b11.svg` | `Images/algorigramme_borne_avant.svg` | Redessin avec losange plus large, repères Oui/Non isolés et branches orthogonales. Lire le parcours fautif sans confondre les issues ; ordre historique conservé. |
 | `Images/six_modes_de_representation_portable_b11.svg` | `Images/six_modes_de_representation_portable.svg` | Six fiches successives : mode, apport et angle mort, avec mots clés alignés. Comparaison par lecture verticale, sans choisir pour l’élève. |
+
+
+## Boucle 12 — versions lecture et impression (SVG)
+
+Originals et attribution conservés ; versions dérivées des documents pédagogiques du dépôt, mêmes données, titres et descriptions.
+- `doc_abandons_par_profil.svg` → `doc_abandons_par_profil_b12.svg` : Aligner profils, effectifs et abandons sur lignes alternées sans calculer les taux. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
+- `doc_abandons_par_etape.svg` → `doc_abandons_par_etape_b12.svg` : Faire partir les barres de la même origine ; zéro n'a plus de longueur fictive. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.
+- `doc_quatre_idees.svg` → `doc_quatre_idees_b12.svg` : Comparer coût/effet/délai sans couleur signalant un gagnant. Édition claire imprimable, alignement par rangée, texte explicite et taille intrinsèque augmentée.

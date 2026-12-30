@@ -381,7 +381,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><p><a id="b12-original" hidden target="_blank" rel="noopener">Ouvrir le document d’origine</a></p></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -436,7 +436,7 @@ const QUESTIONS = [
 /* ═══ C3.1 ═══ */
 {c:"C3.1",n:"Matériau",q:"Un matériau, c'est…",
  o:["la matière dont l'objet est fait","la forme que la machine donne à la pièce","l'énergie qui fait fonctionner l'objet","le prix de vente de l'objet fini"],r:0,
- expl:"On choisit un matériau pour des propriétés mesurables : masse, résistance, tenue à l'eau, conductivité, coût.",
+ expl:"On choisit un matériau pour des propriétés mesurables : masse, résistance, tenue à l'eau, conductivité, coût. La masse mesurée et le coût d’une pièce dépendent aussi de ses dimensions et de sa fabrication : compare des pièces qui assurent le même service.",
  ex:"L'aluminium est retenu sur un véhicule pour son rapport résistance/masse.",
  err:"Confondre le matériau et le procédé qui lui donne sa forme.",
  d:["","Cela, c'est le résultat d'un procédé de mise en forme, pas le matériau lui-même.","L'énergie fait fonctionner ; le matériau constitue.","Le prix dépend du matériau, entre autres — il ne le définit pas."],
@@ -565,7 +565,7 @@ const QUESTIONS = [
  d:["Le vélo-cargo n’a pas été essayé sur sol mouillé : impossible d’en déduire ce résultat.","Elle n'a justement touché qu'un seul des deux essais.","Plus réaliste peut-être, mais pas comparable.",""],
  ret:"Une seule variable change à la fois."},
 {c:"C3.4",n:"Ce que le tableau ne dit pas",q:"La fourgonnette, la plus lourde, freine le plus long. Peut-on en tirer la règle « plus un véhicule est lourd, plus il freine long » ?",
- img:{src:"Images/doc_mesures_trois_vehicules.svg",alt:"Trois fiches de mesures. Vélo-cargo électrique : masse 48 kg, freinage à 15 km/h sur 3,2 m, rayon de braquage 2,1 m, bruit 54 décibels. Fourgonnette électrique : masse 1350 kg, freinage sur 5,8 m, rayon de braquage 5,4 m, bruit 62 décibels. Robot de livraison : masse 95 kg, freinage sur 1,6 m, rayon de braquage 1,2 m, bruit 49 décibels."},
+ img:{src:"Images/doc_mesures_trois_vehicules_b12.svg",alt:"Trois fiches de mesures. Vélo-cargo électrique : masse 48 kg, freinage à 15 km/h sur 3,2 m, rayon de braquage 2,1 m, bruit 54 décibels. Fourgonnette électrique : masse 1350 kg, freinage sur 5,8 m, rayon de braquage 5,4 m, bruit 62 décibels. Robot de livraison : masse 95 kg, freinage sur 1,6 m, rayon de braquage 1,2 m, bruit 49 décibels."},
  o:["oui : la fourgonnette suffit à le prouver","non : le vélo-cargo, plus léger, freine plus long que le robot","oui : les trois véhicules vont dans ce sens","non : la masse ne change jamais rien à une distance de freinage"],r:1,
  expl:"Le vélo-cargo (48 kg) freine sur 3,2 m ; le robot (95 kg), deux fois plus lourd, sur 1,6 m. La règle « plus lourd, plus long » ne tient pas sur ces trois véhicules : leurs freins, leurs pneus et leur empattement changent aussi. Quand plusieurs choses varient à la fois, aucune ne peut être désignée comme LA cause.",
  ex:"Pour trancher, il faudrait charger LE MÊME véhicule à deux masses différentes — la règle du « on ne fait varier qu'une chose », appliquée aux véhicules et plus seulement aux essais.",
@@ -581,7 +581,7 @@ const QUESTIONS = [
  d:["Elle ne dit rien de l'encombrement.","Il compte pour le voisinage, pas pour passer.","Elle décide de la tournée, pas du passage.",""],
  ret:"La mesure décisive dépend du besoin."},
 {c:"C3.4",n:"Ce qu'une mesure ne dit pas",q:"Ce document donne la masse, le freinage, le braquage et le bruit. Il ne dit rien…",
- img:{src:"Images/doc_mesures_trois_vehicules.svg",alt:"Trois fiches de mesures. Vélo-cargo électrique : masse 48 kg, freinage à 15 km/h sur 3,2 m, rayon de braquage 2,1 m, bruit 54 décibels. Fourgonnette électrique : masse 1350 kg, freinage sur 5,8 m, rayon de braquage 5,4 m, bruit 62 décibels. Robot de livraison : masse 95 kg, freinage sur 1,6 m, rayon de braquage 1,2 m, bruit 49 décibels."},
+ img:{src:"Images/doc_mesures_trois_vehicules_b12.svg",alt:"Trois fiches de mesures. Vélo-cargo électrique : masse 48 kg, freinage à 15 km/h sur 3,2 m, rayon de braquage 2,1 m, bruit 54 décibels. Fourgonnette électrique : masse 1350 kg, freinage sur 5,8 m, rayon de braquage 5,4 m, bruit 62 décibels. Robot de livraison : masse 95 kg, freinage sur 1,6 m, rayon de braquage 1,2 m, bruit 49 décibels."},
  o:["de la maniabilité en espace réduit","de la distance d'arrêt sur sol sec","du coût, de la durée de vie, de la pluie","du niveau sonore en fonctionnement"],r:2,
  expl:"Une mesure est toujours partielle. Savoir ce qu'elle ne couvre pas fait partie de savoir la lire.",
  ex:"C'est pour cela qu'on croise plusieurs mesures avant de décider.",
@@ -611,7 +611,7 @@ const QUESTIONS = [
  d:["On peut re-mesurer, mais le constat reste le constat.","Une exigence n'est pas une note : elle est remplie ou non.","Le prix ne rachète pas une exigence non satisfaite.",""],
  ret:"Une exigence est remplie ou non ; elle ne se moyenne pas."},
 {c:"C3.3",n:"Qui passe",q:"Quels véhicules respectent les quatre exigences du centre ?",
- img:{src:"Images/doc_cahier_des_charges_centre.svg",alt:"Quatre fiches. Le centre exige, au moins : charge utile 80 kg, autonomie 35 km, adaptation aux ruelles 4 sur 5, adaptation à la pluie 3 sur 5. Vélo-cargo électrique, S1 : 120 kg, 55 km, ruelles 5 sur 5, pluie 3 sur 5. Fourgonnette électrique, S2 : 650 kg, 210 km, ruelles 2 sur 5, pluie 5 sur 5. Robot de livraison, S3 : 80 kg, 38 km, ruelles 5 sur 5, pluie 2 sur 5."},
+ img:{src:"Images/doc_cahier_des_charges_centre_b12.svg",alt:"Quatre fiches. Le centre exige, au moins : charge utile 80 kg, autonomie 35 km, adaptation aux ruelles 4 sur 5, adaptation à la pluie 3 sur 5. Vélo-cargo électrique, S1 : 120 kg, 55 km, ruelles 5 sur 5, pluie 3 sur 5. Fourgonnette électrique, S2 : 650 kg, 210 km, ruelles 2 sur 5, pluie 5 sur 5. Robot de livraison, S3 : 80 kg, 38 km, ruelles 5 sur 5, pluie 2 sur 5."},
  o:["les trois véhicules","le vélo-cargo et la fourgonnette","le vélo-cargo, et lui seul","aucun des trois"],r:2,
  expl:"Vélo-cargo : 120 ≥ 80, 55 ≥ 35, 5 ≥ 4, 3 ≥ 3. Les quatre passent, dont la dernière tout juste. La fourgonnette rate les ruelles (2 pour 4 exigé) ; le robot rate la pluie (2 pour 3 exigé).",
  ex:"Le vélo-cargo a 3 sur 5 sous la pluie pour un seuil de 3 : c'est un cas limite, il faut le voir.",
@@ -634,7 +634,7 @@ const QUESTIONS = [
  d:["Il ordonne les solutions, ce qui est utile.","Les trois notes, et leur poids, ont été choisis : ce n'est pas une mesure.","","Aucun indicateur ne remplace la décision."],
  ret:"Un indicateur est un choix rendu visible, pas une mesure."},
 {c:"C3.3",n:"Le besoin change",q:"Le centre change de besoin : 400 kg à livrer, sur 150 km, hors du centre-ville. Quel véhicule convient maintenant ?",
- img:{src:"Images/doc_cahier_des_charges_centre.svg",alt:"Quatre fiches. Le centre exige, au moins : charge utile 80 kg, autonomie 35 km, adaptation aux ruelles 4 sur 5, adaptation à la pluie 3 sur 5. Vélo-cargo électrique, S1 : 120 kg, 55 km, ruelles 5 sur 5, pluie 3 sur 5. Fourgonnette électrique, S2 : 650 kg, 210 km, ruelles 2 sur 5, pluie 5 sur 5. Robot de livraison, S3 : 80 kg, 38 km, ruelles 5 sur 5, pluie 2 sur 5."},
+ img:{src:"Images/doc_cahier_des_charges_centre_b12.svg",alt:"Quatre fiches. Le centre exige, au moins : charge utile 80 kg, autonomie 35 km, adaptation aux ruelles 4 sur 5, adaptation à la pluie 3 sur 5. Vélo-cargo électrique, S1 : 120 kg, 55 km, ruelles 5 sur 5, pluie 3 sur 5. Fourgonnette électrique, S2 : 650 kg, 210 km, ruelles 2 sur 5, pluie 5 sur 5. Robot de livraison, S3 : 80 kg, 38 km, ruelles 5 sur 5, pluie 2 sur 5."},
  o:["le robot, le plus à l'aise en ruelle","le vélo-cargo, qui passait déjà","la fourgonnette, seule à porter 400 kg","aucun : il faut un moteur thermique"],r:2,
  expl:"La fourgonnette porte 650 kg et roule 210 km : elle tient le nouveau besoin. Notre première réponse n'était pas fausse : elle répondait à un autre besoin. C'est toute la leçon de la compétence.",
  ex:"Changez le cahier des charges, et le classement change avec lui.",
@@ -927,6 +927,7 @@ function rendreQuestion(){
     let s=$("qBanque"); if(!s){ s=document.createElement("span"); s.id="qBanque"; $("qTot").after(s); }
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
+  const b12Lien=$("b12-original"); const b12Src=Q.img&&Q.img.src; b12Lien.hidden=!(b12Src&&b12Src.endsWith("_b12.svg")); if(!b12Lien.hidden)b12Lien.href=b12Src.replace("_b12.svg",".svg");else b12Lien.removeAttribute("href");
   if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";

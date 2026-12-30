@@ -380,7 +380,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure>
+  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><p><a id="b12-original" hidden target="_blank" rel="noopener">Ouvrir le document d’origine</a></p></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
     <button class="btn" id="btnValider">✔ Valider ma réponse</button>
@@ -434,9 +434,9 @@
 const QUESTIONS = [
 /* ═══ C3.1 ═══ */
 {c:"C3.1",n:"Caractéristique vérifiable",q:"Voici ce que le maire demande pour ses vélos. Que faut-il ajouter à ces phrases pour pouvoir les vérifier ?",
- img:{src:"Images/doc_phrases_du_maire.svg",alt:"Le maire dit ce qu'il veut pour les vélos, en quatre phrases : « Qu'ils durent. » « Qu'ils ne coûtent pas un bras. » « Qu'on puisse les réparer. » « Qu'on ne les retrouve pas au fond du canal. »"},
+ img:{src:"Images/doc_phrases_du_maire_b12.svg",alt:"Le maire dit ce qu'il veut pour les vélos, en quatre phrases : « Qu'ils durent. » « Qu'ils ne coûtent pas un bras. » « Qu'on puisse les réparer. » « Qu'on ne les retrouve pas au fond du canal. »"},
  o:["un adjectif bien choisi et précis","une grandeur, une unité et un seuil","l'avis de l'utilisateur final","le nom du fabricant du matériel"],r:1,
- expl:"Sans grandeur on ne sait pas quoi observer ; sans unité le nombre ne veut rien dire ; sans seuil on ne peut pas trancher. Quand la caractéristique ne se chiffre pas (« module remplaçable »), une condition oui/non que tout le monde contrôle de la même façon fait le même office.",
+ expl:"Sans grandeur on ne sait pas quoi observer ; sans unité le nombre ne veut rien dire ; sans seuil on ne peut pas trancher. Quand la caractéristique ne se chiffre pas (« module remplaçable »), une condition oui/non que tout le monde contrôle de la même façon fait le même office. Un seuil proposé par l’équipe n’est pas encore un seuil accepté : note son statut et demande sa validation avant de conclure à la conformité.",
  ex:"« Durée de vie ≥ 8 ans » se vérifie. « Doit durer » ne se vérifie pas.",
  err:"Se contenter d'un adjectif dans un cahier des charges.",
  d:["« Très solide » reste une impression : rien à mesurer, rien à comparer.","","Utile, mais un avis ne se compare pas d'une solution à l'autre.","Il ne dit rien de ce que l'objet fait."],
@@ -529,7 +529,7 @@ const QUESTIONS = [
  d:["Diviser par les années oublie les kilomètres : deux flottes peuvent rouler très différemment en un an.","Une seule année ne suffit pas : les 118 kg comptent toute la vie du vélo. Multiplie par ses 10 ans.","","Diviser du CO₂ par du CO₂ ne dit rien du service rendu. Cherche ce que le vélo offre aux usagers."],
  ret:"On divise l'impact total par le service total."},
 {c:"C3.2",n:"L'écart se déplace",q:"Du composite à l'acier recyclé, que devient l'écart quand on compte le CO₂ par kilomètre, et non plus par vélo ?",
- img:{src:"Images/doc_co2_fabrication_et_par_km.svg",alt:"Deux séries de barres pour quatre flottes. CO₂ à la fabrication, par vélo : acier recyclé 58 kilogrammes, acier robuste 96, aluminium léger 134, composite 210. CO₂ par kilomètre parcouru, sur toute la vie : acier recyclé 5,6 grammes, acier robuste 6,3, aluminium léger 8,3, composite 13,1."},
+ img:{src:"Images/doc_co2_fabrication_et_par_km_b12.svg",alt:"Deux séries de barres pour quatre flottes. CO₂ à la fabrication, par vélo : acier recyclé 58 kilogrammes, acier robuste 96, aluminium léger 134, composite 210. CO₂ par kilomètre parcouru, sur toute la vie : acier recyclé 5,6 grammes, acier robuste 6,3, aluminium léger 8,3, composite 13,1."},
  o:["il se réduit : de 3,6 fois à 2,3 fois","il reste le même : 3,6 fois dans les deux cas","il s'inverse : l'acier recyclé émet le plus","il disparaît : les deux émettent autant"],r:0,
  expl:"À la fabrication : 210 kg contre 58 kg, soit 3,6 fois plus. Par kilomètre, une fois l'entretien ajouté et le total divisé par les kilomètres de toute la vie : 13,1 g contre 5,6 g, soit 2,3 fois plus. L'ordre reste le même, mais l'écart n'est plus le même.",
  ex:"Une flotte 3,6 fois plus émettrice à la fabrication ne l'est plus que 2,3 fois par kilomètre.",
@@ -923,6 +923,7 @@ function rendreQuestion(){
     let s=$("qBanque"); if(!s){ s=document.createElement("span"); s.id="qBanque"; $("qTot").after(s); }
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
+  const b12Lien=$("b12-original"); const b12Src=Q.img&&Q.img.src; b12Lien.hidden=!(b12Src&&b12Src.endsWith("_b12.svg")); if(!b12Lien.hidden)b12Lien.href=b12Src.replace("_b12.svg",".svg");else b12Lien.removeAttribute("href");
   if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
