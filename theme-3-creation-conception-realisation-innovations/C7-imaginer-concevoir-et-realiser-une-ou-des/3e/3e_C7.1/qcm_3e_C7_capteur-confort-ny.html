@@ -393,7 +393,20 @@
     <span style="font-size:.82em;color:var(--sub)">Question <b id="qNum">1</b> / <b id="qTot">30</b></span>
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
-  <p class="q-texte" id="qTexte">—</p>
+  <p class="q-texte" id="qTexte">—</p> 
+  <div id="q12Thermo" hidden style="margin:10px 0 16px;padding:14px;border:1px solid var(--border,#29456a);border-radius:14px">
+    <strong>Le modèle thermique de la séquence</strong>
+    <p style="font-size:.92em">Fais varier la température degré par degré. Observe quand le voyant change, puis propose le seuil. Il n'est pas affiché.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+      <label for="q12T" style="flex:1 1 200px">Température simulée : <output id="q12Valeur" for="q12T">24 °C</output></label>
+      <span id="q12Etat" role="status" aria-live="polite">Pas d’alerte — voyant éteint</span>
+      <span id="q12Led" aria-hidden="true" style="width:18px;height:18px;border:2px solid currentColor;border-radius:50%;background:#738096"></span>
+    </div>
+    <input type="range" id="q12T" min="15" max="40" step="1" value="24" aria-label="Température simulée en degrés Celsius" style="width:100%;min-height:44px;accent-color:#5b9cda">
+    <div aria-hidden="true" style="display:flex;justify-content:space-between;font-size:.85em"><span>15 °C</span><span>40 °C</span></div>
+    <small>Simulation, pas une mesure réelle. Cette manipulation ne change ni ta note ni tes réponses.</small>
+  </div>
+
   <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><button id="b11Original" type="button" aria-pressed="false" data-b11-src="Images/doc_protocole_seuil_lecture_b11.svg" data-b11-original="Images/doc_protocole_seuil.svg" hidden>Voir le document d’origine</button></figure>
   <div class="options" id="qOptions" role="group" aria-label="Choix de réponse"></div>
   <div class="q-actions">
@@ -686,6 +699,19 @@ const QUESTIONS = [
 /* ═══════════ Moteur du QCM ═══════════ */
 const KEY="qcm_3e_C7.1-C8.1_capteur_confort";
 const $=id=>document.getElementById(id);
+/* C7-confort : même modèle thermique que la séquence */
+const SEUIL_Q12 = 28;
+function majQ12(){
+  const t = parseInt($("q12T").value, 10);
+  const on = t > SEUIL_Q12;
+  $("q12Valeur").textContent=t+" °C";
+  $("q12Etat").textContent=on?"Alerte — voyant allumé":"Pas d’alerte — voyant éteint";
+  $("q12Led").classList.toggle("q12-on",on);
+  $("q12Led").style.background=on?"#ef4444":"#738096";
+}
+$("q12T").addEventListener("input",majQ12);
+majQ12();
+/* fin C7-confort */
 /* `demande` remplace une boîte de confirmation : le premier clic annonce, le
    second dans les six secondes exécute. On ne supprime jamais une confirmation
    destructive — on la rend non bloquante. */
@@ -999,6 +1025,7 @@ function rendreQuestion(){
     let s=$("qBanque"); if(!s){ s=document.createElement("span"); s.id="qBanque"; $("qTot").after(s); }
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
+  $("q12Thermo").hidden=Q.n!=="Trouver le seuil";
   if(Q.img){ $("qFigure").hidden=false; if(Q.img.src!==b11Info.source) $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   b11Document(Q,i);
