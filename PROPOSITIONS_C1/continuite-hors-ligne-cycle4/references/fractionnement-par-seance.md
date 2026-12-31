@@ -20,3 +20,7 @@ Déclencheur : une séquence comporte plusieurs séances, des médias volumineux
 
 ## Cas de référence rentrée 2027
 Le téléchargement complet du lampadaire a rencontré « Quota exceeded. » dans Chrome cloud. La dixième passe cible cinq séquences et 19 séances, sans modifier les exercices et les médias. L'inventaire est comparé aux blobs de main et le worker est testé avec les octets réels en environnement simulé ; un pilote en véritable navigateur reste une porte distincte. Ne pas généraliser à toutes les séquences sans refaire la cartographie et cette recette. 
+
+## Retour du test réel Edge : lien natif à ne pas confondre avec fetch
+
+Le 31/12, 70/70 octets du lot lampadaire S5 contrôlés hors réseau, mais le clic de téléchargement .pkt direct s'est soldé par « Download.path: canceled ». V2 : interception des liens natifs inventoriés sur le parcours, lectura de CacheStorage, taille et empreinte Git vérifiées, URL Blob temporaire et vrai nom du fichier, révoquer après téléchargement ; rien télécharger si incohérent hors réseau, conserver le téléchargement normal si la copie manque en ligne. Nouveau test Edge isolé, serveur arrêté / contexte offline : 70/70 exacts, lien .pkt réel téléchargé SHA Git 23b0d1269269efa1f80716cac48abbd1750bcb72, page secours accessible, zéro erreur JS. C'est une preuve de téléchargement, pas d'ouverture de Packet Tracer. Les autres lots sont à tester réellement. Retenir ce contrôle dans la recette C2/C3.
