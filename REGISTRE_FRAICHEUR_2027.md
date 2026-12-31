@@ -86,3 +86,15 @@ Toute demande antérieure d'un quota (10/20/30) demeure une méthode de lot, jam
 Par séquence et étape : établissement ou poste type (élève/prof/TNI), date de l'observation, application, version réellement installée (preuve : À propos/inventaire autorisé, pas une simple version supposée), OS, version montrée par capture originale (ou indéterminée), geste/menus/boîte de dialogue, version actuelle du studio, écart fonctionnel/visuel, criticité pour l'élève, décision [conserver / annotation / nouvelle capture authentique / double variante / test classe / mise à jour par service informatique].
 
 Contrôler en priorité les captures Scratch 3, Filius, Packet Tracer, Arduino IDE, GanttProject, mBlock, Vittascience, draw.io, Onshape/CAO, Calc/Impress et les autres logiciels mentionnés dans les séquences. Les captures de versions web doivent être datées, comparées au véritable service. Ne pas remplacer une capture de version collège valable par une plus récente du studio ; une capture n'est nécessaire que si étape/geste, menu, bouton, icône ou résultat conditionne l'autonomie de l'élève, ou si version de référence a réellement changé. Si les deux établissements diffèrent, distinguer les variantes ou indiquer un chemin commun éprouvé. Aucune mise à jour du parc collège sans mandat du service informatique ; aucune collecte de données élèves, de secrets ni scan du réseau. Les versions collège indéterminées restent explicitement à confirmer.
+
+### Premier contrôle documentaire (31/12, 11 h 25 ; pas un inventaire du parc)
+
+| Séquence de rentrée | Version identifiable dans la page consultée | Version réellement installée au collège | Décision provisoire |
+|---|---|---|---|
+| 5e C4.1-C4.8 Lampadaire intelligent | Packet Tracer 8.2 | Non vérifiée dans chacun des deux collèges | Comparer les gestes concernés après preuve poste école. |
+| 5e C4.7-C4.8 Réseau local | Packet Tracer 8.2 / 8.2.0 | Non vérifiée | Priorité vérification menus/adressage. |
+| 4e C4.7-C4.9 SOS serre | Packet Tracer 8.2 / 8.2.0 | Non vérifiée | Priorité vérification menus et objets/captures. |
+| 3e C4.1-C4.2 Énergie station | Aucune version explicite identifiée dans le texte lu | Non vérifiée | Établir quelles captures d'outils sont nécessaires à la manipulation. |
+| 3e C9.1 TP mBot2 Python | mBlock et Vittascience cités, aucune version chiffrée explicite | Non vérifiée | Vérifier client/installation réellement disponibles ; ressources web datées. |
+
+Ces mentions de version textuelles ne prouvent ni version des captures individuelles ni logiciel installé au collège. Aucune capture n'a été remplacée. À compléter avec un inventaire autorisé, ou des captures « À propos » des postes de technologie, à la rentrée. Les versions studio Filius, Scratch, Arduino IDE, GanttProject et autres ne sont pas assimilées à celles des écoles.
