@@ -312,6 +312,15 @@
 .b13-calib[hidden],.b13-lecture[hidden],.b13-transfer[hidden]{display:none!important}
 @media print{.b13-calib,.b13-lecture,.b13-transfer{display:none!important}}
 </style>
+<style id="b11-document-zoom-style">
+#qFigure .b11-doc-viewport{max-width:100%;margin:auto;min-width:0}
+#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:auto;max-height:min(65vh,700px);border:1px solid var(--border,#274a8a);border-radius:8px;overscroll-behavior:contain}
+#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:125%!important;max-width:none!important;margin:0!important;border:0;border-radius:4px}
+#qFigure #b11DocZoom{display:block;min-height:44px;margin:6px auto;white-space:normal}
+#qFigure #b11DocZoom:focus-visible,#qFigure .b11-doc-viewport:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:3px}
+@media (min-width:800px){#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:min(125%,900px)!important}}
+@media print{#qFigure #b11DocZoom{display:none!important}#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:visible;max-height:none;border:0}#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:100%!important;max-width:400px!important}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -332,7 +341,7 @@
 <div class="badges">
   <span class="badge niveau">5e</span>
   <span title="Programme 2024 — 5e_C7.1 : Suivre un processus de conception et de réalisation dans une durée, avec des tâches identifiées." class="badge code">5e_C7.1</span> <span title="Programme 2024 — 5e_C8.3 : Vérifier le comportement et les performances d’un objet technique en suivant un protocole fourni." class="badge code">5e_C8.3</span> <span title="Programme 2024 — 5e_C9.3 : Réaliser et mettre au point un programme simple commandant un objet ou système technique." class="badge code">5e_C9.3</span>
-  <span class="badge theme">30 questions · chaque proposition fausse est réfutée</span>
+  <span class="badge theme">30 questions · dont 8 illustrées par des documents à lire · chaque proposition fausse est réfutée</span>
 </div>
 <p style="text-align:center"><a href="sequence_5e_C7_mini-projet-objet.html">⬅ Revenir à la séquence</a></p>
 
@@ -423,7 +432,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption><button id="b11Original" type="button" aria-pressed="false" data-b11-src="Images/doc_planning_equipe_lecture_b11.svg" data-b11-original="Images/doc_planning_equipe.svg" hidden>Voir le document d’origine</button><button id="b12Original" type="button" aria-pressed="false" hidden style="min-height:44px;padding:8px 12px">Voir le document d’origine</button></figure><details class="b13-lecture" id="b13Lecture" hidden><summary>Ouvrir la lecture détaillée du même document</summary>
+  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><figcaption id="qImgCap"></figcaption><button id="b11Original" type="button" aria-pressed="false" data-b11-src="Images/doc_planning_equipe_lecture_b11.svg" data-b11-original="Images/doc_planning_equipe.svg" hidden>Voir le document d’origine</button><button id="b12Original" type="button" aria-pressed="false" hidden style="min-height:44px;padding:8px 12px">Voir le document d’origine</button></figure><details class="b13-lecture" id="b13Lecture" hidden><summary>Ouvrir la lecture détaillée du même document</summary>
  <p id="b13Legende">Document complémentaire, mêmes données. Le document compact reste accessible au-dessus.</p>
  <div class="b13-defile" role="region" aria-label="Document détaillé, défilement local" tabindex="0"><img id="b13Image" alt="" loading="lazy" decoding="async" data-loupe="non"></div>
  <a id="b13Lien" target="_blank" rel="noopener">Ouvrir le détail vectoriel dans un nouvel onglet</a>
@@ -1132,8 +1141,8 @@ function rendreQuestion(){
     let s=$("qBanque"); if(!s){ s=document.createElement("span"); s.id="qBanque"; $("qTot").after(s); }
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
-  if(Q.img){ $("qFigure").hidden=false; if(Q.img.src!==b11Info.source) $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
-  else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
+  if(Q.img){ $("qFigure").hidden=false; if(Q.img.src!==b11Info.source) $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImg").setAttribute("aria-label", $("qImg").alt ? "Agrandir l'image : " + $("qImg").alt : "Agrandir l'image"); $("qImgCap").textContent="📷 Document à lire pour répondre"; }
+  else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); $("qImg").alt=""; $("qImg").removeAttribute("aria-label"); }
   b11Document(Q,i);
   b12Actualise(Q,i);
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
@@ -1582,7 +1591,7 @@ setMode(etat.mode||"complet");
       img.classList.add("loupe-cliquable");
       img.tabIndex = 0;
       img.setAttribute("role", "button");
-      img.setAttribute("aria-label", img.alt ? "Agrandir l'image : " + img.alt : "Agrandir l'image");
+      if (img.id === "qImg" && img.closest("figure").hidden) img.removeAttribute("aria-label"); else img.setAttribute("aria-label", img.alt ? "Agrandir l'image : " + img.alt : "Agrandir l'image");
       if (!img.getAttribute("title")) {
         img.setAttribute("title", "Cliquer pour agrandir");
       }
@@ -1851,5 +1860,9 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-document-zoom-js">(()=>{'use strict';const f=document.getElementById('qFigure'), img=document.getElementById('qImg'), view=document.getElementById('b11DocViewport'), btn=document.getElementById('b11DocZoom'), q=document.getElementById('qTexte');if(!f||!img||!view||!btn||!q)return;let cle=null;
+function mode(on){view.classList.toggle('b11-doc-agrandi',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Ajuster le document à la page':'Agrandir le document ici';if(on){view.setAttribute('tabindex','0');view.setAttribute('role','region');view.setAttribute('aria-label','Document agrandi, défiler pour le lire');}else{view.removeAttribute('tabindex');view.removeAttribute('role');view.removeAttribute('aria-label');view.scrollTop=0;view.scrollLeft=0;}}
+function synchroniser(){const k=q.textContent+'|'+(img.getAttribute('src')||'');if(k!==cle){cle=k;mode(false);}}
+btn.addEventListener('click',()=>{synchroniser();mode(btn.getAttribute('aria-pressed')!=='true');});new MutationObserver(synchroniser).observe(img,{attributes:true,attributeFilter:['src']});new MutationObserver(synchroniser).observe(q,{childList:true,characterData:true,subtree:true});synchroniser();})();</script>
 </body>
 </html>
