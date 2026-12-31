@@ -42,6 +42,7 @@ ul.liste li:last-child{border-bottom:none}
 ul.liste a,ul.liste a:visited{color:var(--text);font-weight:600;text-decoration:underline}
 ul.liste .date a,ul.liste .date a:visited{color:var(--sub);font-weight:400}
 .date{display:block;color:var(--sub);font-size:.9em}
+.garde-alerte{color:var(--warn);font-weight:600}.garde-details{border:1px solid var(--border);border-radius:8px;padding:4px 10px;margin-top:8px}.garde-details summary{display:flex;align-items:center;min-height:44px;color:var(--warn);cursor:pointer}.garde-details summary:focus-visible{outline:3px solid var(--warn);outline-offset:2px}.garde-details ul{padding-left:20px;overflow-wrap:anywhere;font-size:.88em}
 .bouton,a.bouton,a.bouton:visited{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--btn);border:1px solid #2e5d9f;color:#fff;font-weight:600;text-decoration:none}
 .bouton:hover{background:var(--btn-h)}
 .bouton:focus-visible,a:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
@@ -54,7 +55,7 @@ footer{max-width:760px;margin:30px auto 0;color:var(--sub)}
 <h1>📴 Sans réseau</h1>
 <div class="carte attention" id="pasGardee">
 <p><b>Cette page n’est pas gardée sur cet appareil.</b></p>
-<p>Les pages de la liste ci-dessous, elles, s’ouvrent sans réseau. Tes réponses s’enregistrent quand même.</p>
+<p>Une séquence complète est signalée dans la première liste. Une page déjà ouverte ou une copie incomplète peut manquer de ressources. Tes réponses s’enregistrent sur cet appareil.</p>
 </div>
 <p id="accueil" hidden><a class="bouton" href="#">🏠 Revenir à l’accueil du site</a></p>
 
@@ -113,9 +114,9 @@ footer{max-width:760px;margin:30px auto 0;color:var(--sub)}
   }).then(function (rep) { return rep ? rep.json() : {}; }).then(function (idx) {
     var urls = Object.keys(idx);
     // une séquence gardée = la page d'où l'on a appuyé sur « garder » ; ses pages reliées (lexique, QCM…) se rangent dessous
-    var tetes = urls.filter(function (u) { return idx[u].gardee && (!idx[u].sequence || idx[u].sequence === u); })
+    var tetes = urls.filter(function (u) { return idx[u].gardee && idx[u].gardeEtat === 'complete' && (!idx[u].sequence || idx[u].sequence === u); })
       .sort(function (a, b) { return (idx[b].gardee || '').localeCompare(idx[a].gardee || ''); });
-    var vues = urls.filter(function (u) { return !idx[u].gardee; })
+    var vues = urls.filter(function (u) { return !idx[u].gardee || idx[u].gardeEtat !== 'complete'; })
       .sort(function (a, b) { return (idx[b].vue || '').localeCompare(idx[a].vue || ''); });
     remplir('gardees', tetes.map(function (s) {
       var li = ligne(s, idx[s], 'Gardée ' + date(idx[s].gardee));
@@ -131,7 +132,17 @@ footer{max-width:760px;margin:30px auto 0;color:var(--sub)}
       }
       return li;
     }));
-    remplir('vues', vues.map(function (u) { return ligne(u, idx[u], 'Ouverte ' + date(idx[u].vue)); }));
+    remplir('vues', vues.map(function (u) { var f = idx[u]; var statut = f.gardeEtat === 'incomplete' ? '⚠ Copie incomplète (' + (f.manquants || []).length + ' ressource(s) à récupérer)' : f.gardeEtat === 'en-cours' ? '⚠ Copie non terminée' : f.gardee ? 'Ancienne copie à revérifier' : 'Ouverte ' + date(f.vue);
+      var li = ligne(u, f, statut);
+      if (f.gardeEtat === 'incomplete' || f.gardeEtat === 'en-cours' || f.gardee) li.querySelector('.date').classList.add('garde-alerte');
+      if (f.gardeEtat === 'incomplete' && (f.manquants || []).length) {
+        var d = document.createElement('details'), sm = document.createElement('summary'), l = document.createElement('ul'), aide = document.createElement('p');
+        d.className = 'garde-details'; sm.textContent = 'Voir les ressources à récupérer (' + f.manquants.length + ')';
+        f.manquants.forEach(function (r) { var item = document.createElement('li'); try { item.textContent = decodeURI(new URL(r).pathname.replace('/en-ligne-pour-le-cycle-4/', '')); } catch (e) { item.textContent = String(r); } l.appendChild(item); });
+        aide.className = 'date'; aide.textContent = 'Quand le réseau revient, ouvre la séquence et relance sa sauvegarde. Ne supprime pas tes fichiers déjà téléchargés.';
+        d.appendChild(sm); d.appendChild(l); d.appendChild(aide); li.appendChild(d);
+      }
+      return li; }));
   }).catch(function () {});
   if (navigator.storage && navigator.storage.estimate) {
     navigator.storage.estimate().then(function (e) {

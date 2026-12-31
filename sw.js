@@ -17,7 +17,7 @@
  */
 'use strict';
 
-var VERSION = '2026-12-31.1';
+var VERSION = '2026-12-31.2';
 var PAGES = 'cycle4-pages';
 var COQUILLE = 'cycle4-coquille-1';
 var RACINE = new URL('./', self.location).href;
@@ -207,12 +207,39 @@ function prendre(url, cache) {
   });
 }
 
+/* Une tentative incomplète ne devient jamais une nouvelle copie certifiée.
+ * L'ancienne date est conservée à titre informatif ; aucun fichier du cache n'est supprimé ici. */
+function noterGarde(urls, racine, etat, manquants, total) {
+  fileIndex = fileIndex.catch(function () {}).then(function () {
+    return caches.open(PAGES).then(function (cache) {
+      return lireIndex(cache).then(function (idx) {
+        var date = new Date().toISOString();
+        var fiche = idx[racine] || {};
+        var avant = fiche.gardee || fiche.gardePrecedente || null;
+        if (etat === 'complete') {
+          urls.forEach(function (u) {
+            var f = idx[u] || {};
+            idx[u] = Object.assign({}, f, { gardee: date, gardeEtat: 'complete',
+              gardePrecedente: f.gardee || f.gardePrecedente || null,
+              manquants: [], gardeTotal: total, sequence: racine });
+          });
+        } else {
+          idx[racine] = Object.assign({}, fiche, { gardee: null, gardePrecedente: avant,
+            gardeEtat: etat, manquants: manquants || [], gardeTotal: total || 0,
+            gardeTentative: date, vue: fiche.vue || date, sequence: racine });
+        }
+        return ecrireIndex(cache, idx).then(function () { return date; });
+      });
+    });
+  });
+  return fileIndex;
+}
 function garderSequence(page, pagesLiees, port) {
   var parler = function (msg) { try { port.postMessage(msg); } catch (err) { /* page fermée */ } };
   var pages = [sansAncre(page)].concat((pagesLiees || []).map(sansAncre))
     .filter(function (u, i, t) { return duSite(u) && t.indexOf(u) === i; });
-  var fichiers = new Set(), poids = 0, faits = 0, rates = [];
-  return caches.open(PAGES).then(function (cache) {
+  var fichiers = new Set(), poids = 0, faits = 0, rates = [], manifesteRate = false;
+  return noterGarde([], sansAncre(page), 'en-cours', [], 0).then(function () { return caches.open(PAGES); }).then(function (cache) {
     // 1. les pages, pour lire ce qu'elles font venir
     return pages.reduce(function (p, url) {
       return p.then(function () {
@@ -221,14 +248,14 @@ function garderSequence(page, pagesLiees, port) {
           parler({ type: 'progres', faits: faits, total: pages.length, poids: poids });
           return r.rep.clone().text().then(function (html) {
             fichiersDe(html, url).forEach(function (f) { fichiers.add(f); });
-            return noterPage(url, html, { gardee: new Date().toISOString(), sequence: sansAncre(page) });
+            return noterPage(url, html, {});
           });
         }).catch(function () { rates.push(url); });
       });
     }, Promise.resolve()).then(function () {
       // 1 bis. les fichiers que le dossier de chaque page porte (`fichiers.json`, écrit par poser.py) : y compris ceux
       // dont la page construit le nom en JavaScript, qu'une lecture du HTML ne voit pas
-      return fetch(LISTE, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+      return fetch(LISTE, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('inventaire indisponible'); return r.json(); }).catch(function () { manifesteRate = true; rates.push(LISTE); return {}; })
         .then(function (liste) {
           pages.forEach(function (u) {
             var dossier = decodeURI(u.slice(RACINE.length)).replace(/[^/]*$/, '');
@@ -237,16 +264,18 @@ function garderSequence(page, pagesLiees, port) {
         });
     }).then(function () {
       // 2. les fichiers, quatre à la fois
-      var liste = Array.from(fichiers), total = pages.length + liste.length, i = 0;
+      var liste = Array.from(fichiers), total = pages.length + liste.length + (manifesteRate ? 1 : 0), i = 0;
       function suivant() {
         if (i >= liste.length) return Promise.resolve();
-        if (poids > LIMITE_SEQUENCE) { rates.push('limite de ' + Math.round(LIMITE_SEQUENCE / 1048576) + ' Mo'); return Promise.resolve(); }
+        if (poids > LIMITE_SEQUENCE) { while (i < liste.length) rates.push(liste[i++]); return Promise.resolve(); }
         var url = liste[i++];
         return prendre(url, cache).then(function (r) { poids += r.taille; }, function () { rates.push(url); })
           .then(function () { faits++; parler({ type: 'progres', faits: faits, total: total, poids: poids }); return suivant(); });
       }
       return Promise.all([suivant(), suivant(), suivant(), suivant()]).then(function () {
-        parler({ type: 'fini', faits: faits, total: total, poids: poids, rates: rates, le: new Date().toISOString() });
+        return noterGarde(pages, sansAncre(page), rates.length ? 'incomplete' : 'complete', rates, total).then(function (date) {
+          parler({ type: 'fini', faits: faits, total: total, poids: poids, rates: rates, le: rates.length ? null : date });
+        });
       });
     });
   }).catch(function (err) {
@@ -262,7 +291,7 @@ self.addEventListener('message', function (e) {
     if (id) DEPUIS_COPIE.delete(id);
     caches.open(PAGES).then(lireIndex).then(function (idx) {
       var fiche = idx[sansAncre(d.url || '')] || {};
-      port.postMessage({ type: 'etat', version: VERSION, depuisCopie: le !== null, copieDu: le, gardee: fiche.gardee || null });
+      port.postMessage({ type: 'etat', version: VERSION, depuisCopie: le !== null, copieDu: le, gardee: fiche.gardeEtat === 'complete' ? fiche.gardee : null, gardeEtat: fiche.gardeEtat || (fiche.gardee ? 'ancienne' : null), manquants: fiche.manquants || [] });
     });
   } else if (d.type === 'garder' && port) {
     e.waitUntil(garderSequence(d.url, d.pages, port));
