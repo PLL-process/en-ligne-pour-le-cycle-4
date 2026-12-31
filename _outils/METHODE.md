@@ -14,9 +14,9 @@ Référence des décisions : `JOURNAL_DES_DECISIONS.md` à la racine du dépôt.
 > pratique) — pilier 3 corrigé (il disait une séance de 1 h 30), et toute séquence s'écrit
 > en séances de 55 min.
 
-## La grille de cadrage : douze clés de voûte (21/11/2026 ; huitième en essai le 05/12, neuvième le 08/12, dixième et onzième le 10/12, douzième le 11/12)
+## La grille de cadrage : dix-sept clés de voûte (sept le 21/11/2026, la dix-septième le 23/12/2026)
 
-Avant d'écrire une séquence, et avant de valider une révision, on vérifie ces douze principes ; les autres règles du
+Avant d'écrire une séquence, et avant de valider une révision, on vérifie ces dix-sept principes ; les autres règles du
 registre se rangent sous eux (décision de Pascal du 21/11/2026, sur l'audit de l'entraînement DNB de `3e_C6.2`).
 Méthode et grille d'audit sur 100 points : skill `cadrage-cles-de-voute`.
 
@@ -34,6 +34,11 @@ Méthode et grille d'audit sur 100 points : skill `cadrage-cles-de-voute`.
 | 10 | Le schéma est la question, le jumeau la met à l'essai | n°386 (n°188, 300, 333, 376) | l'élève complète DANS le FAST ou l'algorigramme, sans fenêtre modale ; un jumeau réaliste exécute sa production sur les cas limites ; dessin et banc côte à côte ; chaque question retrouve sa correction par son numéro ; un réseau montré comme Packet Tracer le dessine — skill `schema-a-completer`, registre `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` |
 | 11 | Une animation parle, et la voix suit chaque geste (en essai) | n°387 | chaque animation pas à pas a sa voix ; la voix de l'étape se joue au geste, s'arrête d'un bouton ou d'Échap ; un film qui explique porte sa piste son ; jamais d'autolecture — `controle_animations_son.py` (ligne ajoutée ici le 11/12/2026) |
 | 12 | Un réseau se montre tel que Packet Tracer le dessine | n°389 (amende n°1 ; n°22, 32, 308) | un réseau montré à l'élève est une capture réelle de Packet Tracer (ou de Filius quand l'activité s'y fait), construite avec les noms et adresses de la séance, lisible au téléphone, chaque appareil posé dans son lieu sur un arrière-plan premium de la situation (Canva ou mieux, posé dans le logiciel) ; les gestes du logiciel aussi ; le `.pkt` proposé ; crédit © Cisco, capture non retouchée — skill `reseau-packet-tracer`, `controle_reseau_packet_tracer.py`, suivi `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md` |
+| 13 | Une question par écran | n°391 | la page s'ouvre en mode mission ; dans un TP, une étape par écran : `controle_mode_mission.py` |
+| 14 | Les numéros d'un film se touchent | n°392 | l'élève touche un numéro du film ou de l'objet 3D et lit le nom de la pièce : `controle_film_reperes.py`, skill `film-reperes-touchables` |
+| 15 | La correction démontre, le logiciel est guidé | n°394 | on cherche, on sait, étapes avec leur « Pourquoi ? », résultat, on vérifie ; accès exact au logiciel dès le premier geste : `controle_correction_demontree.py`, `controle_acces_logiciels.py`, skill `correction-demontree` |
+| 16 | Le losange pose une question | n°395 | test binaire écrit en question fermée, sorties Oui/Non ou Vrai/Faux : `controle_questions_losanges.py` |
+| 17 | Un film montre l'objet en train de fonctionner | n°397 | une cause, puis son effet ; une pièce nommée quand elle agit, avec le mot de la légende ; la page dit que l'image est calculée, pas filmée : skill `film-3d-comment-ca-marche` |
 
 **Côté fabrique, une clé de voûte (n°383, 05/12/2026)** : à l'ouverture, une session lit qui touche quoi — les
 réservations de `CHANTIERS_EN_COURS.md` (branche `relais`) et les lots en cours sur GitHub, automatiquement par le
@@ -62,9 +67,11 @@ de lecture pure. Elle garde l'accès au texte que les sept exigent.
 
 **Douze depuis le 11/12/2026 (n°387 le 10/12, n°389 le 11/12, décisions de Pascal).** La dixième dit ce que l'élève fait du schéma ; la douzième dit d'où vient le schéma d'un réseau : du logiciel que l'élève ouvrira, capturé, et non d'un dessin qui l'imite.
 
-**Complément de la clé de voûte 15 (n°394, 23/12/2026, décision de Pascal).** Le logiciel est guidé et son accès se trouve au premier geste : URL officielle directe, visible, en nouvel onglet pour l'outil web, nom et lancement précis pour le logiciel local, fichier de départ nécessaire accessible sur le même écran sans révéler de correction. La grille complète des seize clés est dans le skill `cadrage-cles-de-voute` ; le contrôle des accès web connus et des scénarios Onshape est `controle_acces_logiciels.py` et le rapport d'audit complète la revue humaine.
+**Complément de la clé de voûte 15 (n°394, 23/12/2026, décision de Pascal).** Le logiciel est guidé et son accès se trouve au premier geste : URL officielle directe, visible, en nouvel onglet pour l'outil web, nom et lancement précis pour le logiciel local, fichier de départ nécessaire accessible sur le même écran sans révéler de correction. La grille complète des dix-sept clés est dans le skill `cadrage-cles-de-voute` ; le contrôle des accès web connus et des scénarios Onshape est `controle_acces_logiciels.py` et le rapport d'audit complète la revue humaine.
 
 **Clé de voûte 16 (n°395, décision de Pascal du 23/12/2026).** Le losange pose une question ; ses branches donnent les réponses. Dans un algorigramme pédagogique de cycle 4, chaque test binaire et toutes ses propositions sont des questions fermées terminées par « ? » (Oui/Non ou Vrai/Faux) ; les actions restent des verbes d'action. Les cases vierges, sujets officiels, syntaxes de code et branchements multiples ne sont pas altérés artificiellement. Les valeurs techniques, seuils et clés restent identiques. Précision didactique de la n°393, non une exigence de ponctuation ISO 5807. `controle_questions_losanges.py` contrôle les sources structurées connues ; revue graphique humaine et tests de cas limites obligatoires pour les autres supports.
+
+**Dix-sept depuis le 23/12/2026 (n°391 et n°392 le 20/12, n°394 le 22/12, n°395 et n°397 le 23/12, décisions de Pascal ; tableau mis à jour le 31/12).** La n°383 (plusieurs sessions) est une clé de fabrique et ne compte pas ici. La n°398 n'est pas une dix-huitième clé.
 
 **Règle d'or n°396 (23/12/2026, décision de Pascal).** Une manipulation se réalise seul ou à plusieurs. Écrire d'abord les étapes que l'élève peut exécuter seul : lire, réaliser, observer, vérifier et garder sa preuve. Si plusieurs élèves travaillent ensemble, ils choisissent librement leur organisation pour que chacun participe, manipule, comprenne et explique. Les exemples « pilote/copilote », répartitions de tâches et relectures croisées sont facultatifs, pas une condition d'accès ou de réussite ; aucune permutation imposée. L'objectif de coopération réel (CRCN 2.3) ne s'évalue pas fictivement en solo : prévoir l'entraînement individuel distinct lorsque possible et l'observation de la coopération réelle par l'enseignant. Synchroniser textes, titres, voix, fiches, sources et rendus.
 

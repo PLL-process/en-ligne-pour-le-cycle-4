@@ -1,9 +1,9 @@
 ---
 name: cadrage-cles-de-voute
-description: Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les seize clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, la n°378 « Moins à lire, plus à voir et à entendre » (en essai depuis le 05/12/2026), la n°385 « L’algorigramme se travaille là où la consigne se lit », la n°386 « Le schéma est la question, le jumeau la met à l'essai », la n°387 « Une animation parle » la n°389 « Un réseau se montre tel que Packet Tracer le dessine », la n°391 « Une question par écran : séquences et TP en mode mission », la n°392 « Les numéros d'un film se touchent » la n°394 « La correction démontre, le logiciel est guidé » et la n°395 « Le losange pose une question »), une checklist de vingt-sept questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe.
+description: Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les dix-sept clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, la n°378 « Moins à lire, plus à voir et à entendre » (en essai depuis le 05/12/2026), la n°385 « L’algorigramme se travaille là où la consigne se lit », la n°386 « Le schéma est la question, le jumeau la met à l'essai », la n°387 « Une animation parle » la n°389 « Un réseau se montre tel que Packet Tracer le dessine », la n°391 « Une question par écran : séquences et TP en mode mission », la n°392 « Les numéros d'un film se touchent » la n°394 « La correction démontre, le logiciel est guidé », la n°395 « Le losange pose une question » et la n°397 « Un film montre l'objet en train de fonctionner »), une checklist de vingt-huit questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe.
 ---
 
-# Cadrer, puis auditer, avec seize clés de voûte
+# Cadrer, puis auditer, avec dix-sept clés de voûte
 
 Décision de Pascal du 21/11/2026, sur l'audit de l'entraînement DNB de `3e_C6.2` : 360 règles ne se lisent plus ; sept
 principes cadrent une séquence, et les autres règles se rangent sous eux. Grille reprise en tête de `_outils/METHODE.md`.
@@ -60,6 +60,11 @@ principes cadrent une séquence, et les autres règles se rangent sous eux. Gril
     un signe de ponctuation. Contrôle ciblé : `python3 _outils/controle_questions_losanges.py` ; compléter par revue graphique
     des dessins statiques, des autres moteurs et des aides, puis cas limites en vrai navigateur.
 
+17. **Un film montre l'objet en train de fonctionner (n°397, décision de Pascal du 23/12/2026)** : pour chaque film ou
+    objet 3D de la séquence, quelle cause et quel effet l'élève voit ; une pièce n'est nommée qu'au moment où elle agit, avec
+    le numéro et le mot de la légende ; la page dit que l'image réaliste est calculée par un ordinateur, pas filmée. Skill
+    `film-3d-comment-ca-marche`. Pas de film dans la séquence : la clé est sans objet, on ne l'ajoute pas pour elle.
+
 Sept, pas neuf (22/11/2026, audit #867) : la n°331 se range sous la clé 4, la n°369 sous la clé 2 ; la n°361
 (un contrôle regarde la page ouverte) est une règle de fabrique — elle dit comment on vérifie, pas ce qu'une
 séquence doit être. Une règle nouvelle qui se dit « clé de voûte » précise l'une des sept, ou se justifie
@@ -87,7 +92,7 @@ question 18 ci-dessous.
 Ajouter le critère de recette demandé par Pascal (« avec 6 justes et 2 blancs, la page affiche… »). Sans critère, on
 ne sait pas quand c'est fini.
 
-## 2. Avant de valider : vingt-sept questions
+## 2. Avant de valider : vingt-huit questions
 
 Chacune se répond par un nombre ou un oui/non constaté.
 
@@ -136,6 +141,9 @@ Chacune se répond par un nombre ou un oui/non constaté.
     imposés ? Les preuves sont-elles individuelles ou explicitement attribuables ? Si la coopération elle-même est un
     objectif, l'activité indique-t-elle une alternative d'entraînement seul et distingue-t-elle la preuve de collaboration
     effective ? (n°396, complément aux clés 4 et 7 ; relecture des consignes, titres d'étapes, voix et fiches professeur).
+
+28. Chaque film montre-t-il une cause puis son effet, et la page dit-elle que l'image est calculée ? (n°397 ; relecture à
+    l'œil, film joué jusqu'au bout)
 
 ## 3. Noter sur 100
 

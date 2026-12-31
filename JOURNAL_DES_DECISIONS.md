@@ -50091,4 +50091,8 @@ mesure entre dans l'outil du dépôt, qui passe par le navigateur. Les liaisons 
 Les skills de dessin industriel et de cartes électroniques trouvés chez elle ne servent pas au cycle 4 : non repris.
 
 **Non fait.** Aucune page élève modifiée. Le design par thème et la révision des séances de la rentrée restent à Pascal et
-à la Sentinelle. Reste P04 (dix-sept clés de voûte dans `METHODE.md` et `cadrage-cles-de-voute`).
+à la Sentinelle.
+
+**P04, dix-sept clés de voûte.** `_outils/METHODE.md` en annonçait douze et `cadrage-cles-de-voute` seize ; le journal en
+compte dix-sept (n°397, 23/12/2026). Les deux textes sont alignés : tableau complété des clés 13 à 17, clé 17 et question
+28 dans le skill. Barème, mentions « en essai » et entrées anciennes inchangés.
