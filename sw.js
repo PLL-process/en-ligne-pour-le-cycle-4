@@ -17,7 +17,7 @@
  */
 'use strict';
 
-var VERSION = '2026-12-31.2';
+var VERSION = '2026-12-31.3';
 var PAGES = 'cycle4-pages';
 var COQUILLE = 'cycle4-coquille-1';
 var RACINE = new URL('./', self.location).href;
@@ -296,4 +296,119 @@ self.addEventListener('message', function (e) {
   } else if (d.type === 'garder' && port) {
     e.waitUntil(garderSequence(d.url, d.pages, port));
   }
+});
+
+/* Lot ciblé (rentrée 2027). Ne supprime aucune copie et ne change jamais gardeEtat de la séquence entière. */
+var LOTS_SEANCES = RACINE + '_ressources-communes/hors-ligne/seances.json';
+var INDEX_SEANCES = RACINE + '__hors-ligne/seances.json';
+var fileSeances = Promise.resolve();
+function cheminSeance(url) {
+  var u = new URL(url); u.hash = ''; u.search = '';
+  if (!duSite(u.href)) throw new Error('Page hors site');
+  return decodeURI(u.href.slice(RACINE.length));
+}
+function urlLot(f) {
+  if (!f || typeof f.path !== 'string' || !/^[a-f0-9]{40}$/.test(f.sha) || !Number.isSafeInteger(f.size) || f.size < 0 ||
+      f.path.split('/').some(function (p) { return !p || p === '..' || p === '.'; })) throw new Error('Inventaire invalide');
+  var u = RACINE + f.path.split('/').map(encodeURIComponent).join('/');
+  if (!duSite(u)) throw new Error('Ressource hors site');
+  return u;
+}
+async function verifierLot(rep, f) {
+  if (!rep || rep.status !== 200) return false;
+  var b = new Uint8Array(await rep.clone().arrayBuffer());
+  if (b.length !== f.size) return false;
+  var prefix = new TextEncoder().encode('blob ' + b.length + '\0');
+  var full = new Uint8Array(prefix.length+b.length); full.set(prefix); full.set(b,prefix.length);
+  var digest = new Uint8Array(await crypto.subtle.digest('SHA-1',full));
+  return Array.from(digest).map(function (v) { return v.toString(16).padStart(2,'0'); }).join('') === f.sha;
+}
+async function lireLots(cache, fresh) {
+  var rep;
+  try {
+    rep = await fetch(LOTS_SEANCES,{cache:'no-cache'});
+    if (!rep.ok) throw new Error('Inventaire inaccessible');
+  } catch(e) {
+    if (fresh) throw e;
+    rep = await cache.match(LOTS_SEANCES);
+    if (!rep) throw new Error('Inventaire non gardé');
+  }
+  var data = await rep.clone().json();
+  if (data.version !== 1 || !data.pages) throw new Error('Inventaire incompatible');
+  return {data:data,rep:rep};
+}
+async function lireIndexSeances(cache) {
+  var r = await cache.match(INDEX_SEANCES);
+  return r ? r.json() : {};
+}
+function noterSeance(cache, chemin, id, fiche) {
+  var task=fileSeances.catch(function(){}).then(async function() {
+    var idx=await lireIndexSeances(cache);
+    if (!idx[chemin]) idx[chemin]={};
+    idx[chemin][id]=fiche;
+    await cache.put(INDEX_SEANCES,new Response(JSON.stringify(idx),{headers:{'content-type':'application/json'}}));
+  });
+  fileSeances=task;
+  return task;
+}
+async function etatSeances(page) {
+  var chemin=cheminSeance(page),cache=await caches.open(PAGES),lot=await lireLots(cache,false);
+  var lots=lot.data.pages[chemin] || {},idx=await lireIndexSeances(cache),old=idx[chemin]||{};
+  var out=[];
+  for (var id of Object.keys(lots)) {
+    var s=lots[id],prev=old[id],manquants=[],etat='non gardée';
+    if (prev) {
+      // Un état vert précédemment écrit ne suffit pas : revérifier tous les octets à la demande.
+      for (var f of s.files) {
+        var url=urlLot(f);
+        if (!await verifierLot(await cache.match(url),f)) manquants.push(url);
+      }
+      etat=manquants.length?'incomplete':'complete';
+    }
+    out.push({id:id,title:s.title,total:s.files.length,poids:s.files.reduce(function(n,f){return n+f.size;},0),etat:etat,manquants:manquants,prealables:s.prealables||[]});
+  }
+  return out;
+}
+async function garderSeance(page,id,port) {
+  var parler=function(m){try{port.postMessage(m);}catch(e){}};
+  try {
+    var chemin=cheminSeance(page),cache=await caches.open(PAGES),lot=await lireLots(cache,true);
+    var s=(lot.data.pages[chemin]||{})[id];
+    if (!s || !Array.isArray(s.files) || !s.files.length) throw new Error('Séance non inventoriée');
+    var liste=s.files.map(function(f){return {f:f,url:urlLot(f)};});
+    if (new Set(liste.map(function(x){return x.url;})).size!==liste.length ||
+        !liste.some(function(x){return x.f.path===chemin;}) ||
+        s.files.reduce(function(n,f){return n+f.size;},0)>LIMITE_SEQUENCE) throw new Error('Lot invalide ou trop volumineux');
+    var manquants=[],faits=0,poids=0,reutilises=0;
+    await cache.put(LOTS_SEANCES,lot.rep.clone());
+    await noterSeance(cache,chemin,id,{title:s.title,etat:'en-cours',manquants:[],date:Date.now()});
+    // Séquentiel : un seul gros média en mémoire à la fois. Les fichiers exacts déjà enregistrés sont réutilisés.
+    for (var item of liste) {
+      try {
+        var existing=await cache.match(item.url);
+        if (await verifierLot(existing,item.f)) reutilises++;
+        else {
+          var rep=await fetch(item.url,{cache:'no-cache'});
+          if (!await verifierLot(rep,item.f)) throw new Error('Fichier absent ou version différente');
+          await cache.put(item.url,await dater(rep));
+          if (!await verifierLot(await cache.match(item.url),item.f)) throw new Error('Copie non vérifiée');
+          poids+=item.f.size;
+        }
+        faits++;
+      } catch(e) {manquants.push(item.url);}
+      parler({type:'seance-progres',faits:faits,total:liste.length,traites:faits+manquants.length,poids:poids});
+    }
+    // Vérification finale, y compris si le navigateur a évincé une ressource pendant l'opération.
+    for (var item of liste) {
+      if (!manquants.includes(item.url) && !await verifierLot(await cache.match(item.url),item.f)) manquants.push(item.url);
+    }
+    await noterSeance(cache,chemin,id,{title:s.title,etat:manquants.length?'incomplete':'complete',manquants:manquants,date:Date.now()});
+    parler({type:'seance-fini',id:id,faits:liste.length-manquants.length,total:liste.length,manquants:manquants,poids:poids,reutilises:reutilises});
+  } catch(e) {parler({type:'seance-erreur',message:String(e.message||e)});}
+}
+self.addEventListener('message',function(e){
+  var d=e.data||{},port=e.ports&&e.ports[0];
+  if (!port) return;
+  if (d.type==='garder-seance') e.waitUntil(garderSeance(d.url,d.id,port));
+  else if (d.type==='etat-seances') e.waitUntil(etatSeances(d.url).then(function(l){port.postMessage({type:'seance-etat',lots:l});}).catch(function(err){port.postMessage({type:'seance-erreur',message:String(err.message||err)});}));
 });
