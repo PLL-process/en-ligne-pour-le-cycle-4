@@ -1,6 +1,6 @@
 ---
 name: cadrage-cles-de-voute
-description: Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les dix-sept clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, la n°378 « Moins à lire, plus à voir et à entendre » (en essai depuis le 05/12/2026), la n°385 « L’algorigramme se travaille là où la consigne se lit », la n°386 « Le schéma est la question, le jumeau la met à l'essai », la n°387 « Une animation parle » la n°389 « Un réseau se montre tel que Packet Tracer le dessine », la n°391 « Une question par écran : séquences et TP en mode mission », la n°392 « Les numéros d'un film se touchent » la n°394 « La correction démontre, le logiciel est guidé », la n°395 « Le losange pose une question » et la n°397 « Un film montre l'objet en train de fonctionner »), une checklist de vingt-huit questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe.
+description: "Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les dix-sept clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, 378, 385, 386, 387, 389, 391, 392, 394, 395, 397), vingt-huit questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe."
 ---
 
 # Cadrer, puis auditer, avec dix-sept clés de voûte

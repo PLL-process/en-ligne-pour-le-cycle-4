@@ -50070,6 +50070,17 @@ activités, continuité hors ligne, lisibilité géométrique, P04 (dix-sept cl�
 `cadrage-cles-de-voute`).
 
 
+
+### 31/12/2026 — Rentrée 2027 · charte cinématique et autonomie (Sentinelle)
+
+Cinq ressources prioritaires : 5e C4.7–C4.8 réseau local, 4e C4.7–C4.9 SOS serre, 5e C4.1–C4.8 lampadaire, 3e C4.1–C4.2 énergie de la station, 3e C9.1 TP mBot2. Identité commune graphite, signature lagon pour la Martinique et saphir pour New York ; améthyste réservée au thème 1. Les couleurs de sens scientifique, niveaux, états de validation et impression sont conservées.
+
+- Réseau : jeu du facteur individuel à quatre manches (prévision du nombre de casiers, choix d’adresse, retour causal et nouvelle tentative) ; mini-simulateur distinguant Ethernet, borne Wi-Fi et conflit d’adresse IP. Le conflit n’est pas une décision du commutateur. Comparaison mémorisée à destination identique.
+- SOS serre : distinction entre le ping de la capture documentaire et celui du modèle local ; consignes d’essai, constat d’échec et correction formative plus explicites, sans changement des réponses.
+- Lampadaire : actions à la ligne, noms des commandes et délai de cinq secondes explicités. Station : accès direct aux activités depuis le bilan. mBot2 : recours progressif en cas d’interface différente, sans modifier la notation.
+- Contrôles : 253 fieldsets textuels contrôlés (252 inchangés par rapport aux bases de travail dont le réseau V6, un ajustement de formulation/retour SOS) ; options et références vocales conservées ; 114 scripts exécutables analysés syntaxiquement. Dans un navigateur isolé, cinq avant/après sur ressources Git vérifiées, 360/768/1280 px : aucun débordement horizontal ni erreur JavaScript observés au chargement ; impression fond blanc ; six essais Ethernet/Wi-Fi et conflit sur le réseau intégré, six sur le démonstrateur autonome hors réseau. Médias audio/vidéo, téléchargement complet hors connexion, matériel et postes de collège non retestés. Aucun film, voix, résultat PRONOTE ni référentiel commun modifié.
+- Accord explicite de Pascal pour fusion directe de ce lot après tests, le 31/12 ; le reste des thèmes et séquences reste à traiter.
+
 ## 31/12/2026 : deuxième lot de skills de la Sentinelle, relu et complété (Claude, transversal)
 
 **Demande.** Pascal, le 31/12/2026 à 16 h 20 : « Regarde les skills qu'il a installés chez lui et installe-les également.
