@@ -65,6 +65,13 @@ réponse. Fabrication : `remotion-film-pedagogique`. Pilote : `3e_C9.2`, la stat
   annoncé comme **ordre de grandeur** ; aucune donnée inventée présentée
   comme vraie.
 
+**C'est l'action qui se passe là, pas seulement le décor** (Pascal, 29/12/2026) : le texte, les personnages, l'atelier et
+l'image sont tous dans la ville du thème. Un nom de ville dans le titre ne suffit pas ; l'apparence d'une personne ne
+prouve jamais un lieu. Deux cas permis, à condition de le dire dans la légende :
+- un objet **conçu ici, installé ailleurs** (la station de 3e pensée à New York pour Sainte-Luce) : les deux lieux sont dits ;
+- un **document de comparaison** venu d'ailleurs (un incendie en France dans une séquence chinoise) : son vrai lieu, sa
+  date, sa source. On ne change jamais le lieu d'une vraie photo.
+
 ### 3. Gloser les mots techniques dans la phrase même
 Décision du 05/11/2026 : chaque mot technique que la situation pose reçoit
 son explication **dans la phrase**, pas dans une note (« l'électrovanne, la

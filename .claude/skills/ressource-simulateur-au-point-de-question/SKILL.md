@@ -1,0 +1,48 @@
+---
+name: ressource-simulateur-au-point-de-question
+description: "Mettre au même endroit que la question le document, le fichier de départ et le vrai simulateur dont l'élève a besoin (Scratch, Packet Tracer, Vittascience, tableur, CAO, banc de la page), sans copie du simulateur ni perte du travail. À utiliser quand l'élève doit remonter, changer d'onglet, chercher un fichier ou recommencer son projet pour répondre, et à chaque révision d'une page qui fait manipuler."
+---
+
+# La ressource et le vrai outil, là où l'on répond
+
+Demande de Pascal du 29/12/2026. Première version de la Sentinelle (C1), harmonisée par Claude (C2, C3) le 31/12/2026.
+Applique ensemble la n°331 et la n°375 (le contexte sous les yeux), la n°385 (l'algorigramme là où la consigne se lit) et
+la n°394 (le bon accès au premier geste). Aucun numéro nouveau.
+
+## La règle
+
+Sur l'écran où il répond, l'élève a la consigne, les données et, s'il doit manipuler, **le vrai outil**. Il répond sans
+chercher, sans ressaisir, sans perdre son essai. Et rien de ce qu'on rapproche ne donne la réponse (n°341).
+
+| L'élève doit… | Il trouve sur le même écran |
+|---|---|
+| lire, comparer | le document exact, avec ses unités |
+| compléter | la représentation à trous |
+| produire de mémoire | les données de départ et une zone vide, sans modèle résolu |
+| essayer | le simulateur, ses commandes, son état en cours |
+| programmer | le projet de départ `.sb3`, `.py` ou `.pkt`, à ouvrir au premier geste |
+
+## Trois interdits
+
+1. **Pas de faux simulateur.** Une capture, un film ou un bouton qui rejoue toujours la même chose se regarde ; il ne
+   remplace pas un essai. L'image de blocs n'est pas Scratch.
+2. **Pas de simulateur en double.** Une page garde un seul exemplaire et un seul état. On déplace l'existant dans le bloc
+   de la question ; on ne le recopie pas (identifiants doublés, résultats qui divergent, sauvegarde cassée).
+3. **Pas d'outil inaccessible présenté comme intégré.** Un logiciel qui ne tourne pas dans la page a son lien exact, son
+   fichier de départ et la version sans matériel (🅱 ou 🅲). Rappel de Pascal : jamais Packet Tracer à la maison.
+
+## La méthode
+
+1. `node _outils/controle_contexte_fenetre.mjs <dossier>` : les questions dont le contexte sort de la fenêtre.
+2. Pour chacune : de quoi l'élève a-t-il vraiment besoin ? Rien si elle se suffit : on n'ajoute pas de panneau.
+3. Rapprocher par le geste le plus léger : le rappel « 📌 Le cas, sous tes yeux », puis le document redit, puis
+   l'épinglé, puis le simulateur déplacé (`question-qui-se-lit-seule`, § 4 bis).
+4. En mode mission, le document indispensable est ouvert, pas replié.
+5. Ordre à l'écran : question, document ou outil, réponse, vérification.
+
+## La preuve, page ouverte
+
+- Régler, répondre, changer d'écran, passer en page complète, revenir, recharger : réglages, réponses et validations sont là.
+- Deux réglages opposés donnent deux résultats différents ; un cas limite est juste.
+- 390 px sans défilement horizontal, clavier compris ; réseau coupé (`site-hors-ligne`).
+- Le fichier de départ s'ouvre dans le vrai logiciel. Sinon, le rapport dit « non ouvert dans le logiciel ».
