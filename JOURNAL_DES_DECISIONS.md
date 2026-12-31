@@ -50107,3 +50107,10 @@ Les skills de dessin industriel et de cartes électroniques trouvés chez elle n
 **P04, dix-sept clés de voûte.** `_outils/METHODE.md` en annonçait douze et `cadrage-cles-de-voute` seize ; le journal en
 compte dix-sept (n°397, 23/12/2026). Les deux textes sont alignés : tableau complété des clés 13 à 17, clé 17 et question
 28 dans le skill. Barème, mentions « en essai » et entrées anciennes inchangés.
+
+
+### 31/12/2026 — Rentrée 2027 · harmonie thématique et entrée Mission (Sentinelle)
+
+Sur les cinq séquences prioritaires déjà révisées (#1986), approfondissement de l'identité cinématique validé par Pascal : arrière-plans teintés Lagon pour les quatre ressources Martinique et Saphir pour le TP New York, couleurs des niveaux et des états sémantiques conservées, bandeau d'entrée « Mode Mission actif » et lien vers l'écran courant. CRCN transversal Platine (ardoise, argent bleuté), sans changement des compétences. Aucun changement de programme, exercice, réponse, correction, aide, voix ni film.
+
+Contrôle sur les cinq fichiers réellement candidats (sources exactes du main #1986) : 143 scripts et 253 fieldsets inchangés à l'octet, transformation inverse exacte. Edge isolé, 5 avant/après à 360/768/1280 px : 30 contrôles sans débordement horizontal ni erreur JavaScript, aucune ressource locale non média manquante. Mission et Suivant visibles, lien #msOu fonctionnel sur les cinq, bandeau masqué à l'impression. Sur le réseau, simple navigation écran suivant puis rechargement retrouve le premier écran avant et après (pas de régression ; la conservation d'une réponse effectivement validée et le cache hors connexion intégral ne sont pas éprouvés par ce test). Aucun média audio/vidéo rejoué, aucun contrôle sur les postes collège. Pascal a lu les captures et autorisé explicitement la fusion de ces cinq séquences le 31/12 à 17h59 Martinique. Les autres séquences et l'accueil restent à tester avant intégration.

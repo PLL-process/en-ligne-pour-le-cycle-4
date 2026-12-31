@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-fraicheur-theme="t2">
+<html lang="fr" data-fraicheur-theme="t2" data-fraicheur-niveau="3e">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -4159,6 +4159,99 @@ html[data-fraicheur-theme] button.btn[data-check]:focus-visible{
 }
 
 </style>
+
+<style id="fraicheur-2027-harmonie">
+/* F27-HARMONIE-C1 — complément graphique, candidature privée.
+ * Fond graphite, dégradés, couleurs thématiques, dimensions et états sémantiques conservés.
+ * Pas de changement des variables historiques --ok, --warn, --err, --energie ni des schémas.
+ * Hérité des signatures existantes --f27-*. Ne s'applique qu'à l'écran et au cadre éditorial.
+ */
+@media screen {
+  html[data-fraicheur-theme] #navharm {
+    background:var(--f27-bg); border-bottom-color:var(--f27-border);
+  }
+  html[data-fraicheur-theme] #navharm a {
+    background:var(--f27-surface); border-color:var(--f27-border); color:var(--f27-muted);
+  }
+  html[data-fraicheur-theme] #navharm a:hover {color:var(--f27-accent);border-color:var(--f27-accent)}
+  html[data-fraicheur-theme] #navharm a:focus-visible {outline-color:var(--f27-accent)}
+  html[data-fraicheur-theme] .badges > .badge {
+    background:var(--f27-surface-2); border-color:var(--f27-border); color:var(--f27-muted);
+  }
+  html[data-fraicheur-theme] .badges > .badge.code,
+  html[data-fraicheur-theme] .badges > .badge.theme {
+    color:var(--f27-accent); background:var(--f27-surface);
+  }
+  html[data-fraicheur-theme][data-fraicheur-niveau="5e"] .badges > .badge.niveau {color:#8FD18F}
+  html[data-fraicheur-theme][data-fraicheur-niveau="4e"] .badges > .badge.niveau {color:#7DB3F0}
+  html[data-fraicheur-theme][data-fraicheur-niveau="3e"] .badges > .badge.niveau {color:#F0A878}
+  html[data-fraicheur-theme] .trois-lignes-liste > li {border-left-color:var(--f27-signature)}
+  html[data-fraicheur-theme] details.referentiel-replie,
+  html[data-fraicheur-theme] details.relief-legende {
+    background:linear-gradient(115deg,var(--f27-surface),var(--f27-surface-2));
+    border-color:var(--f27-border); border-left-color:var(--f27-signature);
+  }
+  html[data-fraicheur-theme] details.referentiel-replie > summary,
+  html[data-fraicheur-theme] details.relief-legende > summary {
+    color:var(--f27-accent); background:transparent;
+  }
+  html[data-fraicheur-theme] details.referentiel-replie th,
+  html[data-fraicheur-theme] details.referentiel-replie td {border-color:var(--f27-border)}
+  html[data-fraicheur-theme] body.ms .ms-pied {
+    background:var(--f27-bg); border-top-color:var(--f27-border);
+  }
+  html[data-fraicheur-theme] body.ms .ms-pied .ms-btn.ms-prec {
+    color:var(--f27-muted); border-color:var(--f27-border);
+  }
+  html[data-fraicheur-theme] body.ms .ms-pied .ms-btn.ms-prec:focus-visible {outline-color:var(--f27-accent)}
+}
+
+/* F27-HARMONIE — arrière-plans teintés, et accès explicite à Mission. */
+@media screen {
+  html[data-fraicheur-theme="t1"] {--f27-backdrop:#17172B;--f27-nav:#151527;--f27-haze:#221D40}
+  html[data-fraicheur-theme="t2"] {--f27-backdrop:#0D222B;--f27-nav:#0D1D25;--f27-haze:#163845}
+  html[data-fraicheur-theme="t3"] {--f27-backdrop:#111F37;--f27-nav:#111B30;--f27-haze:#1D3056}
+  html[data-fraicheur-theme] body {
+    background:radial-gradient(ellipse at 50% 0,var(--f27-grad-a),transparent 65%),
+      linear-gradient(160deg,var(--f27-backdrop),var(--f27-haze) 66%,var(--f27-backdrop));
+    background-color:var(--f27-backdrop); background-attachment:initial;
+  }
+  html[data-fraicheur-theme] #navharm,
+  html[data-fraicheur-theme] body.ms .ms-pied {background:var(--f27-nav)}
+  html[data-fraicheur-theme] body.ms .f27-mission-entree {
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    gap:10px 14px; max-width:960px; margin:9px auto 14px;
+    color:var(--f27-ink); padding:12px 16px; border-radius:12px;
+    border:1px solid var(--f27-border);
+    background:linear-gradient(115deg,var(--f27-surface),var(--f27-surface-2));
+  }
+  html[data-fraicheur-theme] .f27-mission-entree strong {color:var(--f27-accent);font-weight:750}
+  html[data-fraicheur-theme] .f27-mission-entree small {display:block;color:var(--f27-muted);line-height:1.4;margin-top:3px}
+  html[data-fraicheur-theme] .f27-mission-entree a {
+    display:inline-flex;align-items:center;gap:6px; min-height:44px;
+    padding:9px 14px;background:var(--f27-accent);color:#0C1824;
+    border:1px solid var(--f27-accent);border-radius:8px;
+    font-weight:750;text-decoration:none;text-align:center;max-width:100%;
+  }
+  html[data-fraicheur-theme] .f27-mission-entree a:focus-visible {outline:2px solid #fff;outline-offset:3px}
+  html[data-fraicheur-theme] #msOu {scroll-margin-top:12px}
+  @media(max-width:480px) {html[data-fraicheur-theme] body.ms .f27-mission-entree {padding:10px 12px} html[data-fraicheur-theme] .f27-mission-entree a{width:100%;justify-content:center}}
+}
+html[data-fraicheur-theme] body:not(.ms) .f27-mission-entree {display:none}
+@media print { .f27-mission-entree {display:none!important} }
+/* Platinum transversal CRCN : aucun changement de code ou valeur pédagogique. */
+@media screen {
+  html[data-fraicheur-theme] .badges > .badge.crcn,
+  html[data-fraicheur-theme] .cartouche-crcn {
+    background:#23343F; border-color:#819AA9; color:#D2E2EB;
+  }
+  html[data-fraicheur-theme] .cartouche-crcn b,
+  html[data-fraicheur-theme] .cartouche-crcn strong {color:#D2E2EB}
+  html[data-fraicheur-theme] .cartouche-crcn a {color:#D2E2EB;text-decoration:underline;text-underline-offset:.2em}
+  html[data-fraicheur-theme] .cartouche-crcn a:focus-visible {outline-color:#D2E2EB}
+}
+
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -4207,6 +4300,8 @@ html[data-fraicheur-theme] button.btn[data-check]:focus-visible{
 <main id="principal">
 <noscript><p class="card">JavaScript est désactivé : <a href="#epsb-repli">comparer les batteries sur papier</a>.</p></noscript>
 <h1>Thème 2 · Martinique — 3e · S4 : L'énergie de la station</h1>
+<div class="f27-mission-entree" role="region" aria-label="Mode Mission"><div><strong>🎯 Mode Mission actif</strong><small>Avance écran par écran avec « Suivant ».</small></div><a href="#msOu">Aller à l’écran en cours</a></div>
+
 <p class="subtitle">Élaborer la chaîne d'énergie autonome de la station d'alerte — et justifier chaque matériau face au cyclone</p>
 <div class="toolbar">
   <button class="btn" id="btnSave">💾 Sauvegarder mon travail</button>
