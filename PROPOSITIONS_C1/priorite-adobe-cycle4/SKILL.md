@@ -7,6 +7,8 @@ description: Use when producing, retouching, illustrating, grading or preparing 
 
 **Adobe est le premier candidat par métier lorsque l'application localement installée est utilisable sous une licence valide et que le type de support justifie son emploi. La qualité vérifiée décide du résultat final.** Cette règle complète `orchestration-studio-cycle4` et `etalonnage-lightcraft-cycle4` ; elle ne supprime pas leurs méthodes ni les outils de repli. **Proposition pour harmonisation C2/C3, pas une activation des règles du main.**
 
+**Contrainte explicite de Pascal : les élèves ne seront pas amenés à utiliser les logiciels Adobe.** Tous les logiciels Adobe et leurs plugins restent réservés au studio de production professeur/agents ; aucun compte, logiciel Adobe, licence ou paiement n'est requis pour les élèves. Exporter des supports standards accessibles dans les ressources pédagogiques et hors connexion ; les outils et simulateurs élèves authentiques restent distincts.
+
 ## Routage obligatoire
 
 | Travail | Premier candidat | Repli ou complément |
