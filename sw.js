@@ -17,7 +17,7 @@
  */
 'use strict';
 
-var VERSION = '2026-12-05.1';
+var VERSION = '2026-12-31.1';
 var PAGES = 'cycle4-pages';
 var COQUILLE = 'cycle4-coquille-1';
 var RACINE = new URL('./', self.location).href;
@@ -35,7 +35,7 @@ var COQUILLE_FICHIERS = [
 ];
 
 /* Les fichiers qu'une page fait venir, lus dans son HTML : images, sons, modèles, scripts, feuilles. */
-var EXTENSIONS = /\.(?:png|jpe?g|gif|webp|avif|svg|ico|mp3|ogg|oga|opus|wav|m4a|mp4|webm|vtt|glb|gltf|js|css|json|woff2?|ttf|otf|pdf)$/i;
+var EXTENSIONS = /\.(?:png|jpe?g|gif|webp|avif|svg|ico|mp3|ogg|oga|opus|wav|m4a|mp4|webm|vtt|glb|gltf|js|css|json|woff2?|ttf|otf|pdf|pkt)$/i;
 var ATTRIBUTS = /\b(?:src|href|poster|data-[a-z0-9-]+)\s*=\s*(?:"([^"]+)"|'([^']+)')/gi;
 var SRCSET = /\bsrcset\s*=\s*(?:"([^"]+)"|'([^']+)')/gi;
 var LIMITE_SEQUENCE = 250 * 1024 * 1024;   // une séquence qui pèserait plus (aucune aujourd'hui) s'arrête et le dit
