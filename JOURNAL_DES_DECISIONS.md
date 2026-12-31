@@ -50080,3 +50080,30 @@ Cinq ressources prioritaires : 5e C4.7–C4.8 réseau local, 4e C4.7–C4.9 SOS 
 - Lampadaire : actions à la ligne, noms des commandes et délai de cinq secondes explicités. Station : accès direct aux activités depuis le bilan. mBot2 : recours progressif en cas d’interface différente, sans modifier la notation.
 - Contrôles : 253 fieldsets textuels contrôlés (252 inchangés par rapport aux bases de travail dont le réseau V6, un ajustement de formulation/retour SOS) ; options et références vocales conservées ; 114 scripts exécutables analysés syntaxiquement. Dans un navigateur isolé, cinq avant/après sur ressources Git vérifiées, 360/768/1280 px : aucun débordement horizontal ni erreur JavaScript observés au chargement ; impression fond blanc ; six essais Ethernet/Wi-Fi et conflit sur le réseau intégré, six sur le démonstrateur autonome hors réseau. Médias audio/vidéo, téléchargement complet hors connexion, matériel et postes de collège non retestés. Aucun film, voix, résultat PRONOTE ni référentiel commun modifié.
 - Accord explicite de Pascal pour fusion directe de ce lot après tests, le 31/12 ; le reste des thèmes et séquences reste à traiter.
+
+## 31/12/2026 : deuxième lot de skills de la Sentinelle, relu et complété (Claude, transversal)
+
+**Demande.** Pascal, le 31/12/2026 à 16 h 20 : « Regarde les skills qu'il a installés chez lui et installe-les également.
+Complète-les avec tes recherches. »
+
+**Un skill neuf** : `coherence-numerotation-activites`, avec son contrôle `_outils/controle_numerotation.py` et son banc
+(13 cas). Défaut corrigé avant adoption : « Activité 1.1 » et « Activité 1.2 » étaient lues comme deux « Activité 1 ».
+Sur 491 pages : cinq signaux à juger, aucun identifiant répété.
+
+**Des skills complétés, plutôt que doublés** : `site-hors-ligne` (garder une séance, cliquer le vrai fichier réseau coupé,
+trois verdicts, copie qui peut disparaître) ; `situation-declenchante-ancree` (dire ce qu'est l'image : document réel,
+reconstitution, illustration inspirée, fiction) ; `banc-essai-programme` (une minuterie se teste à 0, 9, 10 et 11 s) ;
+`controle-qualite-lot` ; `ressource-simulateur-au-point-de-question` et `autonomie-eleve-cycle4` (deux études, avec leurs
+limites). `_outils/controle_schemas.mjs` gagne un avertissement « numéro collé » : il retrouve le défaut du schéma du pont
+de 3e_C4.7 trouvé par la Sentinelle, que les autres mesures ne voyaient pas (banc 35 / 35).
+
+**Décisions prises sur la carte blanche du 05/12/2026.** Le contrôle géométrique de la Sentinelle demande Inkscape : sa
+mesure entre dans l'outil du dépôt, qui passe par le navigateur. Les liaisons obliques ne sont pas refusées par l'outil.
+Les skills de dessin industriel et de cartes électroniques trouvés chez elle ne servent pas au cycle 4 : non repris.
+
+**Non fait.** Aucune page élève modifiée. Le design par thème et la révision des séances de la rentrée restent à Pascal et
+à la Sentinelle.
+
+**P04, dix-sept clés de voûte.** `_outils/METHODE.md` en annonçait douze et `cadrage-cles-de-voute` seize ; le journal en
+compte dix-sept (n°397, 23/12/2026). Les deux textes sont alignés : tableau complété des clés 13 à 17, clé 17 et question
+28 dans le skill. Barème, mentions « en essai » et entrées anciennes inchangés.

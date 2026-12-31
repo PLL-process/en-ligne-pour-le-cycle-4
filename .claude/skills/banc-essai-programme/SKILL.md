@@ -55,6 +55,8 @@ consigne qui fixe 60). Rien de tout cela n'était nouveau dans les règles : la 
 
 1. Choisir les entrées : sous, à et au-dessus de chaque seuil (n°351), entiers si la grandeur l'est (dire la
    résolution : « vent mesuré en km/h entiers »). `3e_C6.1` : 55, 59, 60, 61, 89, 90, 91, 117, 118, 119.
+   Une **durée** se teste pareil : pour une minuterie de 10 s, l'état à 0, 9, 10 et 11 s, puis un nouvel appui pendant
+   le compte (il relance, ou il est ignoré : le cahier des charges doit le dire).
 2. Simuler les fonctions de la maquette (capteurs, envoi, actionneurs) et relever les sorties : message, chaque
    actionneur. Chaque essai part du repos.
 3. Comparer à la spécification ; verdict = tous conformes. Le message dit le nombre (« 9 / 10 vents conformes ») et le

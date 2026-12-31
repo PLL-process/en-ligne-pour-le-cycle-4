@@ -40,6 +40,10 @@ chercher, sans ressaisir, sans perdre son essai. Et rien de ce qu'on rapproche n
 4. En mode mission, le document indispensable est ouvert, pas replié.
 5. Ordre à l'écran : question, document ou outil, réponse, vérification.
 
+**Près ne veut pas dire collé.** Beege et ses collègues (2019, deux essais avec 98 et 85 étudiants) trouvent la distance
+**moyenne** entre texte et image meilleure que le texte plaqué sur l'image. Garder un blanc net autour du document et de
+la question. Ce sont des étudiants, pas des collégiens : à regarder en classe. Source : doi.org/10.3389/feduc.2019.00086.
+
 ## La preuve, page ouverte
 
 - Régler, répondre, changer d'écran, passer en page complète, revenir, recharger : réglages, réponses et validations sont là.
