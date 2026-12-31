@@ -41,6 +41,9 @@ footer{max-width:760px;margin:30px auto 0;color:var(--sub)}
 <h2>📥 Les séquences gardées en entier</h2>
 <div class="carte"><ul class="liste" id="gardees"><li>Aucune pour l’instant.</li></ul></div>
 
+<h2>📦 Les séances préparées séparément</h2>
+<div class="carte"><p class="date">Dernier état enregistré. Ouvre la séance pour vérifier à nouveau ses ressources.</p><ul class="liste" id="lots-seances"><li>Aucune pour l’instant.</li></ul></div>
+
 <h2>🕘 Les pages déjà ouvertes sur cet appareil</h2>
 <div class="carte"><ul class="liste" id="vues"><li>Aucune pour l’instant.</li></ul></div>
 
@@ -48,7 +51,7 @@ footer{max-width:760px;margin:30px auto 0;color:var(--sub)}
 <div class="carte">
 <ol>
 <li>Ouvre la séquence quand tu as du réseau.</li>
-<li>Descends tout en bas de la page.</li>
+<li>Pour une copie plus légère, utilise « Préparer une séance sans réseau » si ce bloc est disponible. Pour tout garder, descends en bas.</li>
 <li>Appuie sur <b>« 📥 Garder cette séquence pour la lire sans réseau »</b> et attends le ✅.</li>
 </ol>
 <p id="place"></p>
@@ -123,6 +126,20 @@ footer{max-width:760px;margin:30px auto 0;color:var(--sub)}
       }
       return li; }));
   }).catch(function () {});
+  navigator.serviceWorker.getRegistration().then(async function(reg) {
+    if (!reg) return;
+    var c=await caches.open('cycle4-pages'),r=await c.match(reg.scope+'__hors-ligne/seances.json');
+    if (!r) return;
+    var idx=await r.json(),items=[];
+    Object.keys(idx).forEach(function(p){
+      Object.keys(idx[p]).forEach(function(id){
+        var f=idx[p][id],url=reg.scope+p.split('/').map(encodeURIComponent).join('/')+'#'+encodeURIComponent(id);
+        var statut=f.etat==='complete'?'Dernier téléchargement vérifié':f.etat==='en-cours'?'⚠ Téléchargement non terminé':'⚠ Téléchargement incomplet';
+        items.push(ligne(url,{titre:p.split('/').pop().replace(/\.html$/,'').replace(/_/g,' ')+' — '+f.title},statut+' ; revérifier dans la séance.'));
+      });
+    });
+    remplir('lots-seances',items);
+  }).catch(function(){});
   if (navigator.storage && navigator.storage.estimate) {
     navigator.storage.estimate().then(function (e) {
       if (!e || !e.usage) return;
