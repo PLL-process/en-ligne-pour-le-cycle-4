@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-fraicheur-theme="t2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -3611,6 +3611,82 @@ body.ms details.epingle{display:none!important}
 @media print{.b10-rubrique{display:none!important}}
 </style>
 <link rel="stylesheet" href="../../../../_ressources-communes/hors-ligne/seances.css">
+<style id="fraicheur-2027-c1">
+/* FRAICHEUR-2027-C1 — identité cinématique, proposition privée.
+   Scope: chrome de séquence uniquement. Ne redéfinit pas les variables des états scientifiques,
+   niveaux 5e/4e/3e, vert/orange/rouge, ni les couleurs des éléments SVG ou des médias.
+   Impression inchangée. */
+@media screen {
+html[data-fraicheur-theme="t1"] {
+  --f27-bg:#0C1824; --f27-ink:#EDF8FB; --f27-signature:#8F72FF; --f27-accent:#C6B9FF;
+  --f27-grad-a:#30275A; --f27-grad-b:#1D2041; --f27-surface:#221F3D; --f27-surface-2:#1B2032;
+  --f27-border:#8074B6; --f27-btn-dark:#44366F; --f27-muted:#D6CEF5;
+}
+html[data-fraicheur-theme="t2"] {
+  --f27-bg:#0C1824; --f27-ink:#EDF8FB; --f27-signature:#19B5C9; --f27-accent:#78E5E8;
+  --f27-grad-a:#164F62; --f27-grad-b:#173847; --f27-surface:#122B3B; --f27-surface-2:#172F3A;
+  --f27-border:#6099A4; --f27-btn-dark:#235564; --f27-muted:#C1D9E3;
+}
+html[data-fraicheur-theme="t3"] {
+  --f27-bg:#0C1824; --f27-ink:#EDF8FB; --f27-signature:#536DFF; --f27-accent:#B5C0FF;
+  --f27-grad-a:#273D83; --f27-grad-b:#1A2B55; --f27-surface:#182744; --f27-surface-2:#182337;
+  --f27-border:#7A89C9; --f27-btn-dark:#354B8F; --f27-muted:#CFD9F9;
+}
+html[data-fraicheur-theme] body {
+ background:radial-gradient(ellipse at 50% 0, var(--f27-grad-a) 0%, var(--f27-bg) 58%);
+ background-color:var(--f27-bg); background-attachment:initial;
+}
+html[data-fraicheur-theme] main#principal>h1,
+html[data-fraicheur-theme] body>header>h1 {
+ background:linear-gradient(125deg,var(--f27-grad-a),var(--f27-grad-b));
+ border:1px solid var(--f27-border); border-radius:16px; padding:.75rem 1rem;
+ color:var(--f27-ink); box-shadow:0 12px 30px rgba(0,0,0,.24);
+}
+html[data-fraicheur-theme] section.card:not(.correction):not(.securite):not(.feedback) {
+ background:linear-gradient(155deg,var(--f27-surface),var(--f27-surface-2));
+ border-color:var(--f27-border); box-shadow:0 10px 24px rgba(0,0,0,.28);
+}
+html[data-fraicheur-theme] .activite {
+ background:var(--f27-surface-2);border-color:var(--f27-border);
+}
+html[data-fraicheur-theme] .activite>header {border-bottom-color:var(--f27-border)}
+html[data-fraicheur-theme] .exo:not(.correction):not(.aide):not(.feedback) {
+ background:var(--f27-surface);border-color:var(--f27-border);
+}
+html[data-fraicheur-theme] #trois-lignes>h2,
+html[data-fraicheur-theme] section.card>h2,
+html[data-fraicheur-theme] .activite>header h3 {color:var(--f27-accent)}
+html[data-fraicheur-theme] .seance-tab {
+ background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)
+}
+html[data-fraicheur-theme] .seance-tab.active,
+html[data-fraicheur-theme] .seance-tab[aria-selected="true"] {
+ background:linear-gradient(125deg,var(--f27-grad-a),var(--f27-grad-b));border-color:var(--f27-accent);
+ color:var(--f27-accent);box-shadow:0 0 0 2px var(--f27-signature);
+}
+html[data-fraicheur-theme] .seances-nav a {border-color:var(--f27-border)}
+html[data-fraicheur-theme] .toolbar #btnSave,
+html[data-fraicheur-theme] button.btn[data-check],
+html[data-fraicheur-theme] .btn.vers-seance,
+html[data-fraicheur-theme] .ms-btn.ms-suiv,
+html[data-fraicheur-theme] .ms-btn.ms-verif,
+html[data-fraicheur-theme] #btnSimSend {
+ background:var(--f27-accent);color:#0C1824;border-color:var(--f27-accent);
+}
+html[data-fraicheur-theme] .toolbar .btn.ghost {border-color:var(--f27-border);color:var(--f27-ink)}
+html[data-fraicheur-theme] .toolbar .btn:focus-visible,
+html[data-fraicheur-theme] .seance-tab:focus-visible,
+html[data-fraicheur-theme] .ms-btn:focus-visible,
+html[data-fraicheur-theme] button.btn[data-check]:focus-visible{
+ outline:2px solid #fff;outline-offset:3px
+}
+
+}
+@media (prefers-reduced-motion:reduce) {
+ html[data-fraicheur-theme] main#principal>h1,html[data-fraicheur-theme] body>header>h1 {transition:none}
+}
+
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux séances</a>
@@ -4642,16 +4718,24 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <div class="qcm-option"><input type="radio" name="e4_4" id="e4_4__4" value="il note « panne inexpliquée » et referme le fichier" data-pourquoi="La panne est expliquée : la rue 21 au lieu de 20. Il reste à corriger et à re-tester."><label for="e4_4__4">il note « panne inexpliquée » et referme le fichier</label></div>
   </fieldset>
   <fieldset class="qcm-groupe" id="e4_5" data-melange="1">
-    <legend>🧠 Pourquoi un appareil de la rue 21 ne reçoit-il RIEN dans la rue 20, alors que le câble fonctionne parfaitement&nbsp;?</legend>
-    <div class="qcm-option"><input type="radio" name="e4_5" id="e4_5__1" value="parce que le câble refuse les adresses impaires" data-pourquoi="Le câble transporte tout, et la parité n'y est pour rien : c'est la rue qui a changé."><label for="e4_5__1">parce que le câble refuse les adresses impaires</label></div>
-    <div class="qcm-option"><input type="radio" name="e4_5" id="e4_5__2" value="parce que le commutateur bloque la rue 21 par sécurité" data-pourquoi="Le commutateur ne bloque rien : c'est l'appareil qui se croit dans une autre rue."><label for="e4_5__2">parce que le commutateur bloque la rue 21 par sécurité</label></div>
+    <legend>🧠 Dans la capture du terminal de PC-Prof, le ping vers le capteur 192.168.21.50 échoue malgré une liaison verte. Aucun routeur ne relie les deux sous-réseaux&nbsp;: pourquoi ce ping échoue-t-il&nbsp;?</legend>
+    <div class="qcm-option"><input type="radio" name="e4_5" id="e4_5__1" value="parce que le câble refuse les adresses impaires" data-pourquoi="Le câble transmet des signaux ; il ne choisit pas les adresses selon leur parité. Ici, l'adresse du capteur appartient à un autre sous-réseau."><label for="e4_5__1">parce que le câble refuse les adresses impaires</label></div>
+    <div class="qcm-option"><input type="radio" name="e4_5" id="e4_5__2" value="parce que le commutateur bloque la rue 21 par sécurité" data-pourquoi="Le commutateur transmet les trames Ethernet. Il ne route pas entre les deux sous-réseaux IP de ce montage."><label for="e4_5__2">parce que le commutateur bloque la rue 21 par sécurité</label></div>
     <div class="qcm-option"><input type="radio" name="e4_5" id="e4_5__3" value="parce que le masque du capteur a été effacé par erreur" data-pourquoi="Le masque est intact (255.255.255.0) : c'est le troisième nombre de l'adresse qui est faux."><label for="e4_5__3">parce que le masque du capteur a été effacé par erreur</label></div>
     <div class="qcm-option"><input type="radio" name="e4_5" id="e4_5__4" value="parce que son adresse le range dans une autre rue"><label for="e4_5__4">parce que son adresse le range dans une autre rue</label></div>
   </fieldset>
 
   <h3>🏥 La clinique du réseau — tes deux consultations (obligatoires)</h3>
-  <p>Joue les deux cas dans le simulateur ci-dessous&nbsp;: une livraison <b>normale</b>, puis la consultation
-  «&nbsp;<b>mauvaise rue</b>&nbsp;». La page enregistre tes expériences — le vérificateur les exige.</p>
+  <div class="consigne"><b>Consigne : deux consultations obligatoires</b>
+<p>Dans ce simulateur, PC-Prof teste l’adresse du plan : 192.168.20.50. La capture précédente montrait un autre essai, vers 192.168.21.50.</p>
+<ol><li>Dans « Destination du ping », <strong>choisis</strong> Capteur-Serre (.50).</li>
+<li><strong>Laisse</strong> la case « le capteur est parti dans la mauvaise rue » décochée.</li>
+<li><strong>Clique</strong> sur « Lancer le ping ».</li>
+<li><strong>Observe</strong> le résultat sous le simulateur.</li>
+<li><strong>Coche</strong> la case « mauvaise rue », sans changer de destination.</li>
+<li><strong>Clique</strong> de nouveau sur « Lancer le ping ».</li>
+<li><strong>Compare</strong> le nouveau résultat au premier.</li></ol>
+<p>Les deux essais sont enregistrés pour le vérificateur.</p></div>
   <div class="simulateur" role="group" aria-label="La clinique du réseau — mini-simulateur">
     <svg viewBox="0 0 760 235" style="width:100%;max-width:740px;display:block;margin:0 auto" aria-hidden="true">
       <rect width="760" height="235" fill="#08132c" rx="10"/>
@@ -4713,7 +4797,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   </div>
 
   <details class="aide"><summary>💡 Aide niveau 1</summary><p>Suis la boucle dans l'ordre&nbsp;: le SYMPTÔME est écrit noir sur blanc dans la transcription («&nbsp;Request timed out&nbsp;» ×4)&nbsp;; <br>l'HYPOTHÈSE la plus raisonnable vise ce qui est SEUL en panne&nbsp;; <br>le TEST le moins invasif est une simple lecture d'écran&nbsp;; <br>le REMÈDE remet la valeur du plan… puis on re-teste.</p></details>
-  <details class="aide"><summary>💡💡 Aide niveau 2</summary><p>Imagine que ta maison se télétransporte dans la ville voisine en gardant son numéro 50&nbsp;: le facteur de TA rue ne te trouvera plus jamais, même si la route est parfaite. <br>«&nbsp;Mauvaise rue&nbsp;» = l'appareil s'est déclaré dans un autre réseau&nbsp;: pour la rue 192.168.20, il a tout simplement disparu. <br>C'est pour cela que le câble vert n'y change rien.</p></details>
+  <details class="aide"><summary>💡💡 Aide niveau 2</summary><p>Imagine que ta maison porte le numéro 50, mais dans la rue voisine. Le facteur de ta rue a besoin d'un autre trajet pour la joindre. <br>Dans ce montage, le câble vert indique une liaison active, pas une communication IP réussie. <br>Relis les deux adresses et leur masque : dans quelle rue chacune se trouve-t-elle&nbsp;? Aucun routeur ne relie ces deux rues.</p></details>
 
   <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
   <button class="btn" data-check="4">✅ Vérifier mon diagnostic</button>
@@ -4756,8 +4840,8 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
       <ul class="refus"><li>Pas «&nbsp;éteindre puis rallumer tous les appareils de la serre&nbsp;» : tout éteindre efface les indices et ne teste aucune hypothèse.</li><li>Pas «&nbsp;remplacer le câble du capteur par un câble neuf&nbsp;» : remplacer, c&#x27;est débrancher, et c&#x27;est parier : on vérifie d&#x27;abord le réglage.</li><li>Pas «&nbsp;réinstaller Packet Tracer sur l&#x27;ordinateur&nbsp;» : le logiciel a fonctionné pour les deux autres pings : il n&#x27;est pas en cause.</li></ul>
     <p>🔧 REMÈDE — le test révèle «&nbsp;192.168.21.50&nbsp;». Que fait le dépanneur&nbsp;? <br>→ <b>il remet 192.168.20.50, puis il refait le ping</b>. <br>Pourquoi : il remet l&#x27;adresse du plan, puis il RE-teste : la réparation n&#x27;est prouvée qu&#x27;au ping suivant.</p>
       <ul class="refus"><li>Pas «&nbsp;il passe tous les autres appareils en 192.168.21&nbsp;» : changer toute la rue pour un seul appareil, c&#x27;est casser le plan : on corrige l&#x27;appareil fautif.</li><li>Pas «&nbsp;il retire le capteur du montage de la serre&nbsp;» : le capteur est le but du chantier : on le répare, on ne le supprime pas.</li><li>Pas «&nbsp;il note « panne inexpliquée » et referme le fichier&nbsp;» : la panne est expliquée : la rue 21 au lieu de 20. Il reste à corriger et à re-tester.</li></ul>
-    <p>🧠 Pourquoi un appareil de la rue 21 ne reçoit-il RIEN dans la rue 20, alors que le câble fonctionne parfaitement&nbsp;? <br>→ <b>parce que son adresse le range dans une autre rue</b>. <br>Pourquoi : pour la rue 192.168.20, l&#x27;adresse .50 n&#x27;existe plus nulle part : l&#x27;habitant s&#x27;est déclaré dans un AUTRE quartier.</p>
-      <ul class="refus"><li>Pas «&nbsp;parce que le câble refuse les adresses impaires&nbsp;» : le câble transporte tout, et la parité n&#x27;y est pour rien : c&#x27;est la rue qui a changé.</li><li>Pas «&nbsp;parce que le commutateur bloque la rue 21 par sécurité&nbsp;» : le commutateur ne bloque rien : c&#x27;est l&#x27;appareil qui se croit dans une autre rue.</li><li>Pas «&nbsp;parce que le masque du capteur a été effacé par erreur&nbsp;» : le masque est intact (255.255.255.0) : c&#x27;est le troisième nombre de l&#x27;adresse qui est faux.</li></ul>
+    <p>🧠 Dans la capture du terminal de PC-Prof, le ping vers le capteur 192.168.21.50 échoue malgré une liaison verte. Aucun routeur ne relie les deux sous-réseaux&nbsp;: pourquoi ce ping échoue-t-il&nbsp;? <br>→ <b>parce que son adresse le range dans une autre rue</b>. <br>Pourquoi : avec le masque 255.255.255.0, l&#x27;adresse 192.168.21.50 appartient à un autre sous-réseau IP que PC-Prof. Aucun routeur ne les relie dans ce montage : le ping ne reçoit pas de réponse. Le câble peut rester actif.</p>
+      <ul class="refus"><li>Pas «&nbsp;parce que le câble refuse les adresses impaires&nbsp;» : le câble transmet des signaux ; il ne choisit pas les adresses selon leur parité. Ici, l&#x27;adresse du capteur appartient à un autre sous-réseau.</li><li>Pas «&nbsp;parce que le commutateur bloque la rue 21 par sécurité&nbsp;» : le commutateur transmet les trames Ethernet. Il ne route pas entre les deux sous-réseaux IP de ce montage.</li><li>Pas «&nbsp;parce que le masque du capteur a été effacé par erreur&nbsp;» : le masque est intact (255.255.255.0) : c&#x27;est le troisième nombre de l&#x27;adresse qui est faux.</li></ul>
   </details>
   <div class="erreurs"><b>⚠ Erreurs fréquentes&nbsp;:</b> appliquer un remède AVANT d'avoir testé l'hypothèse (débrancher/rebrancher au hasard)&nbsp;;
   accuser le câble alors que les triangles sont verts&nbsp;; corriger l'adresse mais oublier de RE-tester&nbsp;; confondre
@@ -5393,7 +5477,7 @@ $("btnSimSend").addEventListener("click", ()=>{
     setTimeout(()=>{
       if(echec){
         $("simEnv").style.visibility="hidden";
-        $("simMsg").textContent = "⏳ Request timed out — aucune réponse pour 192.168.20.50 : dans ce modèle sans routeur, le capteur a une adresse d’un autre réseau. L’ICMP n’a pas atteint le destinataire.";
+        $("simMsg").textContent = "⏳ Request timed out — aucune réponse pour 192.168.20.50 : le capteur utilise maintenant 192.168.21.50. Le PC n’obtient pas l’adresse MAC du capteur à l’adresse attendue ; le ping n’atteint pas le destinataire dans ce modèle.";
         window.__exp["clinique_rue"] = true;
         fin(); return;
       }

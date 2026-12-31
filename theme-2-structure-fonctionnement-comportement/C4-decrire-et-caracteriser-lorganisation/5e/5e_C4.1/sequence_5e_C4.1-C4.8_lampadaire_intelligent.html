@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-fraicheur-theme="t2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -5276,6 +5276,82 @@ body.ms .b7-proximite.b7-actif.simu{display:grid!important}
 @media print{.b10-rubrique{display:none!important}}
 </style>
 <link rel="stylesheet" href="../../../../_ressources-communes/hors-ligne/seances.css">
+<style id="fraicheur-2027-c1">
+/* FRAICHEUR-2027-C1 — identité cinématique, proposition privée.
+   Scope: chrome de séquence uniquement. Ne redéfinit pas les variables des états scientifiques,
+   niveaux 5e/4e/3e, vert/orange/rouge, ni les couleurs des éléments SVG ou des médias.
+   Impression inchangée. */
+@media screen {
+html[data-fraicheur-theme="t1"] {
+  --f27-bg:#0C1824; --f27-ink:#EDF8FB; --f27-signature:#8F72FF; --f27-accent:#C6B9FF;
+  --f27-grad-a:#30275A; --f27-grad-b:#1D2041; --f27-surface:#221F3D; --f27-surface-2:#1B2032;
+  --f27-border:#8074B6; --f27-btn-dark:#44366F; --f27-muted:#D6CEF5;
+}
+html[data-fraicheur-theme="t2"] {
+  --f27-bg:#0C1824; --f27-ink:#EDF8FB; --f27-signature:#19B5C9; --f27-accent:#78E5E8;
+  --f27-grad-a:#164F62; --f27-grad-b:#173847; --f27-surface:#122B3B; --f27-surface-2:#172F3A;
+  --f27-border:#6099A4; --f27-btn-dark:#235564; --f27-muted:#C1D9E3;
+}
+html[data-fraicheur-theme="t3"] {
+  --f27-bg:#0C1824; --f27-ink:#EDF8FB; --f27-signature:#536DFF; --f27-accent:#B5C0FF;
+  --f27-grad-a:#273D83; --f27-grad-b:#1A2B55; --f27-surface:#182744; --f27-surface-2:#182337;
+  --f27-border:#7A89C9; --f27-btn-dark:#354B8F; --f27-muted:#CFD9F9;
+}
+html[data-fraicheur-theme] body {
+ background:radial-gradient(ellipse at 50% 0, var(--f27-grad-a) 0%, var(--f27-bg) 58%);
+ background-color:var(--f27-bg); background-attachment:initial;
+}
+html[data-fraicheur-theme] main#principal>h1,
+html[data-fraicheur-theme] body>header>h1 {
+ background:linear-gradient(125deg,var(--f27-grad-a),var(--f27-grad-b));
+ border:1px solid var(--f27-border); border-radius:16px; padding:.75rem 1rem;
+ color:var(--f27-ink); box-shadow:0 12px 30px rgba(0,0,0,.24);
+}
+html[data-fraicheur-theme] section.card:not(.correction):not(.securite):not(.feedback) {
+ background:linear-gradient(155deg,var(--f27-surface),var(--f27-surface-2));
+ border-color:var(--f27-border); box-shadow:0 10px 24px rgba(0,0,0,.28);
+}
+html[data-fraicheur-theme] .activite {
+ background:var(--f27-surface-2);border-color:var(--f27-border);
+}
+html[data-fraicheur-theme] .activite>header {border-bottom-color:var(--f27-border)}
+html[data-fraicheur-theme] .exo:not(.correction):not(.aide):not(.feedback) {
+ background:var(--f27-surface);border-color:var(--f27-border);
+}
+html[data-fraicheur-theme] #trois-lignes>h2,
+html[data-fraicheur-theme] section.card>h2,
+html[data-fraicheur-theme] .activite>header h3 {color:var(--f27-accent)}
+html[data-fraicheur-theme] .seance-tab {
+ background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)
+}
+html[data-fraicheur-theme] .seance-tab.active,
+html[data-fraicheur-theme] .seance-tab[aria-selected="true"] {
+ background:linear-gradient(125deg,var(--f27-grad-a),var(--f27-grad-b));border-color:var(--f27-accent);
+ color:var(--f27-accent);box-shadow:0 0 0 2px var(--f27-signature);
+}
+html[data-fraicheur-theme] .seances-nav a {border-color:var(--f27-border)}
+html[data-fraicheur-theme] .toolbar #btnSave,
+html[data-fraicheur-theme] button.btn[data-check],
+html[data-fraicheur-theme] .btn.vers-seance,
+html[data-fraicheur-theme] .ms-btn.ms-suiv,
+html[data-fraicheur-theme] .ms-btn.ms-verif,
+html[data-fraicheur-theme] #btnSimSend {
+ background:var(--f27-accent);color:#0C1824;border-color:var(--f27-accent);
+}
+html[data-fraicheur-theme] .toolbar .btn.ghost {border-color:var(--f27-border);color:var(--f27-ink)}
+html[data-fraicheur-theme] .toolbar .btn:focus-visible,
+html[data-fraicheur-theme] .seance-tab:focus-visible,
+html[data-fraicheur-theme] .ms-btn:focus-visible,
+html[data-fraicheur-theme] button.btn[data-check]:focus-visible{
+ outline:2px solid #fff;outline-offset:3px
+}
+
+}
+@media (prefers-reduced-motion:reduce) {
+ html[data-fraicheur-theme] main#principal>h1,html[data-fraicheur-theme] body>header>h1 {transition:none}
+}
+
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -6209,7 +6285,14 @@ body.ms .b7-proximite.b7-actif.simu{display:grid!important}
       <div><b>Production attendue :</b> les 3 constituants et l'ordre posés dans le schéma + 4 expériences au simulateur + règle complétée.</div>
       <div><b>Ressources :</b> le schéma des deux chaînes : la chaîne d'INFORMATION, en haut, à compléter ; le simulateur ci-dessous.</div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c6b94398578" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Pose chaque constituant sous sa fonction, dans le schéma.<br>b) Fais les 4 expériences au simulateur et note l'état de la <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr>.<br>c) Complète la règle de décision.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c6b94398578" aria-pressed="false" aria-label="Écouter la consigne générale">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><ol>
+<li>Dans a) « Qui fait quoi en haut ? », <strong>choisis</strong> chaque constituant sous sa fonction.</li>
+<li>Dans b) « Aux commandes du simulateur », <strong>règle</strong> « Lumière du jour » selon la valeur de chaque expérience.</li>
+<li>Quand l’expérience demande un passage, <strong>clique</strong> sur « Simuler un passage ».</li>
+<li>Pour une expérience sans passage, <strong>attends</strong> la fin de la détection (5 secondes après le dernier clic).</li>
+<li>Sous chaque expérience, <strong>sélectionne</strong> l’état de la <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr>.</li>
+<li>Dans c) « La règle de décision », <strong>complète</strong> la règle.</li>
+</ol></div>
     <p class="consigne" id="rentree-rappel-quatre-essais"><b>Reprise après les vacances :</b> si tu avais réalisé trois expériences, complète la quatrième. Vérifie les quatre combinaisons : jour ou nuit, avec ou sans passage. Le simulateur compte les essais : vise <b>4/4</b> avant de terminer.</p>
     <div class="exo">
       <h4>a) Qui fait quoi en haut ? Pose chaque constituant sous sa fonction</h4>
@@ -6420,7 +6503,10 @@ body.ms .b7-proximite.b7-actif.simu{display:grid!important}
       <div><b>Production attendue :</b> 3 choix de descripteurs + 4 lectures de table.</div>
       <div><b>Ressources :</b> la table ci-dessous, envoyée chaque soir à la mairie par les lampadaires d'un autre parking de la commune, déjà équipé (données inventées).</div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c83b7dd9682" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> chaque ligne décrit UN lampadaire ; chaque colonne est un <b>descripteur</b>.<br>a) Juge les descripteurs.<br>b) Réponds aux questions en lisant la table.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c83b7dd9682" aria-pressed="false" aria-label="Écouter la consigne générale">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> chaque ligne décrit UN lampadaire ; chaque colonne est un <b>descripteur</b>.<ol>
+<li>Dans a) « Bien choisir les descripteurs », <strong>réponds</strong> aux trois questions.</li>
+<li>Dans b) « Lire la table », <strong>réponds</strong> aux questions à l’aide du tableau des six lampadaires.</li>
+</ol></div>
     <div class="exo">
       <div class="table-scroll" tabindex="0" aria-label="Table des six lampadaires du parc">
         <table class="donnees">
@@ -6623,7 +6709,11 @@ body.ms .b7-proximite.b7-actif.simu{display:grid!important}
       <div><b>Production attendue :</b> 6 identifications.</div>
       <div><b>Ressources :</b> le schéma du réseau, juste ici (à LIRE pour répondre).</div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2600e437ab" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> <b data-relief="c">observe</b> le schéma et réponds.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2600e437ab" aria-pressed="false" aria-label="Écouter la consigne générale">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><ol>
+<li><strong>Observe</strong> le schéma « Le réseau local du collège ».</li>
+<li><strong>Réponds</strong> aux six questions sous le schéma.</li>
+<li><strong>Clique</strong> sur « Vérifier mes réponses » à la fin de l’activité.</li>
+</ol></div>
         <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux">
       <img class="figure capture-pt" src="Images/reseau_local_college_5e_packet_tracer.png" width="1082" height="1077" alt="Le réseau local du collège dans Packet Tracer, posé sur le plan du collège. Dans la SALLE DE TECHNO : PC-TECHNO-01 (192.168.1.11) et PC-TECHNO-02 (.12). Au CDI : IMPRIMANTE-CDI (.20). Dans le couloir : le COMMUTATEUR, au centre, relié par des câbles (traits pleins) aux deux PC, à l'imprimante, au SERVEUR-COLLEGE (.2) du LOCAL SERVEUR et à la BORNE-WIFI de la COUR. Dans la cour, la borne relie sans fil (traits en zigzag) TABLETTE-07 (.107) et TABLETTE-12 (.112).">
       <figcaption>Le réseau local du collège, construit dans Packet Tracer sur le plan du collège : lis-le pour répondre.</figcaption>

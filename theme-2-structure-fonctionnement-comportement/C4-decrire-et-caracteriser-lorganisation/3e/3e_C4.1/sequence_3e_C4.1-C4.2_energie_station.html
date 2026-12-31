@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-fraicheur-theme="t2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -4083,6 +4083,82 @@ body.ms details.epingle{display:none!important}
 <!-- epingle-contexte : fin -->
 <style id="b11-station-c4-focus">@media screen{#act4 fieldset.qcm-groupe .qcm-option{min-height:44px;min-width:0;align-items:center}#act4 fieldset.qcm-groupe .qcm-option label{min-width:0;overflow-wrap:anywhere}#act4 fieldset.qcm-groupe .qcm-option:focus-within{outline:2px solid var(--hl,#61dafb);outline-offset:2px}}</style>
 <link rel="stylesheet" href="../../../../_ressources-communes/hors-ligne/seances.css">
+<style id="fraicheur-2027-c1">
+/* FRAICHEUR-2027-C1 — identité cinématique, proposition privée.
+   Scope: chrome de séquence uniquement. Ne redéfinit pas les variables des états scientifiques,
+   niveaux 5e/4e/3e, vert/orange/rouge, ni les couleurs des éléments SVG ou des médias.
+   Impression inchangée. */
+@media screen {
+html[data-fraicheur-theme="t1"] {
+  --f27-bg:#0C1824; --f27-ink:#EDF8FB; --f27-signature:#8F72FF; --f27-accent:#C6B9FF;
+  --f27-grad-a:#30275A; --f27-grad-b:#1D2041; --f27-surface:#221F3D; --f27-surface-2:#1B2032;
+  --f27-border:#8074B6; --f27-btn-dark:#44366F; --f27-muted:#D6CEF5;
+}
+html[data-fraicheur-theme="t2"] {
+  --f27-bg:#0C1824; --f27-ink:#EDF8FB; --f27-signature:#19B5C9; --f27-accent:#78E5E8;
+  --f27-grad-a:#164F62; --f27-grad-b:#173847; --f27-surface:#122B3B; --f27-surface-2:#172F3A;
+  --f27-border:#6099A4; --f27-btn-dark:#235564; --f27-muted:#C1D9E3;
+}
+html[data-fraicheur-theme="t3"] {
+  --f27-bg:#0C1824; --f27-ink:#EDF8FB; --f27-signature:#536DFF; --f27-accent:#B5C0FF;
+  --f27-grad-a:#273D83; --f27-grad-b:#1A2B55; --f27-surface:#182744; --f27-surface-2:#182337;
+  --f27-border:#7A89C9; --f27-btn-dark:#354B8F; --f27-muted:#CFD9F9;
+}
+html[data-fraicheur-theme] body {
+ background:radial-gradient(ellipse at 50% 0, var(--f27-grad-a) 0%, var(--f27-bg) 58%);
+ background-color:var(--f27-bg); background-attachment:initial;
+}
+html[data-fraicheur-theme] main#principal>h1,
+html[data-fraicheur-theme] body>header>h1 {
+ background:linear-gradient(125deg,var(--f27-grad-a),var(--f27-grad-b));
+ border:1px solid var(--f27-border); border-radius:16px; padding:.75rem 1rem;
+ color:var(--f27-ink); box-shadow:0 12px 30px rgba(0,0,0,.24);
+}
+html[data-fraicheur-theme] section.card:not(.correction):not(.securite):not(.feedback) {
+ background:linear-gradient(155deg,var(--f27-surface),var(--f27-surface-2));
+ border-color:var(--f27-border); box-shadow:0 10px 24px rgba(0,0,0,.28);
+}
+html[data-fraicheur-theme] .activite {
+ background:var(--f27-surface-2);border-color:var(--f27-border);
+}
+html[data-fraicheur-theme] .activite>header {border-bottom-color:var(--f27-border)}
+html[data-fraicheur-theme] .exo:not(.correction):not(.aide):not(.feedback) {
+ background:var(--f27-surface);border-color:var(--f27-border);
+}
+html[data-fraicheur-theme] #trois-lignes>h2,
+html[data-fraicheur-theme] section.card>h2,
+html[data-fraicheur-theme] .activite>header h3 {color:var(--f27-accent)}
+html[data-fraicheur-theme] .seance-tab {
+ background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)
+}
+html[data-fraicheur-theme] .seance-tab.active,
+html[data-fraicheur-theme] .seance-tab[aria-selected="true"] {
+ background:linear-gradient(125deg,var(--f27-grad-a),var(--f27-grad-b));border-color:var(--f27-accent);
+ color:var(--f27-accent);box-shadow:0 0 0 2px var(--f27-signature);
+}
+html[data-fraicheur-theme] .seances-nav a {border-color:var(--f27-border)}
+html[data-fraicheur-theme] .toolbar #btnSave,
+html[data-fraicheur-theme] button.btn[data-check],
+html[data-fraicheur-theme] .btn.vers-seance,
+html[data-fraicheur-theme] .ms-btn.ms-suiv,
+html[data-fraicheur-theme] .ms-btn.ms-verif,
+html[data-fraicheur-theme] #btnSimSend {
+ background:var(--f27-accent);color:#0C1824;border-color:var(--f27-accent);
+}
+html[data-fraicheur-theme] .toolbar .btn.ghost {border-color:var(--f27-border);color:var(--f27-ink)}
+html[data-fraicheur-theme] .toolbar .btn:focus-visible,
+html[data-fraicheur-theme] .seance-tab:focus-visible,
+html[data-fraicheur-theme] .ms-btn:focus-visible,
+html[data-fraicheur-theme] button.btn[data-check]:focus-visible{
+ outline:2px solid #fff;outline-offset:3px
+}
+
+}
+@media (prefers-reduced-motion:reduce) {
+ html[data-fraicheur-theme] main#principal>h1,html[data-fraicheur-theme] body>header>h1 {transition:none}
+}
+
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -5639,6 +5715,7 @@ body.ms details.epingle{display:none!important}
       <p class="refs"><a href="Synthèses/synthese_eleve_3e_C4.1-C4.2.html">📄 Synthèse élève</a> · <a href="Synthèses/synthese_professeur_3e_C4.1-C4.2.html">👩‍🏫 Synthèse professeur</a></p>
     </div>
   </div>
+  <p style="margin-top:12px"><b>🧭 Choisis une notion à reprendre :</b> <a href="#act1">la chaîne d’énergie (activité 1)</a> · <a href="#act2">le dimensionnement (activité 2)</a> · <a href="#act4">les matériaux et procédés (activité 4)</a>.</p>
   <p style="margin-top:12px"><label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label></p>
   <textarea id="bilanFlou" data-flou data-save rows="2" style="width:100%" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 </section>
