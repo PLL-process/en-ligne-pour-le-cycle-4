@@ -99,6 +99,35 @@ chacune sur sa ligne, numérotée dans l'ordre où l'élève les fait ; jamais e
   `ateliers-representations/_generation/donnees_*.py`, puis `incrustations.py` ; `incrustations.py --verifier` le dit.
 - Pilote : `3e_C6.1` (18/11/2026) ; vague 1 : les séquences des trois thèmes (18/11/2026).
 
+### Une consigne sans devinette (renfort de la n°342, demandé par Pascal le 31/12/2026)
+
+« L'élève doit résoudre le problème de technologie, pas deviner le mode d'emploi. » Une page plus longue n'est pas un
+problème ; une action cachée dans un paragraphe en est un. Pour chaque action, l'élève sait :
+
+| Repère | Il n'a pas à demander | Exemple |
+|---|---|---|
+| L'action | « Je fais quoi ? » | **un verbe en gras**, à l'impératif, en tête de ligne |
+| L'objet | « Avec quoi ? » | « la carte 2 », pas « celle-ci » |
+| Le lieu | « C'est où ? » | le nom exact du bouton ou de la rubrique, tel qu'il s'affiche |
+| La production | « J'écris quoi ? » | « un nombre, en lux » |
+| La suite | « J'ai fini ? » | « Clique sur Vérifier » (seulement si utile) |
+
+Avant : « Prédis combien de casiers correspondent. »
+Après : « Dans « Ma prédiction », **clique** sur le nombre de casiers qui portent le prénom de l'enveloppe (0 à 4). »
+
+- **Des alertes, pas des fautes** : ici, là, celui-ci, ci-dessous, le tableau, comme avant, réponds, juge, complète,
+  correctement. Si la page rend la chose évidente, on laisse.
+- **On ne souffle rien** : préciser où cliquer n'est pas dire quoi trouver.
+- **Pas de micro-gestes** : « Fais glisser » reste une action ; « choisis A ou B » aussi ; « si le test échoue » est une
+  condition, pas une action. « Observe et décris » reste d'un tenant, sauf si l'élève doit rendre deux choses.
+- **La forme** : ① ② ③ avec `<br>`, comme partout sur le site, ou une vraie liste `<ol><li>` dans une page neuve. Les
+  deux passent le contrôle (essayé le 31/12/2026). On ne convertit pas une page qui marche.
+- **La voix suit le texte.** Le fichier audio d'une consigne est retrouvé par l'empreinte de son texte
+  (`_outils/voix_consignes/commun.py`) : un mot changé, et le bouton 🔊 perd sa voix. Toute consigne réécrite passe donc
+  par `voix-consignes` dans la même PR (`controle_voix_consignes.py` avant et après). Une voix réservée ou choisie par
+  Pascal : la consigne attend son accord.
+- **Une évaluation ou un QCM déjà donné** ne se réécrit pas.
+
 ## Aérer une légende (le texte sous une image)
 
 L'anatomie, une partie par ligne :

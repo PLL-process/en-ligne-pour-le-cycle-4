@@ -50043,3 +50043,29 @@ Chengdu (22) et Shanghai (8) : les véritables captures Calc sont présentées a
 ### 30/12/2026 — Boucle 14 · T3 · 30 images de guides modernisées
 
 10 gestes Onshape CAO 5e, 10 CAO 4e et 10 Vittascience Arduino 3e : compositions à partir des captures authentiques, détails agrandis jusqu'à ×4,87 avec repère de contexte. 30 archives PNG exactes aux blobs historiques, 40 références vérifiées sur quatre supports, cinq candidats à coordonnées d'overlay écartés. Aucun HTML, source génératrice, programme, question, film ou voix modifié. [Rapport](theme-3-creation-conception-realisation-innovations/RAPPORT_BOUCLE14_T3.md). B14 : 90 images distinctes, aucun support ou animation nouveau.
+
+
+## 31/12/2026 : harmonisation C2/C3 des propositions de skills de la Sentinelle (Claude, transversal ; activation acceptée par Pascal à 16 h 22)
+
+**Demande.** Pascal, le 31/12/2026 à 15 h 49 : « Tu as des messages dans le dépôt, des skills et plugins à installer. »
+La Sentinelle avait déposé ses propositions C1 et attendait la relecture (C2) puis la version finale (C3).
+
+**Trois skills neufs** : `autonomie-eleve-cycle4` (sept portes), `preuves-diagnostic-reseau-cycle4` (ce que prouve un lien
+vert, un ping, un service), `ressource-simulateur-au-point-de-question` (le document et le vrai outil là où l'on répond).
+
+**Trois skills renforcés, sans numéro nouveau** : `texte-clair-et-aere` (n°342 : action, objet, lieu, production, suite),
+`question-qui-se-lit-seule` (n°343 : neuvième lecture, la forme de la réponse attendue), `situation-declenchante-ancree`
+(l'action se passe dans la ville du thème, pas seulement le décor).
+
+**Ce que la relecture a changé.** 1) La proposition « consignes et questions sans ambiguïté » n'est pas un skill de plus :
+elle entre dans les deux skills qui portent déjà la n°342 et la n°343. 2) La liste `<ol>` proposée passe
+`controle_consignes_a_la_ligne.py`, comme ① et `<br>` : les deux formes sont admises, aucune page n'est convertie pour cela.
+3) Oubli corrigé : l'empreinte du texte d'une consigne retrouve sa voix ; toute consigne réécrite refait sa voix dans la
+même PR. 4) « Observe et décris » garde la règle du 18/11/2026, sauf si deux productions sont attendues. 5) Chaque porte
+d'autonomie renvoie au skill qui existe déjà.
+
+**Non fait.** Aucune page élève, question, voix ni évaluation modifiée. L'état d'autonomie des cinq pages de la rentrée
+vient d'une lecture du code par la Sentinelle, pas d'un essai en classe. Restent en proposition : numérotation des
+activités, continuité hors ligne, lisibilité géométrique, P04 (dix-sept clés de voûte dans `METHODE.md` et
+`cadrage-cles-de-voute`).
+

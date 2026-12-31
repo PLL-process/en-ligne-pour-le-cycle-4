@@ -43,10 +43,10 @@ node _outils/balayer_questions_qcm.mjs --apres <lot ou thème>           # chaqu
 
 Un outil qui ne lit rien est en panne, pas vert (n°299). Et zéro refus ne dit pas que le QCM est bon : la suite se lit.
 
-## 1. Lire question par question — les huit lectures
+## 1. Lire question par question — les neuf lectures
 
 Sortir la banque en clair, bonne réponse marquée, et la lire d'un trait, comme un élève puis comme un inspecteur.
-Pour chaque question, huit vérifications ; la première qui échoue suffit à la reprendre.
+Pour chaque question, neuf vérifications ; la première qui échoue suffit à la reprendre.
 
 1. **Seule (n°343).** Cacher la séquence. Les objets sont-ils nommés ? Les nombres dont dépend la réponse sont-ils
    dans l'énoncé ou dans le document affiché ? « La solution la plus performante du tableau est aussi… » : quel
@@ -71,6 +71,12 @@ Pour chaque question, huit vérifications ; la première qui échoue suffit à l
    (deux négations dans la question, ou une question négative dont la bonne réponse est négative : « lequel ne … pas ? »
    → « celui qui n'a pas… ») se réécrit au positif. `controle_question_seule.py` les compte (N1, N2 : mesure, jamais
    un refus ; le 09/12/2026, 69 questions négatives et 14 doubles sur 2 301).
+
+9. **Sans devinette sur la réponse attendue.** (Pascal, 31/12/2026.) L'élève sait sous quelle forme répondre : un
+   nombre et son unité, un nom de composant, une phrase qui s'appuie sur le document 2. Une question qui compare dit
+   selon quel critère (« la moins chère sur dix ans », pas « la meilleure »), sauf si trouver le critère est justement
+   ce qu'on évalue. Un verbe ouvert (imagine, propose) dit ce qu'il faut rendre, pas comment y penser. Le doute sur la
+   notion est voulu ; le doute sur ce qu'on demande est un défaut.
 
 **Remonter à la séquence.** Une question qui cloche vient souvent d'une phrase de la séquence qui cloche : chercher
 l'énoncé d'origine dans la page, et vérifier son nombre dans le fichier de données du lot. C'est ainsi qu'ont été
