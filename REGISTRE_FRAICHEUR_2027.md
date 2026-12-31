@@ -25,3 +25,15 @@ Ce registre initial n'est ni un bilan exhaustif des assets ni une affirmation de
 
 ## Champs obligatoires du futur inventaire
 ID stable ; thème/pays ; niveau/compétence ; séquence/séance/ancre ; chemin/source ; type ; SHA d'origine ; historique (PR, date, approbation) ; état précédent [jamais traité / déjà traité / indéterminé] ; audit 2027 ; décision [conserver / améliorer / créer / bloqué] ; priorité ; outils/versions ; avant/après ; tests ; droits ; validation Pascal ; publication/version ; statut hors ligne ; note de suivi.
+
+## Candidats animations/outils après maintenance (audit lecture seule, aucun changement)
+
+| ID | Niveau et séquence | Ancre | Constat et amélioration à évaluer |
+|---|---|---|---|
+| F27-007 | T2 3e énergie station | ep-station-nuit | Chaîne SVG horizontale difficile sur mobile. Vue en coupe des éléments (panneau, régulateur, batterie, carte/coffret) synchronisée au moteur existant secteur/jour/nuit, réserve explicite ; pas de câblage réel. |
+| F27-008 | T3 3e mBot2 Python | essai-15cm | Robot schématique. Modèle documenté à deux ouvertures ultrason, roue animée, plan dessus et capteur, synchronisés avec d<15 (14 recule, 15/16 avance) ; préserver film et voix. |
+| F27-009 | T2 5e lampadaire | lab-pir | Banc PIR distinct de Maya déjà validée : personnage réaliste, zone lisible et tests distance/obstacle/axe/lux ; seuil simplifié et variation infrarouge correctement expliqués. |
+| F27-010 | T2 5e réseau salle techno | miniSimBloc | PRIORITÉ SCIENTIFIQUE : rendre visible la borne Wi-Fi intermédiaire (Ethernet → borne → ondes), éviter l'impression que le commutateur émet lui-même ; liaisons orthogonales et tests IP, fichiers .pkt préservés. |
+| F27-011 | T2 4e SOS serre | e4_5 | Clinique réseau, plan macro PC→switch→capteur, distinguer la décision IP de l'hôte du rôle L2 du commutateur ; garder simulation/validation et vraies captures. |
+
+Historique de chacun à réconcilier avant classification définitive : ne pas confondre un outil déjà présent ou un zoom antérieur avec une refonte artistique achevée. Les candidats sont des **propositions de travail**, non une approbation de publication.
