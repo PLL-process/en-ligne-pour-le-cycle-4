@@ -3259,7 +3259,7 @@ while True:
         <br>Le capteur divise par 2 pour donner la distance jusqu'au mur&nbsp;: 40&nbsp;÷&nbsp;2&nbsp;=&nbsp;20&nbsp;cm. C'est ce nombre que reçoit <code>d</code>.</p>
         <p>Le calcul complet&nbsp;: 1&nbsp;166&nbsp;µs × 343&nbsp;m/s = 0,40&nbsp;m = 40&nbsp;cm (le son va à 343 mètres par seconde dans l'air à 20&nbsp;°C)&nbsp;; 40&nbsp;÷&nbsp;2&nbsp;=&nbsp;20&nbsp;cm.</p>
         <p><b>2.</b> Ce n'est ni le capteur ni les moteurs&nbsp;: c'est <b>le programme</b>.
-        <br>Le mur n'a pas bougé, donc le capteur mesure toujours <code>d = 20</code>.
+        <br>On compare deux décisions à la même distance initiale <code>d = 20</code> cm. Dans un déplacement réel, la distance mesurée peut changer au fur et à mesure.
         <br>Avec <code>SEUIL = 15</code>, la condition <code>20 &lt; 15</code> est <b>fausse</b>&nbsp;: cas 3, le robot avance.
         <br>Avec <code>SEUIL = 25</code>, la condition <code>20 &lt; 25</code> est <b>vraie</b>&nbsp;: cas 2, le robot recule.
         <br>Les moteurs ont seulement exécuté l'ordre reçu.</p>
