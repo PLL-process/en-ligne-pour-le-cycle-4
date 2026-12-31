@@ -17,7 +17,7 @@
  */
 'use strict';
 
-var VERSION = '2026-12-31.3';
+var VERSION = '2026-12-31.4';
 var PAGES = 'cycle4-pages';
 var COQUILLE = 'cycle4-coquille-1';
 var RACINE = new URL('./', self.location).href;
@@ -43,7 +43,17 @@ var LIMITE_SEQUENCE = 250 * 1024 * 1024;   // une séquence qui pèserait plus (
 self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(COQUILLE)
-      .then(function (c) { return c.addAll(COQUILLE_FICHIERS.map(function (f) { return new Request(RACINE + f, { cache: 'reload' }); })); })
+      .then(function (c) {
+        var requis = COQUILLE_FICHIERS.map(function (f) { return new Request(RACINE + f, { cache: 'reload' }); });
+        return c.addAll(requis).catch(function (err) {
+          // Un appareil déjà équipé ne doit pas rester bloqué sur l'ancien worker si le quota
+          // refuse la mise à jour de la coquille. Ne jamais effacer les copies existantes ;
+          // si la coquille était incomplète (première installation), l'échec reste un échec.
+          return Promise.all(requis.map(function (r) { return c.match(r.url); })).then(function (copies) {
+            if (!copies.every(function (r) { return r && r.ok; })) throw err;
+          });
+        });
+      })
       .then(function () { return self.skipWaiting(); })
   );
 });
