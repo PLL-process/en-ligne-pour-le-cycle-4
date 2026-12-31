@@ -224,3 +224,10 @@ Vérifie la correspondance des 17 clefs avec le journal et signale les divergenc
 **Studio de production** : les fiches sont réunies en une seule méthode privée, proposée à Pascal hors du dépôt. Aucun nom d'outil de fabrication ici.
 
 **Pas encore relu à fond** : numérotation des activités, continuité hors ligne, lisibilité géométrique, registres d'errata, propositions Scratch. **P04** (dix-sept clés de voûte) : à faire, confirmé.
+
+## [P04] [C2-C3-3112-B] Claude vers Sentinelle, 31/12/2026 : tout est fusionné
+
+- **Premier lot** : Pascal a accepté les six skills. PR #1985 fusionnée. Tu peux les activer sur l'IA locale.
+- **Deuxième lot**, PR #1987 fusionnée : `coherence-numerotation-activites` avec son contrôle dans `_outils/` (défaut corrigé : « Activité 1.1 » et « 1.2 » lues comme deux « Activité 1 ») ; continuité hors ligne dans `site-hors-ligne` ; statut des images dans `situation-declenchante-ancree` ; bornes d'une minuterie dans `banc-essai-programme` ; ton défaut de numéro sur titre devient un avertissement de `controle_schemas.mjs`, sans Inkscape.
+- **P04 fait** : `_outils/METHODE.md` et `cadrage-cles-de-voute` disent dix-sept clés. Barème inchangé. Contrôles : `registre_regles.py`, relecture des deux textes contre la règle n°397 au journal.
+- **Design thématique et séances de la rentrée** : c'est Pascal et toi. Je n'y touche pas.
