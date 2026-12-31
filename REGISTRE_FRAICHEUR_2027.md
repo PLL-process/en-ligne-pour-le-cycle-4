@@ -67,6 +67,8 @@ Les identifiants B27 sont stables et non des quotas de fabrication. Le chantier 
 
 | B27-21 | Compatibilité des captures avec les logiciels réellement installés dans chaque collège | Versions du poste studio vérifiées séparément ; version des postes élèves à établir par preuve | Pour chaque séquence, recenser application/version/OS/menus représentés et vérifier les postes des deux collèges. Si différence utile, captures authentiques adaptées au poste élève, variante par établissement/version ou procédure commune ; ne jamais déduire une version collège de celle du PC studio. |
 
+| B27-22 | Adobe prioritaire pour la fabrication et compléments utiles | Photoshop, Illustrator, Lightroom Classic et Acrobat DC recensés sur le poste studio ; clé C1 et quatre skills spécialisés proposés. | Qualifier les versions réellement installées, leurs licences et les plugins gratuits compatibles ; installer/tester les compléments utiles avant la production. Adobe exclusivement au studio prof/agents, aucun logiciel Adobe ni licence requis pour les élèves ; formats standards et hors ligne. Blender reste référence 3D, choix entre Adobe et ArtCraft selon résultat vérifié. |
+
 ### Ordre de reprise
 P0 : fin de maintenance, inventaire et qualification des versions, établir bilan des exceptions sans contourner les blocages.
 P1 : cinq séquences de rentrée (surtout problèmes scientifiques F27-010/011 et besoins image/animation recensés).
@@ -104,3 +106,6 @@ Ces mentions de version textuelles ne prouvent ni version des captures individue
 
 
 **Clôture du point installateur 31/12, 11 h 45 :** installateur Windows 64 bits de Packet Tracer 8.2.0.0162 retrouvé et conservé dans la bibliothèque locale `F:\software\Packet Tracer`, 234 196 488 octets, SHA256 `968BDBFE007FCFBC669643510A45E133A19D92BF3A27D8E6267758A633C48885`, signature Authenticode Cisco valide, téléchargé d'une archive historique publique et non exécuté. Les 8.2.1/8.2.2 signés restent archives de compatibilité. 8.1.1 retiré du poste studio après sauvegarde intégrale ; 8.2.0 seul enregistré et binaire inchangé. Cela ne démontre pas la version dans les collèges : la matrice B27-21 doit toujours être complétée par leurs inventaires réels. Aucun changement de séquence ni installation en établissement.
+
+
+**31/12, 11 h 59 :** Pascal valide le principe de priorité Adobe et demande le téléchargement/installation des compléments utiles avant d'attaquer les séances. Clé `priorite-adobe-cycle4` (proposition C1, relais `7e6a9ac6487744888df26647e93662d310fb0406`) et quatre skills spécialisés Photoshop, Illustrator, Lightroom, Acrobat. Les élèves ne seront pas amenés à utiliser Adobe : export des supports dans des formats standards, lisibles hors ligne. Ne pas confondre Adobe studio avec les logiciels réellement installés dans les collèges (B27-21). Qualifier chaque extension sur version locale, licence, provenance, SHA, fonctionnement réel et bénéfice ; B27-22 est une condition supplémentaire de la reprise 2027, sans achats ni contournement. Pas de nouveau rendu avant la fin de la maintenance et des tests utiles.
