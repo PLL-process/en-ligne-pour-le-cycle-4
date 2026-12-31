@@ -3174,7 +3174,7 @@ while True:
       <figcaption class="ep-titre">🔬 Un robot, un mur à 20&nbsp;cm, et le son qui fait l'aller-retour</figcaption>
       <div class="ep-scene">
         <div class="epme-cadre">
-          <img class="epme-image" src="Images/labo_sonar_mbot2_complet.jpg" width="1128" height="546" alt="Le robot, vu en perspective, à 20 centimètres d'un mur. Une règle graduée posée au sol part du mur. Une flèche verte va du capteur au mur (l'aller, 20 cm), une flèche rose revient du mur au capteur (le retour, 20 cm). L'écho revient après 1 166 microsecondes ; 40 cm divisé par 2 donne 20 cm. Une zone hachurée rouge part du mur : elle va jusqu'au seuil du programme.">
+          <img class="epme-image" src="Images/sonar_deux_seuils_rentree.svg" width="900" height="840" alt="Deux schémas de principe vus de dessus. Le mur et le capteur restent distants de 20 cm. À chaque essai, le son parcourt 20 cm à l’aller, 20 cm au retour, et l’écho revient après environ 1 166 microsecondes. Le seuil A vaut 15 cm, le seuil B 25 cm. Les zones hachurées marquent les distances inférieures à chacun des seuils.">
         </div>
         <pre class="code epme-code" data-code-colore="python" aria-label="Extrait du programme d'A7"><span class="epme-l" data-l="seuil">SEUIL = <span class="epme-seuil">15</span></span><span class="epme-l" data-l="mes">d = cyberpi.ultrasonic2.<wbr>get(index=PORT)</span><span class="epme-l" data-l="elif">elif d &lt; SEUIL:</span><span class="epme-l" data-l="c2">    # cas 2 : orange, recul</span><span class="epme-l" data-l="else">else:</span><span class="epme-l" data-l="c3">    # cas 3 : vert, avance</span></pre>
         <ul class="epme-etat" aria-label="Ce que montre le dessin">
