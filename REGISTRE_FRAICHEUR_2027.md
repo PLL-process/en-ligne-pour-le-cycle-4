@@ -40,11 +40,11 @@ Historique de chacun à réconcilier avant classification définitive : ne pas c
 
 ## Cahier des besoins exprimés — consolidation du 31/12/2026
 
-Les identifiants B27 sont stables et non des quotas de fabrication. Le chantier couvre les ressources existantes et nouvelles, mais ne refait jamais une ressource validée sans besoin constaté. Les preuves exactes des anciennes interventions (journaux, carnets et commits) seront rattachées à l'inventaire avant d'attribuer le statut final.
+Les identifiants B27 sont stables et non des quotas de fabrication. Le chantier couvre toutes les images et animations des séquences, déjà traitées ou non, puis celles des séquences restantes. Les ressources déjà validées sont réauditées avec le nouveau studio et modernisées quand un gain est démontré ; les preuves authentiques, originaux, films et voix réservés restent protégés. Les preuves exactes des anciennes interventions (journaux, carnets et commits) seront rattachées à l'inventaire avant d'attribuer le statut final.
 
 | ID | Besoin exprimé par Pascal | Acquis / garde-fou | Reste à traiter ou vérifier |
 |---|---|---|---|
-| B27-01 | Moderniser images et animations vraiment nécessiteuses, puis séquences restantes | Lots antérieurs, passées de rentrée validées ; originaux protégés | Inventaire par ressource et historique, jamais traités et déjà traités séparés ; priorisation par impact |
+| B27-01 | Moderniser images et animations, puis celles des séquences restantes | Lots antérieurs, passées de rentrée validées ; originaux protégés | Inventaire par ressource et historique, jamais traités et déjà traités séparés ; priorisation par impact |
 | B27-02 | BD réaliste moderne, expressive, proche des élèves et du thème | Pilotes et scènes validées : collégien, hall, préau, échecs, serre, kiosque, etc. | Personnages cohérents, expressions, anatomie mains/jambes, gestes, costumes, continuité ; nouvelles scènes seulement si besoin |
 | B27-03 | Authentique décor géographique | T1 Chine, T2 Martinique, T3 New York / Brooklyn ; Shanghai à l’aube/nuit documenté | Contrôler chaque scène et ses sources/provenances ; ne pas inventer façade/relief. Photos publiques officielles ou géolocalisées licites, comparaison clairement distinguée |
 | B27-04 | Lumière et couleur professionnelles | LightCraft et orchestration studio C1 disponibles, test sur mire | Étalonnage cohérent avec heure/météo, ombres physiques, lisibilité, contraste, rendu mobile ; pas de retouche des preuves techniques ; choix de rendu naturel |
@@ -74,6 +74,6 @@ Toute demande antérieure d'un quota (10/20/30) demeure une méthode de lot, jam
 
 ### Conditions pour passer de « en attente » à « en production »
 - Liste des mises à jour utiles réellement installées et tests réussis, avec exceptions justifiées (outils indisponibles, incompatibles ou risqués), pas d'installation simultanée.
-- Cibles identifiées précisément, références, historique et original préservé.
+- Cibles identifiées précisément pour l'ensemble des images et animations, références, historique et original préservé.
 - Évaluation du besoin et de l'intérêt didactique avant toute refonte.
 - Préparation de prototypes hors main ; publication seulement après lecture préalable et accord explicite de Pascal.
