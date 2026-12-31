@@ -65,6 +65,8 @@ Les identifiants B27 sont stables et non des quotas de fabrication. Le chantier 
 | B27-19 | Preuves avant/après, carnet et lecture préalable | Carnets des boucles antérieures | Pour chaque lot : lien original, rendu avant/après comparable, justification scientifique et pédagogique, tests, état de validation, historique ; lecture Pascal avant fusion même si beau rendu |
 | B27-20 | Budget maîtrisé et continuité | Outils gratuits/local-first ; proposition Kling budget zéro | Ne pas dépenser de crédit payant sans autorisation ; utiliser outils réels à bon escient, solutions locales ou libres lorsqu'elles satisfont besoin ; vérifier licence et coût réel |
 
+| B27-21 | Compatibilité des captures avec les logiciels réellement installés dans chaque collège | Versions du poste studio vérifiées séparément ; version des postes élèves à établir par preuve | Pour chaque séquence, recenser application/version/OS/menus représentés et vérifier les postes des deux collèges. Si différence utile, captures authentiques adaptées au poste élève, variante par établissement/version ou procédure commune ; ne jamais déduire une version collège de celle du PC studio. |
+
 ### Ordre de reprise
 P0 : fin de maintenance, inventaire et qualification des versions, établir bilan des exceptions sans contourner les blocages.
 P1 : cinq séquences de rentrée (surtout problèmes scientifiques F27-010/011 et besoins image/animation recensés).
@@ -77,3 +79,10 @@ Toute demande antérieure d'un quota (10/20/30) demeure une méthode de lot, jam
 - Cibles identifiées précisément pour l'ensemble des images et animations, références, historique et original préservé.
 - Évaluation du besoin et de l'intérêt didactique avant toute refonte.
 - Préparation de prototypes hors main ; publication seulement après lecture préalable et accord explicite de Pascal.
+
+
+## Matrice de compatibilité des captures (B27-21)
+
+Par séquence et étape : établissement ou poste type (élève/prof/TNI), date de l'observation, application, version réellement installée (preuve : À propos/inventaire autorisé, pas une simple version supposée), OS, version montrée par capture originale (ou indéterminée), geste/menus/boîte de dialogue, version actuelle du studio, écart fonctionnel/visuel, criticité pour l'élève, décision [conserver / annotation / nouvelle capture authentique / double variante / test classe / mise à jour par service informatique].
+
+Contrôler en priorité les captures Scratch 3, Filius, Packet Tracer, Arduino IDE, GanttProject, mBlock, Vittascience, draw.io, Onshape/CAO, Calc/Impress et les autres logiciels mentionnés dans les séquences. Les captures de versions web doivent être datées, comparées au véritable service. Ne pas remplacer une capture de version collège valable par une plus récente du studio ; une capture n'est nécessaire que si étape/geste, menu, bouton, icône ou résultat conditionne l'autonomie de l'élève, ou si version de référence a réellement changé. Si les deux établissements diffèrent, distinguer les variantes ou indiquer un chemin commun éprouvé. Aucune mise à jour du parc collège sans mandat du service informatique ; aucune collecte de données élèves, de secrets ni scan du réseau. Les versions collège indéterminées restent explicitement à confirmer.
