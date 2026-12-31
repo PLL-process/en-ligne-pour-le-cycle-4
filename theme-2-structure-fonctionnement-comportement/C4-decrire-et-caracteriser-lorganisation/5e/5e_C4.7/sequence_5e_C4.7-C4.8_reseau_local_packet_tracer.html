@@ -213,6 +213,15 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
 @media(min-width:700px){.captures-pt-duo{grid-template-columns:1fr 1fr;align-items:start}}
 .captures-pt-duo figure{margin:0}
 .captures-pt-duo img{width:100%;height:auto;display:block;background:#fff;border-radius:10px;border:1px solid var(--border)}
+/* Comparer deux menus natifs à la même échelle typographique (35 px à la source). */
+@media screen {
+.captures-pt-ports{max-width:760px;margin:.8rem auto;gap:1rem}
+.captures-pt-ports figure{min-width:0}
+.captures-pt-ports img{box-sizing:content-box;height:auto;margin-inline:auto;max-width:none}
+.captures-pt-ports img[src$="pt_cablage_menu_pc_packet_tracer.png"]{width:min(297px,calc(100% - 2px))}
+.captures-pt-ports img[src$="pt_cablage_menu_commutateur_packet_tracer.png"]{width:min(271px,calc(91.2458% - 1.825px))}
+}
+
 .pt-reperes{display:grid;grid-template-columns:1fr;gap:.4rem;margin:.4rem 0 .8rem;font-size:.95rem}
 @media(min-width:800px){.pt-reperes{grid-template-columns:repeat(2,1fr)}}
 .pt-reperes p{margin:0;padding:.5rem .7rem;border:1px solid var(--border);border-radius:10px}
@@ -4430,7 +4439,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   <p>Catégorie <b>Connections</b> (l'éclair ⚡), puis choisir le câble <b>Copper Straight-Through</b> (« câble cuivre
   droit »&nbsp;: le trait plein). <br>Ensuite&nbsp;: cliquer sur <b>PC0</b> → choisir sa prise <b>FastEthernet0</b>&nbsp;;
   cliquer sur <b>Switch0</b> → choisir la prise <b>FastEthernet0/1</b>. <br>Recommencer&nbsp;: PC1 (FastEthernet0) → Switch0 (<b>FastEthernet0/2</b>).</p>
-  <div class="captures-pt-duo">
+  <div class="captures-pt-duo captures-pt-ports">
     <figure><img class="capture-pt" src="Images/pt_cablage_menu_pc_packet_tracer.png" width="594" height="362" loading="lazy" alt="Le menu qui s'ouvre quand on clique sur un PC avec le câble : RS 232, USB0, USB1 et FastEthernet0, la prise réseau, avec son icône jaune."><figcaption>① Le menu du PC&nbsp;: choisir <b>FastEthernet0</b>, la prise réseau.</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_cablage_menu_pc_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p></figure>
     <figure><img class="capture-pt" src="Images/pt_cablage_menu_commutateur_packet_tracer.png" width="542" height="640" loading="lazy" alt="Le haut du menu qui s'ouvre quand on clique sur le commutateur Switch0 avec le câble : Console, puis FastEthernet0/4, 0/5, 0/6 et la suite ; la liste continue plus bas. Les prises 0/1 à 0/3, déjà occupées par PC0, PC1 et le point d'accès, n'y sont plus."><figcaption>② Le menu de Switch0&nbsp;: une prise <b>FastEthernet0/…</b> libre. Sur notre capture, 0/1 à 0/3 sont déjà prises&nbsp;: elles ont disparu de la liste, qui continue plus bas.</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_cablage_menu_commutateur_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p></figure>
   </div>
