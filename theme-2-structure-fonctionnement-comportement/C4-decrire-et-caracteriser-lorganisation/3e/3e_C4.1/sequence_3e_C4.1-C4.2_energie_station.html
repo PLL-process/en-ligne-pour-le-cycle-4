@@ -5263,21 +5263,21 @@ body.ms details.epingle{display:none!important}
       <div class="assoc"><label for="b6_2">b) Chute de tension dans le câble : U = R × I = 0,4 Ω × (ton courant du a) = … V</label><input type="number" id="b6_2" min="0" max="5" step="0.1" inputmode="decimal"></div>
       <fieldset class="qcm-groupe" id="b6_3" data-melange="1">
   <legend>c) Quel fusible choisir pour protéger la ligne (courant normal : celui du a) ?</legend>
-  <div class="qcm-option"><input type="radio" name="b6_3" id="b6_3__2" value="un calibre égal au courant normal, sans marge" data-pourquoi="Sans marge, le fusible fondrait au premier petit pic de courant."><label for="b6_3__2">un calibre égal au courant normal, sans marge</label></div>
-  <div class="qcm-option"><input type="radio" name="b6_3" id="b6_3__3" value="10 A : très large, aucun risque de fondre" data-pourquoi="Un courant de 5 A, dix fois trop fort, passerait sans le faire fondre."><label for="b6_3__3">10 A : très large, aucun risque de fondre</label></div>
+  <div class="qcm-option"><input type="radio" name="b6_3" id="b6_3__2" value="un calibre égal au courant normal, sans marge" data-pourquoi="Sans marge dans le modèle, un pic peut déclencher le fusible ; cela dépend aussi de sa durée."><label for="b6_3__2">un calibre égal au courant normal, sans marge</label></div>
+  <div class="qcm-option"><input type="radio" name="b6_3" id="b6_3__3" value="10 A : très large, aucun risque de fondre" data-pourquoi="Le modèle illustre un calibre trop élevé : un courant de 5 A peut passer sans déclenchement."><label for="b6_3__3">10 A : très large, aucun risque de fondre</label></div>
   <div class="qcm-option"><input type="radio" name="b6_3" id="b6_3__1" value="1 A : au-dessus du courant normal, il fond seulement en cas d&#x27;anomalie"><label for="b6_3__1">1 A : au-dessus du courant normal, il fond seulement en cas d'anomalie</label></div>
-  <div class="qcm-option"><input type="radio" name="b6_3" id="b6_3__4" value="0,1 A : le plus sensible possible" data-pourquoi="La station consomme 0,5 A : ce fusible fondrait dès la mise sous tension."><label for="b6_3__4">0,1 A : le plus sensible possible</label></div>
+  <div class="qcm-option"><input type="radio" name="b6_3" id="b6_3__4" value="0,1 A : le plus sensible possible" data-pourquoi="Le courant normal du modèle est 0,5 A : le calibre 0,1 A est trop faible."><label for="b6_3__4">0,1 A : le plus sensible possible</label></div>
 </fieldset>
     </div>
     <details class="aide aide1"><summary>💡 Aide de niveau 1</summary><p>Deux formules seulement : P = U × I (donc I = P ÷ U), et la loi d'Ohm U = R × I. <br>Remplace par les valeurs et pose l'opération.</p></details>
-    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>I = 6 ÷ 12 = 0,5 A. <br>Puis U = 0,4 × 0,5 = 0,2 V : le câble « vole » 0,2 V à la station. <br>Négligeable ici, mais c'est pour ça qu'on limite la longueur des câbles. <br>Le fusible : à 0,5 A, il n'aurait aucune marge et fondrait au premier petit pic de courant ; à 10 A, il laisserait passer un courant de 5 A, dix fois trop fort pour la station. <br>Souviens-toi du fusible de la sirène, dans « SOS station » !</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>I = 6 ÷ 12 = 0,5 A. <br>Puis U = 0,4 × 0,5 = 0,2 V : le câble « vole » 0,2 V à la station. <br>Négligeable ici, mais c'est pour ça qu'on limite la longueur des câbles. <br>Dans le modèle, 0,5 A ne laisse pas de marge ; 10 A est trop élevé. La durée d’une surcharge compte aussi. <br>Souviens-toi du fusible de la sirène, dans « SOS station » !</p></details>
     <button class="btn small" data-check="6" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb6" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
 <!-- questions-394 « b6_3 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-b6_3" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
 <ul class="dm-q">
-<li><p>c) Quel fusible choisir pour protéger la ligne (courant normal&nbsp;: celui du a)&nbsp;?</p><p>✅ <b>1&nbsp;A&nbsp;: au-dessus du courant normal, il fond seulement en cas d'anomalie</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> En temps normal, il passe environ la moitié d'un ampère&nbsp;: le fusible de 1&nbsp;A ne bouge pas. Si le courant monte trop, il fond et coupe avant que les fils chauffent.</p></li>
+<li><p>c) Quel fusible choisir pour protéger la ligne (courant normal&nbsp;: celui du a)&nbsp;?</p><p>✅ <b>1&nbsp;A&nbsp;: au-dessus du courant normal, il fond seulement en cas d'anomalie</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Dans cet exercice, 1&nbsp;A est le choix attendu parmi les propositions. En réalité, le calibre seul ne garantit pas la protection&nbsp;: la durée et les caractéristiques du fusible comptent.</p></li>
 </ul></section>
 <!-- questions-394 « b6_3 » : fin -->
 <!-- demonstration-394 « demo-ohm-cable » : début (poser.py, donnée demonstrations_*.json) -->
@@ -5290,19 +5290,18 @@ body.ms details.epingle{display:none!important}
 <li><div><p>On cherche le courant.</p><p class="demo-calcul">I =&nbsp;P ÷ U =&nbsp;6 ÷ 12 =&nbsp;0,5&nbsp;A</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On connaît P et U. On cherche donc le nombre qui, multiplié par 12, donne 6&nbsp;: c'est une division.</p></div></li>
 <li><div><p>On calcule la tension perdue dans le câble.</p><p class="demo-calcul">U =&nbsp;R × I =&nbsp;0,4 × 0,5 =&nbsp;0,2&nbsp;V</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le câble freine un peu le courant, comme un tuyau étroit freine l'eau. La loi d'Ohm dit combien on y perd.</p></div></li>
 <li><div><p>On compare cette perte aux 12&nbsp;V.</p><p class="demo-calcul">12 − 0,2 =&nbsp;11,8&nbsp;V arrivent à la station</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 0,2&nbsp;V sur 12, c'est très peu. Un câble deux fois plus long perdrait deux fois plus.</p></div></li>
-<li><div><p>On choisit le fusible.</p><p class="demo-calcul">0,1&nbsp;A et 0,5&nbsp;A&nbsp;: trop justes · 10&nbsp;A&nbsp;: bien trop haut · 1&nbsp;A&nbsp;: bon</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il doit laisser passer le courant normal, et couper vite s'il monte. On prend donc un peu plus que le courant normal, sans exagérer.</p></div></li>
+<li><div><p>On choisit le fusible.</p><p class="demo-calcul">0,1&nbsp;A et 0,5&nbsp;A&nbsp;: trop justes dans le modèle · 10&nbsp;A&nbsp;: trop haut · 1&nbsp;A&nbsp;: choix de l’exercice</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Dans ce modèle simplifié, on compare les calibres proposés. Pour un équipement réel, le professeur vérifie la documentation et les conditions de protection.</p></div></li>
 </ol>
 <p class="demo-temps">Conclusion <span>le résultat</span></p>
-<p class="demo-res">0,5&nbsp;A dans la ligne, 0,2&nbsp;V perdus, et un fusible de 1&nbsp;A.</p>
+<p class="demo-res">Dans le modèle&nbsp;: courant 0,5&nbsp;A, chute 0,2&nbsp;V, choix de l’exercice 1&nbsp;A.</p>
 <p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> on remet le courant dans la première formule&nbsp;: 12 × 0,5 =&nbsp;6&nbsp;W. On retrouve la puissance de la station.</p>
 </section>
 <!-- demonstration-394 « demo-ohm-cable » : fin -->
       <p>I = P ÷ U = 6 ÷ 12 = <b>0,5 A</b>. <br>Chute dans le câble : U = R × I = 0,4 × 0,5 = <b>0,2 V</b> — la loi d'Ohm
-      n'est pas une formule abstraite : elle explique pourquoi un câble trop long ou trop fin « mange » la tension. <br>Fusible : <b>1 A</b> — au-dessus du courant normal (0,5 A) pour ne pas fondre sans raison, assez bas pour couper
-      net un court-circuit. <br>C'est le même genre de pièce que le fusible de la sirène, dans « SOS station ».</p>
+      n'est pas une formule abstraite : elle explique pourquoi un câble trop long ou trop fin « mange » la tension. <br>Fusible : <b>1 A</b> est le choix de cet exercice papier. Une protection réelle doit être vérifiée par le professeur ; aucun essai de surcharge ou de court-circuit. <br>C'est le même genre de pièce que le fusible de la sirène, dans « SOS station ».</p>
     </details>
-    <div class="retenir" data-relief-cache><b>🧠 À retenir :</b> P = U × I et U = R × I suffisent pour <b data-relief="n" data-def="Calculer la taille juste, puis ajouter une marge. En anglais : to size.">dimensionner</b> <b data-relief="n" data-def="Le déplacement de l&#x27;électricité dans un circuit. Son intensité se mesure en ampères (A).">courant</b>, câble et fusible. La physique et la technologie sont les deux faces du même objet.</div>
-    <div class="erreurs"><b>⚠ Pièges classiques :</b> confondre P (watts) et I (ampères) ; choisir un fusible « exactement » au courant normal (il fond au moindre pic) ou énorme (il laisse passer des courants dangereux).</div>
+    <div class="retenir" data-relief-cache><b>🧠 À retenir :</b> P = U × I et U = R × I permettent de calculer le <b data-relief="n" data-def="Le déplacement de l&#x27;électricité dans un circuit. Son intensité se mesure en ampères (A).">courant</b> et la chute de tension du modèle. Pour <b data-relief="n" data-def="Calculer la taille juste, puis ajouter une marge. En anglais : to size.">dimensionner</b> une protection réelle, d’autres critères sont nécessaires.</div>
+    <div class="erreurs"><b>⚠ Pièges classiques :</b> confondre P (watts) et I (ampères) ; choisir un fusible « exactement » au courant normal (sans marge dans le modèle) ou énorme (protection insuffisante).</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 3 / 3 — activité bonus : elle ne compte pas dans la barre de progression, mais elle compte pour ta culture de technicien !</div>
     </details>
   </div>
