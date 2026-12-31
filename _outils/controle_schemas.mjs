@@ -29,6 +29,8 @@
  *   ✘ balise HTML une balise HTML (<b>, <br>, <p>…) dans le code d'un SVG, hors <foreignObject> : la page sort du schéma
  *                 à cette balise, ou le texte disparaît.
  *   ⚠ serré       un texte à moins de 4 unités du bord de son cadre ; deux cadres entre 8 et 16 unités.
+ *   ⚠ numéro collé un numéro dans son rond (ou son carré) à moins de 4 unités du titre qui le suit sur la même ligne, ou
+ *                 qui le recouvre (31/12/2026, défaut trouvé par la Sentinelle sur le schéma de 3e_C4.7 ; 12 conseillées).
  *   ⚠ écrasée     une taille de police posée en attribut, écrasée par la feuille de style du SVG (le titre
  *                 qu'on croyait grand ne l'est pas).
  *   ⚠ minuscule   un texte qui ferait moins de 10 px sur un schéma affiché à 800 px de large.
@@ -195,6 +197,19 @@ const MESURER = (svg) => {
     if (sortV > 1) { dit('✘', 'débordement', `« ${court(t.s)} » dépasse son cadre de ${sortV.toFixed(0)} u en hauteur`); continue; }
     const marge = U(Math.min(t.b.x - H.x, H.X - t.b.X));
     if (marge < 4 && H.w > t.b.w + 2) dit('⚠', 'serré', `« ${court(t.s)} » à ${Math.max(0, marge).toFixed(0)} u du bord`);
+  }
+  // ⚠ numéro collé (31/12/2026) : le rond d'un numéro et le titre qui le suit, sur la même ligne.
+  for (const f of [...svg.querySelectorAll('circle,ellipse,rect')].filter(e => dans(e) && vis(e) && peint(e))) {
+    const b = r(f);
+    if (U(b.w) > 60 || U(b.h) > 60 || U(b.w) < 12) continue;
+    const num = textes.find(t => contientPt(b, { x: t.b.x + t.b.w / 2, y: t.b.y + t.b.h / 2 }) && /^\d{1,2}[a-z]?$/.test(t.s.trim()));
+    if (!num) continue;
+    for (const t of textes) {
+      const m = t.b.y + t.b.h / 2;
+      if (t === num || m < b.y || m > b.Y || t.b.x + t.b.w / 2 < b.X || t.s.trim().length < 4) continue;
+      const e = U(t.b.x - b.X);
+      if (e < 4) { dit('⚠', 'numéro collé', `« ${num.s.trim()} » ${e < 0 ? 'sous' : 'à ' + e.toFixed(1) + ' u de'} « ${court(t.s)} »`); break; }
+    }
   }
   // ✘ à cheval : un texte dont une partie est dans un cadre et l'autre dehors — ce cadre n'est pas le sien (le sien
   // relève du débordement) : l'élève ne sait pas à quelle entité il appartient. Neuf points de l'encre du texte.

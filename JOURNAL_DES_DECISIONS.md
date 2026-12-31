@@ -50069,3 +50069,26 @@ vient d'une lecture du code par la Sentinelle, pas d'un essai en classe. Restent
 activités, continuité hors ligne, lisibilité géométrique, P04 (dix-sept clés de voûte dans `METHODE.md` et
 `cadrage-cles-de-voute`).
 
+
+## 31/12/2026 : deuxième lot de skills de la Sentinelle, relu et complété (Claude, transversal)
+
+**Demande.** Pascal, le 31/12/2026 à 16 h 20 : « Regarde les skills qu'il a installés chez lui et installe-les également.
+Complète-les avec tes recherches. »
+
+**Un skill neuf** : `coherence-numerotation-activites`, avec son contrôle `_outils/controle_numerotation.py` et son banc
+(13 cas). Défaut corrigé avant adoption : « Activité 1.1 » et « Activité 1.2 » étaient lues comme deux « Activité 1 ».
+Sur 491 pages : cinq signaux à juger, aucun identifiant répété.
+
+**Des skills complétés, plutôt que doublés** : `site-hors-ligne` (garder une séance, cliquer le vrai fichier réseau coupé,
+trois verdicts, copie qui peut disparaître) ; `situation-declenchante-ancree` (dire ce qu'est l'image : document réel,
+reconstitution, illustration inspirée, fiction) ; `banc-essai-programme` (une minuterie se teste à 0, 9, 10 et 11 s) ;
+`controle-qualite-lot` ; `ressource-simulateur-au-point-de-question` et `autonomie-eleve-cycle4` (deux études, avec leurs
+limites). `_outils/controle_schemas.mjs` gagne un avertissement « numéro collé » : il retrouve le défaut du schéma du pont
+de 3e_C4.7 trouvé par la Sentinelle, que les autres mesures ne voyaient pas (banc 35 / 35).
+
+**Décisions prises sur la carte blanche du 05/12/2026.** Le contrôle géométrique de la Sentinelle demande Inkscape : sa
+mesure entre dans l'outil du dépôt, qui passe par le navigateur. Les liaisons obliques ne sont pas refusées par l'outil.
+Les skills de dessin industriel et de cartes électroniques trouvés chez elle ne servent pas au cycle 4 : non repris.
+
+**Non fait.** Aucune page élève modifiée. Le design par thème et la révision des séances de la rentrée restent à Pascal et
+à la Sentinelle. Reste P04 (dix-sept clés de voûte dans `METHODE.md` et `cadrage-cles-de-voute`).

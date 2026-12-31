@@ -80,4 +80,9 @@ billet de sortie repéré sur quatre ; fichier de travail repéré sur une seule
 ## Sources
 
 CSEN, *La métacognition* et *L'enseignement explicite* (csen.education.gouv.fr/publications). Education Endowment
-Foundation, *Metacognition and self-regulated learning*. Elles justifient la démarche ; elles ne prouvent pas un gain ici.
+Foundation, *Metacognition and self-regulated learning* (2e édition, novembre 2025). Elles justifient la démarche ; elles ne prouvent pas un gain ici.
+
+**Une aide de plus ne suffit pas.** Aleven et ses collègues (2016, résumé lu le 31/12/2026) : un retour sur la façon de
+demander de l'aide a rendu les élèves plus réfléchis dans l'usage des aides, sans améliorer leurs résultats dans la
+matière. Donc l'aide se juge sur la réponse suivante de l'élève, seul, et pas sur le nombre d'aides ouvertes.
+Source : *Help Helps, But Only So Much*, International Journal of Artificial Intelligence in Education, 26(1).

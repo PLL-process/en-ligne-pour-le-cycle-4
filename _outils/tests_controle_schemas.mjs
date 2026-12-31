@@ -28,6 +28,9 @@ const CAS = {
   tableau: svg(cadre(20, 40, 160, 40, 'Famille') + cadre(180, 40, 160, 40, 'Exemple') + cadre(20, 80, 160, 40, 'Usager') + cadre(180, 80, 160, 40, 'Le cycliste')),
   ecrasee: svg(`<style>text{font-size:13px}</style>` + cadre(20, 40, 260, 60, 'Titre').replace('<text ', '<text font-size="22" ')),
   pastille: svg(cadre(40, 40, 200, 60, 'Léa') + `<circle cx="40" cy="40" r="12" fill="#63c"/><text x="40" y="45" text-anchor="middle" fill="#fff">1</text>`),
+  // un numéro collé à son titre (31/12/2026), puis le même à 14 unités
+  numeroColle: svg(`<rect x="20" y="20" width="350" height="150" rx="8" fill="#eef" stroke="#336"/><circle cx="50" cy="50" r="16" fill="#63c"/><text x="50" y="55" text-anchor="middle" fill="#fff">1</text><text x="68" y="55">Le réseau du collège</text>`),
+  numeroPose: svg(`<rect x="20" y="20" width="350" height="150" rx="8" fill="#eef" stroke="#336"/><circle cx="50" cy="50" r="16" fill="#63c"/><text x="50" y="55" text-anchor="middle" fill="#fff">1</text><text x="80" y="55">Le réseau du collège</text>`),
   inclus: svg(`<rect x="20" y="20" width="400" height="200" rx="12" fill="#eef" stroke="#336"/><text x="40" y="50">Le système</text>`
     + cadre(60, 80, 160, 60, 'Un composant')),
   // la charge (11/11/2026) : dix boîtes bien séparées — aucun défaut, mais un schéma chargé
@@ -75,6 +78,8 @@ t('deux textes l\'un sur l\'autre : superposés', types('superposes').includes('
 t('cellules d\'un tableau bord contre bord : rien', R.tableau.croix === 0, JSON.stringify(R.tableau.defauts));
 t('taille en attribut écrasée par la feuille de style : ⚠ écrasée', R.ecrasee.defauts.some(d => d.type === 'écrasée'));
 t('une pastille sur le coin d\'un cadre : pas un contact', R.pastille.croix === 0, JSON.stringify(R.pastille.defauts));
+t('un numéro sous son titre : ⚠ numéro collé, aucun ✘', R.numeroColle.defauts.some(d => d.type === 'numéro collé') && R.numeroColle.croix === 0, JSON.stringify(R.numeroColle.defauts));
+t('FAUX COUPABLE — un numéro à 14 unités de son titre : rien', !R.numeroPose.defauts.some(d => d.type === 'numéro collé'), JSON.stringify(R.numeroPose.defauts));
 t('un cadre dans un autre : pas un contact', R.inclus.croix === 0, JSON.stringify(R.inclus.defauts));
 t('étiquette à 3 unités de sa flèche : ⚠ étiquette collée', R.etiquetteCollee.defauts.some(d => d.type === 'étiquette collée') && R.etiquetteCollee.croix === 0, JSON.stringify(R.etiquetteCollee.defauts));
 t('étiquette à 10 unités de sa flèche : rien', R.etiquettePosee.score === 0, JSON.stringify(R.etiquettePosee.defauts));

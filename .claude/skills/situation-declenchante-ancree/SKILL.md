@@ -96,6 +96,14 @@ Décisions des 05 et 06/11/2026, règle n°315 (tout schéma est premium) :
   `width`/`height` renseignés, 640 px maximum à l'écran, 60 % de la largeur à
   l'impression.
 
+- **Dire ce qu'est l'image** (proposition de la Sentinelle, 31/12/2026). Quatre cas, un seul par image, écrit dans
+  `SOURCES_MEDIAS.md` et compréhensible dans la légende :
+  1. **document réel** : photo ou plan d'un vrai lieu, avec sa source et sa date ;
+  2. **reconstitution** : dessin fait d'après des documents cités ;
+  3. **illustration inspirée** : l'ambiance d'une ville, aucun bâtiment précis à reconnaître ;
+  4. **fiction** : objet ou lieu inventé pour l'activité.
+  Une image générée n'est jamais un « document réel », et ne sert jamais de preuve d'une mesure ou d'un état des lieux.
+
 ### 5. Écrire l'hypothèse de départ
 Une phrase que l'élève peut croire vraie avant d'avoir travaillé, et que la
 séquence va confirmer, nuancer ou démentir. Elle est **rappelée mot pour

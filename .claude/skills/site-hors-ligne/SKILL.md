@@ -20,6 +20,30 @@ réservés), n°378 (pas un mot de plus que nécessaire).
 4. **Pages tenues par une autre session** (`en_attente.txt`) : quand sa ligne de `CHANTIERS_EN_COURS.md` est « fini »,
    `poser.py --tout --avec-attente`, et retirer ses lignes du fichier.
 
+## Garder une séance, pas tout (31/12/2026)
+
+Une séquence lourde peut dépasser la place que le navigateur accorde. Cinq séquences de la rentrée se gardent donc
+**séance par séance** (`_ressources-communes/hors-ligne/seances-v2.js`, `seances.json`). Pour une séquence neuve :
+
+1. **Lister ce que la séance demande vraiment**, question par question : images, sons, sous-titres, simulateurs, et les
+   fichiers à ouvrir (`.pkt`, `.sb3`, `.csv`, `.ods`, `.py`, `.ino`, `.fls`). Un corrigé n'entre pas dans le lot élève.
+2. **Compter juste** : un fichier n'est « gardé » que si sa taille et son empreinte sont relues. S'il en manque un,
+   l'écran le nomme. Une coupure ne détruit pas la copie d'avant.
+3. **Cliquer le lien du fichier**, réseau coupé : le lien direct d'un `.pkt` gardé était annulé par Edge alors que ses
+   octets étaient bien là. Il se sert depuis la copie, sous son vrai nom.
+4. **Essayer dans un profil de navigateur à part**, serveur arrêté, jamais en coupant la connexion de Pascal.
+
+| Verdict | Condition |
+|---|---|
+| 🟢 prêt | tout le parcours obligatoire joué sans réseau, fichiers ouverts |
+| 🟠 à confirmer | liste faite, mais logiciel absent, site extérieur nécessaire ou essai non joué ; dire le secours |
+| 🔴 non | une étape obligatoire inaccessible, ou une coche verte fausse |
+
+**La copie peut disparaître.** D'après MDN (lu le 31/12/2026), le navigateur efface d'abord les sites les moins
+récemment visités quand la place manque, et Safari peut effacer les données d'un site sans visite pendant sept jours
+d'utilisation. Donc : garder la veille ou l'avant-veille, rouvrir pour vérifier, prévoir le fichier sur clé USB
+(`fichier-autonome`). Source : developer.mozilla.org, « Storage quotas and eviction criteria ».
+
 ## Ce qu'on ne fait pas
 
 - **Changer le nom du cache `cycle4-pages`** : les séquences gardées par les élèves seraient perdues. On change
