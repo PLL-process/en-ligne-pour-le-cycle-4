@@ -50045,7 +50045,7 @@ Chengdu (22) et Shanghai (8) : les véritables captures Calc sont présentées a
 10 gestes Onshape CAO 5e, 10 CAO 4e et 10 Vittascience Arduino 3e : compositions à partir des captures authentiques, détails agrandis jusqu'à ×4,87 avec repère de contexte. 30 archives PNG exactes aux blobs historiques, 40 références vérifiées sur quatre supports, cinq candidats à coordonnées d'overlay écartés. Aucun HTML, source génératrice, programme, question, film ou voix modifié. [Rapport](theme-3-creation-conception-realisation-innovations/RAPPORT_BOUCLE14_T3.md). B14 : 90 images distinctes, aucun support ou animation nouveau.
 
 
-## 31/12/2026 : harmonisation C2/C3 des propositions de skills de la Sentinelle (Claude, transversal, en attente de la lecture de Pascal)
+## 31/12/2026 : harmonisation C2/C3 des propositions de skills de la Sentinelle (Claude, transversal ; activation acceptée par Pascal à 16 h 22)
 
 **Demande.** Pascal, le 31/12/2026 à 15 h 49 : « Tu as des messages dans le dépôt, des skills et plugins à installer. »
 La Sentinelle avait déposé ses propositions C1 et attendait la relecture (C2) puis la version finale (C3).
