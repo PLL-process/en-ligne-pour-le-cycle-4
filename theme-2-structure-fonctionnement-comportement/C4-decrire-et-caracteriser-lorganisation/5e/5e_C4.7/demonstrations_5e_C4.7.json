@@ -518,9 +518,9 @@
    ],
    "etapes": [
     {
-     "fait": "On calcule la moyenne du <b>câble</b>. « &lt;1ms » compte ici pour 0.",
-     "calcul": "(96 + 0 + 0 + 0) ÷ 4 = 24 ms",
-     "pourquoi": "La moyenne remplace quatre nombres par un seul : on peut alors comparer. Packet Tracer fait le même calcul, sur la ligne « Average ».",
+     "fait": "On estime la moyenne du <b>câble</b> : « &lt;1ms » ne signifie pas zéro, mais moins de 1 ms.",
+     "calcul": "En prenant 0 pour estimer : (96 + 0 + 0 + 0) ÷ 4 = 24 ms",
+     "pourquoi": "La moyenne estimée est proche de 24 ms. Les trois temps exacts ne sont pas connus. La capture affiche Average = 24 ms.",
      "image": {
       "src": "Images/pt_ping_pc1_cable_packet_tracer.png",
       "alt": "Le terminal de PC0, ping vers PC1. Un cadre jaune entoure Average = 24ms.",
@@ -569,11 +569,11 @@
     {
      "fait": "On met à part la toute première réponse de chaque série (96 ms et 133 ms).",
      "calcul": "il reste : moins de 1 ms contre 5 à 23 ms",
-     "pourquoi": "Au premier message, PC0 cherche encore qui porte l'adresse. Ce retard n'arrive qu'une fois."
+     "pourquoi": "Une recherche d’adresse peut ralentir le premier échange. La mesure seule ne permet pas de confirmer la cause ; le retard peut réapparaître."
     }
    ],
    "resultat": "dans ces mesures, le câble répond plus vite que le WiFi.",
-   "verifie": "refais les deux pings. Tes nombres seront différents, mais le câble doit rester devant. Une seule série ne prouve pas que ce sera toujours vrai.",
+   "verifie": "refais les deux pings dans les mêmes conditions. Note les temps obtenus, même si le classement change. Une série ne suffit pas pour généraliser.",
    "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan de la salle : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
   },
   {
