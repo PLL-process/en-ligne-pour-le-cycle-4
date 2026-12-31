@@ -37,3 +37,43 @@ ID stable ; thème/pays ; niveau/compétence ; séquence/séance/ancre ; chemin/
 | F27-011 | T2 4e SOS serre | e4_5 | Clinique réseau, plan macro PC→switch→capteur, distinguer la décision IP de l'hôte du rôle L2 du commutateur ; garder simulation/validation et vraies captures. |
 
 Historique de chacun à réconcilier avant classification définitive : ne pas confondre un outil déjà présent ou un zoom antérieur avec une refonte artistique achevée. Les candidats sont des **propositions de travail**, non une approbation de publication.
+
+## Cahier des besoins exprimés — consolidation du 31/12/2026
+
+Les identifiants B27 sont stables et non des quotas de fabrication. Le chantier couvre les ressources existantes et nouvelles, mais ne refait jamais une ressource validée sans besoin constaté. Les preuves exactes des anciennes interventions (journaux, carnets et commits) seront rattachées à l'inventaire avant d'attribuer le statut final.
+
+| ID | Besoin exprimé par Pascal | Acquis / garde-fou | Reste à traiter ou vérifier |
+|---|---|---|---|
+| B27-01 | Moderniser images et animations vraiment nécessiteuses, puis séquences restantes | Lots antérieurs, passées de rentrée validées ; originaux protégés | Inventaire par ressource et historique, jamais traités et déjà traités séparés ; priorisation par impact |
+| B27-02 | BD réaliste moderne, expressive, proche des élèves et du thème | Pilotes et scènes validées : collégien, hall, préau, échecs, serre, kiosque, etc. | Personnages cohérents, expressions, anatomie mains/jambes, gestes, costumes, continuité ; nouvelles scènes seulement si besoin |
+| B27-03 | Authentique décor géographique | T1 Chine, T2 Martinique, T3 New York / Brooklyn ; Shanghai à l’aube/nuit documenté | Contrôler chaque scène et ses sources/provenances ; ne pas inventer façade/relief. Photos publiques officielles ou géolocalisées licites, comparaison clairement distinguée |
+| B27-04 | Lumière et couleur professionnelles | LightCraft et orchestration studio C1 disponibles, test sur mire | Étalonnage cohérent avec heure/météo, ombres physiques, lisibilité, contraste, rendu mobile ; pas de retouche des preuves techniques ; choix de rendu naturel |
+| B27-05 | Qualité des dessins, filtres, brosses, matériaux et textures | Outils et extensions qualifiés sur exemples ; pas équivalent à une production complète validée | Recettes réelles de calques, pinceaux, textures PBR, anti-aliasing, composition, cadres, export ; comparer objectivement avant/après |
+| B27-06 | Animation de niveau documentaire / bande dessinée animée | Sept méthodes studio, modèles existants, moteurs divers | Mouvement des pièces, changement de plan motivé, coupe/transparence, cadrage, zoom, continuité, vitesse adaptée, stabilité temporelle ; ne jamais sacrifier la science au spectacle |
+| B27-07 | Freins patin, disque et tambour ultra premium | Prototype V4 séparé, audit utilisateur obligatoire | Roue en rotation puis décélération après contact, course morte, câble/pression, pistons, came, ressorts, ralentis et vues intérieures ; aucune publication avant audit propre à ce prototype |
+| B27-08 | Interactions physiquement et scientifiquement fiables | Capteur Maya V3 validé, simulations existantes | Tests états initial/intermédiaires/final, cas limites, mesures, reset, pause ; effets liés à la vraie logique, jamais simulation décorative trompeuse |
+| B27-09 | Dessins fonctionnels et algorigrammes lisibles | Clés/règles SI, divers correctifs déjà validés | Traits orthogonaux, losanges en questions, flèches lisibles, unités, étiquettes à bon endroit, pas de texte qui se touche ; tests visuels 360/1200 px, zoom |
+| B27-10 | Ressource et véritable simulateur au même endroit que la question | Ajouts Scratch 3 et outils intégrés, méthode C1 | Audit systématique des questions qui impliquent manipulation, .sb3 exécutable et modifiable, séparation élève/corrigé ; Packet Tracer, Vittascience, logiciels réels liés au geste ; pas de faux simulateur |
+| B27-11 | Téléchargement hors réseau exhaustif, par séance | V2 fractionnée testée pour cinq séquences/19 séances ; sept Packet Tracer récupérés | Généralisation à toutes les séquences ; inventaire transitif .pkt/.pka/.sb3/PDF/média/JS/CSS etc., test réel sans réseau, téléchargement et ouverture compatibles ; expliciter dépendances externes impossibles |
+| B27-12 | Pédagogie et didactique, piliers de chaque passe | Différenciation, aides et activités interactives existantes | Objectif élève, prérequis, manipuler/prédire/observer/justifier, feedback formatif, indices progressifs, transfert, travail autonome, mémorisation espacée, synthèse fin de séance et vérification de compréhension |
+| B27-13 | Fiabilité des questions et évaluations | Audit numérotation et multiples corrections | Numéros uniques et ordonnés, aucune question doublée, images liées, réponse et correction cohérentes, niveau et compétence exacts, accessibilité et test du barème ; préserver évaluations existantes et séparation corrigés |
+| B27-14 | Innovations utiles, pas de surcharge | Nombreuses innovations intégrées par lots | Détecter un apprentissage réellement non couvert ; proposer nouveaux ateliers, vrais outils, modèles et simulations ; éviter la multiplication d'animations décoratives et le quota de remplissage |
+| B27-15 | Vidéo scientifique au niveau documentaire, précision sans erreur majeure | Sept skills studio : showrunner, preuves, scénario, réalisation, postproduction, didactique cycle 4, audit indépendant | Appliquer aux nouvelles vidéos (bibliographie, droits, vérification des faits, lisibilité, prototype, sous-titres, version hors-ligne). Films/voix réservés et déjà choisis restent intacts ; pause d'une seconde pour nouvelles narrations si applicable |
+| B27-16 | Qualité écran élève, TNI, smartphone et hors ligne | Des tests desktop et mobile ont déjà été réalisés selon les lots | Tests responsive, contraste, taille de police, navigation clavier, lecture à 720p au minimum, fluidité et taille adaptée à la connexion, vrai essai classe lorsque possible ; pas de prétention à un test matériel non réalisé |
+| B27-17 | Studio local optimisé, suite équivalente Adobe, plugins et IA locale | Registre installations V2, manifeste, LightCraft/Blender/GIMP/Krita/ArtCraft et méthodes | Fin des mises à jour utiles compatibles, contrôle versions réelles, pilotes non forcés, choix d'outil par fonction, actifs sources éditables, transmission du référentiel sans secrets ni données élèves |
+| B27-18 | Harmonisation Claude/Sentinelle/IA locale, clefs de voûte | Propositions, socle, journal et copies locales | Les trois agents travaillent avec mêmes règles, versions/empreintes et journal ; C2/C3 avant consolidation quand nécessaire ; pas de fausse activation ni d'exécution automatique non testée |
+| B27-19 | Preuves avant/après, carnet et lecture préalable | Carnets des boucles antérieures | Pour chaque lot : lien original, rendu avant/après comparable, justification scientifique et pédagogique, tests, état de validation, historique ; lecture Pascal avant fusion même si beau rendu |
+| B27-20 | Budget maîtrisé et continuité | Outils gratuits/local-first ; proposition Kling budget zéro | Ne pas dépenser de crédit payant sans autorisation ; utiliser outils réels à bon escient, solutions locales ou libres lorsqu'elles satisfont besoin ; vérifier licence et coût réel |
+
+### Ordre de reprise
+P0 : fin de maintenance, inventaire et qualification des versions, établir bilan des exceptions sans contourner les blocages.
+P1 : cinq séquences de rentrée (surtout problèmes scientifiques F27-010/011 et besoins image/animation recensés).
+P2 : thème 1 Chine → thème 2 Martinique → thème 3 New York, lots de taille raisonnable avec nouveaux supports et réaudits coordonnés selon le gain réel. 
+P3 : suivi transversal accessibilité, continuité hors-ligne, pédagogie, audit indépendant, transmissions et corrections. 
+Toute demande antérieure d'un quota (10/20/30) demeure une méthode de lot, jamais obligation de remplir artificiellement : le niveau de qualité prévaut. Les autres travaux pédagogiques privés restent dans leur propre registre/journal, sans données personnelles sur le dépôt public.
+
+### Conditions pour passer de « en attente » à « en production »
+- Liste des mises à jour utiles réellement installées et tests réussis, avec exceptions justifiées (outils indisponibles, incompatibles ou risqués), pas d'installation simultanée.
+- Cibles identifiées précisément, références, historique et original préservé.
+- Évaluation du besoin et de l'intérêt didactique avant toute refonte.
+- Préparation de prototypes hors main ; publication seulement après lecture préalable et accord explicite de Pascal.
