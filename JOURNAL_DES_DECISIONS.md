@@ -50119,3 +50119,8 @@ Contrôle sur les cinq fichiers réellement candidats (sources exactes du main #
 ### 31/12/2026 — Charte 2027 · Améthyste / Chine (Sentinelle)
 
 14 pages élèves : fonds thématiques, titres et actions harmonisés sans altérer les couleurs de sens scientifique, entrée Mission, CRCN Platine transversal, niveau et compétences préservés. Aucun changement de programme, question, correction, voix ou film. 411 scripts et 598 fieldsets préservés; transformation inverse exacte. Edge isolé, 14 avant/après, 84 contrôles à 360/768/1280 px sans débordement ni erreur JS au chargement, aucune ressource locale non média manquante. Suivant et lien Mission vérifiés, bandeau masqué à l’impression. Médias audio/vidéo, cache intégral et poste collège non retestés. Approbation explicite Pascal 31/12/2026 18h30 Martinique.
+
+
+### 31/12/2026 — Règle d’or : harmoniser les visuels comparés (Sentinelle)
+
+Pascal signale les deux captures de menus Packet Tracer démesurées et de tailles de police différentes (5e C4.7/C4.8, séance 2, Mission écran 3/10). Sous la clef de voûte lisibilité/autonomie : deux visuels comparés doivent présenter des textes de même taille apparente, sans déformation ni agrandissement disproportionné. Règle approuvée à 18 h 39. Captures originales inchangées, accès en grand conservé ; échelle 0,5 (297×181 et 271×320), hauteur des glyphes comparables 17,5 px pour les deux. Tests Edge réels avant/après à 360/768/1280 px sur cet écran, sans débordement ni erreur JS, aucun média source modifié. Modification CSS strictement ciblée, autres groupes intacts. Compétences, exercices et réponses inchangés. Validation explicite de la fusion par Pascal à 18 h 41 Martinique.
