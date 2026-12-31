@@ -304,7 +304,7 @@
 <div class="badges">
   <span class="badge niveau">5e</span>
   <span title="Programme 2024 — 5e_C4.1 : Associer des solutions techniques à une ou des fonctions techniques." class="badge code">5e_C4.1</span><span title="Programme 2024 — 5e_C4.2 : Identifier des constituants de la chaîne d’énergie d’un objet technique (l’organisation de la chaîne d’énergie étant fournie)." class="badge code">5e_C4.2</span><span title="Programme 2024 — 5e_C4.3 : Indiquer la nature des énergies en entrée et en sortie des constituants de la chaîne d’énergie." class="badge code">5e_C4.3</span><span title="Programme 2024 — 5e_C4.4 : Identifier les principaux matériaux constitutifs d’un objet ou système technique." class="badge code">5e_C4.4</span><span title="Programme 2024 — 5e_C4.5 : Identifier des constituants de la chaîne d’information d’un objet ou système technique (l’organisation de la chaîne d’information étant fournie)." class="badge code">5e_C4.5</span><span title="Programme 2024 — 5e_C4.6 : Déterminer des descripteurs permettant de décrire des objets sous forme de données en précisant leurs types et leurs formats." class="badge code">5e_C4.6</span><span title="Programme 2024 — 5e_C4.7 : Identifier les composants qui constituent un réseau local (terminaux, commutateurs, liaisons filaires et sans fil (WiFi)) et sa topologie." class="badge code">5e_C4.7</span><span title="Programme 2024 — 5e_C4.8 : Justifier la nécessité d’identifier les terminaux pour communiquer sur un réseau local (activité débranchée et vérification par un outil de simulation)." class="badge code">5e_C4.8</span>
-  <span class="badge theme">36 questions · schémas à lire · corrections détaillées</span>
+  <span class="badge theme">36 questions · dont 6 illustrées par des schémas à lire · corrections détaillées</span>
 </div>
 <p style="text-align:center"><a href="sequence_5e_C4.1-C4.8_lampadaire_intelligent.html">⬅ Revenir à la séquence</a></p>
 
@@ -1006,8 +1006,8 @@ function rendreQuestion(){
     let s=$("qBanque"); if(!s){ s=document.createElement("span"); s.id="qBanque"; $("qTot").after(s); }
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
-  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"+(Q.img.credit?" · "+Q.img.credit:""); }
-  else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
+  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImg").setAttribute("aria-label", $("qImg").alt ? "Agrandir l'image : " + $("qImg").alt : "Agrandir l'image"); $("qImgCap").textContent="📷 Document à lire pour répondre"+(Q.img.credit?" · "+Q.img.credit:""); }
+  else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); $("qImg").alt=""; $("qImg").removeAttribute("aria-label"); }
   /* B13 lecture locale facultative : début */
 
   {
@@ -1458,7 +1458,7 @@ setMode(etat.mode||"complet");
       img.classList.add("loupe-cliquable");
       img.tabIndex = 0;
       img.setAttribute("role", "button");
-      img.setAttribute("aria-label", img.alt ? "Agrandir l'image : " + img.alt : "Agrandir l'image");
+      if (img.id === "qImg" && img.closest("figure").hidden) img.removeAttribute("aria-label"); else img.setAttribute("aria-label", img.alt ? "Agrandir l'image : " + img.alt : "Agrandir l'image");
       if (!img.getAttribute("title")) {
         img.setAttribute("title", "Cliquer pour agrandir");
       }

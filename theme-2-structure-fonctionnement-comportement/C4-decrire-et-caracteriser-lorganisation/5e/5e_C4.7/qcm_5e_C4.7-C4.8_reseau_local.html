@@ -933,8 +933,8 @@ function rendreQuestion(){
     let s=$("qBanque"); if(!s){ s=document.createElement("span"); s.id="qBanque"; $("qTot").after(s); }
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
-  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"+(Q.img.credit?" · "+Q.img.credit:""); }
-  else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
+  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImg").setAttribute("aria-label", $("qImg").alt ? "Agrandir l'image : " + $("qImg").alt : "Agrandir l'image"); $("qImgCap").textContent="📷 Document à lire pour répondre"+(Q.img.credit?" · "+Q.img.credit:""); }
+  else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); $("qImg").alt=""; $("qImg").removeAttribute("aria-label"); }
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
   const lettres=["A","B","C","D"];
@@ -1373,7 +1373,7 @@ setMode(etat.mode||"complet");
       img.classList.add("loupe-cliquable");
       img.tabIndex = 0;
       img.setAttribute("role", "button");
-      img.setAttribute("aria-label", img.alt ? "Agrandir l'image : " + img.alt : "Agrandir l'image");
+      if (img.id === "qImg" && img.closest("figure").hidden) img.removeAttribute("aria-label"); else img.setAttribute("aria-label", img.alt ? "Agrandir l'image : " + img.alt : "Agrandir l'image");
       if (!img.getAttribute("title")) {
         img.setAttribute("title", "Cliquer pour agrandir");
       }

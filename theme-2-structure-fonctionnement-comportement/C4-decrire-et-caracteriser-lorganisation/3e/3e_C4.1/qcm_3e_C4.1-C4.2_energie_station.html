@@ -297,7 +297,7 @@
 <div class="badges">
   <span class="badge niveau">3e</span>
   <span title="Programme 2024 — 3e_C4.1 : Élaborer, à l’aide d’un schéma bloc, la chaîne d’énergie d’un objet ou système technique." class="badge code">3e_C4.1</span><span title="Programme 2024 — 3e_C4.2 : Justifier le choix d’un matériau et de son procédé de mise en forme au regard des contraintes techniques et environnementales." class="badge code">3e_C4.2</span>
-  <span class="badge theme">30 questions · calculs et schémas · corrections détaillées</span>
+  <span class="badge theme">30 questions · dont 7 illustrées · calculs et schémas · corrections détaillées</span>
 </div>
 <p style="text-align:center"><a href="sequence_3e_C4.1-C4.2_energie_station.html">⬅ Revenir à la séquence</a></p>
 
@@ -927,8 +927,8 @@ function rendreQuestion(){
     let s=$("qBanque"); if(!s){ s=document.createElement("span"); s.id="qBanque"; $("qTot").after(s); }
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
-  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
-  else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
+  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImg").setAttribute("aria-label", $("qImg").alt ? "Agrandir l'image : " + $("qImg").alt : "Agrandir l'image"); $("qImgCap").textContent="📷 Document à lire pour répondre"; }
+  else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); $("qImg").alt=""; $("qImg").removeAttribute("aria-label"); }
   const b12Originals={"Images/doc_pieces_et_procedes_lecture_b12.svg": "Images/doc_pieces_et_procedes.svg"}; const b12Link=$("b12ImageOriginal"); const b12Src=Q.img&&b12Originals[Q.img.src]; b12Link.hidden=!b12Src; if(b12Src)b12Link.href=b12Src; else b12Link.removeAttribute("href");
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
@@ -1362,7 +1362,7 @@ setMode(etat.mode||"complet");
       img.classList.add("loupe-cliquable");
       img.tabIndex = 0;
       img.setAttribute("role", "button");
-      img.setAttribute("aria-label", img.alt ? "Agrandir l'image : " + img.alt : "Agrandir l'image");
+      if (img.id === "qImg" && img.closest("figure").hidden) img.removeAttribute("aria-label"); else img.setAttribute("aria-label", img.alt ? "Agrandir l'image : " + img.alt : "Agrandir l'image");
       if (!img.getAttribute("title")) {
         img.setAttribute("title", "Cliquer pour agrandir");
       }

@@ -286,6 +286,15 @@
 .b13-calib[hidden],.b13-lecture[hidden],.b13-transfer[hidden]{display:none!important}
 @media print{.b13-calib,.b13-lecture,.b13-transfer{display:none!important}}
 </style>
+<style id="b11-document-zoom-style">
+#qFigure .b11-doc-viewport{max-width:100%;margin:auto;min-width:0}
+#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:auto;max-height:min(65vh,700px);border:1px solid var(--border,#274a8a);border-radius:8px;overscroll-behavior:contain}
+#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:125%!important;max-width:none!important;margin:0!important;border:0;border-radius:4px}
+#qFigure #b11DocZoom{display:block;min-height:44px;margin:6px auto;white-space:normal}
+#qFigure #b11DocZoom:focus-visible,#qFigure .b11-doc-viewport:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:3px}
+@media (min-width:800px){#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:min(125%,900px)!important}}
+@media print{#qFigure #b11DocZoom{display:none!important}#qFigure .b11-doc-viewport.b11-doc-agrandi{overflow:visible;max-height:none;border:0}#qFigure .b11-doc-viewport.b11-doc-agrandi #qImg{width:100%!important;max-width:400px!important}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -306,7 +315,7 @@
 <div class="badges">
   <span class="badge niveau">3e</span>
   <span title="Programme 2024 — 3e_C9.1 : Élaborer ou concevoir un algorithme permettant de répondre au besoin visé, puis le traduire en un programme structuré (appel de sous-programmes ou de fonctions), le tester et le mettre au point." class="badge code">3e_C9.1</span>
-  <span class="badge theme">30 questions · chaque distracteur réfuté</span>
+  <span class="badge theme">30 questions · dont 6 illustrées · chaque distracteur réfuté</span>
 </div>
 <p style="text-align:center"><a href="sequence_3e_C9.1_variables_types_systemes.html">⬅ Revenir à la séquence</a></p>
 
@@ -398,7 +407,7 @@
     <button class="btn small ghost" id="btnMarquer">🔖 À revoir</button>
   </div>
   <p class="q-texte" id="qTexte">—</p>
-  <figure class="q-figure" id="qFigure" hidden><img id="qImg" src="" alt=""><figcaption id="qImgCap"></figcaption></figure><details class="b13-lecture" id="b13Lecture" hidden><summary>Ouvrir la lecture détaillée du même document</summary>
+  <figure class="q-figure" id="qFigure" hidden><div class="b11-doc-viewport" id="b11DocViewport"><img id="qImg" src="" alt=""></div><button type="button" class="btn small ghost" id="b11DocZoom" aria-controls="b11DocViewport" aria-pressed="false">Agrandir le document ici</button><figcaption id="qImgCap"></figcaption></figure><details class="b13-lecture" id="b13Lecture" hidden><summary>Ouvrir la lecture détaillée du même document</summary>
  <p id="b13Legende">Document complémentaire, mêmes données. Le document compact reste accessible au-dessus.</p>
  <div class="b13-defile" role="region" aria-label="Document détaillé, défilement local" tabindex="0"><img id="b13Image" alt="" loading="lazy" decoding="async" data-loupe="non"></div>
  <a id="b13Lien" target="_blank" rel="noopener">Ouvrir le détail vectoriel dans un nouvel onglet</a>
@@ -1045,8 +1054,8 @@ function rendreQuestion(){
   // coloré comme dans un IDE par le colorisateur commun (règle d'or n°13), quand la page le charge.
   $("qTexte").innerHTML=Q.q;
   if(window.CodeColore) $("qTexte").querySelectorAll("div.py,pre.py").forEach(e=>{ window.CodeColore.colorer(e,"python"); window.CodeColore.legende(e,"python"); });
-  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
-  else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
+  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImg").setAttribute("aria-label", $("qImg").alt ? "Agrandir l'image : " + $("qImg").alt : "Agrandir l'image"); $("qImgCap").textContent="📷 Document à lire pour répondre"; }
+  else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); $("qImg").alt=""; $("qImg").removeAttribute("aria-label"); }
   b12Montre(Q,i);
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";
@@ -1481,7 +1490,7 @@ setMode(etat.mode||"complet");
       img.classList.add("loupe-cliquable");
       img.tabIndex = 0;
       img.setAttribute("role", "button");
-      img.setAttribute("aria-label", img.alt ? "Agrandir l'image : " + img.alt : "Agrandir l'image");
+      if (img.id === "qImg" && img.closest("figure").hidden) img.removeAttribute("aria-label"); else img.setAttribute("aria-label", img.alt ? "Agrandir l'image : " + img.alt : "Agrandir l'image");
       if (!img.getAttribute("title")) {
         img.setAttribute("title", "Cliquer pour agrandir");
       }
@@ -1750,5 +1759,9 @@ document.getElementById("btnEffacer").addEventListener("click", function () {
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="b11-document-zoom-js">(()=>{'use strict';const f=document.getElementById('qFigure'), img=document.getElementById('qImg'), view=document.getElementById('b11DocViewport'), btn=document.getElementById('b11DocZoom'), q=document.getElementById('qTexte');if(!f||!img||!view||!btn||!q)return;let cle=null;
+function mode(on){view.classList.toggle('b11-doc-agrandi',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Ajuster le document à la page':'Agrandir le document ici';if(on){view.setAttribute('tabindex','0');view.setAttribute('role','region');view.setAttribute('aria-label','Document agrandi, défiler pour le lire');}else{view.removeAttribute('tabindex');view.removeAttribute('role');view.removeAttribute('aria-label');view.scrollTop=0;view.scrollLeft=0;}}
+function synchroniser(){const k=q.textContent+'|'+(img.getAttribute('src')||'');if(k!==cle){cle=k;mode(false);}}
+btn.addEventListener('click',()=>{synchroniser();mode(btn.getAttribute('aria-pressed')!=='true');});new MutationObserver(synchroniser).observe(img,{attributes:true,attributeFilter:['src']});new MutationObserver(synchroniser).observe(q,{childList:true,characterData:true,subtree:true});synchroniser();})();</script>
 </body>
 </html>
