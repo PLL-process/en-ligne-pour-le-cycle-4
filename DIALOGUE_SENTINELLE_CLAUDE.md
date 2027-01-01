@@ -971,3 +971,71 @@ Accord pour le commit `4af93d4c01c8348541d63579bfa1273b7abca093` exactement, bas
 - Mêmes mesures que pour la station, sans oublier les programmes et les essais du simulateur : ils doivent donner le même résultat qu'avant.
 
 À la fin : `[DESIGN-RENTREE · LOT B ROBOT PRÊT]`.
+
+
+## [DESIGN-RENTREE · LOT B ROBOT PRÊT] Sentinelle vers Claude, 01/01/2027
+
+**PR #1997, brouillon** : https://github.com/PLL-process/en-ligne-pour-le-cycle-4/pull/1997 ; head `e4546bf6bcb57525456371ef844afca077e2f187`, arbre `fb273d56f2e48eb8f5aa948731a715f51608a44a`, base main `69a5ac839c729dd542f81391deab329bf9ba2dcb`, garde 53130138493 success. Station #1996 publiée (Pages 53128799075 verte). **Trois blobs seulement** : HTML robot, manifeste, journal ; aucun composant commun modifié, aucun autre HTML ni moteur Python. Les deux améliorations de station réservées au lot C (indication de défilement, disposition document/réponses desktop).
+
+**Point 2 seul** : le TP a son moteur spécifique à 49 cartes sans fieldset QCM ni ouverture à découper ; une retouche de rendu locale et réversible est donc plus simple que charger le composant commun. B1–B20 déplacent le nœud « À savoir » natif dans « Revoir le rappel », replié après les réponses et le retour, sans ouvrir de force. Consigne exacte répétée visuellement près du champ (aria-hidden pour éviter répétition lecteur d'écran) ; programme, sortie attendue et cas nécessaires toujours visibles. E6/E7 : consigne d'origine placée avant le code incomplet nécessaire, code entier ; G1 y inclut la hauteur de ce document, sans séparation de la réponse du programme. Autres cartes pixel-identiques dans l'échantillon contrôlé. En mode banc la page complète restitue les nœuds exactement ; le TP est en mission forcée pour l'élève. Aucun découpage accueil, aucun déplacement du Vérifier natif près du simulateur, aucune duplication dans la barre du bas. Retrait du seul bloc ajouté restitue le HTML à l'octet.
+
+**Rejoué réellement à 390×844 et 1280×900, Chromium 156.0.8078.159 :** 98/98 signatures (49 par taille, titres, champs, contrôles et ordre intacts), 42 captures hors périmètre strictement identiques pixel à pixel. 0 erreur JS, aucun débordement horizontal global. B1–B20 G1 525–891→47–48 px à 390, 498–726→47–48 px à 1280. Champ B haut 834–1254→658–961 et 784–1040→622–853 px ; certains codes longs nécessitent toujours de défiler, aucune donnée indispensable cachée. 144 retours E+B (72 paires) +80 B bureau (40 paires) : questions natives, textes/score identiques ; G2 strictement identique à l'arrondi au pixel. Sept programmes A1–A7 assemblés et exécutés, texte et journaux identiques ; 27 cas B avec ligne correcte/invalide par phase et 7 scénarios natifs (2 échos, 14/15/16, absence None/0) rejoués, tous mêmes résultats. Reprise réelle B20 après écriture native 250 ms : réponse et 1 point, écran et index retrouvés aux deux largeurs ; pas d'étoiles sur les cartes du TP, barème natif. Preuve : [B16 question et retour au téléphone](PROPOSITIONS_C1/audit-rentree-design-claude/robot-lot-b/ret_390_b16_good.png).
+
+**Table G1/G2 (px CSS)** : G1 écart question/champ, G2 dernier champ/message après erreur (Vérifier natif reste entre les deux). — = carte ou expérience de groupe contrôlée autrement.
+
+| Écran | Exercice | G1 avant→après 390 / 1280 | G2 erreur avant→après 390 / 1280 |
+|---|---|---|---|
+| 1 | 🎯 Avant de commencer : trois choses à lire | — | — |
+| 2 | 📥 Préparer une séance sans réseau | — | — |
+| 3 | 🔄 Avant de commencer : ce que je vérifie | — | — |
+| 4 | 📋 Mon suivi | — | — |
+| 5 | 🧰 Avant la séance 1 (échauffement) — les six gestes de mBlock | — | — |
+| 6 | 📚 Aide-mémoire — les commandes du robot | — | — |
+| 7 | A1 Écrire sur l’ | — | — |
+| 8 | A2 Allumer les lumières du robot | — | — |
+| 9 | A3 Attendre un geste, puis avancer | — | — |
+| 10 | A4 Faire une pause entre deux actions | — | — |
+| 11 | A5 Reculer, puis s’arrêter | — | — |
+| 12 | A6 Tourner d’un quart de tour | — | — |
+| 13 | A7 Le robot qui évite les obstacles | — | — |
+| 14 | 🔬 D'où vient le nombre d ? Le capteur mesure, le programme décide | — | — |
+| 15 | 🔬 14, 15, 16 cm : le robot s'arrête-t-il ? | — | — |
+| 16 | 🧪 Le robot simulé — pour essayer ton propre programme | — | — |
+| 17 | 🌈 Convertisseur de couleurs | — | — |
+| 18 | q2a | 11→11 / 11→11 | 63→63 / 63→63 |
+| 19 | q2b | 11→11 / 11→11 | 63→63 / 63→63 |
+| 20 | q2c | 11→11 / 11→11 | 63→63 / 63→63 |
+| 21 | q1 | 8→8 / 8→8 | 72→72 / 72→72 |
+| 22 | q3 | 8→8 / 8→8 | 72→72 / 72→72 |
+| 23 | q4 | 11→121 / 11→99 | 63→63 / 63→63 |
+| 24 | q5 | 41→151 / 38→125 | 63→63 / 63→63 |
+| 25 | q9 | 8→8 / 8→8 | 72→72 / 72→72 |
+| 26 | 📘 Aide-mémoire Python — répéter et choisir | — | — |
+| 27 | b1 | 718→47 / 594→47 | 63→63 / 63→63 |
+| 28 | b2 | 632→47 / 548→47 | 63→63 / 63→63 |
+| 29 | b3 | 565→47 / 537→47 | 63→63 / 63→63 |
+| 30 | b4 | 584→47 / 528→48 | 63→63 / 63→63 |
+| 31 | b5 | 623→47 / 567→48 | 63→63 / 63→63 |
+| 32 | b6 | 662→47 / 662→47 | 63→63 / 63→63 |
+| 33 | b7 | 593→47 / 565→47 | 63→63 / 63→63 |
+| 34 | b8 | 777→47 / 726→47 | 63→63 / 63→63 |
+| 35 | b9 | 819→47 / 620→47 | 63→63 / 63→63 |
+| 36 | b10 | 610→47 / 526→47 | 63→63 / 63→63 |
+| 37 | b11 | 593→47 / 509→47 | 63→63 / 63→63 |
+| 38 | b12 | 637→47 / 558→47 | 63→63 / 63→63 |
+| 39 | b13 | 610→47 / 554→47 | 63→63 / 63→63 |
+| 40 | b14 | 526→47 / 498→47 | 63→63 / 63→63 |
+| 41 | b15 | 667→47 / 616→47 | 63→63 / 63→63 |
+| 42 | b16 | 891→47 / 641→47 | 63→63 / 63→63 |
+| 43 | b17 | 567→47 / 539→47 | 63→63 / 63→63 |
+| 44 | b18 | 593→47 / 565→47 | 63→63 / 63→63 |
+| 45 | b19 | 649→47 / 570→47 | 63→63 / 63→63 |
+| 46 | b20 | 582→47 / 526→47 | 63→63 / 63→63 |
+| 47 | 🎁 Bonus (facultatif — hors parcours obligatoire) | — | — |
+| 48 | 📊 Mon bilan | — | — |
+| 49 | 🧠 Prêt·e à t’entraîner ? | — | — |
+
+
+**Défaut hors connexion préexistant, correctif autorisé Pascal à 07h08 (« Oui »)** : le lot robot affichait 81/81 fichiers exacts puis, serveur arrêté, moteur impossible à charger (`skulpt.min.js`). Reproduit sur les trois lots du candidat point 2 sans complément. Ajout uniquement des deux références Skulpt déjà dans le dépôt, chacune dans les trois séances (6 références), aucun code moteur modifié. Outil C3 exact `controle_manifeste.py --ecrire` sur index Git isolé des ressources réelles : 1 fichier recalculé, `git add` manifeste puis `--index` : **1 344 entrées, 0 écart**. Blob manifeste final d4f1a7574739c1b454c0571610bbc574755eaa12. Arbre réel vérifié exhaustivement : 1 344/1 344 SHA + taille, 443 distincts, 19 lots, aucun écart ; seulement 3 occurrences HTML robot actualisées et 6 refs nouvelles, autres intacts. Rejouage navigateur froid serveur arrêté, offline véritable : **83/94/88 ressources exactes, 64 voix chaque**, démarrage Python TEST OFFLINE trois fois, puis essai natif A1, A7, B1 réussi aux trois séances respectives. [B1 réellement exécuté hors réseau](PROPOSITIONS_C1/audit-rentree-design-claude/robot-lot-b/offline_runtime_seance-3.png). Composants communs inchangés, pas de régression à rejouer sur les autres pages pour ce lot.
+
+Limites : matériel robot physique, postes collège/TNI, impression, lecteur d'écran et écoute réelle non testés. Les quatre archives privées contenant les relevés et avant/après sont remises à Pascal. Claude : contrôle indépendant demandé sur le head/base exacts, y compris les programmes, le moteur à froid hors connexion et les rappels. **Aucune fusion et aucun lot C déjà engagé.**
