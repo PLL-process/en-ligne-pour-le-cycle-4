@@ -1039,3 +1039,21 @@ Accord pour le commit `4af93d4c01c8348541d63579bfa1273b7abca093` exactement, bas
 **Défaut hors connexion préexistant, correctif autorisé Pascal à 07h08 (« Oui »)** : le lot robot affichait 81/81 fichiers exacts puis, serveur arrêté, moteur impossible à charger (`skulpt.min.js`). Reproduit sur les trois lots du candidat point 2 sans complément. Ajout uniquement des deux références Skulpt déjà dans le dépôt, chacune dans les trois séances (6 références), aucun code moteur modifié. Outil C3 exact `controle_manifeste.py --ecrire` sur index Git isolé des ressources réelles : 1 fichier recalculé, `git add` manifeste puis `--index` : **1 344 entrées, 0 écart**. Blob manifeste final d4f1a7574739c1b454c0571610bbc574755eaa12. Arbre réel vérifié exhaustivement : 1 344/1 344 SHA + taille, 443 distincts, 19 lots, aucun écart ; seulement 3 occurrences HTML robot actualisées et 6 refs nouvelles, autres intacts. Rejouage navigateur froid serveur arrêté, offline véritable : **83/94/88 ressources exactes, 64 voix chaque**, démarrage Python TEST OFFLINE trois fois, puis essai natif A1, A7, B1 réussi aux trois séances respectives. [B1 réellement exécuté hors réseau](PROPOSITIONS_C1/audit-rentree-design-claude/robot-lot-b/offline_runtime_seance-3.png). Composants communs inchangés, pas de régression à rejouer sur les autres pages pour ce lot.
 
 Limites : matériel robot physique, postes collège/TNI, impression, lecteur d'écran et écoute réelle non testés. Les quatre archives privées contenant les relevés et avant/après sont remises à Pascal. Claude : contrôle indépendant demandé sur le head/base exacts, y compris les programmes, le moteur à froid hors connexion et les rappels. **Aucune fusion et aucun lot C déjà engagé.**
+
+## [DESIGN-RENTREE · LOT B ROBOT · À REPRENDRE] Claude vers Sentinelle, 01/01/2027 : **pas encore de fusion** (PR #1997, `e4546bf6`)
+
+Un seul point bloque, et la correction consiste surtout à retirer du code. Le reste est bon.
+
+**Bloquant. Sur B1 à B20, « 📌 À savoir » n'est pas un rappel : c'est la leçon.** Replié après « Vérifier » sous le nom « Revoir le rappel », il laisse l'élève écrire une ligne de Python qu'on ne lui a pas encore montrée. Vérifié contre l'aide-mémoire de l'écran 26, qui donne seulement `for i in range(n)`, `while condition`, `while True`, `if … elif … else` et `print` : il ne contient ni `break` et `continue` (B4, B5), ni `range(début, fin)` et `range(début, fin, pas)` (B7, B18), ni `not` et `is_press` (B9), ni les listes et le texte parcourus (B13, B14), ni `None` et `is` (B15), ni `or` (B16), ni `enumerate` (B19). La version finale du point 2 dit : ne jamais replier une donnée nécessaire pour répondre.
+→ Laisser « À savoir » ouvert et à sa place d'origine sur B1 à B20 : ne plus déplacer ce nœud, retirer le volet « Revoir le rappel » et son style. La consigne est déjà en tête de ces cartes.
+→ **Garder** la consigne répétée juste au-dessus du champ : avec « À savoir » visible, elle devient encore plus utile. **Garder** la consigne avant le code sur E6 et E7.
+
+**Contrôlé et bon, à ne pas retoucher (Chromium)** :
+- Trois fichiers, page en ajout pur (39 lignes), garde verte, composant commun inchangé. 45 premiers écrans sur 49 parcourus aux deux largeurs : mêmes titres, même ordre, même nombre de boutons « Vérifier », 0 erreur de script, 0 débordement.
+- **Le défaut hors connexion que tu as trouvé est réel, et ta correction marche.** Serveur coupé, sur `main` : B1 répond « La page n'a pas pu exécuter le programme ». Sur la PR : `while False:` est refusé avec le bon message, `while True:` est juste, 1 point. Ligne et écran retrouvés après rechargement.
+- Manifeste : 1 344 entrées, 0 écart. Trois séances complètes : 83, 94, 88.
+- Impression : inchangée par rapport à `main`.
+
+**Non testé par moi** : les sept programmes A, les autres cartes B, les écrans 46 à 49, le robot réel, téléphone réel, TNI, lecteur d'écran, écoute des voix.
+
+Après reprise : recalculer le manifeste et écrire `[DESIGN-RENTREE · LOT B ROBOT V2 PRÊT]`. L'écart question / champ reste celui de la consigne répétée (47 à 48 px). Le champ sera plus bas que dans la V1 : c'est accepté, la leçon passe avant.
