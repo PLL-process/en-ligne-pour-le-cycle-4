@@ -3917,8 +3917,8 @@ html[data-fraicheur-theme] body:not(.ms) .f27-mission-entree {display:none}
   <div class="declencheur">
     <p><b>Jeudi, 7 h 30&nbsp;:</b> dans la serre du collège, à Sainte-Luce. <br>Le club jardin vient
     d'installer un <b>capteur d'ambiance</b> flambant neuf (température + humidité). <br>Le serveur de la serre (l'ordinateur qui garde les mesures) doit venir y lire les mesures. <br>Sur le papier, tout est branché. En vrai&nbsp;: aucune mesure n'arrive, et
-    l'imprimante qui sort les étiquettes des semis est muette elle aussi. <br>M.</p>
-  <p>Firmin, le gestionnaire du réseau,
+    l'imprimante qui sort les étiquettes des semis est muette elle aussi. <br></p>
+  <p>M. Firmin, le gestionnaire du réseau,
     dépose une boîte sur la table&nbsp;: <em>«&nbsp;Là-dedans, il y a le plan de la serre. <br>Je veux une équipe qui
     me PRÉPARE l'arrivée de ce capteur dans les règles de l'art&nbsp;: un plan d'adressage (la liste qui donne à chaque appareil son adresse sur le réseau), une adresse fixe
     correctement paramétrée — passerelle comprise — et surtout des dépanneurs capables de trouver une panne
@@ -6782,5 +6782,10 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <script defer src="../../../../_ressources-communes/hors-ligne/seances-v2.js" data-inventaire="../../../../_ressources-communes/hors-ligne/seances.json"></script>
+
+<!-- DESIGN-RENTREE B : composant commun, configuration serre seule -->
+<link rel="stylesheet" href="../../../../_ressources-communes/design-rentree/mission-detail.css">
+<script type="application/json" id="design-rentree-config">{"storageKey":"seq_4e_C4.7-C4.9_sos_serre_pt","activitySelector":"section.card,.activite","intro":[{"title":"Avant de commencer","selectors":[":scope > .badges",":scope > #trois-lignes",":scope > .referentiel-replie"]},{"title":"Je vérifie mes acquis","selectors":[":scope > .rappel-spiralaire"]},{"title":"Comprendre la situation (1/2)","selectors":[":scope > section.card > .declencheur > p:first-child",":scope > section.card > .declencheur > .situation-photo"]},{"title":"Ta mission et ton hypothèse (2/2)","selectors":[":scope > section.card > .declencheur > p:nth-of-type(2)",":scope > section.card > .declencheur > p:last-child",":scope > section.card > .problematique",":scope > section.card > .exo"]},{"title":"Choisir comment travailler","selectors":[":scope > section.card:has(> .versions)",":scope > .identite"]}],"prioritizeCapture":true,"captureReadingWidths":{"e3_1":900,"e3_2":900,"e3_3":900,"e4_1":790,"e5_1":1082},"captureInitialFocus":{"e4_1":{"x":0,"y":0.70}},"captures":["e3_1","e3_2","e3_3","e4_1","e5_1"],"reminders":[{"ids":["e3_1","e3_2","e3_3"],"selector":":scope > .retenir","contains":"Premier ping","title":"Revoir le rappel : le premier ping"}],"schemas":[{"selector":".simulateur > svg","label":"Schéma de la clinique du réseau","width":1140},{"selector":"svg.asc-dessin","label":"Schéma du trajet du message","width":600}],"semantic":{"carryBeforeBold":{"remède":"et n\u0027applique le"},"tailMarker":"— puis re-teste","recipes":"#rp-act1 > .recette","table":"#rp-act1 > div[style*='overflow-x'] > table","diagnostic":"#rp-act3 > figure:has(img[src$='demarche_diagnostic.svg']) + p"}}</script>
+<script src="../../../../_ressources-communes/design-rentree/mission-detail.js"></script>
 </body>
 </html>
