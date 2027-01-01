@@ -1,0 +1,200 @@
+{
+  "cas": [
+    {
+      "cas": "réel V1→V2 : 172 écrans, 6 ensembles réseau coupé",
+      "attendu": "VERT",
+      "obtenu": "VERT",
+      "erreurs": []
+    },
+    {
+      "cas": "réel manifeste final : 1 332 fichiers référencés",
+      "attendu": "VERT",
+      "obtenu": "VERT",
+      "erreurs": []
+    },
+    {
+      "cas": "réseau : question lointaine mesurée 7091 px",
+      "attendu": "ROUGE",
+      "obtenu": "ROUGE",
+      "erreurs": [
+        [
+          [
+            390,
+            5,
+            19
+          ],
+          "gap",
+          "dégradation",
+          12,
+          7091
+        ]
+      ]
+    },
+    {
+      "cas": "serre : retour laissé loin, 7454 px",
+      "attendu": "ROUGE",
+      "obtenu": "ROUGE",
+      "erreurs": [
+        [
+          [
+            390,
+            5,
+            19
+          ],
+          "feedback_gap",
+          "dégradation",
+          22,
+          7454
+        ]
+      ]
+    },
+    {
+      "cas": "réseau : premier choix hors écran, y845",
+      "attendu": "ROUGE",
+      "obtenu": "ROUGE",
+      "erreurs": [
+        [
+          [
+            390,
+            5,
+            19
+          ],
+          "premier choix hors pied"
+        ]
+      ]
+    },
+    {
+      "cas": "serre : absence de mesure d’un retour",
+      "attendu": "ROUGE",
+      "obtenu": "ROUGE",
+      "erreurs": [
+        [
+          [
+            390,
+            5,
+            19
+          ],
+          "feedback_gap",
+          "mesure perdue"
+        ]
+      ]
+    },
+    {
+      "cas": "lampadaire : titre document incorrect",
+      "attendu": "ROUGE",
+      "obtenu": "ROUGE",
+      "erreurs": [
+        [
+          [
+            390,
+            6,
+            7
+          ],
+          "titre prévu absent"
+        ]
+      ]
+    },
+    {
+      "cas": "un écran identique dupliqué",
+      "attendu": "ROUGE",
+      "obtenu": "ROUGE",
+      "erreurs": [
+        [
+          "écrans",
+          "clés en double"
+        ]
+      ]
+    },
+    {
+      "cas": "débordement page",
+      "attendu": "ROUGE",
+      "obtenu": "ROUGE",
+      "erreurs": [
+        [
+          [
+            390,
+            5,
+            19
+          ],
+          "largeur page"
+        ]
+      ]
+    },
+    {
+      "cas": "preuve hors ligne sur mauvais head",
+      "attendu": "ROUGE",
+      "obtenu": "ROUGE",
+      "erreurs": [
+        [
+          "offline",
+          "candidat différent"
+        ]
+      ]
+    },
+    {
+      "cas": "preuve hors ligne avec un octet périmé",
+      "attendu": "ROUGE",
+      "obtenu": "ROUGE",
+      "erreurs": [
+        [
+          "offline",
+          "s1",
+          "preuve non complète"
+        ]
+      ]
+    },
+    {
+      "cas": "empreinte d’un fichier avant dernière retouche",
+      "attendu": "ROUGE",
+      "obtenu": "ROUGE",
+      "erreurs": [
+        [
+          "theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/sequence_5e_C4.1-C4.8_lampadaire_intelligent.html",
+          "s1",
+          "_ressources-communes/design-rentree/mission-detail.css",
+          [
+            "0000000000000000000000000000000000000000",
+            11114
+          ],
+          [
+            "e877e58e6c4260bb1f03c2a8928b63903d2ec750",
+            11114
+          ]
+        ]
+      ]
+    },
+    {
+      "cas": "arbre récursif tronqué",
+      "attendu": "ROUGE",
+      "obtenu": "ROUGE",
+      "erreurs": [
+        [
+          "arbre",
+          "absent ou tronqué"
+        ]
+      ]
+    },
+    {
+      "cas": "manifeste vide (aucune preuve)",
+      "attendu": "ROUGE",
+      "obtenu": "ROUGE",
+      "erreurs": [
+        [
+          "manifeste",
+          "aucune ressource"
+        ]
+      ]
+    },
+    {
+      "cas": "réel : 20 erreurs/corrections IP y compris retour final",
+      "attendu": "VERT",
+      "obtenu": "VERT",
+      "erreurs": []
+    }
+  ],
+  "bilan": {
+    "ROUGE": 12,
+    "VERT": 3
+  },
+  "limites": "Les mutations sont des exemples de défauts reproduits sur rapports, pas de nouvelles exécutions. Cadrage utile, texte et titre vérifiés manuellement ; tests C2/C3 indépendants à faire."
+}
