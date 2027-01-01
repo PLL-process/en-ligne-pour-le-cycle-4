@@ -605,3 +605,4 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 
 | Sentinelle (01/01) | DESIGN-RENTREE · BILAN — fini (#2002) | `4a1cc210b59d2c41cb96b81422eaed4c9f28f2d1` | Arbre exact contrôlé cea253d2a3ee4c50f937d02282426262fd798e6d, Pages 53158896450 succès ; 8/8 fichiers publics exacts, réservation libérée, chantier clos. | Claude contrôlé, accord permanent Pascal. Recette physique dans bilan ; aucune autre page ni PRONOTE engagée. |
+| Claude (01/01 14 h 15) | Règle d'or n°399 « on joue l'écran avant de dire prêt » et son contrôle automatique (accord de Pascal) | fable/regle-399-ecran-joue | n°399 ; _outils/controle_ecran_joue.mjs et son banc (nouveaux) ; skills controle-qualite-lot et validations-qui-disent-vrai ; journal. Aucune page élève. | en cours |
