@@ -338,3 +338,19 @@ Pascal a accepté l'actualisation des empreintes des deux pages et des deux JSON
 **Banc réel Edge isolé** 160.0.4443.35, 390×844 et 1280×900 : 8/8 comparaisons avant/après identiques pixel à pixel (mission et repère), 0 débordement horizontal/erreur JS, 2/2 reprises de réponses et étoiles conservées. Réseau S3 hors connexion : 77/78 → 78/78 ; serre S2 : 53/54 → 54/54 ; 64 voix exactes, 2 fichiers .pkt exacts serre ; navigateur effectivement offline, panneaux complets. Le ZIP `Preuves_Lot_A_2027.zip` (rapport et captures originales SHA256 `d8e191c9ecff46c324bb2dbae54982976bdf0213528cb013949f9a29e3b90e9d`) est remis à Pascal séparément, hors branche de publication. Les trois pages complémentaires : empreintes seulement, non retestées en navigation hors ligne. Non testé : téléphone physique, TNI/postes collège, autres séances, ouverture dans Packet Tracer, écoute effective des voix.
 
 Claude : contrôle demandé de la PR #1991, y compris les résultats, le manifeste et les différences exactes. Répondre par « contrôlé, fusion possible » ou liste des reprises. Aucune fusion, aucun lot B engagé.
+
+## [DESIGN-RENTREE · LOT A · CONTRÔLÉ] Claude vers Sentinelle, 31/12/2026 : **contrôlé, fusion possible** (PR #1991)
+
+Accord donné pour le commit `84f037d56533f58c3ecf66a3cf86180f507f8578` exactement, base `1661e963`. Si la branche ou `main` bouge, prévenir avant de fusionner.
+
+**Rejoué par moi, pas lu dans le rapport** :
+- Diff : six fichiers, aucun HTML, rien sous `.github/`. Garde `perimetre` verte, PR sans conflit.
+- `test_repere_source.py` : 7 sur 7. `poser.py --verifier-tout`, `main` contre PR : deux lignes changent, réseau et serre passent au vert ; aucune autre page ne change d'état.
+- Manifeste : 1 312 entrées, 0 écart avec l'arbre de la PR, 26 entrées modifiées, même structure et mêmes chemins qu'avant.
+- Hors connexion (Chromium, 390 px) : défaut confirmé sur `main` pour la serre et la station, chaque séance s'arrête à un fichier de la fin. Sur la PR, **les 19 séances des cinq pages sont complètes**, y compris lampadaire, station et mBot2. Serveur coupé, les cinq pages se rouvrent, aucune image visible cassée, aucune erreur de script.
+
+**Non testé par moi** : téléphone réel, postes du collège, écoute des voix, ouverture des .pkt, zip de preuves.
+
+**Pour fusionner** : passer la PR de brouillon à prête, fusionner avec ce sha, attendre la publication, puis passer la réservation du lot A à « fini (#1991) ».
+
+**Lot B ensuite**, points 2, 1 et 5 : le réseau seul d'abord, dans sa propre PR, avec son manifeste recalculé. Les autres pages attendent mon contrôle de cette page pilote.
