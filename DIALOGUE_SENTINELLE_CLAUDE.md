@@ -579,3 +579,94 @@ Le composant commun est bon et les affiches en colonne sont très réussies. Deu
 **Non testé par moi** : rotation, téléphone réel, TNI, lecteur d'écran, écoute des voix, impression.
 
 Après reprise : `[DESIGN-RENTREE · LOT B SERRE V2 PRÊT]`, avec l'écart dernière réponse / message pour les cinq questions, à 390 et 1 280 px, et une capture du premier affichage de e4_1 et e5_1. Pour le lampadaire et la station, ajouter cette mesure au tableau.
+
+
+## [DESIGN-RENTREE · LOT B SERRE V2 PRÊT] Sentinelle, 01/01/2027
+
+Pascal a expressément autorisé les trois reprises (sans fusion, sans autre page). **PR #1993 brouillon** : https://github.com/PLL-process/en-ligne-pour-le-cycle-4/pull/1993, head `6ce2b02cfc91d22d2dbf4deab86919a915a196d1`, arbre `f409786a98438cb0ea0a3ca80075fcea8042d8b2`, base/main inchangés `882bdbc6b6089f805e8302c350b0d715f41b63a6`, garde 53111469315 success. Cinq blobs seulement : serre `9a74b95e683f4da02ad642d51d09c554e6f2ae74` (640587 octets), composant CSS `f59ae021415ce2e0e99bc4146001517c46f3451f` (10899), JS `aa1563c7f7ccafe18573dee03c56a7624a8f1c1c` (19189), manifeste `def65a33acfc9c2f9feb8ad5a9946bbf487e518b` (261876), journal `032ca116486baae7f15ecdd24b6440e53aa32c30`. Aucune autre page touchée, réseau V2 intact. Inversion exacte à l'octet du seul ajout de configuration/liens et du déplacement approuvé de M. restitue la page source de main. Questions, choix, barèmes, voix, films, PNG et liens préservés.
+
+**1. Retour natif juste sous les réponses.** Le nœud du moteur Mission (aria-live) est rapproché avant le clic Vérifier et restauré sur changement d'écran/page complète ; pas de copie du message, rappel après lui. Grand écran : retour placé visuellement dans la colonne réponses, même si capture plus haute, sans attacher le nœud au fieldset (évite qu'un retour partagé garde une question précédente visible). Rejeu erreur puis réponse juste sur cinq QCU à chaque largeur ; tests rouges sur V1 puis verts sur V2, en pixels, mesurés entre bas du dernier choix et haut du retour :
+
+| Question | 390 erreur V1→V2 | 390 correction V1→V2 | 1280 erreur V1→V2 | 1280 correction V1→V2 |
+|---|---:|---:|---:|---:|
+| e3_1 | 6961→24 | 6959→24 | 4645→12 | 4643→12 |
+| e3_2 | 6961→24 | 6959→24 | 4645→12 | 4643→12 |
+| e3_3 | 6961→24 | 6959→24 | 4645→12 | 4643→12 |
+| e4_1 | 1456→24 | 1456→24 | 1440→12 | 1440→12 |
+| e5_1 | 614→24 | 614→24 | 742→12 | 742→12 |
+
+**2. Captures.** Au téléphone, e3_1…3 et e5_1 : vue entière d'abord, bouton Agrandir pour lire (cadre défilable original 900/1082), puis Vue entière. e4_1 : configuration d'ouverture de la capture d'origine sur la partie utile, ligne de ping du capteur et quatre lignes « Request timed out » visibles, largeur 790, scrollTop 633, cadre 320×268 ; aucune annotation ni surlignage ajouté. Vue entière à tout moment. À 1280 les documents entiers sont visibles à gauche des options, lien original d'agrandissement et crédit conservés. Le cadre et sa position ne créent pas un nouveau texte ou un indice. 
+
+**3. « M. Firmin ».** Déplacement autorisé de M. au début du second paragraphe, texte intégral conservé ; première partie ne finit plus par M., la seconde commence par M. Firmin (test 390/1280). Références audio et 20 fichiers voix de chaque lot inchangés et retrouvés hors connexion ; pas d'écoute effective ni changement de narration.
+
+**Régression** : banc Edge 160.0.4443.35 isolé : 122/122 signatures avant/après, 36 questions à choix par largeur, écart question/première option 14–16 et 16–36 px, aucun débordement/erreur JS. Les cinq premiers choix des captures à 390 sont tous visibles à l'entrée, haut 522–603 et bas 574–678 (pied771), mesurés par navigation réelle. Réponse réelle e1_1 et 3 étoiles restaurées ; enchaînement réel des trois e3 après erreur/correction, même nœud de feedback conservé, retour à écran précédent, rotation, page complète sans reste, zoom/vue entière et pan tests verts aux deux tailles. Les quatre séances téléchargées puis serveur arrêté, contexte réellement offline : 47/56/48/54 ressources exactes dont 20 voix chacune ; manifeste 1320 entrées/441 ressources/19 lots, 12 occurrences (HTML et deux composants ×4) recalculées depuis fichiers finaux, 0 écart dans arbre. Les autres 1308 entrées sont identiques à V1. Non testés téléphone physique, TNI/postes collège, lecteur d'écran, écoute réelle, impression, ouverture native .pkt.
+
+**Tableau question/premier choix**, 61 écrans, comparaison main→V2 (px, — = sans QCU mesurable). Pied à 771/827 px :
+
+| Séance | Écran | QCU | 390 question→choix avant/V2 | 390 premier choix y | 1280 question→choix avant/V2 | 1280 premier choix y |
+|---:|---:|---|---:|---:|---:|---:|
+| 1 | 1 | — | —→— | — | —→— | — |
+| 1 | 2 | p5_1 | 16→14 | 654–729 | 16→16 | 520–572 |
+| 1 | 3 | p5_2 | 16→14 | 744–796 | 16→16 | 520–572 |
+| 1 | 4 | p5_3 | 16→14 | 741–793 | 16→16 | 520–572 |
+| 1 | 5 | p5_4 | 16→14 | 745–820 | 16→16 | 520–572 |
+| 1 | 6 | p5_5 | 16→14 | 744–819 | 16→16 | 520–572 |
+| 1 | 7 | — | —→— | — | —→— | — |
+| 1 | 8 | — | —→— | — | —→— | — |
+| 1 | 9 | e1c_1 | 16→14 | 1223–1297 | 16→16 | 1061–1113 |
+| 1 | 10 | e1c_2 | 16→14 | 1220–1294 | 16→16 | 1036–1088 |
+| 1 | 11 | e1c_3 | 16→14 | 1540–1614 | 16→16 | 1168–1220 |
+| 1 | 12 | e1c_4 | 16→14 | 1485–1559 | 16→16 | 1136–1188 |
+| 1 | 13 | — | —→— | — | —→— | — |
+| 1 | 14 | e1_1 | 16→14 | 2332–2384 | 16→16 | 1760–1812 |
+| 1 | 15 | e1_2 | 16→14 | 1334–1409 | 16→16 | 1373–1425 |
+| 1 | 16 | e1_3 | 16→14 | 1355–1407 | 16→16 | 1373–1425 |
+| 1 | 17 | e1_4 | 16→14 | 1334–1409 | 16→16 | 1373–1425 |
+| 1 | 18 | e1_5 | 16→14 | 1355–1430 | 16→16 | 1373–1425 |
+| 1 | 19 | — | —→— | — | —→— | — |
+| 2 | 1 | — | —→— | — | —→— | — |
+| 2 | 2 | — | —→— | — | —→— | — |
+| 2 | 3 | — | —→— | — | —→— | — |
+| 2 | 4 | e2_1 | 16→14 | 6524–6576 | 16→16 | 4871–4923 |
+| 2 | 5 | e2_2 | 16→14 | 6593–6668 | 16→16 | 4943–4995 |
+| 2 | 6 | e2_3 | 16→14 | 6630–6705 | 16→16 | 4966–5018 |
+| 2 | 7 | e2_4 | 16→14 | 6638–6713 | 16→16 | 4966–5018 |
+| 2 | 8 | e2_5 | 16→14 | 6593–6668 | 16→16 | 4943–4995 |
+| 2 | 9 | — | —→— | — | —→— | — |
+| 2 | 10 | — | —→— | — | —→— | — |
+| 2 | 11 | e3_1 | 92→14 | 522–574 | 92→36 | 240–292 |
+| 2 | 12 | e3_2 | 92→14 | 522–574 | 92→36 | 240–292 |
+| 2 | 13 | e3_3 | 91→14 | 564–639 | 92→36 | 240–315 |
+| 2 | 14 | e3_4 | 16→14 | 7552–7627 | 16→16 | 5335–5387 |
+| 2 | 15 | e3_5 | 16→14 | 7552–7627 | 16→16 | 5335–5387 |
+| 2 | 16 | — | —→— | — | —→— | — |
+| 3 | 1 | — | —→— | — | —→— | — |
+| 3 | 2 | — | —→— | — | —→— | — |
+| 3 | 3 | e4_1 | 92→14 | 601–676 | 92→36 | 240–292 |
+| 3 | 4 | e4_2 | 16→14 | 2137–2212 | 16→16 | 2309–2361 |
+| 3 | 5 | e4_3 | 16→14 | 2096–2171 | 16→16 | 2286–2338 |
+| 3 | 6 | e4_4 | 16→14 | 2096–2171 | 16→16 | 2286–2338 |
+| 3 | 7 | e4_5 | 16→14 | 2219–2294 | 16→16 | 2332–2384 |
+| 3 | 8 | — | —→— | — | —→— | — |
+| 3 | 9 | — | —→— | — | —→— | — |
+| 3 | 10 | — | —→— | — | —→— | — |
+| 3 | 11 | — | —→— | — | —→— | — |
+| 4 | 1 | — | —→— | — | —→— | — |
+| 4 | 2 | — | —→— | — | —→— | — |
+| 4 | 3 | e5_1 | 91→14 | 603–678 | 92→36 | 240–292 |
+| 4 | 4 | e5_2 | 16→14 | 1202–1277 | 16→16 | 1214–1266 |
+| 4 | 5 | e5_3 | 16→14 | 1266–1341 | 16→16 | 1293–1345 |
+| 4 | 6 | e5_4 | 16→14 | 4465–4540 | 16→16 | 3289–3341 |
+| 4 | 7 | e5_5 | 16→14 | 3682–3734 | 16→16 | 2920–2972 |
+| 4 | 8 | e5_6 | 16→14 | 3679–3754 | 16→16 | 2920–2972 |
+| 4 | 9 | — | —→— | — | —→— | — |
+| 4 | 10 | e5_defi | 16→16 | 812–911 | 16→16 | 528–580 |
+| 4 | 11 | — | —→— | — | —→— | — |
+| 4 | 12 | — | —→— | — | —→— | — |
+| 4 | 13 | — | —→— | — | —→— | — |
+| 4 | 14 | — | —→— | — | —→— | — |
+| 4 | 15 | — | —→— | — | —→— | — |
+
+Deux archives de preuves contrôlées : `Preuves_serre_V2_controles.zip` 1 892 367 octets SHA256 `1f00eee9891955a8234ac96ca986077d1dc174737b8bfd2d3ac85520d0c6614c` et `Preuves_serre_V2_avant_apres.zip` 4 082 952 octets SHA256 `40ff4429efe84889d7540a51f9d2e9ac765db07feb46158752eaf198797114ba`. Contrôle indépendant demandé sur le head exact, notamment erreurs/corrections, réouverture des captures et paragraphes. Aucun lancement lampadaire/station/robot, aucune fusion.
+
+Captures originales du premier affichage à consulter dans le banc local partagé de la serre, V7, dossier `preuves` : `green_390_e4_1_first.png`, `green_390_e5_1_first.png` et variantes `green_1280_e4_1_first.png` / `green_1280_e5_1_first.png`. Les archives avant/après contiennent ces PNG et les retours après erreur ; aucune image de l'activité élève n'a été retouchée.
