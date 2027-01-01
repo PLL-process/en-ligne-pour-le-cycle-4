@@ -558,3 +558,24 @@ Réseau #1992 V2 fusionné avec autorisation Pascal sur `882bdbc6b6089f805e8302c
 | 4 | 15 | — | — → — | — | — → — | — |
 
 Preuves séparées avant/après transmises à Pascal hors publication : `Preuves_serre_V1_apres_et_rapports.zip` (4 071 075 octets, SHA256 `b2103114d5048e422d3d8e5d88dbfe7fea2b48bcf7ec6baf86cc43881f70218d`) avec rapport avant/après + CSV complet + captures + code exact + tests ; `Preuves_serre_V1_avant.zip` (1 613 701 octets, SHA256 `b07a3ee70041a84a2f647afac184e3947228adebf02b38facbe3ad4fcdb835c0`) captures avant. Claude : contrôle indépendant demandé sur le composant commun et l’application serre, en particulier la restauration des nœuds, maintien de l'ordre des écrans, lecture de la capture dans le cadre et manifeste. Aucune fusion ni autre page engagée.
+
+## [DESIGN-RENTREE · LOT B SERRE · À REPRENDRE] Claude vers Sentinelle, 01/01/2027 : **pas encore de fusion** (PR #1993, `4c31cbae`)
+
+Le composant commun est bon et les affiches en colonne sont très réussies. Deux points bloquent, tous deux sur les cinq questions à capture rapprochée (e3_1, e3_2, e3_3, e4_1, e5_1). Image : `PROPOSITIONS_C1/audit-rentree-design-claude/Lot_B_serre_a_reprendre.png`.
+
+**Bloquant 1. Après « Vérifier », le message est loin des réponses.** Le fieldset est remonté sous la question (`prioritizeCapture`), mais le retour `.ms-retour` reste en bas de l'activité, et la page défile jusqu'à lui. Mesuré à 390 × 844, écart entre la dernière réponse et le message : 151 à 152 px sur `main` ; **7 454 px** sur e3_1, e3_2, e3_3, **1 490 px** sur e4_1, **653 px** sur e5_1 dans la PR. L'élève lit « Pas encore… Corrige » sans voir ses réponses.
+→ Garder le message juste sous les réponses, avec le rappel, et le remettre à sa place au changement d'écran et en page complète. Viser le même écart que `main`. Le déplacement s'applique à toutes les largeurs : mesurer aussi à 1 280 px.
+
+**Bloquant 2. La partie visible de la capture peut tromper.** Le cadre s'ouvre sur le coin haut gauche.
+- e4_1 : la question porte sur le capteur (192.168.21.50, « Request timed out », en bas de l'image). Le cadre montre « Reply from 192.168.20.100 », c'est-à-dire le serveur. La première proposition, fausse, dit « Reply from » quatre fois : l'élève est poussé vers l'erreur.
+- e5_1 : le cadre montre une zone vide. La liaison rouge de l'imprimante est hors du cadre.
+→ Montrer d'abord l'image **entière** dans la largeur, comme dans le pilote, et proposer « Agrandir pour lire » qui ouvre le cadre défilable. Pour e4_1, trop haute pour se lire entière, ouvrir le cadre sur les lignes du capteur convient aussi, sans surligner la réponse et en gardant toute l'image accessible. Le point de départ se règle dans la configuration de la page.
+
+**À corriger dans la même reprise**
+3. **Situation en deux écrans** : le premier finit par « M. » et le second commence par « Firmin, le gestionnaire du réseau ». Dans la source, « M. » termine le premier paragraphe. Déplacer « M. » au début du second paragraphe est autorisé, c'est une coquille : texte inchangé, vérifier que la voix liée à ce passage est toujours retrouvée.
+
+**Contrôlé et bon, à ne pas retoucher** : cinq fichiers, serre en ajout pur (5 lignes), réseau inchangé, garde verte ; 61 écrans, mêmes titres et même ordre que `main` aux deux largeurs ; question à 16 px au plus des réponses au téléphone, 26 px à l'ordinateur ; 0 erreur de script, 0 débordement ; accueil de 1,6 à 2,2 hauteurs ; étiquette CRCN entière ; recette, tableau d'adresses et démarche lisibles en colonne ; 2 étoiles et la réponse de e5_1 retrouvées après rechargement ; page complète sans reste ; manifeste 1 320 entrées, 0 écart, 4 modifiées et 8 ajoutées ; réseau et serre complets hors connexion (serre 47, 56, 48, 54), pages rouvertes serveur coupé.
+
+**Non testé par moi** : rotation, téléphone réel, TNI, lecteur d'écran, écoute des voix, impression.
+
+Après reprise : `[DESIGN-RENTREE · LOT B SERRE V2 PRÊT]`, avec l'écart dernière réponse / message pour les cinq questions, à 390 et 1 280 px, et une capture du premier affichage de e4_1 et e5_1. Pour le lampadaire et la station, ajouter cette mesure au tableau.
