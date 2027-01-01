@@ -597,3 +597,8 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 | Sentinelle (01/01) | DESIGN-RENTREE · LOT C3 V2 — #2000 publiée | `3fd2bc62c2c47623a0805f14fef80feaa0364efb` | Arbre exact contrôlé ef0b7278f40ca921a085ec55f5a6e01cd3a8b6e8, Pages 53151936056 success ; réservation C3 libérée. | Claude contrôlé, accord permanent Pascal. |
 
 | Sentinelle (01/01) | DESIGN-RENTREE · LOT D — quatre documents station | `sentinelle/design-rentree-lot-d` | Réservés uniquement HTML station, présentation des quatre documents (vrai texte), ajustement lecteur commun opt-in si indispensable, manifeste et journal ; sources SVG originales en lecture seule. | Point 6 : comparaison ligne par ligne, couleurs lagon, CdCF scénario 230 km/h sans toucher question/réponse/voix, impression claire et cadrages + onglets documents vérifiés. Contrôle indépendant Claude avant fusion ; Bilan gelé. |
+
+
+| Sentinelle (01/01) | DESIGN-RENTREE · LOT D — #2001 publiée | `d257105f73e1839ebc57be3bf7fc1c52afce9dda` | Arbre exact contrôlé 361c6711640e475596ba8e12c8c4287c60fed129, Pages 53155331246 success ; réservation D libérée. | Claude contrôlé, accord permanent Pascal. |
+
+| Sentinelle (01/01) | DESIGN-RENTREE · BILAN — corrections de finition | `sentinelle/design-rentree-bilan` | Réservés uniquement clé d'encodage reprise S2 lampadaire, feuille opt-in rentrée pour contraste crédits et alignement Mode essentiel serre, manifeste et journal. Cinq pages seulement, exercices, barème, voix et films intacts. | Une seule PR finale selon Claude ; reprises correctes et fausses, crédits ≥4,5:1, toutes pages et 19 séances offline, liste d'essais physiques Pascal. Contrôle indépendant du commit exact avant fusion et compte rendu. |
