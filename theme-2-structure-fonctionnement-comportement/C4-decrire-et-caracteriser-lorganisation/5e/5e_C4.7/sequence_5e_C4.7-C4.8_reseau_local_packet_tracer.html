@@ -6706,5 +6706,172 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 <script id="fn-jumeau-facteur-js">(function(){
 'use strict';const by=id=>document.getElementById("fn-"+id); const cases=[{names:['Maya','Maël','Lina','Noé'],envelope:'Maël',text:'Prénoms différents. Observe le nom de l’enveloppe.'},{names:['Maya','Maël','Maël','Noé'],envelope:'Maël',text:'Une carte a changé. Le prénom Maël reste identique.'},{names:['Maya','Maël','Lina','Noé'],envelope:'',text:'L’enveloppe n’a plus de prénom. Elle n’a toujours pas d’adresse.'}];const addresses=['10','20','30','40'];function matches(names,envelope){return envelope?names.map((n,i)=>n===envelope?i:-1).filter(i=>i>=0):[]}const observations=[null,null,null,null];let round=0,pred=null,busy=false,freeMode=false,freeNames=[...cases[0].names],freeEnvelope='Maël',address='';const labels=['Maya','Maël','Lina','Noé'];const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const delay=()=>new Promise(r=>setTimeout(r,reduce?10:430));const isAddress=()=>!freeMode&&round===3;function snapshot(){return freeMode?{names:[...freeNames],envelope:freeEnvelope,mode:'name',address:''}:isAddress()?{names:[...cases[1].names],envelope:'Maël',mode:'address',address}: {...cases[round],mode:'name',address:''}};function clearDisplay(){for(let i=0;i<4;i++){by('rec'+i).classList.remove('fn-match','fn-conflict','fn-delivered');by('flag'+i).textContent='En attente'}by('envelope').classList.remove('fn-moving');by('status').classList.remove('fn-warn');by('cause').textContent='';by('nextHint').textContent=''};function show(){const c=snapshot();clearDisplay();by('envelopeLabel').textContent=c.envelope||'—';by('envName').textContent=c.envelope||'non renseigné';by('envAddress').textContent='Adresse : '+(c.address||'non renseignée');for(let i=0;i<4;i++){by('label'+i).textContent=c.names[i];by('address'+i).textContent='Adresse : '+(c.mode==='address'?addresses[i]:'non renseignée')}by('addressMode').hidden=c.mode!=='address';by('addressNotice').textContent=c.mode==='address'?'Les quatre casiers ont maintenant un numéro d’adresse. Deux destinataires portent toujours le même prénom.':'Attention : les casiers et l’enveloppe ne portent que des prénoms, ou aucun prénom dans la manche 3. Aucune adresse n’est renseignée.';by('taskText').textContent=freeMode?'Modifie librement les prénoms et observe le résultat.':isAddress()?'Deux Maël, quatre adresses. L’adresse de l’enveloppe doit désigner le destinataire attendu.':c.text;by('predictText').textContent='combien de casiers correspondent '+(isAddress()?'à l’adresse choisie ?':'au prénom inscrit ?');for(let i=0;i<4;i++)by('round'+(i+1)).setAttribute('aria-pressed',String(!freeMode&&round===i));pred=null;for(let i=0;i<5;i++)by('pred'+i).setAttribute('aria-pressed','false');by('send').disabled=true;by('status').textContent='Choisis ta prédiction pour lancer l’envoi.'};function refresh(){for(let i=0;i<4;i++){let o=observations[i],k=i+1;by('p'+k).textContent=o?String(o.pred):'—';by('o'+k).textContent=o?String(o.count):'—';by('r'+k).textContent=o?o.result:'—'}let n=observations.filter(Boolean).length;const firstThree=observations.slice(0,3).every(Boolean);by('round4').disabled=busy||!firstThree;by('progress').textContent=n+' / 4 manches observées.'+(firstThree&&!observations[3]?' Passe à la manche 4 pour résoudre le problème.':observations[3]&&observations[3].result!=='Bon destinataire'?' Corrige l’adresse, puis recommence la manche 4.':n===4?' Tu as maintenant quatre observations à comparer.':'');by('free').hidden=!firstThree||!observations[3]||observations[3].result!=='Bon destinataire';by('recall').disabled=!(n===4&&observations[3].result==='Bon destinataire');if(by('recall').disabled){by('traceTable').hidden=false;by('recallPrompt').hidden=true;by('recall').setAttribute('aria-expanded','true');by('recall').textContent='Masquer mes observations pour mémoriser'}};function lock(v){busy=v;for(let i=1;i<=3;i++)by('round'+i).disabled=v;by('round4').disabled=v||!observations.slice(0,3).every(Boolean);for(let i=0;i<=4;i++)by('pred'+i).disabled=v;for(let k of ['reset','freeStart','addrChoice'])by(k).disabled=v;document.querySelectorAll('#fn-freeform select').forEach(e=>e.disabled=v);by('send').disabled=v||pred===null}for(let i=0;i<4;i++)by('round'+(i+1)).addEventListener('click',()=>{if(busy||(i===3&&!observations.slice(0,3).every(Boolean)))return;round=i;freeMode=false;show()});by('addrChoice').addEventListener('change',()=>{if(busy)return;address=by('addrChoice').value;show()});for(let i=0;i<5;i++)by('pred'+i).addEventListener('click',()=>{if(busy)return;pred=i;for(let k=0;k<5;k++)by('pred'+k).setAttribute('aria-pressed',String(k===pred));by('send').disabled=false;by('status').textContent='Prédiction enregistrée : '+pred+'. Lance l’envoi.'});by('send').addEventListener('click',async()=>{if(busy||pred===null)return;const c=snapshot(),p=pred,activeRound=round,activeFree=freeMode;lock(true);clearDisplay();try{by('envelope').classList.add('fn-moving');by('status').textContent='Le facteur reçoit l’enveloppe.';await delay();by('status').textContent=c.mode==='address'?'Il compare le numéro d’adresse de l’enveloppe aux quatre adresses.':'Il compare le prénom aux quatre étiquettes.';await delay();const found=c.mode==='address'?matches(addresses,c.address):matches(c.names,c.envelope);let result,cause;if(c.mode==='address'){if(found.length===0){result='Non livrée';cause='CAUSE : l’adresse n’est pas renseignée. Les deux Maël restent indiscernables par le prénom. Observe le numéro du casier attendu, complète l’adresse, puis reteste.';by('status').classList.add('fn-warn');by('status').textContent='Aucun casier identifié par une adresse.'}else{const i=found[0];by('rec'+i).classList.add('fn-match','fn-delivered');by('flag'+i).textContent='Casier indiqué';if(i===2){result='Bon destinataire';cause='L’adresse choisie désigne un seul casier, celui du Maël attendu. Les deux Maël ont toujours le même prénom ; le numéro d’adresse les distingue.';by('status').textContent='Le casier '+(i+1)+' correspond au destinataire attendu.'}else{result='Mauvais destinataire';cause='CAUSE : cette adresse désigne bien un seul casier, mais pas celui du Maël attendu. Vérifie le numéro du casier 3, corrige l’adresse et reteste.';by('status').classList.add('fn-warn');by('rec'+i).classList.add('fn-conflict');by('status').textContent='Le numéro saisi désigne le casier '+(i+1)+', et non le casier attendu.'}}}else if(found.length===1){const i=found[0];by('rec'+i).classList.add('fn-match','fn-delivered');by('flag'+i).textContent='Enveloppe reçue';result='Livrée';cause='Un seul prénom correspond dans cette configuration. Le facteur a pu choisir sans adresse, mais rien ne garantit que les prénoms resteront uniques.';by('status').textContent='Une correspondance : le casier '+(i+1)+' reçoit l’enveloppe.'}else if(found.length>1){found.forEach(i=>{by('rec'+i).classList.add('fn-conflict');by('flag'+i).textContent='Correspondance'});result='Choix incertain';cause='CAUSE : plusieurs casiers portent le même prénom et l’enveloppe ne contient aucune adresse permettant de les distinguer. Le facteur ne peut pas justifier un choix. Le modèle garde donc l’enveloppe en attente.';by('status').classList.add('fn-warn');by('status').textContent=found.length+' correspondances : le destinataire n’est pas identifié de manière unique.'}else{result='Non livrée';cause=c.envelope?'CAUSE : aucun casier ne porte le prénom inscrit, et aucune adresse ne permet de rechercher un autre destinataire.':'CAUSE : il manque le prénom et l’adresse. Le facteur ne possède aucun identifiant pour retrouver le destinataire.';by('status').classList.add('fn-warn');by('status').textContent='Aucune correspondance : aucune livraison dans ce modèle.'}by('status').textContent+=' Prédiction : '+p+' ; observation : '+found.length+'.';if(p!==found.length)cause+=' Ta prédiction diffère de l’observation : compte à nouveau les étiquettes correspondant exactement '+(c.mode==='address'?'au numéro':'au prénom')+' inscrit, puis reteste.';by('cause').textContent=cause;if(!activeFree){observations[activeRound]={pred:p,count:found.length,result};refresh();by('nextHint').textContent=activeRound===0?'À retenir de cet essai : compare maintenant le même prénom avec la carte modifiée en manche 2.':activeRound===1?'Question de réflexion : quelle information manque au facteur pour choisir entre les deux casiers ?':activeRound===2?'Compare tes trois observations puis passe à la réparation par l’adresse en manche 4.':result==='Bon destinataire'?'Pause mémoire : masque tes observations et explique la règle sans les regarder.':'Réessaie : repère le numéro du destinataire attendu avant de modifier l’adresse.'}}finally{lock(false)}});by('reset').addEventListener('click',()=>{if(busy)return;observations.fill(null);round=0;freeMode=false;address='';by('addrChoice').value='';freeNames=[...cases[0].names];freeEnvelope='Maël';buildFree();refresh();show()});function buildFree(){const p=by('freeform');p.replaceChildren();for(let i=0;i<5;i++){const lab=document.createElement('label'),sel=document.createElement('select');lab.textContent=i<4?'Casier '+(i+1):'Enveloppe';for(const name of (i<4?labels:['',...labels])){const o=document.createElement('option');o.value=name;o.textContent=name||'Sans nom';sel.append(o)}sel.setAttribute('data-interface','simulation facteur');sel.value=i<4?freeNames[i]:freeEnvelope;sel.addEventListener('change',()=>{if(i<4)freeNames[i]=sel.value;else freeEnvelope=sel.value;if(freeMode)show()});lab.append(sel);p.append(lab)}}by('freeStart').addEventListener('click',()=>{if(busy)return;freeMode=true;show()});by('recall').addEventListener('click',()=>{if(by('recall').disabled)return;const hide=!by('traceTable').hidden;by('traceTable').hidden=hide;by('recallPrompt').hidden=!hide;by('recall').setAttribute('aria-expanded',String(!hide));by('recall').textContent=hide?'Réafficher mes observations':'Masquer mes observations pour mémoriser'});buildFree();show();refresh();
 })();</script>
+<style id="design-rentree-b-reseau-css">
+/* DESIGN-RENTREE B — pilote réseau 5e, uniquement cette page. */
+@media screen {
+ html[data-fraicheur-theme] body.ms .f27-mission-entree{display:none!important}
+ html[data-fraicheur-theme] body:not(.ms) .f27-mission-entree{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+ .lb-nav,.lb-question,.lb-rappel,.lb-schema-note{display:none}
+ body.ms .lb-question:not([hidden]),body.ms .lb-rappel:not([hidden]){display:block}body.ms .lb-reponse-question{margin:.35rem 0 .4rem;padding:.45rem .65rem;border-left:3px solid var(--f27-accent,#19B5C9);font-weight:650;line-height:1.35;grid-column:1/-1;flex:0 0 100%;width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+ .lb-question{border-left:4px solid var(--f27-accent,#19B5C9);padding:.75rem 1rem;margin:.5rem 0 1rem;background:var(--panel,#153240);border-radius:8px;font-size:1.04rem;line-height:1.4;font-weight:650;overflow-wrap:anywhere;scroll-margin-top:12rem}
+ .lb-question[hidden],.lb-rappel[hidden]{display:none!important}
+ body.ms .lb-doublon,body.ms .lb-rappel-source,body.ms .lb-h4-repeat,body.ms .lb-ress-source{display:none!important}
+ body.ms fieldset.lb-question-active.lb-legend-fit>legend{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;margin:0!important;padding:0!important;border:0!important}
+ body.ms fieldset.lb-question-active details.capture-pres-question>summary{display:none!important}
+ body.ms .lb-ress-proxy{min-height:44px;margin:.45rem 0;max-width:100%;white-space:normal}
+ /* Le moteur commun avait réservé une première colonne pour la capture redondante : la rendre à la question. */
+ body.ms .ms-cote:has(.lb-question-active){display:block!important}
+ body.ms .ms-cote:has(.lb-question-active)>.ms-cote-q{width:100%;max-width:100%}
+ @media(min-width:1000px){body.ms fieldset.lb-question-active:has(details.capture-pres-question,>figure.capture-pt-figure){display:grid!important;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);grid-template-rows:repeat(4,minmax(44px,auto));gap:.6rem;align-items:start;min-width:0}body.ms fieldset.lb-question-active>details.capture-pres-question,body.ms fieldset.lb-question-active>figure.capture-pt-figure{grid-column:1!important;grid-row:1/span 6;margin:0!important}body.ms fieldset.lb-question-active>.qcm-option{grid-column:2!important;margin:0}body.ms fieldset.lb-question-active>.lb-reponse-question{grid-column:2!important}body.ms fieldset.lb-question-active>details.capture-pres-question img{max-height:54vh;object-fit:contain}}
+ .lb-caption-disclosure{margin:.25rem 0;font-size:.92em}.lb-caption-disclosure summary{display:block!important;cursor:pointer;min-height:44px;padding:.3rem 0}.lb-caption-disclosure summary::before{content:'▸ ';font-weight:bold}.lb-caption-disclosure[open] summary::before{content:'▾ '}.lb-caption-credit{font-size:.85em;line-height:1.35;display:block;margin:.2rem 0}
+ .lb-scroll #f27net-network{width:min(100%,620px)!important}.lb-scroll .asc-dessin{width:min(100%,560px)!important}
+ .lb-rappel{margin:.65rem 0;padding:.6rem .8rem;border:1px solid var(--border,#376071);border-radius:9px}
+ .lb-rappel summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:inherit;font-weight:650}
+ .lb-rappel summary::before{content:'▸';margin-right:.45em}.lb-rappel[open] summary::before{content:'▾'}
+ .lb-rappel p{margin:.45rem 0 0}
+ body.ms .lb-rappel.lb-rappel-erreur{border:2px solid var(--f27-accent,#19B5C9)}body.ms .lb-rappel.lb-rappel-erreur summary{color:var(--f27-accent,#19B5C9)}
+ .lb-rappel [hidden]{display:none!important}
+ /* Les étapes d'accueil sont des sous-écrans, pas de nouveaux indices de Mission. */
+ body.ms.lb-intro .lb-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;justify-content:space-between;margin:.65rem 0;padding:.75rem;border:1px solid var(--border,#376071);border-radius:10px;background:var(--panel,#153240)}
+ .lb-nav strong{font-size:.98rem;line-height:1.35}.lb-nav button{min-height:44px;padding:.55rem .85rem;font:inherit;border:1px solid var(--border,#376071);border-radius:8px;background:var(--panel,#153240);color:inherit;cursor:pointer}.lb-nav button.lb-primary{background:var(--f27-accent,#19B5C9);color:#08242a;font-weight:750;border-color:transparent}.lb-nav button:disabled{opacity:.5;cursor:default}
+ body.ms.lb-intro #ouverture>summary,body.ms.lb-intro #ouverture .lb-masque,body.ms.lb-intro #principal>.toolbar,body.ms.lb-intro #principal>.progress-wrap,body.ms.lb-intro #principal>.saved-note,body.ms.lb-intro #seances,body.ms.lb-intro #tachesBandeau,body.ms.lb-intro .seance-panel,body.ms.lb-intro .ms-tete,body.ms.lb-intro .ms-pied{display:none!important}
+ body.ms.lb-intro #ouverture{display:block!important;margin-top:.7rem;scroll-margin-top:64px}
+ body.ms.lb-intro #ouverture .lb-nav button:focus-visible, .lb-scroll:focus-visible, .lb-rappel summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+ body.ms.lb-intro #ouverture .situation-photo{max-width:640px;margin:.75rem auto}
+ body.ms.lb-intro #ouverture .situation-photo img{width:100%;height:auto;max-height:42vh;object-fit:contain}
+ body.ms.lb-intro #ouverture .badges{flex-wrap:wrap;overflow:visible;min-width:0}body.ms.lb-intro #ouverture .badges>*{white-space:normal;overflow-wrap:anywhere;flex:0 1 auto;min-width:0;max-width:100%;box-sizing:border-box}.lb-nav .lb-quitter{flex-basis:100%;text-align:left;background:transparent;border:0;text-decoration:underline;padding:0;min-height:44px}
+ /* Schémas vectoriels : conserver géométrie, source et simulation, lecture interne au cadre. */
+ .lb-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;opacity:1;scrollbar-color:#19B5C9 #173847;scrollbar-width:auto;border-radius:8px}
+ body.ms .lb-scroll:has(>svg.ms-cache),body.ms .lb-schema-note:has(+.lb-scroll>svg.ms-cache){display:none!important}
+ .lb-scroll svg{display:block;margin:auto;max-width:none!important;height:auto!important;flex:none}
+ .lb-schema-note{font-size:.94rem;line-height:1.4;margin:.4rem 0;color:inherit}
+ @media(max-width:600px){
+  .lb-schema-note{display:block}
+  .lb-scroll #f27net-network{width:620px!important;min-width:620px}
+  .lb-scroll .asc-dessin{width:560px!important;min-width:560px}
+  body.ms .lb-question{font-size:1rem;margin:.35rem 0 .6rem;padding:.65rem .8rem}
+  body.ms fieldset.lb-question-active{min-width:0}
+  body.ms fieldset.lb-question-active .capture-pres-question figure img,body.ms .lb-capture-mobile figure img{max-height:32vh;object-fit:contain}
+  body.ms .lb-capture-mobile{margin:.15rem 0!important;padding:0!important}
+  body.ms .lb-capture-mobile>summary{display:none!important}
+  body.ms .lb-capture-mobile figure,body.ms figure.lb-capture-mobile{margin:.15rem 0!important}
+  body.ms .lb-capture-mobile+fieldset.lb-question-active{margin-top:.1rem!important}
+  body.ms .lb-capture-meta{margin:.35rem 0!important;min-width:0;overflow-wrap:anywhere}
+  body.ms .lb-capture-meta .agrandir{margin:.25rem 0}
+  body.ms .lb-question{margin:.25rem 0 .35rem;padding:.45rem .65rem}
+  body.ms fieldset.lb-question-active>legend{font-size:.92em;line-height:1.28;margin-bottom:4px}
+ }
+}
+@media print{.lb-nav,.lb-question,.lb-rappel,.lb-schema-note,.lb-rappel-lien{display:none!important}.lb-scroll{overflow:visible}.lb-scroll svg{width:100%;max-width:100%}}
+</style>
+<script id="design-rentree-b-reseau-js">
+(function(){
+ 'use strict';
+ const D=document,$=(s,r=D)=>r.querySelector(s),all=(s,r=D)=>Array.from(r.querySelectorAll(s));
+ const body=D.body,open=$('#ouverture'),bank=$('#seance1'),introKey='seq_5e_C4.7-C4.8_reseau_pt:accueil-b-v1',missionKey='mission:5e_C4.7/sequence_5e_C4.7-C4.8_reseau_local_packet_tracer.html';
+ if(!open||!bank)return;
+ const visible=e=>!!e&&!!e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
+ const read=(k)=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+ const save=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+ // Lu AVANT le démarrage du moteur Mission. Les anciennes reprises restent prioritaires.
+ let prior=null;try{prior=JSON.parse(read(missionKey)||'null');}catch(e){}
+ let priorProgress=!!(prior&&(Object.values(prior.k||{}).some(v=>v>0)||Object.keys(prior.etoiles||{}).length||Object.keys(prior.fait||{}).length||Object.values(prior.loin||{}).some(v=>v>0)));
+ let step=Number(read(introKey)||0);if(!Number.isInteger(step)||step<0||step>4)step=0;
+ let direct=location.hash&&location.hash!=='#seance1'&&location.hash!=='#ouverture';
+ let introAllowed=!priorProgress&&!direct,init=false,refreshing=false,lastId='',lastQuestion=null,rememberedOpen=new WeakMap(),reminderOpen=new Map(),captions=new Map(),mobileMoves=[],mobileLayout=null,layoutFrame=0;
+ const situation=$(':scope > section.card:not([id])',open),decl=situation&&$('.declencheur',situation),desc=decl&&$(':scope > p:first-child',decl),photo=decl&&$('.situation-photo',decl),mission=decl&&$(':scope > p:last-child',decl);
+ if(!situation||!decl||!desc||!photo||!mission)return;
+ const phases=[[$(':scope > .badges',open),$('#trois-lignes'),$(':scope > .referentiel-replie',open)], [situation,decl,desc,photo], [situation,decl,mission,$(':scope > .problematique',situation),$(':scope > .exo',situation)], [$('#rp-act1'),$(':scope > .identite',open),$(':scope > .saved-note',open)]];
+ const titles=['Avant de commencer','Comprendre la situation','Ta mission et ton hypothèse','Choisir comment travailler'];
+ const introNav=D.createElement('div');introNav.className='lb-nav';introNav.innerHTML='<strong id="lb-intro-title" role="heading" aria-level="2" tabindex="-1"></strong><button type="button" class="lb-quitter">Afficher la page complète</button>';open.insertBefore(introNav,open.children[1]);
+ const introEnd=D.createElement('div');introEnd.className='lb-nav';introEnd.innerHTML='<button type="button" class="lb-back">← Retour</button><button type="button" class="lb-primary">Continuer →</button>';open.append(introEnd);
+ function clearIntro(){body.classList.remove('lb-intro');all('.lb-masque',open).forEach(n=>n.classList.remove('lb-masque'));}
+ function renderIntro(scroll){
+  if(!body.classList.contains('ms')||!introAllowed||step>=4||!bank.classList.contains('active')||!$('#msOu')||!$('#msOu small')?.textContent.includes('écran 1 sur')){clearIntro();return false;}
+  body.classList.add('lb-intro');open.open=true;
+  const keep=phases[step];for(const el of Array.from(open.children))if(el!==introNav&&el!==introEnd&&el.tagName!=='SUMMARY'&&el.tagName!=='STYLE')el.classList.toggle('lb-masque',!keep.includes(el));
+  for(const el of Array.from(situation.children))if(el.tagName!=='H2')el.classList.toggle('lb-masque',!keep.includes(el));
+  for(const el of Array.from(decl.children))el.classList.toggle('lb-masque',!keep.includes(el));
+  $('#lb-intro-title').textContent='Mission · Accueil '+(step+1)+' sur 4 : '+titles[step];
+  all('.lb-back',open).forEach(b=>b.disabled=step===0);all('.lb-primary',open).forEach(b=>b.textContent=step===3?"Commencer le billet d’entrée →":'Continuer →');
+  if(scroll){window.scrollTo({top:0,behavior:'instant'});$('#lb-intro-title').focus({preventScroll:true});}return true;
+ }
+ function advance(n){step=Math.max(0,Math.min(4,step+n));save(introKey,String(step));if(step<4){renderIntro(true);return;}clearIntro();open.open=false;const h=$('#msOu');if(h){h.scrollIntoView({block:'start'});h.focus?.({preventScroll:true});}refresh();}
+ all('.lb-primary',open).forEach(b=>b.addEventListener('click',()=>advance(1)));all('.lb-back',open).forEach(b=>b.addEventListener('click',()=>advance(-1)));
+ $('.lb-quitter',introNav).addEventListener('click',()=>{clearIntro();$('#msQuitter')?.click();});
+ $('#btnReset')?.addEventListener('click',()=>{try{if(localStorage.getItem('seq_5e_C4.7-C4.8_reseau_pt')===null)localStorage.removeItem(introKey);}catch(e){} });
+ const banner=$('.f27-mission-entree');if(banner){const link=$('a',banner);$('strong',banner).textContent='🎯 Mode Mission disponible';$('small',banner).textContent='Reprends tes exercices écran par écran.';link.textContent='Reprendre la mission';link.setAttribute('href','#btnMission');link.addEventListener('click',e=>{if(!body.classList.contains('ms')){e.preventDefault();$('#btnMission')?.click();}});}
+ // Lecture des deux SVG sur mobile sans déformer ni changer les chemins ou les états de simulation.
+ let wrapped=false;function wrapSchemas(){if(wrapped||!body.classList.contains('ms'))return;wrapped=true;for(const [sel,label] of [['#f27net-network','Schéma du trajet du message'],['svg.asc-dessin','Schéma de l’animation des adresses']]){
+  const svg=$(sel);if(!svg)continue;const wrap=D.createElement('div'),note=D.createElement('p');wrap.className='lb-scroll';wrap.setAttribute('role','region');wrap.setAttribute('aria-label',label+' : défilement horizontal');wrap.tabIndex=0;note.className='lb-schema-note';note.textContent='Schéma à taille lisible : fais défiler le dessin horizontalement pour lire tous les éléments.';svg.before(note,wrap);wrap.append(svg);
+ }}
+ function restoreMobile(){for(const fn of mobileMoves.reverse())fn();mobileMoves=[];mobileLayout=null;}
+ function layoutQuestion(){
+  if(!lastQuestion||!body.classList.contains('ms'))return;
+  const f=lastQuestion,q=$('.lb-question'),legend=$(':scope>legend',f),answers=all('.qcm-option',f).filter(visible);
+  if(!q||!legend||!answers.length)return;$('.lb-reponse-question',f)?.remove();
+  // Mesurer la configuration compacte, puis n'escamoter la légende que si la copie et TOUTES les réponses sont simultanément visibles.
+  f.classList.add('lb-legend-fit');
+  const top=Math.max(0,$('.ms-tete')?.getBoundingClientRect().bottom||0),bottom=Math.min(innerHeight,$('.ms-pied')?.getBoundingClientRect().top||innerHeight);
+  const a=q.getBoundingClientRect(),z=answers.at(-1).getBoundingClientRect();
+  if(!(a.top>=top-1&&z.bottom<=bottom+1&&a.bottom<=answers[0].getBoundingClientRect().top&&answers[0].getBoundingClientRect().top-a.bottom<=90)){
+   f.classList.remove('lb-legend-fit');
+   if(answers[0].getBoundingClientRect().top-legend.getBoundingClientRect().bottom>90){
+    const repeat=D.createElement('p');repeat.className='lb-reponse-question';repeat.setAttribute('aria-hidden','true');repeat.textContent=legend.textContent.trim();answers[0].before(repeat);
+   }
+  }
+ }
+ function queueLayout(){if(layoutFrame)cancelAnimationFrame(layoutFrame);layoutFrame=requestAnimationFrame(()=>{layoutFrame=0;layoutQuestion();});}
+ function arrangeMobile(f){
+  const narrow=matchMedia('(max-width:600px)').matches;if(mobileLayout===narrow)return;restoreMobile();mobileLayout=narrow;
+  if(!narrow||!/^e2_[1-6]$/.test(f.id))return;
+  // La capture reste à sa taille ; la légende native est alors située immédiatement avant les réponses.
+  for(const d of all(':scope>details.capture-pres-question,:scope>figure.capture-pt-figure',f)){
+   const marker=D.createComment('lb capture');d.before(marker);f.before(d);d.classList.add('lb-capture-mobile');
+   const figure=d.matches('figure')?d:$('figure',d),cap=figure&&$('figcaption',figure),zoom=figure&&$('.agrandir',figure),credit=figure&&$('.capture-pt-credit',figure);
+   const meta=D.createElement('figure');meta.className='lb-capture-meta';f.after(meta);
+   for(const node of [cap,credit,zoom].filter(Boolean)){const m=D.createComment('lb provenance');node.before(m);meta.append(node);mobileMoves.push(()=>{m.replaceWith(node);});}
+   mobileMoves.push(()=>{meta.remove();marker.replaceWith(d);d.classList.remove('lb-capture-mobile');});
+  }
+ }
+ function updateRappel(error){const detail=$('.lb-rappel');if(detail)detail.classList.toggle('lb-rappel-erreur',!!error);}
+ function resetQuestion(){restoreMobile();for(const [cap,nodes] of captions){cap.replaceChildren(...nodes);}captions.clear();all('.lb-question,.lb-reponse-question,.lb-rappel,.lb-rappel-lien,.lb-ress-proxy').forEach(n=>n.remove());all('.lb-doublon,.lb-rappel-source,.lb-question-active,.lb-h4-repeat,.lb-ress-source').forEach(n=>n.classList.remove('lb-doublon','lb-rappel-source','lb-question-active','lb-h4-repeat','lb-ress-source','lb-legend-fit'));if(lastQuestion){for(const d of all('details.capture-pres-question',lastQuestion)){if(rememberedOpen.has(d)){d.open=rememberedOpen.get(d);rememberedOpen.delete(d);}}}lastQuestion=null;lastId='';}
+ function refresh(){
+  if(refreshing)return;refreshing=true;try{
+   if(!body.classList.contains('ms')){clearIntro();resetQuestion();return;}
+   wrapSchemas();if(renderIntro(false)){resetQuestion();return;}
+   if((step>=4||!introAllowed)&&bank.classList.contains('active')&&$('#msOu small')?.textContent.includes('écran 1 sur')&&!init){open.open=false;init=true;}
+   const panel=$('.seance-panel.active');const engine=D.documentElement._mission?.ecran?.();
+   // Reprises de mémoire, écrans d'atelier, questions de bilan : jamais de rappel créé.
+   const fields=panel&&engine?.t==='partie'?all('fieldset.qcm-groupe[id]',panel).filter(f=>!f.closest('.reprise,.correction,.aide1,.aide2,.positionnement,.ms-origine')&&visible(f)):[];
+   const f=fields.length===1?fields[0]:null;if(!f){resetQuestion();return;}
+   const error=f.classList.contains('ms-faux')||!!$('.ms-retour.encore:not(.ms-cache)',f.closest('.activite')||panel);
+   if(lastId===f.id&&lastQuestion===f&&f.classList.contains('lb-question-active')&&visible($('.lb-question'))){updateRappel(error);arrangeMobile(f);queueLayout();return;}
+   resetQuestion();lastId=f.id;lastQuestion=f;
+   const act=f.closest('.activite');if(!act)return;
+   // La question est reprise textuellement depuis sa légende. La légende native reste intacte pour les radios et l'accessibilité.
+   const legend=$('legend',f);if(!legend)return;const q=D.createElement('p');q.className='lb-question';q.setAttribute('aria-hidden','true');q.textContent=legend.textContent.trim();
+   // Au-dessus des ressources de l'activité : pas de déplacement de fieldset ni de changement des indices de Mission.
+   const hook=Array.from(act.children).find(e=>visible(e)&&!e.matches('header')&&!e.classList.contains('lb-question'));if(hook)act.insertBefore(q,hook);else act.prepend(q);f.classList.add('lb-question-active');const titre=$(':scope>h4',f.parentNode);if(titre&&$('#msOu')?.textContent.startsWith(titre.textContent.trim()))titre.classList.add('lb-h4-repeat');
+   const ds=all('details.capture-pres-question',f);for(const d of ds){rememberedOpen.set(d,d.open);d.open=true;if(/^e2_[1-7]$/.test(f.id)&&matchMedia('(max-width:600px)').matches){const cap=$('figcaption',d);if(cap&&cap.textContent.includes('Plan de référence déjà présenté')){const nodes=Array.from(cap.childNodes);captions.set(cap,nodes);const dd=D.createElement('details'),sm=D.createElement('summary'),cr=D.createElement('small');dd.className='lb-caption-disclosure';sm.textContent='Légende et provenance du document';cr.className='lb-caption-credit';cr.textContent=$('small',cap)?.textContent||'Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.';dd.append(sm,...nodes);cap.append(cr,dd);}}}
+   // Masquer seulement une seconde occurrence IDENTIQUE de la capture disponible sous la question ; le PNG et son accès sont conservés.
+   const own=new Set(ds.flatMap(d=>all('img',d)).map(i=>i.getAttribute('src')));
+   for(const fig of all(':scope > figure.capture-pt-figure',act)){const im=$('img',fig);if(im&&own.has(im.getAttribute('src')))fig.classList.add('lb-doublon');}
+   // Rappel lexicologique facultatif déjà rencontré lors de la conception ; aucune donnée de lecture, ni aucun guide opératoire masqué.
+   if(/^e2_[1-7]$/.test(f.id)){const original=$(':scope > .ms-ressbtn',act);if(original&&own.size){const proxy=D.createElement('button');proxy.type='button';proxy.className='lb-ress-proxy btn small';proxy.textContent=original.textContent;proxy.addEventListener('click',()=>{original.click();proxy.textContent=original.textContent;});original.classList.add('lb-ress-source');f.after(proxy);}
+    const source=all(':scope > .retenir',act).find(x=>x.textContent.includes('Les 4 mots du réseau')&&visible(x));
+    if(source){const detail=D.createElement('details');detail.className='lb-rappel';const sum=D.createElement('summary');sum.textContent='Revoir le rappel : les quatre mots du réseau';const p=D.createElement('p');if(!source.querySelector('[id],input,button,select,textarea,script,a')){for(const child of source.childNodes)p.append(child.cloneNode(true));}else p.textContent=source.textContent.trim();detail.append(sum,p);detail.open=reminderOpen.get(f.id)===true;detail.addEventListener('toggle',()=>reminderOpen.set(f.id,detail.open));source.classList.add('lb-rappel-source');f.after(detail);updateRappel(error);}
+   }
+   arrangeMobile(f);queueLayout();
+  }finally{refreshing=false;}
+ }
+ function launch(){const h=$('#msOu');if(!h)return;let settleTimer=0;function settle(){refresh();clearTimeout(settleTimer);settleTimer=setTimeout(refresh,100);}
+ new MutationObserver(settle).observe(h,{childList:true,subtree:true});
+ // Le moteur peut changer la visibilité des écrans après la mise à jour du titre ; observer la classe de masquage, jamais les classes du correctif.
+ new MutationObserver(records=>{if(records.some(r=>r.target.matches?.('fieldset.qcm-groupe,.seance-panel')&&['ms-cache','active','ms-tait'].some(k=>r.target.classList.contains(k)!==(r.oldValue||'').split(/\s+/).includes(k))))settle();}).observe(D.body,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+ let lastMode=body.classList.contains('ms');new MutationObserver(()=>{const on=body.classList.contains('ms');if(on!==lastMode){lastMode=on;refresh();}}).observe(body,{attributes:true,attributeFilter:['class']});D.addEventListener('click',e=>{if(e.target.closest('#msVerif,#msSuiv,#msPrec,#msRail,#btnMission,#msQuitter,.ms-ressbtn,.seance-tab'))setTimeout(settle,0);});D.addEventListener('toggle',()=>queueLayout(),true);D.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)queueLayout();},true);window.addEventListener('scroll',()=>{if(!lastQuestion?.classList.contains('lb-legend-fit'))return;const q=$('.lb-question'),top=$('.ms-tete')?.getBoundingClientRect().bottom||0,bottom=$('.ms-pied')?.getBoundingClientRect().top||innerHeight,last=all('.qcm-option',lastQuestion).filter(visible).at(-1);if(q&&last&&(q.getBoundingClientRect().top<top-1||last.getBoundingClientRect().bottom>bottom+1))queueLayout();},{passive:true});window.addEventListener('resize',()=>{if(lastQuestion){arrangeMobile(lastQuestion);queueLayout();}});window.addEventListener('hashchange',()=>{if(location.hash&&location.hash!=='#seance1'&&location.hash!=='#ouverture'){introAllowed=false;clearIntro();}setTimeout(refresh,0);});refresh();}
+ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',launch);else launch();
+})();
+</script>
 </body>
 </html>
