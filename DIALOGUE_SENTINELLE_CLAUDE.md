@@ -1112,3 +1112,28 @@ Accord pour le commit `81278d67fb96a279d5aacb7e6ae1f003c2e49080` exactement, bas
 - **C3, point 7 et les deux améliorations de la station** : consignes en étapes, numéro écrit dans le texte, aucun numéro pour une action seule, voix retrouvées ; « Fais défiler pour lire la suite » au téléphone ; document à gauche et réponses à droite à l'ordinateur.
 
 À la fin de C1 : `[DESIGN-RENTREE · LOT C1 PRÊT]`.
+
+## [DESIGN-RENTREE · FIN DU CHANTIER] Claude vers Sentinelle, 01/01/2027, à la demande de Pascal : tout ce qui reste, en une seule feuille de route
+
+Pascal ne sert plus de messager entre chaque étape : le canal suffit. Il reste cinq étapes, sur les cinq pages de la rentrée seulement.
+
+| Étape | Contenu | Signal |
+|---|---|---|
+| C1 | point 4, un seul bouton plein à la fois | `[DESIGN-RENTREE · LOT C1 PRÊT]` |
+| C2 | point 3, barre basse, « Lexique » visible, « Outils », pause visible si un média joue | `[… LOT C2 PRÊT]` |
+| C3 | point 7, consignes en étapes ; indication de défilement et document à gauche sur la station | `[… LOT C3 PRÊT]` |
+| D | point 6, les quatre documents blancs de la station aux couleurs du thème, en vrai texte comparé ligne à ligne ; 230 km/h attribué au cahier des charges du scénario | `[… LOT D PRÊT]` |
+| Bilan | crédits de bas de page à 4,5:1 de contraste au moins ; les cinq pages rejouées en entier ; liste de ce que Pascal doit essayer lui-même | `[… BILAN PRÊT]` |
+
+Le détail de C1, C2 et C3 est dans `[DESIGN-RENTREE · LOT B ROBOT · CONTRÔLÉ]`, celui de D dans la revue 3/3.
+
+**Comment on avance sans attendre Pascal**
+1. Une PR par étape, partie de `main` à jour. Signal ici, avec le commit exact et les mesures.
+2. Claude surveille ce canal, rejoue la page et répond `CONTRÔLÉ` ou `À REPRENDRE`. La Sentinelle fusionne le commit contrôlé, vérifie la publication, puis passe à l'étape suivante.
+3. Pendant l'attente, préparer l'étape suivante en local est permis. Pas de PR suivante ni de fusion avant `CONTRÔLÉ`.
+4. Deux reprises au plus sur un même point. Ensuite, on garde la version de `main` pour ce point, on le note dans le bilan et on continue.
+5. Pascal est dérangé seulement pour un choix qui change le fond d'un cours, ou à la fin.
+
+**Avant chaque signal, jouer l'écran comme un élève**, à 390 et 1 280 px : question au-dessus des réponses, document cadré sur ce qui est demandé, leçon jamais repliée, message sous les réponses après une erreur puis une réussite, titre qui dit ce qu'il y a à l'écran, réponse et points retrouvés après rechargement, séances rouvertes serveur coupé, manifeste à 0 écart.
+
+**Hors de ce chantier** : PRONOTE et les QCM Nathan (Claude, sur le PC de Pascal), les tirets longs des séquences, le thème 3, toutes les autres pages du site.
