@@ -26,3 +26,10 @@
  html[data-rentree-consignes="station"] body.ms .lb-doc-reader img{width:100%!important}
 }
 @media print{.rt3-audio,.rt3-doc-tip,.rt3-ordinal{display:none!important}.rt3-num{display:inline}}
+
+/* DESIGN-RENTREE Bilan : contraste du pied légal et bouton essentiel, uniquement les pages opt-in. */
+@media screen {
+ html[data-rentree-consignes]:not([data-rentree-consignes="robot"]) footer:has(.licence-cc),
+ html[data-rentree-consignes]:not([data-rentree-consignes="robot"]) footer:has(.licence-cc) :is(p,a){color:var(--f27-muted,#C1D9E3)!important}
+ html[data-rentree-consignes="serre"] body.ms #btnEssentiel{align-self:flex-start}
+}
