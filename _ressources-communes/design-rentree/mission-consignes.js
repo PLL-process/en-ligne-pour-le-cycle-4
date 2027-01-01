@@ -40,13 +40,23 @@
  const action=/^\s*(?:(?:Consigne\s*[:—–-])\s*)?(?:(?:Puis|Ensuite|Enfin|Et|D'abord|Seulement ensuite)\s*[, ]*\s*)?([\p{L}]+(?:-[\p{L}]+)*)/iu;
  function decorate(e){
   if(e.dataset.rt3Done)return;e.dataset.rt3Done='1';
-  const ls=lines(e),data=ls.map(nodes=>{const t=nodes.map(n=>n.data).join(''),num=number.exec(t),off=num?num[0].length:0,a=action.exec(t.slice(off));let word=a?.[1]||'',is=verbs.has(word.toLocaleLowerCase('fr'));
+  const ls=lines(e),data=ls.map(nodes=>{const t=nodes.map(n=>n.data).join(''),num=number.exec(t),off=num?num[0].length:0;let a=action.exec(t.slice(off));
+   // In the IP-address activity, the intervening location is not the action.
+   if(kind==='reseau'&&e.querySelector('[data-voix="voix/c2f288be4a6"]'))a=/^\s*Puis,\s*dans\s+Packet Tracer,\s+(ouvre)\b/i.exec(t.slice(off))||a;
+   let word=a?.[1]||'',is=verbs.has(word.toLocaleLowerCase('fr'));
    return {nodes,t,num,off,word,is,at:is?off+a[0].lastIndexOf(word):-1};});
   const multiple=data.filter(x=>x.is).length>1,numbered=data.some(x=>x.num)||!!e.querySelector('ol');
+  // Explicitly reviewed mixed lines: introductory or explanatory text does not count
+  // as an action. Other unrecognised lines disable automatic numbering conservatively.
+  const voice=e.querySelector('button.voix-consigne')?.dataset.voix;
+  const reviewedMixed=new Set(['voix/c2f288be4a6','voix/c2a8cedfedb','voix/cd7065c3fde','voix/cacb879fc37','voix/ccbcd44ed4d']);
+  const questionNumbers=data.some(x=>/\bquestions?\s+\d/i.test(x.t));
+  const allowOrdinals=multiple&&!numbered&&!questionNumbers&&
+   (data.every(x=>x.is||/^\s*Consigne\s*[:—–-]\s*$/i.test(x.t))||reviewedMixed.has(voice));
   let step=0;
   for(const x of data){
    // In unnumbered action sequences only, UI markers are not new spoken words.
-   if(multiple&&!numbered&&x.is){
+   if(allowOrdinals&&x.is){
     const first=x.nodes.find(n=>n.isConnected&&n.data.trim());if(first){const m=D.createElement('span');m.className='rt3-ordinal';m.dataset.step=String(++step);m.setAttribute('aria-hidden','true');first.before(m);}
    }
    // Descending offset: preserve previously mapped text nodes.
