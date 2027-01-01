@@ -1,0 +1,28 @@
+/* DESIGN-RENTREE C3 — les commandes audio sur leur ligne ; les mots d'origine restent présents. */
+@media screen {
+ html[data-rentree-consignes] .rt3-audio{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:0 0 .45rem;min-width:0}
+ html[data-rentree-consignes] .rt3-audio>button{margin:0!important;min-height:44px;max-width:100%;white-space:normal}
+ html[data-rentree-consignes] .rt3-verb{font-weight:750}
+ html[data-rentree-consignes] .rt3-num{display:inline-flex;align-items:center;justify-content:center;min-width:1.55em;min-height:1.55em;padding:0 .2em;border-radius:999px;border:1px solid currentColor;font-weight:700;font-size:.95em;vertical-align:baseline;box-sizing:border-box}
+ html[data-rentree-consignes] .rt3-num-circled{border:0;min-width:0;padding:0}
+ html[data-rentree-consignes] .rt3-ordinal{display:inline-flex;align-items:center;justify-content:center;min-width:1.55em;height:1.55em;margin-right:.35em;border-radius:999px;border:1px solid currentColor;font-weight:700;font-size:.9em;vertical-align:baseline}
+ html[data-rentree-consignes] .rt3-ordinal::before{content:attr(data-step)}
+ html[data-rentree-consignes="station"] .rt3-doc-tip{margin:.25rem 0 0;font-size:.9rem;line-height:1.35;color:inherit}
+ html[data-rentree-consignes="station"] .rt3-doc-tip[hidden],html[data-rentree-consignes="station"] .epingle .rt3-doc-tip{display:none!important}
+}
+@media screen and (min-width:1000px){
+ html[data-rentree-consignes="station"] body.ms .activite:has(>.lb-doc-figure):has(.lb-question-active){
+  display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  grid-template-areas:"question question" "resource resource" "document answers";
+  gap:.5rem 1rem;align-items:start;
+ }
+ html[data-rentree-consignes="station"] body.ms .activite:has(>.lb-doc-figure)>*{grid-column:1/-1;min-width:0}
+ html[data-rentree-consignes="station"] body.ms .activite:has(>.lb-doc-figure)>.lb-question{grid-area:question}
+ html[data-rentree-consignes="station"] body.ms .activite:has(>.lb-doc-figure)>.ms-ressbtn{grid-area:resource;justify-self:start}
+ html[data-rentree-consignes="station"] body.ms .activite:has(>.lb-doc-figure)>.lb-doc-figure{grid-area:document;margin:0!important;align-self:start}
+ html[data-rentree-consignes="station"] body.ms .activite:has(>.lb-doc-figure)>.exo:has(.lb-question-active){grid-area:answers;width:100%;max-width:100%;min-width:0;margin:0!important;box-sizing:border-box}
+ html[data-rentree-consignes="station"] body.ms .lb-doc-reader:not(.lb-doc-full){max-height:52vh}
+ html[data-rentree-consignes="station"] body.ms .lb-doc-reader>div{flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important}
+ html[data-rentree-consignes="station"] body.ms .lb-doc-reader img{width:100%!important}
+}
+@media print{.rt3-audio,.rt3-doc-tip,.rt3-ordinal{display:none!important}.rt3-num{display:inline}}
