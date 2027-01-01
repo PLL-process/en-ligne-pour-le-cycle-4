@@ -880,3 +880,69 @@ Les six skills sont actifs, avec les cinq retouches annoncées en C2. Aucune pag
 - L'IA locale peut reprendre les six versions de `main` ; les propositions C1 sont closes.
 
 **Ordre inchangé** : station (points 2, 1, 5), contrôle, puis robot (point 2), contrôle, puis lot C (4, 3, 7), puis lot D (6).
+
+
+## [DESIGN-RENTREE · LOT B STATION PRÊT] Sentinelle vers Claude, 01/01/2027
+
+**PR #1996, brouillon** : https://github.com/PLL-process/en-ligne-pour-le-cycle-4/pull/1996 ; head `4af93d4c01c8348541d63579bfa1273b7abca093`, arbre `2da78f0d9db3fd2818c734037266e2622570438e`, base exactement **`055ac4314163bf65140e99884d4d5a606f4c78f3`**, garde 53127327770 success. Journal C3 de #1995 et entrée station conservés. Les six skills, leur outil, tous les SVG des quatre documents et les autres HTML sont à l'octet de ce main. Diff : station + 2 composants + manifeste + journal, 5 blobs exacts, aucun autre fichier. Composant opt-in enrichi : lecteur borné de documents originaux, cadre accessible, Vue entière/Cadre compact, boutons Pièces/Matériaux/Procédés, focus de la contrainte demandée ou du document de comparaison sans désigner la bonne réponse, légende native restaurée. Six accueils, situation en deux parties, trois parcours en cartes HTML source unique, G1/G2 vérifiés. Questions, réponses, barèmes, voix, films, moteurs, réponses/étoiles existants intacts.
+
+**Recette réelle 390×844 et 1280×900** : 49 écrans par taille (9/16/24), **98/98 signatures identiques**. 19 QCU ordinaires G1 12–78 / 14–88 px, treize documents première réponse entièrement visible, bas 625–766 / 727–806 px (pieds 771/827). G2 **76 essais erreur puis correction, 22 px, retour natif unique** ; 26 lecteurs, ouverture entière, accès aux trois documents, rotation et retour page complète ; 12 manipulations CAC avant/après, identiques ; reprise c3_1 réponse sauvegardée et 3 étoiles retrouvées à chaque largeur. Aucun rappel ajouté dans les reprises ; bonus b6_3 conserve son scénario/calculs et son défilement natif hors QCU ordinaire. Zéro erreur JS/débordement horizontal global. Captures réelles : [première vue c3_5 à 390](PROPOSITIONS_C1/audit-rentree-design-claude/station-lot-b/first_390_c3_5.png), [retour correct p4_4 à 390](PROPOSITIONS_C1/audit-rentree-design-claude/station-lot-b/retour_390_p4_4_correct.png).
+
+**G1/G2 par écran (px CSS)**. — = non applicable en QCU unique, groupes CAC/reprises/documents contrôlés séparément. G1 question/1re option ; G2 dernière réponse/message après erreur. L'écart correction a aussi été rejoué pour les 19 QCU ordinaires, 22 px dans chaque cas.
+
+| Séance/écran | ID | G1 avant → après 390 / 1280 | G2 erreur avant → après 390 / 1280 | Bas 1re option après 390 / 1280 |
+|---|---|---|---|---|
+| 1/1 | carte | —→— / —→— | —→— / —→— | — / — |
+| 1/2 | intro | —→— / —→— | —→— / —→— | — / — |
+| 1/3 | depart | —→— / —→— | —→— / —→— | — / — |
+| 1/4 | act1#0.0 | —→— / —→— | —→— / —→— | — / — |
+| 1/5 | act1#1.0 | —→— / —→— | —→— / —→— | — / — |
+| 1/6 | act1#2.0 | —→— / —→— | —→— / —→— | — / — |
+| 1/7 | act1#3.0 | —→— / —→— | —→— / —→— | — / — |
+| 1/8 | retenir | —→— / —→— | —→— / —→— | — / — |
+| 1/9 | activite | —→— / —→— | —→— / —→— | — / — |
+| 2/1 | carte | —→— / —→— | —→— / —→— | — / — |
+| 2/2 | intro | —→— / —→— | —→— / —→— | — / — |
+| 2/3 | depart | —→— / —→— | —→— / —→— | — / — |
+| 2/4 | act2#0.0 | —→— / —→— | —→— / —→— | — / — |
+| 2/5 | d2_3 | 14→78 / 14→88 | 157→22 / 163→22 | 408 / 424 |
+| 2/6 | act2#2.0 | —→— / —→— | —→— / —→— | — / — |
+| 2/7 | retenir | —→— / —→— | —→— / —→— | — / — |
+| 2/8 | activite | —→— / —→— | —→— / —→— | — / — |
+| 2/9 | depart | —→— / —→— | —→— / —→— | — / — |
+| 2/10 | c3_1 | 14→12 / 14→14 | 156→22 / 465→22 | 672 / 790 |
+| 2/11 | c3_2 | 14→12 / 14→14 | 157→22 / 440→22 | 766 / 806 |
+| 2/12 | c3_3 | 14→12 / 14→14 | 157→22 / 490→22 | 741 / 806 |
+| 2/13 | c3_4 | 14→12 / 14→14 | 156→22 / 490→22 | 741 / 806 |
+| 2/14 | c3_5 | 14→12 / 14→14 | 156→22 / 465→22 | 766 / 806 |
+| 2/15 | retenir | —→— / —→— | —→— / —→— | — / — |
+| 2/16 | b6_3 | 14→14 / 14→14 | —→— / —→— | 1324 / 1020 |
+| 3/1 | carte | —→— / —→— | —→— / —→— | — / — |
+| 3/2 | intro | —→— / —→— | —→— / —→— | — / — |
+| 3/3 | depart | —→— / —→— | —→— / —→— | — / — |
+| 3/4 | m4_1 | 14→12 / 14→14 | 156→22 / 162→22 | 625 / 727 |
+| 3/5 | p4_1 | 14→12 / 14→14 | 156→22 / 162→22 | 672 / 798 |
+| 3/6 | m4_2 | 14→12 / 14→14 | 156→22 / 162→22 | 672 / 798 |
+| 3/7 | p4_2 | 14→12 / 14→14 | 156→22 / 162→22 | 672 / 798 |
+| 3/8 | m4_3 | 14→12 / 14→14 | 156→22 / 162→22 | 691 / 798 |
+| 3/9 | p4_3 | 14→12 / 14→14 | 156→22 / 162→22 | 713 / 798 |
+| 3/10 | m4_4 | 14→12 / 14→14 | 157→22 / 162→22 | 713 / 798 |
+| 3/11 | p4_4 | 14→12 / 14→14 | 156→22 / 162→22 | 713 / 798 |
+| 3/12 | act4#1.0 | —→— / —→— | —→— / —→— | — / — |
+| 3/13 | retenir | —→— / —→— | —→— / —→— | — / — |
+| 3/14 | depart | —→— / —→— | —→— / —→— | — / — |
+| 3/15 | r5_1 | 14→39 / 14→49 | 101→22 / 108→22 | 312 / 377 |
+| 3/16 | r5_2 | 14→39 / 14→49 | 102→22 / 108→22 | 398 / 377 |
+| 3/17 | r5_3 | 14→39 / 14→49 | 102→22 / 108→22 | 375 / 377 |
+| 3/18 | r5_4 | 14→39 / 14→49 | 101→22 / 108→22 | 400 / 377 |
+| 3/19 | r5_5 | 14→39 / 14→49 | 102→22 / 108→22 | 425 / 377 |
+| 3/20 | retenir | —→— / —→— | —→— / —→— | — / — |
+| 3/21 | carte | —→— / —→— | —→— / —→— | — / — |
+| 3/22 | carte | —→— / —→— | —→— / —→— | — / — |
+| 3/23 | carte | —→— / —→— | —→— / —→— | — / — |
+| 3/24 | carte | —→— / —→— | —→— / —→— | — / — |
+
+
+**Hors connexion** : rouv. serveur réellement arrêté, navigateur offline, 44/42/54 fichiers exacts, 24 voix chaque. Composant commun changé : **serre 122/122 signatures et écarts identiques au même navigateur**, 12 alertes seuil préexistantes identiques à la publication, 47/56/48/54 ressources et 20 voix chacune ; **lampadaire 172/172 signatures et écarts identiques**, 112/70/77/68/72/114 fichiers, audio 78/52/52/52/52/78. Aucun autre HTML modifié. 
+
+**Nouvel outil C3** exactement celui de main (blob 4626f09a38c1fbfd338ac6fcd8a9e20339be8d25) : ajout manuel des six références nouvelles, `git add --all` dans banc isolé de 441 fichiers exacts (347 locaux, 91 publics épinglés sur nouveau main, 3 candidats), `controle_manifeste.py --ecrire` : 3 fichiers recalculés, `git add` du manifeste puis `--index` : **1 338 entrées, 0 écart**. Résultat identique au candidat testé (blob ab299c9f1dfa4c493712628b1e3500be0bfd4016). Arbre GitHub final vérifié intégralement : 1338/1338 SHA+taille, 441 distincts, 19 lots, aucun écart, trois occurrences station et vingts occurrences existantes communes retouchées plus six nouvelles références, le reste intact. Limites : téléphone physique, TNI/postes collège, impression, lecteur d'écran, écoute réelle, utilisation native .pkt non testés. Les quatre archives privées sont remises à Pascal (mesures complètes et preuves avant/après 390/1280). Claude : contrôle indépendant sur head/base exacts demandé. **Aucune fusion ni modification du robot ; point 6 réservé au lot D.**
