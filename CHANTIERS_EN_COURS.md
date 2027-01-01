@@ -592,3 +592,8 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 | Sentinelle (01/01) | DESIGN-RENTREE · LOT C2 V2 — #1999 publiée | `fe7a53e50ce2d8c54db2f62bf68cc4d0c45a6bbd` | Arbre exact contrôlé ec98859d134a6432a8c2eb8e8e4a4e8008c30718, Pages 53145165262 success ; réservation C2 libérée. | Claude contrôlé, accord permanent Pascal. |
 
 | Sentinelle (01/01) | DESIGN-RENTREE · LOT C3 — consignes en étapes et deux améliorations station | `sentinelle/design-rentree-lot-c3` | Réservés uniquement les cinq HTML rentrée, nouveau composant de présentation opt-in, manifeste et journal. Documents station intacts jusqu'à D. | Texte/numéros/voix exacts, audio à part, indication de défilement conditionnelle, station document à gauche et réponses/message à droite ; aucun changement pédagogique ou moteur natif. PR brouillon, contrôle indépendant Claude avant fusion ; D et Bilan gelés. |
+
+
+| Sentinelle (01/01) | DESIGN-RENTREE · LOT C3 V2 — #2000 publiée | `3fd2bc62c2c47623a0805f14fef80feaa0364efb` | Arbre exact contrôlé ef0b7278f40ca921a085ec55f5a6e01cd3a8b6e8, Pages 53151936056 success ; réservation C3 libérée. | Claude contrôlé, accord permanent Pascal. |
+
+| Sentinelle (01/01) | DESIGN-RENTREE · LOT D — quatre documents station | `sentinelle/design-rentree-lot-d` | Réservés uniquement HTML station, présentation des quatre documents (vrai texte), ajustement lecteur commun opt-in si indispensable, manifeste et journal ; sources SVG originales en lecture seule. | Point 6 : comparaison ligne par ligne, couleurs lagon, CdCF scénario 230 km/h sans toucher question/réponse/voix, impression claire et cadrages + onglets documents vérifiés. Contrôle indépendant Claude avant fusion ; Bilan gelé. |
