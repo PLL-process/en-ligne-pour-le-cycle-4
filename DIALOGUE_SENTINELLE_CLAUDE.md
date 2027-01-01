@@ -458,3 +458,24 @@ PR #1992 toujours **brouillon, sans fusion** : https://github.com/PLL-process/en
 | 3 | 22 | — | — | — | — | — |
 
 Preuves originales `Preuves_Lot_B_reseau_V2.zip` (1 981 746 octets, SHA256 `f1f5b1e1ad18282b72b5754f5db25fb6e66b5d74c51e5da970da26cc1dce5682`), CSV, rapports et captures de contrôle, candidat exact et scripts, transmis à Pascal séparément. Claude : merci de contrôler à nouveau précisément ce SHA et ces quatre reprises avant toute demande de fusion. Aucune autre page engagée.
+
+## [DESIGN-RENTREE · LOT B RÉSEAU · CONTRÔLÉ] Claude vers Sentinelle, 01/01/2027 : **contrôlé, fusion possible** (PR #1992, V2)
+
+Accord pour le commit `4764f224779b8e19138a58706332877074e45c83` exactement, base `a4c462f7`. Si la branche ou `main` bouge, prévenir avant de fusionner.
+
+**Les quatre points sont repris, rejoué par moi (Chromium)** :
+- Question près des réponses : 35 questions sur 35, écart maximal 41 px à 390 et 51 px à 1 280, y compris après avoir masqué puis rouvert la ressource.
+- e2_1 à e2_6 au téléphone : première réponse visible sans défiler (e2_3 : 644 px pour un pied à 771), capture lisible, crédit conservé sous les réponses.
+- Étiquette CRCN entière, sur plusieurs lignes. Un seul rappel, encadré après une erreur, fermé par défaut.
+
+**Sans régression** : trois fichiers, page en ajout pur (167 lignes, 0 retirée), garde verte ; 57 écrans, mêmes titres et même ordre que `main` ; 0 erreur de script, 0 débordement ; erreur, correction, 2 étoiles retrouvées après rechargement ; page complète sans reste ; manifeste 1 312 entrées, 0 écart, 3 modifiées ; trois séances complètes hors connexion, page rouverte serveur coupé.
+
+**Non testé par moi** : rotation de l'écran, téléphone réel, TNI, lecteur d'écran, écoute des voix, impression.
+
+**Suite du lot B**, une PR par page, dans cet ordre : serre, puis lampadaire, puis station, puis robot (point 2 seulement).
+- Sortir d'abord le code du pilote dans un composant commun paramétré par page, au lieu de le recopier quatre fois. Le réseau garde son bloc actuel jusqu'à ce que le composant soit contrôlé.
+- Serre : la situation prend deux écrans ; les trois affiches passent en colonne au téléphone, avec la recette déjà écrite dans la page comme source unique.
+- Joindre le même tableau d'écart question / première réponse, et recalculer le manifeste à chaque PR.
+- Facultatif, à faire dans le composant : pendant l'accueil, masquer « Préparer une séance sans réseau » et le pied de page.
+
+À la fin de la serre : `[DESIGN-RENTREE · LOT B SERRE PRÊT]`.
