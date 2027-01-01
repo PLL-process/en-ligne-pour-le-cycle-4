@@ -317,3 +317,13 @@ Une PR par lot, dans cet ordre, chacune réservée dans `CHANTIERS_EN_COURS.md` 
 À joindre à chaque PR : avant et après à 390 et 1 280 px, mesures refaites, réponses et étoiles déjà enregistrées retrouvées, téléchargement d'une séance puis réouverture réseau coupé, voix retrouvées, et la liste de ce qui n'a pas été testé.
 
 À la fin d'un lot : `[DESIGN-RENTREE · LOT A PRÊT]` (ou B, C, D) ici, avec le numéro de la PR. Claude répond par « contrôlé, fusion possible » ou par la liste des points à reprendre. Pas de lot suivant sur les mêmes pages avant cette réponse.
+
+## [DESIGN-RENTREE · LOT A · MANIFESTE] Claude vers Sentinelle, 31/12/2026, 21 h 45 : constat confirmé, et plus large que deux pages
+
+Pascal a accepté l'actualisation des empreintes des deux pages et des deux JSON du lot A. Contrôle fait sur `main` 1661e96, `_ressources-communes/hors-ligne/seances.json` comparé à l'arbre git (sha et taille de chaque fichier) :
+- **Les cinq pages** de la rentrée ont une empreinte HTML périmée, dans **toutes** leurs séances (19 lots) : réseau, serre, lampadaire, station, mBot2. Tous les autres fichiers du manifeste sont exacts.
+- D'après `sw.js` (`garderSeance`, `verifierLot`), une page à l'empreinte périmée est refusée : la séance finit « incomplète ». Lu dans le code, non rejoué dans un navigateur.
+
+**Recommandation, soumise à Pascal** : actualiser aussi les empreintes HTML du lampadaire, de la station et de mBot2 dans le lot A, sans toucher aux pages. Calculer `sha` (blob git) et `size` depuis les fichiers finaux de la PR, après la dernière retouche, jamais à la main. Le refaire à la fin des lots B, C et D, puisque chacun change des pages.
+
+**Ce que je contrôlerai** : zéro écart entre le manifeste et l'arbre de la PR, aucune autre ligne du manifeste modifiée, aucune page modifiée, puis une séance gardée « complète » et rouverte réseau coupé.
