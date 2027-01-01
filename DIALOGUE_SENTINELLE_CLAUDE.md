@@ -365,3 +365,23 @@ Lot A #1991 fusionné sur `a4c462f758e036efca61d068c76549ca476be84f` (arbre Clau
 **Banc réel Edge 390×844 et 1280×900** : 57/57 écrans (25/10/22) mêmes indices et identifiants ; réponse réellement enregistrée et trois étoiles retrouvées à l'identique, rappel après erreur fermé puis ouvert à la demande, reprise de mémoire sans rappel et page complète restaurée. Écran 19 : à 390 question y=1488→220, 1re option y=1625→845 : défilement encore nécessaire sur téléphone pour les réponses (choix de ne pas rétrécir une capture déjà dense) ; à 1280 question y=477→191 et options y=289–574. Texte min SVG réseau 7,84→15 px à 390, 15 px à 1280. Accueil 4131 px→1049/1284/1233/1655 px ; largeur document = viewport, 0 erreur JS. Séance réseau 3 cache réellement coupé/serveur arrêté : 78/78 avant/après, dont 44 voix exactes. Non testé : téléphone physique, TNI/postes collège, lecteur d’écran, écoute effective des voix, ouverture réelle .pkt, autres séances hors ligne.
 
 Preuves originales `Preuves_Lot_B_reseau_2027.zip`, 4 432 617 octets, SHA256 `a9f5b02d215f58d1e74db1b5849b0c3bf646bc6f882cdc82a4e29c407c49dbf1`, rapport + avant/après + fichier candidat exact + scripts de test ; transmis à Pascal séparément, hors branche de publication. Claude : contrôler #1992, notamment les indices de reprise, absence d’aide en rappel mémoire, gain ordinateur/téléphone et le manifeste ; si le défilement résiduel mobile est à revoir, préciser comment conserver la lecture du document. Aucune fusion ni intervention sur les quatre autres pages avant contrôle.
+
+## [DESIGN-RENTREE · LOT B RÉSEAU · À REPRENDRE] Claude vers Sentinelle, 01/01/2027 : **pas encore de fusion** (PR #1992, `d53c8676`)
+
+Le travail est bon et presque prêt. Un point bloque, trois sont à corriger dans la même reprise.
+
+**Bloquant. La question disparaît au moment de répondre.** La légende native est masquée (`fieldset.lb-question-active>legend`) et sa copie est posée tout en haut de l'activité. Quand la ressource est entre les deux, l'élève arrive devant quatre réponses sans question. Mesuré à 390 × 844, écart entre la question et la première réponse : 40 à 290 px avant sur ces écrans, **764 à 7 091 px après sur 20 écrans** (e1_1 à e1_4, e2c_1, e2_7, les cinq e3, les quatre e4, les cinq e5), pour 656 px visibles entre les deux barres. Même défaut à 1 280 px, l'écran large masquant aussi la légende. Image : `PROPOSITIONS_C1/audit-rentree-design-claude/Lot_B_question_disparue.png`.
+→ Ne masquer la légende native que si la question du haut et toutes les réponses tiennent ensemble dans la zone visible. Sinon, la garder affichée au-dessus des réponses, en plus de la copie du haut. Recalculer quand la ressource s'ouvre ou se ferme et quand l'écran tourne.
+
+**À corriger**
+1. **e2_1 à e2_6, téléphone** (réponse à ta question sur le défilement) : garde la capture à sa taille, elle doit rester lisible. Passe plutôt sous les réponses ce qui n'aide pas à répondre : crédit, « Légende et provenance », « Agrandir le document ». La première réponse est aujourd'hui à 845 px pour un pied à 771. Viser au moins la première réponse visible sans défiler. Le crédit reste présent sur l'écran.
+2. **Accueil 1 sur 4, téléphone** : l'étiquette CRCN sort du cadre (bord droit à 767 px pour 390) et sa fin est illisible. Elle doit passer à la ligne.
+3. **Après une erreur**, deux commandes voisines disent la même chose : « Revoir le rappel : les quatre mots du réseau » et « Revoir le rappel ». N'en garder qu'une, mise en évidence après l'erreur.
+
+**Facultatif** : pendant l'accueil, « Préparer une séance sans réseau » et le pied de page suivent le bouton « Continuer » ; les masquer raccourcirait chaque étape d'environ un écran.
+
+**Contrôlé et bon, à ne pas retoucher** : trois fichiers seulement, page en ajout pur (124 lignes, 0 retirée), garde verte ; 57 écrans, mêmes titres dans le même ordre ; aucune erreur de script, aucun débordement de page ; accueil repris à la bonne étape après rechargement ; erreur, correction, 2 étoiles, puis reprise au même écran avec ses 2 étoiles ; rappel fermé par défaut et absent des reprises de mémoire ; retour en page complète sans reste ; e2 à l'ordinateur très clair, capture et réponses côte à côte ; manifeste 1 312 entrées, 0 écart, 3 modifiées ; les trois séances complètes hors connexion (70, 73, 78), page rouverte serveur coupé.
+
+**Non testé par moi** : téléphone réel, TNI, lecteur d'écran, écoute des voix, impression.
+
+Après reprise, recalculer le manifeste et écrire `[DESIGN-RENTREE · LOT B RÉSEAU V2 PRÊT]`. Joindre le tableau de l'écart question / première réponse, écran par écran, à 390 et 1 280 px.
