@@ -27,6 +27,7 @@ séquence** : la page, les pages de son dossier qu'elle relie (lexique, QCM, syn
 |---|---|
 | `sw.js` (racine du site) | le service worker : réseau d'abord pour les pages (copie au bout de 8 s), copie d'abord pour les fichiers (mise à jour en arrière-plan), sons lus par morceaux (`Range`) découpés dans la copie ; le cache `cycle4-pages` ne change jamais de nom |
 | `hors-ligne.html` (racine) | la page de secours — écrite par `page_secours.py`, sans aucun chemin relatif (elle vit à n'importe quelle adresse) |
+| `controle_manifeste.py` (ici) | compare `seances.json` au dépôt (empreinte, taille) ; `--ecrire` le recalcule ; banc `tests_controle_manifeste.py` |
 | `manifeste.webmanifest` (racine) | le site s'installe comme une application (icônes : `_ressources-communes/hors-ligne/`) ; posé par `make_index.py` sur l'accueil |
 | `reseau.css`, `reseau.js` | le bloc posé dans chaque page (bandeau, marque des activités en ligne, bouton « garder ») |
 | `poser.py` | pose ou met à jour le bloc ; `--verifier --tout` le contrôle ; écrit `_ressources-communes/hors-ligne/fichiers.json` |

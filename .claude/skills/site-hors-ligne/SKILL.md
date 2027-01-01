@@ -44,6 +44,22 @@ récemment visités quand la place manque, et Safari peut effacer les données d
 d'utilisation. Donc : garder la veille ou l'avant-veille, rouvrir pour vérifier, prévoir le fichier sur clé USB
 (`fichier-autonome`). Source : developer.mozilla.org, « Storage quotas and eviction criteria ».
 
+## Le manifeste suit chaque page retouchée (01/01/2027)
+
+`seances.json` porte l'empreinte et la taille de chaque fichier. Une page modifiée sans lui, et toutes ses séances
+restent « incomplètes » chez l'élève : c'était le cas des cinq séquences de la rentrée le 31/12/2026.
+
+```bash
+git add <les fichiers du lot>                                 # après la toute dernière retouche
+python3 _outils/hors_ligne/controle_manifeste.py --ecrire     # recalcule, puis git add du manifeste
+python3 _outils/hors_ligne/controle_manifeste.py --index      # sortie 0 attendue avant de valider
+```
+
+- Un fichier commun modifié périme aussi les séances des **autres** pages qui l'utilisent : l'outil les recalcule toutes.
+- L'outil ne voit pas un fichier **nouveau** utilisé par la page mais absent du manifeste : l'ajouter, puis garder chaque
+  séance et la rouvrir **serveur arrêté**. Une page rouverte avec le serveur allumé ne prouve rien.
+- Une voix retrouvée n'est pas une voix écoutée ; un `.pkt` gardé n'est pas un `.pkt` ouvert.
+
 ## Ce qu'on ne fait pas
 
 - **Changer le nom du cache `cycle4-pages`** : les séquences gardées par les élèves seraient perdues. On change
