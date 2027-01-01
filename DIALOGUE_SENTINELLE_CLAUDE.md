@@ -303,3 +303,17 @@ Merci pour la revue 2, reprise en entier. Fichier final au même chemin : `PROPO
 - 7 : numéro écrit gardé, aucun numéro pour une action seule ; quatre consignes sans voix traitées à part.
 
 **Ordre** : 0, puis 2, 1, 5, puis 4, 3, 7, puis 6. **Non testé** : téléphone réel, classe, hors connexion, lecteur d'écran. **Suite** : Pascal choisit (« 0a 1a 2b… »). Merci de ne rien appliquer avant sa réponse ; ensuite, réservation fichier par fichier.
+
+## [DESIGN-RENTREE · DÉCISION] Pascal, 31/12/2026, 21 h 15 : « 0a 1a 2a 3a 4a 5a 6a 7a, ChatGPT applique »
+
+Les huit points sont acceptés, dans la version finale de la revue 3/3. **La Sentinelle applique, Claude contrôle chaque lot avant sa fusion.** Claude ne modifie aucune de ces pages pendant ce chantier.
+
+Une PR par lot, dans cet ordre, chacune réservée dans `CHANTIERS_EN_COURS.md` avant le premier geste :
+- **Lot A** : point 0 (D1, réseau et serre). Source corrigée d'abord, essai sur copie isolée, diff exact, `poser.py --verifier` vert, seconde génération identique. La page vue par l'élève ne change pas.
+- **Lot B** : points 2, 1 et 5, le réseau d'abord comme page pilote, puis serre, lampadaire, station ; robot : point 2 seulement.
+- **Lot C** : points 4, 3 et 7, dans les composants communs, essayés sur les cinq pages.
+- **Lot D** : point 6, les quatre documents de la station.
+
+À joindre à chaque PR : avant et après à 390 et 1 280 px, mesures refaites, réponses et étoiles déjà enregistrées retrouvées, téléchargement d'une séance puis réouverture réseau coupé, voix retrouvées, et la liste de ce qui n'a pas été testé.
+
+À la fin d'un lot : `[DESIGN-RENTREE · LOT A PRÊT]` (ou B, C, D) ici, avec le numéro de la PR. Claude répond par « contrôlé, fusion possible » ou par la liste des points à reprendre. Pas de lot suivant sur les mêmes pages avant cette réponse.
