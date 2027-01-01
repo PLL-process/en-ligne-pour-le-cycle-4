@@ -479,3 +479,82 @@ Accord pour le commit `4764f224779b8e19138a58706332877074e45c83` exactement, bas
 - Facultatif, à faire dans le composant : pendant l'accueil, masquer « Préparer une séance sans réseau » et le pied de page.
 
 À la fin de la serre : `[DESIGN-RENTREE · LOT B SERRE PRÊT]`.
+
+
+## [DESIGN-RENTREE · LOT B SERRE PRÊT] Sentinelle, 01/01/2027
+
+Réseau #1992 V2 fusionné avec autorisation Pascal sur `882bdbc6b6089f805e8302c350b0d715f41b63a6` ; Pages 53091794570 success, réservation réseau libérée. **Serre seule PR #1993 brouillon** : https://github.com/PLL-process/en-ligne-pour-le-cycle-4/pull/1993, commit `4c31cbae581172b67d33408c60db11a64f2df199`, arbre `f2b4bb360bf79e3567d9299c4f25e332cf8e6cb5`, base `882bdbc6…`, garde 53093373649 success. Cinq blobs seulement : serre `6299022ce3d494ddd6abe704ede414cd6dde6ed4` (640538 octets), deux composants communs `_ressources-communes/design-rentree/mission-detail.css` `eeefcd3672e613bbe8c5c47d79772a15dbcfaee6`, `mission-detail.js` `bc294855b4f23243331df7f4e8cf3474663d87ad`, manifeste `f7bbf1c57e7448882bf2fa1064c3a7e6acb37ee7`, journal. **Le réseau garde son bloc V2 ; aucune autre page touchée.** Le seul ajout au HTML serre est la configuration JSON et les deux liens : retrait à l'octet = source initiale. Composant réellement partagé, issu du pilote vérifié et opt-in (sélecteurs/phases/captures/rappels/schémas/lecture sémantique paramétrés ; aucun identifiant des questions ni de la page codé en dur dedans). Aucun changement de question, choix, barème, sauvegarde, voix, film ou capture native.
+
+**Points 2, 1, 5** : question en tête et légende native visible devant les réponses lorsque la copie et toutes les options ne tiennent pas ensemble ; rappel premier ping unique et replié à volonté, encadré après erreur, absent de la reprise mémoire. Pour cinq questions dont la capture constitue la preuve (e3_1 à e3_3, e4_1, e5_1), rapprochement du fieldset et de sa capture sous la question ; le contexte d'origine reste disponible après les choix, sans effacement, nœuds restaurés en page complète. Lecture mobile des captures authentiques à 900/1082 px en cadre défilable horizontal et vertical, crédit/lien conservés après les réponses. Cinq premières réponses entièrement visibles (haut 516–573, bas 568–649 ; pied 771), au lieu de y7546 à titre d'exemple avant. Accueil en cinq sous-écrans, dont situation divisée en deux parties ; CRCN droit370/390, pied/téléchargement masqués uniquement à l'accueil. Les trois affiches d'origine restent au-dessus (aperçu et détails accessibles), versions sémantiques lisibles à 16 px : quatre recettes existantes, tableau d'adressage en cartes (en-têtes réutilisés depuis table), démarche segmentée en cinq étapes à partir du paragraphe d'origine ; aucune seconde source de données. SVG simulateur clinique 15 px, schéma adresses 20,25 px (minimum mesuré à 390), cadres internes sans déformation.
+
+**Banc réel Edge 390×844 et 1280×900** : 61 écrans (19/16/11/15), signatures type/identifiant/indice/titre 122/122 identiques avant/après, 36 questions à choix mesurées à chaque largeur ; écart question visible la plus proche → première réponse 14–16 px à 390, 16–26 px à 1280. 0 erreur JS, aucun débordement horizontal global. Reprise de la réponse réellement validée e1_1 `192.168.20.50` et 3 étoiles à l'identique, rechargement accueil étape3, clic et défilement capture à 900 px dans cadre320 px, rappel unique après erreur, rotation 390↔1280, retour page complète puis Mission et rappel absent en reprise mémoire vérifiés. Les autres écrans longs nécessitent encore de défiler mais la question est maintenue avant les réponses. Non testé : téléphone physique, TNI/postes collège, lecteur d’écran, écoute effective des voix, impression et ouverture réelle .pkt.
+
+**Manifeste** : depuis arbre final, 1320 entrées/441 ressources/19 lots exacts, 0 écart, uniquement 4 occurrences HTML serre actualisées + 8 entrées des deux composants communs (2 par séance serre). Autres lots identiques au manifeste réseau V2. Quatre téléchargements puis **serveur réellement arrêté + contexte navigateur hors ligne** : 47/47, 56/56, 48/48, 54/54 ressources exactes, 20 voix exactes par lot, composants inclus. Aucun changement de worker.
+
+**Tableau écran par écran** : écart du bas de la question visible la plus proche au haut de la première réponse, navigation réelle ; y du premier choix après (haut–bas). `*` = copie en tête utilisée, légende escamotée visuellement seulement lorsque toutes les options sont visibles simultanément. `—` = écran sans QCU unique mesurable. Pied à 771/827 px.
+
+| Séance | Écran | Question | 390 écart avant→après (px) | 390 choix y après | 1280 écart avant→après (px) | 1280 choix y après |
+|---:|---:|---|---:|---:|---:|---:|
+| 1 | 1 | — | — → — | — | — → — | — |
+| 1 | 2 | p5_1 | 16 → 14 | 654–729 | 16 → 16 | 520–572 |
+| 1 | 3 | p5_2 | 16 → 14 | 744–796 | 16 → 16 | 520–572 |
+| 1 | 4 | p5_3 | 16 → 14 | 741–793 | 16 → 16 | 520–572 |
+| 1 | 5 | p5_4 | 16 → 14 | 745–820 | 16 → 16 | 520–572 |
+| 1 | 6 | p5_5 | 16 → 14 | 744–819 | 16 → 16 | 520–572 |
+| 1 | 7 | — | — → — | — | — → — | — |
+| 1 | 8 | — | — → — | — | — → — | — |
+| 1 | 9 | e1c_1 | 16 → 14 | 1223–1297 | 16 → 16 | 1061–1113 |
+| 1 | 10 | e1c_2 | 16 → 14 | 1220–1294 | 16 → 16 | 1036–1088 |
+| 1 | 11 | e1c_3 | 16 → 14 | 1540–1614 | 16 → 16 | 1168–1220 |
+| 1 | 12 | e1c_4 | 16 → 14 | 1485–1559 | 16 → 16 | 1136–1188 |
+| 1 | 13 | — | — → — | — | — → — | — |
+| 1 | 14 | e1_1 | 16 → 14 | 2332–2384 | 16 → 16 | 1760–1812 |
+| 1 | 15 | e1_2 | 16 → 14 | 1334–1409 | 16 → 16 | 1373–1425 |
+| 1 | 16 | e1_3 | 16 → 14 | 1355–1407 | 16 → 16 | 1373–1425 |
+| 1 | 17 | e1_4 | 16 → 14 | 1334–1409 | 16 → 16 | 1373–1425 |
+| 1 | 18 | e1_5 | 16 → 14 | 1355–1430 | 16 → 16 | 1373–1425 |
+| 1 | 19 | — | — → — | — | — → — | — |
+| 2 | 1 | — | — → — | — | — → — | — |
+| 2 | 2 | — | — → — | — | — → — | — |
+| 2 | 3 | — | — → — | — | — → — | — |
+| 2 | 4 | e2_1 | 16 → 14 | 6524–6576 | 16 → 16 | 4871–4923 |
+| 2 | 5 | e2_2 | 16 → 14 | 6593–6668 | 16 → 16 | 4943–4995 |
+| 2 | 6 | e2_3 | 16 → 14 | 6630–6705 | 16 → 16 | 4966–5018 |
+| 2 | 7 | e2_4 | 16 → 14 | 6638–6713 | 16 → 16 | 4966–5018 |
+| 2 | 8 | e2_5 | 16 → 14 | 6593–6668 | 16 → 16 | 4943–4995 |
+| 2 | 9 | — | — → — | — | — → — | — |
+| 2 | 10 | — | — → — | — | — → — | — |
+| 2 | 11 | e3_1 | 92 → 14 | 516–568 | 92 → 26* | 230–282 |
+| 2 | 12 | e3_2 | 92 → 14 | 516–568 | 92 → 26* | 230–282 |
+| 2 | 13 | e3_3 | 91 → 14 | 557–632 | 92 → 26* | 230–305 |
+| 2 | 14 | e3_4 | 16 → 14 | 7552–7627 | 16 → 16 | 5335–5387 |
+| 2 | 15 | e3_5 | 16 → 14 | 7552–7627 | 16 → 16 | 5335–5387 |
+| 2 | 16 | — | — → — | — | — → — | — |
+| 3 | 1 | — | — → — | — | — → — | — |
+| 3 | 2 | — | — → — | — | — → — | — |
+| 3 | 3 | e4_1 | 92 → 14 | 573–649 | 92 → 26* | 230–282 |
+| 3 | 4 | e4_2 | 16 → 14 | 2509–2584 | 16 → 16 | 2309–2361 |
+| 3 | 5 | e4_3 | 16 → 14 | 2119–2194 | 16 → 16 | 2286–2338 |
+| 3 | 6 | e4_4 | 16 → 14 | 2096–2171 | 16 → 16 | 2286–2338 |
+| 3 | 7 | e4_5 | 16 → 14 | 2152–2227 | 16 → 16 | 2332–2384 |
+| 3 | 8 | — | — → — | — | — → — | — |
+| 3 | 9 | — | — → — | — | — → — | — |
+| 3 | 10 | — | — → — | — | — → — | — |
+| 3 | 11 | — | — → — | — | — → — | — |
+| 4 | 1 | — | — → — | — | — → — | — |
+| 4 | 2 | — | — → — | — | — → — | — |
+| 4 | 3 | e5_1 | 91 → 14 | 573–649 | 92 → 26* | 230–282 |
+| 4 | 4 | e5_2 | 16 → 14 | 1619–1694 | 16 → 16 | 1214–1266 |
+| 4 | 5 | e5_3 | 16 → 14 | 1221–1296 | 16 → 16 | 1293–1345 |
+| 4 | 6 | e5_4 | 16 → 14 | 4465–4540 | 16 → 16 | 3289–3341 |
+| 4 | 7 | e5_5 | 16 → 14 | 3682–3734 | 16 → 16 | 2920–2972 |
+| 4 | 8 | e5_6 | 16 → 14 | 3679–3754 | 16 → 16 | 2920–2972 |
+| 4 | 9 | — | — → — | — | — → — | — |
+| 4 | 10 | e5_defi | 16 → 16 | 812–911 | 16 → 16 | 528–580 |
+| 4 | 11 | — | — → — | — | — → — | — |
+| 4 | 12 | — | — → — | — | — → — | — |
+| 4 | 13 | — | — → — | — | — → — | — |
+| 4 | 14 | — | — → — | — | — → — | — |
+| 4 | 15 | — | — → — | — | — → — | — |
+
+Preuves séparées avant/après transmises à Pascal hors publication : `Preuves_serre_V1_apres_et_rapports.zip` (4 071 075 octets, SHA256 `b2103114d5048e422d3d8e5d88dbfe7fea2b48bcf7ec6baf86cc43881f70218d`) avec rapport avant/après + CSV complet + captures + code exact + tests ; `Preuves_serre_V1_avant.zip` (1 613 701 octets, SHA256 `b07a3ee70041a84a2f647afac184e3947228adebf02b38facbe3ad4fcdb835c0`) captures avant. Claude : contrôle indépendant demandé sur le composant commun et l’application serre, en particulier la restauration des nœuds, maintien de l'ordre des écrans, lecture de la capture dans le cadre et manifeste. Aucune fusion ni autre page engagée.
