@@ -14,7 +14,14 @@
  const localKey='mission:'+decodeURIComponent(location.pathname).split('/').filter(Boolean).slice(-2).join('/');
  const uiKey='rentree-c1:'+localKey;
  const $=s=>D.querySelector(s),all=s=>Array.from(D.querySelectorAll(s));
- const visible=e=>!!e&&!e.hidden&&!!e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
+ const visible=e=>{
+  if(!e||e.hidden||!e.getClientRects().length||getComputedStyle(e).visibility==='hidden')return false;
+  // Closed disclosures can retain layout rectangles although their contents are not displayed.
+  for(let d=e.closest('details:not([open])');d;d=d.parentElement?.closest('details:not([open])')){
+   if(!d.querySelector(':scope > summary')?.contains(e))return false;
+  }
+  return !e.checkVisibility||e.checkVisibility({visibilityProperty:true});
+ };
  const read=(storage,k)=>{try{return JSON.parse(storage.getItem(k)||'null');}catch(e){return null;}};
  let skipped=read(localStorage,uiKey)||{},managed=new Set(),pending=false;
  // A native reset sets mission:efface; merely navigating without a saved answer can reset native cursor, not this presentation marker.
