@@ -130,6 +130,19 @@ Nés de l'audit en 12 axes du TP `4e_C6.2` (PR #841) :
   identique à 0 / 20 et à 20 / 20. Test de banc : le vrai code est reconnu, une note retouchée est refusée.
 - **La date du bilan est celle du poste** (n°365, `controle_date_locale.py`).
 
+## 3 ter. Le message reste sous les réponses (01/01/2027)
+
+Un retour juste mais affiché loin des choix ne sert pas : sur la serre, remonter la question sans son message l'avait
+laissé jusqu'à 7 454 px plus bas.
+
+- **Écart dernière réponse / message**, après un vrai clic sur « Vérifier », à 390 × 844 et 1 280 × 900 : jamais plus
+  grand qu'avant la retouche, 12 à 40 px visés quand la question a été rapprochée de son document.
+- Jouer une **erreur** puis la **bonne réponse**, sur chaque question déplacée et sur le **dernier** écran de l'activité :
+  le moteur y ouvre la correction complète et peut faire défiler loin du message.
+- Un seul message visible. C'est le nœud natif (`aria-live`) qui se déplace, jamais une copie ; il reprend sa place au
+  changement d'écran et en page complète.
+- Recharger : même écran, même réponse, mêmes étoiles.
+
 ## 4. Généraliser et dire
 
 - Mesurer tout le site (`controle_validations.py`, sans chemin) et écrire le compte dans le journal, même si on ne

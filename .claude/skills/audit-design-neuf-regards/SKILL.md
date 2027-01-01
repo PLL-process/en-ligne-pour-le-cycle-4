@@ -126,6 +126,18 @@ raconte ; on coupe ce qui ne sert pas la chose.
 - Qu'est-ce qu'on retire sans que l'élève perde quoi que ce soit ?
 Pas d'outil : la capture à 390 px, jouée, et une phrase par page.
 
+## Ce que « zéro débordement » ne voit pas (01/01/2027)
+
+La page peut tenir à 390 px et cacher du texte **dans** une carte : étiquette coupée, troisième colonne invisible.
+Comparer le bord droit des contenus à celui de leur cadre, pas seulement à celui de la page.
+
+- **Étiquettes** (compétences, CRCN) : elles passent à la ligne, texte entier.
+- **Tableau à lire** au téléphone : des cartes tirées du même tableau (`lb-plan-table`, attributs `data-lb-label`), aucune
+  donnée recopiée ; le vrai tableau reste à l'ordinateur. Pas pour un tableau à remplir.
+- **Accueil découpé** : une idée par écran. Lire la fin d'un écran et le début du suivant : « M. » d'un côté et
+  « Firmin » de l'autre, c'est un défaut. Une retouche du texte demande de vérifier que sa voix est retrouvée.
+- Textes : 16 px visés, 12 px au moins dans un schéma qui s'agrandit.
+
 ## Démarche d'un audit du design
 
 1. `node _outils/audit_design.mjs --json <f>` sur les pages visées (séquences et TP : sans argument) ; lire le résumé,

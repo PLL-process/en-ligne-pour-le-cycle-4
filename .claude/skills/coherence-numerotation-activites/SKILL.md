@@ -40,6 +40,20 @@ aucun identifiant répété.
 3. Une consigne écoutée change d'empreinte dès qu'un mot change : refaire sa voix dans la même PR (`voix-consignes`).
 4. Page engendrée : corriger le générateur, puis régénérer.
 
+## 3 bis. Le titre dit ce que l'élève trouve (01/01/2027)
+
+Un titre d'écran se juge sur l'écran **affiché**, pas sur l'activité dont il vient ni sur la demande d'un relecteur.
+
+| Ce qui est à l'écran | Titre |
+|---|---|
+| une question et sa réponse | la question ou la tâche |
+| un document, sans question | « Document à lire : … » |
+| une phrase et le bouton « Vérifier » | « Valider l'activité : … » |
+| un simulateur | l'action à faire |
+
+Le 01/01/2027, « Document à lire » avait été demandé pour un écran sans aucun document. Après une retouche, comparer les
+titres de **tous** les écrans avant et après : seuls changent ceux qu'on a décidé de changer.
+
 ## 4. Vérifier
 
 Ouvrir la page en mode mission et en page complète, à 390 et 1 280 px : aller au bout, revenir en arrière, recharger,

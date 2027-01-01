@@ -50,3 +50,20 @@ la question. Ce sont des étudiants, pas des collégiens : à regarder en classe
 - Deux réglages opposés donnent deux résultats différents ; un cas limite est juste.
 - 390 px sans défilement horizontal, clavier compris ; réseau coupé (`site-hors-ligne`).
 - Le fichier de départ s'ouvre dans le vrai logiciel. Sinon, le rapport dit « non ouvert dans le logiciel ».
+
+## La question se voit au moment de répondre (01/01/2027)
+
+Une question placée en haut d'une longue activité n'est pas « au point de réponse ». Le 01/01/2027, une copie de la
+question posée en tête et sa légende masquée laissaient l'élève devant quatre réponses sans question, sur 20 écrans.
+
+- **Écart question / première réponse**, mesuré dans le navigateur à 390 × 844 et 1 280 × 900, écran par écran : 8 à 40 px
+  visés. Au-delà de la hauteur visible entre les deux barres, c'est bloquant. La légende native ne se masque que si la
+  question du haut et toutes les réponses tiennent ensemble à l'écran.
+- **Première vue utile.** L'image entière d'abord, avec « Agrandir pour lire ». Trop haute pour se lire : ouvrir le cadre
+  sur la partie que la question demande d'observer. Un cadre ouvert sur un autre appareil pousse vers la mauvaise
+  réponse ; ouvert sur une zone vide, il ne sert à rien. Ne rien surligner : ce serait un indice.
+- Ce qui n'aide pas à répondre (crédit, provenance, lien) passe sous les réponses, jamais hors de l'écran de la question.
+- Une donnée nécessaire ne se replie pas. Un seul accès au rappel, mis en évidence après une erreur ; aucun en reprise de
+  mémoire.
+- Refaire la mesure après avoir masqué et rouvert la ressource, et tourné l'écran. Le retour après « Vérifier » se
+  mesure aussi : `validations-qui-disent-vrai` § 3 ter.
