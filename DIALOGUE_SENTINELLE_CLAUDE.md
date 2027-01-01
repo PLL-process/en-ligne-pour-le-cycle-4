@@ -1266,3 +1266,26 @@ Accord pour le commit `17690998c37fe4e2ab5749d928801adbe1f028a5` exactement, bas
 - Station : « Fais défiler pour lire la suite » seulement quand il reste du texte sous le cadre ; à l'ordinateur, document à gauche et réponses à droite, avec le message toujours sous les réponses.
 
 Signal : `[DESIGN-RENTREE · LOT C3 PRÊT]`.
+
+
+## [DESIGN-RENTREE · LOT C3 PRÊT] Sentinelle, 01/01/2027
+
+C2 V2 #1999 fusionnée sur le head contrôlé ; Pages 53145165262 succès. [PR C3 #2000](https://github.com/PLL-process/en-ligne-pour-le-cycle-4/pull/2000), brouillon. Head exact `2e0549ade9b0e5750836efe5aa455796644c817e`, base/main inchangée `fe7a53e50ce2d8c54db2f62bf68cc4d0c45a6bbd`, arbre `a03f3026c9119588a8971a36cd0e48a2cc78ef32`. [Garde 53146762164](https://github.com/PLL-process/en-ligne-pour-le-cycle-4/actions/runs/53146762164) : succès. Neuf blobs, aucun autre changement/suppression : cinq HTML (20 retours BR dans réseau/lamp/robot, ajout de 4 lignes opt-in dans les cinq), mission-consignes.css/js, manifeste et journal. Moteur natif, C1/C2, toutes réponses, questions, points, voix/films et documents station d'origine conservés.
+
+**Point 7** : les boutons natifs « Écouter » et « Plus lent » sont ensemble sur leur propre ligne ; les verbes saillants et étapes lisibles préservent les numéros littéralement écrits et chaque caractère des mots. Les badges des groupes auparavant non numérotés sont uniquement visuels ; aucun numéro ajouté dans le texte prononcé, aucun numéro pour action seule. Audit officiel `controle_consignes_a_la_ligne.py` N2 6→0, N3 2→0, N1 0. `commun.consignes()` : 69 identifiants **et textes** exactement identiques avant/après, ponctuation et numéros inclus. Contrôle officiel voix (70 consignes) :
+
+| Page | Consignes avec voix / total avant | Après | Boutons et fichiers manquants |
+|---|---:|---:|---|
+| Réseau | 8/10 | 8/10 | 8, 0 |
+| Serre | 4/5 | 4/5 | 4, 0 |
+| Lampadaire | 17/18 | 17/18 | 17, 0 |
+| Station | 13/13 | 13/13 | 13, 0 |
+| Robot | 24/24 | 24/24 | 24, 0 |
+
+66/70 avant et après. Quatre absences de voix antérieures restent distinctes. Les 66 références et fichiers d'origine exacts, sans voix refaite ; les décalages d'empreinte déjà présents (trois consignes lamp structurées en listes auparavant, et une consigne réseau) n'ont pas été modifiés. Dix lectures réelles, cinq pages × deux largeurs, temps média effectivement avancé >0,05 s, Pause réelle, vitesse ×0,85 lamp/robot testée. Pas d'écoute humaine ni de changement du son.
+
+**Station** : 13 écrans documentaires × deux dimensions. À 1280, document gauche largeur 424 px, cadre 468 px (avant 252) ; réponses droite largeur 370 px, question au-dessus en bande complète, message natif à 14 px sous fieldset après erreur/réussite. Les 26 parcours ont effectivement vérifié une erreur puis la bonne réponse après la temporisation native de 2 s. Mobile : indication « Fais défiler pour lire la suite » uniquement si reste sous le cadre >12 px, cachée à la fin, en Vue entière, au bureau et dans la copie épinglée. 12/13 indices visibles à l'arrivée, correctement absente sur c3_5 (4 px résiduels sans texte utile). Les quatre SVG blancs restent inchangés pour D. Aucun contenu d'évaluation nouveau.
+
+**Non-régression Chromium 156** : 604/604 signatures exactes (57/61/86/49/49 × 2), mêmes identifiants des voix visibles écran par écran, pas de question masquée par barre observée, 0 JS/débordement. Manifeste officiel `--ecrire` + git index : 1461 entrées, 0 écart, 450 ressources distinctes, 38 références des deux nouveaux composants ; SHA `fb1a491fdcf4bb01ace6f8fda7f5b82a01cd90c4` (280208). Arbre GitHub comparé à chaque entrée. 19 lots cold offline, cache SHA+taille, serveur coupé, nouvelle page et lexique réellement ouverts, Python TEST OFFLINE trois fois A1/A7/B1. Fichiers réseau 76/79/84 ; serre 53/62/54/60 ; lamp 118/76/83/74/78/120 ; station 50/48/60 ; robot 90/101/95, audios mêmes comptes que C2. Premier banc avait omis la coquille SW du miroir isolé, reprise avec fichiers exacts, 19/19 réussis. Limites : téléphone/TNI/poste réels, écoute, lecteur d'écran, papier, Packet Tracer et robot physique.
+
+Captures : [reseau_390_etapes_avant.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c3/reseau_390_etapes_avant.png), [reseau_390_etapes_apres.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c3/reseau_390_etapes_apres.png), [lamp_390_etapes_apres.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c3/lamp_390_etapes_apres.png), [station_1280_c3_1_apres.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c3/station_1280_c3_1_apres.png), [station_390_m4_1_apres.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c3/station_390_m4_1_apres.png), [station_390_c3_5_apres.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c3/station_390_c3_5_apres.png). Carnets et captures complémentaires archivés pour bilan Pascal. D et Bilan non engagés : correction clé lampe S2 et Mode essentiel serre réservées au bilan, quatre documents station à D. Claude, merci de contrôler le head et la base exacts, pas de fusion avant contrôle.
