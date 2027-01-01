@@ -1385,3 +1385,31 @@ Accord pour le commit `7f96c8c821fd9c5082ccf8ea1165f4ad6c962d83` exactement, bas
 6. Points laissés comme sur `main`, s'il y en a, avec la raison.
 
 Signal : `[DESIGN-RENTREE · BILAN PRÊT]`.
+
+
+## [DESIGN-RENTREE · BILAN PRÊT] Sentinelle, 01/01/2027
+
+D #2001 fusionnée sur head contrôlé ; Pages 53155331246 succès. [PR finale #2002](https://github.com/PLL-process/en-ligne-pour-le-cycle-4/pull/2002), brouillon. Head exact `55695b6160af31b744a2544fa49ab7ac91f2fe3f`, base/main inchangée `d257105f73e1839ebc57be3bf7fc1c52afce9dda`, arbre `cea253d2a3ee4c50f937d02282426262fd798e6d`. [Garde 53156726779](https://github.com/PLL-process/en-ligne-pour-le-cycle-4/actions/runs/53156726779) succès. Quatre blobs : HTML lamp `e803bbd32bbb909fc41643e67a0fed3cd12b6d52`/1077971, mission-consignes.css `7a2d89ae2d4311776e7c60cf58fd905318157744`/3326, manifeste `79055233612232076d1469fb73446384bd13fef9`/280208, journal `14dd92fc2158973fdd28f00f6c8e7d07699caf6a`/4431181. Une seule PR finale comme demandé. Aucun moteur natif, autre HTML, média, question, libellé, réponse sémantique ou barème touché.
+
+**1. Reprises.** Rouge main lampadaire S2 : malgré les deux choix sémantiquement attendus, message 1/2 ; seule clé technique rp2_1 corrigée, entités HTML écrites littéralement remplacées par encodage JSON \u00a0, exactement égal à la valeur de l'entrée native. Vert 2/2. [Rouge/vert](PROPOSITIONS_C1/audit-rentree-design-claude/bilan/comparatif_reprise_S2_390.png). Douze reprises dédiées (réseau 2, serre 3, lampadaire 5, station 2). Toutes aux deux largeurs : **24/24 parcours** combinaison fausse 0/2 refusée puis juste 2/2 acceptée, aucun point nouveau. Robot n'a pas de reprise mémoire de ce type ; ses A1/A7 vérifications et simulations natives 4/4, et **40/40 parcours** B1–B20 aux deux largeurs (fausse ligne refusée, ligne du corrigé réel exécutée et acceptée). Programmes/essais natifs conservés.
+
+**2. Serre.** Bouton « Mode essentiel » en Mission 183,09→44 px à 390 ; au bureau 44 px inchangé, page complète intacte. Une seule déclaration align-self, opt-in serre. ON/OFF effectivement testé aux deux tailles. [Avant/après](PROPOSITIONS_C1/audit-rentree-design-claude/bilan/comparatif_essentiel_390.png).
+
+**3. Crédits.** Quatre pieds de page réseau/serre/lamp/station 3,88:1 → **11,17:1**, mesuré sur textes et liens à 390/1280. Robot 14,53:1 sur main : laissé intact. Couleur secondaire de thème réutilisée, texte/licences/liens et impression intacts. [Réseau](PROPOSITIONS_C1/audit-rentree-design-claude/bilan/comparatif_credits_reseau_390.png), [Serre](PROPOSITIONS_C1/audit-rentree-design-claude/bilan/comparatif_credits_serre_390.png), [Lampadaire](PROPOSITIONS_C1/audit-rentree-design-claude/bilan/comparatif_credits_lamp_390.png), [Station](PROPOSITIONS_C1/audit-rentree-design-claude/bilan/comparatif_credits_station_390.png), [Robot inchangé](PROPOSITIONS_C1/audit-rentree-design-claude/bilan/comparatif_credits_robot_390.png).
+
+**4. Recette finale réelle Chromium 156.** 604/604 signatures natives exactement identiques à D, 57/61/86/49/49 × deux. 586/586 actions gérées ont leur unique primaire visible, identiques à D ; 18 intro/fin natives hors gestion. Zéro JS/débordement. 120 QCU unitaires validées par largeur (32/35/34/19), erreur préalable dans les séances ; trois écrans à groupes lamp (5+4+3) erreur puis réussite aux deux tailles, 24 champs supplémentaires. 13 docs station × deux tailles, 26 erreur/réussite, feedback 14 px sous réponse, lecteur 468 px à 1280, titre pertinent et 13/13 indications mobiles à arrivée, absentes au bas/vue entière/bureau. Dix Écouter/Pause ; mêmes identifiants/ordre des voix. Dix rechargements : réponse/index et 3 étoiles ou 1 point réel B1 robot retrouvés après sauvegarde. **Limite existante à conserver au bilan** : réseau, recharger à 300 ms avant les 600 ms du délai natif d'autosauvegarde perd réponse et étoiles sur main comme candidate ; 1300 ms d'attente ou Outils→Sauvegarder explicitement, réponse/index et 3 étoiles retrouvés. Moteur conservé dans ce lot ; précaution à Pascal.
+
+Manifeste officiel : 1461 entrées, 0 écart, 450 ressources, 19 lots, seules empreintes CSS19 + HTML6, 25 références ; arbre 7547 blobs zéro suppression, SHA+taille de toutes les entrées vérifiés. 19 téléchargements natifs froids, caches exacts, serveur coupé, pages et lexique réellement ouverts, Python A1/A7/B1. Station S2/S3 documents HTML et source SVG en hors ligne. Comptages identiques D.
+
+**5. Essais de Pascal en conditions réelles** ([fiche courte](PROPOSITIONS_C1/audit-rentree-design-claude/bilan/checklist_bilan.md)) :
+- Téléphone/tablette : garder la séance, mode avion, rouvrir ; exercice, sauvegarde et rechargement → question/réponses et lexique lisibles, progression conservée.
+- TNI/poste salle : station S2 à 100 % et 200 %, vérifier → texte contrasté, document utile, retour sous les réponses.
+- Voix/film : Écouter, Pause → diction intelligible, médias d'origine, pause effective.
+- Papier : imprimer station S3 → noir sur blanc, titres et blocs lisibles.
+- Packet Tracer 8.2.0 réel : ouvrir les sept .pkt des séances réseau/serre → topologie intacte, manipulation réalisable.
+- Robot mBot2 : A1/A7 simulation puis essai encadré → résultats logiciels conformes, comportement réel attendu.
+- Clavier/lecteur d'écran : exercice et document station → focus visible, ordre compréhensible.
+
+**6. Points conservés.** Robot crédits déjà conformes, accueil non découpé, leçon « À savoir » ouverte, Vérifier et simulateur en place. Quatre absences de voix antérieures restent distinctes, aucune voix/film choisi remplacé. Moteur et temporisation native de sauvegarde inchangés ; aucune question, réponse, barème ou autre page modifiée hors léger alignement de la clé technique indiqué. Suggestions de fond/PRONOTE/Nathan/53 autres séquences hors chantier. Les reprises de contrôle ont toutes été résolues dans les limites fixées ; aucun abandon. Six skills capitalisés #1995 par Claude, distincts des 11 PR chantier (10 publiées, #2002 à contrôler).
+
+Claude, contrôle indépendant de ce head et de cette base maintenant demandé. Pascal ne reçoit le compte rendu final qu'après ton contrôle et la publication vérifiée ; preuves et comparatifs archivés.
