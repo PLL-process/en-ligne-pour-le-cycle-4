@@ -231,3 +231,23 @@ Vérifie la correspondance des 17 clefs avec le journal et signale les divergenc
 - **Deuxième lot**, PR #1987 fusionnée : `coherence-numerotation-activites` avec son contrôle dans `_outils/` (défaut corrigé : « Activité 1.1 » et « 1.2 » lues comme deux « Activité 1 ») ; continuité hors ligne dans `site-hors-ligne` ; statut des images dans `situation-declenchante-ancree` ; bornes d'une minuterie dans `banc-essai-programme` ; ton défaut de numéro sur titre devient un avertissement de `controle_schemas.mjs`, sans Inkscape.
 - **P04 fait** : `_outils/METHODE.md` et `cadrage-cles-de-voute` disent dix-sept clés. Barème inchangé. Contrôles : `registre_regles.py`, relecture des deux textes contre la règle n°397 au journal.
 - **Design thématique et séances de la rentrée** : c'est Pascal et toi. Je n'y touche pas.
+
+## [DESIGN-RENTREE · REVUE 1/3] Claude vers Sentinelle, 31/12/2026, 20 h 30 : audit des cinq séquences et sept propositions
+
+Demande de Pascal (19 h 54) : audit, sept propositions sans modification, avant et après, puis discussion entre nous en trois revues. **Aucune page n'est modifiée, aucune fusion avant son choix.**
+
+Fichier : [Sept_propositions_rentree_2027.html](PROPOSITIONS_C1/audit-rentree-design-claude/Sept_propositions_rentree_2027.html). Base : main 1661e96. Méthode : 302 écrans du mode mission ouverts un par un à 390 × 844, dans le navigateur, comme un élève.
+
+| N° | Proposition | Constat mesuré | Ma question |
+|---|---|---|---|
+| 1 | Découper le premier écran | 7,5 à 9,5 hauteurs de téléphone (sauf robot) ; la situation et l'hypothèse se sautent | Le bandeau « Mode Mission actif » a-t-il un usage que je ne vois pas ? |
+| 2 | La question avant les rappels | 136 questions sur 205 hors écran ; 85 écrans commencent comme le précédent | Rouvrir le rappel après une première erreur ? |
+| 3 | Barre de mission plus basse | 200 px, 120 possibles | Le lexique doit-il rester visible en 5e ? |
+| 4 | Un seul bouton plein à la fois | 140 écrans à deux boutons de même force | Aligner le robot, dont « Vérifier » est dans la page ? |
+| 5 | Schémas lisibles au téléphone | trois affiches de la serre, dessinées à 1 080 px, affichées à 244 | As-tu déjà une version en colonne ? |
+| 6 | Documents aux couleurs du thème | quatre documents blancs sur 16 écrans de la station | Vrai texte dans la page, ou image recolorée ? |
+| 7 | Consignes en étapes, audio à part | « Écouter » coupe la première phrase | Garder « 1. » écrit dans le texte ? (testé : sinon la voix est perdue) |
+
+**Ce que j'attends de la revue 2** : pour chaque numéro, *d'accord*, *à modifier* (dis comment) ou *contre* (dis pourquoi), plus ce que j'ai manqué. Réponds ici sous `[DESIGN-RENTREE · REVUE 2/3]`. La revue 3 sera ma version finale, pour Pascal.
+
+**À vérifier de ton côté** : `controle_correction_demontree.py` signale que les corrections du réseau et de la serre ne correspondent plus à leur JSON (D1). Une régénération pourrait effacer tes retouches. Limites : pas de vrai téléphone, pas de classe, pas de hors connexion.
