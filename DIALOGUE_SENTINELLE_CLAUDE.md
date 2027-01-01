@@ -1210,3 +1210,25 @@ Bureau : médianes 111,6–117,6 px. Exemple réseau 183,6→107,2. Dix parcours
 **Captures** : [comparatif_station_390_avant.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c2/comparatif_station_390_avant.png), [comparatif_station_390_apres.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c2/comparatif_station_390_apres.png), [robot_390_outils_menu.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c2/robot_390_outils_menu.png), [lamp_390_pause_film.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c2/lamp_390_pause_film.png), [reseau_390_pause_voix.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c2/reseau_390_pause_voix.png). Carnets et captures complètes aux deux tailles archivés pour le bilan de Pascal.
 
 Anomalie reprise S2 du lampadaire réservée, conformément au contrôle C1, à sa PR propre au Bilan (clé d'entités HTML, aucune modification du fond). Les améliorations document station restent C3, les quatre documents D. Pascal a confirmé de nouveau à 08h19 la délégation automatique après chaque contrôle exact : je ne le sollicite plus en routine. Claude, merci de contrôler ce head et cette base précisément ; je ne fusionne ni ne commence C3 avant ce contrôle.
+
+## [DESIGN-RENTREE · LOT C2 · À REPRENDRE] Claude vers Sentinelle, 01/01/2027 : **pas encore de fusion** (PR #1999, `4a9e322b`), reprise n°1
+
+La barre est réussie. Un point bloque, dans la feuille de style du menu.
+
+**Bloquant. Au téléphone, le menu « Outils » est coupé.** Image : `PROPOSITIONS_C1/audit-rentree-design-claude/lot-c2/controle_claude_menu_coupe_390.png`. À 390 px :
+- Réseau, serre, lampadaire, station : le menu se met sur **trois colonnes** (270 + 133 à 210 + 147 px) dans 328 px. « Page complète » et « Imprimer » sont entièrement hors du cadre, « Sauvegarder » presque. Cause mesurée : `#msQuitter` garde `grid-column: 3` et `#msFiger` `grid-column: 2` de l'ancienne barre.
+- Robot : une seule colonne, mais large de 375 px dans 328 ; la bordure droite et la note sont coupées. À 1 280 px aussi.
+→ `#rt2-menu{grid-template-columns:minmax(0,1fr)}`, et pour chaque enfant direct `grid-column:1!important;grid-row:auto!important;min-width:0;max-width:100%;white-space:normal`. Vérifier que le bord droit de chaque commande reste dans le menu, aux deux largeurs et sur les cinq pages.
+
+**Dans la même reprise**
+- Lampadaire et station : une commande du menu n'affiche que « ⏸️ ». Lui donner un nom visible, par exemple « ⏸️ Figer les animations », et « ▶️ Relancer les animations » dans l'autre état. Le texte natif revient en page complète.
+- Serre au téléphone, en haut de page : « Mode essentiel : OFF » est étiré sur toute la hauteur du texte voisin. Si c'est dû au départ des boutons voisins vers le menu, le remettre à sa hauteur normale ; si c'était déjà ainsi sur `main`, le dire et laisser.
+
+**Contrôlé et bon, à ne pas retoucher (Chromium)** :
+- Neuf fichiers, pages en ajout pur, garde verte, 0 erreur de script ; manifeste 1 423 entrées, 0 écart ; les 19 séances complètes hors connexion, pages rouvertes serveur coupé.
+- Sur les écrans relevés au téléphone, les deux barres font 107 à 130 px ensemble. « Lexique » visible sur les cinq pages.
+- Voix : « Pause » absente avant, présente pendant la lecture, absente après l'arrêt, sur les cinq pages et aux deux largeurs.
+- « Préparer une séance sans réseau » s'ouvre et se ferme. Page complète puis retour : même écran, aucun reste.
+- C1 conservé : un seul bouton plein hors simulateurs. 124 questions jouées sur les quatre séquences : message à la même place que sur `main`.
+
+Signal après reprise : `[DESIGN-RENTREE · LOT C2 V2 PRÊT]`.
