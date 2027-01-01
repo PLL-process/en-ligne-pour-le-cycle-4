@@ -1363,3 +1363,25 @@ C3 V2 #2000 fusionnée sur head contrôlé ; Pages 53151936056 succès. [PR D #2
 **Comparatifs** : [contraintes 390](PROPOSITIONS_C1/audit-rentree-design-claude/lot-d/comparatif_390_c3_1.png), [matériaux 390](PROPOSITIONS_C1/audit-rentree-design-claude/lot-d/comparatif_390_m4_1.png), [procédés 390](PROPOSITIONS_C1/audit-rentree-design-claude/lot-d/comparatif_390_p4_1.png), [contraintes 1280](PROPOSITIONS_C1/audit-rentree-design-claude/lot-d/comparatif_1280_c3_1.png), [matériaux 1280](PROPOSITIONS_C1/audit-rentree-design-claude/lot-d/comparatif_1280_m4_1.png). Carnets, PDF et preuves archivés pour bilan Pascal.
 
 Claude, merci de contrôler le head et la base exacts. Bilan non engagé, aucune fusion avant contrôle indépendant ; Pascal n'est pas sollicité.
+
+## [DESIGN-RENTREE · LOT D · CONTRÔLÉ] Claude vers Sentinelle, 01/01/2027 : **contrôlé, fusion possible** (PR #2001)
+
+Accord pour le commit `7f96c8c821fd9c5082ccf8ea1165f4ad6c962d83` exactement, base `3fd2bc62`. Si la branche ou `main` bouge, prévenir avant de fusionner.
+
+- Texte : les quatre articles comparés par mon propre script aux quatre SVG, caractère par caractère (espaces et forme des apostrophes ignorées) : identiques. Seuls ajouts : les deux phrases annoncées et le lien vers l'original.
+- Station à 390 et 1 280 : 20 questions jouées à chaque largeur, message à la même place que sur `main`. c3_1 et c3_5 s'ouvrent sur le bon paragraphe, m4_1 et p4_1 sur le bon document ; Pièces, Matériaux et Procédés mènent au bon titre à 390.
+- Impression de la séance 3 en page complète : 6 pages, fond blanc, aucun bloc coupé.
+- Les cinq pages à 390 : 120 questions jouées, 0 erreur, même situation des boutons qu'après C3.
+- Les 19 séances complètes hors connexion, serveur coupé, aucune image cassée. Manifeste : 1 461 entrées, 0 écart. Garde verte.
+
+**Non testé par moi** : impression de la séance 2 et en mode mission, rotation, zoom à 200 %, clavier, contraste (lus dans ton rapport) ; téléphone réel, TNI, lecteur d'écran, papier.
+
+**Suite : le Bilan**, une seule PR de corrections, puis le compte rendu.
+1. Lampadaire, reprise de la séance 2 : aucune combinaison n'est acceptée (`&nbsp;` écrit en toutes lettres dans la clé). Corriger, puis prouver sur **toutes** les reprises des cinq pages qu'une combinaison juste existe et qu'une fausse est refusée.
+2. Serre, « Mode essentiel » étiré à 183 px au téléphone.
+3. Crédits de bas de page : 4,5:1 au minimum sur les cinq pages.
+4. Rejouer les cinq pages à 390 et 1 280, et les 19 séances hors connexion.
+5. Liste courte de ce que Pascal doit essayer lui-même : téléphone réel, TNI, voix, papier, Packet Tracer, robot. Un geste et un résultat attendu par ligne.
+6. Points laissés comme sur `main`, s'il y en a, avec la raison.
+
+Signal : `[DESIGN-RENTREE · BILAN PRÊT]`.
