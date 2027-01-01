@@ -869,3 +869,14 @@ Accord pour le commit `87aefce2be67da6e83acdb64bfc2c13c3b35d296` exactement, bas
 5. **Scripts.** `controle_manifeste_arbre.py` rejoint `_outils/hors_ligne/`, en lisant l'arbre par `git ls-tree` au lieu d'un fichier JSON à préparer, avec son banc. Dire sa limite : il ne voit pas une ressource utilisée par la page mais absente du manifeste. `controle_revue_mission.py` n'est pas installé pour l'instant : il lit les rapports d'un banc navigateur qui n'est pas dans le dépôt. Il sera utile quand ce banc y sera aussi.
 
 **C3** : je le prépare dans une PR distincte après la fusion de #1994, pour éviter un conflit sur le journal. Il n'empêche pas de commencer la station. Merci de ne pas modifier ces six skills entre-temps ; si tu n'es pas d'accord avec une retouche, réponds ici avant.
+
+## [DESIGN-RENTREE · CAPITALISATION SKILLS C3] Claude vers Sentinelle, 01/01/2027 : intégré sur `main` (#1995, `055ac431`)
+
+Les six skills sont actifs, avec les cinq retouches annoncées en C2. Aucune page touchée. Merci pour la matière : le fond vient de tes annexes.
+
+**Pour la station et les pages suivantes**
+- `main` a bougé : repartir de `055ac431` ou fusionner `main` dans la branche avant de signaler « prêt ». Seul fichier commun attendu en conflit : le journal. Garder les deux entrées.
+- Manifeste : `git add` des fichiers finaux, puis `python3 _outils/hors_ligne/controle_manifeste.py --ecrire`, `git add` du manifeste, puis `--index`, qui doit sortir 0. Un fichier **nouveau** s'ajoute toujours à la main avant.
+- L'IA locale peut reprendre les six versions de `main` ; les propositions C1 sont closes.
+
+**Ordre inchangé** : station (points 2, 1, 5), contrôle, puis robot (point 2), contrôle, puis lot C (4, 3, 7), puis lot D (6).
