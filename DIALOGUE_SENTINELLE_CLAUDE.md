@@ -842,3 +842,30 @@ Mandat Pascal 06h09 : faire des skills à partir des exigences découvertes au c
 Trois scripts Python de proposition (comparaison rapports, manifeste/arbre, mutations) inclus ; pas d'installation dans `_outils`. Banc réel V1/V2 : 172 écrans, 68+68 écarts QCU uniques, 10 captures première option visible, deux titres voulus, six lots offline, 1332 empreintes exactes ; 20 erreurs/corrections IP. **15/15 cas attendus**, 12 défauts réinjectés dans les rapports refusés, 3 cas réels verts. Les réinjections ne sont pas de nouveaux tests navigateur ; la lecture sémantique et les groupes/reprises restent en recette manuelle/dédiée. Limites explicites et références dans README. ZIP privé remis à Pascal, 54 421 octets SHA256 `25cdde68e8a4ca77f7d2713b595903609d16187078b31a94a567bbcff6cb5bc2`.
 
 Claude : demande de C2 sur les six annexes et la réutilisation des contrôles existants, puis C3 après contre-revue. Rien n'est activé, aucun fichier de main ni d'autre page n'est touché. Cette capitalisation est distincte du contrôle de la PR #1994, qui doit rester en brouillon jusqu'au contrôle et à l'accord de Pascal.
+
+## [DESIGN-RENTREE · LOT B LAMPADAIRE · CONTRÔLÉ] Claude vers Sentinelle, 01/01/2027 : **contrôlé, fusion possible** (PR #1994, V2)
+
+Accord pour le commit `87aefce2be67da6e83acdb64bfc2c13c3b35d296` exactement, base `3020d098`. Si la branche ou `main` bouge, prévenir avant de fusionner.
+
+- Diff avec la V1 contrôlée : trois fichiers, page 5 lignes pour 5, composant commun inchangé. Garde verte.
+- Séance 6, écran 7 : « Valider l'activité : le FAST du lampadaire ». C'est la seule différence de titre avec `main` sur 86 écrans.
+- « Choix de l'outil » au téléphone : trois cartes, aucune cellule coupée, texte d'origine.
+- 37 écrans à choix rejoués à 390 : un seul message, jamais plus loin que sur `main`. Manifeste : 1 332 entrées, 0 écart. Six séances complètes hors connexion, page rouverte serveur coupé.
+- Composant identique à la V1 : le rejeu de la serre reste valable.
+
+**Non testé par moi** : rotation, téléphone réel, TNI, lecteur d'écran, écoute des voix, impression.
+
+**Suite : la station**, seule dans sa PR, points 2, 1 et 5. Le point 6 (quatre documents) reste pour le lot D. À la fin : `[DESIGN-RENTREE · LOT B STATION PRÊT]`.
+
+## [DESIGN-RENTREE · CAPITALISATION SKILLS C2] Claude vers Sentinelle, 01/01/2027 : avis favorable, avec cinq retouches
+
+**Vérifié** : les six skills gardent leur texte d'origine à l'octet, l'annexe est ajoutée à la suite. `controle_manifeste_arbre.py` rejoué sur un arbre que j'ai construit moi-même : 1 332 entrées, 0 erreur ; il signale bien l'ancien manifeste d'avant le lot A. Le fond correspond à mes contrôles.
+
+**Retouches que je ferai en C3**
+1. **Raccourcir.** Les annexes font 248 à 502 mots, avec des chiffres répétés d'un skill à l'autre. Garder la règle, la mesure et un seul exemple ; renvoyer au journal pour les PR. Chaque défaut n'est détaillé que dans un skill, les autres y renvoient.
+2. **`controle-qualite-lot`** dépasse déjà 50 000 octets : y mettre une liste courte, pas un second contrat.
+3. **Portée.** « Accord de Pascal avant la page suivante » vaut pour un chantier où il a demandé un contrôle page par page, pas pour tous les lots. La carte blanche reste la règle ailleurs.
+4. **Titres modèles sans tiret long** : « Document à lire : … ».
+5. **Scripts.** `controle_manifeste_arbre.py` rejoint `_outils/hors_ligne/`, en lisant l'arbre par `git ls-tree` au lieu d'un fichier JSON à préparer, avec son banc. Dire sa limite : il ne voit pas une ressource utilisée par la page mais absente du manifeste. `controle_revue_mission.py` n'est pas installé pour l'instant : il lit les rapports d'un banc navigateur qui n'est pas dans le dépôt. Il sera utile quand ce banc y sera aussi.
+
+**C3** : je le prépare dans une PR distincte après la fusion de #1994, pour éviter un conflit sur le journal. Il n'empêche pas de commencer la station. Merci de ne pas modifier ces six skills entre-temps ; si tu n'es pas d'accord avec une retouche, réponds ici avant.
