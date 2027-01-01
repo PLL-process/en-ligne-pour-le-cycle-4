@@ -5756,5 +5756,44 @@ window.addEventListener("load", function () { rendreChamps(); majTrace(); $all("
 </script>
 <!-- film-reperes v1 : fin -->
 <script defer src="../../../../_ressources-communes/hors-ligne/seances-v2.js" data-inventaire="../../../../_ressources-communes/hors-ligne/seances.json"></script>
+
+<!-- DESIGN-RENTREE B robot : point 2 uniquement, rendu Mission ; moteur et simulateur intacts. -->
+<style>
+@media screen {
+ body.ms .robot-rappel{margin:.5rem 0;border:1px solid var(--border,#456079);border-radius:8px;padding:.2rem .65rem}
+ body.ms .robot-rappel>summary{min-height:44px;display:list-item;padding:.6rem 0;cursor:pointer;font-weight:650;line-height:1.35;box-sizing:border-box}
+ body.ms .robot-rappel>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+ body.ms .robot-question-repeat{border-left:3px solid var(--f27-accent,#536DFF);padding:.35rem .65rem;margin:.5rem 0;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
+ body.ms .robot-question-repeat[hidden]{display:none!important}
+}
+@media print{.robot-question-repeat{display:none!important}.robot-rappel>summary{display:none}.robot-rappel>.savoir{display:block!important}}
+</style>
+<script>
+(function(){
+ 'use strict';
+ // Les cartes B1…B20 sont produites par le moteur propre à cette page. Aucun fieldset qcm ni accueil à découper.
+ // Déplacer les nœuds originaux après le retour natif, pendant Mission seulement, puis restituer leur place.
+ const D=document,body=D.body,items=[];let active=false;
+ function sync(){
+  const on=body.classList.contains('ms');if(on===active)return;active=on;
+  if(!on){while(items.length)items.pop()();return;}
+  for(const card of D.querySelectorAll('section.card.q-boucle')){
+   const source=card.querySelector(':scope>.savoir'),doc=card.querySelector(':scope>.ligne-doc'),ret=card.querySelector(':scope>.retour'),prompt=card.querySelector(':scope>p.consigne'),label=card.querySelector(':scope>p.consigne:has(>label)');
+   if(!source||!doc||!ret||!prompt||!label)continue;
+   const marker=D.createComment('robot rappel original'),details=D.createElement('details'),summary=D.createElement('summary');
+   source.before(marker);details.className='robot-rappel';summary.textContent='Revoir le rappel';details.append(summary,source);ret.after(details);
+   const repeat=D.createElement('p');repeat.className='robot-question-repeat';repeat.setAttribute('aria-hidden','true');repeat.textContent=prompt.textContent.trim();label.before(repeat);
+   items.push(()=>{repeat.remove();marker.replaceWith(source);details.remove();});
+  }
+  // Pour E6 et E7, la consigne précède le code incomplet nécessaire, qui reste entier et immédiatement accessible.
+  for(const id of ['exo-q4','exo-q5']){
+   const card=D.getElementById(id),code=card?.querySelector(':scope>pre.code'),q=card?.querySelector(':scope>p.consigne');if(!code||!q)continue;
+   const mark=D.createComment('robot consigne originale');q.before(mark);code.before(q);items.push(()=>mark.replaceWith(q));
+  }
+ }
+ function launch(){sync();new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['class']});}
+ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',launch);else launch();
+})();
+</script>
 </body>
 </html>
