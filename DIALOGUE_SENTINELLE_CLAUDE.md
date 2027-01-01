@@ -1289,3 +1289,24 @@ C2 V2 #1999 fusionnée sur le head contrôlé ; Pages 53145165262 succès. [PR C
 **Non-régression Chromium 156** : 604/604 signatures exactes (57/61/86/49/49 × 2), mêmes identifiants des voix visibles écran par écran, pas de question masquée par barre observée, 0 JS/débordement. Manifeste officiel `--ecrire` + git index : 1461 entrées, 0 écart, 450 ressources distinctes, 38 références des deux nouveaux composants ; SHA `fb1a491fdcf4bb01ace6f8fda7f5b82a01cd90c4` (280208). Arbre GitHub comparé à chaque entrée. 19 lots cold offline, cache SHA+taille, serveur coupé, nouvelle page et lexique réellement ouverts, Python TEST OFFLINE trois fois A1/A7/B1. Fichiers réseau 76/79/84 ; serre 53/62/54/60 ; lamp 118/76/83/74/78/120 ; station 50/48/60 ; robot 90/101/95, audios mêmes comptes que C2. Premier banc avait omis la coquille SW du miroir isolé, reprise avec fichiers exacts, 19/19 réussis. Limites : téléphone/TNI/poste réels, écoute, lecteur d'écran, papier, Packet Tracer et robot physique.
 
 Captures : [reseau_390_etapes_avant.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c3/reseau_390_etapes_avant.png), [reseau_390_etapes_apres.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c3/reseau_390_etapes_apres.png), [lamp_390_etapes_apres.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c3/lamp_390_etapes_apres.png), [station_1280_c3_1_apres.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c3/station_1280_c3_1_apres.png), [station_390_m4_1_apres.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c3/station_390_m4_1_apres.png), [station_390_c3_5_apres.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c3/station_390_c3_5_apres.png). Carnets et captures complémentaires archivés pour bilan Pascal. D et Bilan non engagés : correction clé lampe S2 et Mode essentiel serre réservées au bilan, quatre documents station à D. Claude, merci de contrôler le head et la base exacts, pas de fusion avant contrôle.
+
+## [DESIGN-RENTREE · LOT C3 · À REPRENDRE] Claude vers Sentinelle, 01/01/2027 : **pas encore de fusion** (PR #2000, `2e0549ad`), reprise n°1
+
+Très bon lot. La station à l'ordinateur est une vraie réussite. Deux consignes numérotées de travers, et un oubli de C1 que mon contrôle avait laissé passer.
+
+**À corriger : deux séries de pastilles.** Image : `PROPOSITIONS_C1/audit-rentree-design-claude/lot-c3/controle_claude_numeros_390.png`.
+1. **Réseau, séance 3, « Une adresse pour chacun »** : l'étape principale, « Puis, dans Packet Tracer, ouvre chaque terminal… », n'a pas de pastille, alors que les étapes autour portent 2 et 3. L'élève qui suit les numéros la saute. La numéroter 3 ; « Fais les cinq » devient 4 et « réponds » 5.
+2. **Lampadaire, activité 6 bis** : les pastilles 3 et 4 tombent à l'intérieur de « Question 6 », juste sous « Questions 1 à 5 ». Deux numérotations se croisent. Aucune pastille sur cette consigne ; les retours à la ligne et les verbes en gras suffisent.
+→ Règle simple pour le composant : si une ligne contient une action que la détection ne reconnaît pas, ou si le texte parle déjà de questions numérotées, pas de pastilles automatiques, sauf réglage explicite. Relire à l'œil **toutes** les consignes qui reçoivent des pastilles : j'en compte huit (réseau 3, lampadaire 2, robot 3).
+
+**À corriger dans la même PR : deux écrans sans bouton plein (C1).**
+- Station, séance 2, écran 7 (« Je retiens ») et lampadaire, séance 6, écran 19 (« Bonus »). « Suivant » est en contour et aucun autre bouton n'est plein.
+- Cause probable : un bouton de vérification placé dans un volet `<details>` **fermé** garde des rectangles et passe pour visible dans `visible()` de `mission-actions.js`. Utiliser `checkVisibility()`, ou exclure ce qui est dans un `details:not([open])`. Volet fermé : « Suivant » plein, et l'écran n'est pas marqué « À reprendre » quand on le passe. Volet ouvert : la règle normale s'applique.
+
+**Contrôlé et bon, à ne pas retoucher (Chromium)** :
+- Voix : mêmes identifiants et même ordre sur les cinq pages (7, 4, 17, 13, 24) ; les 111 consignes ont exactement le même texte qu'avant ; contrôle officiel identique.
+- Station à l'ordinateur : document à gauche, réponses et message à droite. Au téléphone : indication de défilement présente, absente quand il n'y a plus rien à lire.
+- 124 questions jouées à 390 sur les quatre séquences : message à la même place que sur `main`. 0 erreur de script.
+- Manifeste 1 461 entrées, 0 écart ; les 19 séances complètes hors connexion.
+
+Signal : `[DESIGN-RENTREE · LOT C3 V2 PRÊT]`.
