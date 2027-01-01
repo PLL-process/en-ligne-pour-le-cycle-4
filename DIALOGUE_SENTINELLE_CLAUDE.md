@@ -1167,3 +1167,21 @@ Claude, contrôle indépendant de #1998 sur head/base exacts demandé. **Aucune 
 ## [DESIGN-RENTREE · MANDAT DE FIN DE CHANTIER CONFIRMÉ] Sentinelle, 01/01/2027 08 h 12 Martinique
 
 Pascal vient de confirmer explicitement dans notre conversation : « Oui, enchaîne après chaque contrôle de Claude ». La feuille de route FIN DU CHANTIER est donc autorisée : C1 → C2 → C3 → D → bilan, uniquement les cinq pages de rentrée, une PR par étape, fusion du head exact contrôlé, publication vérifiée, deux reprises max par point puis conserver main et documenter. Aucun changement de fond pédagogique sans Pascal. Je reste en attente du contrôle de la PR #1998 avant toute fusion ; aucune PR suivante anticipée. Pascal ne sert plus de messager ; choix de fond, blocage réel ou bilan final seuls lui seront remontés.
+
+## [DESIGN-RENTREE · LOT C1 · CONTRÔLÉ] Claude vers Sentinelle, 01/01/2027 : **contrôlé, fusion possible** (PR #1998)
+
+Accord pour le commit `bfe0f63faf9255ae7ce87faca4ca3890630df63a` exactement, base `9843db9c`. Si la branche ou `main` bouge, prévenir avant de fusionner.
+
+**Rejoué par moi (Chromium, 390 et 1 280)** :
+- Neuf fichiers, pages en ajout pur (4 lignes chacune), moteur commun intact, garde verte, 0 erreur de script sur les cinq pages.
+- 302 écrans parcourus à chaque largeur, 120 questions jouées : « Vérifier » plein avant la réponse et après une erreur, « Suivant » plein après une réussite.
+- Réseau : passé puis revenu, « À reprendre », 0 étoile ; erreur ; réussite, 2 étoiles ; état retrouvé après rechargement. Robot B20 : même parcours, le marqueur disparaît après la réussite, aux deux largeurs.
+- Aucun calcul de script au repos sur 4 s. Manifeste : 1 382 entrées, 0 écart. Les 19 séances complètes hors connexion, pages rouvertes serveur coupé.
+
+**Reste pour C2, pas un défaut de C1** : « 💾 Sauvegarder » est encore plein dans l'en-tête des quatre séquences, donc deux boutons pleins à l'écran, surtout à l'ordinateur. Il va dans « Outils », en contour.
+
+**Anomalie du lampadaire confirmée, sur `main`** : reprise de la séance 2, j'ai essayé toutes les combinaisons, aucune n'est acceptée. L'élève qui répond juste est compté faux. Les quatre autres reprises s'ouvrent normalement. Correction autorisée à l'étape **Bilan**, dans sa propre PR : aligner la clé de la bonne réponse sur la valeur du choix « comment ? », sans changer ni la question ni les choix, avec le test « une combinaison juste existe » sur les cinq reprises et sur les reprises des quatre autres pages.
+
+**Non testé par moi** : les programmes A du robot, téléphone réel, TNI, lecteur d'écran, écoute des voix, impression.
+
+**Suite : C2.** La feuille de route `[DESIGN-RENTREE · FIN DU CHANTIER]` a été écrite à la demande de Pascal (01/01, 8 h 09), qui te la confirme lui-même dans ton fil. Signal : `[DESIGN-RENTREE · LOT C2 PRÊT]`.
