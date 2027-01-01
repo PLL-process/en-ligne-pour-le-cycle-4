@@ -15,8 +15,10 @@ La donnée est à côté de la page : `demonstrations_<lot>.json`.
                           "resultat", "verifie" } ]
   "methodes"        : [ { "id", "logiciel", "place": {...}, "titre", "film"? : {"src","affiche","sous_titres","duree","credit"},
                           "etapes": [ {"fais", "vois", "pourquoi"?, "image"?} ], "bloque"?: [..], "credit"? } ]
-  image             : { "src", "alt", "legende"?, "vise"? et "zoom"? : [x, y, largeur, hauteur] en % de l'image entière } — le cadre jaune est posé par la
+  image             : { "src", "alt", "legende"?, "repere"?, "vise"? et "zoom"? : [x, y, largeur, hauteur] en % de l'image entière } — le cadre jaune est posé par la
                       page : la capture n'est jamais retouchée (n°389).
+                      "repere" : SVG local dérivé <nom-original>_repere_bNN.svg ; src reste la preuve ouverte en grand.
+                      Le repère porte déjà cadrage et annotations : ne pas superposer les cadres ou le zoom anciens.
 
 Les textes acceptent le HTML en ligne (<b>, <br>, <code>). Le bloc est écrit entre deux repères et se rejoue sans dérive.
 
@@ -25,6 +27,7 @@ Les textes acceptent le HTML en ligne (<b>, <br>, <code>). Le bloc est écrit en
 Sortie : 0 à jour ou écrit · 1 pas à jour (--verifier) ou donnée refusée · 2 rien pu lire.
 """
 import html, json, pathlib, re, subprocess, sys
+from xml.etree import ElementTree
 
 ICI = pathlib.Path(__file__).resolve().parent
 RACINE = ICI.parent.parent
@@ -59,8 +62,34 @@ def figure(im, dossier, ou):
     dim = haut = ""
     if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
         from PIL import Image
-        w, h = Image.open(p).size; dim = ' width="%d" height="%d"' % (w, h)
+        with Image.open(p) as original:
+            w, h = original.size
+        dim = ' width="%d" height="%d"' % (w, h)
         if h > 0.7 * w: haut = ' style="max-width:%dpx"' % round(min(420, 330 * w / h))      # une image haute ne prend pas tout l'écran
+    if "repere" in im:
+        # Le SVG affiche le repère déjà validé ; le lien reste le PNG authentique.
+        rep = im["repere"]
+        if not isinstance(rep, str):
+            raise SystemExit("✘ %s : repère non textuel" % ou)
+        chemin = pathlib.PurePosixPath(rep)
+        source = pathlib.PurePosixPath(im["src"])
+        marque = re.fullmatch(re.escape(source.stem) + r"_repere_(b[0-9]+)\.svg", chemin.name)
+        fichier = dossier / rep
+        if (chemin.is_absolute() or chemin.parent != source.parent or marque is None
+                or not fichier.is_file() or dossier.resolve() not in fichier.resolve().parents):
+            raise SystemExit("✘ %s : repère absent ou incompatible avec la preuve %s" % (ou, rep))
+        try:
+            svg = ElementTree.parse(fichier).getroot()
+            rw, rh = (int(svg.attrib[k]) for k in ("width", "height"))
+            if svg.tag != "{http://www.w3.org/2000/svg}svg" or min(rw, rh) <= 0:
+                raise ValueError("dimensions ou racine SVG invalides")
+        except (ElementTree.ParseError, OSError, KeyError, ValueError) as err:
+            raise SystemExit("✘ %s : repère SVG invalide %s (%s)" % (ou, rep, err)) from err
+        if im.get("zoom"): haut = ""  # Le cadrage est déjà inclus dans le SVG.
+        leg = "<figcaption>%s</figcaption>" % typo(im["legende"]) if im.get("legende") else ""
+        return ('<figure class="dm-fig"><a class="dm-cadre" href="%s" target="_blank" rel="noopener" title="Ouvrir l’image en grand"%s>'
+                '<img src="%s" width="%d" height="%d" loading="lazy" alt="%s" style="display:block;width:100%%;height:auto;max-width:100%%;" data-%s-repere="1"></a>%s</figure>'
+                % (im["src"], haut, rep, rw, rh, att(im["alt"]), marque.group(1), leg))
     vise, taille = "", ""
     z = im.get("zoom")                                    # [x, y, largeur, hauteur] en % : on ne montre que cette zone, le fichier reste entier
     if z:
@@ -126,13 +155,23 @@ def methode(m, dossier):
     return "\n".join(L)
 
 
+def comparer_bloc(bloc):
+    """Comme nu(), mais espace insécable HTML et espace typographique sont équivalents dans le texte.
+
+    Ne touche pas aux attributs (src, href, alt…), ni aux mots ; garde le HTML déjà publié
+    si seule cette convention typographique change.
+    """
+    morceaux = re.split(r"(<[^>]+>)", bloc)
+    return nu("".join(m if m.startswith("<") else m.replace("&nbsp;", " ") for m in morceaux))
+
+
 def placer(s, d, bloc, ou):
     deb, fin = "<!-- demonstration-394 « %s » : début (poser.py, donnée demonstrations_*.json) -->" % d["id"], "<!-- demonstration-394 « %s » : fin -->" % d["id"]
     entier = deb + "\n" + bloc + "\n" + fin
     if deb in s:
         i = s.index(deb); j = s.index(fin, i) + len(fin)
         # mêmes mots : le bloc reste, avec les sigles expliqués et les reliefs qu'il a reçus depuis (24/12/2026)
-        return s if nu(s[i:j]) == nu(entier) else s[:i] + entier + s[j:]
+        return s if comparer_bloc(s[i:j]) == comparer_bloc(entier) else s[:i] + entier + s[j:]
     if d.get("correction") is not None:
         m = re.search(r'data-check="%s"' % re.escape(str(d["correction"])), s)
         if not m: raise SystemExit("✘ %s : aucun data-check=%s" % (ou, d["correction"]))
