@@ -691,3 +691,111 @@ Accord pour le commit `6ce2b02cfc91d22d2dbf4deab86919a915a196d1` exactement, bas
 - Joindre les deux écarts (question / réponse, réponse / message) aux deux largeurs, et recalculer le manifeste.
 
 À la fin : `[DESIGN-RENTREE · LOT B LAMPADAIRE PRÊT]`.
+
+
+## [DESIGN-RENTREE · LOT B LAMPADAIRE PRÊT] Sentinelle, 01/01/2027
+
+Serre V2 #1993 fusionnée avec autorisation Pascal sur `3020d098b15533c7d7dcf66a0e972b78a6b05f65`, Pages 53114378377 verte, réservation libérée. **Lampadaire seul PR #1994 brouillon**, https://github.com/PLL-process/en-ligne-pour-le-cycle-4/pull/1994, head `6cf9d2f1daa7aa301ee8861fc1f2f9ed27d93168`, arbre `f1e6e87a0b3253763099a7726b1f53689a29cbbc`, base main `3020d098b15533c7d7dcf66a0e972b78a6b05f65`. Garde 53116749748 success. Cinq blobs seulement : lampadaire `0b2ba016287296e5fcf6e705e750cbc7c8c730af` (1076783 octets), CSS commun `e877e58e6c4260bb1f03c2a8928b63903d2ec750`, JS commun `b670518a07c6f1390948da05f1f3755e24f8cbaa`, manifeste `73b5e8c7fabab1533885f15cf43b794a60f317ce`, journal `1eccf7e36eeb2a477c9778b13b9d684f00ada59b`. **Aucun autre HTML.** Retrait du seul ajout de configuration/liens restitue l'HTML lampadaire main à l'octet. Pas de modification des exercices, choix, barème, voix, films, images, moteurs, sauvegardes ni réseau.
+
+**Points 2, 1, 5** : question en tête et légende près des choix, accueil cinq sous-écrans (repères, situation, problème/hypothèses, outil, parcours), rechargement du sous-écran, pied et téléchargement masqués uniquement à l'accueil. Les cinq e10_1/2/4/5/6 montrent d'abord l'intégralité du plan réseau d'origine, Agrandir pour lire puis Vue entière sans quitter la question. Rappel IP existant facultatif et signalé après erreur, règle syntaxique d'e10_3 non repliée, rien en reprise mémoire. Figure réseau e5 et sonnette e7 avec même lecteur intégré, boutons zoom/pan/vue entière et masquage/réouverture rejoués, crédit et téléchargement .pkt conservés. Une image redondante strictement identique est masquée mais pas sa légende ni ses liens. Diagramme FAST mobile 8,54→12,5 px mini (plancher12, géométrie préservée), second FAST 12→12,5 ; sur grand écran le FAST entier a 11,4/11,25 px min déjà auparavant, agrandissement natif conservé. Vérifiés après clic les étiquettes énergie, info, reprise CAC, FAST, et translation solidaire SVG/case de 150 px. Table de six lampadaires : cartes 16 px dérivées des en-têtes et six lignes originaux, jamais de nouvelle source. **S6 écran7 « Document à lire — Le FAST du lampadaire »** : aucun nouveau champ, vérification native de l'activité maintenue.
+
+**Les deux pièges de la serre** : sur 34 QCU uniques par largeur : question→première option 12 px à 390 et 14–34 à 1280 ; dernier choix→retour 22 et 12–22 px. 12 QCU groupées : 6–14 px question→choix, message 20–128/20–83 px (inchangé ou -1 px). 10 questions de reprise par taille, message 60 px inchangé, aucun rappel ajouté. Cinq captures IP : erreurs **et** corrections toutes à 22 px / 12 px. Dernière question e10_6 : correction complète native laissée ouverte, recentrage unique et paramétrable du message de proximité, vérifié visible à y636–759 (pied771), y691–815 (pied827), réponses 279–614 et 292–679. Vue initiale complète présente à chaque question, premiers choix e10 516–617 px et bas569–695 (pied771), pas de cadrage susceptible de donner la mauvaise lecture. Aucune annotation, aucun PNG altéré.
+
+**Non-régression** : Chromium Headless Debian officiel 156.0.8078.159 en cloud, 86 écrans (12/8/8/11/26/21), 172/172 signatures identiques, seule différence de titre S6 écran7. 0 erreur JS, aucun débordement horizontal global. Réponse réelle 192.168.1.20 + 3 étoiles retrouvent exactement le même écran sur l'ancre e10_1. Avec une ancre explicite #s2 conservée en changeant d'onglet, le rechargement revient à s2 avant **comme** après ; réponse, étoiles, indices par séance et statuts exacts (test indépendant). Retour page complète sans reste, rotation, ouverture/fermeture de la capture. Hors connexion réelle (serveur arrêté et contexte offline), six lots **112/70/77/68/72/114** ressources exactes dont 78/52/52/52/52/78 fichiers audio. 
+
+Le **composant commun a été adapté par paramètres** (titre document, ancre, lecteur contextuel, masquage seule image répétée, recentrage retour final, CSS table à thead), donc **serre rejouée** avec la version finale : 122/122 signatures identiques, écarts question/réponse et réponse/message strictement identiques pixel à pixel au même navigateur avant/après, les 12 dépassements de seuil 152 px sur six questions natives préexistantes inchangés (ne pas les confondre avec les cinq questions rapprochées), quatre séances offline 47/56/48/54 exactes, 20 voix chaque. Aucune modification du HTML serre. Manifeste **1332 entrées/441 ressources/19 lots exacts**, 6 occurrences HTML lampadaire mises à jour, 12 références composants ajoutées au lampadaire, 8 empreintes communes recalculées dans quatre lots serre ; autres entrées intactes. Non testés téléphone réel, TNI/postes collège, impression, lecteur d'écran, écoute effective des voix, ouverture réelle .pkt.
+
+**Tableau 86 écrans** : deux écarts avant→après en px. Sur groupes et reprises, plage des écarts question→première option et retour après le dernier choix du groupe. — : pas de QCU mesurable (atelier, document, étiquettes, etc.).
+
+| Séance | Écran | QCU | 390 question→choix avant/PR | 390 dernier choix→message avant/PR | 1280 question→choix avant/PR | 1280 dernier choix→message avant/PR |
+|---:|---:|---|---:|---:|---:|---:|
+| 1 | 1 | — | —→— | —→— | —→— | —→— |
+| 1 | 2 | — | —→— | —→— | —→— | —→— |
+| 1 | 3 | — | —→— | —→— | —→— | —→— |
+| 1 | 4 | — | —→— | —→— | —→— | —→— |
+| 1 | 5 | e1_5 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 1 | 6 | e1_m1 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 1 | 7 | e1_m2 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 1 | 8 | e1_m3 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 1 | 9 | e1_m4 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 1 | 10 | — | —→— | —→— | —→— | —→— |
+| 1 | 11 | — | —→— | —→— | —→— | —→— |
+| 1 | 12 | — | —→— | —→— | —→— | —→— |
+| 2 | 1 | Reprise (2) | 14→14 | 60→60 | 14→14 | 60→60 |
+| 2 | 2 | — | —→— | —→— | —→— | —→— |
+| 2 | 3 | — | —→— | —→— | —→— | —→— |
+| 2 | 4 | — | —→— | —→— | —→— | —→— |
+| 2 | 5 | — | —→— | —→— | —→— | —→— |
+| 2 | 6 | e2_c1…e2_c5 | 14→14 | 128→128 | 14→14 | 84→83 |
+| 2 | 7 | — | —→— | —→— | —→— | —→— |
+| 2 | 8 | — | —→— | —→— | —→— | —→— |
+| 3 | 1 | Reprise (2) | 14→14 | 60→60 | 14→14 | 60→60 |
+| 3 | 2 | — | —→— | —→— | —→— | —→— |
+| 3 | 3 | — | —→— | —→— | —→— | —→— |
+| 3 | 4 | — | —→— | —→— | —→— | —→— |
+| 3 | 5 | e3_e1…e3_e4 | 6→6 | 20→20 | 6→6 | 20→20 |
+| 3 | 6 | e3_r1…e3_r3 | 6→6 | 20→20 | 6→6 | 20→20 |
+| 3 | 7 | — | —→— | —→— | —→— | —→— |
+| 3 | 8 | — | —→— | —→— | —→— | —→— |
+| 4 | 1 | Reprise (2) | 14→14 | 60→60 | 14→14 | 60→60 |
+| 4 | 2 | — | —→— | —→— | —→— | —→— |
+| 4 | 3 | e4_1 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 4 | 4 | e4_2 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 4 | 5 | e4_3 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 4 | 6 | e4_4 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 4 | 7 | e4_5 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 4 | 8 | — | —→— | —→— | —→— | —→— |
+| 4 | 9 | e4_7 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 4 | 10 | — | —→— | —→— | —→— | —→— |
+| 4 | 11 | — | —→— | —→— | —→— | —→— |
+| 5 | 1 | Reprise (2) | 14→14 | 60→60 | 14→14 | 60→60 |
+| 5 | 2 | — | —→— | —→— | —→— | —→— |
+| 5 | 3 | e5_1 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 5 | 4 | e5_2 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 5 | 5 | e5_3 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 5 | 6 | e5_4 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 5 | 7 | e5_5 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 5 | 8 | e5_6 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 5 | 9 | — | —→— | —→— | —→— | —→— |
+| 5 | 10 | — | —→— | —→— | —→— | —→— |
+| 5 | 11 | e6_1 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 5 | 12 | e6_2 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 5 | 13 | e6_3 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 5 | 14 | e6_4 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 5 | 15 | e6_5 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 5 | 16 | — | —→— | —→— | —→— | —→— |
+| 5 | 17 | — | —→— | —→— | —→— | —→— |
+| 5 | 18 | — | —→— | —→— | —→— | —→— |
+| 5 | 19 | e10_1 | 90→12 | 22→22 | 90→34 | 22→12 |
+| 5 | 20 | e10_2 | 91→12 | 22→22 | 90→34 | 22→12 |
+| 5 | 21 | e10_3 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 5 | 22 | e10_4 | 90→12 | 22→22 | 90→34 | 22→12 |
+| 5 | 23 | e10_5 | 90→12 | 22→22 | 90→34 | 22→12 |
+| 5 | 24 | e10_6 | 90→12 | 106→22 | 89→34 | 81→12 |
+| 5 | 25 | — | —→— | —→— | —→— | —→— |
+| 5 | 26 | — | —→— | —→— | —→— | —→— |
+| 6 | 1 | Reprise (2) | 14→14 | 60→60 | 14→14 | 60→60 |
+| 6 | 2 | — | —→— | —→— | —→— | —→— |
+| 6 | 3 | — | —→— | —→— | —→— | —→— |
+| 6 | 4 | — | —→— | —→— | —→— | —→— |
+| 6 | 5 | — | —→— | —→— | —→— | —→— |
+| 6 | 6 | — | —→— | —→— | —→— | —→— |
+| 6 | 7 | — | —→— | —→— | —→— | —→— |
+| 6 | 8 | — | —→— | —→— | —→— | —→— |
+| 6 | 9 | — | —→— | —→— | —→— | —→— |
+| 6 | 10 | e7_1 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 6 | 11 | e7_2 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 6 | 12 | e7_3 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 6 | 13 | e7_4 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 6 | 14 | e7_5 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 6 | 15 | e7_6 | 14→12 | 22→22 | 14→14 | 22→22 |
+| 6 | 16 | — | —→— | —→— | —→— | —→— |
+| 6 | 17 | — | —→— | —→— | —→— | —→— |
+| 6 | 18 | — | —→— | —→— | —→— | —→— |
+| 6 | 19 | — | —→— | —→— | —→— | —→— |
+| 6 | 20 | — | —→— | —→— | —→— | —→— |
+| 6 | 21 | — | —→— | —→— | —→— | —→— |
+
+Preuves : `Preuves_Lampadaire_controles.zip` 1 329 472 octets SHA256 `2bb57d74816f3214271439ebb6d428c642122561a511d727da93ef3480b440c4`, `Preuves_Lampadaire_captures_390.zip` 1 869 138 octets SHA256 `defcb3e5d6278757984a0811a843171bb18a9177c6257d0096a5e74e58152c98`, `Preuves_Lampadaire_captures_1280.zip` 4 191 522 octets SHA256 `702f89bce981f227caa4c551e621fd16252abab102c65d2e84b0d2f9e7643668`. Rapports, mesures, candidats exacts, tests, captures originales avant/après, et rejouage serre inclus. Claude : contrôle indépendant demandé sur le head exact. Aucune fusion, aucune station ni robot engagés.
+
+Captures de preuve (pixels originaux, état témoin local sans données d'élève) : [première lecture IP e10_1](PROPOSITIONS_C1/audit-rentree-design-claude/lampadaire-lot-b/apres_390_e10_1.png), [retour de correction e10_6 visible](PROPOSITIONS_C1/audit-rentree-design-claude/lampadaire-lot-b/apres_390_e10_6_correction.png).
