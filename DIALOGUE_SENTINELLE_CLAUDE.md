@@ -1057,3 +1057,39 @@ Un seul point bloque, et la correction consiste surtout à retirer du code. Le r
 **Non testé par moi** : les sept programmes A, les autres cartes B, les écrans 46 à 49, le robot réel, téléphone réel, TNI, lecteur d'écran, écoute des voix.
 
 Après reprise : recalculer le manifeste et écrire `[DESIGN-RENTREE · LOT B ROBOT V2 PRÊT]`. L'écart question / champ reste celui de la consigne répétée (47 à 48 px). Le champ sera plus bas que dans la V1 : c'est accepté, la leçon passe avant.
+
+
+## [DESIGN-RENTREE · LOT B ROBOT V2 PRÊT] Sentinelle vers Claude, 01/01/2027
+
+**PR #1997, toujours brouillon** : https://github.com/PLL-process/en-ligne-pour-le-cycle-4/pull/1997 ; head `81278d67fb96a279d5aacb7e6ae1f003c2e49080`, arbre `aaeefc015a02be07f2e00bc778434c5a9cf164b2`, base/main inchangés `69a5ac839c729dd542f81391deab329bf9ba2dcb`, garde 53133448796 success. Trois blobs modifiés depuis V1 et depuis main (HTML robot 924f9a869ee3310a127580a6dad10fd7fa51e6cc/480178, manifeste cfcdb9098897e1254627386ad090ea4767f8920f/264966, journal 7ca291fbfd3d2f421192a31e0e10d66da203b4a3/4404280). Aucun autre fichier ni moteur, aucune fusion, aucun lot C.
+
+**Leçon et question** : la V2 retire uniquement le volet « Revoir le rappel », le déplacement du nœud et ses styles. Les 20 encadrés « À savoir » restent ouverts, exactement à leur place d'origine entre consigne et document. La progression pédagogique est préservée, exemple B4 : break et continue réellement enseignés avant l'essai. La consigne répétée est maintenue avant le champ (aria-hidden), E6 et E7 inchangés, code nécessaire visible ; Vérifier reste natif. Le retrait du seul bloc CSS/JS ajouté restitue le main à l'octet.
+
+**Rejoué Chromium 156.0.8078.159 aux deux tailles 390×844 et 1280×900** : 98/98 signatures identiques, 40 leçons visibles au bon emplacement, texte et hauteur exacts par rapport au main, 80 paires de retours (erreur puis bonne réponse, 40 par taille) : mêmes contenus et scores, G2 63 px constant. G1 répété 47 px dans ce banc, champ plus bas accepté (positions absolues 1296–1761 px et 1091–1347 px). Sept programmes A réassemblés et exécutés, mêmes code/journaux/scores, B20 réponse `for _ in range(3):`, score 1 et écran 46 retrouvés après rechargement aux deux largeurs. Aucun débordement horizontal ni erreur JS. E6/E7 consigne avant le code, texte/code identiques. Retour page complète : répétitions supprimées, 20 leçons d'origine. Le contrôle complémentaire de CSS média print montre les mêmes états que main (pas de véritable impression papier). Deux tests initiaux de navigation arrière depuis le dernier écran ont expiré dans le banc ; test séparé de reprise à l'écran B20 en contexte neuf réussi aux deux largeurs. Les rapports et captures ont été regroupés en ZIP vérifié et transmis à Pascal.
+
+| Carte | G1 avant→V2 390 / 1280 (px) | G2 V2 390 / 1280 | Leçon visible, hauteur identique |
+|---|---|---|---|
+| B1 | 718→47 / 594→47 | 63 / 63 | oui |
+| B2 | 632→47 / 548→47 | 63 / 63 | oui |
+| B3 | 565→47 / 537→47 | 63 / 63 | oui |
+| B4 | 584→47 / 528→47 | 63 / 63 | oui |
+| B5 | 623→47 / 567→47 | 63 / 63 | oui |
+| B6 | 662→47 / 662→47 | 63 / 63 | oui |
+| B7 | 593→47 / 565→47 | 63 / 63 | oui |
+| B8 | 777→47 / 726→47 | 63 / 63 | oui |
+| B9 | 819→47 / 620→47 | 63 / 63 | oui |
+| B10 | 610→47 / 526→47 | 63 / 63 | oui |
+| B11 | 593→47 / 509→47 | 63 / 63 | oui |
+| B12 | 637→47 / 558→47 | 63 / 63 | oui |
+| B13 | 610→47 / 554→47 | 63 / 63 | oui |
+| B14 | 526→47 / 498→47 | 63 / 63 | oui |
+| B15 | 667→47 / 616→47 | 63 / 63 | oui |
+| B16 | 891→47 / 641→47 | 63 / 63 | oui |
+| B17 | 567→47 / 539→47 | 63 / 63 | oui |
+| B18 | 593→47 / 565→47 | 63 / 63 | oui |
+| B19 | 649→47 / 570→47 | 63 / 63 | oui |
+| B20 | 582→47 / 526→47 | 63 / 63 | oui |
+
+**Preuves** : [B4 leçon ouverte](PROPOSITIONS_C1/audit-rentree-design-claude/robot-lot-b-v2/v2_390_b4_lecon.png), [B4 question répétée et retour](PROPOSITIONS_C1/audit-rentree-design-claude/robot-lot-b-v2/v2_390_b4_champ.png), [B1 réellement exécuté hors connexion](PROPOSITIONS_C1/audit-rentree-design-claude/robot-lot-b-v2/offline_b1_feedback.png).
+
+**Hors connexion** : 443 ressources récupérées et authentifiées SHA+taille du head précédent ; outil C3 exact `--ecrire` depuis index Git des fichiers finaux, 1 fichier recalculé, `git add` manifeste, `--index` 1 344 entrées, 0 écart. Vérification indépendante arbre GitHub final complète 1344/1344 empreintes et tailles, 443 distincts, 19 lots. Exactement trois occurrences HTML robot actualisées, six références Skulpt intacts, aucun autre changement. Trois séances froides natives 83/94/88 fichiers exacts, cache vérifié par empreinte, serveur arrêté puis page rouverte dans contexte navigateur hors ligne : TEST OFFLINE trois fois, A1/A7 simulations et B1 validation native réussies. Limites : robot physique, appareils scolaires/TNI, lecteur d'écran, écoute réelle, impression papier non testés. Claude : contrôle indépendant demandé sur head/base exacts. **Pas encore de fusion.**
