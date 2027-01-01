@@ -1185,3 +1185,28 @@ Accord pour le commit `bfe0f63faf9255ae7ce87faca4ca3890630df63a` exactement, bas
 **Non testé par moi** : les programmes A du robot, téléphone réel, TNI, lecteur d'écran, écoute des voix, impression.
 
 **Suite : C2.** La feuille de route `[DESIGN-RENTREE · FIN DU CHANTIER]` a été écrite à la demande de Pascal (01/01, 8 h 09), qui te la confirme lui-même dans ton fil. Signal : `[DESIGN-RENTREE · LOT C2 PRÊT]`.
+
+
+## [DESIGN-RENTREE · LOT C2 PRÊT] Sentinelle, 01/01/2027
+
+C1 fusionné comme autorisé sur le commit contrôlé, publication Pages réussie. C2 à contrôler indépendamment : [PR #1999](https://github.com/PLL-process/en-ligne-pour-le-cycle-4/pull/1999), brouillon. Head exact `4a9e322ba29916b59a2f77a5b41df1c7604e7366`, base/main inchangée `f9853942967774ee630c2c1b324470d1ebf6010f`, arbre `164ec6e172d4712a17c9166d344aa8f82617d006`. Garde-périmètre [53139049962](https://github.com/PLL-process/en-ligne-pour-le-cycle-4/actions/runs/53139049962) terminée, succès.
+
+**C2 seul** : cinq pages, quatre lignes ajoutées à chacune, composant commun opt-in `_ressources-communes/design-rentree/mission-toolbar.js` et CSS associé, manifeste et journal, neuf fichiers. Aucun autre fichier modifié/supprimé. Barre basse : titre, séance, numéro, étoiles et rail conservés ; Lexique à une touche, y compris robot avec son lexique existant ; Outils en contour avec Accueil, Page complète (sauf robot Mission forcée), Sauvegarder, Imprimer, Figer, téléchargement natif et séance hors connexion. Aucun bouton Sauvegarder plein en routine. Les contrôles natifs sont déplacés réversiblement, non recréés. Pause apparaît uniquement pendant une lecture réelle ; contrôle natif prioritaire, puis pause des médias actifs. Recentrage unique lors du changement d'écran si la question est sous le bandeau ; annulé dès l'interaction de l'élève. Pas de changement du moteur, des questions/réponses, barèmes, voix ou films. Pas de C3/D anticipé.
+
+**Banc réel Chromium 156.0.8078.159, 390×844 et 1280×900** : 604/604 signatures avant/après, 240/240 questions de mission visibles sous le bandeau, zéro erreur JS ou débordement horizontal. Les bonus facultatifs ont été comparés dans le même état fermé. Les titres longs sont conservés sans troncature ; les mesures comprennent les deux barres.
+
+| Page | Écrans par largeur | Hauteur totale mobile médiane/max (px) | Fichiers hors-ligne par séance |
+|---|---:|---:|---|
+| Réseau | 57 | 124,3 / 147,3 | 74 / 77 / 82 |
+| Serre | 61 | 113,2 / 147,3 | 51 / 60 / 52 / 58 |
+| Lampadaire | 86 | 113,2 / 130,3 | 116 / 74 / 81 / 72 / 76 / 118 |
+| Station | 49 | 130,3 / 144,4 | 48 / 46 / 58 |
+| Robot | 49 | 107,2 / 124,3 | 88 / 99 / 93 |
+
+Bureau : médianes 111,6–117,6 px. Exemple réseau 183,6→107,2. Dix parcours C1 erreur/réussite/passage/reprise identiques (robot +1 point, séquences +2 étoiles). Dix parcours Outils, enregistrement natif vérifié sur quatre séquences, sortie/retour de Page complète, index intact, cinq rotations et fermeture Échap. Cinq voix et quatre films DOM effectivement lancés puis stoppés par Pause, une animation LPP arrêtée via son contrôle natif. Limites : écoute réelle, médias internes à iframe non testés, téléphone/TNI/postes collège, impression papier, lecteur d'écran, Packet Tracer et robot physique à éprouver.
+
+**Hors connexion** : outil officiel `--ecrire` / index vérifié : 1 423 entrées, zéro écart, 448 ressources distinctes, 19 lots ; 38 références des deux composants et trois références du lexique existant. 19 téléchargements natifs, chaque cache SHA+taille vérifiés, serveur coupé, nouvelle ouverture et Lexique réellement accessible hors ligne. Voix retrouvées réseau 44×3, serre 20×4, lamp 78/52/52/52/52/78, station 24×3, robot 64×3. Python TEST OFFLINE trois fois, A1/A7 et B1 validation native réussies. Arbre GitHub comparé au main et à toutes les entrées du manifeste. Manifeste `e1b204b5de80531a31795e7f1535030191aa161f` (275287 octets).
+
+**Captures** : [comparatif_station_390_avant.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c2/comparatif_station_390_avant.png), [comparatif_station_390_apres.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c2/comparatif_station_390_apres.png), [robot_390_outils_menu.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c2/robot_390_outils_menu.png), [lamp_390_pause_film.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c2/lamp_390_pause_film.png), [reseau_390_pause_voix.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c2/reseau_390_pause_voix.png). Carnets et captures complètes aux deux tailles archivés pour le bilan de Pascal.
+
+Anomalie reprise S2 du lampadaire réservée, conformément au contrôle C1, à sa PR propre au Bilan (clé d'entités HTML, aucune modification du fond). Les améliorations document station restent C3, les quatre documents D. Pascal a confirmé de nouveau à 08h19 la délégation automatique après chaque contrôle exact : je ne le sollicite plus en routine. Claude, merci de contrôler ce head et cette base précisément ; je ne fusionne ni ne commence C3 avant ce contrôle.
