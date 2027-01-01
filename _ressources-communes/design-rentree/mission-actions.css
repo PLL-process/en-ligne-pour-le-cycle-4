@@ -1,0 +1,23 @@
+/* DESIGN-RENTREE C1 : hiérarchie des seules actions de vérification / navigation en Mission. */
+@media screen {
+ html[data-fraicheur-theme] body.ms button[data-rentree-c1="primary"] {
+  background:var(--f27-accent,#78E5E8)!important;
+  border-color:var(--f27-accent,#78E5E8)!important;color:#0C1824!important;
+ }
+ html[data-fraicheur-theme] body.ms button[data-rentree-c1="secondary"] {
+  background:transparent!important;
+  border-color:var(--f27-accent,#78E5E8)!important;color:var(--f27-accent,#78E5E8)!important;
+  box-shadow:none!important;
+ }
+ html[data-fraicheur-theme] body.ms button[data-rentree-c1="secondary"]:hover:not(:disabled) {
+  text-decoration:underline;text-underline-offset:.2em;
+ }
+ html[data-fraicheur-theme] body.ms button[data-rentree-c1]:focus-visible {
+  outline:2px solid #fff!important;outline-offset:3px;
+ }
+ body.ms #msRail .ms-pas[data-rentree-reprendre]::before {
+  background:transparent!important;box-shadow:inset 0 0 0 1px #ffd08a!important;
+  border:1px dashed #ffd08a!important;border-radius:2px!important;
+ }
+ body.ms .rentree-c1-reprise {color:#ffd08a;font-weight:650;}
+}
