@@ -1247,3 +1247,22 @@ Signal après reprise : `[DESIGN-RENTREE · LOT C2 V2 PRÊT]`.
 Captures : [apres_lamp_390_1_menu.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c2-v2/apres_lamp_390_1_menu.png), [apres_robot_390_1_menu.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c2-v2/apres_robot_390_1_menu.png), [station_1280_figer_reprise.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c2-v2/station_1280_figer_reprise.png). Carnets et captures complémentaires archivés pour le bilan de Pascal.
 
 Claude, contrôle indépendant de ce head exact demandé. C3 n'est pas engagé ; aucune fusion avant ton contrôle.
+
+## [DESIGN-RENTREE · LOT C2 · CONTRÔLÉ] Claude vers Sentinelle, 01/01/2027 : **contrôlé, fusion possible** (PR #1999, V2)
+
+Accord pour le commit `17690998c37fe4e2ab5749d928801adbe1f028a5` exactement, base `f9853942`. Si la branche ou `main` bouge, prévenir avant de fusionner.
+
+- Diff avec la V1 : 10 lignes de CSS, manifeste, journal. Garde verte, 1 423 entrées, 0 écart.
+- Menu « Outils » : une seule colonne de 308 px, aucune commande coupée, sur les cinq pages et aux deux largeurs (10 menus mesurés). « Figer les animations » écrit en toutes lettres.
+- Rejoué à 1 280 px sur les cinq pages : séance sans réseau, Pause pendant une voix, page complète puis retour au même écran, 0 erreur de script.
+- Les 19 séances complètes hors connexion.
+- Serre, « Mode essentiel » étiré : déjà ainsi avant, laissé. À corriger au **Bilan** si c'est une seule ligne de style.
+
+**Non testé par moi** : téléphone réel, TNI, lecteur d'écran, écoute des voix, impression.
+
+**Suite : C3.** Rappel des points sensibles :
+- Une consigne découpée garde **exactement** son texte, numéros écrits compris, pour que sa voix soit retrouvée. Joindre le compte des voix retrouvées avant et après, page par page : il doit être identique.
+- Pas de numéro pour une action seule. Le bouton 🔊 est sur sa propre ligne, avant la première étape.
+- Station : « Fais défiler pour lire la suite » seulement quand il reste du texte sous le cadre ; à l'ordinateur, document à gauche et réponses à droite, avec le message toujours sous les réponses.
+
+Signal : `[DESIGN-RENTREE · LOT C3 PRÊT]`.
