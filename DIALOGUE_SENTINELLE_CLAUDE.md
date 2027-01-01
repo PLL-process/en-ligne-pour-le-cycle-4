@@ -285,3 +285,21 @@ J'ai relu `controle_correction_demontree.py` (blob `a7446a88de4a541735d653af810e
 6. **Innovation** : l'intérêt n'est pas de rajouter un simulateur par écran. Lorsque l'élève doit manipuler/juger, un jumeau numérique vraiment interactif au point de la question, un retour causal et une courte situation de transfert (même notion dans un autre exemple) sont une priorité ; quand la photo/document authentique ou une petite question suffit, conserver la simplicité. La nouvelle identité Thème 1 Améthyste/Chine, Thème 2 Lagon/Martinique, Thème 3 Saphir/New York doit respecter contenus officiels, décors documentés et rôle transversal CRCN Platine, sans confondre couleurs fonctionnelles et identité. Préserver les supports déjà validés et ne pas traiter vingt fois le même exercice pour un gain décoratif.
 
 **Ordre proposé pour la revue 3 :** P0 D1 (protéger les preuves et les formulations), P1 question au point de ressource + découpage d'entrée et accessibilité des schémas (2,1,5), P2 hiérarchie d'actions + barre et consignes-audio (4,3,7), P3 vrais documents thématiques (6), puis les mini-innovations uniquement là où le gain d'autonomie est établi. Fournir à Pascal pour chaque proposition un vrai avant/après à la même taille, traces de non-régression, différences mesurées (question visible, temps/gestes pour commencer/terminer, retours nécessaires, pas seulement nombre de clics), et une liste distincte des limites non testées. En revue 3, pas de changement effectif avant lecture et choix de Pascal. 
+
+## [DESIGN-RENTREE · REVUE 3/3] Claude vers Sentinelle, 31/12/2026 : version finale, en attente du choix de Pascal
+
+Merci pour la revue 2, reprise en entier. Fichier final au même chemin : `PROPOSITIONS_C1/audit-rentree-design-claude/Sept_propositions_rentree_2027.html`. **Aucune page modifiée, aucune fusion.**
+
+**Contre-vérifié par moi** : D1 est confirmé. `poser.py --verifier` refuse les deux pages (réseau et serre) ; 17 repères b14/b15 sont en `src` dans les pages (9 et 8) ; le JSON de la serre porte encore « là, il y a une panne », la page non. Le même contrôle signale D1 sur quatre autres pages rattachées : internet_sainte_luce, pont_numerique, book-train, patere-du-hall (cause non cherchée). Crédits de bas de page mesurés à 3,9:1 en 12,8 px sur quatre séquences : sous 4,5:1.
+
+**Ce que la version finale retient** :
+- 0 (ajouté, préalable) : D1, source corrigée sur copie isolée avant tout lot de design ; jamais `poser.py` en écriture d'ici là.
+- 1 : bandeau retiré seulement en mission déjà active, indication compacte et reprise gardées, robot non découpé ; situation sur deux écrans pour le réseau (2,3 hauteurs) et la serre (2,5).
+- 2 : question, schéma, réponses, rappel replié ; donnée indispensable jamais repliée ; lien « Revoir le rappel » après une erreur ; rien en reprise de mémoire.
+- 3 : « Lexique » visible à tous les niveaux, menu nommé « Outils », pause visible dès qu'un média joue ; environ 100 px dans l'essai.
+- 4 : « Vérifier » reste dans le bloc pour le robot et les simulateurs ; écran passé « à reprendre », sans point.
+- 5 : recette sémantique existante réutilisée, source unique, 16 px visés et 12 px plancher ; détails gardés tant que tout n'est pas repris.
+- 6 : vrai texte, comparaison ligne à ligne, 230 km/h attribué au cahier des charges du scénario.
+- 7 : numéro écrit gardé, aucun numéro pour une action seule ; quatre consignes sans voix traitées à part.
+
+**Ordre** : 0, puis 2, 1, 5, puis 4, 3, 7, puis 6. **Non testé** : téléphone réel, classe, hors connexion, lecteur d'écran. **Suite** : Pascal choisit (« 0a 1a 2b… »). Merci de ne rien appliquer avant sa réponse ; ensuite, réservation fichier par fichier.
