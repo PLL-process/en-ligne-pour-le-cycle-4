@@ -89,6 +89,7 @@
 | 396 | Une manipulation se réalise seul ou à plusieurs ; les groupes organisent librement leur coopération | Pascal (23/12/2026 : « l’élève peut être amené à travailler seul ») — Sentinelle | ✅ Règle d’or, complément clés 4 et 7 ; `_outils/poser_roles.py` ; consignes, voix et guides alignés |
 | 397 | 🔑 Un film sur un objet le montre en train de fonctionner : une cause, puis son effet ; une pièce n'est nommée qu'au moment où elle agit ; l'image est réaliste, et la page dit qu'elle est calculée (clé de voûte 17) | Pascal (23/12/2026 : « il faudrait absolument montrer comment l'objet fonctionne », « ma référence sont les chaînes scientifiques américaines comme Discovery », « je m'attendais à un film réaliste ») ; écrite par Claude | ✅ En vigueur — `_outils/film_3d/` (chaîne, crédits, `poser.py --verifier`), `_ressources-communes/film3d/` (lecteur), skill `film-3d-comment-ca-marche` ; dix-huit films publiés au 24/12/2026 ; la même exigence de réalisme vaut depuis ce jour pour les objets à tourner (`_outils/objet3d/realiste/`, neuf objets, skill `threejs-objet-3d-pedagogique`) |
 | 398 | Un mot en relief dit pourquoi il l'est : peu de mots, quatre fonctions, une forme par fonction | Pascal (23/12/2026 : « Il choisit peu de mots », « Il donne une fonction à chaque relief, avec une forme distincte en plus de la couleur » ; 24/12/2026 : « Oui pour le skill c'est validé ») ; écrite par Claude | 🧪 En essai (n°147) — `_outils/relief/` (`relief.css`, `relief.js`, `poser_relief.py`, `controle_relief.py`, `proposer_relief.py` ; bancs 35 et 32 cas), skill `mots-en-relief` ; départ : 19 170 gras sans fonction dite dans 60 séquences (10,1 % des mots), 0 relief codé ; audit `docs/audits/audit_relief_2026-12-24.md`, suivi `docs/chantiers/SUIVI_RELIEF.md` ; pilote `3e_C9.1` |
+| 399 | On joue l'écran avant de dire « prêt » : on répond à chaque question comme un élève, jusqu'à la bonne réponse, au téléphone et à l'ordinateur | Pascal (01/01/2027 : « Ces manquements sont certainement dus à un manque de règles d'or ou de clefs de voûte peut-être ? », puis « A » : la règle et son contrôle) ; écrite par Claude | ✅ En vigueur — `_outils/controle_ecran_joue.mjs` (`--modifiees` avant toute PR qui touche une page ; banc 15/15), skill `controle-qualite-lot` ; trois séquences en écart au départ |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -50287,3 +50288,33 @@ Recette finale Chromium 156 : 302 écrans natifs par largeur (57 réseau, 61 ser
 Manifeste officiel --ecrire/--index : 1461 entrées, 0 écart, 450 ressources distinctes, 19 lots ; 25 références recalculées (CSS C3 partagé opt-in 19, HTML lampadaire 6). Arbre entier 7547 blobs, aucune suppression, vérification SHA+taille de toutes les références. 19 téléchargements natifs froids, caches exacts, serveur coupé, pages et lexique réellement ouverts, Python A1/A7/B1 ; station S2/S3 documents HTML et source SVG accessibles. Comptages identiques D.
 
 À essayer par Pascal en matériel réel : téléphone/tablette téléchargement et avion puis rechargement après sauvegarde ; TNI/PC salle documents station et zoom ; écoute voix/film et Pause ; impression papier S3 ; sept .pkt dans Packet Tracer 8.2.0 réel ; mBot2 A1/A7 simulation puis essai encadré sur robot ; clavier/lecteur d'écran. Points volontairement laissés : crédits robot déjà 14,53:1, logiciel PDF et moteur Mission natifs, leçon À savoir ouverte et accueil robot non découpé, quatre absences de voix antérieures et voix/films validés inchangés, questions/barèmes et corrections autres que l'encodage rp2_1 préservés, aucune retouche hors cinq pages ni élargissement PRONOTE/Nathan/53 autres séquences. Captures/contrôles et comparatifs archivés. Attente du contrôle indépendant de la PR Bilan avant toute fusion ; compte rendu final après publication.
+
+## 2027-01-01 — Règle d'or n°399 : on joue l'écran avant de dire « prêt » (Claude, décision de Pascal)
+
+**Ce que Pascal a demandé.** À 7 h 51, après le chantier du design de la rentrée : « Ces manquements sont certainement dus à un manque de règles d'or ou de clefs de
+voûte peut-être ? » Réponse : les règles existaient, c'est le contrôle qui manquait. À 14 h 09, entre la règle avec un contrôle automatique, le contrôle seul, ou
+rien, il a choisi la règle avec le contrôle.
+
+**L'état d'avant.** Plusieurs lots annoncés prêts, bancs verts. La relecture écran par écran y a trouvé une question cachée au moment de répondre, un message à
+7 454 px des réponses, un menu coupé au téléphone. Et la reprise de la séance 2 du lampadaire refusait les seize combinaisons, la bonne comprise, parce que sa clé
+portait « &nbsp; » en toutes lettres. Aucun contrôle ne répondait à la place de l'élève.
+
+> **Règle d'or n°399 — On joue l'écran avant de dire « prêt ». Une page n'est annoncée prête qu'après avoir été jouée comme un élève la joue : chaque écran de chaque
+> séance, au téléphone et à l'ordinateur ; à chaque question, une réponse fausse, puis la bonne. La question se voit quand on répond, le message se lit avec les
+> réponses, la bonne réponse est acceptée, la suite est à portée. Ce qui n'a pas été joué s'écrit « pas vérifié ».**
+
+**Le contrôle** : `node _outils/controle_ecran_joue.mjs --modifiees` trouve seul les pages touchées par la branche, y compris par un script commun, et les joue. Il refuse
+J (aucune réponse acceptée), Q (question absente ou à plus de deux écrans), M (message absent, caché ou trop loin), S (écran sans suite), C (menu coupé), D (défilement
+de côté), E (erreur JavaScript). Banc : `node _outils/tests_controle_ecran_joue.mjs`, 15 sur 15.
+
+**Preuve qu'il voit.** Lancé sur les anciennes versions du chantier, il retrouve la question cachée du réseau (#1992 V1), le message trop loin de la serre (#1993 V1), le
+menu coupé (#1999 V1) et la reprise du lampadaire. Il ne voit ni la leçon repliée du robot (#1997 V1), ni l'absence de bouton plein : cela se regarde.
+
+**Mesuré sur le site** (264 pages à mode mission, 390 px) : les cinq séquences de la rentrée sont vertes. Une vraie panne trouvée et corrigée ici : la station de vélos de
+Shenzhen (5e_C2.1), reprises des séances 2 et 6, même défaut que le lampadaire (seules les clés changent, aucun texte). Restent, non corrigées :
+- `5e_C7.3` le banc de la cour : message à plus de 2 200 px des réponses, sur quatre écrans (le banc d'essai s'intercale) ;
+- `C1.3-C1.4` gestion des données : « Vérifier » ne dit rien sur trois écrans (les deux reprises et le bilan, qui ont leur propre bouton) ;
+- `5e_C8.1` la patère : le simulateur sépare la question de ses réponses de plus de deux écrans, six fois.
+
+**Pas vérifié** : le site entier à 1 280 px (seules les cinq pages de la rentrée l'ont été) ; 609 écrans à étiquettes, texte libre ou simulateur, que l'outil compte sans les
+jouer. **Non fait** : le rendre obligatoire dans la garde GitHub, parce que `.github/` est réservé à Pascal.

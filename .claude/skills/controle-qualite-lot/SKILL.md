@@ -27,6 +27,7 @@ dit lesquels ont tourné (n°299) — « règles d'or : vertes » ne s'écrit qu
 | `python3 _outils/verif_regles_audit.py` | n°23 (une séance qui déborde : un billet coûte 5 min, la séance se recompte avec ses 10 min de service), n°54 (un nombre annoncé ailleurs — les illustrées de la carte « Prêt·e à t'entraîner » quand le QCM reçoit des images), n°300 (un `<select>` qui pose une question) |
 | `python3 _outils/controle_mode_mission.py` | une page élève neuve sans le mode mission (`mode_mission/poser.py`) |
 | `python3 _outils/hors_ligne/poser.py --verifier --tout` | une page sans le bloc « réseau » de la n°384, ou au bloc périmé (après une régénération : `poser.py --tout`) |
+| **`node _outils/controle_ecran_joue.mjs --modifiees`** (n°399, 01/01/2027) | **toute page touchée, avant d'écrire « prêt »** : il joue chaque écran à 390 et 1 280 px et répond jusqu'à la bonne réponse. Une reprise qui refuse tout, une question cachée, un message loin des réponses, un menu coupé. Ce qu'il liste « à vérifier soi-même » (étiquettes, texte libre, simulateurs) se joue à la main, ou s'écrit « pas vérifié » |
 | `python3 _outils/controle_tactile.py` | un champ neuf sans la règle des 16 px au toucher (iOS zoome) |
 | `python3 _outils/controle_sauvegarde_locale.py` | une page qui garde une réponse sans bouton d'effacement ni note « poste partagé » (un essai prédit garde la prévision : la page a besoin des deux) |
 | `python3 _outils/controle_hierarchie.py` | une légende ①②③ sur une ligne, une correction de 120 mots sans repère en tête |

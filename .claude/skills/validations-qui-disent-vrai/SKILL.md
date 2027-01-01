@@ -35,6 +35,9 @@ python3 _outils/controle_validations.py --detail <dossier du lot>
 
 Ce que l'outil ne lit pas se fait à la main, activité par activité (étape 2).
 
+Puis jouer la page : `node _outils/controle_ecran_joue.mjs <page>` (n°399). Il prouve qu'une bonne réponse existe et qu'elle est acceptée,
+reprises comprises : le 01/01/2027, trois reprises refusaient tout, à cause de « &nbsp; » écrit en toutes lettres dans la clé.
+
 Une page où l'élève écrit un programme se mesure en plus avec `python3 _outils/controle_verification_execute.py
 --detail` (n°333 : ✘ T si une vérification juge le programme par des motifs dans son texte, sans l'exécuter).
 
