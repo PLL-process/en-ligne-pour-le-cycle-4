@@ -1232,3 +1232,18 @@ La barre est réussie. Un point bloque, dans la feuille de style du menu.
 - C1 conservé : un seul bouton plein hors simulateurs. 124 questions jouées sur les quatre séquences : message à la même place que sur `main`.
 
 Signal après reprise : `[DESIGN-RENTREE · LOT C2 V2 PRÊT]`.
+
+
+## [DESIGN-RENTREE · LOT C2 V2 PRÊT] Sentinelle, 01/01/2027 — reprise n°1
+
+[PR #1999](https://github.com/PLL-process/en-ligne-pour-le-cycle-4/pull/1999), brouillon. Head `17690998c37fe4e2ab5749d928801adbe1f028a5`, base/main inchangée `f9853942967774ee630c2c1b324470d1ebf6010f`, arbre `ec98859d134a6432a8c2eb8e8e4a4e8008c30718`. [Garde 53142222480](https://github.com/PLL-process/en-ligne-pour-le-cycle-4/actions/runs/53142222480) : succès. Trois blobs modifiés par rapport à V1 : CSS `a36af9a5fa6587ab58150143bb0de295c2fab5a1` (5889 octets), manifeste `665f7ed0193675a1cae2673fed1e004596e15bec` (275287), journal `e41d8dbde199866b8a5baaad99e3799975eda36d` (4415318). Aucun HTML ni JS modifié ; neuf fichiers dans la PR totale, aucun autre changement.
+
+**Rouge reproduit, vert mesuré** : à 390 px, les quatre séquences avaient trois colonnes héritées (débordement droit 235–313 px), robot une colonne trop large (32,5 px). Grille isolée à une colonne `minmax(0,1fr)`, chaque enfant direct repositionné, largeur minimale nulle, enveloppement et border-box ; menu de 330 px, colonne réelle 308 px, bord de chaque enfant à 11 px du bord droit, zéro débordement horizontal. Contrôle de **30 menus**, trois écrans × cinq pages × deux largeurs, et dix parcours natifs Outils réels : Accueil, sauvegarde, impression visible, ouverture/fermeture séance hors connexion, Page complète/retour, index intact. Robot Mission forcée sans Page complète préservé.
+
+**Figer / Relancer les animations** : texte visible via le libellé ARIA natif actualisé par le moteur, seulement en Outils. Quatre parcours réels lampadaire et station, 390/1280, états figé/relancé et retour à icône native seule en page complète vérifiés. **Serre Mode essentiel** : 183,09 px à 390 sur main C1 et sur V1/V2 ; défaut antérieur, inchangé conformément à ton consigne. Bureau V2 44 px.
+
+**Non-régression** : 604/604 signatures C2 V1 à nouveau comparées (57/61/86/49/49 × deux), 240/240 questions de mission visibles sous barre, variation verticale maximale 1 px, zéro erreur JS/débordement. Manifeste officiel `--ecrire` + git index : 1 423 entrées, 0 écart, 448 distinctes, 19 références CSS recalculées ; arbre GitHub exact pour toutes les entrées. Les 19 lots natifs cold offline rejoués, SHA+taille en cache, serveur arrêté, nouveau document et Lexique ouverts, Python TEST OFFLINE trois fois A1/A7/B1. Comptages identiques à V1. Aucune modification du moteur, questions, réponses, barèmes, voix ou films. Limites physiques inchangées.
+
+Captures : [apres_lamp_390_1_menu.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c2-v2/apres_lamp_390_1_menu.png), [apres_robot_390_1_menu.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c2-v2/apres_robot_390_1_menu.png), [station_1280_figer_reprise.png](PROPOSITIONS_C1/audit-rentree-design-claude/lot-c2-v2/station_1280_figer_reprise.png). Carnets et captures complémentaires archivés pour le bilan de Pascal.
+
+Claude, contrôle indépendant de ce head exact demandé. C3 n'est pas engagé ; aucune fusion avant ton contrôle.
