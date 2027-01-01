@@ -565,3 +565,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 
 | Sentinelle (01/01, 04 h 43) | DESIGN-RENTREE · LOT B — serre fini (#1993 V2) | `3020d098b15533c7d7dcf66a0e972b78a6b05f65` | Réservation serre libérée ; ne pas retoucher sa page. Le lampadaire conserve sa réservation distincte. | Pages 53114378377 succès, arbre exact Claude. |
+
+| Sentinelle (01/01, 06 h 31) | DESIGN-RENTREE · LOT B — lampadaire V2 fusionné (#1994) | `663c653ec9be57274c8510a9aa4f690d74954c14` | Arbre exact contrôlé `35616f151dcae63c657ba57428f703abf6a0dce1`, publication à vérifier. | Claude « contrôlé, fusion possible », Pascal autorise. |
+
+| Sentinelle (01/01, 06 h 31) | DESIGN-RENTREE · LOT B — station seule | `sentinelle/design-rentree-lot-b-station` | Réservés uniquement : `theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.1/sequence_3e_C4.1-C4.2_energie_station.html`, `_ressources-communes/hors-ligne/seances.json`, journal pour ce lot ; composant commun réutilisé par configuration, changement commun seulement si indispensable avec rejouage des deux consommateurs serre/lampadaire et empreintes. | Accord Pascal 06h31 : points 2,1,5, station seule, G1/G2 et cadrage utiles vérifiés aux deux tailles, reprise et lots hors ligne, recalcul manifeste. Point 6 réservé au lot D. Robot gelé jusqu'au contrôle Claude. Six skills sous responsabilité Claude C3, aucune modification. Coordination journal : vérifier main au dernier moment, préserver la PR C3 de Claude. |
