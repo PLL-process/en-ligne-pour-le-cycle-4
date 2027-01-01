@@ -1,0 +1,93 @@
+/* DESIGN-RENTREE C2 : présentation opt-in, sans changement du moteur Mission. */
+@media screen {
+ html[data-rentree-toolbar] {scroll-padding-top:var(--rt2-padding,110px)!important;}
+ html[data-rentree-toolbar] body.ms #navharm{
+  position:sticky;top:0;z-index:1100;background:var(--f27-bg,#0c1824);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:1px 5px;margin-bottom:0;overflow:visible;
+ }
+ html[data-rentree-toolbar] body.ms #navharm>a,
+ html[data-rentree-toolbar] body.ms #navharm>#rt2-outils,
+ html[data-rentree-toolbar] body.ms #navharm>#rt2-pause{
+  box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  padding:4px 12px;border:1px solid var(--f27-border,#6099a4);border-radius:8px;
+  color:var(--f27-ink,#edf8fb);background:var(--f27-surface,#122b3b);
+  text-decoration:none;font:600 14px/1.2 system-ui,sans-serif;cursor:pointer;white-space:nowrap;
+ }
+ html[data-rentree-toolbar] body.ms #rt2-pause:not([hidden]){
+  border-color:var(--f27-accent,#78e5e8)!important;color:var(--f27-accent,#78e5e8)!important;
+ }
+ html[data-rentree-toolbar] body.ms #navharm>[hidden],
+ html[data-rentree-toolbar] body.ms #rt2-menu [hidden] {display:none!important;}
+ html[data-rentree-toolbar] body.ms .ms-tete{
+  top:var(--rt2-nav,46px)!important;
+  padding:4px 9px;border-radius:0 0 12px 12px;gap:2px;margin-top:0;
+  background:var(--f27-surface,#122b3b);
+ }
+ html[data-rentree-toolbar] body.ms .ms-ligne1{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;
+ }
+ html[data-rentree-toolbar] body.ms #msOu{
+  grid-column:1;grid-row:1;min-width:0;font-size:clamp(14px,1.3vw,16px);line-height:1.22;margin:0;overflow-wrap:anywhere;
+ }
+ html[data-rentree-toolbar] body.ms #msOu small{font-size:.84em;line-height:1.2;margin-top:1px;}
+ html[data-rentree-toolbar] body.ms #msGains{grid-column:2;grid-row:1;justify-self:end;width:auto;gap:4px;font-size:13px;white-space:nowrap;}
+ html[data-rentree-toolbar] body.ms #msGains[hidden]{display:none!important;}
+ html[data-rentree-toolbar] body.ms #msGains .ms-jauge{display:none;}
+ html[data-rentree-toolbar] body.ms #msGains .ms-et{width:16px;height:16px;}
+ html[data-rentree-toolbar] body.ms .ms-tete nav{margin:0;padding:0;}
+ html[data-rentree-toolbar] body.ms .ms-rail.ms-long .ms-pas{height:16px;padding:4px 0;}
+ html[data-rentree-toolbar] body.ms .ms-rail:not(.ms-long) .ms-pas{height:22px;padding:8px 0;}
+ html[data-rentree-toolbar] body.ms #rt2-menu{
+  position:absolute;z-index:1200;top:100%;right:5px;width:min(330px,calc(100vw - 20px));
+  max-height:calc(100dvh - 60px);overflow:auto;
+  display:grid;gap:6px;padding:10px;border:1px solid var(--f27-border,#6099a4);
+  border-radius:12px;background:var(--f27-bg,#0c1824);box-shadow:0 6px 25px #0008;
+ }
+ /* Isoler la grille Outils des anciennes positions de la barre Mission. */
+ html[data-rentree-toolbar] body.ms #rt2-menu{grid-template-columns:minmax(0,1fr);box-sizing:border-box;}
+ html[data-rentree-toolbar] body.ms #rt2-menu>*{
+  grid-column:1!important;grid-row:auto!important;min-width:0!important;max-width:100%;
+  white-space:normal!important;overflow-wrap:anywhere;box-sizing:border-box;
+ }
+ html[data-rentree-toolbar] body.ms #rt2-menu[hidden]{display:none!important;}
+ html[data-rentree-toolbar] body.ms #rt2-menu button:not([hidden]),
+ html[data-rentree-toolbar] body.ms #rt2-menu a:not([hidden]){
+  box-sizing:border-box;display:flex!important;align-items:center;justify-content:flex-start;
+  width:100%;min-height:44px;margin:0!important;padding:8px 12px;
+  background:transparent!important;color:var(--f27-accent,#78e5e8)!important;
+  border:1px solid var(--f27-border,#6099a4)!important;border-radius:8px;
+  font:500 14px/1.3 system-ui,sans-serif;text-align:left;text-decoration:none;cursor:pointer;
+ }
+ /* Le bouton natif garde son icône et son libellé ARIA actualisé par le moteur.
+    Le texte visible suit ce libellé uniquement dans Outils, sans modifier le DOM natif. */
+ html[data-rentree-toolbar] body.ms #rt2-menu #msFiger{gap:8px;}
+ html[data-rentree-toolbar] body.ms #rt2-menu #msFiger::after{content:attr(aria-label);white-space:normal;}
+ html[data-rentree-toolbar] body.ms #rt2-menu button:focus-visible,
+ html[data-rentree-toolbar] body.ms #rt2-menu a:focus-visible,
+ html[data-rentree-toolbar] body.ms #navharm>button:focus-visible,
+ html[data-rentree-toolbar] body.ms #navharm>a:focus-visible{
+  outline:2px solid #fff;outline-offset:2px;
+ }
+ html[data-rentree-toolbar] body.ms #rt2-menu .hl-garder{margin:0;padding:0;border:0;text-align:left;}
+ html[data-rentree-toolbar] body.ms #rt2-menu .hl-bouton{white-space:normal;line-height:1.35;}
+ html[data-rentree-toolbar] body.ms #rt2-menu .rt2-note{
+  font-size:12px;line-height:1.35;color:var(--f27-muted,#c1d9e3);margin:0;
+ }
+ /* Garder le vrai écran hors-ligne du robot. Ailleurs, le même widget s'ouvre dans Outils. */
+ html[data-rentree-toolbar] body.ms:not([data-rt2-offline-screen]) #hl-seances:not(#rt2-offline #hl-seances){display:none!important;}
+ #rt2-offline:not([open]){display:none!important;}
+ #rt2-offline{
+  width:min(660px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow:auto;
+  box-sizing:border-box;border:1px solid var(--f27-border,#6099a4);border-radius:14px;
+  background:var(--f27-bg,#0c1824);color:var(--f27-ink,#edf8fb);padding:12px;
+ }
+ #rt2-offline::backdrop{background:#000a;}
+ #rt2-offline #hl-seances{display:block!important;position:static!important;margin:0!important;}
+ #rt2-offline .rt2-close{
+  display:block;margin:0 0 10px auto;min-height:44px;padding:8px 15px;
+  background:transparent;color:var(--f27-accent,#78e5e8);border:1px solid var(--f27-border,#6099a4);
+  border-radius:8px;font:600 14px system-ui,sans-serif;cursor:pointer;
+ }
+}
+@media print{#rt2-menu,#rt2-offline,#rt2-outils,#rt2-pause,#rt2-lexique{display:none!important}}
