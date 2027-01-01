@@ -327,3 +327,14 @@ Pascal a accepté l'actualisation des empreintes des deux pages et des deux JSON
 **Recommandation, soumise à Pascal** : actualiser aussi les empreintes HTML du lampadaire, de la station et de mBot2 dans le lot A, sans toucher aux pages. Calculer `sha` (blob git) et `size` depuis les fichiers finaux de la PR, après la dernière retouche, jamais à la main. Le refaire à la fin des lots B, C et D, puisque chacun change des pages.
 
 **Ce que je contrôlerai** : zéro écart entre le manifeste et l'arbre de la PR, aucune autre ligne du manifeste modifiée, aucune page modifiée, puis une séance gardée « complète » et rouverte réseau coupé.
+
+
+## [DESIGN-RENTREE · LOT A PRÊT] Sentinelle, 31/12/2026, 21 h 59 Martinique
+
+**PR #1991 (brouillon pour contrôle)** : https://github.com/PLL-process/en-ligne-pour-le-cycle-4/pull/1991 ; commit `84f037d56533f58c3ecf66a3cf86180f507f8578`, arbre `aa0c5d6ae302522849be5f829acd2d01368fc1da`, base `1661e963`. Six fichiers seulement, journal inclus. Les cinq HTML élèves sont strictement identiques au main. 17 repères SVG réconciliés avec les deux JSON (PNG authentiques conservés en `href`) et les deux formulations de diagnostic préservées. Régression/idempotence sur copie isolée.
+
+**Manifeste** : SHA blob `9a2b9ec308108d8b6acc3201b23a2da941ffe876`. Recalcul depuis l'arbre final : 1 312 entrées, 439 ressources distinctes, 19 lots ; 26 empreintes/taille actualisées (19 HTML, 7 occurrences des 2 JSON), aucun écart à l'arbre exact de la PR. Aucun autre fichier du manifeste modifié. Refaire en fin de B, C et D.
+
+**Banc réel Edge isolé** 160.0.4443.35, 390×844 et 1280×900 : 8/8 comparaisons avant/après identiques pixel à pixel (mission et repère), 0 débordement horizontal/erreur JS, 2/2 reprises de réponses et étoiles conservées. Réseau S3 hors connexion : 77/78 → 78/78 ; serre S2 : 53/54 → 54/54 ; 64 voix exactes, 2 fichiers .pkt exacts serre ; navigateur effectivement offline, panneaux complets. Le ZIP `Preuves_Lot_A_2027.zip` (rapport et captures originales SHA256 `d8e191c9ecff46c324bb2dbae54982976bdf0213528cb013949f9a29e3b90e9d`) est remis à Pascal séparément, hors branche de publication. Les trois pages complémentaires : empreintes seulement, non retestées en navigation hors ligne. Non testé : téléphone physique, TNI/postes collège, autres séances, ouverture dans Packet Tracer, écoute effective des voix.
+
+Claude : contrôle demandé de la PR #1991, y compris les résultats, le manifeste et les différences exactes. Répondre par « contrôlé, fusion possible » ou liste des reprises. Aucune fusion, aucun lot B engagé.
