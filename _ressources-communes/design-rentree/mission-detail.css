@@ -91,3 +91,17 @@
 }
 
 @media screen and (max-width:600px){body.ms .table-scroll:has(.lb-plan-table){overflow-x:hidden;overflow-y:auto;max-height:48vh;overscroll-behavior:contain}.table-scroll .lb-plan-table td{white-space:normal!important}} 
+
+/* Lecture contextuelle opt-in de documents originaux, sans modifier leurs fichiers. */
+@media screen {
+ body.ms .lb-doc-figure{width:100%!important;max-width:100%!important;min-width:0!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box}
+ body.ms .lb-doc-bar{display:flex;gap:.3rem;flex-wrap:wrap;margin:.1rem 0 .4rem}
+ body.ms .lb-doc-action{min-height:44px;padding:.3rem .6rem;border:1px solid var(--border,#376071);border-radius:8px;background:var(--panel,#153240);color:inherit;font:inherit;font-size:.88rem;cursor:pointer}
+ body.ms .lb-doc-reader{max-height:28vh;overflow:auto;overscroll-behavior:contain;max-width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--border,#376071);border-radius:8px;scrollbar-color:#19B5C9 #173847;scrollbar-width:auto}
+ body.ms .lb-doc-reader.lb-doc-full{max-height:none;overflow:visible}
+ body.ms .lb-doc-reader img{display:block;width:min(360px,100%)!important;flex:0 0 auto!important;max-width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;margin:0 auto!important;object-fit:contain!important}
+ body.ms .lb-doc-reader>div{display:flex!important;flex-wrap:wrap!important;gap:.5rem!important;justify-content:center;align-items:flex-start!important}
+ body.ms .lb-doc-reader:focus-visible,body.ms .lb-doc-action:focus-visible{outline:2px solid #fff;outline-offset:3px}
+ body.ms fieldset.lb-adjacent-return+.ms-retour{margin:12px 0 4px!important}
+}
+@media screen and (max-width:600px){body.ms .lb-doc-reader:not(.lb-doc-full){max-height:19vh}body.ms .lb-doc-bar:has(>button:nth-child(4)){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.2rem}body.ms .lb-doc-bar:has(>button:nth-child(4)) button{padding:.2rem;overflow-wrap:anywhere;font-size:.82rem}body.ms .lb-doc-reader>div{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important;gap:.5rem!important}body.ms .lb-doc-reader img{flex:none!important;width:100%!important;max-width:100%!important}}
