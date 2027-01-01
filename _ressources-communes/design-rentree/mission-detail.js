@@ -15,7 +15,7 @@
  let prior=null;try{prior=JSON.parse(read(missionKey)||'null');}catch(e){}
  let priorProgress=!!(prior&&(Object.values(prior.k||{}).some(v=>v>0)||Object.keys(prior.etoiles||{}).length||Object.keys(prior.fait||{}).length||Object.values(prior.loin||{}).some(v=>v>0)));
  let step=Number(read(introKey)||0);if(!Number.isInteger(step)||step<0||step>count)step=0;
- let direct=location.hash&&location.hash!=='#seance1'&&location.hash!=='#ouverture';
+ const firstHash=cfg.firstPanel||'#seance1';let direct=location.hash&&location.hash!==firstHash&&location.hash!=='#ouverture';
  let introAllowed=!priorProgress&&!direct,init=false,refreshing=false,lastId='',lastQuestion=null,rememberedOpen=new WeakMap(),reminderOpen=new Map(),captions=new Map(),mobileMoves=[],mobileLayout=null,layoutFrame=0,restorePriority=null,priorityReturn=null,priorityWrap=null;
  const phases=(cfg.intro||[]).map(phase=>phase.selectors.flatMap(sel=>all(sel,open)));
  const titles=(cfg.intro||[]).map(phase=>phase.title);
@@ -67,14 +67,7 @@
   }
  }
  function queueLayout(){if(layoutFrame)cancelAnimationFrame(layoutFrame);layoutFrame=requestAnimationFrame(()=>{layoutFrame=0;layoutQuestion();});}
- function arrangeMobile(f){
-  const narrow=matchMedia('(max-width:600px)').matches;if(mobileLayout===narrow)return;restoreMobile();mobileLayout=narrow;
-  if(!narrow||!captureIds.has(f.id))return;
-  // La capture reste à sa taille ; la légende native est alors située immédiatement avant les réponses.
-  for(const d of all(':scope>details.capture-pres-question,:scope>figure.capture-pt-figure',f)){
-   const marker=D.createComment('lb capture');d.before(marker);f.before(d);d.classList.add('lb-capture-mobile');
-   const figure=d.matches('figure')?d:$('figure',d),cap=figure&&$('figcaption',figure),zoom=figure&&$('.agrandir',figure),credit=figure&&$('.capture-pt-credit',figure);
-   const width=Number(cfg.captureReadingWidths?.[f.id]||0),im=figure&&$('img',figure);
+ function addReader(f,im,width){
    if(width&&im){
     const reader=D.createElement('div'),toggle=D.createElement('button'),focus=cfg.captureInitialFocus?.[f.id];
     reader.className='lb-capture-reader';reader.style.setProperty('--lb-capture-width',width+'px');reader.tabIndex=0;reader.setAttribute('role','region');reader.setAttribute('aria-label','Capture originale');reader.id='lb-reader-'+f.id;
@@ -86,6 +79,21 @@
     const onload=()=>position();im.addEventListener('load',onload,{once:true});show(!!focus);
     mobileMoves.push(()=>{active=false;im.removeEventListener('load',onload);reader.replaceWith(im);toggle.remove();});
    }
+ }
+ function arrangeMobile(f){
+  const narrow=matchMedia('(max-width:600px)').matches;if(mobileLayout===narrow)return;restoreMobile();mobileLayout=narrow;
+  if(!narrow)return;
+  if(!captureIds.has(f.id)){
+   const context=(cfg.contextImages||[]).find(x=>x.ids.includes(f.id));
+   if(context){const host=f.closest(activitySelector),im=host&&$(context.selector,host);if(im&&visible(im))addReader(f,im,Number(context.width||0));}
+   return;
+  }
+  // La capture reste à sa taille ; la légende native est alors située immédiatement avant les réponses.
+  for(const d of all(':scope>details.capture-pres-question,:scope>figure.capture-pt-figure',f)){
+   const marker=D.createComment('lb capture');d.before(marker);f.before(d);d.classList.add('lb-capture-mobile');
+   const figure=d.matches('figure')?d:$('figure',d),cap=figure&&$('figcaption',figure),zoom=figure&&$('.agrandir',figure),credit=figure&&$('.capture-pt-credit',figure);
+   const width=Number(cfg.captureReadingWidths?.[f.id]||0),im=figure&&$('img',figure);
+   addReader(f,im,width);
    const meta=D.createElement('figure');meta.className='lb-capture-meta';($('.lb-rappel')||priorityReturn||f).after(meta);
    for(const node of [cap,credit,zoom].filter(Boolean)){const m=D.createComment('lb provenance');node.before(m);meta.append(node);mobileMoves.push(()=>{m.replaceWith(node);});}
    mobileMoves.push(()=>{meta.remove();marker.replaceWith(d);d.classList.remove('lb-capture-mobile');});
@@ -101,7 +109,8 @@
    const panel=$('.seance-panel.active');const engine=D.documentElement._mission?.ecran?.();
    // Reprises de mémoire, écrans d'atelier, questions de bilan : jamais de rappel créé.
    const fields=panel&&engine?.t==='partie'?all('fieldset.qcm-groupe[id]',panel).filter(f=>!f.closest('.reprise,.correction,.aide,.aide1,.aide2,.positionnement,.ms-origine')&&visible(f)):[];
-   const f=fields.length===1?fields[0]:null;if(!f){resetQuestion();return;}
+   const f=fields.length===1?fields[0]:null;
+   if(!f){resetQuestion();const label=cfg.documentScreens?.[engine?.id],head=$('#msOu');if(label&&head?.firstChild?.nodeType===3&&head.firstChild.data!==label)head.firstChild.data=label;return;}
    const error=f.classList.contains('ms-faux')||!!$('.ms-retour.encore:not(.ms-cache)',f.closest(activitySelector)||panel);
    if(lastId===f.id&&lastQuestion===f&&f.classList.contains('lb-question-active')&&visible($('.lb-question'))){updateRappel(error);arrangeMobile(f);queueLayout();return;}
    resetQuestion();lastId=f.id;lastQuestion=f;
@@ -114,6 +123,9 @@
    // Masquer seulement une seconde occurrence IDENTIQUE de la capture disponible sous la question ; le PNG et son accès sont conservés.
    const own=new Set(ds.flatMap(d=>all('img',d)).map(i=>i.getAttribute('src')));
    for(const fig of all(':scope > figure.capture-pt-figure',act)){const im=$('img',fig);if(im&&own.has(im.getAttribute('src')))fig.classList.add('lb-doublon');}
+   // Some source figures have independent links (a project to download, for example).
+   // Hide only the identical repeated image, never its caption or links.
+   if(cfg.duplicateImageSelector)for(const im of all(cfg.duplicateImageSelector,act))if(own.has(im.getAttribute('src')))im.classList.add('lb-doublon');
    // Rappel lexicologique facultatif déjà rencontré lors de la conception ; aucune donnée de lecture, ni aucun guide opératoire masqué.
    // Pour les questions dont la capture jointe contient la preuve nécessaire, rapprocher le bloc entier
    // de la question d'en-tête. Tout le contexte d'origine reste en dessous, jamais effacé.
@@ -144,6 +156,15 @@
  new MutationObserver(settle).observe(h,{childList:true,subtree:true});
  // Le moteur peut changer la visibilité des écrans après la mise à jour du titre ; observer la classe de masquage, jamais les classes du correctif.
  new MutationObserver(records=>{if(records.some(r=>r.target.matches?.('fieldset.qcm-groupe,.seance-panel')&&['ms-cache','active','ms-tait'].some(k=>r.target.classList.contains(k)!==(r.oldValue||'').split(/\s+/).includes(k))))settle();}).observe(D.body,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
- let lastMode=body.classList.contains('ms');new MutationObserver(()=>{const on=body.classList.contains('ms');if(on!==lastMode){lastMode=on;refresh();}}).observe(body,{attributes:true,attributeFilter:['class']});D.addEventListener('click',e=>{if(e.target.closest('#msVerif,#msSuiv,#msPrec,#msRail,#btnMission,#msQuitter,.ms-ressbtn,.seance-tab'))setTimeout(settle,0);});D.addEventListener('toggle',()=>queueLayout(),true);D.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)queueLayout();},true);window.addEventListener('scroll',()=>{if(!lastQuestion?.classList.contains('lb-legend-fit'))return;const q=$('.lb-question'),top=$('.ms-tete')?.getBoundingClientRect().bottom||0,bottom=$('.ms-pied')?.getBoundingClientRect().top||innerHeight,last=all('.qcm-option',lastQuestion).filter(visible).at(-1);if(q&&last&&(q.getBoundingClientRect().top<top-1||last.getBoundingClientRect().bottom>bottom+1))queueLayout();},{passive:true});window.addEventListener('resize',()=>{if(lastQuestion){arrangeMobile(lastQuestion);queueLayout();}});window.addEventListener('hashchange',()=>{if(location.hash&&location.hash!=='#seance1'&&location.hash!=='#ouverture'){introAllowed=false;clearIntro();}setTimeout(refresh,0);});refresh();}
+ let lastMode=body.classList.contains('ms');new MutationObserver(()=>{const on=body.classList.contains('ms');if(on!==lastMode){lastMode=on;refresh();}}).observe(body,{attributes:true,attributeFilter:['class']});D.addEventListener('click',e=>{if(e.target.closest('#msVerif,#msSuiv,#msPrec,#msRail,#btnMission,#msQuitter,.ms-ressbtn,.seance-tab'))setTimeout(settle,0);
+ if(cfg.keepFinalReturnVisible&&e.target.closest('#msVerif')){
+  const f=lastQuestion,r=priorityReturn;
+  if(f&&r)setTimeout(()=>{if(lastQuestion!==f||priorityReturn!==r||!r.classList.contains('ok')||!D.documentElement._mission?.ecran?.()?.dernier)return;
+   // The engine also opens the full activity correction on its last item. Preserve that
+   // correction, but leave the immediately preceding native feedback in view once.
+   const head=$('.ms-tete')?.getBoundingClientRect().bottom||0,foot=$('.ms-pied')?.getBoundingClientRect().top||innerHeight,b=r.getBoundingClientRect();
+   if(b.top<head+4||b.bottom>foot-8){window.scrollBy({top:b.bottom-foot+12,behavior:'instant'});queueLayout();}
+  },150);
+ }});D.addEventListener('toggle',()=>queueLayout(),true);D.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)queueLayout();},true);window.addEventListener('scroll',()=>{if(!lastQuestion?.classList.contains('lb-legend-fit'))return;const q=$('.lb-question'),top=$('.ms-tete')?.getBoundingClientRect().bottom||0,bottom=$('.ms-pied')?.getBoundingClientRect().top||innerHeight,last=all('.qcm-option',lastQuestion).filter(visible).at(-1);if(q&&last&&(q.getBoundingClientRect().top<top-1||last.getBoundingClientRect().bottom>bottom+1))queueLayout();},{passive:true});window.addEventListener('resize',()=>{if(lastQuestion){arrangeMobile(lastQuestion);queueLayout();}});window.addEventListener('hashchange',()=>{if(location.hash&&location.hash!==firstHash&&location.hash!=='#ouverture'){introAllowed=false;clearIntro();}setTimeout(refresh,0);});refresh();}
  if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',launch);else launch();
 })();
