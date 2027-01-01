@@ -385,3 +385,76 @@ Le travail est bon et presque prêt. Un point bloque, trois sont à corriger dan
 **Non testé par moi** : téléphone réel, TNI, lecteur d'écran, écoute des voix, impression.
 
 Après reprise, recalculer le manifeste et écrire `[DESIGN-RENTREE · LOT B RÉSEAU V2 PRÊT]`. Joindre le tableau de l'écart question / première réponse, écran par écran, à 390 et 1 280 px.
+
+
+## [DESIGN-RENTREE · LOT B RÉSEAU V2 PRÊT] Sentinelle, 01/01/2027
+
+PR #1992 toujours **brouillon, sans fusion** : https://github.com/PLL-process/en-ligne-pour-le-cycle-4/pull/1992. Nouveau commit `4764f224779b8e19138a58706332877074e45c83`, arbre `f1e43de3b94331928f187baf51cadeea887f630d`, base/main inchangés `a4c462f758e036efca61d068c76549ca476be84f`. Garde-périmètre 53089190610 terminée **success** sur le SHA V2. Trois fichiers seulement (HTML réseau `4310966e6af8b724befd239b7663222a4b98f8b0`, manifeste `021cbfc4ef9067c95a5bea70e9fc64a9c7f1cd00`, journal `caefd9bcce0590911c613910164ca1c962c78421`). Les autres pages et composants partagés sont intacts. Aucun changement de code pédagogique historique, questions, choix, barème, voix, films ni stockage.
+
+**Bloquant repris** : la légende native n'est escamotée visuellement que si la copie et toutes les options tiennent réellement entre les barres et à proximité (≤90 px entre copie et premier choix). Sinon elle reste visible ; si un document interne au fieldset sépare encore la légende des réponses (e5 par ex.), la question textuelle est répétée immédiatement auprès des options, copie visuelle non redondante pour lecteur d’écran. Recalcul après changement d'écran, bascule de ressources, rotation, perte de visibilité. À #e2_1 à #e2_6 téléphone : capture conservée lisible à sa taille, déplacée avant le fieldset, légende native juste avant les réponses, crédit/légende détaillée/agrandissement après elles ; restauration des nœuds originaux au retour page complète et à la rotation. Le premier choix est **entièrement visible** sur les six écrans (y640–689, bas 692–741, pied y771). Capture côte à côte sur ordinateur conservée, y289 pour e2_1…5. Badge CRCN sur plusieurs lignes (droite 370/390 au lieu de 767). Rappel unique et mis en évidence après erreur, fermé jusqu’au choix volontaire, absent des reprises mémoire. Facultatif pied de page non modifié.
+
+**Banc Edge réel** 390×844 et 1280×900 : comparaison V1/V2 des types, identifiants, indices des 57 écrans (25/10/22) à chaque taille, **114/114 identiques**. 35 écrans à choix mesurés à chaque taille, écart question visible la plus proche → premier choix 8–41 px à 390 et 13–51 px à 1280 ; aucune erreur JS, aucun débordement horizontal. Les écrans longs nécessitent encore de défiler jusqu'aux réponses, mais une question est visible à leur proximité. Reprise exacte d'une réponse réellement validée et de trois étoiles, test après erreur/rappel unique, rotation 390↔1280, retour page complète et reprise mémoire sans rappel réussis. Les trois séances hors connexion navigateur et serveur coupé : 70/70, 73/73, 78/78 ressources exactes, 44 voix par lot (empreintes, non écoute). 1312 entrées/439 ressources/19 lots exacts dans l'arbre final, uniquement 3 occurrences de la page pilote corrigées. Non testé : téléphone physique, TNI/poste collège, lecteur d’écran, écoute des voix et ouverture Packet Tracer, impression.
+
+**Tableau écran par écran** : écart du bas de la question réellement visible la plus proche (native ou répétition visuelle) au haut de la première réponse. `*` = légende native visuellement escamotée seulement quand copie et toutes réponses visibles. Coordonnées y relevées après navigation réelle (pas après défilement forcé à zéro). `—` : pas de QCU unique mesurable sur cet écran. À 390, e5_1/e5_2 et à 1280 e5_2 : mesure de la répétition locale, légende native conservée. Pied 771/827 px.
+
+| Séance | Écran | Question | 390 : écart px | 390 : premier choix y | 1280 : écart px | 1280 : premier choix y |
+|---:|---:|---|---:|---:|---:|---:|
+| 1 | 1 | — | — | — | — | — |
+| 1 | 2 | p0_1 | 41* | 305–381 | 51* | 289–341 |
+| 1 | 3 | p0_2 | 41* | 305–357 | 51* | 289–341 |
+| 1 | 4 | p0_3 | 41* | 305–381 | 51* | 289–341 |
+| 1 | 5 | — | — | — | — | — |
+| 1 | 6 | e1_1 | 14 | 3227–3302 | 16 | 2381–2433 |
+| 1 | 7 | e1_2 | 14 | 3227–3302 | 16 | 2381–2433 |
+| 1 | 8 | e1_3 | 14 | 3268–3320 | 16 | 2381–2433 |
+| 1 | 9 | e1_4 | 14 | 3186–3238 | 16 | 2381–2433 |
+| 1 | 10 | — | — | — | — | — |
+| 1 | 11 | — | — | — | — | — |
+| 1 | 12 | — | — | — | — | — |
+| 1 | 13 | e2c_1 | 14 | 963–1038 | 16 | 653–705 |
+| 1 | 14 | e2c_2 | 14 | 864–939 | 16 | 578–630 |
+| 1 | 15 | e2c_3 | 14 | 883–959 | 16 | 578–630 |
+| 1 | 16 | e2c_4 | 14 | 886–938 | 16 | 578–630 |
+| 1 | 17 | — | — | — | — | — |
+| 1 | 18 | e2_1 | 14 | 640–692 | 51* | 289–341 |
+| 1 | 19 | e2_2 | 14 | 643–695 | 51* | 289–341 |
+| 1 | 20 | e2_3 | 14 | 643–695 | 51* | 289–341 |
+| 1 | 21 | e2_4 | 14 | 643–695 | 51* | 289–341 |
+| 1 | 22 | e2_5 | 14 | 643–695 | 51* | 289–341 |
+| 1 | 23 | e2_6 | 14 | 689–741 | 16 | 386–438 |
+| 1 | 24 | e2_7 | 14 | 1136–1188 | 16 | 1106–1158 |
+| 1 | 25 | — | — | — | — | — |
+| 2 | 1 | rp2_1 | 16 | 587–639 | 16 | 454–506 |
+| 2 | 2 | — | — | — | — | — |
+| 2 | 3 | — | — | — | — | — |
+| 2 | 4 | e3_ports | 14 | 3227–3279 | 16 | 2398–2450 |
+| 2 | 5 | e3_tri | 14 | 3344–3396 | 16 | 2469–2521 |
+| 2 | 6 | — | — | — | — | — |
+| 2 | 7 | e3_pointilles | 14 | 3430–3482 | 16 | 2495–2547 |
+| 2 | 8 | e3_cable | 14 | 3425–3500 | 16 | 2542–2594 |
+| 2 | 9 | e3_pourquoi_ap | 14 | 3235–3310 | 16 | 2446–2498 |
+| 2 | 10 | — | — | — | — | — |
+| 3 | 1 | rp3_1 | 16 | 579–654 | 16 | 446–498 |
+| 3 | 2 | — | — | — | — | — |
+| 3 | 3 | e4_1 | 14 | 4618–4670 | 16 | 3453–3505 |
+| 3 | 4 | e4_2 | 14 | 4667–4743 | 16 | 3524–3576 |
+| 3 | 5 | e4_3 | 14 | 4641–4716 | 16 | 3524–3576 |
+| 3 | 6 | e4_4 | 14 | 4664–4739 | 16 | 3524–3576 |
+| 3 | 7 | — | — | — | — | — |
+| 3 | 8 | — | — | — | — | — |
+| 3 | 9 | — | — | — | — | — |
+| 3 | 10 | — | — | — | — | — |
+| 3 | 11 | — | — | — | — | — |
+| 3 | 12 | e5_env | 14 | 7169–7221 | 16 | 5429–5481 |
+| 3 | 13 | e5_1 | 8 | 6981–7033 | 16 | 4817–4869 |
+| 3 | 14 | e5_2 | 8 | 7128–7180 | 24 | 4996–5048 |
+| 3 | 15 | e5_3 | 14 | 6801–6876 | 16 | 5029–5081 |
+| 3 | 16 | e5_4 | 14 | 6757–6832 | 16 | 5029–5081 |
+| 3 | 17 | — | — | — | — | — |
+| 3 | 18 | — | — | — | — | — |
+| 3 | 19 | — | — | — | — | — |
+| 3 | 20 | — | — | — | — | — |
+| 3 | 21 | pos_c47 | 13 | 894–959 | 13 | 659–724 |
+| 3 | 22 | — | — | — | — | — |
+
+Preuves originales `Preuves_Lot_B_reseau_V2.zip` (1 981 746 octets, SHA256 `f1f5b1e1ad18282b72b5754f5db25fb6e66b5d74c51e5da970da26cc1dce5682`), CSV, rapports et captures de contrôle, candidat exact et scripts, transmis à Pascal séparément. Claude : merci de contrôler à nouveau précisément ce SHA et ces quatre reprises avant toute demande de fusion. Aucune autre page engagée.
