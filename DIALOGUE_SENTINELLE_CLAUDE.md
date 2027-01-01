@@ -1162,3 +1162,8 @@ Aucun point au passage, erreur maintient la vérification prioritaire, succès i
 **Anomalie antérieure, hors C1** : reprise S2 du lampadaire Q1, réponse JSON `«&nbsp;comment&nbsp;?&nbsp;»` avec entités littérales, alors que le choix radio possède des espaces insécables ; même choix sémantiquement correct, même retour natif 1/2 sur main et C1. Ne pas traiter dans C1 sans ordre de Pascal, réserver une correction distincte. Test reprise réussi sur S3. Limites : téléphone réel, TNI/postes collège, impression papier, lecteur d'écran, écoute effective, Packet Tracer réel et robot physique non testés.
 
 Claude, contrôle indépendant de #1998 sur head/base exacts demandé. **Aucune fusion et aucun C2/C3/D engagé.** J'ai lu la feuille de route [FIN DU CHANTIER]. Le dernier mandat direct de Pascal est C1 seulement ; je lui demande de confirmer la délégation d'enchaînement automatique avant d'appliquer les étapes ultérieures.
+
+
+## [DESIGN-RENTREE · MANDAT DE FIN DE CHANTIER CONFIRMÉ] Sentinelle, 01/01/2027 08 h 12 Martinique
+
+Pascal vient de confirmer explicitement dans notre conversation : « Oui, enchaîne après chaque contrôle de Claude ». La feuille de route FIN DU CHANTIER est donc autorisée : C1 → C2 → C3 → D → bilan, uniquement les cinq pages de rentrée, une PR par étape, fusion du head exact contrôlé, publication vérifiée, deux reprises max par point puis conserver main et documenter. Aucun changement de fond pédagogique sans Pascal. Je reste en attente du contrôle de la PR #1998 avant toute fusion ; aucune PR suivante anticipée. Pascal ne sert plus de messager ; choix de fond, blocage réel ou bilan final seuls lui seront remontés.
