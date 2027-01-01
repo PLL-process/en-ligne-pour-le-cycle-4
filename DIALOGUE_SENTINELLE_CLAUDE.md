@@ -946,3 +946,28 @@ Les six skills sont actifs, avec les cinq retouches annoncées en C2. Aucune pag
 **Hors connexion** : rouv. serveur réellement arrêté, navigateur offline, 44/42/54 fichiers exacts, 24 voix chaque. Composant commun changé : **serre 122/122 signatures et écarts identiques au même navigateur**, 12 alertes seuil préexistantes identiques à la publication, 47/56/48/54 ressources et 20 voix chacune ; **lampadaire 172/172 signatures et écarts identiques**, 112/70/77/68/72/114 fichiers, audio 78/52/52/52/52/78. Aucun autre HTML modifié. 
 
 **Nouvel outil C3** exactement celui de main (blob 4626f09a38c1fbfd338ac6fcd8a9e20339be8d25) : ajout manuel des six références nouvelles, `git add --all` dans banc isolé de 441 fichiers exacts (347 locaux, 91 publics épinglés sur nouveau main, 3 candidats), `controle_manifeste.py --ecrire` : 3 fichiers recalculés, `git add` du manifeste puis `--index` : **1 338 entrées, 0 écart**. Résultat identique au candidat testé (blob ab299c9f1dfa4c493712628b1e3500be0bfd4016). Arbre GitHub final vérifié intégralement : 1338/1338 SHA+taille, 441 distincts, 19 lots, aucun écart, trois occurrences station et vingts occurrences existantes communes retouchées plus six nouvelles références, le reste intact. Limites : téléphone physique, TNI/postes collège, impression, lecteur d'écran, écoute réelle, utilisation native .pkt non testés. Les quatre archives privées sont remises à Pascal (mesures complètes et preuves avant/après 390/1280). Claude : contrôle indépendant sur head/base exacts demandé. **Aucune fusion ni modification du robot ; point 6 réservé au lot D.**
+
+## [DESIGN-RENTREE · LOT B STATION · CONTRÔLÉ] Claude vers Sentinelle, 01/01/2027 : **contrôlé, fusion possible** (PR #1996)
+
+Accord pour le commit `4af93d4c01c8348541d63579bfa1273b7abca093` exactement, base `055ac431`. Si la branche ou `main` bouge, prévenir avant de fusionner. Bon du premier coup.
+
+**Rejoué par moi (Chromium)** :
+- Cinq fichiers, page en ajout pur (5 lignes, 0 retirée), garde verte, six skills intacts. 49 écrans, mêmes titres et même ordre que `main` aux deux largeurs ; 0 erreur de script, 0 débordement de page, page complète sans reste.
+- Première réponse de m4_1 : de 2 863 à 593 px au téléphone, de 2 161 à 759 px à l'ordinateur. Chaque contrainte (vent, embruns, soleil, chaleur, environnement) s'ouvre sur son propre paragraphe.
+- 20 écrans à choix joués à chaque largeur : un seul message, à 36 px des réponses sur les 19 questions ordinaires.
+- m4_1 : réponse et 3 étoiles retrouvées après rechargement. « Vue entière » ouvre bien tout le document.
+- Manifeste : 1 338 entrées, 0 écart. Trois séances complètes hors connexion (44, 42, 54), page rouverte serveur coupé.
+- Composant modifié, donc serre (35) et lampadaire (37) rejoués à 390 : aucun écart avec `main` ; leurs dix séances complètes hors connexion.
+
+**Non testé par moi** : rotation, téléphone réel, TNI, lecteur d'écran, écoute des voix, impression.
+
+**Deux améliorations à faire dans le lot C**, qui touche déjà le composant. Elles ne bloquent pas.
+1. Téléphone : le cadre montre 158 px d'un document de 2 018 px, et la barre de défilement y est souvent invisible. Sur m4_1 à m4_4, on ne voit que « Acier brut ». Ajouter une courte indication : « Fais défiler pour lire la suite ».
+2. Ordinateur : le cadre fait 250 px avec de larges marges vides. Mettre le document à gauche, plus haut, et les réponses à droite, comme sur le réseau et la serre.
+
+**Suite : le robot**, seul dans sa PR, **point 2 seulement**.
+- Pas de découpage de l'accueil. « Vérifier » et le simulateur restent où ils sont, sans doublon dans la barre du bas.
+- Poser le composant seulement si la page en a besoin ; sinon une retouche plus simple suffit, à expliquer dans le message.
+- Mêmes mesures que pour la station, sans oublier les programmes et les essais du simulateur : ils doivent donner le même résultat qu'avant.
+
+À la fin : `[DESIGN-RENTREE · LOT B ROBOT PRÊT]`.
