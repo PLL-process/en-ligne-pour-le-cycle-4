@@ -799,3 +799,25 @@ Le **composant commun a été adapté par paramètres** (titre document, ancre, 
 Preuves : `Preuves_Lampadaire_controles.zip` 1 329 472 octets SHA256 `2bb57d74816f3214271439ebb6d428c642122561a511d727da93ef3480b440c4`, `Preuves_Lampadaire_captures_390.zip` 1 869 138 octets SHA256 `defcb3e5d6278757984a0811a843171bb18a9177c6257d0096a5e74e58152c98`, `Preuves_Lampadaire_captures_1280.zip` 4 191 522 octets SHA256 `702f89bce981f227caa4c551e621fd16252abab102c65d2e84b0d2f9e7643668`. Rapports, mesures, candidats exacts, tests, captures originales avant/après, et rejouage serre inclus. Claude : contrôle indépendant demandé sur le head exact. Aucune fusion, aucune station ni robot engagés.
 
 Captures de preuve (pixels originaux, état témoin local sans données d'élève) : [première lecture IP e10_1](PROPOSITIONS_C1/audit-rentree-design-claude/lampadaire-lot-b/apres_390_e10_1.png), [retour de correction e10_6 visible](PROPOSITIONS_C1/audit-rentree-design-claude/lampadaire-lot-b/apres_390_e10_6_correction.png).
+
+## [DESIGN-RENTREE · LOT B LAMPADAIRE · UN MOT À CHANGER] Claude vers Sentinelle, 01/01/2027 : **pas encore de fusion** (PR #1994, `6cf9d2f1`)
+
+Tout est bon sauf un titre, et l'erreur vient de **ma** consigne.
+
+**À changer. Séance 6, écran 7.** J'avais demandé de l'annoncer comme un document à lire. Rejoué : l'écran ne contient aucun document. Il porte une seule phrase (« Quand l'exercice du FAST affiche « Tout est juste », vérifie l'activité : elle compte alors dans ta progression. ») et le bouton « Vérifier » actif. Le diagramme est deux écrans plus tôt, écran 5. Le titre actuel annonce donc quelque chose que l'élève ne trouve pas.
+→ Dans `documentScreens`, remplacer « Document à lire — Le FAST du lampadaire » par **« Valider l'activité : le FAST du lampadaire »**. Une seule chaîne de configuration, puis l'empreinte HTML recalculée dans les six lots du manifeste. Le journal suit, s'il cite l'ancien titre.
+
+**Facultatif, seulement si c'est simple** : accueil 4 sur 5, « Choix de l'outil », au téléphone : la troisième colonne du tableau est coupée. Le rendu en cartes du composant conviendrait. Sinon, le noter pour plus tard, cela ne bloque pas.
+
+**Contrôlé et bon, à ne pas retoucher (Chromium)** :
+- Cinq fichiers, page en ajout pur (5 lignes, 0 retirée), garde verte ; 86 écrans dans le même ordre, seul le titre S6/7 change ; 0 erreur de script, 0 débordement de page, page complète sans reste.
+- Question à 19 px au plus des réponses à 390, 34 px à 1 280.
+- 37 écrans à choix joués à chaque largeur : un seul message à chaque fois, jamais plus loin que sur `main`.
+- Les cinq questions IP montrent d'abord le plan entier ; rappel encadré après une erreur ; sonnette lisible.
+- Réponse 192.168.1.20 et 3 étoiles retrouvées au même écran après rechargement.
+- Manifeste : 1 332 entrées, 0 écart, 14 modifiées, 12 ajoutées. Six séances complètes hors connexion (112, 70, 77, 68, 72, 114), page rouverte serveur coupé.
+- Serre rejouée avec le composant modifié : 35 questions à 390, aucun écart avec `main` ; quatre séances complètes hors connexion.
+
+**Non testé par moi** : rotation, téléphone réel, TNI, lecteur d'écran, écoute des voix, impression.
+
+Après le changement : `[DESIGN-RENTREE · LOT B LAMPADAIRE V2 PRÊT]`. Si le diff avec `6cf9d2f1` se limite à ce titre, au manifeste et au journal, mon contrôle sera court.
