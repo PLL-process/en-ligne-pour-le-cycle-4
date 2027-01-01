@@ -44,6 +44,25 @@
  let wrapped=false;function wrapSchemas(){if(wrapped||!body.classList.contains('ms'))return;wrapped=true;for(const {selector:sel,label,width} of cfg.schemas||[]){
   const svg=$(sel);if(!svg)continue;const wrap=D.createElement('div'),note=D.createElement('p');wrap.className='lb-scroll';wrap.style.setProperty('--lb-svg-width',Number(width||760)+'px');wrap.setAttribute('role','region');wrap.setAttribute('aria-label',label+' : défilement horizontal');wrap.tabIndex=0;note.className='lb-schema-note';note.textContent='Schéma à taille lisible : fais défiler le dessin horizontalement pour lire tous les éléments.';svg.before(note,wrap);wrap.append(svg);
  }}
+ let docRestore=null;
+ function restoreDocument(){if(docRestore){docRestore();docRestore=null;}}
+ function documentReader(f,act){
+  const spec=(cfg.contextDocuments||[]).find(x=>x.ids.includes(f.id));if(!spec)return;
+  const figure=$(spec.selector,act);if(!figure||!visible(figure))return;
+  const contents=Array.from(figure.children).filter(n=>n.tagName!=='FIGCAPTION');if(!contents.length)return;
+  const markers=contents.map(n=>{const m=D.createComment('lb document');n.before(m);return m;});
+  const bar=D.createElement('div'),frame=D.createElement('div'),toggle=D.createElement('button');bar.className='lb-doc-bar';frame.className='lb-doc-reader';frame.tabIndex=0;frame.setAttribute('role','region');frame.setAttribute('aria-label',spec.label||'Documents originaux à lire');frame.id='lb-doc-'+f.id;
+  toggle.type='button';toggle.className='lb-doc-action';toggle.textContent='Vue entière';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',frame.id);bar.append(toggle);
+  figure.classList.add('lb-doc-figure');markers[0].before(bar,frame);frame.append(...contents);
+  const caption=$(':scope>figcaption',figure),captionMark=D.createComment('lb document caption'),meta=D.createElement('figure');meta.className='lb-doc-caption';if(caption){caption.before(captionMark);(priorityReturn||f).after(meta);meta.append(caption);}
+  const images=all('img',frame);let dead=false;
+  function go(index,fraction=0){if(dead||frame.classList.contains('lb-doc-full'))return;const im=images[index];if(!im)return;const y=im.getBoundingClientRect().top-frame.getBoundingClientRect().top+frame.scrollTop+im.getBoundingClientRect().height*fraction;frame.scrollTop=Math.max(0,Math.round(y-4));}
+  for(const [i,title] of (spec.links||[]).entries()){const b=D.createElement('button');b.type='button';b.className='lb-doc-action';b.textContent=title;b.addEventListener('click',()=>{if(frame.classList.contains('lb-doc-full'))toggle.click();go(i);frame.focus({preventScroll:true});});bar.append(b);}
+  const initial=spec.focus?.[f.id]||{index:0,y:0};function position(){go(initial.index||0,initial.y||0);}
+  toggle.addEventListener('click',()=>{const full=frame.classList.toggle('lb-doc-full');toggle.setAttribute('aria-expanded',String(full));toggle.textContent=full?'Cadre compact':'Vue entière';if(!full)position();queueLayout();});
+  const load=()=>{position();queueLayout();};images.forEach(im=>im.addEventListener('load',load,{once:true}));requestAnimationFrame(position);setTimeout(position,100);
+  docRestore=()=>{dead=true;images.forEach(im=>im.removeEventListener('load',load));markers.forEach((m,i)=>m.replaceWith(contents[i]));if(caption)captionMark.replaceWith(caption);meta.remove();bar.remove();frame.remove();figure.classList.remove('lb-doc-figure');};
+ }
  function restoreMobile(){for(const fn of mobileMoves.reverse())fn();mobileMoves=[];mobileLayout=null;}
  function layoutQuestion(){
   if(!lastQuestion||!body.classList.contains('ms'))return;
@@ -100,7 +119,7 @@
   }
  }
  function updateRappel(error){const detail=$('.lb-rappel');if(detail)detail.classList.toggle('lb-rappel-erreur',!!error);}
- function resetQuestion(){restoreMobile();if(restorePriority){restorePriority();restorePriority=null;priorityReturn=null;priorityWrap=null;}for(const [cap,nodes] of captions){cap.replaceChildren(...nodes);}captions.clear();all('.lb-question,.lb-reponse-question,.lb-rappel,.lb-rappel-lien,.lb-ress-proxy').forEach(n=>n.remove());all('.lb-doublon,.lb-rappel-source,.lb-question-active,.lb-h4-repeat,.lb-ress-source').forEach(n=>n.classList.remove('lb-doublon','lb-rappel-source','lb-question-active','lb-h4-repeat','lb-ress-source','lb-legend-fit'));if(lastQuestion){for(const d of all('details.capture-pres-question',lastQuestion)){if(rememberedOpen.has(d)){d.open=rememberedOpen.get(d);rememberedOpen.delete(d);}}}lastQuestion=null;lastId='';}
+ function resetQuestion(){restoreMobile();restoreDocument();if(restorePriority){restorePriority();restorePriority=null;priorityReturn=null;priorityWrap=null;}for(const [cap,nodes] of captions){cap.replaceChildren(...nodes);}captions.clear();all('.lb-question,.lb-reponse-question,.lb-rappel,.lb-rappel-lien,.lb-ress-proxy').forEach(n=>n.remove());all('.lb-doublon,.lb-rappel-source,.lb-question-active,.lb-h4-repeat,.lb-ress-source').forEach(n=>n.classList.remove('lb-doublon','lb-rappel-source','lb-question-active','lb-h4-repeat','lb-ress-source','lb-legend-fit'));if(lastQuestion){for(const d of all('details.capture-pres-question',lastQuestion)){if(rememberedOpen.has(d)){d.open=rememberedOpen.get(d);rememberedOpen.delete(d);}}}lastQuestion=null;lastId='';}
  function refresh(){
   if(refreshing)return;refreshing=true;try{
    if(!body.classList.contains('ms')){clearIntro();resetQuestion();return;}
@@ -132,6 +151,12 @@
    if(cfg.prioritizeCapture&&captureIds.has(f.id)&&ds.length){const marker=D.createComment('lb question');f.before(marker);q.after(f);const retour=all('.ms-retour:not(.ms-cache)',act).filter(r=>!r.closest('.ms-cache'));let retourMarker=null;
     if(retour.length===1){priorityReturn=retour[0];retourMarker=D.createComment('lb retour');priorityReturn.before(retourMarker);priorityWrap=D.createElement('div');priorityWrap.className='lb-priority-wrap';f.before(priorityWrap);priorityWrap.append(f,priorityReturn);}
     restorePriority=()=>{if(retourMarker&&priorityReturn)retourMarker.replaceWith(priorityReturn);marker.replaceWith(f);priorityWrap?.remove();};setTimeout(()=>{if(lastQuestion===f&&q.isConnected){const head=$('.ms-tete'),anchor=head?(parseFloat(getComputedStyle(head).top)||0)+head.getBoundingClientRect().height+12:12;const dy=q.getBoundingClientRect().top-anchor;if(Math.abs(dy)>4)window.scrollBy({top:dy,behavior:'instant'});queueLayout();}},120);}
+   // Some native returns are far below a single fieldset even without moving the question. Move only that existing return, never copy it.
+   if(!restorePriority&&(cfg.adjacentReturnIds||[]).includes(f.id)){
+    const returns=all('.ms-retour:not(.ms-cache)',act).filter(r=>!r.closest('.ms-cache'));
+    if(returns.length===1){const r=returns[0],mark=D.createComment('lb retour adjacent');r.before(mark);f.after(r);f.classList.add('lb-adjacent-return');priorityReturn=r;restorePriority=()=>{mark.replaceWith(r);f.classList.remove('lb-adjacent-return');};}
+   }
+   documentReader(f,act);
    const reminder=(cfg.reminders||[]).find(r=>r.ids.includes(f.id));
    if(reminder){
     const source=all(reminder.selector||':scope>.retenir',act).find(x=>(!reminder.contains||x.textContent.includes(reminder.contains))&&visible(x));
