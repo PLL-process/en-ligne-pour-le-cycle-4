@@ -60,8 +60,8 @@
  body.ms .lb-recipe-stack :is(p,li,h3,h4,b,strong){font-size:inherit;line-height:1.5}
  body.ms .lb-plan-table{display:block;min-width:0!important;width:100%!important;font-size:16px!important;line-height:1.45}
  body.ms .lb-plan-table tbody,body.ms .lb-plan-table tr{display:block;width:100%;box-sizing:border-box}
- body.ms .lb-plan-table tr:first-child{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden}
- body.ms .lb-plan-table tr:not(:first-child){border:1px solid var(--border,#376071);border-left:4px solid var(--f27-accent,#19B5C9);border-radius:8px;margin:.45rem 0;padding:.4rem .55rem}
+ body.ms .lb-plan-table tr:has(>th){position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden}
+ body.ms .lb-plan-table tr:not(:has(>th)){border:1px solid var(--border,#376071);border-left:4px solid var(--f27-accent,#19B5C9);border-radius:8px;margin:.45rem 0;padding:.4rem .55rem}
  body.ms .lb-plan-table td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:.5rem;align-items:start;padding:.3rem!important;font-size:16px!important;overflow-wrap:anywhere;word-break:normal}
  body.ms .lb-plan-table td::before{content:attr(data-lb-label);font:600 16px/1.45 system-ui,sans-serif;color:inherit}
  body.ms .lb-diag-text{font-size:16px!important;line-height:1.5}
@@ -89,3 +89,5 @@
  body.ms .lb-priority-wrap>.ms-retour{grid-area:1/1;align-self:start;justify-self:start;box-sizing:border-box;margin:var(--lb-feedback-top,0px) 0 0 var(--lb-feedback-left,0px);width:var(--lb-feedback-width,100%);min-width:0;z-index:1}
  body.ms .lb-priority-wrap>.lb-rappel{grid-area:2/1}
 }
+
+@media screen and (max-width:600px){body.ms .table-scroll:has(.lb-plan-table){overflow-x:hidden;overflow-y:auto;max-height:48vh;overscroll-behavior:contain}.table-scroll .lb-plan-table td{white-space:normal!important}} 
