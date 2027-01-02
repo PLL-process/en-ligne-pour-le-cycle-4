@@ -13,6 +13,7 @@ s'y pose pas.
 
     python3 _outils/epingle_contexte/poser.py <page.html> […]          # poser ou mettre à jour
     python3 _outils/epingle_contexte/poser.py --verifier <page.html> […]  # ne rien écrire : le bloc est-il à jour ?
+    python3 _outils/epingle_contexte/poser.py --profil-t1 <page.html> […]  # activer seulement sur les pages Améthyste autorisées
     python3 _outils/epingle_contexte/poser.py --retirer <page.html> […]
 
 Une page engendrée le reçoit de son générateur, qui appelle `poser(html)` (n°283).
@@ -31,21 +32,40 @@ FIN = "<!-- epingle-contexte : fin -->"
 BLOC_RE = re.compile(r"<!-- epingle-contexte [^ ]+ : début.*?<!-- epingle-contexte : fin -->", re.S)
 
 
-def bloc():
-    return "%s\n<style>\n%s</style>\n<script>\n%s</script>\n%s" % (
-        DEBUT, (ICI / "epingle.css").read_text(encoding="utf-8"), (ICI / "epingle.js").read_text(encoding="utf-8"), FIN)
+def bloc(html="", activer_t1=False):
+    css = (ICI / "epingle.css").read_text(encoding="utf-8")
+    js = (ICI / "epingle.js").read_text(encoding="utf-8")
+    # Lot Améthyste : les autres sorties du poseur restent exactement identiques.
+    if 'id="harmonie-381-t1"' in html and (activer_t1 or 'epingle-fin-t1' in html):
+        css += (ICI / "epingle_t1.css").read_text(encoding="utf-8")
+        js = profil_t1(js)
+    return "%s\n<style>\n%s</style>\n<script>\n%s</script>\n%s" % (DEBUT, css, js, FIN)
+
+
+def profil_t1(js):
+    """Le profil ne modifie que le calcul du cadre, jamais les questions ou réponses."""
+    def une(avant, apres):
+        nonlocal js
+        if js.count(avant) != 1:
+            raise ValueError("Ancre du profil T1 introuvable ou multiple")
+        js = js.replace(avant, apres, 1)
+    une('if (x.closest(".epingle")) return;', 'if (x.closest(".epingle,.re-reserve")) return; // réserve locale, pas une barre du site')
+    une("    poses.forEach(caler1);", "    poses.forEach(caler1);\n    positionT1();")
+    une("  var ecoute = false;", (ICI / "epingle_t1_position.js").read_text(encoding="utf-8") + "\n  var ecoute = false;")
+    une('  function ecouter(){', '  function ecouter(){\n    W.addEventListener("scroll", demanderPositionT1, {passive:true});')
+    return js
 
 
 def retirer(html):
     return BLOC_RE.sub("", html).replace("\n\n</head>", "\n</head>")
 
 
-def poser(html):
+def poser(html, activer_t1=False):
     """La page avec son bloc à jour, à la même place s'il y est déjà. Lève ValueError si deux blocs, ou nulle place."""
     trouves = BLOC_RE.findall(html)
     if len(trouves) > 1:
         raise ValueError("%d blocs epingle-contexte dans la page" % len(trouves))
-    b = bloc()
+    b = bloc(html, activer_t1)
     if trouves:
         return BLOC_RE.sub(lambda _m: b, html, count=1)
     if html.count("</head>") >= 1:
@@ -58,6 +78,7 @@ def poser(html):
 
 def main(args):
     verifier, enlever = "--verifier" in args, "--retirer" in args
+    activer_t1 = "--profil-t1" in args
     pages = [Path(a) for a in args if not a.startswith("--")]
     if not pages:
         print("⛔ EN PANNE : aucune page donnée (n°299)")
@@ -70,7 +91,7 @@ def main(args):
             continue
         avant = p.read_text(encoding="utf-8")
         try:
-            apres = retirer(avant) if enlever else poser(avant)
+            apres = retirer(avant) if enlever else poser(avant, activer_t1=activer_t1)
         except ValueError as err:
             print("⛔ %s : %s" % (p, err))
             pannes += 1

@@ -1712,6 +1712,15 @@ details.epingle pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:visib
 body.light details.epingle,html[data-theme="light"] details.epingle{background:#fff;color:#111}
 @media print{details.epingle{display:none!important}}
 body.ms details.epingle{display:none!important}
+/* Profil Améthyste, n°375/381 : le contexte reste disponible pendant les questions, pas sur leur correction. */
+html:has(style#harmonie-381-t1) body:not(.light) details.epingle {
+  background:var(--f27-surface); color:var(--f27-ink);
+  border-color:var(--f27-border); border-left-color:var(--f27-signature)
+}
+html:has(style#harmonie-381-t1) body:not(.light) details.epingle>.epingle-corps {
+  border-top-color:var(--f27-border)
+}
+html:has(style#harmonie-381-t1) details.epingle.epingle-fin-t1 {position:static}
 </style>
 <script>
 /* Épinglé du contexte — règle d'or n°375 (28/11/2026). Source unique : _outils/epingle_contexte/ (poser.py).
@@ -1886,7 +1895,7 @@ body.ms details.epingle{display:none!important}
   function haut(){
     var h = 0;
     [].forEach.call(D.querySelectorAll("body *"), function(x){
-      if (x.closest(".epingle")) return;
+      if (x.closest(".epingle,.re-reserve")) return; // réserve locale, pas une barre du site
       var s = getComputedStyle(x);
       if ((s.position !== "sticky" && s.position !== "fixed") || s.top === "auto" || s.display === "none") return;
       var r = x.getBoundingClientRect();
@@ -1911,8 +1920,35 @@ body.ms details.epingle{display:none!important}
     hauteur = haut();
     D.documentElement.style.setProperty("--haut-epingle", (hauteur + 4) + "px");
     poses.forEach(caler1);
+    positionT1();
   }
   /* des pages écrivent leurs questions par script, parfois après le chargement : on repasse, sans refaire une série */
+  /* L'épinglé est utile au point de réponse, pas au-dessus de la correction.
+     Le réserver à la série active. Une banque de choix locale garde sa place. */
+  var positionT1EnAttente = false;
+  function positionT1(){
+    poses.forEach(function(p){
+      var qs = p.g.filter(question), der = qs[qs.length - 1];
+      if (!der || p.d.hidden || !der.getClientRects().length) return;
+      var entete = p.d.querySelector("summary");
+      var limite = hauteur + 4 + (entete ? entete.getBoundingClientRect().height : 0);
+      var fin = der.getBoundingClientRect().bottom <= limite;
+      var reserve = [].some.call(p.C.querySelectorAll(".re-reserve"), function(r){
+        var b = r.getBoundingClientRect();
+        return r.innerText.trim() && getComputedStyle(r).position === "sticky" && b.top <= hauteur + 12 && b.bottom > hauteur;
+      });
+      p.d.classList.toggle("epingle-fin-t1", fin || reserve);
+    });
+  }
+  function demanderPositionT1(){
+    if (positionT1EnAttente) return;
+    positionT1EnAttente = true;
+    W.requestAnimationFrame(function(){
+      positionT1EnAttente = false;
+      positionT1();
+    });
+  }
+
   var ecoute = false;
   function essai(){
     try { poser(); caler(); } catch (e) { return; }
@@ -1920,6 +1956,7 @@ body.ms details.epingle{display:none!important}
   }
   function lancer(){ essai(); [100, 400, 1200].forEach(function(ms){ setTimeout(essai, ms); }); }
   function ecouter(){
+    W.addEventListener("scroll", demanderPositionT1, {passive:true});
     var t = null;
     W.addEventListener("resize", function(){ clearTimeout(t); t = setTimeout(caler, 150); });
     if (typeof MutationObserver === "function") new MutationObserver(function(){ clearTimeout(t); t = setTimeout(caler, 150); })
