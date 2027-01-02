@@ -21,7 +21,8 @@ def generer(chemin,role,niveau,html=""):
  sections=re.split(r'/\* (COMMUN|SEQUENCE|QCM|SYNTHESE|LEXIQUE|CRCN) \*/',css)
  commun=sections[2]; active=dict(zip(sections[1::2],sections[2::2])).get(role.upper(),'')
  if role=='support':
-  commun='';active=(chemin/'harmonie_supports.css').read_text()
+  commun='';support=(chemin/'harmonie_supports.css').read_text().split('/* SCRATCH_TOULOUSE */');active=support[0]
+  if 'id="scratch-principal-toulouse"' in html:active+=support[1]
  if role=='crcn':
   commun='';active=active.rsplit('}',1)[0]
  if role=='qcm':active=dict(zip(sections[1::2],sections[2::2]))['SEQUENCE']+active
