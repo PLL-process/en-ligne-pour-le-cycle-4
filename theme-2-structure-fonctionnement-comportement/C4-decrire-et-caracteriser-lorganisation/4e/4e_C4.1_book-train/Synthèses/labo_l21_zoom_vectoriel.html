@@ -10,4 +10,53 @@ fieldset{border:0;padding:0;margin:12px 0;display:flex;flex-wrap:wrap;gap:8px}le
 <p class="hint"><b>À toi de constater :</b> à 400 %, où vois-tu les petits carrés ? Pourquoi le rendu est-il différent ? Reviens à 100 % pour vérifier que les deux dessins représentent bien la même chose.</p>
 <div class="links"><a id="downloadSvg" download="livre_comparaison.svg" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTAiIGhlaWdodD0iOTAiIHZpZXdCb3g9IjAgMCAxNTAgOTAiPjxyZWN0IHdpZHRoPSIxNTAiIGhlaWdodD0iOTAiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIyMiIgeT0iMTIiIHdpZHRoPSIxMDYiIGhlaWdodD0iNjYiIHJ4PSI4IiBmaWxsPSIjZWFmNGZiIiBzdHJva2U9IiMxYjQyNWYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zNyAzMyBRNTUgMjYgNzQgMzUgUTkzIDI2IDExMSAzMyBMMTExIDYxIFE5MSA1NSA3NCA2NSBRNTYgNTUgMzcgNjEgWiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMjM0YTY5IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik03NCAzNVY2NU00NSA0MVE1NyAzNyA2NyA0M000NSA0OFE1NyA0NCA2NyA1ME04MSA0M1E5NCAzNyAxMDMgNDFNODEgNTBROTQgNDQgMTAzIDQ4IiBzdHJva2U9IiM0MjY4ODEiIHN0cm9rZS13aWR0aD0iMS4yIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxMTIiIGN5PSIyMSIgcj0iNyIgZmlsbD0iIzIwYTQ4NSIgc3Ryb2tlPSIjMWI0MjVmIiBzdHJva2Utd2lkdGg9IjEiLz48L3N2Zz4K">Télécharger le SVG</a><a id="downloadPng" download="livre_comparaison.png" hidden>Télécharger le PNG</a></div>
 <p id="ready" role="status" class="size">Création du PNG à partir de la seule image SVG…</p><p class="size">Les tailles de fichiers varient selon le dessin, la résolution et la compression. Le PNG est réellement calculé par le navigateur à partir du SVG, sans réseau ni conversion extérieure. Le dessin ne représente aucun algorithme à compléter.</p><noscript><p>Pour afficher le deuxième document et le zoom, active JavaScript. Le SVG reste téléchargeable.</p></noscript>
-<script>('use strict');const vec=document.getElementById('vec'),ras=document.getElementById('ras'),ready=document.getElementById('ready');function encode(){try{const ctx=ras.getContext('2d');ctx.clearRect(0,0,150,90);ctx.drawImage(vec,0,0,150,90);let a=document.getElementById('downloadPng');a.href=ras.toDataURL('image/png');a.hidden=false;ready.textContent='PNG créé : 150 × 90 pixels, téléchargement disponible.';}catch(e){ready.textContent='Impossible de créer le PNG : essaie après avoir rechargé.'}}if(vec.complete&&vec.naturalWidth)encode();else vec.addEventListener('load',encode,{once:true});vec.addEventListener('error',()=>{ready.textContent='Le document source n’a pas pu être lu.'});function setZoom(z){if(![1,2,4].includes(z))return;for(const el of [vec,ras])el.style.transform='scale('+z+')';for(const btn of document.querySelectorAll('[data-z]'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.z)===z));document.getElementById('stat').textContent='Zoom '+(z*100)+' % : '+(z===1?'dessin entier.':'détail central, même échelle pour les deux documents.')}for(const btn of document.querySelectorAll('[data-z]'))btn.addEventListener('click',()=>setZoom(Number(btn.dataset.z)));</script></body></html>
+<script>('use strict');const vec=document.getElementById('vec'),ras=document.getElementById('ras'),ready=document.getElementById('ready');function encode(){try{const ctx=ras.getContext('2d');ctx.clearRect(0,0,150,90);ctx.drawImage(vec,0,0,150,90);let a=document.getElementById('downloadPng');a.href=ras.toDataURL('image/png');a.hidden=false;ready.textContent='PNG créé : 150 × 90 pixels, téléchargement disponible.';}catch(e){ready.textContent='Impossible de créer le PNG : essaie après avoir rechargé.'}}if(vec.complete&&vec.naturalWidth)encode();else vec.addEventListener('load',encode,{once:true});vec.addEventListener('error',()=>{ready.textContent='Le document source n’a pas pu être lu.'});function setZoom(z){if(![1,2,4].includes(z))return;for(const el of [vec,ras])el.style.transform='scale('+z+')';for(const btn of document.querySelectorAll('[data-z]'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.z)===z));document.getElementById('stat').textContent='Zoom '+(z*100)+' % : '+(z===1?'dessin entier.':'détail central, même échelle pour les deux documents.')}for(const btn of document.querySelectorAll('[data-z]'))btn.addEventListener('click',()=>setZoom(Number(btn.dataset.z)));</script><!-- harmonie-381-t2 : début — source _outils/jetons/poser_harmonie_t2.py -->
+<style id="harmonie-381-t2">
+@media screen {
+:root {
+  --f27-bg:#0C1824;
+  --f27-ink:#EDF8FB;
+  --f27-signature:#19B5C9;
+  --f27-accent:#78E5E8;
+  --f27-grad-a:#164F62;
+  --f27-grad-b:#173847;
+  --f27-surface:#122B3B;
+  --f27-surface-2:#172F3A;
+  --f27-border:#6099A4;
+  --f27-btn-dark:#235564;
+  --f27-muted:#C1D9E3;
+  --f27-backdrop:#0D222B;
+  --f27-nav:#0D1D25;
+  --f27-haze:#163845;
+  --f27-niveau:#7DB3F0;
+  --f27-crcn-bg:#23343F;
+  --f27-crcn-border:#819AA9;
+  --f27-crcn-text:#D2E2EB;
+}
+/* Supports clairs/scientifiques : la navigation et les commandes prennent le thème, les documents et couleurs scientifiques sont intacts. */
+html:has(style[id^="harmonie-381-t"]) body #navharm,html:has(style[id^="harmonie-381-t"]) body .ms-tete,html:has(style[id^="harmonie-381-t"]) body .ms-pied {background:var(--f27-nav);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body #navharm a,html:has(style[id^="harmonie-381-t"]) body :is(.ms-quitter,.ms-figer,.ms-prec,.ms-verif) {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body .ms-pied .ms-btn.ms-suiv {background:var(--f27-signature);border-color:var(--f27-signature);color:var(--f27-bg)}
+html:has(style[id^="harmonie-381-t"]) body :is(.ms-ou,.ms-ou small) {color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body .ms-pas:not(.ici):not(.fait):not(.repondu)::before {background:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body .ms-pas.ici::before {background:var(--f27-signature)}
+html:has(style[id^="harmonie-381-t"]) body .hl-garder {border-top-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body :is(.hl-bouton,a.button.primary,button#step) {background:var(--f27-btn-dark);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body :is(.hl-bouton,a.button.primary,button#step):hover {background:var(--f27-surface);border-color:var(--f27-accent);color:var(--f27-ink)}
+/* Une interface d'observation nocturne garde les tracés, mesures et repères lumineux. */
+html:has(style[id^="harmonie-381-t"]) body .tabs button:not([aria-pressed=true]):not(.active):not(.actif) {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body :is(div.metric,div.panel):not(.ok):not(.err):not(.warn) {background-color:var(--f27-surface)}
+html:has(style[id^="harmonie-381-t"]) body aside.panel select {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-ink)}
+/* Le cours binaire a un mode clair/sombre réel ; préserver ses couleurs de codage et le basculement natif. */
+html[data-theme="dark"]:has(style[id^="harmonie-381-t"]) {--paper:var(--f27-backdrop);--surface:var(--f27-surface);--line:var(--f27-border);--ink:var(--f27-ink);--muted:var(--f27-muted)}
+html:has(style[id^="harmonie-381-t"]) body .hero-actions a.button.primary {background:var(--f27-btn-dark);color:var(--f27-ink);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body .skip-link:focus {background:var(--f27-btn-dark);color:var(--f27-ink)}
+/* Commandes de zoom : état de sélection conservé par le relief et aria-pressed, couleur de cadre Lagon. */
+html:has(style[id^="harmonie-381-t"]) body button[data-z][aria-pressed=true],html:has(style[id^="harmonie-381-t"]) body .tabs button[aria-pressed=true] {background:var(--f27-btn-dark);border-color:var(--f27-signature);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body button[data-z][aria-pressed=false] {border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body .meterbox .bar {background:var(--f27-surface)}
+
+}
+</style>
+<!-- harmonie-381-t2 : fin -->
+</body></html>

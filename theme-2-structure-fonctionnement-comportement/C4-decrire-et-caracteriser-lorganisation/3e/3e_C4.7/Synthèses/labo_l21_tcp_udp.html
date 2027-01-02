@@ -1,3 +1,52 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Faire parvenir des morceaux · modèle TCP/UDP</title><style>*{box-sizing:border-box}body{max-width:950px;margin:0 auto;padding:16px;background:#f4f8fc;color:#16344c;font:16px/1.5 system-ui,sans-serif}h1{font-size:clamp(1.45rem,4vw,2.1rem)}p{margin:.5em 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}.panel{background:#fff;border:1px solid #aac2d0;border-radius:16px;padding:16px;min-width:0}.tag{color:#11604e;font-weight:700}.strip{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;margin:10px 0}.piece{border:2px solid #1c5673;background:#e8f4fa;border-radius:7px;min-width:34px;padding:8px;text-align:center;font-weight:700}.lost{background:#fff2eb;border-color:#9c4a27}.wait{background:#fff9dd;border-color:#997218}.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;min-height:44px;padding:8px 14px;border:2px solid #345b73;border-radius:8px;background:#fff;color:#16344c;font-weight:650}button:first-child{background:#183f5d;color:white}button:disabled{opacity:.55}button:focus-visible{outline:3px solid #e68a13;outline-offset:3px}.hint{border-left:4px solid #287f73;padding:8px;background:#edf7f4}.note{font-size:.875rem;color:#436277}</style></head>
 <body><p class="tag">3e · Sainte-Luce · C4.7</p><h1>Le même incident, deux transports</h1><p>Un message fictif de quatre morceaux part de la salle de technologie. Nous imposons le même incident à deux modèles pédagogiques : le morceau 2 manque au premier passage, les autres arrivent dans le désordre.</p><div class="btns"><button id="step" type="button">Étape suivante</button><button id="reset" type="button">Recommencer</button></div><p id="stat" role="status">Prêt.</p><section class="panel"><h2>Arrivées sur le réseau</h2><div class="strip" id="network" aria-label="Arrivées simulées"></div></section><div class="grid"><section class="panel"><h2>TCP, flux d’octets ordonné</h2><p>Données rendues disponibles à l'application dans l'ordre :</p><div id="tcp" class="strip"></div><p>Morceaux arrivés mais en attente :</p><div id="waiting" class="strip"></div></section><section class="panel"><h2>UDP, datagrammes</h2><p>Datagrammes reçus dans cet ordre par l'application :</p><div class="strip" id="udp"></div><p class="note">UDP ne garantit pas la livraison ni l’ordre ; l'application peut mettre en œuvre ses propres mécanismes.</p></section></div><p class="hint"><b>Observe :</b> à quel moment le premier modèle peut-il compléter le message ? Le deuxième modèle reçoit-il automatiquement le morceau manquant ?</p><p class="note">Simulation locale, sans connexion ni émission réelles. Les numéros représentent des morceaux dans le modèle, pas des champs IP ; TCP possède notamment des numéros de séquence d’octets. Les délais réels et mécanismes TCP sont simplifiés. Le modèle présente un cas où une retransmission réussit, pas une garantie de réussite en cas de panne persistante.</p><p class="note">Sources techniques : <a href="https://www.rfc-editor.org/rfc/rfc9293.html" target="_blank" rel="noopener">RFC 9293 (TCP)</a> et <a href="https://www.rfc-editor.org/info/rfc8085/" target="_blank" rel="noopener">RFC 8085 (UDP)</a>. La simulation fonctionne hors ligne.</p><noscript>Active JavaScript pour jouer les étapes.</noscript>
-<script>('use strict');const events=[{kind:'arrive',n:3,label:'Arrivée du morceau 3.'},{kind:'arrive',n:1,label:'Arrivée du morceau 1.'},{kind:'lost',n:2,label:'Le morceau 2 manque au premier passage.'},{kind:'arrive',n:4,label:'Arrivée du morceau 4.'},{kind:'recover',n:2,label:'Dans le modèle TCP, la retransmission du morceau 2 réussit ; aucune retransmission automatique n’est faite par UDP.'}];function state(count){const arrived=[],tcpSet=new Set(),network=[];for(const e of events.slice(0,count)){network.push(e);if(e.kind==='arrive'){arrived.push(e.n);tcpSet.add(e.n)}if(e.kind==='recover')tcpSet.add(e.n)}const tcp=[];for(let n=1;n<=4&&tcpSet.has(n);n++)tcp.push(n);const waiting=[...tcpSet].filter(n=>!tcp.includes(n)).sort((a,b)=>a-b);return{arrived,tcp,waiting,network}}const $=id=>document.getElementById(id);let count=0;function chip(n,kind=''){const e=document.createElement('span');e.className='piece '+kind;e.textContent=String(n);return e}function render(){const s=state(count);for(const id of ['network','tcp','waiting','udp'])$(id).replaceChildren();for(const e of s.network)$('network').append(chip(e.kind==='lost'?'2 manquant':e.kind==='recover'?'2 retransmis TCP':e.n,e.kind==='lost'?'lost':''));for(const n of s.tcp)$('tcp').append(chip(n));for(const n of s.waiting)$('waiting').append(chip(n,'wait'));for(const n of s.arrived)$('udp').append(chip(n));$('stat').textContent=count?events[count-1].label:'Prêt : aucun morceau reçu.';$('step').disabled=count>=events.length}$('step').addEventListener('click',()=>{if(count<events.length){count++;render()}});$('reset').addEventListener('click',()=>{count=0;render()});render();</script></body></html>
+<script>('use strict');const events=[{kind:'arrive',n:3,label:'Arrivée du morceau 3.'},{kind:'arrive',n:1,label:'Arrivée du morceau 1.'},{kind:'lost',n:2,label:'Le morceau 2 manque au premier passage.'},{kind:'arrive',n:4,label:'Arrivée du morceau 4.'},{kind:'recover',n:2,label:'Dans le modèle TCP, la retransmission du morceau 2 réussit ; aucune retransmission automatique n’est faite par UDP.'}];function state(count){const arrived=[],tcpSet=new Set(),network=[];for(const e of events.slice(0,count)){network.push(e);if(e.kind==='arrive'){arrived.push(e.n);tcpSet.add(e.n)}if(e.kind==='recover')tcpSet.add(e.n)}const tcp=[];for(let n=1;n<=4&&tcpSet.has(n);n++)tcp.push(n);const waiting=[...tcpSet].filter(n=>!tcp.includes(n)).sort((a,b)=>a-b);return{arrived,tcp,waiting,network}}const $=id=>document.getElementById(id);let count=0;function chip(n,kind=''){const e=document.createElement('span');e.className='piece '+kind;e.textContent=String(n);return e}function render(){const s=state(count);for(const id of ['network','tcp','waiting','udp'])$(id).replaceChildren();for(const e of s.network)$('network').append(chip(e.kind==='lost'?'2 manquant':e.kind==='recover'?'2 retransmis TCP':e.n,e.kind==='lost'?'lost':''));for(const n of s.tcp)$('tcp').append(chip(n));for(const n of s.waiting)$('waiting').append(chip(n,'wait'));for(const n of s.arrived)$('udp').append(chip(n));$('stat').textContent=count?events[count-1].label:'Prêt : aucun morceau reçu.';$('step').disabled=count>=events.length}$('step').addEventListener('click',()=>{if(count<events.length){count++;render()}});$('reset').addEventListener('click',()=>{count=0;render()});render();</script><!-- harmonie-381-t2 : début — source _outils/jetons/poser_harmonie_t2.py -->
+<style id="harmonie-381-t2">
+@media screen {
+:root {
+  --f27-bg:#0C1824;
+  --f27-ink:#EDF8FB;
+  --f27-signature:#19B5C9;
+  --f27-accent:#78E5E8;
+  --f27-grad-a:#164F62;
+  --f27-grad-b:#173847;
+  --f27-surface:#122B3B;
+  --f27-surface-2:#172F3A;
+  --f27-border:#6099A4;
+  --f27-btn-dark:#235564;
+  --f27-muted:#C1D9E3;
+  --f27-backdrop:#0D222B;
+  --f27-nav:#0D1D25;
+  --f27-haze:#163845;
+  --f27-niveau:#F0A878;
+  --f27-crcn-bg:#23343F;
+  --f27-crcn-border:#819AA9;
+  --f27-crcn-text:#D2E2EB;
+}
+/* Supports clairs/scientifiques : la navigation et les commandes prennent le thème, les documents et couleurs scientifiques sont intacts. */
+html:has(style[id^="harmonie-381-t"]) body #navharm,html:has(style[id^="harmonie-381-t"]) body .ms-tete,html:has(style[id^="harmonie-381-t"]) body .ms-pied {background:var(--f27-nav);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body #navharm a,html:has(style[id^="harmonie-381-t"]) body :is(.ms-quitter,.ms-figer,.ms-prec,.ms-verif) {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body .ms-pied .ms-btn.ms-suiv {background:var(--f27-signature);border-color:var(--f27-signature);color:var(--f27-bg)}
+html:has(style[id^="harmonie-381-t"]) body :is(.ms-ou,.ms-ou small) {color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body .ms-pas:not(.ici):not(.fait):not(.repondu)::before {background:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body .ms-pas.ici::before {background:var(--f27-signature)}
+html:has(style[id^="harmonie-381-t"]) body .hl-garder {border-top-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body :is(.hl-bouton,a.button.primary,button#step) {background:var(--f27-btn-dark);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body :is(.hl-bouton,a.button.primary,button#step):hover {background:var(--f27-surface);border-color:var(--f27-accent);color:var(--f27-ink)}
+/* Une interface d'observation nocturne garde les tracés, mesures et repères lumineux. */
+html:has(style[id^="harmonie-381-t"]) body .tabs button:not([aria-pressed=true]):not(.active):not(.actif) {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body :is(div.metric,div.panel):not(.ok):not(.err):not(.warn) {background-color:var(--f27-surface)}
+html:has(style[id^="harmonie-381-t"]) body aside.panel select {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-ink)}
+/* Le cours binaire a un mode clair/sombre réel ; préserver ses couleurs de codage et le basculement natif. */
+html[data-theme="dark"]:has(style[id^="harmonie-381-t"]) {--paper:var(--f27-backdrop);--surface:var(--f27-surface);--line:var(--f27-border);--ink:var(--f27-ink);--muted:var(--f27-muted)}
+html:has(style[id^="harmonie-381-t"]) body .hero-actions a.button.primary {background:var(--f27-btn-dark);color:var(--f27-ink);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body .skip-link:focus {background:var(--f27-btn-dark);color:var(--f27-ink)}
+/* Commandes de zoom : état de sélection conservé par le relief et aria-pressed, couleur de cadre Lagon. */
+html:has(style[id^="harmonie-381-t"]) body button[data-z][aria-pressed=true],html:has(style[id^="harmonie-381-t"]) body .tabs button[aria-pressed=true] {background:var(--f27-btn-dark);border-color:var(--f27-signature);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body button[data-z][aria-pressed=false] {border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body .meterbox .bar {background:var(--f27-surface)}
+
+}
+</style>
+<!-- harmonie-381-t2 : fin -->
+</body></html>
