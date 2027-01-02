@@ -1,0 +1,72 @@
+/* Source commune : harmonisation du cadre éditorial. Aucune valeur hexadécimale ici.
+   Scope : activation explicite de la feuille générée. Les états, codes, médias,
+   simulateurs et impressions ne sont pas repeints. */
+@media screen {
+html[data-fraicheur-theme] {background-color:var(--f27-backdrop)}
+html[data-fraicheur-theme] .ms-tete {
+  background:var(--f27-surface);border-color:var(--f27-border)
+}
+html[data-fraicheur-theme] .ms-ou {color:var(--f27-ink)}
+html[data-fraicheur-theme] .ms-ou small {color:var(--f27-muted)}
+html[data-fraicheur-theme] .ms-pas:not(.fait):not(.repondu):not(.ici)::before {background:var(--f27-btn-dark)}
+html[data-fraicheur-theme] .ms-pas.fait:not(.ici)::before {background:var(--f27-muted)}
+html[data-fraicheur-theme] .ms-pas.repondu:not(.ici)::before {box-shadow:inset 0 0 0 2px var(--f27-muted)}
+html[data-fraicheur-theme] .ms-pas.ici::before {background:var(--f27-accent)}
+html[data-fraicheur-theme] .seance-titre,
+html[data-fraicheur-theme] .seances-nav a {
+  background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-accent)
+}
+html[data-fraicheur-theme] .seances-nav a b,
+html[data-fraicheur-theme] .seance-fin a {color:var(--f27-accent)}
+html[data-fraicheur-theme] .seances-nav a:hover {border-color:var(--f27-accent)}
+html[data-fraicheur-theme] .seance-note,
+html[data-fraicheur-theme] .seances-nav a span:not(.seance-avance) {color:var(--f27-muted)}
+html[data-fraicheur-theme] .card:not(.securite):not(.correction) > h3,
+html[data-fraicheur-theme] .card:not(.securite):not(.correction) > h4,
+html[data-fraicheur-theme] #complements .consigne > h3,
+html[data-fraicheur-theme] .card .caption > h2,
+html[data-fraicheur-theme] .card .ligne-titre,
+html[data-fraicheur-theme] .card .grid > div > h4:not(.sim-titre) {color:var(--f27-accent)}
+/* Code dans un titre : garde le jeton historique de code, non le titre décoratif. */
+html[data-fraicheur-theme] .card:not(.securite):not(.correction) > h3 code:not([class]),
+html[data-fraicheur-theme] #complements .consigne > h3 code:not([class]) {color:var(--gold)}
+html[data-fraicheur-theme] .qnum {background:var(--f27-btn-dark);color:var(--f27-ink)}
+html[data-fraicheur-theme] .etat-item:not(.reussi):not(.reprendre) {
+  background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-muted)
+}
+html[data-fraicheur-theme] .card:is(#m1,#m2,#m3,#m4,#m5,#m6,#A7):not(.state-ok):not(.state-bad) {
+  border-left-color:var(--f27-signature);
+  background:linear-gradient(155deg,var(--f27-surface),var(--f27-surface-2))
+}
+html[data-fraicheur-theme] .rappel-spiralaire,
+html[data-fraicheur-theme] .savoir,
+html[data-fraicheur-theme] #complements .consigne {
+  background:var(--f27-surface-2);border-left-color:var(--f27-signature)
+}
+html[data-fraicheur-theme] .ligne-doc,
+html[data-fraicheur-theme] .cas li,
+html[data-fraicheur-theme] .attendu {
+  background:var(--f27-surface-2);border-color:var(--f27-border)
+}
+html[data-fraicheur-theme] .cdc th,
+html[data-fraicheur-theme] .table th {background:var(--f27-surface);color:var(--f27-accent)}
+html[data-fraicheur-theme] .cdc td,html[data-fraicheur-theme] .cdc th {border-color:var(--f27-border)}
+html[data-fraicheur-theme] details.aide {
+  background:var(--f27-surface-2);border-color:var(--f27-border)
+}
+html[data-fraicheur-theme] details.aide > summary {color:var(--f27-accent)}
+html[data-fraicheur-theme] .voix-consigne:not([aria-pressed=true]){
+  background:var(--f27-surface-2);color:var(--f27-ink);border-color:var(--f27-border)
+}
+html[data-fraicheur-theme] .voix-consigne:not([aria-pressed=true]):hover{
+  background:var(--f27-btn-dark);border-color:var(--f27-accent)
+}
+html[data-fraicheur-theme] input:is([type=text],[type=number]):not([disabled]),
+html[data-fraicheur-theme] textarea:not(.editeur-py-code):not([disabled]) {
+  border-color:var(--f27-border)
+}
+/* Le module de copie hors ligne conserve son fond clair ; son libellé
+   doit y prendre l'encre sombre de la palette et non le bleu clair du TP. */
+html[data-fraicheur-theme] .hl-s-ligne label[for="hl-s-choix"] {color:var(--bg)}
+
+}
