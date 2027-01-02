@@ -2526,5 +2526,195 @@ body.b9-memory .bloc[data-b9-hidden="true"] > :not(h2):not(.b9-actions){display:
  blocks.forEach(b=>{b.querySelector('[data-b9-reveal]').addEventListener('click',()=>{setBlock(b,b.dataset.b9Hidden!=='true')});b.querySelector('[data-b9-clear]').addEventListener('click',()=>{b.querySelector('[contenteditable]').textContent='';setBlock(b,true);b.querySelector('[contenteditable]').focus()});});
 })();
 </script>
+<!-- harmonie-381-t3 : début — source _outils/jetons/poser_harmonie_t2.py -->
+<style id="harmonie-381-t3">
+@media screen {
+:root {
+  --f27-bg:#0C1824;
+  --f27-ink:#EDF8FB;
+  --f27-signature:#536DFF;
+  --f27-accent:#B5C0FF;
+  --f27-grad-a:#273D83;
+  --f27-grad-b:#1A2B55;
+  --f27-surface:#182744;
+  --f27-surface-2:#182337;
+  --f27-border:#7A89C9;
+  --f27-btn-dark:#354B8F;
+  --f27-muted:#CFD9F9;
+  --f27-backdrop:#111F37;
+  --f27-nav:#111B30;
+  --f27-haze:#1D3056;
+  --f27-niveau:#F0A878;
+  --f27-crcn-bg:#23343F;
+  --f27-crcn-border:#819AA9;
+  --f27-crcn-text:#D2E2EB;
+}
+
+html:not(:has(body.light)) {background-color:var(--f27-backdrop)}
+html body:not(.light) {
+  background:radial-gradient(ellipse at 50% 0,var(--f27-grad-a),transparent 65%),
+    linear-gradient(160deg,var(--f27-backdrop),var(--f27-haze) 66%,var(--f27-backdrop));
+  background-color:var(--f27-backdrop);
+}
+html body:not(.light) h1:not(:has(code,pre)) {color:var(--f27-accent)}
+html body:not(.light) .subtitle,
+html body:not(.light) .sous-titre-mission,
+html body:not(.light) .sub,
+html body:not(.light) .sous {color:var(--f27-muted)}
+html body:not(.light) #navharm {background:var(--f27-nav);border-bottom-color:var(--f27-border)}
+html body:not(.light) #navharm a {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
+html body:not(.light) #navharm a:hover {color:var(--f27-accent);border-color:var(--f27-accent)}
+html body:not(.light) .badges > .badge {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-muted)}
+html body:not(.light) .badges > .badge:is(.theme,.code) {background:var(--f27-surface);color:var(--f27-accent)}
+html body:not(.light) .badges > .badge.niveau {color:var(--f27-niveau)}
+html body:not(.light) .badges > .badge.crcn,
+html body:not(.light) .cartouche-crcn {background:var(--f27-crcn-bg);border-color:var(--f27-crcn-border);color:var(--f27-crcn-text)}
+html body:not(.light) .cartouche-crcn :is(b,strong,a) {color:var(--f27-crcn-text)}
+html body:not(.light) .ms-tete {background:var(--f27-surface);border-color:var(--f27-border)}
+html body:not(.light) .ms-ou {color:var(--f27-ink)}
+html body:not(.light) .ms-ou small {color:var(--f27-muted)}
+html body:not(.light) .ms-pas:not(.fait):not(.repondu):not(.ici)::before {background:var(--f27-btn-dark)}
+html body:not(.light) .ms-pas.fait:not(.ici)::before {background:var(--f27-muted)}
+html body:not(.light) .ms-pas.repondu:not(.ici)::before {box-shadow:inset 0 0 0 2px var(--f27-muted)}
+html body:not(.light) .ms-pas.ici::before {background:var(--f27-accent)}
+html body:not(.light) .ms-pied {background:var(--f27-nav);border-top-color:var(--f27-border)}
+html body:not(.light) .ms-pied .ms-btn.ms-prec {color:var(--f27-muted);border-color:var(--f27-border)}
+html body:not(.light) .ms-pied .ms-btn.ms-suiv:not([data-rentree-c1]) {
+ background:var(--f27-accent);border-color:var(--f27-accent);color:var(--f27-bg)
+}
+html body:not(.light) .voix-consigne:not([aria-pressed=true]){
+ background:var(--f27-surface-2);color:var(--f27-ink);border-color:var(--f27-border)
+}
+html body:not(.light) .voix-consigne:not([aria-pressed=true]):hover{
+ background:var(--f27-btn-dark);border-color:var(--f27-accent)
+}
+html body:not(.light) .hl-s-ligne label[for="hl-s-choix"] {color:var(--bg)}
+html body:not(.light) .trois-lignes-liste > li {border-left-color:var(--f27-signature)}
+html body:not(.light) .toolbar .btn:is(#btnPrint,#btnSave,.ghost):not([data-rentree-c1]) {
+ background:var(--f27-btn-dark);color:var(--f27-ink);border-color:var(--f27-border)
+}
+/* Crédits et référentiel : une nouvelle surface ne doit pas rendre le texte ancien illisible. */
+html body:not(.light) footer,html body:not(.light) footer p,html body:not(.light) footer a:not(.btn-haut):not(.btn),
+html body:not(.light) .licence-cc,html body:not(.light) .licence-cc a {color:var(--f27-muted)}
+html body:not(.light) .btn-haut {background:var(--f27-accent);color:var(--f27-bg)}
+html body:not(.light) details.referentiel-replie {background:var(--f27-surface-2);border-color:var(--f27-border)}
+html body:not(.light) details.referentiel-replie>summary {color:var(--f27-accent)}
+html body:not(.light) .identite input:not([disabled]) {background:var(--f27-surface-2);border-color:var(--f27-border)}
+/* Cartouches documentaires clairs : l'encre doit rester sombre. */
+html body:not(.light) figure[style*="background:#fff"] figcaption,
+html body:not(.light) figure[style*="background:#fff"] figcaption a,
+html body:not(.light) figure[id^="lot22-"] figcaption a {color:var(--f27-bg)}
+html body:not(.light) .lb-schema-note {background:var(--f27-surface);color:var(--f27-ink)}
+/* V2 : les anciens bleus purement décoratifs ne doivent plus revenir dans les formulaires et commandes. */
+html body:not(.light) .identite label {color:var(--f27-muted)}
+html body:not(.light) :is(.tag,.meta-grid>div,.confiance label) {background:var(--f27-surface-2);border-color:var(--f27-border)}
+html body:not(.light) .meta-grid>div>b {color:var(--f27-accent)}
+html body:not(.light) :is(.assoc,.exo,.identite,.confiance) :is(input[type=text],input[type=number],input[type=date],select,textarea):not([disabled]):not([readonly]):not(:is(pre,code,svg) *) {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-ink)}
+html body:not(.light) :is(.assoc,.exo,.identite) :is(input,textarea):not([disabled]):not([readonly])::placeholder {color:var(--f27-muted);opacity:1}
+html body:not(.light) .btn:not(.warn):not(.ok):not(.err):not(.danger):not(.correction):not(.success):not(.mode-actif):not(.actif):not(.qcm):not([data-rentree-c1]):not([disabled]):not(:is(pre,code,svg,.correction,.feedback,.indice-zone,.retenir,.erreurs) *) {background:var(--f27-btn-dark);border-color:var(--f27-border);color:var(--f27-ink)}
+html body:not(.light) .btn.ghost:not([data-rentree-c1]):not([disabled]) {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
+html body:not(.light) .btn:not(.warn):not(.ok):not(.err):not(.danger):not(.correction):not(.success):not([data-rentree-c1]):not([disabled]):not(:is(pre,code,svg,.correction,.feedback,.indice-zone,.retenir,.erreurs) *):hover {border-color:var(--f27-accent)}
+html body:not(.light) :is(.critere,.progress-label,.q-figure figcaption,.timer-off) {color:var(--f27-muted)}
+html body:not(.light) details:not([class]):not(:is(pre,code,.correction,.feedback,.retenir,.erreurs) *) {background:var(--f27-surface-2);border-color:var(--f27-border)}
+html body:not(.light) details:not([class])>summary {color:var(--f27-accent)}
+html body:not(.light) .cartouche-crcn {background:var(--f27-crcn-bg);border-color:var(--f27-crcn-border);color:var(--f27-crcn-text)}
+html body:not(.light) .cartouche-crcn :is(h2,h3,b,strong,a) {color:var(--f27-crcn-text)}
+
+html body:not(.light) .bloc:not(.retenir):not(.piege):not(.correction):not(.securite) {background:var(--f27-surface);border-color:var(--f27-border)}
+html body:not(.light) :is(.bloc>h2,.page>h2):not(:has(code,pre)):not(.ok):not(.err):not(.warn) {color:var(--f27-accent);border-bottom-color:var(--f27-border)}
+html body:not(.light) .cartes a {background:var(--f27-surface);border-color:var(--f27-border)}
+html body:not(.light) .cartes a:hover {border-color:var(--f27-accent)}
+/* Les tables sans classe et sans style explicite dans une synthèse sont des cadres de lecture. */
+html body:not(.light) .bloc table:not([class]):not([style]) :is(th,td):not([class]):not([style]):not(:is(.retenir,.piege,.correction,.securite) *) {border-color:var(--f27-border)}
+html body:not(.light) .bloc table:not([class]):not([style]) th:not([class]):not([style]):not(:has(code,pre)):not(:is(.retenir,.piege,.correction,.securite) *) {background:var(--f27-btn-dark);color:var(--f27-ink)}
+
+/* Commande de continuité, décorative et non un état réseau : couleur du thème. */
+html body .hl-garder {border-top-color:var(--f27-border)}
+html body .hl-garder .hl-bouton {background:var(--f27-btn-dark);border-color:var(--f27-border);color:var(--f27-ink)}
+html body .hl-garder .hl-bouton:hover {background:var(--f27-surface);border-color:var(--f27-accent);color:var(--f27-ink)}
+/* n°381 : surfaces d'interface neutres oubliées par la première passe.
+   Couleurs exclusivement issues des rôles F27 ; les glyphes, code, SVG, états et médias restent natifs. */
+html:has(style[id^="harmonie-381-t"]) body:not(.light) #billet .qcm-groupe {border-left-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) #billet .qcm-option:not(:has(input:checked)):not(.bonne):not(.mauvaise):not(.juste):not(.faux) {background:var(--f27-surface-2);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) #billet .qcm-option:has(input:checked):not(.bonne):not(.mauvaise):not(.juste):not(.faux):not(:is(.ms-juste,.ms-faux) *) {background:var(--f27-btn-dark);border-color:var(--f27-accent)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) #billet .qcm-option input[type=radio] {accent-color:var(--f27-signature)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) #billet .qcm-option:hover:not(:has(input:checked)),html:has(style[id^="harmonie-381-t"]) body:not(.light) #billet .qcm-option:focus-within:not(:has(input:checked)) {border-color:var(--f27-accent)}
+/* Une légende, une fiche de mot et ses commandes ne sont pas un code scientifique. */
+html:has(style[id^="harmonie-381-t"]) body:not(.light) details.relief-legende {background:var(--f27-surface);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) details.relief-legende>summary {color:var(--f27-accent)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) .relief-fiche {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) .relief-fiche-mot {color:var(--f27-accent)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(.relief-cache-bouton,.relief-fiche-ecouter,.hl-bouton,.skip-link):not(:is(pre,code,svg) *) {background:var(--f27-btn-dark);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) .hl-garder {border-top-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) .voix-lent:not([aria-pressed=true]),html:has(style[id^="harmonie-381-t"]) body:not(.light) .voix-consigne:not([aria-pressed=true]) {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-ink)}
+/* Sous-volets de lecture / rappels / captures. Le vert, rouge, orange des messages restent inchangés. */
+html:has(style[id^="harmonie-381-t"]) body:not(.light) details:is(.fiche-activite,.approfondissement,.bonus-replie,.recette,.ressource-pres-question,.capture-pres-question,.pt-pas-a-pas,.b13-lecture,.s3d-legende,.asc-source,.rappel-ouverture,.erreurs-repliees,.guide-replie,.aide1,.aide2):not([style*="background"]):not(.correction) {background:var(--f27-surface-2);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) details:is(.fiche-activite,.approfondissement,.bonus-replie,.recette,.ressource-pres-question,.capture-pres-question,.pt-pas-a-pas,.b13-lecture,.s3d-legende,.asc-source,.rappel-ouverture,.guide-replie):not([style*="background"])>summary:not(:has(code,pre)) {color:var(--f27-accent)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) .version:not(.ok):not(.err):not(.warn) {background:var(--f27-surface-2);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) #billetSortie :is(input[type=text],input[type=number],select,textarea):not([disabled]):not([readonly]):not(:is(pre,code) *) {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) #billetSortie :is(input,textarea):not([disabled]):not([readonly])::placeholder {color:var(--f27-muted);opacity:1}
+/* QCM : le fond des explications est neutre ; les bordures et textes vrai/faux/attention restent natifs. */
+html:has(style[id^="harmonie-381-t"]) body:not(.light) .bloc-detail {background:var(--f27-surface)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) .timer-zone .btn:not(.warn):not(.ok):not(.err):not(.danger):not(.correction):not(.success) {background:var(--f27-btn-dark);border-color:var(--f27-border);color:var(--f27-ink)}
+/* Synthèses et petits ateliers : cartes et tables de lecture, pas les documents codés. */
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(section.carte,main.page>div.card):not(.correction):not(.securite):not(.feedback) {background:var(--f27-surface);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(section.carte,main.page>div.card)>h2:not(:has(code,pre)) {color:var(--f27-accent)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) table.refs :is(th,td):not([style]):not([class]) {border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) table.refs th:not([style]):not([class]):not(:has(code,pre)) {background:var(--f27-btn-dark);color:var(--f27-ink)}
+/* Le fond d'une chaîne est neutre : ses bordures, légendes et couleurs énergie/information ne changent pas. */
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(.cac-dessin,.cac-reserve,.cel-indice,.ce .f,.cel .f,.cac-bloc:not(.attente)) {background-color:var(--f27-surface)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) button.cac-voir {background:var(--f27-btn-dark);border-color:var(--f27-border);color:var(--f27-ink)}
+/* Seuls les contrôles d'interface des films/animations, jamais les images ni la narration. */
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(.s3d,.f3d-volet,.f3d-texte,.asc,.asc-texte) {background-color:var(--f27-surface)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) .f3d-volet>summary {background:var(--f27-surface-2);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(.f3d-raconte,.f3d-mots,.asc-b):not([aria-pressed=true]):not(.ok):not(.err) {background:var(--f27-btn-dark);border-color:var(--f27-border);color:var(--f27-ink)}
+/* Les formats locaux des mêmes rôles de présentation. */
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(#smartcity,div.recette,div.meta,.chl-texte) {background-color:var(--f27-surface)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) details:is(.binome-replie,.cartouche-replie,.lb-rappel,.pieges-replies,.incruste-repliee,.pp-ecran,.trad-video):not([style*="background"]):not(.correction) {background:var(--f27-surface-2);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) details:is(.binome-replie,.cartouche-replie,.lb-rappel,.incruste-repliee,.pp-ecran,.trad-video):not([style*="background"])>summary:not(:has(code,pre)) {color:var(--f27-accent)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) #bilan :is(input[type=text],input[type=number],select,textarea):not([readonly]):not([disabled]):not(:is(pre,code) *) {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) #bilan :is(input,textarea):not([readonly]):not([disabled])::placeholder {color:var(--f27-muted);opacity:1}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(table.comparatif,table.lb-plan-table) :is(th,td):not([style]):not([class]) {border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(table.comparatif,table.lb-plan-table) th:not([style]):not([class]):not(:has(code,pre)) {background:var(--f27-btn-dark);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) table.comparatif td:not([style]):not([class]):not(:has(code,pre)) {background:var(--f27-surface);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) span.badge.code:not(.crcn) {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-accent)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(.sac-reserve,.poids>span) {background:var(--f27-surface);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(button.sac-voir,button.sac-bouton,a.ressource-lien):not([aria-pressed=true]):not(.ok):not(.err) {background:var(--f27-btn-dark);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) button.cac-case:not(.juste):not(.faux):not(.choisie):not(.pleine):not(.vise):not(.cac-cible-active):not(.ok):not(.err):not([aria-pressed=true]):not([disabled]):not(.cac-bloc *) {background:var(--f27-surface-2)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) .f3d-volet li button:not([aria-pressed=true]):not([aria-current=true]):not(.actif):not(.ok):not(.err) {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-ink)}
+/* Métadonnées de lecture, progression et titres de cartes : rôle secondaire/actif cohérent. */
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(.methode-pq,.source,.en,.compte,.dm-credit,.reprise-duree,.note-relue,.f3d-note,.f3d-consigne,.f3d-aide,.fr-aide,.doc-titre,.loupe-indice,.programme,.cac-reserve-t,.cel-indice,.meta):not(:has(code,pre)):not(:is(.correction,.feedback,.erreurs,.retenir,code,pre,svg,figure) *) {color:var(--f27-muted)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) main#principal>p.saved-note:not([id]) {color:var(--f27-muted)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) div.carte>h2:not(:has(code,pre)) {color:var(--f27-accent)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(.ms-quitter,.ms-figer) {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) div.gares>button:not([aria-selected=true]):not(.active) {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) div.gares>button:is([aria-selected=true],.active) {background:var(--f27-btn-dark);border-color:var(--f27-accent);color:var(--f27-accent)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(.ou-jen-suis>summary,.s3d-titre):not(:has(code,pre)) {color:var(--f27-accent)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) table.trace th:not([class]):not([style]):not(:has(code,pre)) {color:var(--f27-accent);border-color:var(--f27-border)}
+/* Cartes de simulation et d'exercice : cadre neutralisé, calcul et états de chaque outil intacts. */
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(.s3d,.f3d-volet,.asc,.chl,.methode,div.act,div.grid>div.card):not(.correction):not(.feedback):not(.securite) {background:var(--f27-surface);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) .methode :is(h3,h4):not(:has(code,pre)) {color:var(--f27-accent)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) .f3d-volet :is(.f3d-texte,.f3d-raconte,.f3d-mots,.f3d-grille li button):not([aria-current]):not([aria-pressed=true]):not(.actif):not(.ok):not(.err) {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) details:is(.cl-maison,.ou-jen-suis,.rappel,.lamp-local-ref,.b12-preuve,.sc-lab,.o3d-volet,.rappel-replie,.film-gestes):not([style*="background"]):not(.correction) {background:var(--f27-surface-2);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) details:is(.cl-maison,.ou-jen-suis,.rappel,.lamp-local-ref,.b12-preuve,.sc-lab,.o3d-volet,.rappel-replie,.film-gestes):not([style*="background"])>summary:not(:has(code,pre)) {color:var(--f27-accent)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(.atelier-incruste,.dnb-maitrise,#billetSortie) details.correction:not([style*="background"]) {background-color:var(--f27-surface)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) table.trace :is(td,th):not([style]):not([class]) {background:var(--f27-surface);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) table.trace th:not([style]):not([class]):not(:has(code,pre)) {background:var(--f27-btn-dark);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) table.trace :is(input[type=text],input[type=number],select):not([disabled]):not([readonly]):not(:is(pre,code) *) {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) fieldset.choix label.option:not(:has(input:checked)):not(.bonne):not(.mauvaise):not(.juste):not(.faux) {background:var(--f27-surface-2);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) fieldset.choix label.option:has(input:checked):not(.bonne):not(.mauvaise):not(.juste):not(.faux) {background:var(--f27-btn-dark);border-color:var(--f27-accent)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) div.act>header span.num {background:var(--f27-btn-dark);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(button.ae-b,button.donnees-assoc-case,span.menu-case,.telechargements button):not(.active):not(.actif):not(.choisie):not(.juste):not(.faux):not(.ok):not(.err):not([aria-pressed=true]):not([disabled]) {background:var(--f27-surface-2);border-color:var(--f27-border)}
+/* Un bouton inactif reste reconnaissable par son opacité et son état natif, pas par l'ancien bleu. */
+html:has(style[id^="harmonie-381-t"]) body:not(.light) #btnValider:disabled {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-muted)}
+
+html:has(style#harmonie-381-t3) body:not(.light) .ms-invite #btnMission{background:var(--f27-accent);color:var(--f27-bg)!important;border-color:var(--f27-accent)}
+html:has(style#harmonie-381-t3) body:not(.light) .ms-invite .ms-figer-page{background:var(--f27-surface-2);color:var(--f27-ink)!important;border-color:var(--f27-border)}
+
+html:has(style#harmonie-381-t3) body:not(.light) table.empile th:not([style]):not([class]){background:var(--f27-btn-dark);color:var(--f27-ink);border-color:var(--f27-border)}
+
+}
+</style>
+<!-- harmonie-381-t3 : fin -->
 </body>
 </html>
