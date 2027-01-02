@@ -9,3 +9,39 @@ html body:not(.light) .critere:has(code,pre) {color:var(--sub)}
 html body:not(.light) .cartouche-crcn {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
 html body:not(.light) .cartouche-crcn :is(h2,h3,b,strong,a) {color:var(--f27-accent)}
 html body:not(.light) a[href*="atelier_pix_crcn"] {display:inline-block;background:var(--f27-crcn-bg);border:1px solid var(--f27-crcn-border);border-radius:8px;padding:4px 10px;color:var(--f27-crcn-text);font-weight:600}
+/* CRCN_CARTE */
+/* Une activité CRCN intégrée au thème 1 garde l'Améthyste ; seul accès CRCN Platine. */
+html body main h1,html body main h2 {color:var(--f27-accent)}
+html body main .card:not(.correction) {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
+html body main .card:not(.correction) :is(th,td) {border-color:var(--f27-border)}
+html body main .card:not(.correction) :is(th) {background:var(--f27-btn-dark);color:var(--f27-ink)}
+html body main .card:not(.correction) code {color:var(--ink)}
+html body main .card:not(.correction) a.button {background:var(--f27-btn-dark);color:var(--f27-ink);border-color:var(--f27-border)}
+html body main .card.correction {background:var(--f27-ink);color:var(--ink)}
+html body main .card.correction h2 {color:var(--ink)}
+html body main .card.crcn {border-left-color:var(--f27-signature)}
+html body main .card.crcn summary {color:var(--f27-accent)}
+html body main a[href*="sequence_"]:not(.button) {color:var(--f27-accent)}
+html body .badges .badge.niveau {background:var(--f27-nav);color:var(--f27-niveau)}
+/* CRCN_LIEN_T1 */
+html body:not(.light) a[href*="activite_crcn_"] {display:inline-block;background:var(--f27-crcn-bg);border:1px solid var(--f27-crcn-border);border-radius:8px;padding:4px 10px;color:var(--f27-crcn-text);font-weight:600}
+/* CHENGDU_DOCS */
+/* Document comparatif à couleurs fonctionnelles : fond sombre pour conserver le vert/rouge lisibles. */
+html body:not(.light) .p3table {background:var(--f27-surface)}
+html body:not(.light) .p3table :is(th,td) {background:var(--f27-surface);border-color:var(--f27-border)}
+html body:not(.light) .p3table th {color:var(--f27-ink);background:var(--f27-btn-dark)}
+html body:not(.light) .p3table td:not(.plus):not(.moins) {color:var(--f27-ink)}
+html body:not(.light) details[data-b7-ressource="a2_anomalies-autonome"] a {color:var(--f27-bg)}
+/* DOCS_CLAIRS_T1 */
+/* Un document de preuve explicitement clair garde une encre foncée pour ses liens et sa poignée. */
+html body:not(.light) details[style*="background:#edf5fa"]>summary,html body:not(.light) details[style*="background:#edf5fa"] a {color:var(--f27-bg)}
+/* HORS_LIGNE_THEME */
+/* Commande de continuité, décorative et non un état réseau : couleur du thème. */
+html body .hl-garder {border-top-color:var(--f27-border)}
+html body .hl-garder .hl-bouton {background:var(--f27-btn-dark);border-color:var(--f27-border);color:var(--f27-ink)}
+html body .hl-garder .hl-bouton:hover {background:var(--f27-surface);border-color:var(--f27-accent);color:var(--f27-ink)}
+/* ATELIER_LOCAL */
+/* Cadre seulement : les représentations SVG, étiquettes scientifiques et états gardent leur apparence native. */
+html body:not(.light) main.page>div.card:not(.correction):not(.securite):not(.feedback) {background:var(--f27-surface);border-color:var(--f27-border)}
+html body:not(.light) main.page>div.card>h2:not(:has(code,pre)) {color:var(--f27-accent)}
+html body:not(.light) main.page>div.card>.note {color:var(--f27-muted)}
