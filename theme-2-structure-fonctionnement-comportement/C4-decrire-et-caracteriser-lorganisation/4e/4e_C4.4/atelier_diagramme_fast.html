@@ -2169,6 +2169,18 @@ html:has(style[id^="harmonie-381-t"]) body:not(.light) div.act>header span.num {
 html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(button.ae-b,button.donnees-assoc-case,span.menu-case,.telechargements button):not(.active):not(.actif):not(.choisie):not(.juste):not(.faux):not(.ok):not(.err):not([aria-pressed=true]):not([disabled]) {background:var(--f27-surface-2);border-color:var(--f27-border)}
 /* Un bouton inactif reste reconnaissable par son opacité et son état natif, pas par l'ancien bleu. */
 html:has(style[id^="harmonie-381-t"]) body:not(.light) #btnValider:disabled {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-muted)}
+/* Finitions des surfaces neutres du parcours : les états scientifiques et les éditeurs restent natifs. */
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(#clVersion.cl-version,section.roles,section.ressource,#scratch-principal-book.card,#scratch-principal-autotest.card,#scratch-principal-minuterie.card,section.phase,div.donnees,#exo6-rafale.card.complement,blockquote#rappel-hypothese,details.lux-plus,details.document-replie,details.synthese-repliee,details.etq-aide-progressive,fieldset.positionnement,div.donnees-assoc-reserve,#identity):not([style*="background"]) {
+ background-color:var(--f27-surface);border-color:var(--f27-border)
+}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) #clVersion.cl-version:not(.v-erreur):not(.v-ok):not(.v-ecart) b{color:var(--f27-accent)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(article.exo details.correction,#epCorrection,.correction-billet):not([style*="background"]){background-color:var(--f27-surface)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(textarea[id^="bilan"],textarea#hypothese,textarea#justif,textarea[id^="ep"],textarea#hyp1,textarea#a8txt,textarea#a8seuil,input#confiance_essai,select#simDest,table.bench select,table.bench input):not([readonly]):not([disabled]):not([style*="background"]):not(:is(.ok,.err,.warn,.correct,.wrong,.juste,.faux)):not(:is(pre,code,.codelab,.cl-editwrap,.editeur-py-zone,.programme-fige) *){
+ background-color:var(--f27-surface-2);border-color:var(--f27-border)
+}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(table.bench,section.phase table) th:not([style]):not([class]):not(:has(code,pre)){background-color:var(--f27-btn-dark);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) .fenetre-zoom span.etiquette:not([style]){background-color:var(--f27-btn-dark);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body:not(.light) :is(button.sac-cas-b,button.sac-mem):not(.active):not(.actif):not(.choisi):not(.juste):not(.faux):not(.ok):not(.err):not([aria-pressed=true]):not([disabled]){background-color:var(--f27-surface-2);border-color:var(--f27-border)}
 
 }
 </style>

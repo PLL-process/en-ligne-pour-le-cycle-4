@@ -33,7 +33,14 @@ def generer(chemin,role,niveau,html=""):
  if role=='sequence' and re.search(r'<table\b[^>]*class=[\"\'][^\"\']*\bbs-table\b[^\"\']*[\"\'][^>]*>.*?<th\b[^>]*>[^<]*(?:<[^>]+>[^<]*)*?<small\b',original,re.S):active+=fin['TABLE']
  if role=='sequence' and re.search(r'<(?:div|p)\b[^>]*class=[\"\'][^\"\']*\bcritere\b[^\"\']*[\"\'][^>]*>(?:(?!</(?:div|p)>).)*?<(?:code|pre)\b',original,re.S):active+=fin['CODE']
  if role=='sequence' and re.search(r'class=[\"\'][^\"\']*\bcartouche-crcn\b|href=[\"\'][^\"\']*atelier_pix_crcn',original,re.I):active+=fin['CRCN_BOUTON']
- if role!='support':active+=(chemin/'harmonie_surfaces.css').read_text()
+ if role!='support':
+  surface=(chemin/'harmonie_surfaces.css').read_text()
+  if re.search(r'<pre\b[^>]*class=[\"\'][^\"\']*\bprogramme\b',original):surface=surface.replace('.programme,','.programme:not(pre):not(code),')
+  active+=surface
+ if role=='sequence':
+  finitions=(chemin/'harmonie_surfaces_finitions.css').read_text().split('/* RESSOURCE_QR */')
+  active+=finitions[0]
+  if 'class="ressource-verif"' in original:active+=finitions[1]
  if role=='sequence' and not re.search(r':root\s*\{[^}]*--bg\s*:',original,re.S) and re.search(r'body\s*\{[^}]*background\s*:\s*#050f24',original,re.I):vals['--bg']=json.loads((chemin/'palette.json').read_text())['jetons']['--bg']['valeur']
  tokens='@media screen {\n:root {\n'+''.join(f'  {k}:{v};\n' for k,v in vals.items())+'}\n'+commun+active+'\n}\n'
  return DEBUT+'\n<style id="harmonie-381-t2">\n'+tokens+'</style>\n'+FIN
