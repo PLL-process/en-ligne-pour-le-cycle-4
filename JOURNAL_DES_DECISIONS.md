@@ -50318,3 +50318,15 @@ Shenzhen (5e_C2.1), reprises des séances 2 et 6, même défaut que le lampadair
 
 **Pas vérifié** : le site entier à 1 280 px (seules les cinq pages de la rentrée l'ont été) ; 609 écrans à étiquettes, texte libre ou simulateur, que l'outil compte sans les
 jouer. **Non fait** : le rendre obligatoire dans la garde GitHub, parce que `.github/` est réservé à Pascal.
+
+### 02/01/2027 — Les trois pages en écart de la règle n°399 sont corrigées
+
+Demande de Pascal (« 1a », puis « Termine toutes les tâches »). Une page chacune, aucun texte de question, barème, film ni voix changé.
+
+- `5e_C7.3` le banc de la cour : en mission, le message de « Vérifier » et les aides suivent les réponses, le banc des matériaux vient après eux (le message était à plus de 2 200 px au téléphone) ;
+- `C1.3-C1.4` gestion des données : sur les écrans sans rien à vérifier (deux reprises, bilan), le bouton « Vérifier » que la mission rangeait restait visible et muet ; il est caché. Dans la reprise, chaque bouton rond est de nouveau à côté de sa réponse ;
+- `5e_C8.1` la patère : question, réponses et message ensemble, le simulateur juste après, et un bouton sous les réponses y conduit. La consigne dit maintenant « sous les réponses ».
+
+**Outil** : `controle_ecran_joue.mjs` attend six mesures égales avant de lire la place du message. Une seule suffisait avant : sur un poste chargé, il criait au message caché alors que la page défilait encore (constaté aussi sur la version en ligne).
+
+**Vérifié** : contrôle n°399 à 390 et 1 280 px, 0 écart ; bancs des trois dossiers, mêmes résultats que `main`. **Pas vérifié** : un vrai téléphone, l'impression papier de ces trois pages.

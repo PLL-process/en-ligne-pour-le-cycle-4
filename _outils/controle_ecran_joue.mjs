@@ -187,7 +187,8 @@ async function jouer(nav, fichier, largeur) {
   };
   const pause = async (p, ms) => { await p.clock.runFor(ms); await p.waitForTimeout(25); };
   const immobile = async p => {          // un défilement doux prend du temps réel : on mesure la page arrêtée
-    for (let i = 0, avant = null; i < 30; i++) { const h = await J(p, 'haut'); if (h === avant) return; avant = h; await p.waitForTimeout(40); }
+    // six mesures égales de suite : un poste chargé tarde à lancer le défilement, et une seule égalité criait au message caché (02/01/2027)
+    for (let i = 0, avant = null, calme = 0; i < 60; i++) { const h = await J(p, 'haut'); calme = h === avant ? calme + 1 : 0; if (calme > 5) return; avant = h; await p.waitForTimeout(40); }
   };
   const { ctx, p } = await ouvrir();
   try {
