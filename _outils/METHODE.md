@@ -14,9 +14,9 @@ Référence des décisions : `JOURNAL_DES_DECISIONS.md` à la racine du dépôt.
 > pratique) — pilier 3 corrigé (il disait une séance de 1 h 30), et toute séquence s'écrit
 > en séances de 55 min.
 
-## La grille de cadrage : dix-huit clés de voûte (sept le 21/11/2026, la dix-huitième le 02/01/2027, en essai)
+## La grille de cadrage : dix-neuf clés de voûte (sept le 21/11/2026, les dix-huitième et dix-neuvième le 02/01/2027, en essai)
 
-Avant d'écrire une séquence, et avant de valider une révision, on vérifie ces dix-huit principes ; les autres règles du
+Avant d'écrire une séquence, et avant de valider une révision, on vérifie ces dix-neuf principes ; les autres règles du
 registre se rangent sous eux (décision de Pascal du 21/11/2026, sur l'audit de l'entraînement DNB de `3e_C6.2`).
 Méthode et grille d'audit sur 100 points : skill `cadrage-cles-de-voute`.
 
@@ -40,6 +40,7 @@ Méthode et grille d'audit sur 100 points : skill `cadrage-cles-de-voute`.
 | 16 | Le losange pose une question | n°395 | test binaire écrit en question fermée, sorties Oui/Non ou Vrai/Faux : `controle_questions_losanges.py` |
 | 17 | Un film montre l'objet en train de fonctionner | n°397 | une cause, puis son effet ; une pièce nommée quand elle agit, avec le mot de la légende ; la page dit que l'image est calculée, pas filmée : skill `film-3d-comment-ca-marche` |
 | 18 | L’identité visuelle indique le thème et le parcours (en essai) | n°400 (complète n°381) | Trois identités de la palette ; mixte = liseré des thèmes réels ; Platine bouton/pastille CRCN seul ; gabarit commun, titres lisibles, contrôle du rendu ouvert/fermé à 390 et 1 280 px. |
+| 19 | On doit pouvoir comprendre la page au premier coup d’œil, même sans tout lire (en essai) | n°401 | Sujet, question, première action, information utile repérables au premier regard ; une idée par unité de lecture, titres courts, aides non indispensables repliées, leçon accessible ; comparer 390/1280 et test de repérage (skill `premium-moodboard-editorial`). |
 
 **Côté fabrique, une clé de voûte (n°383, 05/12/2026)** : à l'ouverture, une session lit qui touche quoi — les
 réservations de `CHANTIERS_EN_COURS.md` (branche `relais`) et les lots en cours sur GitHub, automatiquement par le
@@ -75,6 +76,8 @@ de lecture pure. Elle garde l'accès au texte que les sept exigent.
 **Dix-sept depuis le 23/12/2026 (n°391 et n°392 le 20/12, n°394 le 22/12, n°395 et n°397 le 23/12, décisions de Pascal ; tableau mis à jour le 31/12).** La n°383 (plusieurs sessions) est une clé de fabrique et ne compte pas ici. La n°398 n’est pas une dix-huitième clé.
 
 **Dix-huit depuis le 02/01/2027 (n°400, en essai, décision de Pascal).** L’identité thématique rend le chemin de navigation prévisible : les trois couleurs sont les repères réels, leurs liserés se combinent uniquement pour les ressources transversales. Le Platine reste au bouton/pastille CRCN ; lueurs douces, texte lisible, gabarit commun. Cette clé complète n°381 et n°378 ; elle ne change pas la grille sur 100 points.
+
+**Dix-neuf depuis le 02/01/2027 (n°401, en essai, décision de Pascal).** Hiérarchie et rythme éditoriaux : le premier regard situe le sujet, la question et le geste, sans réduire la leçon. Une idée par unité de lecture et un titre qui guide ; pas de cartes décoratives systématiques. Cibles de repérage à éprouver en classe ; grille sur 100 inchangée.
 
 **Règle d'or n°396 (23/12/2026, décision de Pascal).** Une manipulation se réalise seul ou à plusieurs. Écrire d'abord les étapes que l'élève peut exécuter seul : lire, réaliser, observer, vérifier et garder sa preuve. Si plusieurs élèves travaillent ensemble, ils choisissent librement leur organisation pour que chacun participe, manipule, comprenne et explique. Les exemples « pilote/copilote », répartitions de tâches et relectures croisées sont facultatifs, pas une condition d'accès ou de réussite ; aucune permutation imposée. L'objectif de coopération réel (CRCN 2.3) ne s'évalue pas fictivement en solo : prévoir l'entraînement individuel distinct lorsque possible et l'observation de la coopération réelle par l'enseignant. Synchroniser textes, titres, voix, fiches, sources et rendus.
 
