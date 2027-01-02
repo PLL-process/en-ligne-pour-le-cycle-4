@@ -6546,6 +6546,11 @@ html body:not(.light) :is(table.refs,table.donnees,table.bilan,.bs-table) :is(th
 html body:not(.light) :is(table.refs,table.donnees,table.bilan,.bs-table) th:not([style]):not([class]):not(:has(code,pre)) {background:var(--f27-btn-dark);color:var(--f27-ink)}
 html body:not(.light) #scratch-principal-minuterie a {color:var(--f27-accent)}
 
+/* Le Platine ne s'étend pas aux encarts de cours : uniquement la commande d'accès CRCN. */
+html body:not(.light) .cartouche-crcn {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
+html body:not(.light) .cartouche-crcn :is(h2,h3,b,strong,a) {color:var(--f27-accent)}
+html body:not(.light) a[href*="atelier_pix_crcn"] {display:inline-block;background:var(--f27-crcn-bg);border:1px solid var(--f27-crcn-border);border-radius:8px;padding:4px 10px;color:var(--f27-crcn-text);font-weight:600}
+
 }
 </style>
 <!-- harmonie-381-t2 : fin -->
