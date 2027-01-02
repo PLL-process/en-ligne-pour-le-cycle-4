@@ -57,6 +57,17 @@ def generer(chemin,role,niveau,html="",theme="t2"):
   if role=='qcm':active+=extra[0]
   if role=='sequence':active+=ateliers
   if role=='synthese' and ('class="empile"' in original or '<main id="contenu" class="page">' in original):active+=docs
+ if theme=='t3':
+  extra=(chemin/'harmonie_t3_surfaces.css').read_text()
+  parts=re.split(r'/\* (COMMUN|QCM|SEQUENCE|SYNTHESE|SUPPORT_SOMBRE|SUPPORT_CLAIR|SUPPORT_FILM) \*/',extra)
+  t3=dict(zip(parts[1::2],parts[2::2]))
+  if role=='support':
+   if "font-family: 'JetBrains Mono'" in original:active+=t3['SUPPORT_FILM']
+   elif 'background:#f3f7fb' in original or 'background:#f1f5f8' in original:active+=t3['SUPPORT_CLAIR']
+   else:active+=t3['SUPPORT_SOMBRE']
+  else:
+   active+=t3['COMMUN']
+   if role in ('qcm','sequence','synthese'):active+=t3[role.upper()]
  tokens='@media screen {\n:root {\n'+''.join(f'  {k}:{v};\n' for k,v in vals.items())+'}\n'+commun+active+'\n}\n'
  return DEBUT.replace('381-t2','381-'+theme)+'\n<style id="harmonie-381-'+theme+'">\n'+tokens+'</style>\n'+FIN.replace('381-t2','381-'+theme)
 def poser(html,bloc,theme="t2"):
@@ -76,6 +87,7 @@ def poser(html,bloc,theme="t2"):
  html=re.sub(r'<style id="fraicheur-2027-(?:c1|harmonie)">.*?</style>',harmoniser,html,flags=re.S)
  # Ne pas changer les décisions scientifiques ou les valeurs historiques : seulement le cadre.
  pos=html.lower().rfind('</body>')
+ if pos<0 and theme=='t3':pos=html.lower().rfind('</html>')
  if pos<0:raise ValueError('Pas de fermeture body')
  return html[:pos]+bloc+'\n'+html[pos:]
 def main():
