@@ -50330,3 +50330,12 @@ Demande de Pascal (« 1a », puis « Termine toutes les tâches »). Une page ch
 **Outil** : `controle_ecran_joue.mjs` attend six mesures égales avant de lire la place du message. Une seule suffisait avant : sur un poste chargé, il criait au message caché alors que la page défilait encore (constaté aussi sur la version en ligne).
 
 **Vérifié** : contrôle n°399 à 390 et 1 280 px, 0 écart ; bancs des trois dossiers, mêmes résultats que `main`. **Pas vérifié** : un vrai téléphone, l'impression papier de ces trois pages.
+
+### 02/01/2027 — Collection de 40 skills Ultra Premium (adaptations locales)
+
+**Décision de Pascal** : après le catalogue de 40 workflows dont 15 prioritaires, « Tu peux installer les quarante », puis « Dans notre dépôt GitHub ». Ils sont ajoutés en 40 fichiers `.claude/skills/premium-*/SKILL.md`, en complément des 65 fiches recensées, et référencés dans `SKILLS_AUDIT.md`. Aucune ancienne fiche ni les six skills capitalisés par Claude (#1995) ne sont modifiés.
+
+**Méthode** : les noms et éditeurs du catalogue public Genspark ont inspiré des procédures originales spécifiques au dépôt. Aucun texte propriétaire ou script tiers importé, aucune dépendance ni service payant ajouté ; aucun nouveau numéro de règle. Le journal, les clés de voûte, le programme 2024 et les règles d’or existantes restent prioritaires. Chaque fiche précise but, périmètre, routage vers méthodes existantes, protocole, preuve et limites.
+
+**Non fait** : aucun cours, QCM, barème, film, voix, code ou palette modifié ; aucune installation sur le PC ni compte Genspark. Toute activation sur un chantier réel doit respecter les réservations, l’autorisation et les contrôles du lot. Les cibles quantitatives ne sont pas des gains de classe déjà constatés.
+
