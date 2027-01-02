@@ -19,7 +19,10 @@ def generer(chemin,role,niveau,html=""):
  assert not re.search(r'#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?\b',css_sans_chaines),'Couleur littérale'
  # Chacune des règles est activée seulement sur le profil annoncé.
  sections=re.split(r'/\* (COMMUN|SEQUENCE|QCM|SYNTHESE|LEXIQUE|CRCN) \*/',css)
- commun=sections[2]; active=dict(zip(sections[1::2],sections[2::2]))[role.upper()]
+ commun=sections[2]; active=dict(zip(sections[1::2],sections[2::2])).get(role.upper(),'')
+ if role=='support':
+  commun='';support=(chemin/'harmonie_supports.css').read_text().split('/* SCRATCH_TOULOUSE */');active=support[0]
+  if 'id="scratch-principal-toulouse"' in html:active+=support[1]
  if role=='crcn':
   commun='';active=active.rsplit('}',1)[0]
  if role=='qcm':active=dict(zip(sections[1::2],sections[2::2]))['SEQUENCE']+active
@@ -31,6 +34,15 @@ def generer(chemin,role,niveau,html=""):
  if role=='sequence' and re.search(r'<table\b[^>]*class=[\"\'][^\"\']*\bbs-table\b[^\"\']*[\"\'][^>]*>.*?<th\b[^>]*>[^<]*(?:<[^>]+>[^<]*)*?<small\b',original,re.S):active+=fin['TABLE']
  if role=='sequence' and re.search(r'<(?:div|p)\b[^>]*class=[\"\'][^\"\']*\bcritere\b[^\"\']*[\"\'][^>]*>(?:(?!</(?:div|p)>).)*?<(?:code|pre)\b',original,re.S):active+=fin['CODE']
  if role=='sequence' and re.search(r'class=[\"\'][^\"\']*\bcartouche-crcn\b|href=[\"\'][^\"\']*atelier_pix_crcn',original,re.I):active+=fin['CRCN_BOUTON']
+ if role!='support':
+  surface=(chemin/'harmonie_surfaces.css').read_text()
+  if re.search(r'<pre\b[^>]*class=[\"\'][^\"\']*\bprogramme\b',original):surface=surface.replace('.programme,','.programme:not(pre):not(code),')
+  active+=surface
+ if role=='sequence':
+  finitions=(chemin/'harmonie_surfaces_finitions.css').read_text().split('/* RESSOURCE_QR */')
+  active+=finitions[0]
+  if 'class="ressource-verif"' in original:active+=finitions[1]
+ if role=='sequence' and not re.search(r':root\s*\{[^}]*--bg\s*:',original,re.S) and re.search(r'body\s*\{[^}]*background\s*:\s*#050f24',original,re.I):vals['--bg']=json.loads((chemin/'palette.json').read_text())['jetons']['--bg']['valeur']
  tokens='@media screen {\n:root {\n'+''.join(f'  {k}:{v};\n' for k,v in vals.items())+'}\n'+commun+active+'\n}\n'
  return DEBUT+'\n<style id="harmonie-381-t2">\n'+tokens+'</style>\n'+FIN
 def poser(html,bloc):
@@ -52,7 +64,7 @@ def poser(html,bloc):
  if pos<0:raise ValueError('Pas de fermeture body')
  return html[:pos]+bloc+'\n'+html[pos:]
 def main():
- a=argparse.ArgumentParser(description=__doc__);a.add_argument('--role',required=True,choices=('sequence','qcm','synthese','lexique','crcn'));a.add_argument('--niveau',required=True,choices=('5e','4e','3e'));a.add_argument('--verifier',action='store_true');a.add_argument('pages',nargs='+',type=pathlib.Path);args=a.parse_args();n=0
+ a=argparse.ArgumentParser(description=__doc__);a.add_argument('--role',required=True,choices=('sequence','qcm','synthese','lexique','crcn','support'));a.add_argument('--niveau',required=True,choices=('5e','4e','3e'));a.add_argument('--verifier',action='store_true');a.add_argument('pages',nargs='+',type=pathlib.Path);args=a.parse_args();n=0
  for p in args.pages:
   orig=p.read_bytes().decode('utf-8');b=generer(ICI,args.role,args.niveau,orig);new=poser(orig,b)
   if args.verifier:

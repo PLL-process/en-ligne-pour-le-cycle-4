@@ -242,4 +242,53 @@
 </script>
 <!-- hors-ligne v1 : fin -->
 <footer><style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p></footer>
+<!-- harmonie-381-t2 : début — source _outils/jetons/poser_harmonie_t2.py -->
+<style id="harmonie-381-t2">
+@media screen {
+:root {
+  --f27-bg:#0C1824;
+  --f27-ink:#EDF8FB;
+  --f27-signature:#19B5C9;
+  --f27-accent:#78E5E8;
+  --f27-grad-a:#164F62;
+  --f27-grad-b:#173847;
+  --f27-surface:#122B3B;
+  --f27-surface-2:#172F3A;
+  --f27-border:#6099A4;
+  --f27-btn-dark:#235564;
+  --f27-muted:#C1D9E3;
+  --f27-backdrop:#0D222B;
+  --f27-nav:#0D1D25;
+  --f27-haze:#163845;
+  --f27-niveau:#8FD18F;
+  --f27-crcn-bg:#23343F;
+  --f27-crcn-border:#819AA9;
+  --f27-crcn-text:#D2E2EB;
+}
+/* Supports clairs/scientifiques : la navigation et les commandes prennent le thème, les documents et couleurs scientifiques sont intacts. */
+html:has(style[id^="harmonie-381-t"]) body #navharm,html:has(style[id^="harmonie-381-t"]) body .ms-tete,html:has(style[id^="harmonie-381-t"]) body .ms-pied {background:var(--f27-nav);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body #navharm a,html:has(style[id^="harmonie-381-t"]) body :is(.ms-quitter,.ms-figer,.ms-prec,.ms-verif) {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body .ms-pied .ms-btn.ms-suiv {background:var(--f27-signature);border-color:var(--f27-signature);color:var(--f27-bg)}
+html:has(style[id^="harmonie-381-t"]) body :is(.ms-ou,.ms-ou small) {color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body .ms-pas:not(.ici):not(.fait):not(.repondu)::before {background:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body .ms-pas.ici::before {background:var(--f27-signature)}
+html:has(style[id^="harmonie-381-t"]) body .hl-garder {border-top-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body :is(.hl-bouton,a.button.primary,button#step) {background:var(--f27-btn-dark);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body :is(.hl-bouton,a.button.primary,button#step):hover {background:var(--f27-surface);border-color:var(--f27-accent);color:var(--f27-ink)}
+/* Une interface d'observation nocturne garde les tracés, mesures et repères lumineux. */
+html:has(style[id^="harmonie-381-t"]) body .tabs button:not([aria-pressed=true]):not(.active):not(.actif) {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body :is(div.metric,div.panel):not(.ok):not(.err):not(.warn) {background-color:var(--f27-surface)}
+html:has(style[id^="harmonie-381-t"]) body aside.panel select {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-ink)}
+/* Le cours binaire a un mode clair/sombre réel ; préserver ses couleurs de codage et le basculement natif. */
+html[data-theme="dark"]:has(style[id^="harmonie-381-t"]) {--paper:var(--f27-backdrop);--surface:var(--f27-surface);--line:var(--f27-border);--ink:var(--f27-ink);--muted:var(--f27-muted)}
+html:has(style[id^="harmonie-381-t"]) body .hero-actions a.button.primary {background:var(--f27-btn-dark);color:var(--f27-ink);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body .skip-link:focus {background:var(--f27-btn-dark);color:var(--f27-ink)}
+/* Commandes de zoom : état de sélection conservé par le relief et aria-pressed, couleur de cadre Lagon. */
+html:has(style[id^="harmonie-381-t"]) body button[data-z][aria-pressed=true],html:has(style[id^="harmonie-381-t"]) body .tabs button[aria-pressed=true] {background:var(--f27-btn-dark);border-color:var(--f27-signature);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body button[data-z][aria-pressed=false] {border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body .meterbox .bar {background:var(--f27-surface)}
+
+}
+</style>
+<!-- harmonie-381-t2 : fin -->
 </body></html>
