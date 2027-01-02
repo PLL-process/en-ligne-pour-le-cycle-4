@@ -2098,5 +2098,91 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<!-- harmonie-381-t2 : début — source _outils/jetons/poser_harmonie_t2.py -->
+<style id="harmonie-381-t2">
+@media screen {
+:root {
+  --f27-bg:#0C1824;
+  --f27-ink:#EDF8FB;
+  --f27-signature:#19B5C9;
+  --f27-accent:#78E5E8;
+  --f27-grad-a:#164F62;
+  --f27-grad-b:#173847;
+  --f27-surface:#122B3B;
+  --f27-surface-2:#172F3A;
+  --f27-border:#6099A4;
+  --f27-btn-dark:#235564;
+  --f27-muted:#C1D9E3;
+  --f27-backdrop:#0D222B;
+  --f27-nav:#0D1D25;
+  --f27-haze:#163845;
+  --f27-niveau:#F0A878;
+  --f27-crcn-bg:#23343F;
+  --f27-crcn-border:#819AA9;
+  --f27-crcn-text:#D2E2EB;
+}
+
+html:not(:has(body.light)) {background-color:var(--f27-backdrop)}
+html body:not(.light) {
+  background:radial-gradient(ellipse at 50% 0,var(--f27-grad-a),transparent 65%),
+    linear-gradient(160deg,var(--f27-backdrop),var(--f27-haze) 66%,var(--f27-backdrop));
+  background-color:var(--f27-backdrop);
+}
+html body:not(.light) h1:not(:has(code,pre)) {color:var(--f27-accent)}
+html body:not(.light) .subtitle,
+html body:not(.light) .sous-titre-mission,
+html body:not(.light) .sub,
+html body:not(.light) .sous {color:var(--f27-muted)}
+html body:not(.light) #navharm {background:var(--f27-nav);border-bottom-color:var(--f27-border)}
+html body:not(.light) #navharm a {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
+html body:not(.light) #navharm a:hover {color:var(--f27-accent);border-color:var(--f27-accent)}
+html body:not(.light) .badges > .badge {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-muted)}
+html body:not(.light) .badges > .badge:is(.theme,.code) {background:var(--f27-surface);color:var(--f27-accent)}
+html body:not(.light) .badges > .badge.niveau {color:var(--f27-niveau)}
+html body:not(.light) .badges > .badge.crcn,
+html body:not(.light) .cartouche-crcn {background:var(--f27-crcn-bg);border-color:var(--f27-crcn-border);color:var(--f27-crcn-text)}
+html body:not(.light) .cartouche-crcn :is(b,strong,a) {color:var(--f27-crcn-text)}
+html body:not(.light) .ms-tete {background:var(--f27-surface);border-color:var(--f27-border)}
+html body:not(.light) .ms-ou {color:var(--f27-ink)}
+html body:not(.light) .ms-ou small {color:var(--f27-muted)}
+html body:not(.light) .ms-pas:not(.fait):not(.repondu):not(.ici)::before {background:var(--f27-btn-dark)}
+html body:not(.light) .ms-pas.fait:not(.ici)::before {background:var(--f27-muted)}
+html body:not(.light) .ms-pas.repondu:not(.ici)::before {box-shadow:inset 0 0 0 2px var(--f27-muted)}
+html body:not(.light) .ms-pas.ici::before {background:var(--f27-accent)}
+html body:not(.light) .ms-pied {background:var(--f27-nav);border-top-color:var(--f27-border)}
+html body:not(.light) .ms-pied .ms-btn.ms-prec {color:var(--f27-muted);border-color:var(--f27-border)}
+html body:not(.light) .ms-pied .ms-btn.ms-suiv:not([data-rentree-c1]) {
+ background:var(--f27-accent);border-color:var(--f27-accent);color:var(--f27-bg)
+}
+html body:not(.light) .voix-consigne:not([aria-pressed=true]){
+ background:var(--f27-surface-2);color:var(--f27-ink);border-color:var(--f27-border)
+}
+html body:not(.light) .voix-consigne:not([aria-pressed=true]):hover{
+ background:var(--f27-btn-dark);border-color:var(--f27-accent)
+}
+html body:not(.light) .hl-s-ligne label[for="hl-s-choix"] {color:var(--bg)}
+html body:not(.light) .trois-lignes-liste > li {border-left-color:var(--f27-signature)}
+html body:not(.light) .toolbar .btn:is(#btnPrint,#btnSave,.ghost):not([data-rentree-c1]) {
+ background:var(--f27-btn-dark);color:var(--f27-ink);border-color:var(--f27-border)
+}
+/* Crédits et référentiel : une nouvelle surface ne doit pas rendre le texte ancien illisible. */
+html body:not(.light) footer,html body:not(.light) footer p,html body:not(.light) footer a:not(.btn-haut):not(.btn),
+html body:not(.light) .licence-cc,html body:not(.light) .licence-cc a {color:var(--f27-muted)}
+html body:not(.light) .btn-haut {background:var(--f27-accent);color:var(--f27-bg)}
+html body:not(.light) details.referentiel-replie {background:var(--f27-surface-2);border-color:var(--f27-border)}
+html body:not(.light) details.referentiel-replie>summary {color:var(--f27-accent)}
+html body:not(.light) .identite input:not([disabled]) {background:var(--f27-surface-2);border-color:var(--f27-border)}
+/* Cartouches documentaires clairs : l'encre doit rester sombre. */
+html body:not(.light) figure[style*="background:#fff"] figcaption,
+html body:not(.light) figure[style*="background:#fff"] figcaption a,
+html body:not(.light) figure[id^="lot22-"] figcaption a {color:var(--f27-bg)}
+html body:not(.light) .lb-schema-note {background:var(--f27-surface);color:var(--f27-ink)}
+
+html body:not(.light) main>section {background:var(--f27-surface);border-color:var(--f27-border)}
+html body:not(.light) main>section>h2:not(:has(code,pre)) {color:var(--f27-accent)}
+
+}
+</style>
+<!-- harmonie-381-t2 : fin -->
 </body>
 </html>
