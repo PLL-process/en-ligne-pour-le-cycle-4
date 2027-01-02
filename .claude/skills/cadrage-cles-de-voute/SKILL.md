@@ -1,9 +1,9 @@
 ---
 name: cadrage-cles-de-voute
-description: "Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les dix-sept clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, 378, 385, 386, 387, 389, 391, 392, 394, 395, 397), vingt-huit questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe."
+description: "Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les dix-huit clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, 378, 385, 386, 387, 389, 391, 392, 394, 395, 397, 400), vingt-huit questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe."
 ---
 
-# Cadrer, puis auditer, avec dix-sept clés de voûte
+# Cadrer, puis auditer, avec dix-huit clés de voûte
 
 Décision de Pascal du 21/11/2026, sur l'audit de l'entraînement DNB de `3e_C6.2` : 360 règles ne se lisent plus ; sept
 principes cadrent une séquence, et les autres règles se rangent sous eux. Grille reprise en tête de `_outils/METHODE.md`.
@@ -64,6 +64,8 @@ principes cadrent une séquence, et les autres règles se rangent sous eux. Gril
     objet 3D de la séquence, quelle cause et quel effet l'élève voit ; une pièce n'est nommée qu'au moment où elle agit, avec
     le numéro et le mot de la légende ; la page dit que l'image réaliste est calculée par un ordinateur, pas filmée. Skill
     `film-3d-comment-ca-marche`. Pas de film dans la séquence : la clé est sans objet, on ne l'ajoute pas pour elle.
+
+18. **L’identité visuelle indique le thème et le parcours (n°400, en essai, décision de Pascal du 02/01/2027)** : vérifier l’identité réelle des ressources et le même gabarit pour un même rôle. Trois thèmes et leurs jetons ; liseré combinant exactement les thèmes réels pour les groupes mixtes, trois pour les outils transversaux. Platine exclusivement au bouton/pastille CRCN ; fonds neutres et couleurs scientifiques/code/états conservés. Une lueur intérieure/latérale est facultative, sans effet illisible ni troncature. Contrôler les états ouverts/fermés, au clavier, en impression, à 390 et 1 280 px. Ce contrôle transversal complète n°381 et n°378 ; ne pas changer les points de la grille sur 100.
 
 Sept, pas neuf (22/11/2026, audit #867) : la n°331 se range sous la clé 4, la n°369 sous la clé 2 ; la n°361
 (un contrôle regarde la page ouverte) est une règle de fabrique — elle dit comment on vérifie, pas ce qu'une

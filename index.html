@@ -144,7 +144,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 </style>
 <style id="harmonie-accueil-2027">
 @media screen {
-:root{--home-bg:#0C1824;--home-ink:#EDF8FB;--home-new:#ffb454;--home-ok:#81fba1;--home-warn:#ffd66b;--home-err:#ff7b88;--home-n5:#8FD18F;--home-n4:#7DB3F0;--home-n3:#F0A878;--home-panel:color-mix(in srgb,var(--home-bg) 94%,var(--home-ink));--home-panel2:color-mix(in srgb,var(--home-bg) 97%,var(--home-ink));--home-border:color-mix(in srgb,var(--home-ink) 24%,transparent);}
+:root{--home-bg:#0C1824;--home-ink:#EDF8FB;--home-new:#ffb454;--home-ok:#81fba1;--home-warn:#ffd66b;--home-err:#ff7b88;--home-n5:#8FD18F;--home-n4:#7DB3F0;--home-n3:#F0A878;--home-panel:color-mix(in srgb,var(--home-bg) 94%,var(--home-ink));--home-panel2:color-mix(in srgb,var(--home-bg) 97%,var(--home-ink));--home-border:color-mix(in srgb,var(--home-ink) 24%,transparent);--home-t1-accent:#8F72FF;--home-t1-surface:#221F3D;--home-t1-surface2:#1B2032;--home-t1-border:#8074B6;--home-t2-accent:#19B5C9;--home-t2-surface:#122B3B;--home-t2-surface2:#172F3A;--home-t2-border:#6099A4;--home-t3-accent:#536DFF;--home-t3-surface:#182744;--home-t3-surface2:#182337;--home-t3-border:#7A89C9;}
 #theme-1,.rapide-groupe[data-deck-theme="1"]{--deck-signature:#8F72FF;--deck-grad-a:#30275A;--deck-grad-b:#1D2041;--deck-surface:#221F3D;--deck-surface2:#1B2032;--deck-border:#8074B6;--deck-btn:#44366F;--deck-haze:#221D40;}
 #theme-2,.rapide-groupe[data-deck-theme="2"]{--deck-signature:#19B5C9;--deck-grad-a:#164F62;--deck-grad-b:#173847;--deck-surface:#122B3B;--deck-surface2:#172F3A;--deck-border:#6099A4;--deck-btn:#235564;--deck-haze:#163845;}
 #theme-3,.rapide-groupe[data-deck-theme="3"]{--deck-signature:#536DFF;--deck-grad-a:#273D83;--deck-grad-b:#1A2B55;--deck-surface:#182744;--deck-surface2:#182337;--deck-border:#7A89C9;--deck-btn:#354B8F;--deck-haze:#1D3056;}
@@ -308,6 +308,64 @@ html body .theme>header{
    inset -12px 0 24px -19px color-mix(in srgb,var(--deck-signature) 60%,transparent);
 }
 
+/* Clé de voûte 18 / n°400 : chaque bande nomme les thèmes de ses liens.
+   L'accès hors ligne est transversal aux trois ; aucun emblème gris/Platine sur ces cartes. */
+html body .rapide-groupe.pliable[data-deck-themes]:not([data-deck-theme]){
+ position:relative;border-top:3px solid transparent;
+ --tile-accent-end:var(--tile-accent);--tile-b:var(--tile-a);
+ background:
+   radial-gradient(ellipse at 9% 0%,color-mix(in srgb,var(--tile-accent) 20%,transparent),transparent 64%),
+   radial-gradient(ellipse at 97% 0%,color-mix(in srgb,var(--tile-accent-end) 20%,transparent),transparent 68%),
+   linear-gradient(145deg,color-mix(in srgb,var(--tile-a) 94%,var(--home-ink)),var(--tile-b));
+ border-color:var(--tile-border);border-top-color:transparent;
+ box-shadow:inset 0 1px 0 color-mix(in srgb,var(--home-ink) 28%,transparent),
+   inset 9px 0 21px -15px color-mix(in srgb,var(--tile-accent) 60%,transparent),
+   inset -9px 0 21px -15px color-mix(in srgb,var(--tile-accent-end) 60%,transparent),
+   0 0 15px color-mix(in srgb,var(--tile-accent) 8%,transparent),0 7px 18px rgb(0 0 0 / .18);
+}
+html body .rapide-groupe.pliable[data-deck-themes]:not([data-deck-theme])::before{
+ content:"";position:absolute;inset:-1px;padding:3px 1px 1px;
+ border-radius:14px;background:var(--tile-band);pointer-events:none;
+ mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
+ mask-composite:exclude;
+}
+html body .rapide-groupe.pliable[data-deck-themes="12"]{
+ --tile-accent:var(--home-t1-accent);--tile-accent-end:var(--home-t2-accent);
+ --tile-a:var(--home-t1-surface);--tile-b:var(--home-t2-surface2);
+ --tile-border:color-mix(in srgb,var(--home-t1-border),var(--home-t2-border));
+ --tile-band:linear-gradient(90deg,var(--home-t1-accent) 0 50%,var(--home-t2-accent) 50% 100%);
+}
+html body .rapide-groupe.pliable[data-deck-themes="13"]{
+ --tile-accent:var(--home-t1-accent);--tile-accent-end:var(--home-t3-accent);
+ --tile-a:var(--home-t1-surface);--tile-b:var(--home-t3-surface2);
+ --tile-border:color-mix(in srgb,var(--home-t1-border),var(--home-t3-border));
+ --tile-band:linear-gradient(90deg,var(--home-t1-accent) 0 50%,var(--home-t3-accent) 50% 100%);
+}
+html body .rapide-groupe.pliable[data-deck-themes="23"]{
+ --tile-accent:var(--home-t2-accent);--tile-accent-end:var(--home-t3-accent);
+ --tile-a:var(--home-t2-surface);--tile-b:var(--home-t3-surface2);
+ --tile-border:color-mix(in srgb,var(--home-t2-border),var(--home-t3-border));
+ --tile-band:linear-gradient(90deg,var(--home-t2-accent) 0 50%,var(--home-t3-accent) 50% 100%);
+}
+html body .rapide-groupe.pliable[data-deck-themes="123"]{
+ --tile-accent:var(--home-t1-accent);--tile-accent-end:var(--home-t3-accent);
+ --tile-a:var(--home-t1-surface);--tile-b:var(--home-t3-surface2);
+ --tile-border:color-mix(in srgb,var(--home-t1-border) 33%,color-mix(in srgb,var(--home-t2-border),var(--home-t3-border)));
+ --tile-band:linear-gradient(90deg,var(--home-t1-accent) 0 33.333%,var(--home-t2-accent) 33.333% 66.667%,var(--home-t3-accent) 66.667% 100%);
+}
+html body .rapide-groupe.pliable[data-deck-themes="123"]:not([data-deck-theme]){
+ background:
+   radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--home-t1-accent) 20%,transparent),transparent 64%),
+   radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--home-t2-accent) 18%,transparent),transparent 69%),
+   radial-gradient(ellipse at 97% 0%,color-mix(in srgb,var(--home-t3-accent) 20%,transparent),transparent 68%),
+   linear-gradient(145deg,color-mix(in srgb,var(--tile-a) 94%,var(--home-ink)),var(--tile-b));
+}
+html body .rapide-groupe.pliable[data-deck-themes]:not([data-deck-theme]).ouvert{
+ box-shadow:inset 9px 0 21px -15px color-mix(in srgb,var(--tile-accent) 60%,transparent),
+   inset -9px 0 21px -15px color-mix(in srgb,var(--tile-accent-end) 60%,transparent),
+   0 0 0 1px var(--tile-border),0 0 18px color-mix(in srgb,var(--tile-accent) 13%,transparent);
+}
+
 }
 </style>
 </head>
@@ -415,6 +473,7 @@ const NV_DUREE_DEFAUT = 21;
     var themes = [];
     Array.from(ul.querySelectorAll('a[href]')).forEach(function(a){var href=a.getAttribute('href')||'';var m=href.match(/^theme-([123])-/);var theme=m?m[1]:(href.indexOf('_archive-anciennes-versions/C7_C9_')===0?'3':null);if(theme&&themes.indexOf(theme)===-1)themes.push(theme);});
     if(themes.length===1)g.dataset.deckTheme=themes[0];
+    g.dataset.deckThemes=(themes.length?themes.sort().join(""):"123");
     var b = document.createElement("button"); b.type = "button"; b.className = "rapide-pli"; b.setAttribute("aria-controls", ul.id);
     var t = document.createElement("span"); t.textContent = titre;
     var n = document.createElement("small"); n.textContent = ul.children.length + " lien" + (ul.children.length > 1 ? "s" : "");
