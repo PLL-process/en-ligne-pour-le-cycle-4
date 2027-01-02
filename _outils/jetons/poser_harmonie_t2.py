@@ -22,15 +22,15 @@ def generer(chemin,role,niveau,html=""):
  commun=sections[2]; active=dict(zip(sections[1::2],sections[2::2]))[role.upper()]
  if role=='crcn':
   commun='';active=active.rsplit('}',1)[0]
-  vals={k:v for k,v in vals.items() if k.startswith('--f27-crcn-')}
  if role=='qcm':active=dict(zip(sections[1::2],sections[2::2]))['SEQUENCE']+active
  # Les deux finitions typographiques sont opt-in selon la structure réelle,
  # pour ne pas déplacer des couleurs sur les pages qui n'en ont pas besoin.
  original=BLOC.sub('',html)
  f=(chemin/'harmonie_t2_finitions.css').read_text()
- parts=re.split(r'/\* (TABLE|CODE) \*/',f);fin=dict(zip(parts[1::2],parts[2::2]))
+ parts=re.split(r'/\* (TABLE|CODE|CRCN_BOUTON) \*/',f);fin=dict(zip(parts[1::2],parts[2::2]))
  if role=='sequence' and re.search(r'<table\b[^>]*class=[\"\'][^\"\']*\bbs-table\b[^\"\']*[\"\'][^>]*>.*?<th\b[^>]*>[^<]*(?:<[^>]+>[^<]*)*?<small\b',original,re.S):active+=fin['TABLE']
  if role=='sequence' and re.search(r'<(?:div|p)\b[^>]*class=[\"\'][^\"\']*\bcritere\b[^\"\']*[\"\'][^>]*>(?:(?!</(?:div|p)>).)*?<(?:code|pre)\b',original,re.S):active+=fin['CODE']
+ if role=='sequence' and re.search(r'class=[\"\'][^\"\']*\bcartouche-crcn\b|href=[\"\'][^\"\']*atelier_pix_crcn',original,re.I):active+=fin['CRCN_BOUTON']
  tokens='@media screen {\n:root {\n'+''.join(f'  {k}:{v};\n' for k,v in vals.items())+'}\n'+commun+active+'\n}\n'
  return DEBUT+'\n<style id="harmonie-381-t2">\n'+tokens+'</style>\n'+FIN
 def poser(html,bloc):
