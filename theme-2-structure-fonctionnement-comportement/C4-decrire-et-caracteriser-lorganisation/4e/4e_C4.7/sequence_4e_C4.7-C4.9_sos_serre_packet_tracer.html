@@ -3617,21 +3617,9 @@ body.ms details.epingle{display:none!important}
    niveaux 5e/4e/3e, vert/orange/rouge, ni les couleurs des éléments SVG ou des médias.
    Impression inchangée. */
 @media screen {
-html[data-fraicheur-theme="t1"] {
-  --f27-bg:#0C1824; --f27-ink:#EDF8FB; --f27-signature:#8F72FF; --f27-accent:#C6B9FF;
-  --f27-grad-a:#30275A; --f27-grad-b:#1D2041; --f27-surface:#221F3D; --f27-surface-2:#1B2032;
-  --f27-border:#8074B6; --f27-btn-dark:#44366F; --f27-muted:#D6CEF5;
-}
-html[data-fraicheur-theme="t2"] {
-  --f27-bg:#0C1824; --f27-ink:#EDF8FB; --f27-signature:#19B5C9; --f27-accent:#78E5E8;
-  --f27-grad-a:#164F62; --f27-grad-b:#173847; --f27-surface:#122B3B; --f27-surface-2:#172F3A;
-  --f27-border:#6099A4; --f27-btn-dark:#235564; --f27-muted:#C1D9E3;
-}
-html[data-fraicheur-theme="t3"] {
-  --f27-bg:#0C1824; --f27-ink:#EDF8FB; --f27-signature:#536DFF; --f27-accent:#B5C0FF;
-  --f27-grad-a:#273D83; --f27-grad-b:#1A2B55; --f27-surface:#182744; --f27-surface-2:#182337;
-  --f27-border:#7A89C9; --f27-btn-dark:#354B8F; --f27-muted:#CFD9F9;
-}
+
+
+
 html[data-fraicheur-theme] body {
  background:radial-gradient(ellipse at 50% 0, var(--f27-grad-a) 0%, var(--f27-bg) 58%);
  background-color:var(--f27-bg); background-attachment:initial;
@@ -3736,9 +3724,9 @@ html[data-fraicheur-theme] button.btn[data-check]:focus-visible{
 
 /* F27-HARMONIE — arrière-plans teintés, et accès explicite à Mission. */
 @media screen {
-  html[data-fraicheur-theme="t1"] {--f27-backdrop:#17172B;--f27-nav:#151527;--f27-haze:#221D40}
-  html[data-fraicheur-theme="t2"] {--f27-backdrop:#0D222B;--f27-nav:#0D1D25;--f27-haze:#163845}
-  html[data-fraicheur-theme="t3"] {--f27-backdrop:#111F37;--f27-nav:#111B30;--f27-haze:#1D3056}
+  
+  
+  
   html[data-fraicheur-theme] body {
     background:radial-gradient(ellipse at 50% 0,var(--f27-grad-a),transparent 65%),
       linear-gradient(160deg,var(--f27-backdrop),var(--f27-haze) 66%,var(--f27-backdrop));
@@ -6799,5 +6787,153 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 <!-- DESIGN-RENTREE C3 : consignes à lire, voix natives, document station. -->
 <link rel="stylesheet" href="../../../../_ressources-communes/design-rentree/mission-consignes.css">
 <script src="../../../../_ressources-communes/design-rentree/mission-consignes.js" data-page="serre"></script>
+<!-- harmonie-381-t2 : début — source _outils/jetons/poser_harmonie_t2.py -->
+<style id="harmonie-381-t2">
+@media screen {
+:root {
+  --f27-bg:#0C1824;
+  --f27-ink:#EDF8FB;
+  --f27-signature:#19B5C9;
+  --f27-accent:#78E5E8;
+  --f27-grad-a:#164F62;
+  --f27-grad-b:#173847;
+  --f27-surface:#122B3B;
+  --f27-surface-2:#172F3A;
+  --f27-border:#6099A4;
+  --f27-btn-dark:#235564;
+  --f27-muted:#C1D9E3;
+  --f27-backdrop:#0D222B;
+  --f27-nav:#0D1D25;
+  --f27-haze:#163845;
+  --f27-niveau:#7DB3F0;
+  --f27-crcn-bg:#23343F;
+  --f27-crcn-border:#819AA9;
+  --f27-crcn-text:#D2E2EB;
+}
+
+html:not(:has(body.light)) {background-color:var(--f27-backdrop)}
+html body:not(.light) {
+  background:radial-gradient(ellipse at 50% 0,var(--f27-grad-a),transparent 65%),
+    linear-gradient(160deg,var(--f27-backdrop),var(--f27-haze) 66%,var(--f27-backdrop));
+  background-color:var(--f27-backdrop);
+}
+html body:not(.light) h1:not(:has(code,pre)) {color:var(--f27-accent)}
+html body:not(.light) .subtitle,
+html body:not(.light) .sous-titre-mission,
+html body:not(.light) .sub,
+html body:not(.light) .sous {color:var(--f27-muted)}
+html body:not(.light) #navharm {background:var(--f27-nav);border-bottom-color:var(--f27-border)}
+html body:not(.light) #navharm a {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
+html body:not(.light) #navharm a:hover {color:var(--f27-accent);border-color:var(--f27-accent)}
+html body:not(.light) .badges > .badge {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-muted)}
+html body:not(.light) .badges > .badge:is(.theme,.code) {background:var(--f27-surface);color:var(--f27-accent)}
+html body:not(.light) .badges > .badge.niveau {color:var(--f27-niveau)}
+html body:not(.light) .badges > .badge.crcn,
+html body:not(.light) .cartouche-crcn {background:var(--f27-crcn-bg);border-color:var(--f27-crcn-border);color:var(--f27-crcn-text)}
+html body:not(.light) .cartouche-crcn :is(b,strong,a) {color:var(--f27-crcn-text)}
+html body:not(.light) .ms-tete {background:var(--f27-surface);border-color:var(--f27-border)}
+html body:not(.light) .ms-ou {color:var(--f27-ink)}
+html body:not(.light) .ms-ou small {color:var(--f27-muted)}
+html body:not(.light) .ms-pas:not(.fait):not(.repondu):not(.ici)::before {background:var(--f27-btn-dark)}
+html body:not(.light) .ms-pas.fait:not(.ici)::before {background:var(--f27-muted)}
+html body:not(.light) .ms-pas.repondu:not(.ici)::before {box-shadow:inset 0 0 0 2px var(--f27-muted)}
+html body:not(.light) .ms-pas.ici::before {background:var(--f27-accent)}
+html body:not(.light) .ms-pied {background:var(--f27-nav);border-top-color:var(--f27-border)}
+html body:not(.light) .ms-pied .ms-btn.ms-prec {color:var(--f27-muted);border-color:var(--f27-border)}
+html body:not(.light) .ms-pied .ms-btn.ms-suiv:not([data-rentree-c1]) {
+ background:var(--f27-accent);border-color:var(--f27-accent);color:var(--f27-bg)
+}
+html body:not(.light) .voix-consigne:not([aria-pressed=true]){
+ background:var(--f27-surface-2);color:var(--f27-ink);border-color:var(--f27-border)
+}
+html body:not(.light) .voix-consigne:not([aria-pressed=true]):hover{
+ background:var(--f27-btn-dark);border-color:var(--f27-accent)
+}
+html body:not(.light) .hl-s-ligne label[for="hl-s-choix"] {color:var(--bg)}
+html body:not(.light) .trois-lignes-liste > li {border-left-color:var(--f27-signature)}
+html body:not(.light) .toolbar .btn:is(#btnPrint,#btnSave,.ghost):not([data-rentree-c1]) {
+ background:var(--f27-btn-dark);color:var(--f27-ink);border-color:var(--f27-border)
+}
+/* Crédits et référentiel : une nouvelle surface ne doit pas rendre le texte ancien illisible. */
+html body:not(.light) footer,html body:not(.light) footer p,html body:not(.light) footer a:not(.btn-haut):not(.btn),
+html body:not(.light) .licence-cc,html body:not(.light) .licence-cc a {color:var(--f27-muted)}
+html body:not(.light) .btn-haut {background:var(--f27-accent);color:var(--f27-bg)}
+html body:not(.light) details.referentiel-replie {background:var(--f27-surface-2);border-color:var(--f27-border)}
+html body:not(.light) details.referentiel-replie>summary {color:var(--f27-accent)}
+html body:not(.light) .identite input:not([disabled]) {background:var(--f27-surface-2);border-color:var(--f27-border)}
+/* Cartouches documentaires clairs : l'encre doit rester sombre. */
+html body:not(.light) figure[style*="background:#fff"] figcaption,
+html body:not(.light) figure[style*="background:#fff"] figcaption a,
+html body:not(.light) figure[id^="lot22-"] figcaption a {color:var(--f27-bg)}
+html body:not(.light) .lb-schema-note {background:var(--f27-surface);color:var(--f27-ink)}
+/* V2 : les anciens bleus purement décoratifs ne doivent plus revenir dans les formulaires et commandes. */
+html body:not(.light) .identite label {color:var(--f27-muted)}
+html body:not(.light) :is(.tag,.meta-grid>div,.confiance label) {background:var(--f27-surface-2);border-color:var(--f27-border)}
+html body:not(.light) .meta-grid>div>b {color:var(--f27-accent)}
+html body:not(.light) :is(.assoc,.exo,.identite,.confiance) :is(input[type=text],input[type=number],input[type=date],select,textarea):not([disabled]):not([readonly]):not(:is(pre,code,svg) *) {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-ink)}
+html body:not(.light) :is(.assoc,.exo,.identite) :is(input,textarea):not([disabled]):not([readonly])::placeholder {color:var(--f27-muted);opacity:1}
+html body:not(.light) .btn:not(.warn):not(.ok):not(.err):not(.danger):not(.correction):not(.success):not(.mode-actif):not(.actif):not(.qcm):not([data-rentree-c1]):not([disabled]):not(:is(pre,code,svg,.correction,.feedback,.indice-zone,.retenir,.erreurs) *) {background:var(--f27-btn-dark);border-color:var(--f27-border);color:var(--f27-ink)}
+html body:not(.light) .btn.ghost:not([data-rentree-c1]):not([disabled]) {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
+html body:not(.light) .btn:not(.warn):not(.ok):not(.err):not(.danger):not(.correction):not(.success):not([data-rentree-c1]):not([disabled]):not(:is(pre,code,svg,.correction,.feedback,.indice-zone,.retenir,.erreurs) *):hover {border-color:var(--f27-accent)}
+html body:not(.light) :is(.critere,.progress-label,.q-figure figcaption,.timer-off) {color:var(--f27-muted)}
+html body:not(.light) details:not([class]):not(:is(pre,code,.correction,.feedback,.retenir,.erreurs) *) {background:var(--f27-surface-2);border-color:var(--f27-border)}
+html body:not(.light) details:not([class])>summary {color:var(--f27-accent)}
+html body:not(.light) .cartouche-crcn {background:var(--f27-crcn-bg);border-color:var(--f27-crcn-border);color:var(--f27-crcn-text)}
+html body:not(.light) .cartouche-crcn :is(h2,h3,b,strong,a) {color:var(--f27-crcn-text)}
+
+html body:not(.light) header.bandeau {background:linear-gradient(160deg,var(--f27-grad-a),var(--f27-grad-b));color:var(--f27-ink)}
+html body:not(.light) section.panneau .carte:not(.correction):not(.securite):not(.feedback) {background:var(--f27-surface);border-color:var(--f27-border)}
+html body:not(.light) section.panneau .carte>h2:not(:has(code,pre)),html body:not(.light) section.panneau .carte>h3:not(:has(code,pre)) {color:var(--f27-accent)}
+html body:not(.light) section.card:not(.correction):not(.securite):not(.feedback) {
+ background:linear-gradient(155deg,var(--f27-surface),var(--f27-surface-2));border-color:var(--f27-border)
+}
+html body:not(.light) .activite:not(.correction):not(.securite):not(.feedback) {
+ background:var(--f27-surface-2);border-color:var(--f27-border)
+}
+html body:not(.light) .activite>header {border-bottom-color:var(--f27-border)}
+html body:not(.light) .exo:not(.correction):not(.aide):not(.feedback):not(.securite) {
+ background:var(--f27-surface);border-color:var(--f27-border)
+}
+html body:not(.light) :is(section.card>h2,section.card>h3,.activite>header h3,.seance-titre):not(:has(code,pre)):not(.warn):not(.ok):not(.err) {
+ color:var(--f27-accent)
+}
+html body:not(.light) .activite>header .num {background:var(--f27-btn-dark);color:var(--f27-ink)}
+html body:not(.light) .seance-tab {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
+html body:not(.light) .seance-tab:is(.active,[aria-selected=true]) {
+ background:linear-gradient(125deg,var(--f27-grad-a),var(--f27-grad-b));border-color:var(--f27-accent);color:var(--f27-accent)
+}
+html body:not(.light) .seances-nav a {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
+html body:not(.light) .seances-nav a b {color:var(--f27-accent)}
+html body:not(.light) .problematique {background:linear-gradient(125deg,var(--f27-grad-a),var(--f27-grad-b));color:var(--f27-ink)}
+html body:not(.light) .progress-wrap {background:var(--f27-surface-2);border-color:var(--f27-border)}
+html body:not(.light) .progress-bar {background:var(--f27-bg)}
+html body:not(.light) .progress-bar>div {background:linear-gradient(90deg,var(--f27-signature),var(--f27-accent))}
+html body:not(.light) .progress-label {color:var(--f27-muted)}
+html body:not(.light) .btn.qcm:not([data-rentree-c1]) {background:var(--f27-btn-dark);color:var(--f27-ink);border-color:var(--f27-border)}
+/* Mission : réceptacles neutres et écrans de lecture. Les états juste/faux/attention restent natifs. */
+html body:not(.light) .qcm-groupe .qcm-option:not(:has(input:checked)):not(.bonne):not(.mauvaise):not(.juste):not(.faux) {background:var(--f27-surface-2);border-color:var(--f27-border)}
+html body:not(.light) .qcm-groupe .qcm-option:hover:not(:has(input:checked)) {border-color:var(--f27-accent)}
+html body:not(.light) :is(.ms-jauge,.ms-reserve) {background:var(--f27-surface);border-color:var(--f27-border)}
+html body:not(.light) .ms-et:not(.on) {fill:var(--f27-border)}
+html body:not(.light) :is(.ms-quitter,.ms-figer,.ms-figer-page,.ms-ressbtn,.ms-vider,.ms-voir-propositions) {background:var(--f27-surface-2);color:var(--f27-ink);border-color:var(--f27-border)}
+html body:not(.light) :is(.ms-reserve-t,.ms-geste,.ms-cible .ms-vide) {color:var(--f27-muted)}
+html body:not(.light) .ms-lab:not(.choisie):not(.part) {background:var(--f27-btn-dark);border-color:var(--f27-border)}
+html body:not(.light) .ms-cible:not(.juste):not(.faux):not(.choisie):not(.pleine):not(.vise) {background:var(--f27-surface-2);border-color:var(--f27-border)}
+html body:not(.light) .ms-retour:not(.ok):not(.encore):not(.err):not(.faux) {background:var(--f27-surface);border-color:var(--f27-border)}
+html body:not(.light) .rappel-ouverture.volet>summary {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-accent)}
+html body:not(.light) details:is(.aide1,.aide2,.aide,.etayage,.mots,.description):not(.correction) {background:var(--f27-surface-2);border-color:var(--f27-border)}
+/* Tables de lecture neutres, jamais les cellules scientifiques codées. */
+html body:not(.light) :is(table.refs,table.donnees,table.bilan,.bs-table) :is(th,td):not([style]):not([class]) {border-color:var(--f27-border)}
+html body:not(.light) :is(table.refs,table.donnees,table.bilan,.bs-table) th:not([style]):not([class]):not(:has(code,pre)) {background:var(--f27-btn-dark);color:var(--f27-ink)}
+html body:not(.light) #scratch-principal-minuterie a {color:var(--f27-accent)}
+
+/* Le Platine ne s'étend pas aux encarts de cours : uniquement la commande d'accès CRCN. */
+html body:not(.light) .cartouche-crcn {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
+html body:not(.light) .cartouche-crcn :is(h2,h3,b,strong,a) {color:var(--f27-accent)}
+html body:not(.light) a[href*="atelier_pix_crcn"] {display:inline-block;background:var(--f27-crcn-bg);border:1px solid var(--f27-crcn-border);border-radius:8px;padding:4px 10px;color:var(--f27-crcn-text);font-weight:600}
+
+}
+</style>
+<!-- harmonie-381-t2 : fin -->
 </body>
 </html>
