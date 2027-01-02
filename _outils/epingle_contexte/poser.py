@@ -31,9 +31,28 @@ FIN = "<!-- epingle-contexte : fin -->"
 BLOC_RE = re.compile(r"<!-- epingle-contexte [^ ]+ : début.*?<!-- epingle-contexte : fin -->", re.S)
 
 
-def bloc():
-    return "%s\n<style>\n%s</style>\n<script>\n%s</script>\n%s" % (
-        DEBUT, (ICI / "epingle.css").read_text(encoding="utf-8"), (ICI / "epingle.js").read_text(encoding="utf-8"), FIN)
+def bloc(html=""):
+    css = (ICI / "epingle.css").read_text(encoding="utf-8")
+    js = (ICI / "epingle.js").read_text(encoding="utf-8")
+    # Lot Améthyste : les autres sorties du poseur restent exactement identiques.
+    if 'id="harmonie-381-t1"' in html:
+        css += (ICI / "epingle_t1.css").read_text(encoding="utf-8")
+        js = profil_t1(js)
+    return "%s\n<style>\n%s</style>\n<script>\n%s</script>\n%s" % (DEBUT, css, js, FIN)
+
+
+def profil_t1(js):
+    """Le profil ne modifie que le calcul du cadre, jamais les questions ou réponses."""
+    def une(avant, apres):
+        nonlocal js
+        if js.count(avant) != 1:
+            raise ValueError("Ancre du profil T1 introuvable ou multiple")
+        js = js.replace(avant, apres, 1)
+    une('if (x.closest(".epingle")) return;', 'if (x.closest(".epingle,.re-reserve")) return; // réserve locale, pas une barre du site')
+    une("    poses.forEach(caler1);", "    poses.forEach(caler1);\n    positionT1();")
+    une("  var ecoute = false;", (ICI / "epingle_t1_position.js").read_text(encoding="utf-8") + "\n  var ecoute = false;")
+    une('  function ecouter(){', '  function ecouter(){\n    W.addEventListener("scroll", demanderPositionT1, {passive:true});')
+    return js
 
 
 def retirer(html):
@@ -45,7 +64,7 @@ def poser(html):
     trouves = BLOC_RE.findall(html)
     if len(trouves) > 1:
         raise ValueError("%d blocs epingle-contexte dans la page" % len(trouves))
-    b = bloc()
+    b = bloc(html)
     if trouves:
         return BLOC_RE.sub(lambda _m: b, html, count=1)
     if html.count("</head>") >= 1:
