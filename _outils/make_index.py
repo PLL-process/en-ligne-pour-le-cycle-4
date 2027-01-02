@@ -976,6 +976,37 @@ const NV_DUREE_DEFAUT = {NV_DUREE_DEFAUT};
       groupes.forEach(function(autre){{ regler(autre, autre === g && ouvrir); }});
     }});
   }});
+  /* Mesure intrinsèque des titres : même gabarit et alignement par rangée,
+     sans gonfler les petites étiquettes pour un titre long situé plus bas. */
+  var grille=document.querySelector("#acces-rapide .rapide-grille"), dernier=-1, raf=0;
+  function aligner(){{
+    if(!grille)return;
+    var cartes=Array.from(grille.querySelectorAll(".rapide-groupe.pliable"));
+    cartes.forEach(function(g){{g.style.setProperty("--rapide-etiquette-h","0px");}});
+    var rangees=new Map();
+    cartes.forEach(function(g){{
+      var y=Math.round(g.getBoundingClientRect().top), b=g.querySelector(".rapide-pli");
+      if(!rangees.has(y))rangees.set(y,[]);
+      rangees.get(y).push([g,Math.ceil(b.getBoundingClientRect().height)]);
+    }});
+    rangees.forEach(function(items){{
+      var h=Math.max(...items.map(function(x){{return x[1];}}));
+      items.forEach(function(x){{x[0].style.setProperty("--rapide-etiquette-h",h+"px");}});
+    }});
+    dernier=grille.clientWidth;
+  }}
+  function programmer(){{
+    if(raf)cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(function(){{raf=0;aligner();}});
+  }}
+  if(grille){{
+    programmer();
+    window.addEventListener("resize",programmer,{{passive:true}});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(programmer);
+    if("ResizeObserver" in window){{
+      new ResizeObserver(function(){{if(grille.clientWidth!==dernier)programmer();}}).observe(grille);
+    }}
+  }}
 }})();
 </script>
 <script src="_ressources-communes/recherche/catalogue.js" defer></script>
