@@ -142,6 +142,73 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   .legend span{color:#5475b5!important}
 }
 </style>
+<style id="harmonie-accueil-2027">
+@media screen {
+:root{--home-bg:#0C1824;--home-ink:#EDF8FB;--home-new:#ffb454;--home-ok:#81fba1;--home-warn:#ffd66b;--home-err:#ff7b88;--home-n5:#8FD18F;--home-n4:#7DB3F0;--home-n3:#F0A878;--home-panel:color-mix(in srgb,var(--home-bg) 94%,var(--home-ink));--home-panel2:color-mix(in srgb,var(--home-bg) 97%,var(--home-ink));--home-border:color-mix(in srgb,var(--home-ink) 24%,transparent);}
+#theme-1,.rapide-groupe[data-deck-theme="1"]{--deck-signature:#8F72FF;--deck-grad-a:#30275A;--deck-grad-b:#1D2041;--deck-surface:#221F3D;--deck-surface2:#1B2032;--deck-border:#8074B6;--deck-btn:#44366F;--deck-haze:#221D40;}
+#theme-2,.rapide-groupe[data-deck-theme="2"]{--deck-signature:#19B5C9;--deck-grad-a:#164F62;--deck-grad-b:#173847;--deck-surface:#122B3B;--deck-surface2:#172F3A;--deck-border:#6099A4;--deck-btn:#235564;--deck-haze:#163845;}
+#theme-3,.rapide-groupe[data-deck-theme="3"]{--deck-signature:#536DFF;--deck-grad-a:#273D83;--deck-grad-b:#1A2B55;--deck-surface:#182744;--deck-surface2:#182337;--deck-border:#7A89C9;--deck-btn:#354B8F;--deck-haze:#1D3056;}
+/* Accueil 2027 — identité premium : encre blanche, fonds neutres, accents des trois thèmes.
+   Les valeurs de couleur sont injectées depuis palette.json dans make_index.py. L'impression reste native. */
+html{background:var(--home-bg);color-scheme:dark}
+body{--bg:var(--home-bg);--panel:var(--home-panel);--panel2:var(--home-panel2);--border:var(--home-border);--title:var(--home-ink);--sub:var(--home-ink);--head:var(--home-ink);--text:var(--home-ink);--hl:var(--home-ink);--btn:var(--home-panel2);--btn-h:var(--home-panel);--input-bg:var(--home-panel2);--input-bd:var(--home-border);background:var(--home-bg);color:var(--home-ink);letter-spacing:.005em}
+/* Une typo et une encre, les accents sont sur les surfaces et repères. */
+html body :is(header,section,article,div,h1,h2,h3,h4,h5,p,li,a,summary,label,button,small,span,b,strong,em,code,abbr,dt,dd,legend,th,td,option,footer,select,input,mark){color:var(--home-ink)!important}
+html body a{text-underline-offset:.2em;text-decoration-color:var(--home-border)}
+html body a:hover{text-decoration:underline;text-decoration-color:var(--home-ink)}
+html body :is(a,button,summary,input,select):focus-visible{outline:2px solid var(--home-ink);outline-offset:3px}
+body>header{max-width:1080px;margin:0 auto 28px;padding-top:8px}
+body>header h1{font-size:clamp(1.65rem,3vw,2.25rem);letter-spacing:-.025em;font-weight:720}
+body>header .sub{font-size:1.04rem;line-height:1.55}
+body>header .note{text-align:left;max-width:880px;margin:18px auto;padding:16px 18px;background:var(--home-panel);border:1px solid var(--home-border);border-radius:14px;line-height:1.65}
+body>header .socle-cle{background:var(--home-panel);border-color:var(--home-border);line-height:1.6}
+body>header .legend{gap:10px 16px}
+/* Les surfaces de recherche et d'accès rapide partagent le même cadre neutre. */
+html body :is(.rch,.rapide,.socle-cle){background:var(--home-panel);border-color:var(--home-border);box-shadow:0 12px 32px rgb(0 0 0 / .15)}
+html body .rch :is(input,select,button){color:var(--home-ink);background:var(--home-panel2);border-color:var(--home-border)}
+html body .rch input::placeholder{color:var(--home-ink);opacity:.85}
+html body .rch :is(.rch-pill,.rch-carte-def,.rch-outils a){background:var(--home-panel2);border-color:var(--home-border)}
+html body .rch mark{color:var(--home-ink)!important;background:transparent;box-shadow:inset 0 -2px 0 var(--home-new);font-weight:700}
+/* Trois decks : même architecture, mêmes textes, atmosphères propres. */
+html body .theme{--panel:var(--deck-surface);--panel2:var(--deck-surface2);--border:var(--deck-border);background:linear-gradient(155deg,var(--deck-haze),var(--deck-surface) 66%);border:1px solid var(--deck-border);border-top:4px solid var(--deck-signature);border-radius:18px;box-shadow:0 18px 44px rgb(0 0 0 / .22);overflow:hidden}
+html body .theme>header{background:linear-gradient(135deg,var(--deck-grad-a),var(--deck-grad-b));border-bottom:1px solid var(--deck-border);padding:20px 24px;font-size:clamp(1rem,1.7vw,1.2rem);line-height:1.55;letter-spacing:-.01em}
+html body .theme .comp{border-color:var(--deck-border)}
+html body .theme .comp>summary:hover,html body .theme .comp[open]>summary{background:var(--deck-surface2)}
+html body .theme .comp[open]>summary{box-shadow:inset 4px 0 0 var(--deck-signature)}
+html body .theme .cnum{display:inline-flex;align-items:center;justify-content:center;min-width:36px;border:1px solid var(--deck-border);border-radius:8px;background:var(--deck-btn);padding:3px 8px}
+html body .theme :is(.lvl,.rep){background:var(--deck-surface2);border-color:var(--deck-border)}
+html body .theme .lvl h4{border-bottom:1px solid var(--deck-border);padding-bottom:7px}
+html body .theme .code-line{border-bottom-color:var(--deck-border)}
+html body .theme .code-line:last-child{border-bottom:none}
+html body .theme .code-line a:focus-visible,html body .theme .comp>summary:focus-visible{outline-color:var(--home-ink)}
+/* Une étiquette d'accès rapide monothématique reprend son deck ; les groupes mixtes restent neutres. */
+html body .rapide-groupe{background:var(--home-panel2);border-color:var(--home-border);box-shadow:0 6px 16px rgb(0 0 0 / .15)}
+html body .rapide-groupe[data-deck-theme]{background:linear-gradient(155deg,var(--deck-surface),var(--deck-surface2));border-color:var(--deck-border);border-left:3px solid var(--deck-signature)}
+html body .rapide-groupe[data-deck-theme].ouvert{box-shadow:0 0 0 1px var(--deck-signature)}
+html body .rapide-groupe .rapide-pli:hover{background-color:transparent}
+html body .rapide-groupe .niv{border-color:var(--home-border)}
+html body .rapide-groupe[data-deck-theme] .niv{border-color:var(--deck-border)}
+/* Les états restent identifiables par leur icône et leurs repères colorés ; le texte reste blanc. */
+html body .badge-new{background:var(--home-panel2);border:1px solid var(--home-new);color:var(--home-ink)!important;box-shadow:0 0 10px color-mix(in srgb,var(--home-new) 20%,transparent)}
+html body .legend .dot{outline:1px solid var(--home-ink);outline-offset:1px}
+html body .statut{border-left:2px solid var(--home-border);padding-left:6px}
+html body .statut[style*="#81fba1"]{border-left-color:var(--home-ok)}
+html body .statut[style*="#ffd66b"]{border-left-color:var(--home-warn)}
+html body .statut[style*="#ff7b88"]{border-left-color:var(--home-err)}
+html body .lvl h4[style*="#8fd18f"]{border-bottom-color:var(--home-n5)}
+html body .lvl h4[style*="#7db3f0"]{border-bottom-color:var(--home-n4)}
+html body .lvl h4[style*="#f0a878"]{border-bottom-color:var(--home-n3)}
+html body .rapide-pli::after{color:var(--home-ink)}
+html body .hl-bouton{background:var(--home-panel2);border-color:var(--home-border);color:var(--home-ink)}
+html body .hl-bouton:hover{background:var(--home-panel)}
+html body .hl-garder{border-top-color:var(--home-border)}
+@media (max-width:680px){body>header .note{padding:12px 13px}html body .theme>header{padding:16px 14px}html body .theme .cnum{min-width:36px}}
+
+html body .theme .rep .cc{background:var(--deck-btn);border:1px solid var(--deck-border)}
+html body .rch .rch-outils{border-color:var(--home-border)}
+
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -244,6 +311,9 @@ const NV_DUREE_DEFAUT = 21;
     var h = g.querySelector("h3"), ul = g.querySelector("ul");
     if (!h || !ul || g.querySelector(".rapide-pli")) return;
     var titre = h.textContent; ul.id = "rapide-liste-" + i;
+    var themes = [];
+    Array.from(ul.querySelectorAll('a[href]')).forEach(function(a){var href=a.getAttribute('href')||'';var m=href.match(/^theme-([123])-/);var theme=m?m[1]:(href.indexOf('_archive-anciennes-versions/C7_C9_')===0?'3':null);if(theme&&themes.indexOf(theme)===-1)themes.push(theme);});
+    if(themes.length===1)g.dataset.deckTheme=themes[0];
     var b = document.createElement("button"); b.type = "button"; b.className = "rapide-pli"; b.setAttribute("aria-controls", ul.id);
     var t = document.createElement("span"); t.textContent = titre;
     var n = document.createElement("small"); n.textContent = ul.children.length + " lien" + (ul.children.length > 1 ? "s" : "");

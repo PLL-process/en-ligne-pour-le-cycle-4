@@ -508,6 +508,21 @@ def content_files(rel_dir):
 
 # ---------------------------------------------------------------- index.html
 parts = []
+# Accueil 2027 : uniquement les rôles déjà approuvés dans la palette commune.
+def style_accueil_2027():
+    dossier=os.path.join(os.path.dirname(__file__), "jetons")
+    with open(os.path.join(dossier,"palette.json"),encoding="utf-8") as f:
+        pal=json.load(f)
+    p=pal["identite_thematique_2027"]; base=p["couleurs"]["t1"]
+    v={"--home-bg":base["--f27-bg"],"--home-ink":base["--f27-ink"],"--home-new":pal["jetons"]["--energie"]["valeur"],"--home-ok":pal["jetons"]["--ok"]["valeur"],"--home-warn":pal["jetons"]["--warn"]["valeur"],"--home-err":pal["jetons"]["--err"]["valeur"],"--home-n5":p["niveaux"]["5e"],"--home-n4":p["niveaux"]["4e"],"--home-n3":p["niveaux"]["3e"]}
+    v.update({"--home-panel":"color-mix(in srgb,var(--home-bg) 94%,var(--home-ink))","--home-panel2":"color-mix(in srgb,var(--home-bg) 97%,var(--home-ink))","--home-border":"color-mix(in srgb,var(--home-ink) 24%,transparent)"})
+    tok=":root{"+"".join(k+":"+x+";" for k,x in v.items())+"}\n"
+    for n in (1,2,3):
+        c=p["couleurs"]["t"+str(n)]; v={"--deck-signature":c["--f27-signature"],"--deck-grad-a":c["--f27-grad-a"],"--deck-grad-b":c["--f27-grad-b"],"--deck-surface":c["--f27-surface"],"--deck-surface2":c["--f27-surface-2"],"--deck-border":c["--f27-border"],"--deck-btn":c["--f27-btn-dark"],"--deck-haze":c["--f27-haze"]}
+        tok+=f'#theme-{n},.rapide-groupe[data-deck-theme="{n}"]' + "{"+"".join(k+":"+x+";" for k,x in v.items())+"}\n"
+    with open(os.path.join(dossier,"accueil_2027.css"),encoding="utf-8") as f:
+        return '<style id="harmonie-accueil-2027">\n@media screen {\n'+tok+f.read()+'\n}\n</style>\n'
+
 parts.append("""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -652,7 +667,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   .legend span{color:#5475b5!important}
 }
 </style>
-</head>
+""")
+parts.append(style_accueil_2027())
+parts.append("""</head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header>
@@ -946,6 +963,9 @@ const NV_DUREE_DEFAUT = {NV_DUREE_DEFAUT};
     var h = g.querySelector("h3"), ul = g.querySelector("ul");
     if (!h || !ul || g.querySelector(".rapide-pli")) return;
     var titre = h.textContent; ul.id = "rapide-liste-" + i;
+    var themes = [];
+    Array.from(ul.querySelectorAll('a[href]')).forEach(function(a){{var href=a.getAttribute('href')||'';var m=href.match(/^theme-([123])-/);var theme=m?m[1]:(href.indexOf('_archive-anciennes-versions/C7_C9_')===0?'3':null);if(theme&&themes.indexOf(theme)===-1)themes.push(theme);}});
+    if(themes.length===1)g.dataset.deckTheme=themes[0];
     var b = document.createElement("button"); b.type = "button"; b.className = "rapide-pli"; b.setAttribute("aria-controls", ul.id);
     var t = document.createElement("span"); t.textContent = titre;
     var n = document.createElement("small"); n.textContent = ul.children.length + " lien" + (ul.children.length > 1 ? "s" : "");
