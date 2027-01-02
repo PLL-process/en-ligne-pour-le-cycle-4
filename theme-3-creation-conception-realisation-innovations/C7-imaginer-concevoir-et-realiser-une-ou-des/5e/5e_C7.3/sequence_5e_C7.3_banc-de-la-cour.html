@@ -4363,7 +4363,11 @@ function monterOutil(zone, mission){
   const question = mission && [...zone.querySelectorAll(".exo fieldset.qcm-groupe")]
     .find(q => q.getClientRects().length);
   if(question){
-    if(question.nextElementSibling !== PIED_OUTIL) question.after(PIED_OUTIL);
+    /* n°399 : le message de « Vérifier » et le coup de pouce restent contre les réponses ; le banc vient après eux */
+    const exo = question.closest(".exo");
+    const repere = [...exo.querySelectorAll(".ms-retour, details.aide, details.aide1, details.aide2")]
+      .filter(e => question.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING).pop() || question;
+    if(repere.nextElementSibling !== PIED_OUTIL) repere.after(PIED_OUTIL);
   } else {
     const repere = zone.querySelector(".exo") || zone.querySelector("textarea");
     if(repere && repere.previousElementSibling !== PIED_OUTIL) repere.before(PIED_OUTIL);

@@ -2275,6 +2275,10 @@ body.ms details.epingle{display:none!important}
 .reprise .consigne-reprise{margin:6px 0}
 .reprise .feedback a{color:inherit;text-decoration:underline}
 .reprise .feedback.show{display:block}
+/* n°399 : sur un écran sans rien à vérifier, le bouton « Vérifier » rangé par la mission restait visible et muet */
+.ms-btn[hidden]{display:none!important}
+.reprise fieldset.qcm-groupe .qcm-option{display:flex;align-items:flex-start;gap:9px}
+.reprise fieldset.qcm-groupe .qcm-option input{flex:none;width:auto}
 </style>
 <!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
