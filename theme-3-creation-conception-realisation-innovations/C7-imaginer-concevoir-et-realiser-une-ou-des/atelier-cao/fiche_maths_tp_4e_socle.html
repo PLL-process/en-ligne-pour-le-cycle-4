@@ -480,5 +480,64 @@ table.petit{width:auto}
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<!-- harmonie-381-t3 : début — source _outils/jetons/poser_harmonie_t2.py -->
+<style id="harmonie-381-t3">
+@media screen {
+:root {
+  --f27-bg:#0C1824;
+  --f27-ink:#EDF8FB;
+  --f27-signature:#536DFF;
+  --f27-accent:#B5C0FF;
+  --f27-grad-a:#273D83;
+  --f27-grad-b:#1A2B55;
+  --f27-surface:#182744;
+  --f27-surface-2:#182337;
+  --f27-border:#7A89C9;
+  --f27-btn-dark:#354B8F;
+  --f27-muted:#CFD9F9;
+  --f27-backdrop:#111F37;
+  --f27-nav:#111B30;
+  --f27-haze:#1D3056;
+  --f27-niveau:#7DB3F0;
+  --f27-crcn-bg:#23343F;
+  --f27-crcn-border:#819AA9;
+  --f27-crcn-text:#D2E2EB;
+}
+/* Supports clairs/scientifiques : la navigation et les commandes prennent le thème, les documents et couleurs scientifiques sont intacts. */
+html:has(style[id^="harmonie-381-t"]) body #navharm,html:has(style[id^="harmonie-381-t"]) body .ms-tete,html:has(style[id^="harmonie-381-t"]) body .ms-pied {background:var(--f27-nav);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body #navharm a,html:has(style[id^="harmonie-381-t"]) body :is(.ms-quitter,.ms-figer,.ms-prec,.ms-verif) {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body .ms-pied .ms-btn.ms-suiv {background:var(--f27-signature);border-color:var(--f27-signature);color:var(--f27-bg)}
+html:has(style[id^="harmonie-381-t"]) body :is(.ms-ou,.ms-ou small) {color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body .ms-pas:not(.ici):not(.fait):not(.repondu)::before {background:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body .ms-pas.ici::before {background:var(--f27-signature)}
+html:has(style[id^="harmonie-381-t"]) body .hl-garder {border-top-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body :is(.hl-bouton,a.button.primary,button#step) {background:var(--f27-btn-dark);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body :is(.hl-bouton,a.button.primary,button#step):hover {background:var(--f27-surface);border-color:var(--f27-accent);color:var(--f27-ink)}
+/* Une interface d'observation nocturne garde les tracés, mesures et repères lumineux. */
+html:has(style[id^="harmonie-381-t"]) body .tabs button:not([aria-pressed=true]):not(.active):not(.actif) {background:var(--f27-surface);border-color:var(--f27-border);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body :is(div.metric,div.panel):not(.ok):not(.err):not(.warn) {background-color:var(--f27-surface)}
+html:has(style[id^="harmonie-381-t"]) body aside.panel select {background:var(--f27-surface-2);border-color:var(--f27-border);color:var(--f27-ink)}
+/* Le cours binaire a un mode clair/sombre réel ; préserver ses couleurs de codage et le basculement natif. */
+html[data-theme="dark"]:has(style[id^="harmonie-381-t"]) {--paper:var(--f27-backdrop);--surface:var(--f27-surface);--line:var(--f27-border);--ink:var(--f27-ink);--muted:var(--f27-muted)}
+html:has(style[id^="harmonie-381-t"]) body .hero-actions a.button.primary {background:var(--f27-btn-dark);color:var(--f27-ink);border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body .skip-link:focus {background:var(--f27-btn-dark);color:var(--f27-ink)}
+/* Commandes de zoom : état de sélection conservé par le relief et aria-pressed, couleur de cadre Lagon. */
+html:has(style[id^="harmonie-381-t"]) body button[data-z][aria-pressed=true],html:has(style[id^="harmonie-381-t"]) body .tabs button[aria-pressed=true] {background:var(--f27-btn-dark);border-color:var(--f27-signature);color:var(--f27-ink)}
+html:has(style[id^="harmonie-381-t"]) body button[data-z][aria-pressed=false] {border-color:var(--f27-border)}
+html:has(style[id^="harmonie-381-t"]) body .meterbox .bar {background:var(--f27-surface)}
+
+/* Commande de continuité, décorative et non un état réseau : couleur du thème. */
+html body .hl-garder {border-top-color:var(--f27-border)}
+html body .hl-garder .hl-bouton {background:var(--f27-btn-dark);border-color:var(--f27-border);color:var(--f27-ink)}
+html body .hl-garder .hl-bouton:hover {background:var(--f27-surface);border-color:var(--f27-accent);color:var(--f27-ink)}
+
+html:has(style#harmonie-381-t3) body {background:var(--f27-backdrop);color:var(--f27-ink)}
+html:has(style#harmonie-381-t3) body :is(h1,h2,h3,h4,.retour){color:var(--f27-accent)}
+html:has(style#harmonie-381-t3) body :is(.card,fieldset.q,.opt){background:var(--f27-surface);border-color:var(--f27-border)}
+html:has(style#harmonie-381-t3) body :is(.badge,.btn:not(.qcm):not(.ok):not(.err):not(.warn):not([disabled])){background:var(--f27-btn-dark);border-color:var(--f27-border);color:var(--f27-ink)}
+
+}
+</style>
+<!-- harmonie-381-t3 : fin -->
 </body>
 </html>
