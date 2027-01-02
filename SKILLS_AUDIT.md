@@ -192,3 +192,10 @@ Complément du 02/01/2027 : clé de voûte 18 / n°400 (en essai), identité vis
 | Skill | Utilité | Décision | Dépendances |
 |---|---|---|---|
 | [premium-moodboard-editorial](.claude/skills/premium-moodboard-editorial/SKILL.md) | Pour organiser des paragraphes et créer une planche éditoriale de référence : sujet, question, première action, information utile au premier regard ; une idée par unité de lecture, hiérarchie sobre. Inspiré du « Moodboard éditorial de marque » du catalogue public Genspark (Genspark), adaptation originale. | À exercer sur un pilote local et comparer avant/après, aucune page modifiée dans cette PR. Complète texte-clair-et-aere, densite-lecture, premium-kit-identite-premium, audit-design-neuf-regards. | Aucune nouvelle ; navigateur et contrôles existants. |
+
+
+## 02/01/2027 : clé de voûte 20 (n°402, en essai)
+
+| Skill | Utilité | Décision | Dépendances |
+|---|---|---|---|
+| [premium-ponctuation-naturelle](.claude/skills/premium-ponctuation-naturelle/SKILL.md) | Retrait des tirets longs de prose visible, ponctuation adaptée en contexte, exceptions de sens, préservation de logique et sources. | À exercer sur lot public après couleurs ; adaptation originale à la préférence de Pascal, complément de premium-ecriture-action et texte-clair-et-aere. | Aucune nouvelle ; contrôles du dépôt. |

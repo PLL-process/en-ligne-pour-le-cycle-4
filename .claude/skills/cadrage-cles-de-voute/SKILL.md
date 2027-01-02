@@ -1,9 +1,9 @@
 ---
 name: cadrage-cles-de-voute
-description: "Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les dix-neuf clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, 378, 385, 386, 387, 389, 391, 392, 394, 395, 397, 400, 401), vingt-huit questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe."
+description: "Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les vingt clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, 378, 385, 386, 387, 389, 391, 392, 394, 395, 397, 400, 401, 402), vingt-huit questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe."
 ---
 
-# Cadrer, puis auditer, avec dix-neuf clés de voûte
+# Cadrer, puis auditer, avec vingt clés de voûte
 
 Décision de Pascal du 21/11/2026, sur l'audit de l'entraînement DNB de `3e_C6.2` : 360 règles ne se lisent plus ; sept
 principes cadrent une séquence, et les autres règles se rangent sous eux. Grille reprise en tête de `_outils/METHODE.md`.
@@ -68,6 +68,8 @@ principes cadrent une séquence, et les autres règles se rangent sous eux. Gril
 18. **L’identité visuelle indique le thème et le parcours (n°400, en essai, décision de Pascal du 02/01/2027)** : vérifier l’identité réelle des ressources et le même gabarit pour un même rôle. Trois thèmes et leurs jetons ; liseré combinant exactement les thèmes réels pour les groupes mixtes, trois pour les outils transversaux. Platine exclusivement au bouton/pastille CRCN ; fonds neutres et couleurs scientifiques/code/états conservés. Une lueur intérieure/latérale est facultative, sans effet illisible ni troncature. Contrôler les états ouverts/fermés, au clavier, en impression, à 390 et 1 280 px. Ce contrôle transversal complète n°381 et n°378 ; ne pas changer les points de la grille sur 100.
 
 19. **On doit pouvoir comprendre la page au premier coup d’œil, même sans tout lire (n°401, en essai, décision de Pascal du 02/01/2027)** : au premier regard, identifier sujet, question, geste ou leçon et informations indispensables ; une idée par unité de lecture, titres courts, mots-clés dotés d'un rôle, espaces cohérents et aides non indispensables dépliables. Ne pas cacher le cours ni séparer question, réponses et retour ; pas de cartes décoratives systématiques ni texte utile tronqué. Capturer avant/après à 390/1280, mesurer repérage, densité, contrastes et distances, rejouer les états et le clavier. Cible de 5 secondes pour observation du premier regard (à éprouver, non imposée aux élèves) ; comparer sans changer les contenus pédagogiques. Skill `premium-moodboard-editorial`. Grille sur 100 inchangée.
+
+20. **Une phrase se lit comme un enseignant qui explique naturellement à un élève (n°402, en essai, décision de Pascal du 02/01/2027)** : dans titres, consignes, légendes et retours visibles, remplacer les tirets longs de prose par une ponctuation adaptée. Préserver mots composés, codes et plages structurantes, signe moins, données, URL, commandes et citations authentiques ; ne jamais remplacer à l'aveugle dans code ni modifier question/réponse/barème. Chercher la source de génération, relire chaque changement, comparer les textes visibles (dont ceux générés), contrôler les états, clavier, 390/1280 et hors connexion si concerné. Skill `premium-ponctuation-naturelle`. Grille sur 100 inchangée.
 
 Sept, pas neuf (22/11/2026, audit #867) : la n°331 se range sous la clé 4, la n°369 sous la clé 2 ; la n°361
 (un contrôle regarde la page ouverte) est une règle de fabrique — elle dit comment on vérifie, pas ce qu'une
