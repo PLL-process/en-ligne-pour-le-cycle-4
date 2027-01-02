@@ -8,7 +8,7 @@ ICI=pathlib.Path(__file__).resolve().parent
 DEBUT='<!-- harmonie-381-t2 : début — source _outils/jetons/poser_harmonie_t2.py -->'
 FIN='<!-- harmonie-381-t2 : fin -->'
 BLOC=re.compile(re.escape(DEBUT)+r'.*?'+re.escape(FIN),re.S)
-def generer(chemin,role,niveau):
+def generer(chemin,role,niveau,html=""):
  p=json.loads((chemin/'palette.json').read_text())['identite_thematique_2027']
  vals=p['couleurs']['t2'].copy()
  vals['--f27-niveau']=p['niveaux'][niveau]
@@ -18,10 +18,19 @@ def generer(chemin,role,niveau):
  css_sans_chaines=re.sub(r'"[^"]*"', '', css)
  assert not re.search(r'#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?\b',css_sans_chaines),'Couleur littérale'
  # Chacune des règles est activée seulement sur le profil annoncé.
- sections=re.split(r'/\* (COMMUN|SEQUENCE|QCM|SYNTHESE|LEXIQUE) \*/',css)
+ sections=re.split(r'/\* (COMMUN|SEQUENCE|QCM|SYNTHESE|LEXIQUE|CRCN) \*/',css)
  commun=sections[2]; active=dict(zip(sections[1::2],sections[2::2]))[role.upper()]
- if role=='lexique':active=active.rsplit('}',1)[0]
+ if role=='crcn':
+  commun='';active=active.rsplit('}',1)[0]
+  vals={k:v for k,v in vals.items() if k.startswith('--f27-crcn-')}
  if role=='qcm':active=dict(zip(sections[1::2],sections[2::2]))['SEQUENCE']+active
+ # Les deux finitions typographiques sont opt-in selon la structure réelle,
+ # pour ne pas déplacer des couleurs sur les pages qui n'en ont pas besoin.
+ original=BLOC.sub('',html)
+ f=(chemin/'harmonie_t2_finitions.css').read_text()
+ parts=re.split(r'/\* (TABLE|CODE) \*/',f);fin=dict(zip(parts[1::2],parts[2::2]))
+ if role=='sequence' and re.search(r'<table\b[^>]*class=[\"\'][^\"\']*\bbs-table\b[^\"\']*[\"\'][^>]*>.*?<th\b[^>]*>[^<]*(?:<[^>]+>[^<]*)*?<small\b',original,re.S):active+=fin['TABLE']
+ if role=='sequence' and re.search(r'<(?:div|p)\b[^>]*class=[\"\'][^\"\']*\bcritere\b[^\"\']*[\"\'][^>]*>(?:(?!</(?:div|p)>).)*?<(?:code|pre)\b',original,re.S):active+=fin['CODE']
  tokens='@media screen {\n:root {\n'+''.join(f'  {k}:{v};\n' for k,v in vals.items())+'}\n'+commun+active+'\n}\n'
  return DEBUT+'\n<style id="harmonie-381-t2">\n'+tokens+'</style>\n'+FIN
 def poser(html,bloc):
@@ -43,9 +52,9 @@ def poser(html,bloc):
  if pos<0:raise ValueError('Pas de fermeture body')
  return html[:pos]+bloc+'\n'+html[pos:]
 def main():
- a=argparse.ArgumentParser(description=__doc__);a.add_argument('--role',required=True,choices=('sequence','qcm','synthese','lexique'));a.add_argument('--niveau',required=True,choices=('5e','4e','3e'));a.add_argument('--verifier',action='store_true');a.add_argument('pages',nargs='+',type=pathlib.Path);args=a.parse_args();b=generer(ICI,args.role,args.niveau);n=0
+ a=argparse.ArgumentParser(description=__doc__);a.add_argument('--role',required=True,choices=('sequence','qcm','synthese','lexique','crcn'));a.add_argument('--niveau',required=True,choices=('5e','4e','3e'));a.add_argument('--verifier',action='store_true');a.add_argument('pages',nargs='+',type=pathlib.Path);args=a.parse_args();n=0
  for p in args.pages:
-  orig=p.read_bytes().decode('utf-8');new=poser(orig,b)
+  orig=p.read_bytes().decode('utf-8');b=generer(ICI,args.role,args.niveau,orig);new=poser(orig,b)
   if args.verifier:
    if new!=orig:print('Périmé',p);n+=1
   else:p.write_bytes(new.encode('utf-8'))
