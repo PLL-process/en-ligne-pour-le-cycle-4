@@ -182,3 +182,6 @@ Pascal a demandé le 2 janvier l’installation des quarante workflows retenus d
 | [premium-notes-version](.claude/skills/premium-notes-version/SKILL.md) | P3 | Rédacteur de notes de version (Genspark) | `session-autonome`, `controle-qualite-lot` | Adaptation originale, à exercer |
 
 Source : [catalogue Genspark](https://www.genspark.ai/fr/skills). Aucun logiciel, abonnement, jeton ou dépendance supplémentaire.
+
+
+Complément du 02/01/2027 : clé de voûte 18 / n°400 (en essai), identité visuelle de navigation, ajoutée au cadrage et aux deux extensions premium-kit-identite-premium et premium-decks-orientation ; la grille de notation reste inchangée.

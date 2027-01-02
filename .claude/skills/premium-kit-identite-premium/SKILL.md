@@ -19,6 +19,10 @@ Lire la règle ou méthode existante applicable ; réutiliser ses composants et 
 2. Documenter variantes T1/T2/T3 et état clair/papier ; prendre toutes les valeurs dans palette.json, ne pas inventer de jeton.
 3. Fournir un exemplaire de chaque état et une matrice de correspondance ; préférer générateur/composant commun au copier-coller.
 
+## Clé de voûte 18 (n°400, en essai)
+
+Les thèmes sont signalés par les jetons exacts Améthyste, Lagon et Saphir. Une étiquette monothématique porte sa couleur ; une étiquette mixte compose un liseré uniquement avec les thèmes concernés. Un outil transversal aux trois utilise les trois. Platine réservé au bouton/pastille CRCN ; aucun quatrième thème. Même gabarit, titre entier, texte lisible et ouverture explicite ; lueur intérieure/latérale douce dérivée des jetons, jamais comme seule information. Contrôler rendu calculé, focus, ouverture unique, impression et largeurs 390/1280.
+
 ## Preuve attendue
 
 Catalogue de composants preuve visuelle et audit des jetons.

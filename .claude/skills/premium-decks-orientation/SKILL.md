@@ -19,6 +19,10 @@ Lire la règle ou méthode existante applicable ; réutiliser ses composants et 
 2. Classer par urgence élève : commencer, voir le but, reprendre, ressources ; éviter les panneaux tous égaux et les cartes emboîtées.
 3. Tester le premier écran à 390 et 1280, un seul bouton plein et les aides fermées ; les modules mixtes restent neutres.
 
+## Clé de voûte 18 (n°400, en essai)
+
+Les thèmes sont signalés par les jetons exacts Améthyste, Lagon et Saphir. Une étiquette monothématique porte sa couleur ; une étiquette mixte compose un liseré uniquement avec les thèmes concernés. Un outil transversal aux trois utilise les trois. Platine réservé au bouton/pastille CRCN ; aucun quatrième thème. Même gabarit, titre entier, texte lisible et ouverture explicite ; lueur intérieure/latérale douce dérivée des jetons, jamais comme seule information. Contrôler rendu calculé, focus, ouverture unique, impression et largeurs 390/1280.
+
 ## Preuve attendue
 
 Capture du premier écran, parcours jusqu'à la question, liens intacts.

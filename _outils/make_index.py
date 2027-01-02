@@ -516,6 +516,11 @@ def style_accueil_2027():
     p=pal["identite_thematique_2027"]; base=p["couleurs"]["t1"]
     v={"--home-bg":base["--f27-bg"],"--home-ink":base["--f27-ink"],"--home-new":pal["jetons"]["--energie"]["valeur"],"--home-ok":pal["jetons"]["--ok"]["valeur"],"--home-warn":pal["jetons"]["--warn"]["valeur"],"--home-err":pal["jetons"]["--err"]["valeur"],"--home-n5":p["niveaux"]["5e"],"--home-n4":p["niveaux"]["4e"],"--home-n3":p["niveaux"]["3e"]}
     v.update({"--home-panel":"color-mix(in srgb,var(--home-bg) 94%,var(--home-ink))","--home-panel2":"color-mix(in srgb,var(--home-bg) 97%,var(--home-ink))","--home-border":"color-mix(in srgb,var(--home-ink) 24%,transparent)"})
+    # Teintes des ressources transversales : les mêmes jetons, jamais une quatrième identité.
+    for n in (1,2,3):
+        c=p["couleurs"]["t"+str(n)]
+        for label,key in (("accent","--f27-signature"),("surface","--f27-surface"),("surface2","--f27-surface-2"),("border","--f27-border")):
+            v[f"--home-t{n}-{label}"]=c[key]
     tok=":root{"+"".join(k+":"+x+";" for k,x in v.items())+"}\n"
     for n in (1,2,3):
         c=p["couleurs"]["t"+str(n)]; v={"--deck-signature":c["--f27-signature"],"--deck-grad-a":c["--f27-grad-a"],"--deck-grad-b":c["--f27-grad-b"],"--deck-surface":c["--f27-surface"],"--deck-surface2":c["--f27-surface-2"],"--deck-border":c["--f27-border"],"--deck-btn":c["--f27-btn-dark"],"--deck-haze":c["--f27-haze"]}
@@ -966,6 +971,7 @@ const NV_DUREE_DEFAUT = {NV_DUREE_DEFAUT};
     var themes = [];
     Array.from(ul.querySelectorAll('a[href]')).forEach(function(a){{var href=a.getAttribute('href')||'';var m=href.match(/^theme-([123])-/);var theme=m?m[1]:(href.indexOf('_archive-anciennes-versions/C7_C9_')===0?'3':null);if(theme&&themes.indexOf(theme)===-1)themes.push(theme);}});
     if(themes.length===1)g.dataset.deckTheme=themes[0];
+    g.dataset.deckThemes=(themes.length?themes.sort().join(""):"123");
     var b = document.createElement("button"); b.type = "button"; b.className = "rapide-pli"; b.setAttribute("aria-controls", ul.id);
     var t = document.createElement("span"); t.textContent = titre;
     var n = document.createElement("small"); n.textContent = ul.children.length + " lien" + (ul.children.length > 1 ? "s" : "");
@@ -976,6 +982,37 @@ const NV_DUREE_DEFAUT = {NV_DUREE_DEFAUT};
       groupes.forEach(function(autre){{ regler(autre, autre === g && ouvrir); }});
     }});
   }});
+  /* Mesure intrinsèque des titres : même gabarit et alignement par rangée,
+     sans gonfler les petites étiquettes pour un titre long situé plus bas. */
+  var grille=document.querySelector("#acces-rapide .rapide-grille"), dernier=-1, raf=0;
+  function aligner(){{
+    if(!grille)return;
+    var cartes=Array.from(grille.querySelectorAll(".rapide-groupe.pliable"));
+    cartes.forEach(function(g){{g.style.setProperty("--rapide-etiquette-h","0px");}});
+    var rangees=new Map();
+    cartes.forEach(function(g){{
+      var y=Math.round(g.getBoundingClientRect().top), b=g.querySelector(".rapide-pli");
+      if(!rangees.has(y))rangees.set(y,[]);
+      rangees.get(y).push([g,Math.ceil(b.getBoundingClientRect().height)]);
+    }});
+    rangees.forEach(function(items){{
+      var h=Math.max(...items.map(function(x){{return x[1];}}));
+      items.forEach(function(x){{x[0].style.setProperty("--rapide-etiquette-h",h+"px");}});
+    }});
+    dernier=grille.clientWidth;
+  }}
+  function programmer(){{
+    if(raf)cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(function(){{raf=0;aligner();}});
+  }}
+  if(grille){{
+    programmer();
+    window.addEventListener("resize",programmer,{{passive:true}});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(programmer);
+    if("ResizeObserver" in window){{
+      new ResizeObserver(function(){{if(grille.clientWidth!==dernier)programmer();}}).observe(grille);
+    }}
+  }}
 }})();
 </script>
 <script src="_ressources-communes/recherche/catalogue.js" defer></script>
